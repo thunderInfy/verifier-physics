@@ -154,6 +154,9 @@ The test also tries Burgers on [−1, 1] in exact fractions, for w = 0, 1/4, 1/2
 lam, 3000 random increases in each state never lower H. At that lam plus 1/50 an explicit increase does. For w = 1 an
 explicit increase lowers H at lam = 1/50.
 
+[The referee's report](referee/referee.json) is a check of the statement by another model (gpt-6.3-astra, high effort)
+that had been told the claim. It is not a second proof.
+
 ## Not covered
 
 - A weight that depends on the states, such as GFORCE with a local wave speed.

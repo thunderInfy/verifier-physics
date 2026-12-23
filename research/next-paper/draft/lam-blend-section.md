@@ -62,9 +62,10 @@ that ours match. It also tried 79 settings in exact fractions. The 44 that shoul
 in each of the other 35 the new value dropped when one state was raised and the other two were kept. That is a test of
 the statement, not a second proof. The model had been told the claim, so it did not find the limit independently.
 
-**What is known.** The general test for a monotone scheme is standard. A scheme with a two-point flux F is
-monotone if and only if F does not decrease in its first state, does not increase in its second, and the sizes of the two slopes
-add up to at most dx/dt. This is Lemma 4.8 of the
+**What is known.** The general test for a monotone scheme is standard. A scheme with a locally Lipschitz two-point flux F
+is monotone if and only if F does not decrease in its first state, does not increase in its second, and |F_a(v, w)| +
+|F_b(u, v)| <= dx/dt for all u, v, w, where F_a and F_b are the derivatives of F in its first and second state. This is
+Lemma 4.8 of the
 [lecture notes by Mishra, Fjordholm and Abgrall](https://www.uio.no/studier/emner/matnat/math/MAT4301/h23/numcl_notes.pdf)
 (page 50), where the proof is
 left to the reader. Our theorem works out what that test means for this family. The threshold is known too. Slides 20
@@ -81,4 +82,5 @@ That is one search, and we have not read Toro's book (2009, section 18.2.2) or T
 - The fluxes with dt/dx that the tool refused: [the section on unseen fluxes](unseen-fluxes-section.md), set A.
 - The theorem, the named schemes and the axioms: [`../lam-blend-lean/`](../lam-blend-lean/), with the statements and the
   recorded run in [RESULTS.md](../lam-blend-lean/RESULTS.md) and [check.json](../lam-blend-lean/check.json).
-- The 79 settings (44 and 35): the other model's report. It is not in this repository.
+- The 79 settings (44 and 35): [the other model's report](../lam-blend-lean/referee/referee.json), written by
+  gpt-6.3-astra at high effort.

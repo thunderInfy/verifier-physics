@@ -1,0 +1,752 @@
+{
+  "own_definitions": "Take a left state a and a right state b, lambda = dt/dx > 0. The two-step Richtmyer predictor at the interface and half time is p(a,b) = (a+b)/2 - (lambda/2)(f(b)-f(a)). The Richtmyer numerical flux is R(a,b) = f(p(a,b)). The Lax-Friedrichs flux is L(a,b) = (f(a)+f(b))/2 - (b-a)/(2 lambda). FORCE is (L+R)/2. The constant-weight flux is H = w R + (1-w) L. With left, center and right cell values (l,c,r), the new center value is T(l,c,r) = c - lambda (H(c,r)-H(l,c)). Monotone on I means order preserving on I^3: if two triples belong to I^3 and each entry of the first is at most the corresponding entry of the second, the first output is at most the second. Equivalently T is nondecreasing in each argument with the other two fixed in I. In particular this concerns the whole update, including its center argument.",
+  "definitions": [
+    {
+      "name": "mid",
+      "matches": true,
+      "note": "Blend.lean 15. The inputs are left a, right b. The average minus (lam/2) times the right-minus-left flux difference is exactly p. The factor uses dt/dx."
+    },
+    {
+      "name": "flux",
+      "matches": true,
+      "note": "Blend.lean 18–19. The first term is w times f evaluated at p, as required for two-step Richtmyer. The other term is (1-w) times the full Lax-Friedrichs flux. The minus sign multiplies the right-minus-left state jump, with coefficient 1/(2 lam) = dx/(2 dt). The weights 0, 1/2 and 1 therefore give Lax-Friedrichs, FORCE and Richtmyer respectively."
+    },
+    {
+      "name": "update",
+      "matches": true,
+      "note": "Blend.lean 22–23. For (a,b,c) = (left,center,right), subtract lam times the outgoing flux H(b,c) minus the incoming flux H(a,b) from b. Both faces use the same H with the same parameters. Adjacent cells share a flux with opposite contributions, as required for conservation."
+    },
+    {
+      "name": "MonotoneIn",
+      "matches": true,
+      "note": "Blend.lean 26–29. Each MonotoneOn compares any two ordered values of the varying argument in S, with both other arguments fixed in S. The conjunction includes the center. These tests imply the triple comparison by increasing one coordinate at a time, and the converse follows by fixing the other two coordinates. Equality is allowed."
+    }
+  ],
+  "main_statement_in_words": "LamBlend.monotone_iff (OnlyIf.lean 91–96) quantifies over real lam, w, lo, hi and f from the reals to the reals. Assume lam > 0, 0 ≤ w ≤ 1, f is C¹ on ℝ and lo < hi. For this fixed choice, the one-step update is nondecreasing in each input on [lo,hi]³ if and only if at least one of the following holds on the entire closed interval. (1) At every u, both lam |f′(u)| ≤ 1 and w(1 + lam |f′(u)|) ≤ 1. (2) At every u, lam f′(u) = 1. (3) At every u, lam f′(u) = −1. A single alternative must work throughout the interval. The alternatives may overlap.",
+  "differences": [
+    {
+      "where": "Parameters and quantifiers",
+      "what": "Lean binds lam, w, lo, hi, then f, followed by the hypotheses. All are universal, so the order relative to the English is immaterial. lam is a positive real parameter representing dt/dx. Separate grid spacings, the PDE and boundary conditions are absent. Every positive ratio is possible. The same w and lam apply to every state and both interfaces.",
+      "serious": false
+    },
+    {
+      "where": "Domain and endpoints",
+      "what": "Icc lo hi includes both endpoints for all three inputs and every derivative condition. The strict lo < hi agrees with the claim. ContDiff ℝ 1 f means globally C¹. The endpoint derivatives are ordinary two-sided derivatives of f. Only the derivative bounds or equalities are local to I.",
+      "serious": false
+    },
+    {
+      "where": "Intermediate and output states",
+      "what": "The predictor can be evaluated outside I because f is defined on ℝ. There is no clipping or extra hypothesis that a predicted state belongs to I. MonotoneIn only compares outputs and does not explicitly require them to lie in I. Here H(u,u) = f(u), so T(u,u,u) = u. Comparing with constant triples at the minimum and maximum input bounds the output between them whenever monotonicity holds.",
+      "serious": false
+    },
+    {
+      "where": "Logic of the cases",
+      "what": "The first universal quantifier covers both inequalities together, equivalent to requiring each everywhere. The disjunction is outside all three universal statements. Lean's inclusive OR agrees with 'one of' read as 'at least one'. For w ≤ 1/2 a shift also satisfies case 1.",
+      "serious": false
+    },
+    {
+      "where": "Total operations",
+      "what": "Real division in Lean has 1/0 = 0, but lam > 0 excludes a zero denominator in the flux. The main criterion never divides by w. Cases.lean uses (1-w)/w only with w > 0 for the bound and treats w = 0 separately. Lean's deriv defaults to zero where f is not differentiable, which cannot happen under the main C¹ hypothesis.",
+      "serious": false
+    },
+    {
+      "where": "Numerals and coercions",
+      "what": "The state and parameter arithmetic, absolute values, comparisons and divisions are real. In particular 1/2 is the real half in force, −1 is a real speed after scaling, and u ^ 2 / 2 in burgers squares a real with natural exponent 2 and divides in ℝ. The 1 in ContDiff ℝ 1 f specifies differentiability order.",
+      "serious": false
+    },
+    {
+      "where": "Location of the remaining assertions",
+      "what": "monotone_iff states the criterion. The exact one-cell identities are separate theorems in Enough.lean. The conventional scheme names follow by substituting the weights into flux. Cases.lean states their monotonicity criteria. This organization leaves no part of the local scheme claim missing.",
+      "serious": false
+    }
+  ],
+  "vacuity": "The hypotheses are jointly satisfiable, and the equivalence is substantive. Take I = [−1,1] and lam = 1. At w = 3/4 a constant flux satisfies only case 1 and gives T(l,c,r) = (l+r)/8 + 3c/4. With the same parameters, f(u) = u and f(u) = −u satisfy only case 2 and only case 3 respectively, and copy l and r respectively. For f(u) = u/2, the first inequality holds but the weight bound fails (9/8 > 1) and neither shift applies. Increasing r from 0 to 1 at l = c = 0 changes the output by −1/32, so both sides are false. At w = 0 the weight inequality is automatic, but the speed bound still matters. At w = 1 case 1 requires f′ = 0 throughout I and remains possible. A singleton would make every update monotone on the tested triples, and an empty interval would also make all universal bounds vacuous. lo < hi excludes both.",
+  "other_theorems": [
+    {
+      "name": "limit_of_pos",
+      "in_words": "Cases.lean 13–15. For any real lam, any endpoints, any real function f and w > 0, the two inequalities everywhere on I are equivalent to lam |deriv f| ≤ min(1,(1−w)/w) everywhere there. This rewrites case 1 alone. No smoothness or upper bound on w is needed for the algebra. The quotient has positive denominator.",
+      "problem": null
+    },
+    {
+      "name": "limit_of_zero",
+      "in_words": "Cases.lean 21–23. For any lam, endpoints and f, at w = 0 the two bounds everywhere reduce to lam |deriv f| ≤ 1 everywhere. Like limit_of_pos this is algebra on the values returned by deriv, even where the default zero applies. Both sides are vacuous on an empty I.",
+      "problem": null
+    },
+    {
+      "name": "abs_of_shift",
+      "in_words": "Cases.lean 27–29. For lam > 0, if lam deriv f is identically +1 or identically −1 on I, then lam |deriv f| is identically 1 there. This uses the signed derivative hypotheses as the meaning of shift in the comment. It does not infer a derivative from an observed update. No interval ordering or smoothness assumption is needed. A default derivative of zero could not satisfy the premise at a point of I.",
+      "problem": null
+    },
+    {
+      "name": "lax_friedrichs",
+      "in_words": "Cases.lean 35–36. For lam > 0, globally C¹ f and lo < hi, the w = 0 update is monotone on [lo,hi] exactly when lam |f′| ≤ 1 everywhere there. This includes both shift cases.",
+      "problem": null
+    },
+    {
+      "name": "force",
+      "in_words": "Cases.lean 41–42. For lam > 0, globally C¹ f and lo < hi, the w = 1/2 update is monotone on [lo,hi] exactly when lam |f′| ≤ 1 throughout. At this real weight the two inequalities are equivalent, and shifts attain equality.",
+      "problem": null
+    },
+    {
+      "name": "richtmyer",
+      "in_words": "Cases.lean 48–52. For lam > 0, globally C¹ f and lo < hi, the w = 1 update is monotone exactly when f′ vanishes throughout [lo,hi], lam f′ is +1 throughout, or lam f′ is −1 throughout. These are three global choices. In the zero-derivative case the flux is constant on I and the update keeps the center.",
+      "problem": null
+    },
+    {
+      "name": "prescribed_courant",
+      "in_words": "Cases.lean 59–64. For lam > 0, globally C¹ f, lo < hi and 0 < c ≤ 1, the weight 1/(1+c) gives monotonicity exactly when lam |f′| ≤ c throughout I or either global signed shift condition holds. c is a chosen bound and need not equal the attained maximum. c = 1 gives FORCE, and c = 0 is outside this corollary.",
+      "problem": null
+    },
+    {
+      "name": "burgers",
+      "in_words": "Cases.lean 72–73. For lam > 0, 0 ≤ w ≤ 1 and M > 0, the flux f(u) = u²/2 on the state interval [−M,M] gives a monotone update exactly when lam M ≤ 1 and w(1 + lam M) ≤ 1. Here f′(u) = u, so the maximum absolute derivative is M and neither signed shift can hold at zero.",
+      "problem": null
+    },
+    {
+      "name": "shift_right",
+      "in_words": "Enough.lean 73–74. With lam > 0, f differentiable on ℝ and lam f′ = +1 on I, every triple (a,b,c) in I³ gives new center a. Data move one cell to the right. The theorem allows arbitrary real w and arbitrary endpoints. It needs no continuity of f′. It is vacuous on an empty interval and automatic on a singleton.",
+      "problem": null
+    },
+    {
+      "name": "shift_left",
+      "in_words": "Enough.lean 86–87. With lam > 0, f differentiable on ℝ and lam f′ = −1 on I, every triple (a,b,c) in I³ gives new center c. Data move one cell to the left. As for shift_right, any real w is allowed, and there is no lo < hi or C¹ requirement. Empty and singleton intervals give trivial conclusions.",
+      "problem": null
+    }
+  ],
+  "numerical_attempts": [
+    {
+      "flux": "u",
+      "interval": "[-1, 1]",
+      "w": "1/2",
+      "lam": "999/1000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u",
+      "interval": "[-1, 1]",
+      "w": "1/2",
+      "lam": "1",
+      "expected": "Monotone (cases 1 and 2).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the left input."
+    },
+    {
+      "flux": "u",
+      "interval": "[-1, 1]",
+      "w": "1/2",
+      "lam": "1001/1000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,1/4,0), increase center to 1/2, output change -2001/8000000."
+    },
+    {
+      "flux": "-u",
+      "interval": "[-1, 1]",
+      "w": "0",
+      "lam": "999/1000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "-u",
+      "interval": "[-1, 1]",
+      "w": "0",
+      "lam": "1",
+      "expected": "Monotone (cases 1 and 3).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the right input."
+    },
+    {
+      "flux": "-u",
+      "interval": "[-1, 1]",
+      "w": "0",
+      "lam": "1001/1000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (1/4,0,0), increase left to 1/2, output change -1/8000."
+    },
+    {
+      "flux": "u",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "333/1000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "1/3",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "1001/3000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,0,1/4), increase right to 1/2, output change -1999/96000000."
+    },
+    {
+      "flux": "u",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "1",
+      "expected": "Monotone (case 2).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the left input."
+    },
+    {
+      "flux": "-u",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "999/1000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (1/4,0,0), increase left to 1/2, output change -999/8000000."
+    },
+    {
+      "flux": "-u",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "1",
+      "expected": "Monotone (case 3).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the right input."
+    },
+    {
+      "flux": "-u",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "1001/1000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,1/4,0), increase center to 1/2, output change -2001/4000000."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "0",
+      "lam": "999/2000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "0",
+      "lam": "1/2",
+      "expected": "Monotone (cases 1 and 2).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the left input."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "0",
+      "lam": "1001/2000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,0,1/4), increase right to 1/2, output change -1/8000."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "2/3",
+      "lam": "499/2000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "2/3",
+      "lam": "1/4",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "2/3",
+      "lam": "501/2000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,0,1/4), increase right to 1/2, output change -499/12000000."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "2/3",
+      "lam": "999/2000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,0,1/4), increase right to 1/2, output change -499/12000000."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "2/3",
+      "lam": "1/2",
+      "expected": "Monotone (case 2).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the left input."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "2/3",
+      "lam": "1001/2000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,1/4,0), increase center to 1/2, output change -667/2000000."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "1/2000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,0,1/4), increase right to 1/2, output change -999/8000000."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "999/2000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,0,1/4), increase right to 1/2, output change -999/8000000."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "1/2",
+      "expected": "Monotone (case 2).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the left input."
+    },
+    {
+      "flux": "2u + 3",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "1001/2000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,1/4,0), increase center to 1/2, output change -2001/4000000."
+    },
+    {
+      "flux": "1 - 3u",
+      "interval": "[0, 2]",
+      "w": "1/2",
+      "lam": "333/1000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "1 - 3u",
+      "interval": "[0, 2]",
+      "w": "1/2",
+      "lam": "1/3",
+      "expected": "Monotone (cases 1 and 3).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the right input."
+    },
+    {
+      "flux": "1 - 3u",
+      "interval": "[0, 2]",
+      "w": "1/2",
+      "lam": "1001/3000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,1/4,0), increase center to 1/2, output change -2001/8000000."
+    },
+    {
+      "flux": "1 - 3u",
+      "interval": "[0, 2]",
+      "w": "3/4",
+      "lam": "111/1000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "1 - 3u",
+      "interval": "[0, 2]",
+      "w": "3/4",
+      "lam": "1/9",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "1 - 3u",
+      "interval": "[0, 2]",
+      "w": "3/4",
+      "lam": "1001/9000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (1/4,0,0), increase left to 1/2, output change -1999/96000000."
+    },
+    {
+      "flux": "1 - 3u",
+      "interval": "[0, 2]",
+      "w": "3/4",
+      "lam": "1/3",
+      "expected": "Monotone (case 3).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the right input."
+    },
+    {
+      "flux": "1 - 3u",
+      "interval": "[0, 2]",
+      "w": "1",
+      "lam": "333/1000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (1/4,0,0), increase left to 1/2, output change -999/8000000."
+    },
+    {
+      "flux": "1 - 3u",
+      "interval": "[0, 2]",
+      "w": "1",
+      "lam": "1/3",
+      "expected": "Monotone (case 3).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the right input."
+    },
+    {
+      "flux": "1 - 3u",
+      "interval": "[0, 2]",
+      "w": "1",
+      "lam": "1001/3000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,1/4,0), increase center to 1/2, output change -2001/4000000."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "0",
+      "lam": "999/2000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "0",
+      "lam": "1/2",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "0",
+      "lam": "1001/2000",
+      "expected": "Not monotone.",
+      "found": "338 decreases in 6084 comparisons. From (0,0,4999/2500), increase right to 2, output change -8999/50000000000."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "1/4",
+      "lam": "999/2000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "1/4",
+      "lam": "1/2",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "1/4",
+      "lam": "1001/2000",
+      "expected": "Not monotone.",
+      "found": "390 decreases in 6084 comparisons. From (0,4999/2500,2), increase center to 2, output change -585078903009/4000000000000000000."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "1/2",
+      "lam": "999/2000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "1/2",
+      "lam": "1/2",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "1/2",
+      "lam": "1001/2000",
+      "expected": "Not monotone.",
+      "found": "338 decreases in 6084 comparisons. From (2,4999/2500,2), increase center to 2, output change -180060982001/500000000000000000."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "2/3",
+      "lam": "499/2000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "2/3",
+      "lam": "1/4",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "2/3",
+      "lam": "501/2000",
+      "expected": "Not monotone.",
+      "found": "52 decreases in 6084 comparisons. From (0,2,4999/2500), increase right to 2, output change -985622744784268499/15000000000000000000000000."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "2/3",
+      "lam": "1/2",
+      "expected": "Not monotone.",
+      "found": "728 decreases in 6084 comparisons. From (0,1,1), increase right to 3/2, output change -3/2048."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "1",
+      "lam": "1/2000",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (-3/2,1,0), increase left to -1, output change -2556801/163840000000."
+    },
+    {
+      "flux": "u^2/2",
+      "interval": "[-2, 2]",
+      "w": "1",
+      "lam": "1/2",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (-3/2,1,0), increase left to -1, output change -9/4096."
+    },
+    {
+      "flux": "u^3/3",
+      "interval": "[-1, 1]",
+      "w": "1/2",
+      "lam": "999/1000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^3/3",
+      "interval": "[-1, 1]",
+      "w": "1/2",
+      "lam": "1",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^3/3",
+      "interval": "[-1, 1]",
+      "w": "1/2",
+      "lam": "1001/1000",
+      "expected": "Not monotone.",
+      "found": "338 decreases in 6084 comparisons. From (0,0,4999/5000), increase right to 1, output change -89979007232631073036058320836390274040999/2531250000000000000000000000000000000000000000000."
+    },
+    {
+      "flux": "u^3/3",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "333/1000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^3/3",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "1/3",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^3/3",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "1001/3000",
+      "expected": "Not monotone.",
+      "found": "52 decreases in 6084 comparisons. From (0,1,4999/5000), increase right to 1, output change -2125312030744055254810316912811465274040999/136687500000000000000000000000000000000000000000000."
+    },
+    {
+      "flux": "u^3/3",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "1",
+      "expected": "Not monotone.",
+      "found": "572 decreases in 6084 comparisons. From (0,1,1/4), increase right to 1/2, output change -6843761/226492416."
+    },
+    {
+      "flux": "u - u^3/3",
+      "interval": "[-1, 1]",
+      "w": "0",
+      "lam": "999/1000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u - u^3/3",
+      "interval": "[-1, 1]",
+      "w": "0",
+      "lam": "1",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u - u^3/3",
+      "interval": "[-1, 1]",
+      "w": "0",
+      "lam": "1001/1000",
+      "expected": "Not monotone.",
+      "found": "338 decreases in 6084 comparisons. From (0,0,0), increase right to 1/5000, output change -74998999/750000000000000."
+    },
+    {
+      "flux": "u - u^3/3",
+      "interval": "[-1, 1]",
+      "w": "2/3",
+      "lam": "499/1000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u - u^3/3",
+      "interval": "[-1, 1]",
+      "w": "2/3",
+      "lam": "1/2",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u - u^3/3",
+      "interval": "[-1, 1]",
+      "w": "2/3",
+      "lam": "501/1000",
+      "expected": "Not monotone.",
+      "found": "208 decreases in 6084 comparisons. From (0,-1/4,1/2), increase right to 3/4, output change -39864039682883/1048576000000000000."
+    },
+    {
+      "flux": "u - u^3/3",
+      "interval": "[-1, 1]",
+      "w": "2/3",
+      "lam": "1",
+      "expected": "Not monotone.",
+      "found": "1378 decreases in 6084 comparisons. From (0,0,1/4), increase right to 1/2, output change -1547777/254803968."
+    },
+    {
+      "flux": "u^3/3 - u",
+      "interval": "[-1, 1]",
+      "w": "1/2",
+      "lam": "999/1000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^3/3 - u",
+      "interval": "[-1, 1]",
+      "w": "1/2",
+      "lam": "1",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^3/3 - u",
+      "interval": "[-1, 1]",
+      "w": "1/2",
+      "lam": "1001/1000",
+      "expected": "Not monotone.",
+      "found": "598 decreases in 6084 comparisons. From (1/4,0,0), increase left to 1/2, output change -2583520836997649/339738624000000000000."
+    },
+    {
+      "flux": "u^3/3 - u",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "333/1000",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^3/3 - u",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "1/3",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "u^3/3 - u",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "1001/3000",
+      "expected": "Not monotone.",
+      "found": "78 decreases in 6084 comparisons. From (0,0,0), increase left to 1/5000, output change -2276982579392649073597082607449221218995999/136687500000000000000000000000000000000000000000000."
+    },
+    {
+      "flux": "u^3/3 - u",
+      "interval": "[-1, 1]",
+      "w": "3/4",
+      "lam": "1",
+      "expected": "Not monotone.",
+      "found": "1534 decreases in 6084 comparisons. From (1/4,0,0), increase left to 1/2, output change -2063873/226492416."
+    },
+    {
+      "flux": "u^3/3 - u",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "1",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (1/4,1,0), increase left to 1/2, output change -885185/169869312."
+    },
+    {
+      "flux": "u/2 + max(0,u-1)^2",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "999/500",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,0,1/4), increase right to 1/2, output change -999/8000000."
+    },
+    {
+      "flux": "u/2 + max(0,u-1)^2",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "2",
+      "expected": "Monotone (case 2).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the left input."
+    },
+    {
+      "flux": "u/2 + max(0,u-1)^2",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "1001/500",
+      "expected": "Not monotone.",
+      "found": "2028 decreases in 6084 comparisons. From (0,1/4,0), increase center to 1/2, output change -2001/4000000."
+    },
+    {
+      "flux": "-7",
+      "interval": "[-1, 1]",
+      "w": "0",
+      "lam": "17",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "-7",
+      "interval": "[-1, 1]",
+      "w": "1/2",
+      "lam": "17",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons."
+    },
+    {
+      "flux": "-7",
+      "interval": "[-1, 1]",
+      "w": "1",
+      "lam": "17",
+      "expected": "Monotone (case 1).",
+      "found": "No decrease in 6084 comparisons. All 2197 outputs equal the center input."
+    }
+  ],
+  "verdict": "faithful",
+  "reasons": "The flux normalization, orientation, state comparisons, assumptions and scope of each alternative agree with the claim. The separate projection identities give the stated shift directions. I found no substantive discrepancy. This review concerns definitions and statements only.\n\nI ran an independent Python 3 script using fractions.Fraction throughout. For each triple (l,c,r) it formed the Lax-Friedrichs step A = (l+r−lam(f(r)−f(l)))/2 directly, evolved each adjacent pair to half time with p(x,y) = (x+y−lam(f(y)−f(x)))/2, and formed B = c + lam(f(p(l,c))−f(p(c,r))). It tested (1−w)A + wB. This combines the completed steps, which is equivalent by linearity in the two face fluxes. Predictions came from the English cases using the analytic maximum of |f′| on each interval and checking the signed slope throughout for shifts. For the cubics the derivatives are u², 1−u² and u²−1, so the tests include maxima at the endpoints and in the interior.\n\nEach interval used 13 states lo + t(hi−lo), with t = k/8 for k = 0,…,8 plus 1/10000, 4999/10000, 5001/10000 and 9999/10000. I evaluated all 2197 triples and compared adjacent values along each coordinate with the others fixed, giving 3 × 12 × 13² = 6084 comparisons per setting. Each reported change is the new output minus the old one after increasing only the specified input. Across 79 settings and 480636 comparisons, none of the 44 predicted monotone settings showed a decrease. Each of the other 35 gave an exact violating pair. All 11 predicted shifts copied the indicated neighbor on every triple. For example, at w = 2/3 and f(u) = 2u + 3, monotonicity held on the grid at lam = 1/4, failed just above it and just below 1/2, returned as an exact right shift at 1/2 and failed just above that. The finite tests found no counterexample. They cannot establish monotonicity over a real interval or prove the theorem."
+}
