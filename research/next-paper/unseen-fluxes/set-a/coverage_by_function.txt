@@ -1,0 +1,4 @@
+distinct functions: equal values at 55 states
+claude: 7 of 9 distinct functions answered; the third reader does not take 15 of 25 strings
+codex: 7 of 7 distinct functions answered; the third reader does not take 16 of 25 strings
+both together: 7 of 9 distinct functions answered; the third reader does not take 31 of 50 strings
