@@ -6,58 +6,76 @@
   "research/next-paper/roe-limit-lean/Loss.lean": "9442ee2dd5d94dd90b612db24f175e87582aaedccf63aa7c28294bfabe82482a",
   "research/next-paper/roe-run-lean/RunStatement.lean": "2372a7d676a442e5cfb40e849fc599948cb89f733cd50d8fb6c8431783e9fb13",
   "research/next-paper/roe-run-lean/Recurrence.lean": "86299a8568aabbb21eaf091eacd66df26c8b5c7dba75b0518db0c9862b423538",
-  "research/next-paper/roe-run-lean/Faces.lean": "d8b89cb48b21d72891dbb8c5555b1c5b0d4fc59eab0437b74fbf0f6f9a2627e8",
+  "research/next-paper/roe-run-lean/Faces.lean": "8c741eb68348be822f4c8c6c6b54f7847b3e5fb024be971b9f2fec12a42b839c",
   "research/next-paper/roe-run-lean/Run.lean": "773649d91054d5df0a7098a8a27c2d95d31741df6114c0dcb2976e47ca8cfe0b",
+  "research/next-paper/roe-run-lean/LongStatement.lean": "b860b751b345d561103d334b13a0c0ded05c0c4c8d8e3b1e3755bb5b8a9d820b",
+  "research/next-paper/roe-run-lean/LeftCells.lean": "a8e38aa4d2ecf26f6439a2d6da41db75ff09a646eba7ed49b2022f25150c014e",
+  "research/next-paper/roe-run-lean/LongRun.lean": "ba4e3817c3905defcf8caf28d1d1ab13f91bc68fbc7650af7277616fa1d43593",
   "research/next-paper/derived-cfl/fixtures/problem.json": "dba32aee00072c4d234993dd578f369385c503be74ba35612beb8541091c616c"
  },
- "check_py_sha256": "d2d82f23f35f18b4bd822cc498a34ed9186234c1379c2e9afb2c18715bf9b425",
+ "check_py_sha256": "c1e147d78a50464e58f0647d9796273415818d533bea6317a16ed5db8a7ce453",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN",
  "runs": {
   "SpecReader": {
    "exit": 0,
-   "wall_s": 30.48,
-   "peak_kb": 2549420
+   "wall_s": 72.4,
+   "peak_kb": 2570868
   },
   "Statement": {
    "exit": 0,
-   "wall_s": 39.5,
-   "peak_kb": 2558692
+   "wall_s": 52.17,
+   "peak_kb": 2548760
   },
   "RoeProblem": {
    "exit": 0,
-   "wall_s": 11.1,
-   "peak_kb": 2630044
+   "wall_s": 10.93,
+   "peak_kb": 2627056
   },
   "Loss": {
    "exit": 0,
-   "wall_s": 22.59,
-   "peak_kb": 2460192
+   "wall_s": 21.66,
+   "peak_kb": 2461508
   },
   "RunStatement": {
    "exit": 0,
-   "wall_s": 4.95,
-   "peak_kb": 2368604
+   "wall_s": 4.29,
+   "peak_kb": 2368384
   },
   "Recurrence": {
    "exit": 0,
-   "wall_s": 30.28,
-   "peak_kb": 2622380
+   "wall_s": 31.17,
+   "peak_kb": 2629512
   },
   "Faces": {
    "exit": 0,
-   "wall_s": 9.91,
-   "peak_kb": 2537400
+   "wall_s": 10.46,
+   "peak_kb": 2545960
   },
   "Run": {
    "exit": 0,
-   "wall_s": 9.14,
-   "peak_kb": 2546860
+   "wall_s": 8.5,
+   "peak_kb": 2545840
+  },
+  "LongStatement": {
+   "exit": 0,
+   "wall_s": 4.32,
+   "peak_kb": 2368068
+  },
+  "LeftCells": {
+   "exit": 0,
+   "wall_s": 39.16,
+   "peak_kb": 2495008
+  },
+  "LongRun": {
+   "exit": 0,
+   "wall_s": 21.75,
+   "peak_kb": 2609648
   }
  },
- "wall_s": 157.9,
- "peak_kb": 2630044,
+ "wall_s": 276.8,
+ "peak_kb": 2629512,
  "axioms": {
   "update_fst": [
    "Classical.choice",
@@ -85,6 +103,26 @@
    "propext"
   ],
   "no_cfl_limit_for_a_run": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rowStep_two": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "fast_step": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "long_run_ends": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "no_cfl_limit_on_a_row": [
    "Classical.choice",
    "Quot.sound",
    "propext"

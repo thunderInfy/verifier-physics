@@ -30,11 +30,12 @@ RECORD = HERE / "check.json"
 PROBLEM = HERE.parent / "derived-cfl/fixtures/problem.json"
 READER = ROOT / "research/milestone-burgers/SpecReader.lean"
 HEADER = "import Mathlib.Data.Real.Sqrt\n"  # the reader has no import line of its own
-OWN = ("RunStatement", "Recurrence", "Faces", "Run")
+OWN = ("RunStatement", "Recurrence", "Faces", "Run", "LongStatement", "LeftCells", "LongRun")
 SOURCES = {"SpecReader": READER, "Statement": ROE / "Statement.lean", "RoeProblem": ROE / "RoeProblem.lean",
            "Loss": HERE.parent / "roe-limit-lean/Loss.lean", **{m: HERE / f"{m}.lean" for m in OWN}}
 PINS = ("lean-toolchain", "lake-manifest.json")
-THEOREMS = ("update_fst", "gridStep_state", "region_step", "recurrence_ends", "run_ends", "no_cfl_limit_for_a_run")
+THEOREMS = ("update_fst", "gridStep_state", "region_step", "recurrence_ends", "run_ends", "no_cfl_limit_for_a_run",
+            "rowStep_two", "fast_step", "long_run_ends", "no_cfl_limit_on_a_row")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 FORBIDDEN = re.compile(r"\b(sorry|admit|native_decide|ofReduceBool|trustCompiler|unsafe|implemented_by|extern"
                        r"|skipKernelTC)\b|^\s*axiom\b", re.M)
@@ -136,7 +137,7 @@ def main() -> int:
                 return 1
             runs[module] = {k: run[k] for k in ("exit", "wall_s", "peak_kb")}
         asks = "".join(f"#check @{t}\n#print axioms {t}\n" for t in THEOREMS)
-        shown = lean(folder, "Shown", f"import Run\nopen OneStep Problem\n{asks}", env, False)
+        shown = lean(folder, "Shown", f"import Run\nimport LongRun\nopen OneStep Problem\n{asks}", env, False)
         print(shown["output"])
         found = dict(re.findall(r"'OneStep\.(?:Problem\.)?(\w+)' depends on axioms: \[(.*?)\]", shown["output"], re.S))
         axioms = {t: sorted(re.split(r",\s*", ax)) for t, ax in found.items()}

@@ -12,6 +12,7 @@ DIR = ROOT / "research/next-paper/roe-run-lean"
 RECORD = json.loads((DIR / "check.json").read_text())
 RESULTS = (DIR / "RESULTS.md").read_text()
 FINAL = "no_cfl_limit_for_a_run"
+LONG = "no_cfl_limit_on_a_row"
 
 
 def ask(expression: str):
@@ -74,7 +75,8 @@ def test_the_results_file_quotes_the_sources():
         assert f"\n{text}\n" in source or f"\n{text} := by\n" in source, text
     names = [re.match(r"(?:theorem|noncomputable def|def|abbrev) (\w+)", q)[1] for q in quoted]
     assert {"Grid", "update", "gridStep", "run", "gridSpeed", "PositiveGrid", "DefinedGrid", "PairGrid", "run_ends",
-            FINAL} <= set(names)
+            FINAL, "Row", "leftOf", "rightOf", "rowStep", "rowRun", "PositiveRow", "DefinedRow", "PairRow", "rowStart",
+            "long_run_ends", LONG} <= set(names)
     assert f"{RECORD['wall_s']} s in all, peak {RECORD['peak_kb'] / 1024 ** 2:.2f} GiB" in RESULTS
 
 
@@ -89,6 +91,19 @@ def test_the_final_theorem_states_the_run_without_a_hypothesis():
     assert "W = ((1 / 4, -7 / 10), (1, 1 / 10)) ∧" in start
     for part in ("∃ (n : ℕ) (lam : ℕ → ℝ),", "∀ k ≤ n, 0 < lam k ∧", "lam k * p.gridSpeed 1 (p.run 1 lam W k) ≤ C ∧",
                  "p.DefinedGrid 1 (p.run 1 lam W k)) ∧", "(p.run 1 lam W (n + 1)).1.1 < 0"):
+        assert part in claim
+
+
+def test_the_theorem_on_longer_rows_has_no_hypothesis_and_one_start():
+    text = (DIR / "LongRun.lean").read_text()
+    text = re.sub(r"^namespace (\w+)\nvariable .*?^end \1\n", "", text, flags=re.M | re.S)
+    assert not re.search(r"^(variable|include|axiom|section)\b", text, re.M)
+    statement = re.search(rf"^theorem {LONG} : (.*?) := by\n", text, re.M | re.S)[1]
+    start, claim = statement.split("∀ C : ℝ, 0 < C → ")
+    assert start.startswith("∃ p : Problem, readProblem bytes = some p ∧ ∀ a b : ℕ,\n")
+    assert "p.PairRow 1 (a + b + 2) (rowStart a) ∧" in start
+    for part in ("∃ (n : ℕ) (lam : ℕ → ℝ),", "∀ k ≤ n, 0 < lam k ∧", "∀ i < a + b + 2, lam k * p.speedAt 1 (",
+                 "(rowStart a) (n + 1) a).1 < 0"):
         assert part in claim
 
 

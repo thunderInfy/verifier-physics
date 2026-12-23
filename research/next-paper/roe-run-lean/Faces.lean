@@ -74,20 +74,22 @@ theorem flux_upwind {g hL mL hR mR : ℝ} (hg : 0 < g) (h1 : 0 < hL) (h2 : 0 < h
 /-- The states of our run: cell 1 has depth `x` and momentum `-m`, cell 2 has depth 1 and momentum `1 / 10`. -/
 noncomputable def state (x m : ℝ) : Grid := ((x, -m), (1, 1 / 10))
 
+/-- Both Roe speeds at the middle face are at most 0 in the region. -/
+theorem middle_face {x m : ℝ} (h : Region x m) : uRoe x (-m) 1 (1 / 10) + cRoe 1 x 1 ≤ 0 := by
+  obtain ⟨hs, -, es⟩ := h.root
+  have ec : cRoe 1 x 1 = bRoe √x := by rw [cRoe, bRoe, es, one_mul, add_comm]
+  have eu : uRoe x (-m) 1 (1 / 10) + bRoe √x = (P √x - m) / (√x * (1 + √x)) := by
+    rw [uRoe, P, Real.sqrt_one]
+    field_simp
+    ring
+  rw [ec, eu]
+  exact div_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 h.2.2) (by positivity)
+
 /-- **One step of the scheme, all three faces**, while `P(x) ≤ m`: cell 2 does not change. -/
 theorem gridStep_state {x m : ℝ} (h : Region x m) (lam : ℝ) : p.gridStep 1 lam (state x m) =
     state (x - lam * (m + 1 / 10)) (m - lam * (m ^ 2 / x + x ^ 2 / 2 - 51 / 100)) := by
-  obtain ⟨hs, -, es⟩ := h.root
-  have speeds : uRoe x (-m) 1 (1 / 10) + cRoe 1 x 1 ≤ 0 := by
-    have ec : cRoe 1 x 1 = bRoe √x := by rw [cRoe, bRoe, es, one_mul, add_comm]
-    have eu : uRoe x (-m) 1 (1 / 10) + bRoe √x = (P √x - m) / (√x * (1 + √x)) := by
-      rw [uRoe, P, Real.sqrt_one]
-      field_simp
-      ring
-    rw [ec, eu]
-    exact div_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 h.2.2) (by positivity)
   obtain ⟨a1, a2⟩ := flux_self 1 x (-m)
-  obtain ⟨b1, b2⟩ := flux_upwind one_pos h.1 one_pos speeds
+  obtain ⟨b1, b2⟩ := flux_upwind one_pos h.1 one_pos (middle_face h)
   obtain ⟨c1, c2⟩ := flux_self 1 1 (1 / 10)
   simp only [Problem.gridStep, Problem.update, state, a1, a2, b1, b2, c1, c2, Prod.mk.injEq]
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> ring
