@@ -260,40 +260,40 @@ def read (row : Option String) (bytes : Bytes) : Except Reason Written :=
 
 open NumSpec (Flux Triple)
 
-/-- The value of a formula without a variable. -/
+/-- The value of a formula without a variable. None if it divides by zero, so that no caller can drop such a formula. -/
 def constant : Expr → Option ℚ
   | .num n => some n
   | .add a b => do some ((← constant a) + (← constant b))
   | .sub a b => do some ((← constant a) - (← constant b))
   | .mul a b => do some ((← constant a) * (← constant b))
-  | .divNum a n => do some ((← constant a) / n)
+  | .divNum a n => if n = 0 then none else do some ((← constant a) / n)
   | _ => none
 
 /-- The solver has no rule for a numeral, so `0` is `L - L`, `0 - b` is `(-1) b`, and a constant factor is a scale. -/
-def toFlux : Expr → Except Reason Flux
+def direct : Expr → Except Reason Flux
   | .var 0 => .ok .L
   | .var 1 => .ok .R
   | .var _ => .error (.unknownName [])
   | .num n => .ok (if n = 0 then .sub .L .L else .lit n)
-  | .add a b => match toFlux a, toFlux b with
+  | .add a b => match direct a, direct b with
     | .ok f, .ok g => .ok (.add f g)
     | .error e, _ => .error e
     | _, .error e => .error e
-  | .sub a b => match toFlux a, toFlux b with
+  | .sub a b => match direct a, direct b with
     | .ok f, .ok g => .ok (if a = .num 0 then .scale (-1) g else .sub f g)
     | .error e, _ => .error e
     | _, .error e => .error e
-  | .mul a b => match toFlux a, toFlux b with
+  | .mul a b => match direct a, direct b with
     | .ok f, .ok g => .ok (match constant a, constant b with
       | some q, _ => .scale q g
       | none, some q => .scale q f
       | none, none => .mul f g)
     | .error e, _ => .error e
     | _, .error e => .error e
-  | .divNum a n => match toFlux a with
+  | .divNum a n => match direct a with
     | .ok f => if n = 0 then .error .divisionByZero else .ok (.scale (1 / (n : ℚ)) f)
     | .error e => .error e
-  | .pow a n => match toFlux a with
+  | .pow a n => match direct a with
     | .ok f => match n with
       | 0 => .ok (.lit 1)
       | 1 => .ok f
@@ -302,7 +302,7 @@ def toFlux : Expr → Except Reason Flux
       | 4 => .ok (.square (.square f))
       | n => .error (.power n)
     | .error e => .error e
-  | .sqrt (.pow a 2) => match toFlux a with
+  | .sqrt (.pow a 2) => match direct a with
     | .ok f => .ok (.abs f)
     | .error e => .error e
   | .sqrt _ => .error .bareSqrt
@@ -315,13 +315,109 @@ theorem constant_meaning (env : ℕ → ℝ) {e : Expr} {q : ℚ} (h : constant 
     obtain ⟨x, hx, y, hy, rfl⟩ := h
     simp [Expr.meaning, ha hx, hb hy]
   | divNum a n ha =>
-    simp only [constant, Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at h
+    simp only [constant] at h
+    split at h
+    · cases h
+    simp only [Option.bind_eq_bind, Option.bind_eq_some_iff, Option.some.injEq] at h
     obtain ⟨x, hx, rfl⟩ := h
     simp [Expr.meaning, ha hx]
   | var | pow | sqrt => simp [constant] at h
 
-/-- The solver's tree and the formula have the same real value at every pair of states. -/
-theorem toFlux_meaning {e : Expr} {f : Flux} (h : toFlux e = .ok f) (uL uR : ℝ) :
+/-! ### The maximum of two squares
+
+The solver takes `max` and `|·|` of expressions linear in the states only, and `max a b` is written with `|a - b|`. For
+two squares with the same scale, `|k p^2 - k q^2| = |k| |p - q| |p + q|`, and the right side is of the form the solver
+takes. This one identity serves `max`, `min` and `abs`, for every real `p`, `q` and every rational `k`. -/
+
+/-- `(k, p)` if the formula is written as `k p^2`. -/
+def scaledSquare : Expr → Option (ℚ × Expr)
+  | .pow p 2 => some (1, p)
+  | .sub (.num 0) a => (scaledSquare a).map fun s => (-s.1, s.2)
+  | .mul a b => match constant a, constant b with
+    | some c, _ => (scaledSquare b).map fun s => (c * s.1, s.2)
+    | none, some c => (scaledSquare a).map fun s => (c * s.1, s.2)
+    | none, none => none
+  | .divNum a n => if n = 0 then none else (scaledSquare a).map fun s => (s.1 / n, s.2)
+  | _ => none
+
+/-- `|k| |p - q| |p + q|` -/
+def absDiffSquares (k : ℚ) (p q : Expr) : Expr :=
+  .divNum (.mul (.num k.num.natAbs) (.mul (absE (.sub p q)) (absE (.add p q)))) k.den
+
+/-- `√x`, with `√((k p^2 - k q^2)^2)` written as `|k| |p - q| |p + q|`. Unequal scales are left as they are. -/
+def sqrtE (x : Expr) : Expr :=
+  match x with
+  | .pow (.sub a b) 2 => match scaledSquare a, scaledSquare b with
+    | some (k, p), some (l, q) => if k = l then absDiffSquares k p q else .sqrt x
+    | _, _ => .sqrt x
+  | _ => .sqrt x
+
+/-- `sqrtE` at every square root of the formula. -/
+def factorSquares : Expr → Expr
+  | .var i => .var i
+  | .num n => .num n
+  | .add a b => .add (factorSquares a) (factorSquares b)
+  | .sub a b => .sub (factorSquares a) (factorSquares b)
+  | .mul a b => .mul (factorSquares a) (factorSquares b)
+  | .divNum a n => .divNum (factorSquares a) n
+  | .pow a n => .pow (factorSquares a) n
+  | .sqrt a => sqrtE (factorSquares a)
+
+theorem scaledSquare_meaning (env : ℕ → ℝ) {e p : Expr} {k : ℚ} (h : scaledSquare e = some (k, p)) :
+    e.meaning env = k * p.meaning env ^ 2 := by
+  fun_induction scaledSquare e generalizing k p with
+  | case1 => cases h; simp [Expr.meaning]
+  | case2 a ih =>
+    obtain ⟨⟨c, r⟩, hs, he⟩ := Option.map_eq_some_iff.mp h
+    cases he
+    simp [Expr.meaning, ih hs]
+  | case3 a b c hc ih =>
+    obtain ⟨⟨d, r⟩, hs, he⟩ := Option.map_eq_some_iff.mp h
+    cases he
+    simp only [Expr.meaning, ih hs, constant_meaning env hc]
+    push_cast; ring
+  | case4 a b c hc _ ih =>
+    obtain ⟨⟨d, r⟩, hs, he⟩ := Option.map_eq_some_iff.mp h
+    cases he
+    simp only [Expr.meaning, ih hs, constant_meaning env hc]
+    push_cast; ring
+  | case7 a n _ ih =>
+    obtain ⟨⟨d, r⟩, hs, he⟩ := Option.map_eq_some_iff.mp h
+    cases he
+    simp only [Expr.meaning, ih hs]
+    push_cast; ring
+  | _ => cases h
+
+/-- The rule: no condition on the signs of `k`, `p` and `q`. -/
+theorem absDiffSquares_meaning (env : ℕ → ℝ) (k : ℚ) (p q : Expr) :
+    (absDiffSquares k p q).meaning env = |k * p.meaning env ^ 2 - k * q.meaning env ^ 2| := by
+  have hk : ((k.num.natAbs : ℕ) : ℝ) / (k.den : ℝ) = |(k : ℝ)| := by
+    rw [Rat.cast_def k, abs_div, Nat.abs_cast, Nat.cast_natAbs, Int.cast_abs]
+  rw [show (k : ℝ) * p.meaning env ^ 2 - k * q.meaning env ^ 2 =
+    k * ((p.meaning env - q.meaning env) * (p.meaning env + q.meaning env)) by ring, abs_mul, abs_mul, ← hk]
+  simp only [absDiffSquares, Expr.meaning, absE_meaning]
+  ring
+
+theorem sqrtE_meaning (env : ℕ → ℝ) (x : Expr) : (sqrtE x).meaning env = (Expr.sqrt x).meaning env := by
+  unfold sqrtE
+  split
+  · split
+    · split
+      · rename_i hp hq he
+        subst he
+        rw [absDiffSquares_meaning, ← scaledSquare_meaning env hp, ← scaledSquare_meaning env hq]
+        simp only [Expr.meaning, Real.sqrt_sq_eq_abs]
+      · rfl
+    · rfl
+  · rfl
+
+theorem factorSquares_meaning (env : ℕ → ℝ) (e : Expr) : (factorSquares e).meaning env = e.meaning env := by
+  induction e <;> simp_all only [factorSquares, sqrtE_meaning, Expr.meaning]
+
+/-- The solver's tree for a formula. -/
+def toFlux (e : Expr) : Except Reason Flux := direct (factorSquares e)
+
+theorem direct_meaning {e : Expr} {f : Flux} (h : direct e = .ok f) (uL uR : ℝ) :
     NumSpec.eval uL uR f = e.flux uL uR := by
   unfold Expr.flux
   induction e generalizing f with
@@ -330,30 +426,30 @@ theorem toFlux_meaning {e : Expr} {f : Flux} (h : toFlux e = .ok f) (uL uR : ℝ
     | 0, h => cases h; simp [NumSpec.eval, Expr.meaning]
     | 1, h => cases h; simp [NumSpec.eval, Expr.meaning]
   | num n =>
-    simp only [toFlux, Except.ok.injEq] at h
+    simp only [direct, Except.ok.injEq] at h
     subst h
     split
     · simp [NumSpec.eval, Expr.meaning, *]
     · simp [NumSpec.eval, Expr.meaning]
   | add a b ha hb =>
-    simp only [toFlux] at h
+    simp only [direct] at h
     split at h <;> cases h
     simp only [NumSpec.eval, Expr.meaning, ha ‹_›, hb ‹_›]
   | sub a b ha hb =>
-    simp only [toFlux] at h
+    simp only [direct] at h
     split at h <;> cases h
     split
     · simp [NumSpec.eval, Expr.meaning, hb ‹_›, *]
     · simp only [NumSpec.eval, Expr.meaning, ha ‹_›, hb ‹_›]
   | mul a b ha hb =>
-    simp only [toFlux] at h
+    simp only [direct] at h
     split at h <;> cases h
     split
     · simp only [NumSpec.eval, Expr.meaning, hb ‹_›, constant_meaning _ ‹_›]
     · simp only [NumSpec.eval, Expr.meaning, ha ‹_›, constant_meaning _ ‹constant b = _›, mul_comm]
     · simp only [NumSpec.eval, Expr.meaning, ha ‹_›, hb ‹_›]
   | divNum a n ha =>
-    simp only [toFlux] at h
+    simp only [direct] at h
     split at h
     · split at h <;> cases h
       simp only [NumSpec.eval, Expr.meaning, ha ‹_›]
@@ -361,20 +457,25 @@ theorem toFlux_meaning {e : Expr} {f : Flux} (h : toFlux e = .ok f) (uL uR : ℝ
       ring
     · cases h
   | pow a n ha =>
-    simp only [toFlux] at h
+    simp only [direct] at h
     split at h
     · split at h <;> cases h <;> simp only [NumSpec.eval, Expr.meaning, ha ‹_›] <;> push_cast <;> ring
     · cases h
   | sqrt x hx =>
-    unfold toFlux at h
+    unfold direct at h
     split at h <;> try contradiction
     rename_i a he
     cases he
     split at h <;> cases h
     rename_i g hg
     have sq : (NumSpec.eval uL uR g) ^ 2 = (a.meaning fun i => if i = 0 then uL else uR) ^ 2 :=
-      hx (f := .square g) (by simp only [toFlux, hg])
+      hx (f := .square g) (by simp only [direct, hg])
     simp only [NumSpec.eval, Expr.meaning, ← sq, Real.sqrt_sq_eq_abs]
+
+/-- The solver's tree and the formula have the same real value at every pair of states. -/
+theorem toFlux_meaning {e : Expr} {f : Flux} (h : toFlux e = .ok f) (uL uR : ℝ) :
+    NumSpec.eval uL uR f = e.flux uL uR :=
+  (direct_meaning h uL uR).trans (factorSquares_meaning _ e)
 
 /-! ## The program -/
 
