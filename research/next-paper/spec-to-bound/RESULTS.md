@@ -79,8 +79,9 @@ At `c = 0` the condition `lam |u| <= 0` leaves only the zero state, so a step is
 
 - **not readable**: not JSON, a missing or repeated key, no such row, a formula that does not parse.
 - **outside the fragment**, by name: an unknown key (so `update` beside the flux), a name other than `uL` and `uR`
-  (`lam`, `delta`, `uLL`), an unknown function (`minmod`), a decimal number, division by zero, division by anything that
-  is not a numeral, a `sqrt` that is not `sqrt(x^2)`, a power above 4, a PDE flux we cannot compare with `u^2/2`.
+  (`lam`, `delta`, `uLL`), an unknown function (`minmod`), a number with an exponent (`1e-3`), division by zero, division
+  by anything that is not a constant the reader can evaluate, a `sqrt` that is not `sqrt(x^2)`, a power above 4, a PDE
+  flux we cannot compare with `u^2/2`.
 - **PDE flux is not u^2/2** and **inconsistent**: both are proofs.
 - **unsupported**: the file was read, and the solver does not decide this form.
 
@@ -88,6 +89,26 @@ The refusals carry no theorem. They say only that no bound is given.
 
 `max`, `min`, `abs` and a leading minus were small, so they are included: they are rewritten to the `sqrt(x^2)` form,
 and `maxE_meaning`, `minE_meaning`, `absE_meaning` and `negE_meaning` prove that the rewriting has the intended value.
+
+### Decimals and constant divisors
+
+A decimal `digits.digits`, `digits.` or `.digits` is one token of the second parser, read from the bytes, so `0.05` is
+5/100 and not 5/10. The tokenizer of `SpecReader.lean` drops the zeros after the point, so we do not use it there.
+`Expr` has no rational literal: a decimal is `.divNum (.num m) (10^k)`.
+
+A divisor is read when `constant` gives it a value that is not 0. `constant` knows numbers, `+`, `-`, `*`, `/` and
+powers up to 32. Precedence is Python's: `a/2^2` is `a/(2^2)`, and `a/2*b` is `(a/2)*b`.
+
+```lean
+theorem decimal_meaning (env : ℕ → ℝ) (whole part : Bytes) :
+    (decE (numeral (whole ++ part)) part.length).meaning env = numeral whole + (numeral part : ℝ) / 10 ^ part.length
+theorem divE_meaning (env : ℕ → ℝ) (a : Expr) (q : ℚ) : (divE a q).meaning env = a.meaning env / q
+theorem divE_constant (env : ℕ → ℝ) (a : Expr) {d : Expr} {q : ℚ} (h : constant d = some q) :
+    (divE a q).meaning env = a.meaning env / d.meaning env
+```
+
+An exponent stays a plain numeral: `x^0.5` and `x^2.0` are refused as syntax. A divisor with `sqrt`, `abs`, `max` or
+`min` is refused even if it has no state, and so is one with a power above 32. Both get the reason "division by a formula".
 
 ### The maximum of two squares
 
@@ -129,6 +150,11 @@ taken of `p - q` and `p + q` only, and the solver can do that when they are line
 | `lam` in the flux | Engquist-Osher | outside: unknown name `lam` |
 | division by a state | Engquist-Osher | outside: division by a formula |
 | division by zero | Engquist-Osher | outside: division by zero |
+| `0.25*(uL^2 + uR^2)` for `(uL^2 + uR^2)/4` | Rusanov (1/3) | certified 1/3 |
+| `/(2^2)` for `/4` | Rusanov | certified 1/3 |
+| `0.249*(uL^2 + uR^2)` for `(uL^2 + uR^2)/4` | Rusanov | inconsistent |
+| `2.5e-1*(uL^2 + uR^2)` for `(uL^2 + uR^2)/4` | Rusanov | outside: number with an exponent |
+| `/(1-1)` for `/4` | Rusanov | outside: division by zero |
 | a missing colon | Engquist-Osher | not readable |
 
 ### Coverage of the development set, before and after
@@ -146,7 +172,7 @@ handled**. Each answer in the first two groups is a theorem about the files' byt
 | Godunov, max form | unsupported | unsupported | **certified 1** |
 | Godunov, min form (broken twin) | unsupported | unsupported | **inconsistent** |
 | Lax-Friedrichs, `/(2*lam)` | not rewritten | outside: name `lam` | the same |
-| Lax-Friedrichs times 1.01 (broken twin) | not rewritten | outside: decimal number | the same |
+| Lax-Friedrichs times 1.01 (broken twin) | not rewritten | outside: decimal number | the same; since decimals are read, outside: name `lam` |
 | Roe with Harten's fix, `/(2*delta)` | not rewritten | outside: name `delta` | the same |
 | HLL middle state (broken twin) | not rewritten | outside: division by a formula | the same |
 | HLL with one wave (broken twin) | not rewritten | outside: division by a formula | the same |
@@ -176,7 +202,7 @@ We knew these strings when we wrote the rule. They are development inputs, not a
 
 ### Decimals and constant divisors: what we expected, and what came out
 
-Written before the code was changed. The formula parser is about to read decimals (`0.05`, `.5`, `2.`) exactly, and
+Written before the code was changed, but for the last column and the last paragraph. The formula parser is about to read decimals (`0.05`, `.5`, `2.`) exactly, and
 division by any formula without a state that it can evaluate (`/(2*2)`, `/2^2`, `/0.5`, `/(1-3)`). We looked at the 42
 strings recorded in `runs.json` (the 17 of the development set and the 25 others):
 
@@ -186,10 +212,13 @@ strings recorded in `runs.json` (the 17 of the development set and the 25 others
 
 | string | files and rows | before | expected | found |
 |---|---|---|---|---|
-| `1.01*(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)` | 4 | outside: decimal number | outside: name `lam` | (not run yet) |
-| the other 41 | 119 | see `runs.json` | the same | (not run yet) |
+| `1.01*(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)` | 4 | outside: decimal number | outside: name `lam` | outside: name `lam` |
+| the other 41 | 119 | see `runs.json` | the same | the same |
 
 So we expect no new certified bound. The change is for fluxes that others write.
+
+Found: what we expected, in all 123 files and rows. Coverage before and after is the same: 5 certified, 1 inconsistent
+and 11 not handled in the development set, and 12 certified of the 25 others.
 
 ### Other strings in the repo
 
@@ -210,19 +239,20 @@ Three runs each, one process at a time, on this 4-CPU VM, which other jobs share
 
 | file | answer | Lean process (s) | whole command (s) |
 |---|---|---|---|
-| (import only) | | 2.85, 2.77, 2.85 | |
-| Engquist-Osher | 1 | 3.84, 3.86, 3.90 | 9.81, 8.94, 8.94 |
-| Rusanov | 1/3 | 4.10, 4.11, 4.13 | 9.95, 10.12, 9.77 |
-| Godunov, square form | 1 | 4.07, 4.12, 4.20 | |
-| Roe without entropy fix | 0 | 3.82, 3.81, 3.84 | |
-| Godunov, max form | 1 | 4.28, 4.33, 4.28 | |
+| (import only) | | 3.45, 3.11, 4.19 | |
+| Engquist-Osher | 1 | 5.35, 5.16, 5.85 | 13.06, 13.95, 13.79 |
+| Rusanov | 1/3 | 5.01, 5.22, 4.78 | 16.78, 11.01, 12.68 |
+| Godunov, square form | 1 | 6.61, 6.22, 5.75 | |
+| Roe without entropy fix | 0 | 5.63, 4.49, 4.67 | |
+| Godunov, max form | 1 | 6.98, 5.67, 5.27 | |
 
-These runs replace earlier ones, in which single runs took up to 14.7 s. The machine was busier then; we did not time the
-old and the new version side by side. In the old runs the max form was refused, so its time cannot be compared.
+The runs before decimals were read took 3.8 to 4.3 s per file in Lean and 8.9 to 10.1 s for the command. The machine was
+busy this time (load about 4 on 4 CPUs), and the import alone was slower too. We did not time the two versions side
+by side, so we cannot say how much of the difference comes from the new parser.
 
 The old route took 84 to 247 s per file. Inside the Lean time: the whole process, with start, imports, reading the bytes,
 solving, the kernel's check and the axiom report. The command adds Python and the exact Python checks. Outside: compiling the modules once
-(26.6 s and 29.0 s at the same time, then 6.9 s), and building Mathlib.
+(57.5 s and 65.0 s at the same time, then 18.0 s), and building Mathlib.
 
 ### Proven, tested, not covered
 
@@ -230,15 +260,18 @@ solving, the kernel's check and the axiom report. The command adds Python and th
 - for each file with a certified radius, that it is the sharp one in the sense of `SharpRadius` for the flux the reader
   finds in those bytes, that the flux is consistent, and that the PDE flux read is `u^2/2`;
 - the answers "PDE flux is not u^2/2" and "inconsistent";
-- that `toFlux`, with the rule for two squares in it, keeps the real value of a formula at every pair of states.
+- that `toFlux`, with the rule for two squares in it, keeps the real value of a formula at every pair of states;
+- that the `Expr` built for a decimal has the value of its digits, and the one built for a constant divisor has the value
+  of the quotient (`decimal_meaning`, `divE_constant`). That the tokenizer cuts the bytes into the right digits is a
+  definition, and is tested only.
 
 **Tested**: the controls and changed files above, the 42 strings, the agreement with exact Python on 21 claims, and our
-formula parser against Python's on 963 texts (next section).
+formula parser against Python's on 1,906 texts (next section).
 
 **Trusted, not proved**:
 - the reader's meaning of JSON and formulas. `read` and `Expr.meaning` *define* what the file says. That this is what a
-  person or `physverify` reads there is tested only. This covers our parser for `max`, `min`, `abs` and the leading minus,
-  now compared with Python's;
+  person or `physverify` reads there is tested only. This covers our parser for `max`, `min`, `abs`, the leading
+  minus, decimals and constant divisors, compared with Python's;
 - that a step is `u - lam (F(u, right) - F(left, u))` and the CFL condition is `lam |u| <= c`: definitions, to be read;
 - the Lean kernel, and the compiled Mathlib we were given;
 - `tools/sharp_bound.py`: it copies the bytes into a Lean file, reads back one line and checks the stamps (sha256 of the
@@ -249,7 +282,8 @@ formula parser against Python's on 963 texts (next section).
 `named_claims`, `params`, `test`, `source`, and in files with rows `format`, `shared`, `identities`, `solver_binding`,
 `licensed_by` and the rows not asked for. They do not enter the theorem. The claims are checked by exact Python.
 
-**Not covered**: fluxes with `lam`, a parameter, limiters or more than two states; decimals; division by a formula; `abs`
+**Not covered**: fluxes with `lam`, a parameter, limiters or more than two states; numbers like `1e-3`; division by
+a formula with a state, a root, `abs`, `max` or `min` in it; `abs`
 or `max` of quadratic expressions, but for two squares with the same scale; any PDE but Burgers; `update` forms;
 boundaries, floating point and time integrators other than one forward Euler step.
 
@@ -260,20 +294,39 @@ boundaries, floating point and time integrators other than one forward Euler ste
 
 | texts | number | same tree | other tree, same values | both refuse | only Python reads | different value | only Lean reads |
 |---|---|---|---|---|---|---|---|
-| written by hand | 163 | 95 | 4 | 28 | 36 | 0 | 0 |
+| written by hand | 163 | 98 | 9 | 28 | 28 | 0 | 0 |
 | generated (seed 2645) | 500 | 230 | 270 | 0 | 0 | 0 | 0 |
-| the first 300 of these, one token damaged | 300 | 26 | 32 | 176 | 66 | 0 | 0 |
+| the first 300 of these, one token damaged | 300 | 26 | 32 | 206 | 36 | 0 | 0 |
+| decimals and constant divisors, by hand | 143 | 6 | 68 | 27 | 42 | 0 | 0 |
+| the same, generated (seed 2648) | 500 | 33 | 295 | 0 | 172 | 0 | 0 |
+| the first 300 of these, one token damaged | 300 | 3 | 28 | 222 | 47 | 0 | 0 |
+
+Before this change the first three rows had 36, 0 and 66 texts that only Python reads.
+
+| why Lean refuses what Python reads | by hand | damaged | numbers, by hand | numbers, generated | numbers, damaged |
+|---|---|---|---|---|---|
+| syntax | 16 | 13 | 9 | 0 | 9 |
+| unknown name | 5 | 14 | 2 | 0 | 8 |
+| unknown function | 4 | 0 | 0 | 0 | 0 |
+| division by a formula | 1 | 9 | 15 | 0 | 5 |
+| division by zero | 1 | 0 | 10 | 172 | 25 |
+| number with an exponent | 1 | 0 | 6 | 0 | 0 |
 
 - **No text is read by both with different values.** This is a test on these texts, not a proof.
 - "Other tree, same values" was looked at for the texts written by hand: a leading minus before a product or a
-  quotient. Python reads `-x*y` as `(-x)*y`, Lean as `0 - x*y`. For the generated and damaged texts of this kind we rely on
+  quotient (Python reads `-x*y` as `(-x)*y`, Lean as `0 - x*y`), a decimal (a literal in Python, a quotient in Lean), and
+  a constant divisor (its formula in Python, its value in Lean). For the generated and damaged texts of this kind we rely on
   the values.
 - Only Python reads: a sign inside a product or doubled (`2*-x`, `--x`, `+x`), `x**2`, a power that is not a plain
-  numeral, `x/2^2`, decimals, `/(2)` and other division by a formula, division by zero, `minmod`, `sin`, `exp`, `log`,
-  `pi`, names with a digit or `_`, and a tab. Our reader refuses these, so they cost an answer and cannot make a wrong one.
-- In 30 of the 66 damaged texts Python takes a stray sign for a **name**: `expr.parse("/")` is a variable called `/`. Lean
-  refuses all 30. In the three specs we tried with such a flux, `python -m physverify.schemes` stopped with a `KeyError`
-  and gave no verdict. We did not change `physverify`.
+  numeral, `x/-2`, numbers like `1e-3`, division by a formula, division by zero, `minmod`, `sin`, `exp`, `log`, `pi`,
+  names with a digit or `_`, and a tab. Our reader refuses these, so they cost an answer and cannot make a wrong one.
+- **Division by zero.** Python's parser reads `x/(1-1)`, and the failure comes only when it is evaluated. For each of the
+  208 texts Lean refuses for this reason, Python's own tree divides by 0 at all 10 states. So 328 of the 500 generated
+  texts with decimals are compared by value, not 500.
+- **A sign is no longer a name in Python.** Before, `expr.parse("/")` was a variable called `/`, and 30 damaged texts were
+  read that way. Now `physverify/expr.py` raises a `ValueError` there, and both parsers refuse the 30. On all 1,906 texts
+  Python fails with no other error than `ValueError`. `tools/sharp_bound.py` and `python -m physverify.schemes` print
+  `MALFORMED:` with the reason for such a file and exit with 3 (`tests/test_formula_errors.py`).
 - A root of a number that is not a square has no exact rational value. There both sides use the same rational stand-in.
 
 ## Part B: the command
@@ -297,8 +350,9 @@ consistency, or on the PDE flux), the command prints `THE TWO ROUTES DISAGREE`, 
 exact Python leaves a claim open and it is above the proven sharp bound, the claim is reported as failing and the exit code is
 1. Other exit codes are those of `python -m physverify.schemes`. `--json` adds the key `sharp_cfl_bound`.
 
-Existing verdicts do not change: `physverify/schemes` was not edited, and `python -m physverify.schemes` does not call
-the new route. Theories against data work as before, and a file that is neither still gives `MALFORMED`, exit 3.
+Existing verdicts do not change, and `python -m physverify.schemes` does not call the new route. For a file with a damaged
+formula that command and ours print `MALFORMED:` and the reason, exit 3. For an input past the checker's size bounds they print
+`NOT CHECKED:`, exit 3. Before, both ended in a traceback. Theories against data work as before, and a file that is neither still gives `MALFORMED`, exit 3.
 
 **Limits.** A file with several rows is refused with exit 2 (`specs/generated` has one file per row; `run` itself takes
 a row). The modules are not compiled by themselves: the command says which line to run. For another PDE the command says

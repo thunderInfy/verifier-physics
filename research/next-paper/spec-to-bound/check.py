@@ -40,6 +40,11 @@ MUTANTS = {
     "lam in the flux": ("engquist-osher", "sqrt(uL^2)", "sqrt(uL^2)*lam", "outside unknown-name lam"),
     "division by a state": ("engquist-osher", "/2)^2/2 + ", "/uL)^2/2 + ", "outside division-by-formula"),
     "division by zero": ("engquist-osher", "/2)^2/2 + ", "/0)^2/2 + ", "outside division-by-zero"),
+    "a decimal, 1/4 as 0.25": ("rusanov", "(uL^2 + uR^2)/4", "0.25*(uL^2 + uR^2)", "certified 1/3"),
+    "a constant divisor, 4 as (2^2)": ("rusanov", "(uL^2 + uR^2)/4", "(uL^2 + uR^2)/(2^2)", "certified 1/3"),
+    "a rounded decimal, 0.249": ("rusanov", "(uL^2 + uR^2)/4", "0.249*(uL^2 + uR^2)", "inconsistent"),
+    "a number with an exponent": ("rusanov", "(uL^2 + uR^2)/4", "2.5e-1*(uL^2 + uR^2)", "outside exponent-notation"),
+    "a constant divisor that is 0": ("rusanov", "(uL^2 + uR^2)/4", "(uL^2 + uR^2)/(1-1)", "outside division-by-zero"),
     "not JSON": ("engquist-osher", '"numerical_flux":', '"numerical_flux"', "not-readable json"),
 }
 

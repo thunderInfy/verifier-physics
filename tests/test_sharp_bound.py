@@ -75,6 +75,8 @@ def test_json(run):
     ("unsupported", "its solver does not support this form of the flux"),
     ("outside bare-sqrt", "sqrt of something that is not written as a square"),
     ("outside extra-key update", "a key the reader does not know: update"),
+    ("outside exponent-notation", "a number with an exponent, like 1e-3"),
+    ("outside division-by-formula", "division by something that is not a constant it can evaluate"),
     ("not-readable syntax", "a formula it cannot parse")])
 def test_a_refusal_is_printed_and_python_never_certifies(run, answer, reason):
     code, unchanged, section = run(EO, answer)
@@ -166,6 +168,8 @@ def test_the_recorded_answers():
     assert m["unchanged"] == "certified 1/1" and m["more viscosity"] == "certified 1/6"
     assert (m["inconsistent flux"], m["PDE flux u^2/3"], m["update beside the flux"], m["bare sqrt"]) == (
         "inconsistent", "pde-not-burgers", "outside extra-key update", "outside bare-sqrt")
+    assert m["a decimal, 1/4 as 0.25"] == m["a constant divisor, 4 as (2^2)"] == "certified 1/3"
+    assert m["a rounded decimal, 0.249"] == "inconsistent"
     # the claimed bounds exact Python verifies are inside Lean's radius, on the strings of the development set
     got = {s["numerical_flux"]: s["answers"] for s in RUNS["coverage"]["strings"]}
     for path, answer in ((EO, "certified 1/1"), (RUSANOV, "certified 1/3"), (MAX_FORM, "certified 1/1"),
@@ -189,6 +193,15 @@ def test_python_reads_the_formulas_as_the_recorded_lean_reader_did():
     assert not [(t, a) for rows in record["answers"].values() for t, a in rows if parsers.compare(t, a).isupper()]
     kinds = parsers.summary(record)
     assert kinds["generated"]["same tree"] + kinds["generated"]["other tree, same values"] == 500
+    refused = {r for k in kinds.values() for r in k["reasons, only Python reads"]}
+    assert refused <= set(tool.REASONS)
+
+
+def test_a_python_failure_is_not_a_refusal(monkeypatch):
+    def fail(text):
+        raise KeyError(text)
+    monkeypatch.setattr(parsers.expr, "parse", fail)
+    assert parsers.compare("x", "refused syntax").isupper()
 
 
 @pytest.mark.parametrize("text, wrong", [
@@ -196,5 +209,7 @@ def test_python_reads_the_formulas_as_the_recorded_lean_reader_did():
     ("max(x,y)", "div 2 sub add var 0 var 1 sqrt pow 2 sub var 0 var 1"), ("sqrt(x)", "sqrt var 1"), ("x*z", "var 0")])
 def test_the_comparison_sees_a_wrong_reading(text, wrong):
     assert parsers.compare(text, "read " + wrong) == "DIFFERENT VALUE"
-    assert parsers.compare("x+*", "read var 0") != "same tree"
+    assert parsers.compare("x+*", "read var 0") == "ONLY LEAN READS"
     assert parsers.compare("(x", "read var 0") == "ONLY LEAN READS"
+    assert parsers.compare("x/(1-3)", "refused division-by-zero").isupper()
+    assert parsers.compare("x/(1-1)", "refused division-by-zero") == "only Python reads"

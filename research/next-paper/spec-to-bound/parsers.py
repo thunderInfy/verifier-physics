@@ -17,7 +17,7 @@ from pathlib import Path
 from physverify import expr
 
 RECORD = Path(__file__).resolve().parent / "parsers.json"
-SEED = 2645
+SEED, SEED_NUMBERS = 2645, 2648
 STATES = [(Fraction(x), Fraction(y)) for x, y in
           [(4, 9), (9, 4), (-3, 2), (3, -2), (-2, -5), (-5, -2), (0, 1), (1, 0), ("9/4", "1/4"), ("-7/3", "5/2")]]
 BY_HAND = """-x^2|a/2*b|a/2/3|a-b-c|a-(b-c)|a-b+c|a-(b+c)|a*b/2/3|a/2*b/3|2*-x|2--x|2+-x|--x|-(-x)|-x*y|-x/2|-x/2*y|-x-y|-x+y
@@ -33,26 +33,52 @@ x+|*x|x y|2x|x2|x 2|1 2|x_1|z|xy|(x|x)|()||x*/2|x* *2|x- y -1|x-|(x)(y)|x=y|x%2|
 00*x|007*x|x/02|x^02|x*y*x|x*y/2*x/3|(x*y)/(2)|x/2-y/3-1/6|(x-(y-(x-(y-1))))""".replace("\n", "|").split("|")
 BY_HAND = [t.replace("a", "x").replace("b", "y").replace("c", "3") if re.fullmatch(r"[abc0-9+*/()-]+", t) else t
            for t in BY_HAND]
+NUMBERS = """0.05|0.5|0.50|.5|2.|2.0|00.5|0.|.0|.05*x|0.333*x|x*.5|x*2.|0.5*x^2|.5*x^2/2.|1.01*(x^2+y^2)/4|1.25-x|-.5|-.5*x|x-.5
+x+2.*y|max(.5,x)|sqrt(.25)|sqrt(x^2)*.5|0.1+0.2|0.1*3-0.3|123.456|0.000001*x|1.2.3|1..2|..5|.|x.5|5.x|x.|0 . 5|0. 5|0 .5|. 5
+2.x|sqrt.5|max.5|abs.5|x.5*y|1e-3|1e3|1E3|2.5e2*x|.5e1|1e|1e+|1e2.5|2.e1|1ex|0.5x|x^0.5|x^2.0|x^2.|x^.5|x^1e0|x^(2.0)|x^(4/2)
+x/(2)|x/(2*2)|x/0.5|x/.5|x/2.|x/(1-3)|x/(3-1)|x/-2|x/(-2)|x/(-.5)|x/((2))|x/(1+1/2)|x/(1/3)|x/(0.1+0.2)|x/(2-0.5)*y
+x/2^2|x/(2^2)|x/2^2*y|x/2*y|(x/2)^2|x/2^0|x/0^0|x/(-2)^2|x/(-2)^3|x/(-2^2)|x/2**2|x/.5^2|x/(1-3)^3|x/2/2^2|x/2^2/2|x/(2/3)^2
+x/2^2^2|x/(2^2)^2|x/2^33|x/2^32|x^2/2^2|-x/(1-3)|2/(1-3)|x-y/(1-3)|x/(1-1)|x/0.0|x/0|x/(0*2)|x/0^2|x/(2-2)^2|x/.0|x/(0/3)
+x/(1/0)|x/(x-y)|x/x|x/y^2|x/(x-x)|x/(0*x)|x/(1+x)|x/(2*y)|2/(x-y)|x/sqrt(4)|x/abs(2)|x/abs(1-3)|x/max(1,2)|x/min(1,2)
+x/sqrt(4)*y|x/(z)|x/lam|x/2 *y|x/ (2*2) |x/( 1 - 3 )|x/(2|x/()|x/(2*)|x/*2|x/(2,3)|(x-y)/(1-3)-(x+y)/0.25|((x+y)/2.)^2/(2^2)
+max(x/(1-3),y/.5)|abs(x/(1-3))|(x^2+y^2)/(2*2)-0.25*(y-x)*(1/.5)|x/(1.5-0.5)|x/(1.5-1.50)|0.5/0.5*x|1/(1-3)/(1-3)""".replace(
+    "\n", "|").split("|")
 
 
-def generated(rng: random.Random, depth: int) -> str:
-    """A formula of both languages, written from the rules (sums of products of powers), not from a tree."""
+def number(rng: random.Random) -> str:
+    """A finite decimal in one of its three forms, or a numeral."""
+    whole, part = rng.choice(["0", "1", "2", "03", "12"]), rng.choice(["5", "25", "05", "0", "125", "001"])
+    return rng.choice([whole, f"{whole}.", f".{part}", f"{whole}.{part}", f"{whole}.{part}"])
+
+
+def constant(rng: random.Random, depth: int = 1) -> str:
+    """A divisor without a state. It can be negative, and it can be 0."""
+    if depth == 0 or rng.random() < 0.4:
+        return number(rng) + rng.choice(["", "", "", "^2", "^3", "^0"])
+    a, b = constant(rng, depth - 1), constant(rng, depth - 1)
+    return f"({rng.choice(['', '', '-'])}{a}{rng.choice('+-*/')}{b})" + rng.choice(["", "", "", "^2", "^3"])
+
+
+def generated(rng: random.Random, depth: int, numbers: bool = False) -> str:
+    """A formula of both languages, written from the rules (sums of products of powers), not from a tree. With
+    `numbers`, its numbers can be decimals and its divisors any constant."""
     def atom() -> str:
         kind = rng.choice(["name"] * 4 + ["numeral"] * 2 + (["group"] * 2 + ["max", "min", "abs", "sqrt"]) * (depth > 0))
         if kind == "name":
             return rng.choice("xy")
         if kind == "numeral":
-            return str(rng.randrange(5))
-        inner = generated(rng, depth - 1)
+            return number(rng) if numbers else str(rng.randrange(5))
+        inner = generated(rng, depth - 1, numbers)
         if kind in ("max", "min"):
-            return f"{kind}({inner},{space()}{generated(rng, depth - 1)})"
+            return f"{kind}({inner},{space()}{generated(rng, depth - 1, numbers)})"
         return {"group": f"({inner})", "abs": f"abs({inner})", "sqrt": f"sqrt(({inner})^2)"}[kind]
 
     def product() -> str:
         text = atom() + rng.choice(["", "", "", "^2", "^1", "^3"])
         for _ in range(rng.choice([0, 0, 1, 1, 2, 3])):
             text += space() + (rng.choice(["*", "*", "/"]))
-            text += space() + (str(rng.randrange(1, 5)) if text.rstrip()[-1] == "/" else atom() + rng.choice(["", "", "^2"]))
+            divisor = (lambda: constant(rng)) if numbers else (lambda: str(rng.randrange(1, 5)))
+            text += space() + (divisor() if text.rstrip()[-1] == "/" else atom() + rng.choice(["", "", "^2"]))
         return text
 
     def space() -> str:
@@ -75,7 +101,11 @@ def damaged(rng: random.Random, text: str) -> str:
 def texts() -> dict[str, list[str]]:
     rng = random.Random(SEED)
     good = [generated(rng, rng.choice([0, 1, 1, 2])) for _ in range(500)]
-    return {"by hand": BY_HAND, "generated": good, "damaged": [damaged(rng, t) for t in good[:300]]}
+    old = {"by hand": BY_HAND, "generated": good, "damaged": [damaged(rng, t) for t in good[:300]]}
+    rng = random.Random(SEED_NUMBERS)
+    good = [generated(rng, rng.choice([0, 1, 1, 2]), numbers=True) for _ in range(500)]
+    return old | {"numbers by hand": NUMBERS, "numbers generated": good,
+                  "numbers damaged": [damaged(rng, t) for t in good[:300]]}
 
 
 # Lean prints a tree in prefix form: "sub num 0 var 1" is 0 - y.
@@ -97,9 +127,11 @@ def answer (text : Bytes) : String := match formula ["x", "y"] text with
 
 
 def question(rows: list[str]) -> str:
-    """The bytes of each text as one number, so that no quoting is involved."""
-    cells = ",\n".join(f"  ({len(t.encode())}, 0x0{t.encode().hex()})" for t in rows)
-    return QUESTION + f"""def rows : List (Nat × Nat) := [\n{cells}]
+    """The bytes of each text as one number, so that no quoting is involved. Lists of 400, for Lean's recursion limit."""
+    parts = [rows[i:i + 400] for i in range(0, len(rows), 400)]
+    cells = [",\n".join(f"  ({len(t.encode())}, 0x0{t.encode().hex()})" for t in part) for part in parts]
+    return QUESTION + "".join(f"def rows{i} : List (Nat × Nat) := [\n{c}]\n" for i, c in enumerate(cells)) + f"""\
+def rows : List (Nat × Nat) := {" ++ ".join(f"rows{i}" for i in range(len(parts)))}
 #eval show IO Unit from do
   for ((k, n), i) in rows.zipIdx do
     IO.println s!"TREE {{i}} {{answer (unpack k n [])}}"
@@ -178,18 +210,29 @@ def python_value(e: expr.E, state: tuple) -> Fraction:
             "div": lambda: v[0] / v[1], "sqrt": lambda: root(v[0])}[e.kind]()
 
 
+def divides_by_zero(e: expr.E) -> bool:
+    """Does Python's tree divide by 0 at every state? A root is taken as in `root`."""
+    def by_zero(state: tuple) -> bool:
+        try:
+            python_value(e, state)
+        except ZeroDivisionError:
+            return True
+        return False
+    return all(map(by_zero, STATES))
+
+
 def compare(text: str, answer: str) -> str:
     """What the two readers do with one text."""
     try:
         e = expr.parse(text)
-    except (ValueError, ZeroDivisionError):
+    except ValueError:
         e = None
+    except Exception:
+        return "PYTHON FAILS WITH ANOTHER ERROR"
     if answer.startswith("refused "):
-        if e is None:
-            return "both refuse"
-        # expr.parse takes any token as a name where a name can stand: "/" alone is a variable called "/"
-        named = all(re.fullmatch(r"[A-Za-z_]\w*", n) for n in expr.variables(e))
-        return "only Python reads" if named else "only Python reads, a sign taken as a name"
+        if e is not None and answer == "refused division-by-zero" and not divides_by_zero(e):
+            return "LEAN SEES A ZERO DIVISOR THAT IS NOT THERE"
+        return "both refuse" if e is None else "only Python reads"
     if e is None:
         return "ONLY LEAN READS"
     ours = lean_tree(answer.removeprefix("read "))
