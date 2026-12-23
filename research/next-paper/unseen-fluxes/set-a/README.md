@@ -4,6 +4,12 @@ The preregistered run (`benchmark/prereg/20261223T171921Z-burgers-unseen-fluxes.
 judge, generator and third reader are those of the frozen commit 92f44e8b02090fe0551cce28d4ca24882ab9cc3a: `git diff` from it
 to the commit we ran on is empty for them.
 
+**What set A shows, and what it does not.** The tool answered 17 of 50 strings. These 17 are 7 distinct functions, the same 7
+for both authors. The third reader takes 19 of the 50 strings, and 16 of these 19 are equal, as functions, to a string we used
+in development (tested at 55 states). Of the 7 answered functions, 6 were in development; the seventh is Tadmor's
+entropy-conservative flux with local Lax-Friedrichs dissipation. So set A shows that the tool reads other people's spelling of
+textbook fluxes. It says little about new functions. Set B (`../run-1/`) has new functions, but we wrote its generator.
+
 `A.json` holds the 25 entries of `author-claude.json`, then the 25 of `author-codex.json`, each with the added key `author`.
 All 200 strings (name, source, flux, note) are equal to the originals. It was committed before the judge ran.
 
