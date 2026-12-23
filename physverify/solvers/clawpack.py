@@ -59,6 +59,7 @@ from __future__ import annotations
 import argparse
 import ast
 import builtins
+import decimal
 import functools
 import hashlib
 import json
@@ -1422,10 +1423,10 @@ def _bc_name(config, side):
     return {n: k for k, n in bc.items()}.get(num) if st == "ok" else None
 
 
-def _h11_premises(config, logged=False) -> list:
+def _h11_premises(config) -> list:
     """What the certificate's three-point update needs and the setup does not give (empty when all hold):
     extrapolation at both ends, PyClaw's ClawSolver1D at order 1 with the Python kernel and burgers_1D_py, no
-    before_step, no source step, no capacity index, a fixed dt (not asked when the step count is `logged`)."""
+    before_step, no source step, no capacity index, a fixed dt."""
     reasons = [f"{side} = {_bc_name(config, side)}: only extrap is the whole line cut short"
                for side in ("bc_lower", "bc_upper") if _bc_name(config, side) != "extrap"]
     st, cls, how = _effective(config, "solver")
@@ -1439,7 +1440,7 @@ def _h11_premises(config, logged=False) -> list:
     st, rs, _how = _effective(config, "riemann_solver")
     reasons += [] if st == "ok" and _riemann_name(rs) == "burgers_1D_py" else ["the Riemann solver is not burgers_1D_py"]
     vst, variable, vhow = _variable(config)
-    return reasons + ([] if logged or vst == "ok" and not variable else [f"dt_variable: {vhow}; the step count needs a fixed dt"])
+    return reasons + ([] if vst == "ok" and not variable else [f"dt_variable: {vhow}; the step count needs a fixed dt"])
 
 
 def _outputs(config):
@@ -1482,10 +1483,8 @@ def _fixed_schedule(config):
 
 
 def _bc_certificate(config, schedule):
-    """H11 needs the fixed schedule and, independently, the three-point update and enough constant cells. A schedule
-    whose value says `logged` (os_route) carries the number of accepted steps of a run instead of T/dt."""
-    logged = schedule is not None and bool((schedule["value"] or {}).get("logged"))
-    reasons = _h11_premises(config, logged)
+    """H11 needs the fixed schedule and, independently, the three-point update and enough constant cells."""
+    reasons = _h11_premises(config)
     dt, _, data, more = _run_values(config)
     reasons += more
     if schedule is not None and schedule["verdict"] != "PASS" and not more:
@@ -1497,17 +1496,15 @@ def _bc_certificate(config, schedule):
     g = config["grid"]["value"]
     left, right = H.riemann_constant_cells(g["lower"], g["upper"], g["num_cells"], data["x0"])
     c = H.dependence_certificate(steps, left, right, data["left"] == data["right"])
-    count, same = (f"N = the logged accepted steps up to T = {t_end}, {k} output intervals", "logged steps") if logged \
-        else (f"N = T/dt, T = {t_end}, dt = {dt}, {k} output intervals of {steps // k} steps", "exact schedule")
     return _verdict("bc_certificate", "CERTIFIED" if c["certified"] else "NOT_CERTIFIED",
                     {k: c[k] for k in ("steps", "left", "right")}, None, (
-        f"H11 {'certified' if c['certified'] else 'not certified'}: {c['why']} ({count}; "
+        f"H11 {'certified' if c['certified'] else 'not certified'}: {c['why']} (N = T/dt, T = {t_end}, dt = {dt}, {k} output intervals of {steps // k} steps; "
         f"x0 = {data['x0']} on [{g['lower']}, {g['upper']}] with "
         f"{g['num_cells']} cells). Rests on: the three-point update ({CLASSIC}:342-344), extrapolation ghosts "
         f"({BASE}:458-460, 499-501), zero fluctuations at equal states and no entropy fix there ({BURGERS}:46-52, "
         f"55-58); so the interior values equal the whole-line run's bit for bit (physverify/solvers/hypotheses.py). "
         f"Assumed, not read: the run goes through Controller.run (output_style 1, t0 = 0; controller.py is not "
-        f"vendored), and cell centres lie inside their cells. Both runs use the same {same}."))
+        f"vendored), and cell centres lie inside their cells. Both runs use the same exact schedule."))
 
 
 H10_REDUCTION = "research/milestone-burgers/H10_REDUCTION.md"
@@ -1522,19 +1519,14 @@ H10_L1_ARGUED = (
     "u0 is not in L1(R); H11's `bc_certificate` shows the run equals the whole-line run for N steps, and with fixed "
     "λ the numerical domain of dependence is finite, so the run equals the run from a compactly supported "
     "(L1 ∩ L∞ ∩ BV) modification of u0 — our argument, not a cited step")
-H10_L1_LOGGED = (
-    "u0 is not in L1(R); H11's `bc_certificate` shows the run equals the whole-line run for the N logged steps, and for "
-    "unequal steps with dt_n/dx * max|u0| <= 1 a weighted comparison with integrable data carries the convergence over "
-    "— our argument, not a cited step")
 H10_CELL_ARGUED = ("an O(Δx) L1 change of the discrete data; L1 contraction of a monotone conservative scheme keeps "
                    "it O(Δx) for all steps — our argument, not a check")
 
 
-def _h10_l1(config, data, g, bc, logged=False) -> dict:
+def _h10_l1(config, data, g, bc) -> dict:
     """H10's L1 part. u0 = 0: PASS. Otherwise u0 is not in L1(R): UNRESOLVED unless H11's certificate `bc` is
     CERTIFIED, N = T/dt is resolved and (for a jump, a != b) both dependence cones of H10_REDUCTION around x0 stay in
-    the window; then PASS with the argued note, which cites that file and both widths. With `logged` N is the step
-    count `bc` was certified for, and the note is the one for unequal steps."""
+    the window; then PASS with the argued note, which cites that file and both widths."""
     a, b, x0 = data["left"], data["right"], data["x0"]
     if a == 0 and b == 0:
         return {"verdict": "PASS", "value": "u0 = 0", "note": "u0 = 0 is in L1(R)", "argued": []}
@@ -1544,21 +1536,20 @@ def _h10_l1(config, data, g, bc, logged=False) -> dict:
         return out(f"H11's bc_certificate is {bc['verdict']}")
     dt, dx, _data, reasons = _run_values(config)
     t_end, why = _end_time(config)
-    steps = None if why or reasons else bc["value"]["steps"] if logged else H.step_count(t_end, dt)
+    steps = None if why or reasons else H.step_count(t_end, dt)
     if steps is None:
         return out("N = T/dt is not resolved: " + "; ".join(reasons + [why or f"T/dt = {t_end}/{dt}"]))
     c = H.dependence_cones(x0, t_end, steps, dx, data["max_abs"], g["lower"], g["upper"])
     widths = (f"PDE cone max|f'(u)| * T = {data['max_abs']} * {t_end} = {c['pde']} (f'(u) = u on [min u0, max u0]), "
-              f"scheme cone N * dx = {steps} * {dx} = {c['scheme']}{'' if logged else ' (= T/λ)'}, on each side of x0 = {x0}, in the "
+              f"scheme cone N * dx = {steps} * {dx} = {c['scheme']} (= T/λ), on each side of x0 = {x0}, in the "
               f"window [{g['lower']}, {g['upper']}] where bc_certificate holds")
     left = [name for name in ("pde", "scheme") if not c[f"{name}_inside"]]
     if a != b and left:
         return out(f"the {' and the '.join(left)} cone leaves the window: {widths}")
-    note = f"{H10_L1_LOGGED if logged else H10_L1_ARGUED} ({H10_REDUCTION}; {widths}" + \
+    note = f"{H10_L1_ARGUED} ({H10_REDUCTION}; {widths}" + \
         ("; constant data: no jump, so the cones constrain nothing)" if a == b else ")")
     return {"verdict": "PASS", "value": "not in L1(R), argued", "note": note, "cones": c,
-            "argued": [{"short": "u0 not in L1(R), reduced to compact support by H11 and " + (
-                "a weighted comparison for unequal steps" if logged else "finite dependence cones"),
+            "argued": [{"short": "u0 not in L1(R), reduced to compact support by H11 and finite dependence cones",
                         "note": note, "source": H10_REDUCTION}]}
 
 
@@ -1567,7 +1558,7 @@ def _h10_cells(data, g) -> dict:
     window, PASS (exact); inside a cell off its centre, PASS with the argued note and the cell; within
     1e-12 * max(1, |x0|) of the centre of cell k (the one float threshold), PASS with the argued note too: the run
     may give cell k either state, and either way the data differ from the cell averages in cell k alone, by at most
-    |a - b| * (1/2 + gap/dx) * dx in L1 (gap = |x0 - centre|). Both argued cases carry the first-order tag.
+    |a - b| * (1/2 + gap/dx) * dx in L1 (gap = |x0 - centre|, returned as `gap`). Both argued cases carry the first-order tag.
     UNRESOLVED only if that threshold reaches dx/2, where x0 need not lie in cell k."""
     a, b, x0, n = data["left"], data["right"], data["x0"], g["num_cells"]
     dx = (g["upper"] - g["lower"]) / n
@@ -1588,7 +1579,7 @@ def _h10_cells(data, g) -> dict:
                 f"data differ from the cell averages in cell {k} alone; {H10_CELL_ARGUED} (L1 change at most "
                 f"|a - b| * (1/2 + gap/dx) * dx = {abs(a - b)} * (1/2 + ({gap})/({dx})) * {dx} = {bound}). Convergence "
                 f"and the √Δx rate survive this O(Δx) change, a first-order rate does not: {tag}")
-        return {"verdict": "PASS", "value": {"cells": where, "cell": k, "bound": str(bound)}, "note": note,
+        return {"verdict": "PASS", "value": {"cells": where, "cell": k, "bound": str(bound)}, "gap": gap, "note": note,
                 "argued": [{"short": f"x0 at the centre of cell {k}, an O(Δx) L1 change of the cell averages",
                             "note": note, "order_1": tag}]}
     if where in ("face", "outside"):
@@ -1640,124 +1631,136 @@ def _data_class(config, bc) -> dict:
     return {**_verdict("data_class", verdict, value, want, note), "argued": l1["argued"] + cells["argued"]}
 
 
-OS_THEOREM = "[OS] Theorem 3 (Osher & Sanders, Math. Comp. 41 (1983), p. 331)"
-OS_NOTE = "research/milestone-burgers/VARIABLE_DT_STATEMENT.md"
-SIGNS_NOTE = "research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md"
+JUMP_NOTE = "research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md"
+JUMP_BOUND = f"our bound for one jump (Statement N, {JUMP_NOTE})"
+JUMP_LABELS = (      # what the bound rests on; research/milestone-burgers/end_to_end.py prints the same words
+    "Proved in Lean: the bound for the scheme with the jump on a cell face. Argued: the move of the jump to the nearest "
+    "face (at most dx/2), and that PyClaw's accepted steps are the scheme's steps. Cited: the fan and the shock are the "
+    "entropy solutions")
+JUMP_GRIDS = ("The same bound holds on any other grid for a run that meets the same conditions, up to the time that run "
+              "reaches. Those runs were not checked")
 
 
 def same_run_without_fix(config) -> bool:
     """Whether the Riemann data are read and have one sign (a, b >= 0 or a, b <= 0). Then a Burgers run under
-    Proposition B's settings never has l < 0 < r at an interface, the one place where efix acts, so the runs with and
-    without it are the same in exact arithmetic (SIGNS_NOTE, argued)."""
+    Statement N's settings never has l < 0 < r at an interface, the one place where efix acts, so the runs with and
+    without it are the same in exact arithmetic (JUMP_NOTE, argued)."""
     q = config.get("q0", {"status": "unset"})
     return q["status"] == "set" and q["value"]["left"] * q["value"]["right"] >= 0
 
 
-def os_route(config, log, bound, why="") -> dict:
-    """The variable-step route: does [OS] Theorem 3 (cited, not checked) cover this run of a Riemann problem? `log` is
-    the step log of the H7v row (convergence.py; `why` is that row's reason), `bound` the checked H5 bound (or None). HOLDS only if every condition
-    of OS_NOTE does, each decided in Fraction arithmetic; else REFUSED, with the reasons. Decided here: the setting of
-    Proposition B, dt_n/dx * max|u^n| <= 1 and dt_n/dx * max|u0| <= 1 at every logged step, a complete log, and the ends of
-    the window in one of two ways, named in `ends`: "step count" (H11 with N = the logged accepted steps, H10 with that N,
-    and the family condition of C3) or, if that fails, "end signs" (hypotheses.end_signs; SIGNS_NOTE, second route). efix=False is
-    accepted only for data of one sign (`same_run_without_fix`). The caller decides H1-H5, H8 and H9.
-    "Reaches T": PyClaw's clock equals the binary64 number of every output time on return, the last being T. The sum
-    of the logged dt_n can differ from T by the clock's rounding; the gap is reported, not judged."""
+def jump_bound(a, b, tau, dx, gap=Fraction(0)) -> Fraction:
+    """A rational B >= |a-b| * (sqrt(max(|a|,|b|) * tau * dx) + 3/2 * dx + gap): the root is rounded up to a multiple of 1e-20."""
+    scale = 10 ** 20
+    n = math.ceil(max(abs(a), abs(b)) * tau * dx * scale ** 2)
+    root = Fraction(math.isqrt(n - 1) + 1 if n else 0, scale)
+    return abs(a - b) * (root + Fraction(3, 2) * dx + gap)
+
+
+def rounded(x: Fraction, digits: int = 4, mode=decimal.ROUND_CEILING) -> str:
+    """x to `digits` significant decimal digits: never below x, or with ROUND_FLOOR never above."""
+    with decimal.localcontext(prec=digits, rounding=mode):
+        return str(decimal.Decimal(x.numerator) / decimal.Decimal(x.denominator))
+
+
+def _accepted_steps(p, log) -> tuple:
+    """([(dt_n, s_n)], dx, reasons): the log as Fractions, and why it is not an unbroken run of accepted steps from t = 0
+    on this grid. PyClaw's clock is the binary64 sum t = t + dt from 0.0 over the accepted steps, so that sum of the
+    logged dt_n must be the clock PyClaw returned, exactly: a step left out or put in shows unless it leaves that sum
+    unchanged. dx must be the binary64 cell width of the setup's grid."""
+    steps, dx = [(Fraction(d), Fraction(s)) for d, s in log["steps"]], Fraction(log["dx"])
+    reasons, clock = [], 0.0
+    if dx != Fraction((float(p["upper"]) - float(p["lower"])) / p["num_cells"]):
+        reasons.append(f"the log is for cells of width {float(dx)!r}, not for the setup's grid")
+    for n, (d, _) in enumerate(steps):
+        if d < 0 or Fraction(float(d)) != d:
+            return steps, dx, [*reasons, f"accepted step n = {n} has dt_n = {d}, not a binary64 number >= 0"]
+        clock += float(d)
+    if log.get("accepted") != len(steps) or log.get("clock") != clock:
+        reasons.append(f"the log is not an unbroken run of accepted steps from t = 0: its {len(steps)} steps lead to t = {clock!r}, "
+                       f"PyClaw reports {log.get('accepted')} accepted steps and t = {log.get('clock')!r}")
+    return steps, dx, reasons
+
+
+def jump_route(config, log, why="") -> dict:
+    """The variable-step route: does Statement N of JUMP_NOTE bound the L1 error of this run of a Riemann problem a | b?
+    `log` is the step log of the H7v row (convergence.py; `why` is that row's reason). HOLDS only if each condition does,
+    decided in Fraction arithmetic; else REFUSED, with the reasons. (S) Godunov for Burgers: the settings of
+    pyclaw_step.step_log_params, efix=True or data of one sign (`same_run_without_fix`), cfl_max <= 1. (D) a jump with a
+    whole cell on each side. (E) a <= 0 or b >= 0. (A) an unbroken log from t = 0 with dt_n >= 0 and dt_n/dx * max|u^n| <= 1
+    at every step. a = b: the bound is 0, and (D) and (E) are not needed. The caller decides H1-H5, H8 and H9, and that
+    the flux is Godunov's. Covered is the time up to `tau`, the exact sum of the logged dt_n, and nothing after it;
+    `reached_T` says whether PyClaw's clock came to the binary64 number of T."""
     from . import pyclaw_step
     p, reasons = pyclaw_step.step_log_params(config)
-    refused = lambda why: {"theorem": OS_THEOREM, "verdict": "REFUSED", "reasons": why, "argued": []}
+    refused = lambda why: {"by": JUMP_BOUND, "verdict": "REFUSED", "reasons": why, "argued": []}
     if reasons:
         return refused(reasons)
-    if bound is None or not log or not log["steps"]:
-        return refused(["no checked H5 bound" if bound is None else "no accepted step logged" + (why and f" ({why.rstrip('.')})")])
-    data, g, kappa, c_max = config["q0"]["value"], config["grid"]["value"], Fraction(p["cfl_desired"]), Fraction(p["cfl_max"])
-    steps, dx, T, M = [(Fraction(d), Fraction(s)) for d, s in log["steps"]], Fraction(log["dx"]), p["t_end"], data["max_abs"]
+    if not log or not log["steps"]:
+        return refused(["no accepted step logged" + (why and f" ({why.rstrip('.')})")])
+    data, g, T = config["q0"]["value"], config["grid"]["value"], p["t_end"]
+    a, b = data["left"], data["right"]
+    steps, dx, broken = _accepted_steps(p, log)
     need = lambda ok, why: None if ok else reasons.append(why)
     need(p["dt_variable"], "dt_variable is false: the fixed-step route decides this run")
     need(p["efix"] or same_run_without_fix(config), "efix=False: the flux is not Godunov's")
-    need(kappa <= c_max <= 1, f"cfl_desired = {p['cfl_desired']} <= cfl_max = {p['cfl_max']} <= 1 fails, so the step control "
-                              "does not keep the CFL bound on finer grids")
-    need(M > 0, "max|u0| = 0: the step control does not shrink dt with dx")
-    cap = min(Fraction(1), bound)
-    local, start = (H.per_step_cfl(steps, dx, cap, 1 + cap, s0=s0) for s0 in (None, M))
-    for c, name in ((local, "max|u^n|"), (start, "max|u0|")):
-        w = c["witness"]
-        need(c["holds"], w and f"CFL: dt_n/dx * {name} = {w['c']} (about {float(w['c']):.6g}) > {cap} at accepted step n = {w['n']}")
-    need(log["complete"] is True, "the run is not complete: " + "; ".join(
-        f"output {m['output']} (t = {m['target']!r}) returned at t = {m['returned']!r}" for m in log["missed_outputs"]))
-    bc = _bc_certificate(config, _verdict("logged_schedule", "PASS", {
-        "steps": len(steps), "outputs": p["outputs"], "T": str(T), "logged": True}, None, None))
-    l1, cells = _h10_l1(config, data, g, bc, logged=True), _h10_cells(data, g)
+    need(Fraction(p["cfl_max"]) <= 1, f"cfl_max = {p['cfl_max']} > 1")
+    need(a == b or 0 not in H.riemann_constant_cells(g["lower"], g["upper"], g["num_cells"], data["x0"]),
+         f"there is not a whole cell on each side of the jump at x0 = {data['x0']}")
+    need(not a > 0 > b, f"a = {a} > 0 > b = {b}: a > 0 > b is outside our statement. This is a limit of our proof, not a "
+                        "finding against the run")
+    cells = _h10_cells(data, g)
     need(cells["verdict"] == "PASS", f"H10: {cells['note']}")
-    f = H.family_condition(data["x0"], T, M, kappa, g["lower"], g["upper"])
-    count = [why for ok, why in (
-        (bc["verdict"] == "CERTIFIED", bc["note"]), (l1["verdict"] == "PASS", f"H10: {l1['note']}"),
-        (f["holds"], f"family condition: T * max|u0| / cfl_desired = {f['width']} (about {float(f['width']):.6g}) is not < {f['room']}, "
-                     "the distance from the jump to the nearer end, so finer grids may run out of constant cells")) if not ok]
-    e = H.end_signs(data["left"], data["right"], data["x0"], T, kappa, g["lower"], g["upper"])
-    if e["holds"] and 0 in H.riemann_constant_cells(g["lower"], g["upper"], g["num_cells"], data["x0"]):
-        e.update(holds=False, why="there is not a whole cell on each side of the jump")
-    if premises := _h11_premises(config, logged=True) + _run_values(config)[3]:
-        e.update(holds=False, why="; ".join(premises))
-    by_signs = bool(count) and e["holds"]
-    if count and not e["holds"]:
-        reasons += count + [f"end signs: {e['why']}"]
-    numbers = {"N": len(steps), "constant_cells": [(bc["value"] or {}).get(k) for k in ("left", "right")],
-               "max_c": str(local["max_c"]), "max_c_star": str(start["max_c"]), "family_width": str(f["width"]),
-               "family_room": str(f["room"]), "sum_dt_minus_T": str(sum(d for d, _ in steps) - T)}
+    reasons += broken
+    cfl = H.per_step_cfl(steps, dx, Fraction(1), Fraction(2))       # c_n <= 1; the second bound never decides
+    w = cfl["witness"]
+    need(cfl["holds"], w and f"CFL: dt_n/dx * max|u^n| = {w['c']} (about {float(w['c']):.6g}) > 1 at accepted step n = {w['n']}")
+    tau = sum(d for d, _ in steps)
+    reached = log.get("clock", 0) >= float(T)
+    numbers = {"N": len(steps), "max_c": str(cfl["max_c"]), "sum_dt_minus_T": str(tau - T)}
     if reasons:
         return {**refused(reasons), "numbers": numbers}
-    same = [] if p["efix"] else [{"short": "efix=False gives the same run as efix=True, as a and b have one sign", "note": (
-        f"efix=False: a = {data['left']} and b = {data['right']} have one sign, so no interface has l < 0 < r and the run is the one with "
-        f"the fix, step for step, in exact arithmetic ({SIGNS_NOTE}) — our argument, not a cited step")}]
-    if by_signs:
-        return _os_by_signs(data, g, T, M, kappa, cap, local, start, e, cells["argued"] + same, numbers)
-    argued = l1["argued"] + cells["argued"] + same
-    text = (f"COVERED through {OS_THEOREM} (cited; argued: H10 {'; '.join(a['short'] for a in argued)}; and that the CFL bound "
-            f"holds on finer grids, {OS_NOTE}; that the CFL bound gives the theorem's condition (4.5) is proved in Lean, in real "
-            f"arithmetic). Convergence only, no rate. Exact on this run's log: dt_n/dx * max|u^n| <= {cap} and dt_n/dx * max|u0| <= {cap} "
-            f"at all {len(steps)} accepted steps (largest about {float(max(local['max_c'], start['max_c'])):.6g}), and every output time up to T = {T} is met. Ends of the "
-            f"window: by the step count (H11). Assumed, "
-            f"the family: dx -> 0 with dt_max, cfl_desired and the output times fixed, and max_steps raised with the grid. "
-            f"PyClaw's lengthening of a step by up to 1e-14*t to land on an output time does no harm here (argued). "
-            f"Checked exactly: T * max|u0| / cfl_desired = {f['width']} (about {float(f['width']):.6g}) < {f['room']}, the distance from "
-            f"the jump to the nearer end, so the constant cells suffice on every fine enough grid of the family (argued). "
-            f"Real arithmetic: float rounding is not modelled")
-    return {"theorem": OS_THEOREM, "verdict": "HOLDS", "ends": "step count", "reasons": [],
-            "argued": [a["note"] for a in argued], "numbers": numbers, "text": text}
+    gap = cells.get("gap", Fraction(0))
+    bound = jump_bound(a, b, tau, dx, gap)
+    numbers.update(bound=str(bound), bound_printed=rounded(bound), M=str(data["max_abs"]), dx=str(dx), gap=str(gap))
+    argued = [x["note"] for x in cells["argued"]]
+    if a == b:
+        argued.append(f"a = b = {a}: a constant stays constant under the scheme and is the exact solution, so the bound is 0")
+    if not p["efix"]:
+        argued.append(f"efix=False: a = {a} and b = {b} have one sign, so no interface has l < 0 < r and the run is the one with "
+                      "efix=True, step for step, in exact arithmetic")
+    return {"by": JUMP_BOUND, "verdict": "HOLDS", "reasons": [], "argued": argued, "tau": str(tau), "reached_T": reached,
+            "numbers": numbers, "text": _jump_text(p, data, log, tau, reached, bound, gap, cfl["max_c"])}
 
 
-def _os_by_signs(data, g, T, M, kappa, cap, local, start, e, argued, numbers) -> dict:
-    """os_route's result when every condition holds and the signs of the data (`e`) decide the ends (SIGNS_NOTE, second route)."""
-    a, b, about, window = data["left"], data["right"], f"{float(start['max_c']):.6g}", f"[{g['lower']}, {g['upper']}]"
-    note = (f"u0 is not in L1(R); {'a <= 0' if a <= 0 else 'b >= 0'} and dt_n/dx * max|u0| <= 1 at every step make this run the "
-            f"whole-line run on the window, with no step count, and a weighted comparison for unequal steps carries the "
-            f"convergence over ({SIGNS_NOTE}) — our argument, not a cited step")
-    short = "; ".join(["u0 not in L1(R), reduced by the signs of a and b and a weighted comparison for unequal steps",
-                       *(x["short"] for x in argued)])
-    if e["shock"]:
-        cfl = ("dt_n/dx * max|u0| <= 1 was read from this log; for a shock it also holds on every grid (argued)")
-        length = "PyClaw's lengthening of a step by up to 1e-14*t to land on an output time does no harm here (argued)"
-        checked = "a > b, so no condition on the distance to the ends is needed"
+def _jump_text(p, data, log, tau, reached, bound, gap, top) -> str:
+    """jump_route's report of a covered run: the one place where it is worded."""
+    a, b, T = data["left"], data["right"], p["t_end"]
+    until, off = f"{T}" if reached else rounded(tau, 6, decimal.ROUND_FLOOR), tau - T
+    head = f"COVERED up to t = {until}" + ("" if reached else f", short of the requested T = {T},")
+    if a == b:
+        said = [f"{head} by an argument for constant data", f"The data are the constant {a}, which stays constant under the scheme "
+                f"and is the exact solution, so at every t <= {until} the scheme's L1 error on the window [{p['lower']}, {p['upper']}] "
+                "is 0. Argued, not proved in Lean"]
     else:
-        cfl = (f"dt_n/dx * max|u0| <= 1 (largest about {about}) was read from this log, not derived: the argument gives it "
-               "on fine enough grids only")
-        length = ("Assumed too: the step control without PyClaw's lengthening of a step by up to 1e-14*t to land on an output time")
-        checked = (f"cfl_desired < 1 and T * max|u0| * (1 + cfl_desired)/2 = {e['width']} (about {float(e['width']):.6g}) < {e['room']}, "
-                   f"the distance from the jump to the {e['side']} end")
-    text = (f"COVERED through {OS_THEOREM} (cited; argued: H10 {short}; and that the CFL bound holds on finer grids, {SIGNS_NOTE}; "
-            f"that the CFL bound gives the theorem's condition (4.5) is proved in Lean, in real arithmetic). What is covered: the "
-            f"family of runs as dx -> 0 converges to the entropy solution in L1 on the window {window}, at every t <= T = {T}; no rate. "
-            f"Exact on this run's log: dt_n/dx * max|u^n| <= {cap} and dt_n/dx * max|u0| <= {cap} at all {local['accepted']} accepted steps "
-            f"(largest about {float(max(local['max_c'], start['max_c'])):.6g}), and every output time up to T is met. {cfl}. "
-            f"Ends of the window: by the signs of the data ({'a' if a <= 0 else 'b'} = {a if a <= 0 else b} {'<=' if a <= 0 else '>='} 0), not by "
-            f"the step count. Checked exactly: {checked}. Assumed, the family: dx -> 0 on the same window with the data, T, the output "
-            f"times and the solver settings fixed, and max_steps raised with the grid. {length}. Real arithmetic: float rounding "
-            f"is not modelled")
-    if not e["shock"]:
-        numbers.update(rarefaction_width=str(e["width"]), rarefaction_room=str(e["room"]))
-    return {"theorem": OS_THEOREM, "verdict": "HOLDS", "ends": "end signs", "reasons": [],
-            "argued": [note, *(x["note"] for x in argued)], "numbers": numbers, "text": text}
+        said = [f"{head} by {JUMP_BOUND}", f"At every t <= {until}, the scheme's L1 error on the window [{p['lower']}, {p['upper']}] is at most {rounded(bound)}, rounded "
+                 f"up; = |a-b| (sqrt(M t dx) + 1.5 dx{' + gap' if gap else ''}) at t = {until}, with a = {a}, b = {b}, M = max(|a|, |b|) = "
+                 f"{data['max_abs']}, dx = {float(Fraction(log['dx'])):.6g}" +
+                 (f", gap = {rounded(gap)} (x0 is that far from a cell centre)" if gap else "")]
+    said += ["This is a bound for the scheme in exact arithmetic with this run's accepted steps, not a measured error of the "
+             "floating-point run", "The claim gives no accuracy to compare it with, so we print the number and do not judge it"]
+    said += [] if a == b else [JUMP_LABELS]
+    said += [] if p["efix"] else ["Also argued: efix=False gives the same run as efix=True, as a and b have one sign"]
+    said += [f"Checked exactly on this log: dt_n/dx * max|u^n| <= 1 at all {len(log['steps'])} accepted steps (largest about {float(top):.6g})"]
+    if not reached:
+        said += [f"The run was asked for T = {T} and stopped at {until}. Nothing is claimed after {until}"]
+    elif off:
+        said += [f"The accepted steps add up to T {'+' if off > 0 else '-'} {float(abs(off)):.2g}, by the rounding of PyClaw's clock; the bound "
+                 "is taken at that sum and holds up to it"]
+    if reached and log["missed_outputs"]:
+        said += ["Earlier outputs were not reached on time: " + "; ".join(
+            f"output {m['output']} (t = {m['target']!r}) returned at t = {m['returned']!r}" for m in log["missed_outputs"])]
+    return ". ".join([*said, JUMP_GRIDS])
 
 
 def check_config(config: dict, required: dict) -> list:

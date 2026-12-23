@@ -1,12 +1,12 @@
 # The notebook's own runs: do they converge, and how fast?
-Note, 2026-12-22, built and corrected 2026-12-23 (`os_route` in `physverify/solvers/clawpack.py`, "end signs"); Statement N and its proof
-replaced the same day. Real arithmetic; **float rounding is not modelled**. We have not looked for a printed version of our own steps.
+Note, 2026-12-22, corrected 2026-12-23. The convergence report decides Statement N for one run: `jump_route` in
+`physverify/solvers/clawpack.py`. Real arithmetic; **float rounding is not modelled**. We have not looked for a printed version of our own steps.
 
 **Answer.** Yes, for all three data (2, 1), (1, 2), (−1, 2), with the entropy fix. On every grid the L1 window error is at most
 |a − b|·(√(M·T·Δx) + (3/2)Δx), up to the time the run reaches. The proof is direct, and for the scheme, with the jump on a cell
 face, the bound is proved in Lean. The link to PyClaw's runs is ARGUED (labels under Statement N). It asks for accepted steps and nothing
-else of the step control. A second, older route goes through [OS] Theorem 3. It asks for more and gives no rate, and it is the one the
-code follows. The one case left out is a > 0 > b.
+else of the step control. This is what the code checks. A second, older proof goes through [OS] Theorem 3. It asks for more and gives no
+rate, and the code does not use it. The one case left out is a > 0 > b.
 
 **Correction, 2026-12-23.** The former Statement N had a fault. Its hypothesis (F) asked every run of the family to reach T. PyClaw may
 lengthen a step to land on an output time, and with that rule taken literally no run reaches T once Δx is below about 1e-14·T·M ("The step
@@ -166,15 +166,15 @@ graphs, ∫|X_n − σt_n| dv ≤ (a − b)√(M·T·Δx) by Cauchy–Schwarz. F
 for choosing steps, a distance to the ends, [OS]. In Lean the growth of the squared error is `energy_step_le` and `right_energy` for a fan (Fan 4),
 `shock_energy_step` and `shock_energy` for a shock (Shock 4). The rearrangement (Fan 3, Shock 3) belongs to the paper proof only: ARGUED.
 
-## Second route, through [OS] Theorem 3
-This is the older proof. It gives λ_n M ≤ 1 for rarefactions too, and convergence without a rate. **The code route (`os_route`) follows it
-and still checks (R)**; it is unchanged. It takes (S), (D), (E) as above, a variable step with 0 < κ ≤ `cfl_max` ≤ 1, and:
+## Second route, through [OS] Theorem 3 (not used by the code)
+This is the older proof, kept as a second one. It gives λ_n M ≤ 1 for rarefactions too, and convergence without a rate. **The code does not
+use it**, and checks neither (R) nor (F). It takes (S), (D), (E) as above, a variable step with 0 < κ ≤ `cfl_max` ≤ 1, and:
 - **(R) Only if a < b.** κ < 1, and T·M·(1 + κ)/2 < d, where d is the distance from x0 to the right end if b = M, or to the left end
   if −a = M. If both hold, one of the two is enough.
 - **(F) Family.** Δx → 0 on the same window, with a, b, x0, T, K and all solver settings but `max_steps` fixed. Each run has its own last
   time τ ≤ T (corrected 2026-12-23; before, τ = T was asked). For a < b also **the step control without the lengthening**: a step is
   cut to land on an output time, never lengthened to land on it. PyClaw does lengthen, by up to 1e-14·t. That adds up to 1e-14·T/Δx
-  to λ_n, which has no bound as Δx → 0. On one run the step log decides instead.
+  to λ_n, which has no bound as Δx → 0.
 
 **Statement of the second route.** Under (S), (D), (E), (R), (F) the largest L1 window error over t ≤ τ tends to 0 as Δx → 0. (ARGUED, resting
 on [OS] Theorem 3, CITED.) The steps keep their old numbers.
@@ -261,11 +261,12 @@ Window [−1, 1], x0 = 0, T = 1/2, κ = 0.9, M = 2 in all three.
 | old condition T·M/κ < 1 | 1.11, fails | 1.11, fails | 1.11, fails |
 | **verdict** | **covered**: bound proved in Lean for (G), link to the code argued | same | same |
 
-The N in (T) comes from a crude bound. Below it, λ_n M ≤ 1 is read from the log of each run. Statement N does not need it. (−1, 1) is covered
-too: (E) holds and (R) reads 0.475 < 1.
+The N in (T) comes from a crude bound, for the second route only. Statement N does not need it. (−1, 1) is covered too, as (E) holds.
 
 **Left out: a > 0 > b.** For a > |b| the left cells still keep a exactly, since F(a, r) = a²/2 for r ≥ −a. The right end is an
-inflow end that the smeared shock can reach, so it needs the old step count. An exact example is proved in Lean
+inflow end that the smeared shock can reach. A step count can still cover a single run: while N is at most the number of constant
+cells on each side, the bounded run is the whole-line run (`H10_REDUCTION.md`). It fails at other sizes for the same data, and the code
+does not use it. The report says NOT COVERED, which is a limit of our proof and not a finding against the run. An exact example is proved in Lean
 (`windowRun_ne_run`): a = 2, b = −1, λ = 1/2, a window of the two cells 0 and 1, two steps. Cell 1 is then 1/2 on the whole line
 and 47/64 on the window. TESTED: (3, −1), T = 1, N = 200 differs from the whole-line run by 0.217.
 
@@ -279,7 +280,7 @@ steps, from a run on [−2, 2] with the same steps imposed. That run has a const
 | (1, 2) | 200 / 400 / 800 / 1600 | same | same | 0.9189 / 0.9144 / 0.9104 / 0.9073 | 1.933 / 1.955 / 1.970 / 1.980 | 0 |
 | (−1, 2) | 200 / 400 / 800 / 1600 | same | same | 0.9195 / 0.9147 / 0.9106 / 0.9074 | 1.932 / 1.955 / 1.970 / 1.980 | 0 |
 
-- All runs are complete, with max c_n = 0.9. Steps exceed the constant cells every time, so the old route does refuse these runs.
+- All runs are complete, with max c_n = 0.9. Steps exceed the constant cells every time, so a step count cannot cover these runs.
 - For (2, 1) and (1, 2) the runs with and without the fix are identical, bit for bit, on all four grids. For (−1, 2) they differ.
   In exact arithmetic the first part is argued above, on every grid. In floats it is only what these runs show.
 - The step control on these runs: next section. The L1 errors: "The three data".
@@ -389,30 +390,46 @@ Script: `notebook_lengthening.py`, beside this note; a short version is `tests/t
   λ_n s_n = 0.981 and λ_n M = 1.0036. At width 1e-14 and end time 1 + 4e-13, (1, 2) and (2, 1) both stop 1.2e-14 short after 1000
   attempts, 88 of them accepted, with no error.
 
-## What the code checks, assumes and is told
-The code follows the second route. It does not use Statement N or its bound.
+## What the code checks, argues and is told
+The code (`jump_route`) decides the hypotheses of Statement N on one run and prints the bound. It uses no cited convergence theorem.
 
-**Checked exactly, on one run.** The settings, as read from the setup. (D), (E) and (R) as comparisons of rationals. From the log: run complete,
-c_n ≤ 1 and λ_n M ≤ 1 at every step. With these, step 3 makes this run the whole-line run; H11's count is not asked. The signs, the
-constant inflow cells and s_{n−1} ≥ κM would test the argument. They are not needed, and the route does not look at them.
+**Checked exactly, on one run.**
+- (S), from the settings as read from the setup. `efix=False` is accepted only if a and b have one sign ("the same run", above). The link must
+  find Burgers and Godunov's flux.
+- (D), except that x0 may lie anywhere inside the window with a whole cell on each side of the jump.
+- (E). For a > 0 > b the report says NOT COVERED.
+- (A), from the step log: Δt_n ≥ 0 and λ_n s_n ≤ 1 at every accepted step. The log must be an unbroken run of accepted steps from t = 0: the
+  binary64 sum of its Δt_n must be PyClaw's own final time, exactly, and the number of steps must agree. A broken log is refused.
 
-**Assumed of the family.** (F) in its old form, with every run reaching T. The report says so. By "The step rule at an output time" the literal rule
-does not satisfy it for ever. Nor does PyClaw's default `max_steps` = 10000 per output interval: here it is reached near N = 180,000
-(ESTIMATE, not run; see that section).
+The report also asks for the flux hypotheses H1–H5, H8 and H9, as for a fixed step. The proof of Statement N does not need all of them.
 
-**Not checked.** That PyClaw's step control (`get_dt`, `accept_reject_step`, `evolve_to_time`) follows the rules above: we READ them in our copy.
-The output-time controller is not in our copy. We assume that it starts at `dt_initial` and visits K evenly spaced output times. The 12 runs
-above follow the rules up to rounding (TESTED), which proves nothing about others.
+**The time reached.** τ is the exact sum of the logged Δt_n, and the bound is taken at τ. If the run stopped before T, the report says COVERED up
+to τ, says that nothing is claimed after τ, and the command exits with 3 and not 0. If the run is complete, τ can differ from T by the rounding of
+PyClaw's clock, and the report prints the gap.
+
+**The number.** |a − b|(√(MτΔx) + (3/2)Δx) as a rational upper bound, printed rounded up. If x0 is within 1e-12 of a cell centre but not on it, the
+face can be Δx/2 plus that distance away, and |a − b| times the distance is added.
+
+**Constant data, a = b.** The bound is 0: a constant stays constant under the scheme and is the exact solution (ARGUED). Neither (D) nor (E) is needed.
+
+**Argued, not checked.** That PyClaw's accepted steps are steps of (G). The log holds s_n of the floating-point run; that the scheme in exact
+arithmetic, with the same steps, meets λ_n s_n ≤ 1 as well belongs to this. We READ PyClaw's step rules in our copy. The output-time controller is
+not in our copy. We assume that it starts at `dt_initial` and visits K evenly spaced output times. The 12 runs above follow the rules up to rounding
+(TESTED), which proves nothing about others.
+
+**Other grids.** The bound holds on any other grid for a run that meets the same conditions, up to the time that run reaches. The code checks
+one run. With PyClaw's default `max_steps` = 10000 per output interval, a run stops short of an output near N = 180,000 (ESTIMATE, not run; see
+"The step rule at an output time").
 
 **Told by the caller.** `setup` leaves q_l and q_r without values, so they must be passed. N and `efix` have defaults (500, False)
 that are *not* the notebook's (200, True). For the notebook's run pass all four: `--arg q_l=2 --arg q_r=1 --arg N=200 --arg efix=True`.
 The report prints each as "given by the caller". Without q_l or q_r the setup stays UNRESOLVED. A default used for N or `efix` is
-printed as "default of setup(), not given". An unknown name is an error. N matters to one logged run only, not to the family.
+printed as "default of setup(), not given". An unknown name is an error.
 
 ## What this would decide
 | claim | decided? |
 |---|---|
-| BA-12 part 3, "converges to the correct weak solution", (−1, 2) | **yes**, by Statement N with its labels: the L1 window error is at most 3(√(2TΔx) + (3/2)Δx), at every t the run reaches. The claim names no norm; the report must name ours |
+| BA-12 part 3, "converges to the correct weak solution", (−1, 2) | **yes**, by Statement N with its labels: the L1 window error is at most 3(√(2TΔx) + (3/2)Δx), at every t the run reaches. The claim names no norm; the report names ours |
 | BA-12 part 3, "a small entropy glitch remains" | no. L1 convergence allows it and does not show it |
 | BA-12 part 1, reading A: runs identical with and without the fix | **yes** for (2, 1), (1, 2), argued, on every grid, N = 200 included, in exact arithmetic: the values stay in [1, 2] (Proposition B; for (G) with accepted steps proved in Lean, `windowRun_mem_range`), so the branch l < 0 < r is never taken ("the same run", above). Bit for bit in floats: TESTED on four grids |
 | BA-12 part 1, reading B; part 2, "greatly improved" | no: plots, and no measure given |
@@ -421,13 +438,13 @@ printed as "default of setup(), not given". An unknown name is an error. N matte
 | BA-05 parts 2 and 3 ((−1, 2) without the fix) | no: the flux is not Godunov's there |
 
 ## Built, for all three data
-1. A second way to meet the end-of-domain part of `os_route`: (E), and (R) for a < b. The step count stays as the other way, for a > 0 > b.
+1. `jump_route`: Statement N decided on one run, with the bound in the report. It is the only route for a variable step.
 2. Explicit arguments for q_l, q_r, N, `efix`, as above.
 3. `efix=False` with a, b ≥ 0 (or both ≤ 0) gives the same run on any grid, by Proposition B. The route accepts it then, and only then.
 
 In Lean since 2026-12-23: the bound of Statement N for a jump on a face, steps 1, 2, 3, 6 and the bound of step 7 (proved in Lean); steps 5, 8
 and the control part of 4 (proved in Lean for the idealised control). Not in Lean: the Δx/2 shift, steps 9 and 10, that PyClaw's accepted steps
-satisfy (A), and that its control satisfies `Control`. Statement N is not built into the code.
+satisfy (A), and that its control satisfies `Control`.
 
 ## Doubts and open points
 - **Weakest link of Statement N: from the code to the scheme**, that the code's step is (G) with p_n = λ_n s_n, so that accepted steps satisfy (A).
@@ -436,5 +453,5 @@ satisfy (A), and that its control satisfies `Control`. Statement N is not built 
   [OS] Theorem 3 as printed, with the doubts listed in `VARIABLE_DT_STATEMENT.md`. Statement N uses neither.
 - (R) is sufficient for λ_n M ≤ 1. We do not know that it is necessary. With κ = 1 that bound can fail: proved in Lean for the idealised control
   (`rarefaction_cfl_fine_false`; data (1, 2), T = 1/2, d = 2). The runs converge all the same, by Statement N.
-- a > 0 > b beyond the step count is OPEN. Step 3 is false there in general (`windowRun_ne_run`).
+- a > 0 > b beyond the step count is OPEN, and the code covers no such run. Step 3 is false there in general (`windowRun_ne_run`).
 - Rounding: the zero gaps are float facts about 12 runs, not part of the proof.

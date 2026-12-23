@@ -387,16 +387,14 @@ Outcome (2026-12-17; items 1, 3 and 5 are about the fixed-step link and [V], see
    our finite domain with extrapolation boundaries. H10 and H11 remain undecided for variable steps (item 3).
    At that date the adaptive run stayed NOT COVERED.
 
-Update (2026-12-22): the adaptive setup is now **COVERED through [OS] Theorem 3** in the convergence report (`--run`), exit 0.
-This is a second route beside the fixed-step one. [OS] Theorem 3 is CITED. H10's reduction for unequal steps (H10_REDUCTION.md,
-"Unequal time steps") is ARGUED as a whole; its weighted comparison, steps 2 to 6, is PROVEN in Lean. The step from c_n ≤ 1 to
-the theorem's (4.5) is PROVEN in Lean (`cfl45_cells` in VariableDt.lean). That the CFL bound holds on finer grids is ARGUED
-(VARIABLE_DT_STATEMENT.md, Proposition B). The CFL bounds, the complete log and the count
-N ≤ constant cells are exact on the run's step log. The family is assumed: Δx → 0 with `dt_max`, `cfl_desired` and the output
-times fixed, and `max_steps` raised with the grid. Convergence only, no rate, and float rounding is not modelled. The route is
-for literal Riemann data. For other data PyClaw's step control does not guarantee the CFL bound (VARIABLE_DT_STATEMENT.md).
-Nothing changes for [V], which still does not cover the run, or for the rows H6, H7, H10 and H11, which are about the
-fixed-step theorem: H7 stays REFUTED. The solver link on its own runs nothing and still says NOT COVERED.
+**Variable steps in the report.** The convergence report (`--run`) covers the adaptive setup by a second route beside the fixed-step one: our L1
+bound for one jump, Statement N of NOTEBOOK_RUNS_STATEMENT.md, |a − b|(√(MτΔx) + (3/2)Δx) at every time up to τ, the time the run reaches. It
+cites no convergence theorem. The bound is proved in Lean for the scheme with the jump on a cell face. Argued: the move of the jump to the
+nearest face, and that PyClaw's accepted steps are the scheme's steps. Cited: the fan and the shock are the entropy solutions. The conditions are
+decided exactly on the run's settings and step log. The report exits 0 if the run reached T, and 3 if it is covered only up to an earlier time.
+Float rounding is not modelled. The route is for one jump a | b with a ≤ 0 or b ≥ 0, and for constant data. An older proof through [OS]
+Theorem 3 is in VARIABLE_DT_STATEMENT.md; the code does not use it. Nothing changes for [V], which still does not cover the run, or for the rows
+H6, H7, H10 and H11, which are about the fixed-step theorem: H7 stays REFUTED. The solver link on its own runs nothing and still says NOT COVERED.
 
 ## 4. Labels in the report, and the two refinement studies
 
@@ -425,8 +423,8 @@ fixed-step theorem: H7 stays REFUTED. The solver link on its own runs nothing an
   holds only through an argued step of section 1, with "no first-order rate rests on this run" added when x0 lies
   inside a cell), **NOT COVERED** (naming each hypothesis that
   fails, with the field and value, e.g. "NOT COVERED: H7 not met (dt_variable=True)") or **UNDETERMINED** (none
-  fails, some are not decided). In the convergence report a run with a variable step can also be **COVERED through [OS]
-  Theorem 3** (section 3, "Update"); when that route refuses, the report gives its reasons and keeps the link's summary and exit.
+  fails, some are not decided). In the convergence report a run with a variable step can also be **COVERED up to t = τ** by our
+  L1 bound for one jump (section 3, "Variable steps in the report"); when that route refuses, the report gives its reasons and keeps the link's summary and exit.
   The per-field lines keep their names (PASS, REFUTED, UNRESOLVED); a REFUTED line
   means only that the hypothesis fails for this run. An upstream setup that is NOT COVERED (e.g. the riemann_book
   run, which keeps PyClaw's variable dt) is a run the cited theorem does not cover, not a wrong run: the report

@@ -108,7 +108,8 @@ nothing (step 2 still makes the data compactly supported). For a = b = 0, u0 is 
 
 ## Unequal time steps (ARGUED as a whole; steps 2 to 6 proved in Lean)
 
-Added 2026-12-22, for a run with PyClaw's variable step (route `os_route` in physverify/solvers/clawpack.py). The reduction as
+Added 2026-12-22, for a run with PyClaw's variable step. **Not used by the code**: the report decides such runs by Statement N of
+`NOTEBOOK_RUNS_STATEMENT.md`. This is part of the second proof, through [OS] Theorem 3. The reduction as
 a whole is **argued**: our proof on paper. We have not looked for a printed version. It replaces step 2 of the argument
 above, whose radius R rests on a fixed λ. Real arithmetic: float rounding is not modelled.
 
@@ -121,7 +122,7 @@ above, whose radius R rests on a fixed λ. Real arithmetic: float rounding is no
 
 **Setting.** Burgers, F the Godunov flux, u0 = a left of x0 and b right of it, M = max(|a|, |b|) > 0, a uniform grid on the whole
 line with cell centres x_i. Steps Δt_n > 0, not necessarily equal, with sum T, and λ_n = Δt_n/Δx. Assumed at every step:
-**λ_n·M ≤ 1**. This is the global CFL bound, on max|u0| and not on the current values. The route checks it on the logged steps.
+**λ_n·M ≤ 1**. This is the global CFL bound, on max|u0| and not on the current values. On one run it can be read from the logged steps.
 On finer grids it is Proposition B of VARIABLE_DT_STATEMENT.md.
 
 **Claim.** If the scheme converges from every initial datum in L1 ∩ L∞ ∩ BV (this is what [OS] Theorem 3 gives, cited), then it
@@ -187,8 +188,8 @@ converges from u0 too, in L1 on bounded sets of (x, t), 0 ≤ t ≤ T, to the en
 
 **From the whole line to the window.** Step 1 of the argument above (H11) counts steps and never uses that they are equal. Within
 one step every cell uses the same Δt_n. So the bounded run is the whole-line run while N, the number of accepted steps, is at
-most the number of constant cells on each side of x0. For one run the route reads N from the step log. For a family it asks,
-exactly and strictly, T·M/κ < the distance from x0 to each end (κ = `cfl_desired`; VARIABLE_DT_STATEMENT.md, C3). With `dt_max`, κ
+most the number of constant cells on each side of x0. For one run N is in the step log. For a family this proof asks,
+strictly, T·M/κ < the distance from x0 to each end (κ = `cfl_desired`; VARIABLE_DT_STATEMENT.md, C3). With `dt_max`, κ
 and the output times fixed, this gives enough constant cells on every fine enough grid. When a ≤ 0 or b ≥ 0 there is a second way,
 with no count: the signs of the end values (`NOTEBOOK_RUNS_STATEMENT.md`, steps 1 to 3). The claim is then L1 on the window only, and
 neither cone has to stay inside it.

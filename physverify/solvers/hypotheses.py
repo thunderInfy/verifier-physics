@@ -26,7 +26,8 @@ steps: one step later the ghost value may already differ from W's cell.
 
 Boundary (H11) without a count, for Burgers with the Godunov flux and a jump a | b: if a <= 0 or b >= 0 and lam_n *
 max(|a|, |b|) <= 1 at every step, the signs of the end cells make the bounded run the whole-line run at every step
-(research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md, step 3; in Lean, `windowRun_eq_run`). `end_signs` decides the inequalities.
+(research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md, step 3; in Lean, `windowRun_eq_run`). The variable-step
+route (`jump_route` in solvers/clawpack.py) decides the inequalities.
 
 Per-step CFL (H7v), exact on the logged accepted steps. A run's step log holds, for each step the code accepted, its
 time step dt_n and s_n = sup|f'| over the hull [min u^n, max u^n] of the values the step read, both exact rationals
@@ -91,40 +92,6 @@ def dependence_cones(x0: Fraction, t_end: Fraction, steps: int, dx: Fraction, ma
     pde, scheme = Fraction(max_speed) * Fraction(t_end), steps * Fraction(dx)
     inside = lambda w: Fraction(lower) <= Fraction(x0) - w and Fraction(x0) + w <= Fraction(upper)
     return {"pde": pde, "scheme": scheme, "pde_inside": inside(pde), "scheme_inside": inside(scheme)}
-
-
-def family_condition(x0: Fraction, t_end: Fraction, max_speed: Fraction, kappa: Fraction,
-                     lower: Fraction, upper: Fraction) -> dict:
-    """T * max|u0| / kappa < distance from x0 to the nearer end, strictly (VARIABLE_DT_STATEMENT.md, C3): then a step
-    control that aims at Courant number kappa takes fewer steps than there are constant cells on every fine grid."""
-    width = Fraction(t_end) * Fraction(max_speed) / Fraction(kappa)
-    room = min(Fraction(x0) - Fraction(lower), Fraction(upper) - Fraction(x0))
-    return {"holds": width < room, "width": width, "room": room}
-
-
-def end_signs(left: Fraction, right: Fraction, x0: Fraction, t_end: Fraction, kappa: Fraction,
-              lower: Fraction, upper: Fraction) -> dict:
-    """Hypotheses (E) and (R) of NOTEBOOK_RUNS_STATEMENT.md's second route, on a Burgers jump `left` | `right` at x0:
-    the way through H11 that counts no steps. (E): left <= 0 or right >= 0. (R), for left < right only: kappa < 1 and width =
-    T * M * (1 + kappa)/2 < room, strictly, M = max(|left|, |right|), room = the distance from x0 to the right end if
-    right = M, to the left end if -left = M, the larger if both. `why` names the first one that fails."""
-    left, right, x0, t_end, kappa, lower, upper = map(Fraction, (left, right, x0, t_end, kappa, lower, upper))
-    out = {"holds": False, "shock": left > right, "width": None, "room": None, "side": None}
-    if left == right or not lower < x0 < upper:
-        return {**out, "why": "the argument is for a jump inside the window"}
-    if left > 0 > right:
-        return {**out, "why": f"a = {left} > 0 > b = {right}: neither a <= 0 nor b >= 0"}
-    if left > right:
-        return {**out, "holds": True, "why": ""}
-    top = max(abs(left), abs(right))
-    room, side = max([(upper - x0, "right")] * (right == top) + [(x0 - lower, "left")] * (-left == top))
-    out.update(width=t_end * top * (1 + kappa) / 2, room=room, side=side)
-    if kappa >= 1:
-        return {**out, "why": f"a < b needs cfl_desired < 1, and it is {kappa}"}
-    if out["width"] >= room:
-        return {**out, "why": f"a < b needs T * max|u0| * (1 + cfl_desired)/2 = {out['width']} (about "
-                              f"{float(out['width']):.6g}) < {room}, the distance from the jump to the {side} end"}
-    return {**out, "holds": True, "why": ""}
 
 
 _LINEAR = re.compile(r"(?:([-+]?\d+(?:/\d+)?)\*)?u")

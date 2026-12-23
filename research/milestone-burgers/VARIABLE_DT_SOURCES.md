@@ -252,7 +252,7 @@ numerical flux: H4. u_0 ∈ L1 ∩ L∞: H10. ℝ^N: H11. Fixed λ: H7. This is 
 
 | candidate | variable dt in theorem? | λ hypothesis | 1D CFL constant (Godunov, Burgers) | other hypotheses vs H-rows | usable for cfl 0.9 |
 |---|---|---|---|---|---|
-| [OS] Thm 3 | yes: Δt^n varies with n (and locally in space, via 𝒞^n) | bounded above only, locally, per step: (4.5) (for Godunov, Remark 2's (4.7) Λ_j^n\|f'(u)\| ≤ 1 on neighbouring values); no lower bound; Δ = max(Δx_j, Δt^n) → 0 | 1, local: max_j c_n ≤ 1 per step, H7v's c_n (run: ≈ 0.9) | H1, H3, H4, H5, H9 as for the fixed run; L∞ ∩ L1 ∩ BV data by cell averaging (§4, not inside the theorem): H10; whole line: H11; the family Δ → 0: (c) | yes, for Riemann data: built 2026-12-22 (H10's L1 reduction argued, H11 with the logged step count) |
+| [OS] Thm 3 | yes: Δt^n varies with n (and locally in space, via 𝒞^n) | bounded above only, locally, per step: (4.5) (for Godunov, Remark 2's (4.7) Λ_j^n\|f'(u)\| ≤ 1 on neighbouring values); no lower bound; Δ = max(Δx_j, Δt^n) → 0 | 1, local: max_j c_n ≤ 1 per step, H7v's c_n (run: ≈ 0.9) | H1, H3, H4, H5, H9 as for the fixed run; L∞ ∩ L1 ∩ BV data by cell averaging (§4, not inside the theorem): H10; whole line: H11; the family Δ → 0: (c) | yes, for Riemann data, on paper (H10's L1 reduction argued, H11 with the logged step count); not used by the code |
 | [Sa] Thm III | yes: Δt^n = \|t^{n+1} − t^n\| | bounded above only: Λ^x = max_{j,n} Δt^n/Δx_j in (2.4), "uniformly as δ → 0"; no lower bound | 1, global: (2.4) ⇔ max c_n* ≤ 1, H7v's starred form (run: ≈ 0.90000000000000013) | H2-H5, H8, H9; L1 ∩ L∞ ∩ BV data, T_δ cell averages: H10; ℝ^2 (ℝ, our 1D reading of "We lose no generality"): H11; uniformity in δ: (c) | the same reductions would serve; not built, [OS] is the one cited |
 | [CCL] Thm 2.1 | no (uniform t_n = nτ); a remark says it "remains true for nonuniform time-discretizations satisfying the standard restrictions", unstated | τ bounded above and below, (2.1) h/γ ≤ τ ≤ γh | 1/2 (p_K = 2 in 1D, (2.7)) | H2-H5; BV ∩ L∞ (no L1, local estimate on A_t): H10; mesh (2.1)-(2.3): the uniform grid | no (0.9 > 1/2; τ fixed in the theorem) |
 | [CM] Thm 1 | no | fixed λ^x | 1 ((1.2), λ max\|f'\| ≤ 1 on [a, b]) | H2-H6, H10, H11; fixed λ: H7 | no (the run has no fixed λ) |
@@ -272,12 +272,11 @@ decides the fixed-step theorem, and it runs nothing, so it has no step log.
 The reading also has a limit: [Sa] prints its theorems for ℝ^2, and our 1D reading rests on its "We lose no generality by
 doing this" and on its proofs, which are partly written in 1D (section [Sa]).
 
-## Coverage proposal (2026-12-18; replaced by a built route, 2026-12-22)
+## Coverage proposal (2026-12-18; not used by the code)
 
-**Status.** Built, with [OS] Theorem 3 in place of [Sa] Theorem III: `os_route` in physverify/solvers/clawpack.py and
-`with_os_route` in physverify/spec/convergence.py. The reasons are in VARIABLE_DT_STATEMENT.md. Item by item: 1 built; 2 built;
-3 **outdated**, corrected in place below; 4 replaced ([OS] is cited, [Sa] is not used); 5 built with [OS]'s local bound, plus the
-global bound that the reduction needs. The text below is the proposal as written, except item 3. It is kept as a record.
+**Status.** Not used by the code. The convergence report decides variable-step runs by Statement N of NOTEBOOK_RUNS_STATEMENT.md, which
+cites no convergence theorem. The argument below stays as a second proof, with [OS] Theorem 3 in place of [Sa] Theorem III
+(VARIABLE_DT_STATEMENT.md). Item 3 is **outdated** and corrected in place. The text below is the proposal as written, except item 3. It is kept as a record.
 
 1. **H11 for a variable step.** The `bc_certificate` proof (physverify/solvers/hypotheses.py, module docstring) counts
    steps. It asks that each step update cell i from cells i − 1, i, i + 1 by the same floating-point operations at

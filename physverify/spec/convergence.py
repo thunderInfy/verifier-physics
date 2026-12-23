@@ -735,7 +735,7 @@ def _per_step_row(config: dict, flux: str, mono: Fraction | None, why: str | Non
     c = Hy.per_step_cfl(r["log"], r["dx"], c_max, mono)
     c0 = Hy.per_step_cfl(r["log"], r["dx"], c_max, mono, s0=r["s0"])
     log = {"dx": str(r["dx"]), "s0": str(r["s0"]), "accepted": r["accepted"], "rejected": r["rejected"],
-           "steps": [[str(dt), str(s)] for dt, s in r["log"]], "complete": r["complete"],
+           "steps": [[str(dt), str(s)] for dt, s in r["log"]], "clock": float(r["t"]), "complete": r["complete"],
            "missed_outputs": r["missed_outputs"]}
     scope = "" if r["complete"] else f"{r['incomplete_reason']}. "
     if c["holds"] is None:
@@ -769,32 +769,38 @@ def with_per_step(scheme: dict, config: dict, flux: str, *, checked_h5=None) -> 
     return dict(scheme, hypotheses=rows[:at] + [h7v] + rows[at:])
 
 
-def with_os_route(scheme: dict, res: dict, checked_cfl: tuple) -> dict:
-    """The report of a run with a variable time step, with the second route in run["route"]: [OS] Theorem 3
-    (clawpack.os_route, on the H7v row's step log) once H1-H5, H8 and H9 hold as for the fixed step. When it holds, the
-    run's summary, verdict and exit code are the route's (0, as for any argued coverage) and run["fixed_step"] keeps
-    the link's. No hypothesis row changes: H6, H7, H10 and H11 are the fixed-step theorem's. Any other run: unchanged.
-    H9 with efix=False: the route takes the run for data of one sign, where it is the run with the fix
-    (clawpack.same_run_without_fix), and only if the flux with the fix is the spec's."""
+def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple) -> dict:
+    """The report of a run with a variable time step, with the second route in run["route"]: our bound for one jump
+    (clawpack.jump_route, on the H7v row's step log) once H1-H5, H8 and H9 hold as for the fixed step and the link found
+    the flux to be Godunov's for Burgers. When it holds, the run's summary and verdict are the route's, run["fixed_step"]
+    keeps the link's, and run["covered_to"] and run["reached_T"] say how far: the exit code is 0 only when the run
+    reached T, and 3 (undecided, for the run as asked) when it is covered up to an earlier time. No hypothesis row
+    changes: H6, H7, H10 and H11 are the fixed-step theorem's. Any other run: unchanged. H9 with efix=False: the route
+    takes the run for data of one sign, where it is the run with the fix (clawpack.same_run_without_fix), and only if
+    the flux with the fix is the spec's."""
     from ..solvers import clawpack as K
     if K._variable(res["config"])[:2] != ("ok", True):
         return scheme
     status = {r["id"]: r for r in scheme["hypotheses"]}
     s, (h5, issue) = res["summary"], checked_cfl
     mine = {"H6": ["cfl_bound"], "H7": ["dt_variable=True"], "H10": ["data_class"], "H11": ["bc_certificate"]}  # the route's own
-    if res.get("implied_flux_with_fix") == "PASS" and K.same_run_without_fix(res["config"]):
+    with_fix = res.get("implied_flux_with_fix") == "PASS" and K.same_run_without_fix(res["config"])
+    if with_fix:
         mine["H9"] = [x for x in s["not met"].get("H9", []) if x == "efix=False" or x.startswith("implied flux fails")]
     reasons = [f"{h} {word}: {', '.join(left)}" for word, lines in (("not met", s["not met"]), ("not decided", s["not decided"]))
                for h in lines for left in [[x for x in lines[h] if x not in mine.get(h, [])]] if left]
     reasons += [f"{h} is {status[h]['status']}" for h, ok in (("H2", (CERTIFIED,)), ("H3", (CERTIFIED,)),
                                                              ("H4", (CERTIFIED, ARGUED))) if status[h]["status"] not in ok]
-    reasons += [issue] if issue else []
-    route = K.os_route(res["config"], status["H7v"].get("step_log"), h5[0], status["H7v"].get("reason", ""))
+    reasons += [issue] if issue else [] if h5[0] is not None else ["no checked H5 bound"]
+    if not with_fix and not any(ln["check"] == "implied flux" and ln["verdict"] == "PASS" for ln in res["flux"]):
+        reasons.append("the flux is not shown to be Godunov's for Burgers")
+    route = K.jump_route(res["config"], status["H7v"].get("step_log"), status["H7v"].get("reason", ""))
     if reasons or route["verdict"] != "HOLDS":
-        route = {**{k: v for k, v in route.items() if k != "text"}, "verdict": "REFUSED", "reasons": reasons + route["reasons"]}
-        return dict(scheme, run=dict(scheme["run"], route=route))
+        kept = {k: route[k] for k in ("by", "argued", "numbers") if k in route}
+        return dict(scheme, run=dict(scheme["run"], route={**kept, "verdict": "REFUSED", "reasons": reasons + route["reasons"]}))
     old = scheme["run"]
-    return dict(scheme, run=dict(old, summary=route["text"], verdict="COVERED", exit=0, route=route,
+    return dict(scheme, run=dict(old, summary=route["text"], verdict="COVERED", exit=0 if route["reached_T"] else 3,
+                                 covered_to=route["tau"], reached_T=route["reached_T"], route=route,
                                  fixed_step={k: old[k] for k in ("summary", "verdict", "exit")}))
 
 
@@ -825,7 +831,7 @@ def render(rep: dict, head: str = "") -> str:
             if route:
                 out += ["**Run, variable-step route:** " + (
                     f"{run['summary']}." if route["verdict"] == "HOLDS" else
-                    f"not covered through {route['theorem']} either: {'; '.join(route['reasons'])}."), ""]
+                    f"NOT COVERED: {'; '.join(route['reasons'])}."), ""]
         out += ["| # | level | hypothesis | status | assurance | reason |", "|---|---|---|---|---|---|"]
         for r in s["hypotheses"]:
             parts = [r["reason"]] + [f"{label}: {r[k]}" for k, label in
@@ -924,7 +930,7 @@ def main(argv=None) -> int:
         current = run_rows(rep["schemes"][0], res, K.HYPOTHESIS, checked_cfl=cfl,
                            theorem=spec_theorem(hashlib.sha256(data).hexdigest()))
         current = with_per_step(current, res["config"], spec["system"]["pde"]["flux"], checked_h5=cfl[0])
-        current = with_os_route(current, res, cfl)
+        current = with_jump_route(current, res, cfl)
         rep = dict(rep, run={"setup": a.run, "required": required, **told}, schemes=[current])
         code = current["run"]["exit"]
     if a.json:

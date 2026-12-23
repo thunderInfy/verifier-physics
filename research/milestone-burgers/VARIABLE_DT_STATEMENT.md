@@ -1,6 +1,8 @@
 # Convergence with a variable time step: what theorem, and do its hypotheses hold?
-Note, 2026-12-22. Real arithmetic; **rounding is not modelled**. Items 1 to 3 of the recommendation are built (same day): `os_route`
-in `physverify/solvers/clawpack.py`, shown by the convergence report in run mode.
+Note, 2026-12-22. Real arithmetic; **rounding is not modelled**. **Not used by the code.** This is a second proof, through [OS]
+Theorem 3 and a step count, with no rate. The convergence report decides variable-step runs by Statement N of
+`NOTEBOOK_RUNS_STATEMENT.md` (`jump_route` in `physverify/solvers/clawpack.py`), which gives an error bound and asks for less. Where this
+note says what "the route" or the recommendation checks, it means this second proof.
 
 **Answer.** For Riemann data (one jump), first order, with the entropy fix: **build it**. PyClaw's step control then gives exactly
 the CFL bound the theorem needs. For general data: **state the limit**. The CFL bound is not guaranteed there: PyClaw's Courant
@@ -192,7 +194,7 @@ the left side is 1.11 and the condition fails; the test run took 450 steps again
 
 **The other way.** When a ≤ 0 or b ≥ 0 no count is needed: signs settle both ends, for (2, 0.5) too. A rarefaction then asks κ < 1 and
 T·M(1 + κ)/2 < the distance on the side that carries M, for λ_n·M ≤ 1. See the second route in `NOTEBOOK_RUNS_STATEMENT.md`.
-Statement N there needs neither condition on κ nor on the distance: it bounds the L1 error directly. The count is still what covers a > 0 > b.
+Statement N there needs neither condition on κ nor on the distance: it bounds the L1 error directly. It leaves out a > 0 > b. There the count covers single runs on paper, and the code covers none.
 
 ## Recommendation: build it, for Riemann data; state the limit for the rest
 Smallest list, with the grade each item could reach:
