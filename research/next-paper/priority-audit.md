@@ -39,7 +39,7 @@ In all three, the step from specification to Lean statement is manual, so the ga
 - **What that grade rests on:** a recorded Lean run, `research/milestone-burgers/GodunovSpec.check.json`. CI does not rerun Lean. The grade lapses if the spec, the Lean sources, the toolchain or the Mathlib pin change.
 - **Checked in exact Python:** for one fixed-step PyClaw setup, its settings, its boundaries and the CFL bound at the initial data.
 - **Argued on paper:** that a Lipschitz bound on a box is enough for the cited theorem, and the reduction of the initial data.
-- **Limits:** one spec. The convergence theorem is cited, not proved here, and the PyClaw run, which uses floating point, is not proven. The report covers only that fixed-step setup; the published notebook's variable-step setup is not covered.
+- **Limits:** one spec. The convergence theorem is cited, not proved here, and the PyClaw run, which uses floating point, is not proven. The report's fixed-step route covers only that setup. The published notebook's variable-step runs are not covered by it; a second route covers their convergence as Δx → 0 (theorem cited, reduction argued, one assumption on the step control for rarefactions), not the quality of a run at N = 200. See [NOTEBOOK_RUNS_STATEMENT.md](../milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md).
 
 ## 2. Three results that could carry a paper
 
