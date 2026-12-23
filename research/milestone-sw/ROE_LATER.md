@@ -11,6 +11,7 @@ assumptions below.
 The steps below are prescribed. [ROE_CONTROLLER.md](ROE_CONTROLLER.md)
 shows how one adaptive call selects all three for Roe and reports a
 separate binary64 replay with an HLL control.
+[ROE_RUN.md](ROE_RUN.md) shows that no positive CFL limit protects a whole run.
 
 Use three periodic cells numbered from zero, g = dx = 1, the classic Python
 order-1 update with `efix = False`, no sources and no capacity scaling. Take
