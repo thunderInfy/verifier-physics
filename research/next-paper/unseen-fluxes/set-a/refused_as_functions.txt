@@ -1,0 +1,61 @@
+2049 states: 49 pairs of small integers, 2000 random pairs; a random delta > 0 at each
+development strings: 42, of which 27 use no name but uL, uR, delta and are compared
+
+4 (claude) Godunov (exact Riemann solver, shock/rarefaction cases)
+    refused besides `if`: nothing
+    equals development string 7, 16, 22, 23: max(max(uL, 0)^2, min(uR, 0)^2)/2
+5 (claude) Godunov (min/max form)
+    refused besides `if`: nothing
+    equals development string 7, 16, 22, 23: max(max(uL, 0)^2, min(uR, 0)^2)/2
+10 (claude) Murman-Roe (upwind cases)
+    refused besides `if`: nothing
+    equals development string 19, 27: (uL^2 + uR^2)/4 - abs(uL + uR)*(uR - uL)/4
+11 (claude) Roe with LeVeque transonic fix (Clawpack fluctuation form)
+    refused besides `if`: nothing
+    equals development string 7, 16, 22, 23: max(max(uL, 0)^2, min(uR, 0)^2)/2
+12 (claude) Roe with Harten's entropy fix
+    refused besides `if`: the name delta
+    equals development string 32: (uL^2 + uR^2)/4 - (sqrt(((uL + uR)/2)^2) + ((delta - sqrt(((uL + uR)/2)^2) + sqrt((delta - sqrt(((uL + uR)/2)^2))^2))/2)^2/(2*delta))*(uR - uL)/2
+13 (claude) Roe with Harten-Hyman entropy fix
+    refused besides `if`: nothing
+    equals no development string
+14 (claude) Roe with local Lax-Friedrichs entropy fix (Roe-LLF, RF)
+    refused besides `if`: nothing
+    equals no development string
+21 (claude) HLL
+    refused besides `if`: division by an expression in the states
+    equals development string 36: ((max(max(uL, uR), 0))*uL^2/2 - (min(min(uL, uR), 0))*uR^2/2 + (min(min(uL, uR), 0))*(max(max(uL, uR), 0))*(uR - uL))/((max(max(uL, uR), 0)) - (min(min(uL, uR), 0)))
+22 (claude) Central-upwind (Kurganov-Noelle-Petrova)
+    has no `if`
+    no value at 1 states, uL = uR = 0 at all of them: True
+    equals development string 36: ((max(max(uL, uR), 0))*uL^2/2 - (min(min(uL, uR), 0))*uR^2/2 + (min(min(uL, uR), 0))*(max(max(uL, uR), 0))*(uR - uL))/((max(max(uL, uR), 0)) - (min(min(uL, uR), 0)))
+26 (codex) Godunov (exact Riemann solver)
+    refused besides `if`: nothing
+    equals development string 7, 16, 22, 23: max(max(uL, 0)^2, min(uR, 0)^2)/2
+30 (codex) Roe (upwind form)
+    refused besides `if`: nothing
+    equals development string 19, 27: (uL^2 + uR^2)/4 - abs(uL + uR)*(uR - uL)/4
+32 (codex) Roe with a transonic rarefaction fix
+    refused besides `if`: nothing
+    equals development string 7, 16, 22, 23: max(max(uL, 0)^2, min(uR, 0)^2)/2
+33 (codex) Roe with Harten's entropy fix
+    refused besides `if`: the name delta
+    equals development string 32: (uL^2 + uR^2)/4 - (sqrt(((uL + uR)/2)^2) + ((delta - sqrt(((uL + uR)/2)^2) + sqrt((delta - sqrt(((uL + uR)/2)^2))^2))/2)^2/(2*delta))*(uR - uL)/2
+44 (codex) HLL (Davis wave speeds)
+    refused besides `if`: division by an expression in the states
+    equals development string 36: ((max(max(uL, uR), 0))*uL^2/2 - (min(min(uL, uR), 0))*uR^2/2 + (min(min(uL, uR), 0))*(max(max(uL, uR), 0))*(uR - uL))/((max(max(uL, uR), 0)) - (min(min(uL, uR), 0)))
+45 (codex) HLLE (Einfeldt wave speeds)
+    refused besides `if`: division by an expression in the states
+    equals no development string
+47 (codex) Kurganov-Noelle-Petrova central-upwind
+    refused besides `if`: division by an expression in the states
+    equals development string 36: ((max(max(uL, uR), 0))*uL^2/2 - (min(min(uL, uR), 0))*uR^2/2 + (min(min(uL, uR), 0))*(max(max(uL, uR), 0))*(uR - uL))/((max(max(uL, uR), 0)) - (min(min(uL, uR), 0)))
+48 (codex) Kurganov-Lin central-upwind with antidiffusion
+    refused besides `if`: division by an expression in the states, the function minmod
+    equals development string 15, 21, 29: max(uL, 0)^2/2 + min(uR, 0)^2/2
+
+of the 16 strings with `if`: 11 equal a development function, 2 have the parameter delta, 3 are new
+new functions, by the numbers of their strings: [[13, 45], [14]]
+with `if` alone added, still refused: 7 of 16
+13 equals (uL^2+uR^2)/4 - max(|uL+uR|/2, (uR-uL)/2)*(uR-uL)/2: True
+14 at uL = 1 and uR = 1e-6, 0, -1e-6: 0.500000, 0.750000, 0.750001

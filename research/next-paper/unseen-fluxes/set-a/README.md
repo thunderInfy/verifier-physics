@@ -117,6 +117,31 @@ The three readings agree at all 55 states for all 17 certified strings.
 
 In the judge's rule `if` counts as a name. By the tool's own reason, the 31 are: `if` 16, `lam` 13, `alpha` 1, `cfl` 1.
 
+## Post hoc, after the results were known: the strings with `if`, as functions
+
+Would the tool answer much more if it read `if`? We compared the 16 strings with `if`, and number 22 of `A.json` (all numbers
+count from 1), with the development strings: exact fractions, 49 pairs of small integers and 2,000 random pairs, each with a
+random delta > 0. Of the 42 development strings, 27 use no name but uL, uR and delta; only these were compared. Equality is
+tested, not proved. Script `refused_as_functions.py`, output `refused_as_functions.txt`.
+
+| the 16 strings with `if` | strings | numbers |
+|---|---|---|
+| equal a development function | 11 | Godunov 4, 5, 11, 26, 32; Engquist-Osher 48; Roe without a fix 10, 30; HLL 21, 44, 47 |
+| have a free parameter delta | 2 | Roe with Harten's fix 12, 33 |
+| new | 3 | 13, 45; 14 |
+
+- Number 22, which has no `if`, is the same HLL function. It has no value at uL = uR = 0, where it is 0/0.
+- The two strings with delta equal a development string with the same delta.
+- The 3 new strings are 2 functions. Numbers 13 (Roe with the Harten-Hyman fix) and 45 (HLLE) are one function. It can be written
+  without `if`: (uL^2+uR^2)/4 - max(|uL+uR|/2, (uR-uL)/2)*(uR-uL)/2.
+- The other is number 14, Roe with a local Lax-Friedrichs fix. It is discontinuous where uL*uR = 0: at uL = 1 it is 0.500000 for
+  uR = 1e-6 and 0.750000 for uR = 0.
+- If the tool read `if` and nothing else changed, 7 of the 16 would still be refused: 2 for the name delta, and 5 because they
+  divide by an expression in the states (21, 44, 45, 47, 48; number 48 also uses `minmod`).
+
+So reading `if` would be a convenience for the user. It would add at most two functions here. We give no R for these strings: none
+was certified. Set A is development data from now on. A later version of the tool needs fresh fluxes.
+
 ## Disclosures
 
 - A model's list is what a model recalls, not a survey of the literature.
