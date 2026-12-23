@@ -69,7 +69,7 @@ controller is not in our copy: we assume it starts at `dt_initial` and visits ev
   (TESTED with `dt_initial` 1e-9). If the last number was 0, dt = `dt_max` (default 1e99).
 - Then dt is cut to land on the next output time, and lengthened by at most 1e-14·t if that lands on it. The lengthening adds up to
   1e-14·T/Δx to λ_n, unbounded as Δx → 0. The acceptance test still gives c_n ≤ `cfl_max`. A bound that rests on the *proposed* dt
-  needs the step control without the lengthening as a hypothesis (`NOTEBOOK_RUNS_STATEMENT.md`, (F)).
+  needs the step control without the lengthening as a hypothesis (`NOTEBOOK_RUNS_STATEMENT.md`, (F) of the second route).
 - After a rejection q is unchanged, so the retry has number at most κ ≤ `cfl_max` (κ > `cfl_max` raises, S:595). So there is at
   most one rejection per accepted step, apart from the 1e-14·t lengthening.
 - `max_steps` (default 10000) counts attempts, separately for each output interval (S:605). The error at its end fires only if
@@ -191,8 +191,8 @@ Our variable-step fixture (a = −1, b = 1, ends at distance 1, T = 1/2, κ = 0.
 the left side is 1.11 and the condition fails; the test run took 450 steps against 400 cells a side.
 
 **The other way.** When a ≤ 0 or b ≥ 0 no count is needed: signs settle both ends, for (2, 0.5) too. A rarefaction then asks κ < 1 and
-T·M(1 + κ)/2 < the distance on the side that carries M, for λ_n·M ≤ 1. See `NOTEBOOK_RUNS_STATEMENT.md`. The count is still what covers
-a > 0 > b.
+T·M(1 + κ)/2 < the distance on the side that carries M, for λ_n·M ≤ 1. See the second route in `NOTEBOOK_RUNS_STATEMENT.md`.
+Statement N there needs neither condition on κ nor on the distance: it bounds the L1 error directly. The count is still what covers a > 0 > b.
 
 ## Recommendation: build it, for Riemann data; state the limit for the rest
 Smallest list, with the grade each item could reach:

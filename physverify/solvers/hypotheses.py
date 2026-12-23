@@ -26,7 +26,7 @@ steps: one step later the ghost value may already differ from W's cell.
 
 Boundary (H11) without a count, for Burgers with the Godunov flux and a jump a | b: if a <= 0 or b >= 0 and lam_n *
 max(|a|, |b|) <= 1 at every step, the signs of the end cells make the bounded run the whole-line run at every step
-(research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md, step 3; argued there). `end_signs` decides the inequalities.
+(research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md, step 3; in Lean, `windowRun_eq_run`). `end_signs` decides the inequalities.
 
 Per-step CFL (H7v), exact on the logged accepted steps. A run's step log holds, for each step the code accepted, its
 time step dt_n and s_n = sup|f'| over the hull [min u^n, max u^n] of the values the step read, both exact rationals
@@ -104,8 +104,8 @@ def family_condition(x0: Fraction, t_end: Fraction, max_speed: Fraction, kappa: 
 
 def end_signs(left: Fraction, right: Fraction, x0: Fraction, t_end: Fraction, kappa: Fraction,
               lower: Fraction, upper: Fraction) -> dict:
-    """The hypotheses (E) and (R) of NOTEBOOK_RUNS_STATEMENT.md on a Burgers jump `left` | `right` at x0, the way
-    through H11 that counts no steps. (E): left <= 0 or right >= 0. (R), for left < right only: kappa < 1 and width =
+    """Hypotheses (E) and (R) of NOTEBOOK_RUNS_STATEMENT.md's second route, on a Burgers jump `left` | `right` at x0:
+    the way through H11 that counts no steps. (E): left <= 0 or right >= 0. (R), for left < right only: kappa < 1 and width =
     T * M * (1 + kappa)/2 < room, strictly, M = max(|left|, |right|), room = the distance from x0 to the right end if
     right = M, to the left end if -left = M, the larger if both. `why` names the first one that fails."""
     left, right, x0, t_end, kappa, lower, upper = map(Fraction, (left, right, x0, t_end, kappa, lower, upper))

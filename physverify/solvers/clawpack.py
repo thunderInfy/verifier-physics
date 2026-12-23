@@ -1659,7 +1659,7 @@ def os_route(config, log, bound, why="") -> dict:
     of OS_NOTE does, each decided in Fraction arithmetic; else REFUSED, with the reasons. Decided here: the setting of
     Proposition B, dt_n/dx * max|u^n| <= 1 and dt_n/dx * max|u0| <= 1 at every logged step, a complete log, and the ends of
     the window in one of two ways, named in `ends`: "step count" (H11 with N = the logged accepted steps, H10 with that N,
-    and the family condition of C3) or, if that fails, "end signs" (hypotheses.end_signs; SIGNS_NOTE). efix=False is
+    and the family condition of C3) or, if that fails, "end signs" (hypotheses.end_signs; SIGNS_NOTE, second route). efix=False is
     accepted only for data of one sign (`same_run_without_fix`). The caller decides H1-H5, H8 and H9.
     "Reaches T": PyClaw's clock equals the binary64 number of every output time on return, the last being T. The sum
     of the logged dt_n can differ from T by the clock's rounding; the gap is reported, not judged."""
@@ -1728,7 +1728,7 @@ def os_route(config, log, bound, why="") -> dict:
 
 
 def _os_by_signs(data, g, T, M, kappa, cap, local, start, e, argued, numbers) -> dict:
-    """os_route's result when every condition holds and the ends are decided by the signs of the data (`e`)."""
+    """os_route's result when every condition holds and the signs of the data (`e`) decide the ends (SIGNS_NOTE, second route)."""
     a, b, about, window = data["left"], data["right"], f"{float(start['max_c']):.6g}", f"[{g['lower']}, {g['upper']}]"
     note = (f"u0 is not in L1(R); {'a <= 0' if a <= 0 else 'b >= 0'} and dt_n/dx * max|u0| <= 1 at every step make this run the "
             f"whole-line run on the window, with no step count, and a weighted comparison for unequal steps carries the "

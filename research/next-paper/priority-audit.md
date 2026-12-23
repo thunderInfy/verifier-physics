@@ -39,7 +39,12 @@ In all three, the step from specification to Lean statement is manual, so the ga
 - **What that grade rests on:** a recorded Lean run, `research/milestone-burgers/GodunovSpec.check.json`. CI does not rerun Lean. The grade lapses if the spec, the Lean sources, the toolchain or the Mathlib pin change.
 - **Checked in exact Python:** for one fixed-step PyClaw setup, its settings, its boundaries and the CFL bound at the initial data.
 - **Argued on paper:** that a Lipschitz bound on a box is enough for the cited theorem, and the reduction of the initial data.
-- **Limits:** one spec. The convergence theorem is cited, not proved here, and the PyClaw run, which uses floating point, is not proven. The report's fixed-step route covers only that setup. The published notebook's variable-step runs are not covered by it; a second route covers their convergence as Δx → 0 (theorem cited, reduction argued, one assumption on the step control for rarefactions), not the quality of a run at N = 200. See [NOTEBOOK_RUNS_STATEMENT.md](../milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md).
+- **Limits:** one spec. The convergence theorem is cited, not proved here, and the PyClaw run, which uses floating point, is not proven. The report's fixed-step route covers only that setup. The published notebook's variable-step runs are not covered by it; a second route in the report covers their convergence as Δx → 0 (theorem cited, reduction argued, one assumption on the step control for rarefactions), with no rate and not the quality of a run at N = 200. The report does not use the L1 bound in the next bullet. See [NOTEBOOK_RUNS_STATEMENT.md](../milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md).
+- **An L1 bound for the notebook's runs:** for one jump a | b with a ≤ 0 or b ≥ 0, the L1 error on the window is at most \|a − b\|(√(MTΔx) + (3/2)Δx), M = max(\|a\|, \|b\|), at every time up to the one the run reaches (NOTEBOOK_RUNS_STATEMENT.md, Statement N).
+  - Proved in Lean, for the scheme over the real numbers, with the jump on a cell face and accepted steps: \|a − b\|√(MtΔx) at the end of a step (`fan_rate`, `shock_rate`, both in `jump_rate`), plus \|a − b\|Δx inside a step (`fan_rate_between`, `shock_rate_between`), and the limit (`fan_limit`, `shock_limit`).
+  - Argued: the other Δx/2, for a jump off a cell face; that PyClaw's accepted steps satisfy the hypotheses and its code computes the scheme.
+  - Cited: that the explicit fan and shock are the entropy solutions.
+  - Not covered: floating-point numbers, and a > 0 > b. The bound is not sharp, and we have not searched for this proof in print.
 
 ## 2. Three results that could carry a paper
 
