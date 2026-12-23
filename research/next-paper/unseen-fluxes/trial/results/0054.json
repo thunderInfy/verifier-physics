@@ -27,8 +27,12 @@
   "readings": {
    "third_reader": "compared at 55 of 55 states"
   },
-  "consistency": "fails at u = 1",
+  "consistency": {
+   "fails_at": "1",
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
   "contradictions": [],
-  "seconds": 0.0
+  "seconds": 0.1
  }
 }

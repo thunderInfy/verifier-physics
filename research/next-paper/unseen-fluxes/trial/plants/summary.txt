@@ -1,4 +1,6 @@
 NO CONTRADICTION FOUND
+crashes and unusable answers of the command: 0
+crashes of exact Python: 0 questions, 0 strings
 3 of 3 strings judged
 outcomes:
      3  certified, R > 0
@@ -9,12 +11,27 @@ by kind:
 distribution of R:
      1  5/17
      2  5/6
-exact Python on the certified bounds:
-     3  confirmed at 101/100 R
+both halves by exact Python: 3 of 3 certified with R > 0
+  (a) monotone at R, besides Lean:
+     3  exact Python
+  (b) a decreasing pair just above R, besides Lean:
+     3  exact Python, at 101/100 R
+certified with R = 0, not in the counts above: 0; a decreasing pair at 1/100 shown by exact Python 0, by the pair search 0, by nobody 0
+distinct functions (tested equal) certified with R = 0: 0
+F(u, u) = u^2/2 at the nine u, but not on the wider list: 0
+strings without an answer, each in the first group that applies: 0
+     0  uses a name other than uL, uR
+     0  uses a function other than abs, max, min
+     0  divides by an expression with uL or uR
+     0  constant our Lean reader does not take
+     0  solver does not support this form
+     0  other
 third reader, where the tool's reading was compared:
      3  compared at 55 of 55 states
+seconds of the command over all strings: median 4.5, largest 9.4; timeouts: 0
 time and memory of the command, by size:
-  size  1: 3 strings; seconds median 4.5, largest 9.4; MB median 2367, largest 2367; judge's seconds median 5.4, largest 6.6
+  size  1: 3 strings; seconds median 4.5, largest 9.4; MB median 2367, largest 2367; judge's seconds median 2.0, largest 2.8
 distinct strings: 3; distinct functions (tested equal at 55 states): 3 among the 3 strings the third reader takes
 repeats of the 42 development strings: 0 as strings, 0 as functions (tested equal)
+coverage (certified or inconsistent; a timeout counts as no answer): 3 of 3 strings; 3 of 3 of those in uL and uR alone; 3 of 3 of those that also use no function but abs, max, min
 answer rate: 3 of 3. This is no evidence of coverage: we wrote the generator.

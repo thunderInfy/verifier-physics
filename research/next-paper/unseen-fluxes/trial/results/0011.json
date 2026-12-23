@@ -26,16 +26,24 @@
   "readings": {
    "third_reader": "compared at 55 of 55 states"
   },
-  "consistency": "holds at the tested u",
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
   "python": {
    "asked": {
     "at R": "verified",
     "101/100 R": "refuted"
    },
+   "crashes": {},
    "own_pairs": {},
-   "result": "confirmed at 101/100 R"
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "exact Python": "101/100"
+   }
   },
   "contradictions": [],
-  "seconds": 3.2
+  "seconds": 4.0
  }
 }

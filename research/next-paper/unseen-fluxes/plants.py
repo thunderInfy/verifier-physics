@@ -4,6 +4,7 @@ Can the judge say no? Each plant changes the tool's recorded answer, or its read
 (DIR as written by judge.py), and hands it to the same `judge.examine` the runner uses. No Lean is needed."""
 
 import argparse
+import collections
 import concurrent.futures
 import json
 import re
@@ -12,7 +13,7 @@ from pathlib import Path
 
 import judge
 
-EACH = 5                                                            # strings per plant, R times 1.05 excepted
+EACH = 5                                                            # strings per plant, except those in ALL
 
 
 def times(k: Q):
@@ -48,9 +49,21 @@ def misread(r: dict) -> dict | None:
     return r | {"lean_tree": r["lean_tree"].replace("div 100 num", "div 10 num", 1)}
 
 
-PLANTS = {"R doubled": times(Q(2)), "R halved": times(Q(1, 2)), "R times 1.05": times(Q(21, 20)), "uL and uR swapped": swapped,
+PLANTS = {"R doubled": times(Q(2)), "R halved": times(Q(1, 2)), "R times 1.05": times(Q(21, 20)),
+          "R times 1.01": times(Q(101, 100)), "R times 0.99": times(Q(99, 100)), "uL and uR swapped": swapped,
           "decimal misread": misread, "called inconsistent": called_inconsistent,
           "certified though inconsistent": called_certified, "R = 0 on kind M": zero}
+
+ALL = ("R times 1.05", "R times 1.01", "R times 0.99")              # on every string of kind M or S with a certified R > 0
+
+
+def caught_by(contradictions: list[str]) -> str:
+    """Exact Python if it alone would have been enough. "Only the pair search" is a plant that Python let pass."""
+    if not contradictions:
+        return "nothing"
+    if any(c.startswith("exact Python") for c in contradictions):
+        return "exact Python"
+    return "only the pair search" if all(c.startswith("a decreasing pair") for c in contradictions) else "another check"
 
 
 def examine(record: dict) -> dict:
@@ -76,17 +89,18 @@ def main() -> None:
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     found = records(a.folders)
-    jobs = [(name, r) for name in PLANTS for r in choose(name, found, len(found) if name == "R times 1.05" else EACH)
-            if name != "R times 1.05" or r["row"]["kind"] in judge.MONOTONE]
+    jobs = [(name, r) for name in PLANTS for r in choose(name, found, len(found) if name in ALL else EACH)
+            if name not in ALL or r["row"]["kind"] in judge.MONOTONE]
     with concurrent.futures.ThreadPoolExecutor(judge.WORKERS) as pool:
         verdicts = list(pool.map(lambda job: examine(job[1]), jobs))
     table = [{"plant": name, "string": r["row"]["name"], "kind": r["row"]["kind"], "size": r["row"]["size"],
-              "planted": r["answer"].get("R"), "caught": bool(v["contradictions"]), "by": v["contradictions"],
-              "python": v.get("python")} for (name, r), v in zip(jobs, verdicts)]
+              "planted": r["answer"].get("R"), "caught": bool(v["contradictions"]),
+              "caught_by": caught_by(v["contradictions"]), "by": v["contradictions"], "python": v.get("python")} for (name, r), v in zip(jobs, verdicts)]
     a.out.write_text(json.dumps(table, indent=1) + "\n")
     for name in PLANTS:
         some = [t for t in table if t["plant"] == name]
-        print(f"{name}: caught {sum(t['caught'] for t in some)} of {len(some)}; strings",
+        by = ", ".join(f"{k} {n}" for k, n in collections.Counter(t["caught_by"] for t in some).items())
+        print(f"{name}: caught {sum(t['caught'] for t in some)} of {len(some)} ({by}); strings",
               ", ".join(f"{t['string']} ({t['kind']})" for t in some))
         for t in some:
             if not t["caught"]:

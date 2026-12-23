@@ -126,21 +126,16 @@ def test_a_bad_string_stops_the_generator(monkeypatch):
 
 # ---------------------------------------------------------------- the judge
 
-@pytest.fixture(scope="module")
-def planted():
-    """Every plant on three short strings, one of kind S where the plant allows it: {plant: [(string, verdict)]}."""
-    found = plants.records([TRIAL, TRIAL / "plants"])
-    jobs = [(name, r) for name in plants.PLANTS for r in plants.choose(name, found, 3)]
-    with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        verdicts = list(pool.map(lambda job: plants.examine(job[1]), jobs))
-    return {name: [(r, v) for (n, r), v in zip(jobs, verdicts) if n == name] for name in plants.PLANTS}
-
-
 @pytest.mark.parametrize("name", plants.PLANTS)
-def test_plant_is_caught(planted, name):
-    kinds = [r["row"]["kind"] for r, _ in planted[name]]
+def test_plant_is_caught(name):
+    """Every plant on three short strings, one of kind S where the plant allows it. Each test is on its own, so that they
+    can be run side by side."""
+    chosen = plants.choose(name, plants.records([TRIAL, TRIAL / "plants"]), 3)
+    kinds = [r["row"]["kind"] for r in chosen]
     assert len(kinds) == 3 and ("S" in kinds or name == "certified though inconsistent")
-    assert [r["row"]["flux"] for r, v in planted[name] if not v["contradictions"]] == []
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        verdicts = list(pool.map(plants.examine, chosen))
+    assert [r["row"]["flux"] for r, v in zip(chosen, verdicts) if not v["contradictions"]] == []
 
 
 def test_without_a_plant_there_is_no_contradiction():
@@ -149,22 +144,69 @@ def test_without_a_plant_there_is_no_contradiction():
     assert [plants.examine(r)["contradictions"] for r in found] == [[], [], []]
 
 
-def test_undecided_is_never_agreement():
-    row = {"flux": SPLIT, "kind": "S"}
-    for answer in ("undecided", "timeout"):
-        out, bad = judge.sharpness(row["flux"], Q(1), lambda flux, c: answer)
-        assert out["result"].startswith("not decided by Python") and not bad
-    out, bad = judge.sharpness(row["flux"], Q(1), lambda flux, c: "undecided" if c == 1 else "refuted")
-    assert out["result"].startswith("not decided by Python") and not bad
-    out, bad = judge.sharpness(row["flux"], Q(2), lambda flux, c: "undecided")
-    assert out["result"] == "contradiction" and "a decreasing pair at the bound R = 2" in bad[0]
+def halves(R, asked):
+    """`sharpness` on the flux SPLIT, whose sharp R is 1, with these answers in place of exact Python."""
+    out, bad = judge.sharpness(SPLIT, R, lambda flux, c: asked(c) if callable(asked) else asked)
+    return out.get("monotone_at_R"), out["pair_above_R"], bad, out
+
+
+@pytest.mark.parametrize("answer", ["undecided", "timeout", "crash: Traceback"])
+def test_no_answer_of_python_is_never_agreement(answer):
+    a, b, bad, out = halves(Q(1), answer)
+    assert (a, b, bad) == ("nobody", {"pair search": "101/100"}, [])
+    assert out["crashes"] == ({"at R": "Traceback", "101/100 R": "Traceback", "11/10 R": "Traceback"} if "crash" in answer else {})
+    a, b, bad, _ = halves(Q(1), lambda c: answer if c == 1 else "refuted")
+    assert (a, b, bad) == ("nobody", {"exact Python": "101/100"}, [])                    # one half does not give the other
+    a, b, bad, _ = halves(Q(2), answer)
+    assert "a decreasing pair at the bound R = 2" in bad[0]
+    assert halves(Q(1, 2), answer)[1] == {}                                              # nobody: there is no pair
 
 
 def test_step_eleven_tenths_and_certificate_above():
     asked = {Q(1): "verified", Q(101, 100): "undecided", Q(11, 10): "refuted"}
-    assert judge.sharpness(SPLIT, Q(1), lambda f, c: asked[c])[0]["result"] == "confirmed at 11/10 R"
+    assert halves(Q(1), asked.get)[:3] == ("exact Python", {"pair search": "101/100", "exact Python": "11/10"}, [])
     asked[Q(11, 10)] = "verified"
-    assert judge.sharpness(SPLIT, Q(1), lambda f, c: asked[c])[1]
+    assert halves(Q(1), asked.get)[2]
+
+
+def test_R_zero_has_one_half():
+    out, bad = judge.sharpness("(uL^2+uR^2)/4", Q(0), lambda f, c: "undecided")
+    assert "monotone_at_R" not in out and out["pair_above_R"] == {"pair search": "1/100"} and not bad
+
+
+def test_a_crash_of_exact_python_is_a_crash():
+    """The reader of the command raises on this string, so the process ends with a traceback."""
+    said = judge.python_decides("uL +* uR", Q(1))
+    assert said.startswith("crash: ") and "Error" in said and len(said) <= 307
+    assert judge.python_decides(SPLIT, Q(2)) == "refuted"
+
+
+BEYOND = f"{SPLIT} + max(max(uL,uR)-3,0)"                           # consistent for u <= 3 and not beyond
+
+
+def test_inconsistent_is_cleared_only_by_a_printed_u():
+    said = {"outcome": "inconsistent", "reason": "x"}
+    lean = "refused, not needed here"
+    assert len(judge.WIDE) >= 200 and judge.WIDE[:9] == judge.DIAGONAL
+    found = judge.examine({"flux": BEYOND}, said, lean)
+    u = Q(found["consistency"]["fails_at"])
+    tree = third_reader.read(BEYOND)
+    assert third_reader.value(tree, (u, u)) != u * u / 2 and found["consistency"]["only_on_the_wide_list"]
+    assert all(third_reader.value(tree, (v, v)) == v * v / 2 for v in judge.DIAGONAL)
+    assert not [c for c in found["contradictions"] if "inconsistent" in c]
+    held = judge.examine({"flux": SPLIT}, said, lean)["contradictions"]
+    assert f"called inconsistent, but no failing u found among {len(judge.WIDE)}" in held
+    assert "called consistent, but F(u, u) != u^2/2 at u = " + str(u) in judge.examine(
+        {"flux": BEYOND}, {"outcome": "certified", "R": "1", "reason": ""}, lean, lambda f, c: "undecided")["contradictions"]
+
+
+@pytest.mark.parametrize("kind, answer, wrong", [
+    ("F", {"outcome": "inconsistent"}, True), ("M", {"outcome": "inconsistent"}, True), ("I", {"outcome": "inconsistent"}, False),
+    ("F", {"outcome": "certified", "R": "0"}, False), ("M", {"outcome": "certified", "R": "0"}, True)])
+def test_what_the_kind_promises(kind, answer, wrong):
+    flux = SPLIT + (" + uL" if kind == "I" else "")
+    found = judge.examine({"flux": flux, "kind": kind}, answer | {"reason": ""}, "", lambda f, c: "undecided")
+    assert any("by construction" in c for c in found["contradictions"]) == wrong
 
 
 def test_pair_search_on_known_radii():
@@ -196,6 +238,39 @@ def test_third_reader_refusal_is_its_own_column():
     assert out["third_reader"].startswith("compared at") and not bad
     out, bad = judge.readings("abs(uL)^66", "read pow 66 sqrt pow 2 var 0")
     assert out["third_reader"].startswith("refuses: a power") and not bad
+
+
+@pytest.mark.parametrize("flux, outcome, group", [
+    ("lam*uR", "malformed", 0), ("uL if uL > 0 else uR", "malformed", 0), ("np.maximum(uL,uR)", "malformed", 0), ("a/sin(uL)", "x", 0),
+    ("sin(uL)/uR", "malformed", 1), ("sqrt(uL^2)", "refused", 1), ("uL/sqrt(4)", "refused", 1),
+    ("1/uL", "refused", 2), ("uL^2/(1 + abs(uR))", "refused", 2), ("uL/ -uR", "refused", 2), ("uL/2^uR", "refused", 2),
+    ("1e-3*uL", "refused", 3), ("uL/-2", "refused", 3), ("uL^2.0", "refused", 3), ("uL^2/2^33", "refused", 3), ("uL/0", "refused", 3),
+    ("uL/max(1,2)", "refused", 3), ("uL**(2)", "refused", 3),
+    ("2^5*uL", "refused", 3), ("uL^2^3", "refused", 3), ("uL*-2", "refused", 3), ("+2*uL", "refused", 3), ("uL^-1", "refused", 3),
+    ("uL/(1-1)", "refused", 3), ("uL^2/2^5", "unsupported", 4), ("(uL - 2)*(-3)", "unsupported", 4), ("uL^6", "refused", 5),
+    ("uL*-uR", "refused", 5), ("abs(uL)**3/(3 + 2**5)", "timeout", 5),
+    ("abs(uL+2*uR)/2*uL", "unsupported", 4), ("uL^2/(2*2) + uR/2^3", "unsupported", 4),
+    ("uL^2/2*uR", "timeout", 5), ("uL +", "malformed", 5), ("uL^uR", "malformed", 5), ("(1e+uL)", "malformed", 0), (None, "malformed", 5)])
+def test_groups_of_strings_without_an_answer(flux, outcome, group):
+    assert judge.group_of(flux, outcome) == judge.GROUPS[group]
+
+
+def test_names_and_functions():
+    assert judge.names_and_functions("1e-3*max (uL, 2.5e4) if(uR) else x_1") == ({"uL", "if", "uR", "else", "x_1"}, {"max"})
+
+
+def test_crashes_stand_out_in_the_summary():
+    rows = json.loads((TRIAL / "input.json").read_text())[:3]
+    found = judge.recorded(TRIAL, rows)
+    fine = judge.summary(rows, found, "B")
+    assert "\ncrashes of exact Python: 0 questions" in fine and "\ncrashes and unusable answers of the command: 0" in fine
+    found[0]["answer"] = {"outcome": "no usable answer", "reason": "Lean gave no usable answer"} | {
+        k: found[0]["answer"][k] for k in ("seconds", "peak_mb")}
+    found[1]["judged"]["python"] = {"asked": {"at R": "crash"}, "crashes": {"at R": "RecursionError"}, "own_pairs": {},
+                                    "monotone_at_R": "nobody", "pair_above_R": {}}
+    text = judge.summary(rows, found, "B")
+    assert f"!! crashes and unusable answers of the command: 1\n  {rows[0]['name']}: no usable answer: Lean gave" in text
+    assert f"  {rows[1]['name']}: exact Python, at R: RecursionError\n    {rows[1]['flux']}\n" in text
 
 
 def test_summary_of_the_trial():

@@ -40,19 +40,28 @@
   "readings": {
    "third_reader": "compared at 55 of 55 states"
   },
-  "consistency": "holds at the tested u",
+  "consistency": {
+   "fails_at": null,
+   "tested": 211,
+   "only_on_the_wide_list": false
+  },
   "python": {
    "asked": {
     "at R": "verified",
     "101/100 R": "undecided",
     "11/10 R": "refuted"
    },
+   "crashes": {},
    "own_pairs": {
     "101/100 R": "u0 from -303/23890 to -302697/23890000, um1 = 14443/1146720, up1 = -303/23890: H changes by -2542952043/22829284000000000"
    },
-   "result": "confirmed at 11/10 R"
+   "monotone_at_R": "exact Python",
+   "pair_above_R": {
+    "pair search": "101/100",
+    "exact Python": "11/10"
+   }
   },
   "contradictions": [],
-  "seconds": 20.1
+  "seconds": 34.2
  }
 }
