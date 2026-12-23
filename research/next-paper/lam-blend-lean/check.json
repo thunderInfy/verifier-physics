@@ -1,0 +1,109 @@
+{
+ "sources": {
+  "research/next-paper/lam-blend-lean/Blend.lean": "fce7d5715c031efd3bcfe5048f26304cca068b880bb678f8a7f576c9bbcd2f4d",
+  "research/next-paper/lam-blend-lean/Enough.lean": "e2ff3758f4687dbe5f270a7269e2adb72cc318ebc589f2b5edb313845d3c3130",
+  "research/next-paper/lam-blend-lean/OnlyIf.lean": "d6e6f47bed1cb0fdace75c6223b5033d2e4b4c842d47782dae6f85418a89061a",
+  "research/next-paper/lam-blend-lean/Cases.lean": "c64f32b7fda32076bb2746bfb1b1e899fe2772c8a46975c8d2137417cbcfbcde",
+  "research/next-paper/roe-run-lean/check.py": "c1e147d78a50464e58f0647d9796273415818d533bea6317a16ed5db8a7ce453"
+ },
+ "check_py_sha256": "b47bf4ac8e0a92408ed6e8fc4a285c2d205354aaa59a284ece490477571a4a92",
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN",
+ "runs": {
+  "Blend": {
+   "exit": 0,
+   "wall_s": 7.69,
+   "peak_kb": 2836832
+  },
+  "Enough": {
+   "exit": 0,
+   "wall_s": 9.6,
+   "peak_kb": 2855640
+  },
+  "OnlyIf": {
+   "exit": 0,
+   "wall_s": 10.39,
+   "peak_kb": 2851228
+  },
+  "Cases": {
+   "exit": 0,
+   "wall_s": 5.4,
+   "peak_kb": 2842708
+  }
+ },
+ "wall_s": 33.1,
+ "peak_kb": 2855640,
+ "axioms": {
+  "monotone_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "limit_of_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "limit_of_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "shift_right": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "shift_left": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "lax_friedrichs": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "force": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "richtmyer": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "prescribed_courant": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "burgers": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "mutants": {
+  "w (1 + lam |f'|) at most 11/10": {
+   "exit": 1,
+   "errors_in": [
+    "monotone_iff"
+   ]
+  },
+  "exact shifts dropped": {
+   "exit": 1,
+   "errors_in": [
+    "monotone_iff"
+   ]
+  },
+  "lo < hi dropped": {
+   "exit": 1,
+   "errors_in": [
+    "monotone_iff"
+   ]
+  }
+ }
+}
