@@ -236,11 +236,12 @@ What the controller uses (READ, our copy in `physverify/solvers/vendor/clawpack/
   s_k when the cells are monotone (step 4). On these 12 runs the two are equal at every step.
 
 ## Lengthened steps
-Added 2026-12-23. **Not yet used**: Statement N, (F), the tables and the route above are unchanged. Question: does Statement N need
-the part of (F) that forbids lengthened steps for a < b? **No** (ARGUED, in two ways). Steps L1 to L4 adapt the proof above. Step L6 is a
+Added 2026-12-23. **Not yet used**: Statement N, (F), the tables and the route above are unchanged. Question: does Statement N need the
+part of (F) that forbids lengthened steps for a < b? **No** (ARGUED, in two ways). Steps L1 to L4 adapt the proof above. Step L6 is a
 shorter, direct proof, which needs neither (R) nor [OS] nor the step rule; it was found by the reader of the first draft of this section
-(an AI model), and we checked it. But PyClaw's literal rule has a second effect, step L5: below Δx ≈ 1e-14·T·M a run does not reach T at
-all. So the clause cannot simply be deleted; the statement has to allow runs that stop short.
+(an AI model), checked by us, and confirmed by a second reading of the written-out proof (the same model, afresh). But PyClaw's literal
+rule has a second effect, step L5: below Δx ≈ 1e-14·T·M a run does not reach T at all. So the clause cannot simply be deleted; the
+statement has to allow runs that stop short.
 
 Setting: (S), (D), a < b, and b = M by the mirror, so (E) holds. ρ ≥ 0 is the lengthening factor, 1e-14 in PyClaw. "The run" is the
 bounded run on the window with its own accepted steps. *Lengthened* means longer than the attempt proposed before the cut to the output
@@ -248,7 +249,7 @@ time. Changed hypotheses:
 - **(R′)** κ ≤ 1 and T·M·(1 + κ)/2 ≤ d. Weaker than (R): equality and κ = 1 are allowed.
 - **(F′)** as (F), with the lengthening in the rule. A run may stop at a time τ ≤ T.
 
-**Claim.** Under (S), (D), (R′), (F′): the L1 window error, maximised over t ≤ τ, tends to 0 as Δx → 0. If TM ≤ d the rule is not needed
+**Claim.** Under (S), (D), (R′), (F′): the supremum over t ≤ τ of the L1 window error tends to 0 as Δx → 0. If TM ≤ d the rule is not needed
 at all: accepted steps (λ_n s_n ≤ 1) with Σλ_n Δx ≤ T are enough. (ARGUED, resting on [OS] Theorem 3, CITED.)
 
 **Step L1. The last cell, from acceptance alone** (ARGUED; the parts in Lean are named). Assume only λ_n s_n ≤ 1. Here λ_n M may exceed 1,
@@ -308,7 +309,9 @@ for a > b).
 - *So landing needs a coarse enough grid.* Take a landing step from t, not the first step of its output interval, and the step before it,
   from t_prev. That one was not lengthened, so tend − t ≥ ρ·t_prev. Acceptance gives tend − t ≤ C·Δx/s_n. Hence **ρ·t_prev·s_n ≤ C·Δx**. On a
   fixed problem this fails for all small Δx, at every output time: t_prev tends to that time, and s_n does not tend to 0 (L3 or L6 for
-  a < b, step 5 for a > b). For the notebook the scale is Δx ~ 1e-14, that is N ~ 2·10¹⁴.
+  a < b, step 5 for a > b). From L6: on the outer half of the side that carries M the exact solution is at least c = min(M, d/(2T)) in
+  size, so s_n < c/2 would make the error at least cd/4, which L6 excludes on fine grids. So every accepted step is O(Δx), and a landing
+  on the first step of an output interval is excluded too. For the notebook the scale is Δx ~ 1e-14, that is N ~ 2·10¹⁴.
 - *So no family Δx → 0 with the literal rule satisfies "every run reaches T" in (F).* With the bare clause deleted, Statement N would be
   true and empty. The same holds for a > b, where (F) keeps the lengthening: there read Statement N with exact landing, or up to τ.
 - *What is left up to τ.* If the controller goes on to the later output times after a missed one (ours does, `logged_run`; PyClaw's own is
@@ -322,16 +325,19 @@ t up to the last time of the run, on every grid,*
 Neither (R), (E), a lower bound on s_n, the step rule nor [OS] is used, and λ_n M ≤ 1 may fail. Only the exact fan is used.
 1. *Setting.* Start from the jump at the cell face nearest to the data's jump. That moves the exact solution by at most (b − a)Δx/2. If b > 0,
    take the right cells as in L1: 0 ≤ w_0 ≤ w_1 ≤ … ≤ w_R, w_0 = max(a, 0), w_i′ = w_i − (λ_n/2)(w_i² − w_{i−1}²). If a < 0, the left
-   cells are the mirror, with levels from max(−b, 0) to −a. If a > 0 the left cells stay a; if b ≤ 0 the right cells stay b (mirror). There
+   cells are the mirror, with levels from max(−b, 0) to −a. If a ≥ 0 the left cells stay a; if b ≤ 0 the right cells stay b (mirror). There
    the exact solution is the same constant.
 2. *Positions.* Put D = RΔx. For a level v in (w_0, b) let X_n(v) = Δx·#{i ≤ R : w_i^n < v} be where the run passes v, measured from the
    face, and Y_n(v) = min(v·t_n, D) where the exact fan does. Both grow with v, and at t = 0 both are 0.
-3. *One step moves levels at random.* Let each level with X_n(v) < D jump one cell to the right with probability λ_n v. This is a
-   probability: X_n(v) < D means v ≤ w_R ≤ s_n. Levels at D stay. The levels at (i − 1)Δx are those in (w_{i−1}, w_i), and the amount that
-   leaves is ∫λ_n v dv = (λ_n/2)(w_i² − w_{i−1}²), the scheme's change of w_i. So the new positions, **sorted**, are X_{n+1}.
-4. *The squared error.* The jump has mean v·Δt_n and variance at most Δx·v·Δt_n. So before sorting, the mean of (position − (Y_n + vΔt_n))² is
+3. *One step moves levels.* Split each level: of a level v with X_n(v) < D, the share λ_n v moves one cell to the right and the rest
+   stays. Formally, on (w_0, b) × (0, 1) with area as the measure, Z(v, r) = X_n(v) + Δx if X_n(v) < D and r < λ_n v, else Z = X_n(v).
+   The share is at most 1: X_n(v) < D means v ≤ w_R ≤ s_n. Before the step the mass at positions below iΔx is w_i − w_0. A move is one
+   cell long, so what crosses to iΔx comes from the levels in (w_{i−1}, w_i): the mass ∫λ_n v dv = (λ_n/2)(w_i² − w_{i−1}²). So the
+   mass of {Z < iΔx} is w_i′ − w_0, for every i = 1, …, R. That fixes the distribution of Z: **the increasing rearrangement of Z is
+   X_{n+1}**. (This is a statement about the distribution. One random draw of the moves would not give the scheme's step.)
+4. *The squared error.* For fixed v, Z − X_n has mean v·Δt_n and variance at most Δx·v·Δt_n over r. So the mean of (Z − (Y_n + vΔt_n))² is
    at most (X_n − Y_n)² + Δx·v·Δt_n. Capping Y at D does not raise it, as positions are ≤ D. For a level already at D the error does not
-   grow. Sorting does not raise the integral over v, because Y_{n+1} grows with v. Sum over the steps:
+   grow. Rearranging Z in increasing order does not raise the integral, because Y_{n+1} grows with v. Sum over the steps:
    ∫(X_n − Y_n)² dv ≤ Δx·T·(b² − w_0²)/2 ≤ (b − w_0)·M·T·Δx.
 5. *L1.* The area between two sorted graphs is the same read along x or along v, so the L1 error on the right cells is ∫|X_n − Y_n| dv, at
    most (b − w_0)√(M·T·Δx) by Cauchy–Schwarz. The left side adds the same with its own levels, and the two level ranges together have
@@ -342,21 +348,23 @@ Neither (R), (E), a lower bound on s_n, the step rule nor [OS] is used, and λ_n
 This is a rate, √Δx, for rarefactions, in exact arithmetic. We make no claim that it is new or sharp. If it stands in review, it replaces
 steps 6 to 10 and L1 to L4 for a < b. (R) and the clause on lengthening in (F) can then go. L5 stays.
 
-**What this says about κ = 1** (ARGUED, exact arithmetic). By L6 the runs converge at κ = 1 for a < b, whatever T·M/d is. For TM ≤ d, L1 to L4
-give it too. That does not restore λ_n M ≤ 1: `rarefaction_cfl_fine_false` shows it can fail on grids as fine as one likes for the
-idealised control (its many small steps are allowed by `Control`; PyClaw's rule need not produce them). In the runs below, with
-TM = 2 > d = 1, it does fail, and X does not become small, so L3 does not extend there. Part L1 alone weakens (R) only together with L3 and L4.
+**What this says about κ = 1** (ARGUED, exact arithmetic). By L6 the runs converge at κ = 1 for a < b, whatever T·M/d is. For TM ≤ d, L1
+to L4 give it too. That does not restore λ_n M ≤ 1: `rarefaction_cfl_fine_false` shows it can fail on grids as fine as one likes for the
+idealised control (its many small steps are allowed by `Control`; PyClaw's rule need not produce them). In the runs below, with TM = 2 > d
+= 1, it does fail, and X does not tend to 0: X ≥ 1 − √3/2 − o(1) > 0.13. (By L6 and conservation on the right half, Σ Δt_n s_n² → 3. All
+but a fixed number of steps have Δx = Δt_n s_{n−1}. So mΔx ≤ √3 + o(1), m the number of steps, by Cauchy–Schwarz, and X ≥ T − mΔx/M.) So
+L3 does not extend there. Part L1 alone weakens (R) only together with L3 and L4.
 
-**Difference from replacing a lengthened step by two half steps.** That was our first plan. It needs λ_n M/2 ≤ 1, so s_n ≥ M/2, which L1
-gives only for κ > 1/2. It also changes the number of steps. Clipping has neither problem, and it treats the small excess of ordinary
-steps as well.
+**Difference from replacing a lengthened step by two half steps.** That was our first plan. It needs λ_n M/2 ≤ 1. Acceptance gives that if
+s_n ≥ M/2, which L1 gives only for κ > 1/2. It also changes the number of steps. Clipping has neither problem, and it treats the small
+excess of ordinary steps as well.
 
 **Tests** (TESTED). Script: `notebook_lengthening.py`, beside this note; a short version is `tests/test_notebook_lengthening.py`.
 - 1500 random jumps, 6 random accepted steps each, in exact rationals. The one-step claims of L1, its comparison with linear upwind, L4,
   and in L6 the growth of the squared error in each step (both sides) hold in every case. λ_n M > 1 occurs in 1396 cases, up to 32. The
   distance to V reaches 0.94 of the bound M(b − a)X. The exponential bound of L1 is not evaluated: it is the theorem in Lean.
 - 3000 runs of the step rule in exact rationals, with ρ from 1/100 to 1/3 and `cfl_max` equal to 1 or κ, each stopped after 7 accepted
-  steps: the claims of L2 and L5 hold. 534 lengthened steps were accepted, and 687 output times were seen to be never reached.
+  steps: the claims of L2 and L5 hold. 495 lengthened steps were accepted, and 662 output times were seen to be never reached.
 - κ = 1 without lengthening, floats, N = 200 and 1600. "Error" is the L1 distance at T to the cell averages of the exact fan.
 
 | data, T | TM against d = 1 | max λ_n M | X | error | bound of L6 |
@@ -374,9 +382,9 @@ steps as well.
   λ_n s_n = 0.981 and λ_n M = 1.0036. At width 1e-14 and end time 1 + 4e-13, (1, 2) and (2, 1) both stop 1.2e-14 short after 1000
   attempts, 88 of them accepted, with no error.
 
-**Weakest step.** In L1 to L4: the lower bound on s_n for every step (L1, L3) and the two end terms in L4. In L6: part 3, that sorting the moved
-levels gives exactly the scheme's step. Not in Lean: the induction of L1 with ν_n = min(1, ·), L2, L3, the sums in L4, L5, L6. Floats are
-not modelled.
+**Weakest step.** In L1 to L4: the lower bound on s_n for every step (L1, L3) and the two end terms in L4. In L6: part 3, that the
+rearranged levels are exactly the scheme's step. Not in Lean: the induction of L1 with ν_n = min(1, ·), L2, L3, the sums in L4, L5, L6.
+Floats are not modelled.
 
 ## What the code checks, assumes and is told
 **Checked exactly, on one run.** (S), as read from the setup. (D), (E) and (R) as comparisons of rationals. From the log: run complete,

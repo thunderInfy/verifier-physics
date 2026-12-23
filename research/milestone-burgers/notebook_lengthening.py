@@ -165,7 +165,7 @@ def control_run(u, kappa, rho, targets, first, cmax=Q(1), attempts=30, limit=7):
             u, t_prev, t, fails = step(u, dt), t, t + dt, []
             if t >= tend or len(log) == limit:
                 break
-        if t < tend and len(log) == limit:
+        if len(log) == limit:
             break
         if t < tend:
             stuck.append({"output": k, "short": tend - t, "t": t, "s": max(map(abs, u)), "fails": fails})
