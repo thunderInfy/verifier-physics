@@ -218,6 +218,9 @@ N = 200 / 400 / 800 / 1600.
   Σλ_k Δx ≤ T fails on 6 of 12 runs, by at most 4.2e-15. The lengthening explains none of it: no step was lengthened. The script
   repeats PyClaw's own choice in floats. Every step that does not end on an output time is that first attempt bit for bit, and
   no other step is longer than its first attempt. For the sum, PyClaw's own rounded t ends at exactly 1/2.
+  (R) is strict, so on a given run steps 4 to 8 leave room for such excesses: take κ and T slightly larger (ARGUED). That covers
+  the rounding of the steps, not of the cells. It is no statement for Δx → 0, where the rounding of the sum may grow with the
+  number of steps; and these 12 grids are coarser than the N of (T).
 - So these runs do not show what a lengthened step does. The cells are floats too, not the exact cells of `Control`, so the
   table tests the hypothesis; it does not apply the theorem to a run.
 
@@ -231,6 +234,105 @@ What the controller uses (READ, our copy in `physverify/solvers/vendor/clawpack/
   `smax2 = np.max(-dtdx[LL-1:UL-1]*s[mw,LL-1:UL-1])`, with `s[0,:] = 0.5 * (q_r[0,:] + q_l[0,:])` (`burgers_1D_py.py`). So
   PyClaw's speed is the largest |mean of two neighbours| over all interfaces, the two ends with their ghost copies included. It is
   s_k when the cells are monotone (step 4). On these 12 runs the two are equal at every step.
+
+## Lengthened steps
+Added 2026-12-23. **Not yet used**: Statement N, (F), the tables and the route above are unchanged. Question: does Statement N need
+the part of (F) that forbids lengthened steps for a < b? **No** (ARGUED). But PyClaw's literal rule has a second effect, step L5: below
+Δx ≈ 1e-14·T·M a run does not reach T at all. So the clause cannot simply be deleted; the statement has to allow runs that stop short.
+
+Setting: (S), (D), a < b, and b = M by the mirror, so (E) holds. ρ ≥ 0 is the lengthening factor, 1e-14 in PyClaw. "The run" is the
+bounded run on the window with its own accepted steps. *Lengthened* means longer than the attempt proposed before the cut to the output
+time. Changed hypotheses:
+- **(R′)** κ ≤ 1 and T·M·(1 + κ)/2 ≤ d. Weaker than (R): equality and κ = 1 are allowed.
+- **(F′)** as (F), with the lengthening in the rule. A run may stop at a time τ ≤ T.
+
+**Claim.** Under (S), (D), (R′), (F′): the L1 window error, maximised over t ≤ τ, tends to 0 as Δx → 0. If TM ≤ d the rule is not needed
+at all: accepted steps (λ_n s_n ≤ 1) with Σλ_n Δx ≤ T are enough. (ARGUED, resting on [OS] Theorem 3, CITED.)
+
+**Step L1. The last cell, from acceptance alone** (ARGUED; the parts in Lean are named). Assume only λ_n s_n ≤ 1. Here λ_n M may exceed 1,
+so the run need not equal a whole-line run, and steps 1, 2, 3 and 6 cannot be quoted. Work on the bounded run itself, by induction on n.
+- The cells stay in [a, b] (proved in Lean: `windowRun_mem_range`) and sorted (Proposition B, ARGUED).
+- Right cells stay ≥ 0: step 1 needs only λ_n q ≤ 2. If a > 0, left cells stay a: all cells are ≥ 0, and `extrap` copies a. If a ≤ 0,
+  left cells stay ≤ 0 (mirror of step 1). So the flux into right cell 1 is w_0²/2 with w_0 = max(a, 0). The last flux is w_R²/2.
+- So the first display of step 6 holds with θ_i = λ_n(w_i + w_{i−1})/2 ≤ λ_n s_n ≤ 1. Its last bound, λ_n M ≤ 1, is not available.
+- Put ν_n := min(1, λ_n(M − η/2)), 0 < η < M. If y_{i−1} > 0, then θ_i ≤ λ_n(M − η/2), and θ_i ≤ 1, so θ_i ≤ ν_n. If y_{i−1} = 0, then
+  y_i' = 0. In both cases y_i' ≤ (1 − ν_n)y_i + ν_n y_{i−1}, also for i = 1.
+- Σν_n ≤ (M − η/2)T/Δx = m. Step 7 asks nothing else (`upwind_tail_chernoff`, proved in Lean).
+
+So **if (M − η/2)T < d**, then M − u_R^n ≤ η + J·exp(−(R − m)²/(R + m)) for every n, and the last term tends to 0 with Δx, uniformly in n.
+
+**Step L2. The rule** (READ; consequences ARGUED). No step is lengthened at t = 0, since ρt = 0. So λ_0 M = λ_0 s_0 ≤ 1. Take n ≥ 1.
+PyClaw proposes Δt·κ/c from the last attempt: κΔx/s_{n−1} after the accepted step n − 1, lengthened or cut or not, and κΔx/s_n after a
+rejected attempt at step n. As s_n ≤ s_{n−1}, a step that is not lengthened has λ_n ≤ κ/s_n and λ_n s_n ≤ κ. A lengthened step ends on
+the output time, so there are **at most K** accepted ones. For them only λ_n ≤ 1/s_n is known.
+
+**Step L3. The total excess is small** (ARGUED). Let X := Σ_n max(λ_n − 1/M, 0)·Δx. *X → 0.* A term is positive only if λ_n > 1/M, and
+Σλ_n Δx ≤ T, so (number of positive terms)·Δx < MT. Step 0 has none.
+- *TM ≤ d.* Take any small δ > 0 and η = δ in L1. On fine grids s_n ≥ M − δ′ with δ′ = 2δ. So λ_n − 1/M ≤ δ′/(M(M − δ′)), and
+  X ≤ Tδ′/(M − δ′). Let Δx → 0, then δ → 0.
+- *(R′) with κ < 1.* Take η = (1 − κ)M + δ. Then (M − η/2)T < d, and on fine grids s_n ≥ κM − δ′ for every n. Steps not lengthened have
+  λ_n ≤ κ/(κM − δ′), so together they give at most Tδ′/(κM − δ′). The lengthened ones give at most KΔx/(κM − δ′). For κ = 1, (R′) is the
+  first case.
+
+**Step L4. Compare with a clipped run** (ARGUED; the parts in Lean are named). Let λ′_n = min(λ_n, 1/M), and let V be the bounded run with
+the steps λ′_n from the same data. As λ′_n M ≤ 1, V is the whole-line run on the window (`windowRun_eq_run`, proved in Lean), and steps 9
+and 10 apply to it, after steps with λM ≤ 1 are added up to T. Write u for the run, H_λ for one step on the window, ‖·‖ for the L1
+window norm.
+1. *Cost of clipping.* H_λ u − H_λ′ u = −(λ − λ′)(difference of the fluxes of u), so ‖H_λ u − H_λ′ u‖ = (λ − λ′)Δx·Σ|F_{i+1/2} − F_{i−1/2}|.
+   For a > 0 the fluxes grow with i and the sum is at most (b² − a²)/2. For a ≤ 0 they fall to 0 and then grow: at most (a² + b²)/2.
+   Both are **≤ M(b − a)**. This constant does not depend on the grid.
+2. *Contraction on the window* for H_λ′, u against V. Both have cells bounded by M and λ′M ≤ 1. Extend both by their copied ghost cells and
+   set d_i = |u_i − V_i|, G = F(max(u, V)) − F(min(u, V)) at each interface. Then d_i′ ≤ d_i − λ′(G_{i+1/2} − G_{i−1/2})
+   (`abs_step_sub_step_le`, proved in Lean). Sum over the window: only the two end terms stay.
+   - Right end: both last cells are ≥ 0, so G = |u_R² − V_R²|/2 ≥ 0. It enters with a minus sign: a loss.
+   - Left end, a > 0: both first cells equal a, so G = 0.
+   - Left end, a ≤ 0: both first cells are ≤ 0. There F(u, u) = u²/2 falls as u grows, so G ≤ 0. It enters with a plus sign: a loss.
+
+   So ‖H_λ′ u − H_λ′ V‖ ≤ ‖u − V‖.
+3. *Sum.* ‖u^n − V^n‖ ≤ M(b − a)·X for every n. The times t_n of u and t′_n of V differ by at most X.
+4. *Time.* The exact solution moves by at most M(b − a) per unit time in L1 (step 10). For t in [t_n, t_{n+1}) the error of the run is at
+   most M(b − a)X + (largest error of V up to T) + M(b − a)(X + max Δt_n). Every Δt_n ≤ Δx/s_n, and s_n is bounded below by L3. All terms
+   tend to 0, uniformly in t ≤ τ. ∎
+
+**Step L5. PyClaw's literal rule does not reach T on extremely fine grids** (ARGUED from the source as READ; exact arithmetic; ρ > 0; also
+for a > b).
+- *A lengthened attempt that is rejected is never repaired.* The rejection means tend − t > Δx/s_n. The next proposal, κΔx/s_n, is not
+  shorter than the first one, so it is lengthened to tend − t again. The same step is rejected until the attempts run out. PyClaw then
+  raises no error: `solver.py:662-664` compares *accepted* steps with `max_steps`. The run stops short of the output time.
+- *So landing needs a coarse enough grid.* Take a landing step from t, not the first step of its output interval, and the step before it,
+  from t_prev. That one was not lengthened, so tend − t ≥ ρ·t_prev. Acceptance gives tend − t ≤ Δx/s_n. Hence **ρ·t_prev·s_n ≤ Δx**. On a
+  fixed problem this fails for all small Δx, at every output time. For T·M = 1 the threshold is near Δx = 1e-14, that is N near 2·10¹⁴.
+- *So no family Δx → 0 with the literal rule satisfies "every run reaches T" in (F).* With the bare clause deleted, Statement N would be
+  true and empty. The same holds for a > b, where (F) keeps the lengthening: there read Statement N with exact landing, or up to τ.
+- *What is left up to τ.* With enough attempts T − τ < ρT + κΔx/s, s the last speed. The last state is then within M|a − b|·ρT, plus terms
+  that tend to 0, of the solution at T. That is a bound of size 1e-14, not a limit 0.
+
+**What this says about κ = 1** (ARGUED, exact arithmetic). If TM ≤ d, the runs converge at κ = 1, although λ_n M ≤ 1 can fail on grids as
+fine as one likes. The example of `rarefaction_cfl_fine_false` has TM = 1 ≤ d = 2, so its data are covered. For κ = 1 and TM > d the
+question stays OPEN. L1 weakens (R) only together with L3 and L4: it does not give λ_n M ≤ 1, and that bound is false there. So the check
+"λ_n M ≤ 1 at every step" on one logged run does not follow from this section.
+
+**Difference from replacing a lengthened step by two half steps.** That was our first plan. It needs λ_n M/2 ≤ 1, so s_n ≥ M/2, which L1
+gives only for κ > 1/2. It also changes the number of steps. Clipping has neither problem, and it treats the small excess of ordinary
+steps as well.
+
+**Tests** (TESTED). Script: `notebook_lengthening.py`, beside this note; a short version is `tests/test_notebook_lengthening.py`.
+- 1500 random jumps, 6 random accepted steps each, in exact rationals: every inequality of L1 and L4 holds, for the mirror runs too.
+  λ_n M > 1 occurs in 1396 cases, up to 32. The distance to V reaches 0.94 of the bound M(b − a)X.
+- 3000 runs of the step rule in exact rationals, with ρ from 1/100 to 1/3: the claims of L2 and L5 hold. 786 lengthened steps were
+  accepted, and 485 output times were never reached.
+- κ = 1 without lengthening, (1, 2) and (−1, 2), N = 200 to 1600, floats: the L1 error at T falls from 0.0150 to 0.0030 and from 0.0361
+  to 0.0069. X is 0 up to rounding on these runs, so they do not test L3.
+- *A lengthened step in PyClaw itself.* The notebook's setup for (1, 2), N = 200, with one output time, moved to T = 0.45450000000000085.
+  Step 100, the last, from t = 0.45, is proposed as 0.0045 and taken 5.6e-16 longer (1.2e-15·t). The three conditions of `Control` there:
+  λ_k s_k ≤ 1 holds (0.9); **λ_k s_{k−1} ≤ κ fails by 1.1e-13**, about 400 times the largest rounding excess in the table above;
+  Σλ_k Δx ≤ T holds (−2.8e-16). λ_k M = 0.9000.
+- To make it large we started the solver at t = 1 on 200 cells of width 1e-13. A step is then taken at 1.097 times its proposal, with
+  λ_n s_n = 0.981 and λ_n M = 1.0036. At width 1e-14 and end time 1 + 4e-13, (1, 2) and (2, 1) both stop 1.2e-14 short after 1000
+  attempts, 88 of them accepted, with no error.
+
+**Weakest step:** L3 with L1, the lower bound on s_n for every step, and the two end terms in L4. Not in Lean: the induction of L1 with
+ν_n = min(1, ·), L2, L3, the sums in L4, L5. Floats are not modelled.
 
 ## What the code checks, assumes and is told
 **Checked exactly, on one run.** (S), as read from the setup. (D), (E) and (R) as comparisons of rationals. From the log: run complete,
@@ -274,7 +376,7 @@ Lean for the idealised control). Not in Lean: steps 9 and 10, Statement N, and t
 - (R) is sufficient. We do not know that it is necessary. Between the old condition and (R), and beyond (R), nothing is refuted.
 - With κ = 1 the CFL bound for a rarefaction can fail, on grids as fine as one likes: proved in Lean for the idealised control
   (`rarefaction_cfl_fine_false`; data (1, 2), T = 1/2, d = 2). The last cell drops below M, so step 4 no longer gives λ_n M ≤ 1.
-  Whether the runs converge there is OPEN.
+  Whether the runs converge there: yes for these data (TM ≤ d), ARGUED in "Lengthened steps"; OPEN for TM > d.
 - a > 0 > b beyond the step count is OPEN for this route. Step 3 is false there in general (`windowRun_ne_run`).
 - Everything rests on [OS] Theorem 3 as printed, with the doubts listed in `VARIABLE_DT_STATEMENT.md`. The step control
   was read in the source; the code does not check it. The output-time controller is not in our copy and is assumed.
