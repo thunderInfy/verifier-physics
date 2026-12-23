@@ -77,7 +77,7 @@ the proof depends on what was changed; it does not by itself prove the changed s
 
 ## Not covered
 
-- More than one step.
+- More than one step. For a whole run no positive limit exists: see [roe-run-lean](../roe-run-lean/RESULTS.md).
 - Dry pairs: the data must satisfy the pair condition of the file, v_R − v_L < 2(√(g·h_L) + √(g·h_R)).
 - Roe's scheme with an entropy fix.
 - Two dimensions, bed slope, boundaries.

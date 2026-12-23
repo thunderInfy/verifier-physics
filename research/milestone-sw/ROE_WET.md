@@ -37,7 +37,8 @@ The [unrestricted construction](ROE_CFL.md) has positive input depths but violat
 We impose no sign condition on the **Roe** middle depth. After one step, (wet)
 [can fail at arbitrarily small positive CFL](ROE_STEPS.md) even when all cell
 depths stay positive.
-For a whole run from wet data [no positive CFL limit suffices](ROE_RUN.md).
+For a whole run from wet data [no positive CFL limit suffices](ROE_RUN.md), which is
+[proved in Lean](../next-paper/roe-run-lean/RESULTS.md) too, for state CFL.
 
 ## Audit of the 1/5 bound
 

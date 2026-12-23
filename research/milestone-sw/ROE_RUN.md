@@ -21,13 +21,15 @@ left.
 
 | Part | Status |
 |---|---|
-| Two cells, outflow boundaries: Theorems 1 and 2 | Proved by hand |
+| Two cells, outflow boundaries: Theorems 1 and 2 | Proved by hand and [in Lean][run-lean] (g = 1, state CFL) |
 | PyClaw's own step rule with `cfl_max` ≤ 1/2, two cells: Corollary | Proved by hand, real arithmetic |
 | Same Riemann problem on any longer grid: Theorem 3 | Proved by hand |
 | Inequalities (i) and (ii) | Proved by hand, and checked by an exact Sturm count |
 | First negative step at state CFL 1/2, 1/10, 1/50 | Certified by program (intervals) |
 | Three periodic cells h = (1, 1, 3), m = (0, −4, 4), every CFL | Conjecture; four CFL values certified |
 | Binary64 PyClaw runs | Observed only |
+
+[run-lean]: ../next-paper/roe-run-lean/RESULTS.md
 
 ## Statement
 
@@ -358,7 +360,8 @@ The last row uses the default CFL settings, but still order 1. It is outside the
 - Roe without entropy fix, order 1, one space dimension, flat bottom, real arithmetic.
 - The start is special. This does not say that typical runs fail.
 - Theorems 1 to 3 concern outflow boundaries. The periodic case is a conjecture.
-- The proofs are by hand. They are not in Lean.
+- Theorems 1 and 2 are [in Lean](../next-paper/roe-run-lean/RESULTS.md) for g = dx = 1 and state CFL. The other proofs
+  are by hand only: wave CFL, general g and dx, the corollary and Theorem 3.
 - Pelanti, Bouchut and Mangeney report a Roe crash at CFL 0.1 numerically, for data whose
   exact solution has a dry middle; see [ROE_PRIOR_WORK](ROE_PRIOR_WORK.md). Several
   related papers are still unread.
