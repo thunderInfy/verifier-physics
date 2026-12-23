@@ -31,9 +31,9 @@ flux with local Lax-Friedrichs dissipation. So set A shows that the tool reads o
 fluxes. It says little about new functions. Set B has new functions, but we wrote its generator, so its answer rate says
 nothing about coverage.
 
-Of the 33 refusals, 16 use `if` and 13 use the ratio dt/dx inside the flux. The second kind matters more: it includes
-Lax-Friedrichs, the simplest monotone scheme, which the tool cannot treat. Of the 18 strings that use only the two
-states and abs, max and min, it answered 17.
+Of the 33 refused strings, 16 use `if` and 14 others use the ratio dt/dx inside the flux. The second kind matters more:
+it includes Lax-Friedrichs, the simplest monotone scheme, which the tool cannot treat. Of the 18 strings that use only
+the two states and abs, max and min, it answered 17.
 
 **Three of the ten predictions failed**, all on set A.
 
@@ -66,6 +66,9 @@ exact check left open at 1%. What no such search can do is show that nothing fai
 
 - The table, times and predictions: `research/next-paper/unseen-fluxes/run-1/README.md` (sets B and I) and
   `research/next-paper/unseen-fluxes/set-a/README.md` (set A).
+- The 14 strings with dt/dx: those in `research/next-paper/unseen-fluxes/set-a/A.json` that contain `lam`. The report of
+  set A says 13, because it counts by the first reason the tool gave. Counting from 1, number 19 of `A.json`
+  (GFORCE) contains `lam` too, but there that reason was `cfl`.
 - The frozen commit and the rules: `benchmark/prereg/20261223T171921Z-burgers-unseen-fluxes.md`.
 - The planted errors on 31 trial strings: the same preregistration.
 - The 1.5 in a million: a hand calculation done after the run. It is not part of the frozen test. The argument is in the
