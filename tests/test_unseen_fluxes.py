@@ -11,11 +11,13 @@ from pathlib import Path
 import pytest
 
 FOLDER = Path(__file__).resolve().parent.parent / "research/next-paper/unseen-fluxes"
+PATH = sys.path[:]
 sys.path.insert(0, str(FOLDER))
 import generate  # noqa: E402
 import judge  # noqa: E402
 import plants  # noqa: E402
 import third_reader  # noqa: E402
+sys.path[:] = PATH  # judge.py puts tools/ first; left there, tools/mutate.py would hide another test's `mutate`
 
 TRIAL = FOLDER / "trial"
 
