@@ -41,8 +41,9 @@ with c_n ≤ 1. Then [Sa], whose condition is global, does not apply, and [OS] s
 ## B. What PyClaw's accepted steps satisfy
 Version: Clawpack 5.15.0, the copy in `physverify/solvers/vendor/clawpack/` (checksums in its `PINS.json`). Below, `S` =
 `pyclaw/solver.py`, `C` = `pyclaw/classic/solver.py`, `R` = `riemann/burgers_1D_py.py`. "Default" means the time-step defaults.
-PyClaw also defaults to order 2 and the Fortran kernel (C:80, C:84), and neither is treated here. The controller is not in our
-copy: we assume it starts at `dt_initial` and visits evenly spaced output times.
+PyClaw also defaults to order 2 and the Fortran kernel (C:80, C:84), and neither is treated here. The step control
+(`get_dt`, `accept_reject_step`, `evolve_to_time`) is in S: we read it, and the code of the route does not check it. The output-time
+controller is not in our copy: we assume it starts at `dt_initial` and visits evenly spaced output times.
 
 **B1. Accept or reject** (READ).
 - `accept_reject_step` (S:524-529) rejects if and only if p_n > `cfl_max` (default 1.0, C:86). So p_n = 1 is accepted (TESTED; one
@@ -66,7 +67,9 @@ copy: we assume it starts at `dt_initial` and visits evenly spaced output times.
 - Later: if the last number was positive, dt = min(`dt_max`, dt·κ/p), κ = 0.9 by default (C:87). Since p = dt·σ/Δx, this is
   **min(`dt_max`, κΔx/σ)**, σ taken from the last attempt. The old dt cancels: a tiny first or clipped step leaves no trace
   (TESTED with `dt_initial` 1e-9). If the last number was 0, dt = `dt_max` (default 1e99).
-- Then dt is cut to land on the next output time, and lengthened by at most 1e-14·t if that lands on it.
+- Then dt is cut to land on the next output time, and lengthened by at most 1e-14·t if that lands on it. The lengthening adds up to
+  1e-14·T/Δx to λ_n, unbounded as Δx → 0. The acceptance test still gives c_n ≤ `cfl_max`. A bound that rests on the *proposed* dt
+  needs the step control without the lengthening as a hypothesis (Proposition C; `NOTEBOOK_RUNS_STATEMENT.md`, (F)).
 - After a rejection q is unchanged, so the retry has number at most κ ≤ `cfl_max` (κ > `cfl_max` raises, S:595). So there is at
   most one rejection per accepted step, apart from the 1e-14·t lengthening.
 - `max_steps` (default 10000) counts attempts, separately for each output interval (S:605). The error at its end fires only if
@@ -151,7 +154,7 @@ itself "to one space dimension" for the explicit scheme (p. 99). This route is c
 
 ### C2. Is N·Δx bounded, and do we need it?
 **Proposition C** (ARGUED). Assume Proposition B's settings, `max_steps` never exhausted, M > 0, `dt_max` > 0, and δ :=
-min(`dt_max`, κΔx/M). Ignoring the 1e-14·t lengthening,
+min(`dt_max`, κΔx/M). Assume the step control without the 1e-14·t lengthening (a hypothesis, not a rounding remark). Then
 
     N ≤ K + 1 + T/δ,   so   N·Δx ≤ (K + 1)Δx + max( T·M/κ, T·Δx/dt_max ).
 *Proof.* Every attempt but the first of the run proposes min(`dt_max`, κΔx/σ) ≥ δ, as σ ≤ M (a zero number proposes `dt_max` ≥ δ).
@@ -187,6 +190,10 @@ not be equal. For a family this follows for all small Δx from Proposition C if
 Our variable-step fixture (a = −1, b = 1, ends at distance 1, T = 1/2, κ = 0.9): 0.556 < 1, and N = 60 ≤ 100 cells. For (2, 0.5)
 the left side is 1.11 and the condition fails; the test run took 450 steps against 400 cells a side.
 
+**The other way.** When a ≤ 0 or b ≥ 0 no count is needed: signs settle both ends, for (2, 0.5) too. A rarefaction then asks κ < 1 and
+T·M(1 + κ)/2 < the distance on the side that carries M, for λ_n·M ≤ 1. See `NOTEBOOK_RUNS_STATEMENT.md`. The count is still what covers
+a > 0 > b.
+
 ## Recommendation: build it, for Riemann data; state the limit for the rest
 Smallest list, with the grade each item could reach:
 1. From the step log: every c_n ≤ 1, run complete, N ≤ constant cells each side: **EXACT** on the logged numbers. The log exists;
@@ -211,6 +218,7 @@ check one such run. This says the hypothesis is not guaranteed. It says neither 
 ## Doubts
 - [OS]'s proof is partly outlined and partly cited, and (4.5) has a misprint. We rely on the statement as printed. "On any bounded
   strip" leaves the sense in time loose. We claim only L1 on bounded sets of (x, t).
-- Not read: the controller, the Fortran kernel. Other Clawpack versions may differ.
+- Not read: the output-time controller (not in our copy) and the Fortran kernel. The step control was read, but no code checks it.
+  Other Clawpack versions may differ.
 - Rounding can push a retry above `cfl_max` when κ = `cfl_max` (B5).
 - The weighted comparison in C2 is ours; we have not looked for a printed version.

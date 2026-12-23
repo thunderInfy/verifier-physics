@@ -1,6 +1,6 @@
 # The notebook's own runs: does the [OS] Theorem 3 route cover them?
-Note, 2026-12-22. Paper only: nothing here is built. Real arithmetic; **float rounding is not modelled**. No rate is claimed.
-We have not looked for a printed version of our own steps.
+Note, 2026-12-22, corrected and built 2026-12-23 (`os_route` in `physverify/solvers/clawpack.py`, "end signs"). Real arithmetic;
+**float rounding is not modelled**. No rate is claimed. We have not looked for a printed version of our own steps.
 
 **Answer.** Yes, for all three data (2, 1), (1, 2), (−1, 2), with the entropy fix. The condition T·M/κ < distance to the ends is
 not needed. A sign argument replaces the step count at an outflow end, and an exact constant replaces it at an inflow end. A
@@ -25,7 +25,9 @@ Python kernel, `extrap` at both ends. The time-step settings are PyClaw's defaul
 - **(R) Only if a < b.** κ < 1, and T·M·(1 + κ)/2 < d, where d is the distance from x0 to the right end if b = M, or to the left end
   if −a = M. If both hold, one of the two is enough.
 - **(F) Family.** Δx → 0 on the same window, with a, b, x0, T, K and all solver settings fixed, except that `max_steps` is large
-  enough for every run to reach T.
+  enough for every run to reach T. For a < b also **the step control without the lengthening**: a step is cut to land on an output
+  time, never lengthened to land on it. PyClaw does lengthen, by up to 1e-14·t. That adds up to 1e-14·T/Δx to λ_n, which has no
+  bound as Δx → 0. So this is a hypothesis about the family, not a rounding remark. On one run the step log decides instead.
 
 **Statement N.** Under (S), (D), (E), (R), (F), the bounded PyClaw runs converge to the entropy solution in L1 of the window, uniformly
 for t in [0, T]. In particular they converge at T and at every output time. (ARGUED, resting on [OS] Theorem 3, CITED.)
@@ -50,15 +52,17 @@ only through the flux at an end, so induct on the step. Under `extrap` the right
 
 The left end is the mirror. **No step count and no distance enters.** For a > 0 > b neither lemma applies on both sides.
 
-**Step 4. What the step control gives** (READ + ARGUED). W is monotone in i (Proposition B's proof), so on the window p_n = c_n =
-λ_n s_n. The first accepted step has s_0 = M, so λ_0 M = c_0 ≤ `cfl_max` ≤ 1. Take n ≥ 1. The first attempt has Δt_n ≤ κΔx/s_{n−1}, as the
-last attempt was the accepted step n − 1. It gives c_n ≤ κ s_n/s_{n−1} ≤ κ, so it is accepted. Hence
+**Step 4. What the step control gives** (ARGUED, from rules we READ in PyClaw's source, `get_dt` and `accept_reject_step`; no code
+checks that the source follows them). W is monotone in i (Proposition B's proof), so on the window p_n = c_n = λ_n s_n. The first
+accepted step has s_0 = M, so λ_0 M = c_0 ≤ `cfl_max` ≤ 1. Take n ≥ 1. The last attempt was the accepted step n − 1, so without the
+lengthening (F) the first attempt has Δt_n ≤ κΔx/s_{n−1}. It gives c_n ≤ κ s_n/s_{n−1} ≤ κ, so it is accepted. Hence
 
     λ_n M ≤ κ M / s_{n−1}   for n ≥ 1,   and   λ_n M ≤ 1 as soon as s_{n−1} ≥ κM.
-The value s_{n−1} depends on steps before n − 1 only. This is what makes the induction in step 8 honest.
+The value s_{n−1} depends on steps before n − 1 only. This is what makes the induction in step 8 honest. With the lengthening only the
+acceptance test is left. It gives λ_n ≤ 1/s_n, and s_n may be below M, so λ_n M ≤ 1 would be lost.
 
 **Step 5. Shocks, a > b** (ARGUED). By (E), a > b ≥ 0 or b < a ≤ 0. By step 2 the cells that hold M in size keep it, so s_n = M and
-λ_n M = c_n ≤ 1 at every step, on every grid.
+λ_n M = c_n ≤ 1 at every step, on every grid. This uses the acceptance test only, so the lengthening does no harm here.
 
 **Step 6. Rarefactions, a < b: one step** (ARGUED). By the mirror, take b = M. So b > 0. Number the right cells i = 1, 2, …, with
 values w_i, 0 ≤ w_1 ≤ w_2 ≤ … ≤ M. Set w_0 = max(a, 0). The flux into cell 1 is w_0²/2: by step 2 if a > 0, and because
@@ -88,6 +92,22 @@ a, b, κ, T, d, such that for Δx ≤ Δ0
 w_R of W at step n − 1. By steps 6 and 7, using only steps k < n − 1, M − w_R ≤ η + y_R ≤ (1 − κ)M. So s_{n−1} ≥ w_R ≥ κM, and step 4 gives
 λ_n M ≤ 1. ∎ Nothing about later steps, and no convergence, is assumed. The argument is not circular.
 
+**Remark: a second proof of the CFL bound on fine grids** (ARGUED; the code uses (R), not this). It needs only κ < 1 and κMT < d (0.90 < 1
+for the notebook), which is weaker than (R). But it names no grid and it uses [OS]. Take b = M by the mirror, and (F).
+
+1. Suppose the bound fails on grids with Δx → 0. On each take the first n with λ_n M > 1. By step 4, n ≥ 1 and s_n ≤ s_{n−1} < κM.
+   So every window cell is below κM at time t_n.
+2. Let W run on the whole line with the same steps before n, then with any steps with λM ≤ 1 up to T. All its steps have λM ≤ 1. By
+   step 3 it equals the bounded run on the window at step n. By steps 9 and 10, which ask nothing else, its L1 window error goes to 0
+   uniformly in t ≤ T.
+3. On [x0, x0 + d] the exact solution at time t is at least min((x − x0)/t, M), which falls as t grows. So for t ≤ T its excess over κM,
+   integrated over [x0, x0 + d], is at least the value at T of that integral:
+
+       (d − κMT)²/(2T)                  if MT ≥ d,
+       (1 − κ)M·(d − MT(1 + κ)/2)       if MT < d.
+   Both are positive and do not depend on the grid. For MT < d the first formula would be too large, because the fan stops at M.
+4. At t_n the error is at least this number, against 2. So the bound holds on every fine enough grid. ∎
+
 **Step 9. Convergence of W** (CITED + PROVEN + ARGUED). Drop the grids with Δx > Δ0. On the rest λ_n M ≤ 1 at every step, so H10 steps 1-10
 apply unchanged. They use (4.5) from c_n ≤ 1 (PROVEN, `cfl45_cells`), the weighted comparison (PROVEN, `weighted_run_le`) and [OS]
 Theorem 3 for the cut-off data (CITED). Max Δt_n ≤ Δx/M → 0. So W converges to the entropy solution u in L1 on bounded sets of
@@ -99,8 +119,15 @@ on the window.
 O(max Δt_n), Lipschitz in t with a constant that does not depend on the grid. Its integral over [0, T] tends to 0, so its maximum
 does too. ∎
 
-**One caveat on the source** (READ). PyClaw may lengthen a step by up to 1e-14·t to land on an output time. We ignore this, as
-Proposition C does.
+**What we know of the source.** The step control (`get_dt`, `accept_reject_step`, `evolve_to_time`) is in our copy. We READ it, and no
+code checks it. The output-time controller is not in our copy. We assume that it starts at `dt_initial` and visits K evenly spaced
+output times. The lengthening is excluded by hypothesis in (F).
+
+**With and without the fix: the same run** (ARGUED, exact arithmetic). *Let a, b ≥ 0, or a, b ≤ 0. Then the runs with `efix=True` and with
+`efix=False` are the same, on every grid.* This uses neither (R) nor steps 1 to 8. By Proposition B (c_n ≤ 1, copied ghost cells) the
+bounded run with the fix keeps all its values in [min(a, b), max(a, b)]. So no interface ever has l < 0 < r. The fix acts only there,
+and the speeds that set the steps never see it (B2). So, by induction on the steps, the run without the fix takes the same steps and
+gets the same values.
 
 ## Which old steps change
 | old step | here |
@@ -127,7 +154,7 @@ Window [−1, 1], x0 = 0, T = 1/2, κ = 0.9, M = 2 in all three.
 | λ_n M ≤ 1 | every grid (step 5) | fine grids (step 8) | fine grids (step 8) |
 | even N enough for (T) | none needed | 7146 | 8710 |
 | old condition T·M/κ < 1 | 1.11, fails | 1.11, fails | 1.11, fails |
-| (F) family | assumed; raise `max_steps` | assumed; same | assumed; same |
+| (F) family | assumed; raise `max_steps` | assumed; same, and no lengthening | assumed; same, and no lengthening |
 | **verdict** | **covered (argued)** | **covered (argued)** | **covered (argued)** |
 
 The N in (T) comes from a crude bound. Convergence does not care. Below it, λ_n M ≤ 1 is read from the log of each run. (−1, 1) is included too:
@@ -148,42 +175,48 @@ steps, from a run on [−2, 2] with the same steps imposed. That run has a const
 
 - All runs are complete, with max c_n = 0.9. Steps exceed the constant cells every time, so the old route does refuse these runs.
 - For (2, 1) and (1, 2) the runs with and without the fix are identical, bit for bit, on all four grids. For (−1, 2) they differ.
+  In exact arithmetic the first part is argued above, on every grid. In floats it is only what these runs show.
 - 200 random jumps under (E), run with random steps in exact rationals: steps 1, 2, 3 and 6 hold in every case.
 
-## What code would check, assume and be told
-**Check exactly, on one run.** (S) as `os_route` does today. (D), (E) and (R) as comparisons of rationals. From the log: run complete,
-c_n ≤ 1 and λ_n M ≤ 1 at every step. With these, step 3 makes this run the whole-line run; H11's count is not asked. If the cells
-are kept, it can also check the signs, the constant inflow cells and s_{n−1} ≥ κM. These test the argument; they are not needed.
+## What the code checks, assumes and is told
+**Checked exactly, on one run.** (S), as read from the setup. (D), (E) and (R) as comparisons of rationals. From the log: run complete,
+c_n ≤ 1 and λ_n M ≤ 1 at every step. With these, step 3 makes this run the whole-line run; H11's count is not asked. The signs, the
+constant inflow cells and s_{n−1} ≥ κM would test the argument. They are not needed, and the route does not look at them.
 
-**Assume of the family.** (F). The report must say so, and that PyClaw's default `max_steps` = 10000 per output interval does not
-satisfy it for ever: here it is reached near N = 180,000 (ARGUED, from Proposition C).
+**Assumed of the family.** (F). The report says so. PyClaw's default `max_steps` = 10000 per output interval does not satisfy it for
+ever: here it is reached near N = 180,000 (ARGUED, from Proposition C).
 
-**Be told by the caller.** `setup` leaves q_l and q_r without values, so they must be passed. N and `efix` have defaults (500, False)
-that are *not* the notebook's (200, True). The caller should pass all four, for example `{"q_l": 2, "q_r": 1, "N": 200, "efix": True}`.
-The report should print each as "given by the caller". If one is missing: no value for q_l or q_r gives UNRESOLVED. A default used for N
-or `efix` must be printed as "default of setup(), not given". An unknown name is an error. N matters to one logged run only, not to the family.
+**Not checked.** That PyClaw's step control follows the rules of step 4: we read them in the source.
+
+**Told by the caller.** `setup` leaves q_l and q_r without values, so they must be passed. N and `efix` have defaults (500, False)
+that are *not* the notebook's (200, True). For the notebook's run pass all four: `--arg q_l=2 --arg q_r=1 --arg N=200 --arg efix=True`.
+The report prints each as "given by the caller". Without q_l or q_r the setup stays UNRESOLVED. A default used for N or `efix` is
+printed as "default of setup(), not given". An unknown name is an error. N matters to one logged run only, not to the family.
 
 ## What this would decide
 | claim | decided? |
 |---|---|
 | BA-12 part 3, "converges to the correct weak solution", (−1, 2) | **yes**, argued: L1 on the window, at every t ≤ T. The claim names no norm; the report must name ours |
 | BA-12 part 3, "a small entropy glitch remains" | no. L1 convergence allows it and does not show it |
-| BA-12 part 1, reading A: runs identical with and without the fix | **yes** for (2, 1), (1, 2), argued: all values stay ≥ 0 (steps 1-3), so the branch l < 0 < r is never taken, and the step control does not see the fix (B2) |
+| BA-12 part 1, reading A: runs identical with and without the fix | **yes** for (2, 1), (1, 2), argued, on every grid, N = 200 included, in exact arithmetic: the values stay in [1, 2] (Proposition B), so the branch l < 0 < r is never taken ("the same run", above). Bit for bit in floats: TESTED on four grids |
 | BA-12 part 1, reading B; part 2, "greatly improved" | no: plots, and no measure given |
-| BA-05 part 1, reading B (`efix=False`, (2, 1), (1, 2)) | **yes**, argued: the same runs as with the fix, so Statement N carries over. `os_route` refuses `efix=False` today, so this needs its own line |
+| BA-05 part 1, reading B (`efix=False`, (2, 1), (1, 2)) | **yes**, argued: the same runs as with the fix ("the same run", above; Proposition B, not steps 1-3), so Statement N carries over |
 | BA-05 part 1, reading A ("good" at N = 200) | no: no measure |
 | BA-05 parts 2 and 3 ((−1, 2) without the fix) | no: the flux is not Godunov's there |
 
-## Recommendation: build it, for all three data
-1. A second way to meet the end-of-domain part of `os_route`: (E), and (R) for a < b. Keep the step count as the other way, for a > 0 > b.
+## Built, for all three data
+1. A second way to meet the end-of-domain part of `os_route`: (E), and (R) for a < b. The step count stays as the other way, for a > 0 > b.
 2. Explicit arguments for q_l, q_r, N, `efix`, as above.
-3. The line for BA-05: `efix=False` with a, b ≥ 0 (or both ≤ 0) gives the same run.
-4. Before relying on it, put steps 1, 2, 3 and 6 in Lean. They are short and purely algebraic. Step 7 is harder (a Chernoff bound).
+3. `efix=False` with a, b ≥ 0 (or both ≤ 0) gives the same run on any grid, by Proposition B. The route accepts it then, and only then.
+
+Not done here: steps 1, 2, 3 and 6 in Lean. They are short and purely algebraic. Step 7 is harder (a Chernoff bound).
 
 ## Doubts and open points
-- **Weakest step: 8 with 6 and 7**, the CFL bound for (1, 2) and (−1, 2). It is new here and unreviewed. (2, 1) does not use it.
+- **Weakest step: 8 with 6 and 7**, the CFL bound for (1, 2) and (−1, 2). It is new here: checked by hand by the team;
+  not in Lean. (2, 1) does not use it.
 - (R) is sufficient. We do not know that it is necessary. Between the old condition and (R), and beyond (R), nothing is refuted.
 - With κ = 1 a rarefaction is OPEN: the last cell drops below M, so step 4 no longer gives λ_n M ≤ 1.
 - a > 0 > b beyond the step count is OPEN for this route.
-- Everything rests on [OS] Theorem 3 as printed, with the doubts listed in `VARIABLE_DT_STATEMENT.md`. The controller is assumed, not read.
+- Everything rests on [OS] Theorem 3 as printed, with the doubts listed in `VARIABLE_DT_STATEMENT.md`. The step control
+  was read in the source; the code does not check it. The output-time controller is not in our copy and is assumed.
 - Rounding: the zero gaps are float facts about 12 runs, not part of the proof.

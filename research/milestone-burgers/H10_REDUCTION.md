@@ -189,7 +189,9 @@ converges from u0 too, in L1 on bounded sets of (x, t), 0 ≤ t ≤ T, to the en
 one step every cell uses the same Δt_n. So the bounded run is the whole-line run while N, the number of accepted steps, is at
 most the number of constant cells on each side of x0. For one run the route reads N from the step log. For a family it asks,
 exactly and strictly, T·M/κ < the distance from x0 to each end (κ = `cfl_desired`; VARIABLE_DT_STATEMENT.md, C3). With `dt_max`, κ
-and the output times fixed, this gives enough constant cells on every fine enough grid.
+and the output times fixed, this gives enough constant cells on every fine enough grid. When a ≤ 0 or b ≥ 0 there is a second way,
+with no count: the signs of the end values (`NOTEBOOK_RUNS_STATEMENT.md`, steps 1 to 3). The claim is then L1 on the window only, and
+neither cone has to stay inside it.
 
 **Cell averages.** Step 6 of the argument above works step by step: its L1 contraction needs each step monotone, not equal steps.
 The O(Δx) change of the starting data stays O(Δx). This is enough for convergence, and we claim no rate.
