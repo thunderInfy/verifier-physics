@@ -8,10 +8,10 @@ module names, so every test gets them from the `a6` fixture (sys.modules / sys.p
 tests do)."""
 import hashlib
 import json
-import sys
 from pathlib import Path
 
 from conftest import prereg_index
+from ec_s4_modules import ec_s4_modules
 from types import SimpleNamespace
 
 import pytest
@@ -25,11 +25,6 @@ ENTRY_SHA = "ada214e928c87a88d4660bc778c1b2f14d3b54b17e76f4021e94e34c6723808d"
 AMEND = PREREG / "20261211T110315Z-ec-s4-v4-a6-bare-declaration.md"
 FROZEN_TREE = "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
 V4_READER_TREE = "78c16a76ac4f0dfdb98f9e69ad3718a665a7e456"     # the A5 state: A1, A2, A3 and A6 do not edit the reader
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "svector_ctor", "run_toys_a2", "make_toys_a2", "mutate_a2", "step2_a2", "evalpoly_sum", "run_toys_a3",
-         "make_toys_a3", "mutate_a3", "step2_a3", "dispatch_unique", "run_toys_a6", "make_toys_a6", "mutate_a6",
-         "step2_a6", "julia_a6")
 A6_ENTRIES = [f"T{i}" for i in range(1, 15)] + [f"M{i}" for i in range(1, 19)] + ["K1"]
 MISSES = {"T6": ["counted", "frozen", "reader", "tags"], "M10": ["a6"]}     # reported in out/STEP2_A6.md
 # K1 (single_method_narrowed): its manifest expects the VERIFIED of the A6 entry; since entry 20261211T223154Z A6
@@ -42,20 +37,9 @@ TAG = "dispatch:unique"
 
 @pytest.fixture(scope="module")
 def a6():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import tripwire_v4 as TW
-        import dispatch_unique as A
-        import run_toys_a6 as RT
+    with ec_s4_modules(V4, "tripwire_v4", "dispatch_unique", "run_toys_a6") as (TW, A, RT):
         assert Path(A.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(TW=TW, A=A, A3=A.A3, R=A.R, C=A.C, J=A.J, RT=RT)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def toy_files(which, tid):
@@ -90,15 +74,9 @@ def test_reader_trees_untouched(a6):
 
 
 def test_toy_tree_is_what_make_toys_a6_writes(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a6 as MT
+    with ec_s4_modules(V4, "make_toys_a6") as MT:
         MT.OUT = tmp_path / "a6"
         assert MT.write() == 33
-    finally:
-        sys.path.remove(str(V4))
-        for m in ("make_toys_a6", "make_toys_a3", "make_toys_a2"):
-            sys.modules.pop(m, None)
     have = {str(p.relative_to(V4 / "toys" / "a6")): p.read_bytes() for p in (V4 / "toys" / "a6").rglob("*")
             if p.is_file()}
     want = {str(p.relative_to(tmp_path / "a6")): p.read_bytes() for p in (tmp_path / "a6").rglob("*") if p.is_file()}
@@ -110,7 +88,7 @@ def test_toy_tree_is_what_make_toys_a6_writes(tmp_path):
 def test_toys_match_the_entry_but_the_two_reported_misses(a6):
     manifest = json.loads((V4 / "toys" / "a6" / "MANIFEST.json").read_text())["toys"]
     assert [t["entry"] for t in manifest] == A6_ENTRIES
-    sys.path.insert(0, str(EC / "a3prime"))      # the frozen reader is checked by the record test, not rerun here
+    # the frozen reader is checked by the record test, not rerun here
     bad = {}
     for t in manifest:
         src, ext = toy_files("a6", t["id"])
@@ -132,7 +110,6 @@ def test_toys_match_the_entry_but_the_two_reported_misses(a6):
             assert TAG not in g["counted_tags"], t["id"]
         if TAG in g["counted_tags"]:
             assert r["a6"]["picked"], t["id"]
-    sys.path.remove(str(EC / "a3prime"))
     assert bad == {k: [x for x in v if x != "frozen"] for k, v in MISSES_NOW.items()}
 
 
@@ -275,23 +252,19 @@ def test_bare_declaration_is_not_a_method(a6):
 # ------------------------------------------------------------------------------------------------ Julia
 
 def test_julia_cross_check_live(a6):
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_a6 as JA
-    finally:
-        sys.path.remove(str(V4))
-    jl = JA.julia_bin()
-    if not jl:
-        pytest.skip("no Julia")
-    rows = {x["id"]: x for x in json.loads((V4 / "out" / "a6" / "toys_a6.json").read_text())["a6"]}
-    manifest = {t["id"]: t for t in json.loads((V4 / "toys" / "a6" / "MANIFEST.json").read_text())["toys"]}
-    for tid, want in (("two_dims", "src/equations.jl:5"), ("default_argument", "src/equations.jl:12"),
-                      ("ext_method", "ext/ToyExt.jl:6")):
-        r = JA.run_toy(jl, manifest[tid], rows[tid])
-        assert r["load"] == "ok" and r["soundness_failures"] == [] and r["expected"]["as_expected"], tid
-        assert r["expected"]["julia"] == want, tid
-    r = JA.run_toy(jl, manifest["julia_ambiguous"], rows["julia_ambiguous"])
-    assert r["expected"]["julia"].startswith("error") and r["expected"]["as_expected"]
+    with ec_s4_modules(V4, "julia_a6") as JA:
+        jl = JA.julia_bin()
+        if not jl:
+            pytest.skip("no Julia")
+        rows = {x["id"]: x for x in json.loads((V4 / "out" / "a6" / "toys_a6.json").read_text())["a6"]}
+        manifest = {t["id"]: t for t in json.loads((V4 / "toys" / "a6" / "MANIFEST.json").read_text())["toys"]}
+        for tid, want in (("two_dims", "src/equations.jl:5"), ("default_argument", "src/equations.jl:12"),
+                          ("ext_method", "ext/ToyExt.jl:6")):
+            r = JA.run_toy(jl, manifest[tid], rows[tid])
+            assert r["load"] == "ok" and r["soundness_failures"] == [] and r["expected"]["as_expected"], tid
+            assert r["expected"]["julia"] == want, tid
+        r = JA.run_toy(jl, manifest["julia_ambiguous"], rows["julia_ambiguous"])
+        assert r["expected"]["julia"].startswith("error") and r["expected"]["as_expected"]
 
 
 def test_julia_record():

@@ -6,10 +6,10 @@ it). The live Julia test skips when no Julia is found."""
 import hashlib
 import json
 import re
-import sys
 from pathlib import Path
 
 from conftest import prereg_index
+from ec_s4_modules import ec_s4_modules
 from types import SimpleNamespace
 
 import pytest
@@ -21,9 +21,6 @@ ENTRY = PREREG / "20261211T130528Z-ec-s4-v4-a6-which-check.md"
 ENTRY_SHA = "48188be804d777f7f5a36d291fbe9c4871f488e3720edde01ef05fae89cf306c"
 WHICH = V4 / "out" / "a6" / "which.json"
 NUMBERS_TEX = ROOT / "papers" / "scheme-claims" / "numbers.tex"
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "muladd_prepass", "svector_ctor", "evalpoly_sum",
-         "dispatch_unique", "julia_a6", "which_a6")
 # the two toys on which the frozen most-specific rule reads a method Julia does not call (entry A6, part 8)
 DEAD_TOYS = {"default_argument": ("M6", "VERIFIED"), "narrowed_type_parameter": ("M4", "REFUTED")}
 KW = dict(name="flux_toy", direction="orientation")
@@ -31,18 +28,8 @@ KW = dict(name="flux_toy", direction="orientation")
 
 @pytest.fixture(scope="module")
 def a6():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import dispatch_unique as A
-        import which_a6 as W
+    with ec_s4_modules(V4, "dispatch_unique", "which_a6") as (A, W):
         yield SimpleNamespace(A=A, W=W)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def toy_files(tid):

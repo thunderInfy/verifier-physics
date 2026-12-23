@@ -4,39 +4,25 @@ entry-a5.md, the v4 reader in benchmark/ec_s4/v4/reader, the A5 toys and the STE
 The v4 reader has the frozen reader's module names, so every test gets it from the `v4` fixture, which loads it with
 sys.modules / sys.path swapped and restores both afterwards (as test_ec_s4_a3prime.py does for the A3' draft)."""
 import json
-import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+from ec_s4_modules import ec_s4_modules
 
 ROOT = Path(__file__).resolve().parents[1]
 EC = ROOT / "benchmark" / "ec_s4"
 V4 = EC / "v4"
 ENTRY = ROOT / "benchmark" / "prereg" / "20261211T030746Z-ec-s4-v4-step1-entry-a5.md"
 FROZEN_TREE = "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4")
 
 
 @pytest.fixture(scope="module")
 def v4():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import tripwire_v4 as TW
-        import ec_check as C
-        import ec_jl as J
-        import ec_reader as R
-        import run_toys_v4 as RT
+    with ec_s4_modules(V4, "tripwire_v4", "ec_check", "ec_jl", "ec_reader", "run_toys_v4") as (TW, C, J, R, RT):
         assert Path(R.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(TW=TW, C=C, J=J, R=R, RT=RT)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def run(v, t):
@@ -71,14 +57,9 @@ def test_frozen_reader_untouched_and_v4_is_a_separate_tree(v4):
 
 
 def test_toy_tree_is_what_make_toys_a5_writes(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a5 as MT
+    with ec_s4_modules(V4, "make_toys_a5") as MT:
         MT.OUT = tmp_path / "a5"
         n = MT.write()
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("make_toys_a5", None)
     assert n == 23
     have = {str(p.relative_to(V4 / "toys" / "a5")): p.read_bytes() for p in (V4 / "toys" / "a5").rglob("*")
             if p.is_file()}

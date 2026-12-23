@@ -5,11 +5,11 @@ record against A4's record, the mutation record, and the reporting rule (every r
 that shows VERIFIED-UNDER carries the sentence of part 5(a)). Toys only; no key."""
 import hashlib
 import json
-import sys
 from fractions import Fraction
 from pathlib import Path
 
 from conftest import prereg_index
+from ec_s4_modules import ec_s4_modules
 from types import SimpleNamespace
 
 import pytest
@@ -26,10 +26,6 @@ V4_READER_TREE = "78c16a76ac4f0dfdb98f9e69ad3718a665a7e456"
 PHYSICAL = ("hypothesis excludes the nearly-equal-states region (the helper's series branch), which is the common "
             "case in smooth flow; the series branch's accuracy is NOT checked by A4 (out of scope; a truncation-error "
             "bound would be its own amendment)")
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "svector_ctor", "run_toys_a2", "make_toys_a2", "mutate_a2", "step2_a2", "overload_a4", "run_toys_a4",
-         "make_toys_a4", "mutate_a4", "step2_a4", "julia_point_a4", "make_toys_a4n", "mutate_a4n")
 ENTRIES = [f"P{i}" for i in range(1, 9)] + [f"X{i}" for i in range(1, 17)]
 KW = dict(name="flux_toy", direction="orientation")
 TOYS = V4 / "toys" / "a4n"
@@ -38,19 +34,9 @@ F64_1EM4 = Fraction(float("1.0e-4"))
 
 @pytest.fixture(scope="module")
 def a4():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import overload_a4 as A
-        import run_toys_a4 as RT
+    with ec_s4_modules(V4, "overload_a4", "run_toys_a4") as (A, RT):
         assert Path(A.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(A=A, RT=RT, TW=A.TW)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def toy(t_id):
@@ -85,15 +71,9 @@ def test_reader_trees_untouched(a4):
 
 
 def test_toy_tree_is_what_make_toys_a4n_writes(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a4n as MT
+    with ec_s4_modules(V4, "make_toys_a4n") as MT:
         MT.OUT = tmp_path / "a4n"
         n = MT.write()
-    finally:
-        sys.path.remove(str(V4))
-        for m in ("make_toys_a4n", "make_toys_a4", "make_toys_a2"):
-            sys.modules.pop(m, None)
     assert n == 24
     have = {str(p.relative_to(TOYS)): p.read_bytes() for p in TOYS.rglob("*") if p.is_file()}
     want = {str(p.relative_to(tmp_path / "a4n")): p.read_bytes() for p in (tmp_path / "a4n").rglob("*")
@@ -198,13 +178,8 @@ def test_step2_record_against_a4():
     # bars (same as A4's)
     c3rows = json.loads((out / "c3.json").read_text())
     assert len(c3rows) == 189 and not any(x["v4a4"].get("crash") for x in c3rows)
-    sys.path.insert(0, str(V4))
-    try:
-        import step2_a4 as S
+    with ec_s4_modules(V4, "step2_a4") as S:
         c = S.c3_summary(c3rows)["counts"]
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("step2_a4", None)
     for k in ("false_VERIFIED_counted", "false_VERIFIED_reader_alone", "false_VERIFIED_UNDER",
               "false_REFUTED_counted", "false_REFUTED_reader_alone", "crash"):
         assert c[k] == 0, k

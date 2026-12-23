@@ -6,11 +6,12 @@ and StaticArrays)."""
 import hashlib
 import json
 import subprocess
-import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+from ec_s4_modules import ec_s4_modules
 
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
@@ -20,31 +21,15 @@ ENTRY = "20261212T012511Z-ec-s4-v4-index-allowlist.md"
 ENTRY_SHA = "b58831a9523c25a01af40b3d1bd244fe8df2474b6e1f2c242ebfe023fb0eaded"
 RECORD = "20261212T013322Z-ec-s4-v4-index-allowlist-main-record.md"
 CORRECTION = "20261212T013601Z-ec-s4-v4-index-allowlist-correction.md"
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "svector_ctor", "index_allowlist", "run_toys_a2", "run_toys_a3", "run_toys_a2x", "run_toys_ix",
-         "make_toys_ix", "evalpoly_sum", "dispatch_unique", "julia_a2x", "julia_ix")
 FALSE_ON_MAIN = ["R1", "R1i", "R2", "R3", "R4", "R5", "R6", "R9", "R10", "R11", "R13", "R14", "R15", "R16", "R17"]
 KW = dict(name="flux_toy", direction="orientation")
 
 
 @pytest.fixture(scope="module")
 def ix():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import tripwire_v4 as TW
-        import svector_ctor as A
-        import index_allowlist as IX
-        import run_toys_ix as RI
+    with ec_s4_modules(V4, "tripwire_v4", "svector_ctor", "index_allowlist", "run_toys_ix") as (TW, A, IX, RI):
         assert Path(A.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(TW=TW, A=A, IX=IX, RI=RI, J=A.J, P=A.P)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def manifest():
@@ -70,13 +55,8 @@ def test_entries():
 
 
 def test_committed_toys_regenerate(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_ix as MT
+    with ec_s4_modules(V4, "make_toys_ix") as MT:
         n = MT.write(tmp_path)
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("make_toys_ix", None)
     assert n == 40
     have = {str(p.relative_to(V4 / "toys" / "ix")): p.read_bytes() for p in (V4 / "toys" / "ix").rglob("*")
             if p.is_file()}
@@ -225,12 +205,7 @@ def test_step2_changes_only_where_explained():
 # ------------------------------------------------------------------------------------------------ Julia (live)
 
 def test_julia_live_rebound_index_throws():
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_ix as JI
-    finally:
-        sys.path.remove(str(V4))
-    try:
+    with ec_s4_modules(V4, "julia_ix") as JI:
         jl = JI.JA.julia_bin()
         ok = jl is not None and subprocess.run([jl, "--startup-file=no", "-e", "using StaticArrays"],
                                                capture_output=True, timeout=1200).returncode == 0
@@ -240,9 +215,6 @@ def test_julia_live_rebound_index_throws():
         with tempfile.TemporaryDirectory() as td:
             got = {(tid, k): JI.run_toy(jl, V4 / "toys" / "ix" / tid, k, Path(td))[0]
                    for tid in ("ix_rebound_float", "ix_base") for k in ("svector", "vector")}
-    finally:
-        sys.modules.pop("julia_ix", None)
-        sys.modules.pop("julia_a2x", None)
     assert got == {("ix_rebound_float", "svector"): "throws ArgumentError",
                    ("ix_rebound_float", "vector"): "throws ArgumentError",
                    ("ix_base", "svector"): "reference", ("ix_base", "vector"): "reference"}

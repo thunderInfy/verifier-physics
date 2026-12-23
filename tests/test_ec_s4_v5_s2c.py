@@ -15,28 +15,15 @@ from pathlib import Path
 
 import pytest
 
+from ec_s4_modules import ec_s4_modules
+
 ROOT = Path(__file__).resolve().parents[1]
 V5 = ROOT / "benchmark" / "ec_s4" / "v5"
-_PATH_BEFORE = list(sys.path)
-_MODS_BEFORE = set(sys.modules)
-sys.path.insert(0, str(V5))
-
-import export_ir as E  # noqa: E402
-import export_lines as EL  # noqa: E402
-import prove as P  # noqa: E402
-import s2b as S2B  # noqa: E402
-import s2c as S2C  # noqa: E402
-import s2c_report as R  # noqa: E402
-import series_bound as SB  # noqa: E402
-import translate as T  # noqa: E402
-import verdict as V  # noqa: E402
-
-# Leave no trace for other test modules (as tests/test_ec_s4_v5_s2b.py).
-sys.path[:] = _PATH_BEFORE
-for _m in set(sys.modules) - _MODS_BEFORE:
-    _f = getattr(sys.modules[_m], "__file__", None) or ""
-    if "/benchmark/ec_s4/" in _f:
-        del sys.modules[_m]
+# The v5 modules, leaving no trace for other test files; they keep their own references.
+with ec_s4_modules(
+        V5, "export_ir", "export_lines", "prove", "s2b", "s2c", "s2c_report", "series_bound", "translate", "verdict"
+) as (E, EL, P, S2B, S2C, R, SB, T, V):
+    pass
 
 KEY = "compressible_euler_1d:L422:flux_ranocha"
 F23, F25, F27 = Fraction(2 / 3), Fraction(2 / 5), Fraction(2 / 7)

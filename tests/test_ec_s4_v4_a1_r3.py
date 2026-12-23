@@ -4,11 +4,12 @@ in benchmark/ec_s4/v4/muladd_prepass.py, the 15 round-3 toys and the round-3 rec
 out/PREPASS_MUTATION_R3.md. Toys only; no Julia; no key."""
 import hashlib
 import json
-import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+from ec_s4_modules import ec_s4_modules
 
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
@@ -16,9 +17,6 @@ PREREG = ROOT / "benchmark" / "prereg"
 ENTRY = PREREG / "20261211T083105Z-ec-s4-v4-a1-round3-scope-entry.md"
 ENTRY_A1 = PREREG / "20261211T054301Z-ec-s4-v4-step1-entry-a1.md"
 ENTRY_R2 = PREREG / "20261211T073233Z-ec-s4-v4-a1-round2-entry.md"
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "make_toys_a1", "mutate_prepass", "scope_probe_a1")
 
 ROUND3 = {"T19": "inline_function_let_first", "T20": "inline_function_assign_first",
           "T21": "inline_function_nested_blocks", "T22": "inbounds_inline_function", "T23": "inline_one_line_method",
@@ -32,20 +30,9 @@ FAILED_BEFORE_FIX = {"T28", "T29", "M24"}
 
 @pytest.fixture(scope="module")
 def a1():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import tripwire_v4 as TW
-        import muladd_prepass as P
-        import run_toys_v4 as RT
+    with ec_s4_modules(V4, "tripwire_v4", "muladd_prepass", "run_toys_v4") as (TW, P, RT):
         assert Path(P.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(TW=TW, P=P, J=P.J, RT=RT)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def manifest():

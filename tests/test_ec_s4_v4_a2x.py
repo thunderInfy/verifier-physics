@@ -6,11 +6,12 @@ toys benchmark/ec_s4/v4/toys/a2x; records in benchmark/ec_s4/v4/out/a2x. Toys on
 import hashlib
 import json
 import subprocess
-import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+from ec_s4_modules import ec_s4_modules
 
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
@@ -20,10 +21,6 @@ ENTRIES = {
     "20261211T212426Z-ec-s4-v4-a2-cross-function-index.md":
         "287dd4d630da93cd3db30b3c0f4c6b13a1d20b57b1bcde4fcec59daf58f35a00",
 }
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "svector_ctor", "run_toys_a2", "run_toys_a3", "run_toys_a2x", "make_toys_a2x", "evalpoly_sum",
-         "dispatch_unique", "julia_a2x")
 TOY_ENTRIES = ([f"X{i}" for i in range(1, 6)] + ["W1", "W2", "W3", "W4", "W5", "W5b", "W6", "W7"]
                + [f"B{i}" for i in range(1, 16)] + ["U1", "U2"])
 KW = dict(name="flux_toy", direction="orientation")
@@ -31,21 +28,9 @@ KW = dict(name="flux_toy", direction="orientation")
 
 @pytest.fixture(scope="module")
 def ax():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import tripwire_v4 as TW
-        import svector_ctor as A
-        import run_toys_a2x as RX
-        import run_toys_a3 as R3
+    with ec_s4_modules(V4, "tripwire_v4", "svector_ctor", "run_toys_a2x", "run_toys_a3") as (TW, A, RX, R3):
         assert Path(A.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(TW=TW, A=A, RX=RX, R3=R3)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def manifest():
@@ -73,14 +58,9 @@ def test_entries():
 
 
 def test_committed_toys_regenerate(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a2x as MT
+    with ec_s4_modules(V4, "make_toys_a2x") as MT:
         MT.OUT = tmp_path / "a2x"
         n = MT.write()
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("make_toys_a2x", None)
     assert n == 30
     have = {str(p.relative_to(V4 / "toys" / "a2x")): p.read_bytes() for p in (V4 / "toys" / "a2x").rglob("*")
             if p.is_file()}
@@ -180,21 +160,16 @@ def test_step2_no_change_on_existing_sets():
 # ------------------------------------------------------------------------------------------------ Julia (live)
 
 def test_julia_live_rebound_index_throws():
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_a2x as JA
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("julia_a2x", None)
-    jl = JA.julia_bin()
-    ok = jl is not None and subprocess.run([jl, "--startup-file=no", "-e", "using StaticArrays"],
-                                           capture_output=True, timeout=1200).returncode == 0
-    if not ok:
-        pytest.skip("no Julia binary or no StaticArrays in its environment")
-    import tempfile
-    with tempfile.TemporaryDirectory() as td:
-        got = {}
-        for tid in ("g4_rebound_float", "g4_passed_on"):
-            cp = JA._run(jl, JA.TOY, str(V4 / "toys" / "a2x" / tid / "src" / "ToyPkg.jl"), tmp=Path(td))
-            got[tid] = next(x for x in cp.stdout.splitlines() if x.startswith("RESULT\t")).split("\t")[1]
-    assert got == {"g4_rebound_float": "throws ArgumentError", "g4_passed_on": "reference"}
+    with ec_s4_modules(V4, "julia_a2x") as JA:
+        jl = JA.julia_bin()
+        ok = jl is not None and subprocess.run([jl, "--startup-file=no", "-e", "using StaticArrays"],
+                                               capture_output=True, timeout=1200).returncode == 0
+        if not ok:
+            pytest.skip("no Julia binary or no StaticArrays in its environment")
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            got = {}
+            for tid in ("g4_rebound_float", "g4_passed_on"):
+                cp = JA._run(jl, JA.TOY, str(V4 / "toys" / "a2x" / tid / "src" / "ToyPkg.jl"), tmp=Path(td))
+                got[tid] = next(x for x in cp.stdout.splitlines() if x.startswith("RESULT\t")).split("\t")[1]
+        assert got == {"g4_rebound_float": "throws ArgumentError", "g4_passed_on": "reference"}

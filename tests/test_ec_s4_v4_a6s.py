@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+from ec_s4_modules import ec_s4_modules
+
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
 OUTS = V4 / "out" / "a6" / "s"
@@ -35,14 +37,8 @@ def test_entry_and_record():
 
 
 def test_toy_tree_is_what_make_toys_a6s_writes(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a6s as MS
+    with ec_s4_modules(V4, "make_toys_a6s") as MS:
         n = MS.M6.M3.write_set(tmp_path / "a6s", MS.TOYS)
-    finally:
-        sys.path.remove(str(V4))
-        for m in ("make_toys_a6s", "make_toys_a6", "make_toys_a3", "make_toys_a2"):
-            sys.modules.pop(m, None)
     assert n == 12
     have = {str(p.relative_to(V4 / "toys" / "a6s")): p.read_bytes() for p in (V4 / "toys" / "a6s").rglob("*")
             if p.is_file()}
@@ -100,13 +96,8 @@ def test_julia_record():
 
 
 def test_julia_live(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_a6 as JA
+    with ec_s4_modules(V4, "julia_a6") as JA:
         jl = JA.julia_bin()
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("julia_a6", None)
     if not jl:
         pytest.skip("no Julia")
     (tmp_path / "toys_a6s.json").write_bytes((OUTS / "new" / "toys_a6s.json").read_bytes())

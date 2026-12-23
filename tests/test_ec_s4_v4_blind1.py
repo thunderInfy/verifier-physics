@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+from ec_s4_modules import ec_s4_modules, load
+
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
 OUT = V4 / "out" / "blind1"
@@ -38,12 +40,15 @@ def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+@pytest.fixture(scope="module", autouse=True)
+def v4_modules():
+    """The file's own v4 modules, shared by every `_mod` call here and gone after its last test."""
+    with ec_s4_modules(V4):
+        yield
+
+
 def _mod(name):
-    sys.path.insert(0, str(V4))
-    try:
-        return __import__(name)
-    finally:
-        sys.path.remove(str(V4))
+    return load(name)
 
 
 def rows():
@@ -165,7 +170,6 @@ def test_live_reader_rerun_matches_record():
 def _julia_ready():
     JA = _mod("julia_a6")
     jl = JA.julia_bin()
-    sys.modules.pop("julia_a6", None)
     if not jl:
         return None
     cp = subprocess.run([jl, "--startup-file=no", "-e", "using StaticArrays"], capture_output=True, text=True,

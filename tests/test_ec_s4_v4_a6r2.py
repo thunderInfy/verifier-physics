@@ -13,6 +13,7 @@ from pathlib import Path
 
 import pytest
 from conftest import prereg_index
+from ec_s4_modules import ec_s4_modules
 
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
@@ -157,13 +158,8 @@ def test_julia_record_r2():
 
 
 def test_julia_live_r2(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_a6 as JA
+    with ec_s4_modules(V4, "julia_a6") as JA:
         jl = JA.julia_bin()
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("julia_a6", None)
     if not jl:
         pytest.skip("no Julia")
     (tmp_path / "a6" / "r2").mkdir(parents=True)

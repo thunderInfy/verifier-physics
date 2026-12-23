@@ -6,12 +6,12 @@ files; live Julia checks that skip without Julia and StaticArrays."""
 import hashlib
 import json
 import struct
-import sys
 from fractions import Fraction
 from pathlib import Path
 
 import pytest
 from conftest import assert_moved_under_entry
+from ec_s4_modules import ec_s4_modules, load
 
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
@@ -25,12 +25,15 @@ def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+@pytest.fixture(scope="module", autouse=True)
+def v4_modules():
+    """The file's own v4 modules, shared by every `_mod` call here and gone after its last test."""
+    with ec_s4_modules(V4):
+        yield
+
+
 def _mod(name):
-    sys.path.insert(0, str(V4))
-    try:
-        return __import__(name)
-    finally:
-        sys.path.remove(str(V4))
+    return load(name)
 
 
 @pytest.fixture(scope="module")

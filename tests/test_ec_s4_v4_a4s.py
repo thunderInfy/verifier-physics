@@ -5,13 +5,13 @@ text (the check that kills refusal_text_replaced), the Julia check, the STEP 2 r
 amendment's record and the mutation records. Toys only; no key."""
 import hashlib
 import json
-import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from conftest import prereg_index
+from ec_s4_modules import ec_s4_modules
 
 ROOT = Path(__file__).resolve().parents[1]
 EC = ROOT / "benchmark" / "ec_s4"
@@ -24,12 +24,6 @@ PREV_SHA = "21c4864f2921adcdaefedf41172fb85571dcc9f0b9ebfdfe1b98a1174a1af31d"
 RECORD = "9dbe990532fc14ad5d8196402946f0a98704f373"
 FROZEN_TREE = "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
 V4_READER_TREE = "78c16a76ac4f0dfdb98f9e69ad3718a665a7e456"
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "svector_ctor", "run_toys_a2", "make_toys_a2", "mutate_a2", "step2_a2", "overload_a4", "run_toys_a4",
-         "make_toys_a4", "mutate_a4", "step2_a4", "julia_point_a4", "make_toys_a4n", "mutate_a4n", "make_toys_a4v",
-         "mutate_a4v", "julia_sliver_a4v", "make_toys_a4l", "mutate_a4l", "julia_allowlist_a4l", "make_toys_a4s",
-         "julia_survivors_a4s")
 ENTRIES = ["Y1", "Y2", "Y3", "Y4", "Y5", "Y6"]
 TOYS = V4 / "toys" / "a4s"
 # the survivors of the allowlist amendment's rounds (out/a4/al/RESULTS_AL.md) and the crash kills there
@@ -39,20 +33,9 @@ SURVIVORS = {"region_check_off", "margin_off", "mpmath_check_off", "q_list_open"
 
 @pytest.fixture(scope="module")
 def a4():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import overload_a4 as A
-        import run_toys_a4 as RT
-        import make_toys_a4s as MS
+    with ec_s4_modules(V4, "overload_a4", "run_toys_a4", "make_toys_a4s") as (A, RT, MS):
         assert Path(A.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(A=A, RT=RT, TW=A.TW, MS=MS)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def manifest():
@@ -142,14 +125,8 @@ def test_julia_on_the_boundary_toys():
     assert c["JM"]["exact_q_above_thr"] == "true" and c["JM"]["exact_q_within_margin"] == "true"
     assert float(c["JP"]["value"]) == 1.0e-45 and float(c["JP"]["big_minus_log_mean"]) == 1.0e-45
     assert c["JD"]["value"] == c["JD"]["twice_log_mean"] != c["JD"]["log_mean"]
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_survivors_a4s as JS
+    with ec_s4_modules(V4, "julia_survivors_a4s") as JS:
         j = JS.run()
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("julia_survivors_a4s", None)
-        sys.modules.pop("julia_point_a4", None)
     if j.get("julia") is None:
         pytest.skip("no Julia")
     assert j["checks"] == c

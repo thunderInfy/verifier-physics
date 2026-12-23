@@ -6,11 +6,12 @@ The pre-pass imports the v4 reader, which has the frozen reader's module names, 
 fixture (sys.modules / sys.path swapped and restored, as tests/test_ec_s4_v4.py does)."""
 import hashlib
 import json
-import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+from ec_s4_modules import ec_s4_modules
 
 ROOT = Path(__file__).resolve().parents[1]
 EC = ROOT / "benchmark" / "ec_s4"
@@ -19,27 +20,13 @@ ENTRY = ROOT / "benchmark" / "prereg" / "20261211T054301Z-ec-s4-v4-step1-entry-a
 ENTRY_R2 = ROOT / "benchmark" / "prereg" / "20261211T073233Z-ec-s4-v4-a1-round2-entry.md"
 FROZEN_TREE = "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
 V4_READER_TREE = "78c16a76ac4f0dfdb98f9e69ad3718a665a7e456"     # the A5 state: A1 does not edit the reader
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "make_toys_a1", "mutate_prepass")
 
 
 @pytest.fixture(scope="module")
 def a1():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import tripwire_v4 as TW
-        import muladd_prepass as P
-        import run_toys_v4 as RT
+    with ec_s4_modules(V4, "tripwire_v4", "muladd_prepass", "run_toys_v4") as (TW, P, RT):
         assert Path(P.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(TW=TW, P=P, C=P.C, J=P.J, RT=RT)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 # ------------------------------------------------------------------------------------------------ entry and trees
@@ -60,14 +47,9 @@ def test_reader_trees_untouched(a1):
 
 
 def test_toy_tree_is_what_make_toys_a1_writes(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a1 as MT
+    with ec_s4_modules(V4, "make_toys_a1") as MT:
         MT.OUT = tmp_path / "a1"
         n = MT.write()
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("make_toys_a1", None)
     assert n == 53                     # 38 of rounds 1-2 + 15 of round 3 (tests/test_ec_s4_v4_a1_r3.py)
     have = {str(p.relative_to(V4 / "toys" / "a1")): p.read_bytes() for p in (V4 / "toys" / "a1").rglob("*")
             if p.is_file()}

@@ -10,6 +10,8 @@ from pathlib import Path
 
 import pytest
 
+from ec_s4_modules import ec_s4_modules
+
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
 OUT = V4 / "out" / "f5" / "main"
@@ -157,14 +159,8 @@ def test_entry_and_record():
 
 
 def test_toy_tree_is_what_make_toys_f5_writes(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_f5 as MF
+    with ec_s4_modules(V4, "make_toys_f5") as MF:
         n = MF.M6.M3.write_set(tmp_path / "f5", MF.TOYS)
-    finally:
-        sys.path.remove(str(V4))
-        for m in ("make_toys_f5", "make_toys_a6", "make_toys_a3", "make_toys_a2"):
-            sys.modules.pop(m, None)
     assert n == 53
     have = {str(p.relative_to(V4 / "toys" / "f5")): p.read_bytes() for p in (V4 / "toys" / "f5").rglob("*")
             if p.is_file()}
@@ -209,13 +205,8 @@ def test_toys_live_match_the_record(tmp_path):
 
 
 def _julia_ready():
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_a6 as JA
+    with ec_s4_modules(V4, "julia_a6") as JA:
         jl = JA.julia_bin()
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("julia_a6", None)
     if not jl:
         return None
     cp = subprocess.run([jl, "--startup-file=no", "-e", "using StaticArrays"], capture_output=True, text=True,
@@ -227,13 +218,8 @@ def test_julia_live_on_the_false_yes_toys(tmp_path):
     jl = _julia_ready()
     if not jl:
         pytest.skip("no Julia, or StaticArrays not loadable in its environment")
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_f5 as JF
+    with ec_s4_modules(V4, "julia_f5") as JF:
         man = {t["id"]: t for t in json.loads((V4 / "toys" / "f5" / "MANIFEST.json").read_text())["toys"]}
         for tid in ("ln_mean_float32", "getindex_extra", "burgers_div_int_extra"):
             got = JF.run_toy(jl, V4 / "toys" / "f5" / tid, "float64", tmp_path, system=man[tid]["key"]["system"])
             assert got["label"] == JULIA[tid], (tid, got)
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("julia_f5", None)

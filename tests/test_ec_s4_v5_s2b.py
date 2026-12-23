@@ -17,32 +17,17 @@ from pathlib import Path
 
 import pytest
 
+from ec_s4_modules import ec_s4_modules
+
 ROOT = Path(__file__).resolve().parents[1]
 V5 = ROOT / "benchmark" / "ec_s4" / "v5"
-_PATH_BEFORE = list(sys.path)
-_MODS_BEFORE = set(sys.modules)
-sys.path.insert(0, str(V5))
-
-import differential as D  # noqa: E402
-import export_ir as E  # noqa: E402
-import export_lines as EL  # noqa: E402
-import hyp as H  # noqa: E402
-import prove as P  # noqa: E402
-import s2b as S2B  # noqa: E402
-import s2b_report as R  # noqa: E402
-import translate as T  # noqa: E402
-import verdict as V  # noqa: E402
-from ec_poly import rf_equal  # noqa: E402
-
-sys.path.insert(0, str(V5.parent / "v4"))
-import julia_blind1 as JB  # noqa: E402
-
-# Leave no trace for other test modules (as tests/test_ec_s4_v5_s2.py).
-sys.path[:] = _PATH_BEFORE
-for _m in set(sys.modules) - _MODS_BEFORE:
-    _f = getattr(sys.modules[_m], "__file__", None) or ""
-    if "/benchmark/ec_s4/" in _f:
-        del sys.modules[_m]
+# The v5 modules, leaving no trace for other test files; they keep their own references.
+with ec_s4_modules(
+        V5, "differential", "export_ir", "export_lines", "hyp", "prove", "s2b", "s2b_report", "translate", "verdict"
+) as (D, E, EL, H, P, S2B, R, T, V):
+    from ec_poly import rf_equal
+    sys.path.insert(0, str(V5.parent / "v4"))
+    import julia_blind1 as JB
 
 THR = 1e-4
 THR_HEX = "0x" + struct.pack(">d", THR).hex()

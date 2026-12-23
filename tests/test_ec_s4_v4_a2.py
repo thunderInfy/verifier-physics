@@ -5,10 +5,10 @@ the STEP 2 / mutation-round records. Toys only; no Julia; no key.
 svector_ctor imports the A1 pre-pass and the v4 reader, which has the frozen reader's module names, so every test gets
 them from the `a2` fixture (sys.modules / sys.path swapped and restored, as tests/test_ec_s4_v4_a1.py does)."""
 import json
-import sys
 from pathlib import Path
 
 from conftest import prereg_index
+from ec_s4_modules import ec_s4_modules
 from types import SimpleNamespace
 
 import pytest
@@ -22,29 +22,15 @@ ENTRY_SHA = "d968c332030f2167d5ac4e5363f7f762ec1cadd6b0ada6415cdbca99d47e325f"
 CLARIFY = PREREG / "20261211T074234Z-ec-s4-v4-a2-clarify-tag.md"
 FROZEN_TREE = "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
 V4_READER_TREE = "78c16a76ac4f0dfdb98f9e69ad3718a665a7e456"     # the A5 state: neither A1 nor A2 edits the reader
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "svector_ctor", "run_toys_a2", "make_toys_a2", "mutate_a2", "step2_a2")
 ENTRIES = [f"T{i}" for i in range(1, 17)] + [f"M{i}" for i in range(1, 28)]
 KW = dict(name="flux_toy", direction="orientation")
 
 
 @pytest.fixture(scope="module")
 def a2():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import tripwire_v4 as TW
-        import svector_ctor as A
-        import run_toys_a2 as RT
+    with ec_s4_modules(V4, "tripwire_v4", "svector_ctor", "run_toys_a2") as (TW, A, RT):
         assert Path(A.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(TW=TW, A=A, P=A.P, C=A.C, J=A.J, RT=RT)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 # ------------------------------------------------------------------------------------------------ entries and trees
@@ -71,14 +57,9 @@ def test_reader_trees_untouched(a2):
 
 
 def test_toy_tree_is_what_make_toys_a2_writes(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a2 as MT
+    with ec_s4_modules(V4, "make_toys_a2") as MT:
         MT.OUT = tmp_path / "a2"
         n = MT.write()
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("make_toys_a2", None)
     assert n == 43
     have = {str(p.relative_to(V4 / "toys" / "a2")): p.read_bytes() for p in (V4 / "toys" / "a2").rglob("*")
             if p.is_file()}

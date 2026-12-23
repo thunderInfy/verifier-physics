@@ -4,13 +4,13 @@ tree, the 12 toys against the entry, the allowlist on scratch sources, the delet
 toys main read wrongly, the STEP 2 record against main's record and the mutation records. Toys only; no key."""
 import hashlib
 import json
-import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 from conftest import prereg_index
+from ec_s4_modules import ec_s4_modules
 
 ROOT = Path(__file__).resolve().parents[1]
 EC = ROOT / "benchmark" / "ec_s4"
@@ -23,11 +23,6 @@ PREV_SHA = "570207d3ec81f72817f9980fcfaa964681c3d6b0cbf8e6a361977c96984c4f46"
 RECORD = "07fdab641085e92683f89d0b8ef91b6c728e9f00"
 FROZEN_TREE = "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
 V4_READER_TREE = "78c16a76ac4f0dfdb98f9e69ad3718a665a7e456"
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "svector_ctor", "run_toys_a2", "make_toys_a2", "mutate_a2", "step2_a2", "overload_a4", "run_toys_a4",
-         "make_toys_a4", "mutate_a4", "step2_a4", "julia_point_a4", "make_toys_a4n", "mutate_a4n", "make_toys_a4v",
-         "mutate_a4v", "julia_sliver_a4v", "make_toys_a4l", "mutate_a4l", "julia_allowlist_a4l")
 ENTRIES = [f"Z{i}" for i in range(1, 13)]
 KW = dict(name="flux_toy", direction="orientation")
 TOYS = V4 / "toys" / "a4l"
@@ -35,21 +30,9 @@ TOYS = V4 / "toys" / "a4l"
 
 @pytest.fixture(scope="module")
 def a4():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import overload_a4 as A
-        import run_toys_a4 as RT
-        import make_toys_a4 as MT
-        import make_toys_a4l as ML
+    with ec_s4_modules(V4, "overload_a4", "run_toys_a4", "make_toys_a4", "make_toys_a4l") as (A, RT, MT, ML):
         assert Path(A.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(A=A, RT=RT, TW=A.TW, MT=MT, ML=ML)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def manifest():
@@ -160,14 +143,8 @@ def test_julia_on_the_toys_main_read_wrongly():
     for k in ("J1", "J2", "J3", "J5"):
         assert c[k]["is_log_mean"] is False and c[k]["is_instead"] is True, k
     assert c["J4"]["throws"] == "InexactError"
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_allowlist_a4l as JA
+    with ec_s4_modules(V4, "julia_allowlist_a4l") as JA:
         j = JA.run()
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("julia_allowlist_a4l", None)
-        sys.modules.pop("julia_point_a4", None)
     if j.get("julia") is None:
         pytest.skip("no Julia")
     assert {k: v.get("value") or v.get("throws") for k, v in j["checks"].items()} == \

@@ -6,10 +6,10 @@ evalpoly_sum imports svector_ctor, the A1 pre-pass and the v4 reader, which has 
 every test gets them from the `a3` fixture (sys.modules / sys.path swapped and restored, as the A1 and A2 tests do)."""
 import hashlib
 import json
-import sys
 from pathlib import Path
 
 from conftest import prereg_index
+from ec_s4_modules import ec_s4_modules
 from types import SimpleNamespace
 
 import pytest
@@ -22,10 +22,6 @@ ENTRY = PREREG / "20261211T092454Z-ec-s4-v4-step1-entry-a3.md"
 ENTRY_SHA = "78b006f030323ea13bae1e2bf01a9dd99bf4ca7e4c851d40c19bb008a6db31a3"
 FROZEN_TREE = "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
 V4_READER_TREE = "78c16a76ac4f0dfdb98f9e69ad3718a665a7e456"     # the A5 state: A1, A2 and A3 do not edit the reader
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "svector_ctor", "run_toys_a2", "make_toys_a2", "mutate_a2", "step2_a2", "evalpoly_sum", "run_toys_a3",
-         "make_toys_a3", "mutate_a3", "step2_a3")
 A3_ENTRIES = [f"T{i}" for i in range(1, 24)] + [f"M{i}" for i in range(1, 29)]
 GAP_ENTRIES = ["G1", "G2", "G3", "G4"]
 KW = dict(name="flux_toy", direction="orientation")
@@ -33,20 +29,9 @@ KW = dict(name="flux_toy", direction="orientation")
 
 @pytest.fixture(scope="module")
 def a3():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import tripwire_v4 as TW
-        import evalpoly_sum as A
-        import run_toys_a3 as RT
+    with ec_s4_modules(V4, "tripwire_v4", "evalpoly_sum", "run_toys_a3") as (TW, A, RT):
         assert Path(A.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(TW=TW, A=A, A2=A.A2, P=A.P, C=A.C, J=A.J, RT=RT)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 # ------------------------------------------------------------------------------------------------ entry and trees
@@ -69,15 +54,9 @@ def test_reader_trees_untouched(a3):
 
 
 def test_toy_trees_are_what_make_toys_a3_writes(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a3 as MT
+    with ec_s4_modules(V4, "make_toys_a3") as MT:
         MT.OUT, MT.OUT_GAP = tmp_path / "a3", tmp_path / "a2gap"
         assert MT.write() == (51, 4)
-    finally:
-        sys.path.remove(str(V4))
-        for m in ("make_toys_a3", "make_toys_a2"):
-            sys.modules.pop(m, None)
     for w in ("a3", "a2gap"):
         have = {str(p.relative_to(V4 / "toys" / w)): p.read_bytes() for p in (V4 / "toys" / w).rglob("*")
                 if p.is_file()}

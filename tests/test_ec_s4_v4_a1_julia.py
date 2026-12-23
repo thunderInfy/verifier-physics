@@ -5,19 +5,17 @@ the pins, the record's own consistency, its markdown rebuilt from the JSON, and 
 last test re-runs the differential and needs Julia (skips where there is none, e.g. GitHub CI)."""
 import hashlib
 import json
-import sys
 from pathlib import Path
 
 import pytest
+
+from ec_s4_modules import ec_s4_modules
 
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
 PREREG = ROOT / "benchmark" / "prereg"
 ENTRY = PREREG / "20261211T094846Z-ec-s4-v4-a1-julia-scope-diff-entry.md"
 ENTRY_R3 = PREREG / "20261211T083105Z-ec-s4-v4-a1-round3-scope-entry.md"
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "julia_scope_diff")
 OUT_MD = V4 / "out" / "JULIA_SCOPE_DIFF.md"
 OUT_JSON = V4 / "out" / "julia_scope_diff.json"
 
@@ -36,18 +34,9 @@ def sha(p: Path) -> str:
 
 @pytest.fixture(scope="module")
 def D():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_scope_diff as D
+    with ec_s4_modules(V4, "julia_scope_diff") as D:
         assert Path(D.P.C.__file__).resolve().parent == V4 / "reader"
         yield D
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 @pytest.fixture(scope="module")

@@ -6,37 +6,21 @@ from __future__ import annotations
 
 import json
 import struct
-import sys
 import tempfile
 from fractions import Fraction
 from pathlib import Path
 
 import pytest
 
+from ec_s4_modules import ec_s4_modules
+
 ROOT = Path(__file__).resolve().parents[1]
 V5 = ROOT / "benchmark" / "ec_s4" / "v5"
-_PATH_BEFORE = list(sys.path)
-_MODS_BEFORE = set(sys.modules)
-sys.path.insert(0, str(V5))
-
-import compare_v4 as CV  # noqa: E402
-import export_ir as E  # noqa: E402
-import inventory113_report as IR  # noqa: E402
-import prove as P  # noqa: E402
-import s2 as S2  # noqa: E402
-import s2_report as SR  # noqa: E402
-import translate as T  # noqa: E402
-import verdict as V  # noqa: E402
-from ec_poly import RF, rf_equal  # noqa: E402
-
-# Leave no trace for other test modules: the v4 reader's modules (ec_jl, ec_reader, ...) and the spike's are imported
-# by name elsewhere, under their own sys.path set-ups (tests/test_ec_s4_v4*.py check where they come from). The
-# modules above keep their own references.
-sys.path[:] = _PATH_BEFORE
-for _m in set(sys.modules) - _MODS_BEFORE:
-    _f = getattr(sys.modules[_m], "__file__", None) or ""
-    if "/benchmark/ec_s4/" in _f:
-        del sys.modules[_m]
+# The v5 modules, leaving no trace for other test files; they keep their own references.
+with ec_s4_modules(
+        V5, "compare_v4", "export_ir", "inventory113_report", "prove", "s2", "s2_report", "translate", "verdict"
+) as (CV, E, IR, P, S2, SR, T, V):
+    from ec_poly import RF, rf_equal
 
 # ------------------------------------------------------------------------------------------------ synthetic IR
 def F(v: float):

@@ -5,38 +5,24 @@ The draft reader has the frozen reader's module names, so every test here gets i
 loads it with sys.modules / sys.path swapped and restores both afterwards: the frozen reader's tests in the same
 session keep the frozen modules."""
 import json
-import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
+from ec_s4_modules import ec_s4_modules
+
 ROOT = Path(__file__).resolve().parents[1]
 A3 = ROOT / "benchmark" / "ec_s4" / "a3prime"
 FROZEN = ROOT / "benchmark" / "ec_s4" / "reader"
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "draft_env", "run_toys")
 
 
 @pytest.fixture(scope="module")
 def draft():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(A3))
-    try:
-        import tripwire_a3 as TW
-        import ec_check as C
-        import ec_jl as J
-        import ec_pm as PM
-        import ec_reader as R
-        import run_toys as RT
+    with ec_s4_modules(A3, "tripwire_a3", "ec_check", "ec_jl", "ec_pm", "ec_reader", "run_toys"
+                       ) as (TW, C, J, PM, R, RT):
         assert Path(R.__file__).resolve().parent == A3 / "reader"
         yield SimpleNamespace(TW=TW, C=C, J=J, PM=PM, R=R, RT=RT)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 STRUCT = "struct CompressibleEulerEquations1D{RealT <: Real}\n    gamma::RealT\nend\n"
@@ -100,14 +86,9 @@ def test_a3prime_toys_match_the_expectations_written_first(draft):
 
 
 def test_toy_tree_is_what_make_toys_writes(tmp_path):
-    sys.path.insert(0, str(A3))
-    try:
-        import make_toys as MT
+    with ec_s4_modules(A3, "make_toys") as MT:
         MT.OUT = tmp_path / "a3prime"
         MT.write()
-    finally:
-        sys.path.remove(str(A3))
-        sys.modules.pop("make_toys", None)
     have = {str(p.relative_to(A3 / "reader" / "toys" / "a3prime")): p.read_bytes()
             for p in (A3 / "reader" / "toys" / "a3prime").rglob("*") if p.is_file()}
     want = {str(p.relative_to(tmp_path / "a3prime")): p.read_bytes() for p in (tmp_path / "a3prime").rglob("*")

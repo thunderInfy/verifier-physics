@@ -7,11 +7,11 @@ overload_a4 imports svector_ctor, the A1 pre-pass and the v4 reader, which has t
 every test gets them from the `a4` fixture (sys.modules / sys.path swapped and restored, as the A2 tests do)."""
 import hashlib
 import json
-import sys
 from fractions import Fraction
 from pathlib import Path
 
 from conftest import prereg_index
+from ec_s4_modules import ec_s4_modules
 from types import SimpleNamespace
 
 import pytest
@@ -24,10 +24,6 @@ ENTRY = PREREG / "20261211T103408Z-ec-s4-v4-step1-entry-a4.md"
 ENTRY_SHA = "8ea173eac191f1e3a373d4c1766f8347f218d465a6c3d6125c54d7d7a18c9a4e"
 FROZEN_TREE = "9f067313863d6ea8e2e8372f5c5ff6c0c41ea8ad"
 V4_READER_TREE = "78c16a76ac4f0dfdb98f9e69ad3718a665a7e456"     # A4 does not edit the reader (entry 3)
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "run_toys", "run_toys_v4", "muladd_prepass",
-         "svector_ctor", "run_toys_a2", "make_toys_a2", "mutate_a2", "step2_a2", "overload_a4", "run_toys_a4",
-         "make_toys_a4", "mutate_a4", "step2_a4", "julia_point_a4", "make_toys_a4n", "mutate_a4n")
 ENTRIES = ([f"S{i}" for i in range(1, 11)] + [f"L{i}" for i in range(1, 24)] + [f"M{i}" for i in range(1, 9)])
 KW = dict(name="flux_toy", direction="orientation")
 TOYS = V4 / "toys" / "a4"
@@ -35,19 +31,9 @@ TOYS = V4 / "toys" / "a4"
 
 @pytest.fixture(scope="module")
 def a4():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import overload_a4 as A
-        import run_toys_a4 as RT
+    with ec_s4_modules(V4, "overload_a4", "run_toys_a4") as (A, RT):
         assert Path(A.C.__file__).resolve().parent == V4 / "reader"
         yield SimpleNamespace(A=A, RT=RT, PM=A.PM, C=A.C, A2=A.A2, TW=A.TW)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def toy(t_id):
@@ -85,15 +71,9 @@ def test_reader_trees_untouched(a4):
 
 
 def test_toy_tree_is_what_make_toys_a4_writes(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a4 as MT
+    with ec_s4_modules(V4, "make_toys_a4") as MT:
         MT.OUT = tmp_path / "a4"
         n = MT.write()
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("make_toys_a4", None)
-        sys.modules.pop("make_toys_a2", None)
     assert n == 41
     have = {str(p.relative_to(TOYS)): p.read_bytes() for p in TOYS.rglob("*") if p.is_file()}
     want = {str(p.relative_to(tmp_path / "a4")): p.read_bytes() for p in (tmp_path / "a4").rglob("*") if p.is_file()}
@@ -210,15 +190,11 @@ def test_named_point_P(a4, tid, expect):
 
 def test_named_point_P_julia(a4):
     """The same residual on the toy's own Julia code (Julia 1.10.14, BigFloat); skipped without Julia."""
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_point_a4 as JP
-    finally:
-        sys.path.remove(str(V4))
-    if JP.julia_bin() is None:
-        pytest.skip("no Julia")
-    for tid in ("lnmean_series_wrong_flux", "lnmean_wrong_log_branch"):
-        j = JP.run(tid)
+    with ec_s4_modules(V4, "julia_point_a4") as JP:
+        if JP.julia_bin() is None:
+            pytest.skip("no Julia")
+        points = {tid: JP.run(tid) for tid in ("lnmean_series_wrong_flux", "lnmean_wrong_log_branch")}
+    for tid, j in points.items():
         assert j.get("version") == "1.10.14", j
         src, ext = toy(tid)
         t = next(x for x in manifest() if x["id"] == tid)
@@ -288,13 +264,8 @@ def test_step2_record_a4():
     assert len(ft["rows"]) == 58 and ft["crash"] == 0
     c3 = json.loads((out / "c3.json").read_text())
     assert len(c3) == 189 and not any(x["v4a4"].get("crash") or x["v4a2"].get("crash") for x in c3)
-    sys.path.insert(0, str(V4))
-    try:
-        import step2_a4 as S
+    with ec_s4_modules(V4, "step2_a4") as S:
         s = S.c3_summary(c3)
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("step2_a4", None)
     c = s["counts"]
     for k in ("false_VERIFIED_counted", "false_VERIFIED_reader_alone", "false_VERIFIED_UNDER",
               "false_REFUTED_counted", "false_REFUTED_reader_alone", "crash"):

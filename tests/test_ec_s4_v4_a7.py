@@ -12,6 +12,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from ec_s4_modules import ec_s4_modules
+
 ROOT = Path(__file__).resolve().parents[1]
 V4 = ROOT / "benchmark" / "ec_s4" / "v4"
 PREREG = ROOT / "benchmark" / "prereg"
@@ -20,11 +22,6 @@ ENTRY = "20261212T035122Z-ec-s4-v4-a7-refuse-by-default.md"
 ENTRY_SHA = "c9da19cc3e9010096f60c3633de616711d6f4657ae7b7bfc1d739a37fcbaf5e1"
 MAIN_RECORD = "20261212T035915Z-ec-s4-v4-a7-main-record.md"
 RESULT = sorted(PREREG.glob("*-ec-s4-v4-a7-result-record.md"))
-NAMES = ("ec_poly", "ec_jl", "ec_pm", "ec_reader", "ec_interval", "ec_check", "ec_recheck", "ec_m4", "tripwire",
-         "tripwire_a3", "tripwire_v4", "draft_env", "v4_env", "muladd_prepass", "svector_ctor", "index_allowlist",
-         "a7_allowlist", "run_toys_a2", "evalpoly_sum", "dispatch_unique", "overload_a4", "run_toys_a7",
-         "run_toys_f5", "julia_f5", "julia_a6", "make_toys_a7", "make_toys_f5", "make_toys_a6", "make_toys_a3",
-         "make_toys_a2")
 FALSE_MAIN_S6 = ["D4", "D5", "D10", "D13", "D16", "D17", "N4", "N5", "P6", "P7", "P9", "P12"]
 FALSE_MAIN_S4 = ["D5", "D6", "D8", "D10", "D13", "D17", "N4", "N5", "P6", "P7", "P9", "P12"]
 F5_FALSE = ["F11", "F12", "F17", "F19", "F22", "F30", "F34", "F35", "F36", "F38", "F39", "F47", "F48", "F49", "F50",
@@ -34,21 +31,9 @@ KW = dict(name="flux_toy", direction="orientation")
 
 @pytest.fixture(scope="module")
 def a7():
-    saved = {m: sys.modules.pop(m) for m in NAMES if m in sys.modules}
-    path = list(sys.path)
-    sys.path.insert(0, str(V4))
-    try:
-        import svector_ctor as A
-        import a7_allowlist as A7
-        import dispatch_unique as A6
-        import run_toys_a2 as RT
+    with ec_s4_modules(V4, "svector_ctor", "a7_allowlist", "dispatch_unique", "run_toys_a2") as (A, A7, A6, RT):
         assert Path(A.C.__file__).resolve().parent == V4 / "reader" and A.A7 is A7
         yield SimpleNamespace(A=A, A7=A7, A6=A6, RT=RT, J=A.J, P=A.P, R=A7.R)
-    finally:
-        for m in NAMES:
-            sys.modules.pop(m, None)
-        sys.modules.update(saved)
-        sys.path[:] = path
 
 
 def manifest():
@@ -82,14 +67,8 @@ def test_entries():
 
 
 def test_toy_tree_is_what_make_toys_a7_writes(tmp_path):
-    sys.path.insert(0, str(V4))
-    try:
-        import make_toys_a7 as MT
+    with ec_s4_modules(V4, "make_toys_a7") as MT:
         n = MT.MF.M6.M3.write_set(tmp_path / "a7", MT.TOYS)
-    finally:
-        sys.path.remove(str(V4))
-        for m in ("make_toys_a7", "make_toys_f5", "make_toys_a6", "make_toys_a3", "make_toys_a2"):
-            sys.modules.pop(m, None)
     assert n == 35
     have = {str(p.relative_to(V4 / "toys" / "a7")): p.read_bytes() for p in (V4 / "toys" / "a7").rglob("*")
             if p.is_file()}
@@ -235,13 +214,8 @@ def test_toys_live_match_the_record(tmp_path):
 
 
 def _julia_ready():
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_a6 as JA
+    with ec_s4_modules(V4, "julia_a6") as JA:
         jl = JA.julia_bin()
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("julia_a6", None)
     if not jl:
         return None
     cp = subprocess.run([jl, "--startup-file=no", "-e", "using StaticArrays"], capture_output=True, text=True,
@@ -253,12 +227,7 @@ def test_julia_live_on_a7_toys(tmp_path):
     jl = _julia_ready()
     if not jl:
         pytest.skip("no Julia, or StaticArrays not loadable in its environment")
-    sys.path.insert(0, str(V4))
-    try:
-        import julia_f5 as JF
+    with ec_s4_modules(V4, "julia_f5") as JF:
         want = {"helper_integer_only": "error", "pkg_getproperty_piracy": "not EC", "helper_forward_pair": "EC"}
         for tid, lab in want.items():
             assert JF.run_toy(jl, V4 / "toys" / "a7" / tid, "float64", tmp_path)["label"] == lab, tid
-    finally:
-        sys.path.remove(str(V4))
-        sys.modules.pop("julia_f5", None)
