@@ -1,0 +1,169 @@
+{
+ "sources": {
+  "research/milestone-burgers/SpecReader.lean": "e7c19eb23cb94f1427f1777c79e525bc61fc6e7e0231fbce4f0f2266e9a853c8",
+  "research/next-paper/roe-lean/Statement.lean": "7ba41ed6bd21e2321f51d35a1cc25790783ef685ca3d75fb188d4c1f9a2e98b8",
+  "research/next-paper/roe-run-lean/RunStatement.lean": "2372a7d676a442e5cfb40e849fc599948cb89f733cd50d8fb6c8431783e9fb13",
+  "research/next-paper/roe-run-lean/LongStatement.lean": "f814b1e7cffa0f6dd08143156aab1b47442fb212ad5379b73954adf0e5c68422",
+  "research/next-paper/hh1-run-lean/Hh1Problem.lean": "6240b961751b6df714732370db9c86d90e110297ec29b68a3a435ebfbdd7f8a1",
+  "research/next-paper/hh1-run-lean/Flux.lean": "fed6c5406dba27dba7eca64ca13fe81b3eb426059da3172ffcbc037fadacc1d9",
+  "research/next-paper/hh1-run-lean/CaseClosing.lean": "778eb72e73a8899a7c9fa6331bb47a0a993b16854e980629dd7b6074b434ef6a",
+  "research/next-paper/hh1-run-lean/CaseShallow.lean": "c90d2d3da389ba0e3cea818243d495a06527d510631b8eab03a6e34026fd8623",
+  "research/next-paper/hh1-run-lean/CaseDeep.lean": "99f82c693d2a7468bb79e30ac45db73a15f881297b69fd3834e2ec423867f4aa",
+  "research/next-paper/hh1-run-lean/Face.lean": "c64fd12880a3e6f65bf3f9f65957602f978d7f5aafa62ea87800b4955df3fe6a",
+  "research/next-paper/hh1-run-lean/Step.lean": "53495dfde030508240c167f829730f732a39e942c964bb42d48cebeeef9747ea",
+  "research/next-paper/hh1-run-lean/Hh1Run.lean": "e107785c6a9da1dae96425ed96c9a03f9c055a3482d80e24f813e3bea3745529",
+  "research/next-paper/hh1-run-lean/Limit.lean": "eaf0e0fa9d322634057c836deff04cf1c9179480433df4afb6a4e1a08a17d9cd",
+  "research/next-paper/hh1-run-lean/problem.json": "b55b7d801320b619edd4ea0278a424a7f93112aaa1d87d2de6f9d5763bc115fb",
+  "research/next-paper/roe-run-lean/check.py": "c1e147d78a50464e58f0647d9796273415818d533bea6317a16ed5db8a7ce453",
+  "research/next-paper/hll-run-lean/check.py": "3a81b084f66bbae48d11d7154b854513200b150ad5ee15178c311dd65e073a62"
+ },
+ "check_py_sha256": "34ae156f2225119d6345aad3761a81e265d3307b562b2b6dd562e6e1b62a6b8b",
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN",
+ "runs": {
+  "SpecReader": {
+   "exit": 0,
+   "wall_s": 41.36,
+   "peak_kb": 2569048
+  },
+  "Statement": {
+   "exit": 0,
+   "wall_s": 60.95,
+   "peak_kb": 2552936
+  },
+  "RunStatement": {
+   "exit": 0,
+   "wall_s": 6.05,
+   "peak_kb": 2361120
+  },
+  "LongStatement": {
+   "exit": 0,
+   "wall_s": 5.92,
+   "peak_kb": 2360784
+  },
+  "Hh1Problem": {
+   "exit": 0,
+   "wall_s": 15.94,
+   "peak_kb": 2715808
+  },
+  "Flux": {
+   "exit": 0,
+   "wall_s": 8.47,
+   "peak_kb": 2402488
+  },
+  "CaseClosing": {
+   "exit": 0,
+   "wall_s": 61.9,
+   "peak_kb": 2038992
+  },
+  "CaseShallow": {
+   "exit": 0,
+   "wall_s": 81.3,
+   "peak_kb": 2080020
+  },
+  "CaseDeep": {
+   "exit": 0,
+   "wall_s": 44.84,
+   "peak_kb": 2051852
+  },
+  "Face": {
+   "exit": 0,
+   "wall_s": 17.5,
+   "peak_kb": 2439168
+  },
+  "Step": {
+   "exit": 0,
+   "wall_s": 5.53,
+   "peak_kb": 2387608
+  },
+  "Hh1Run": {
+   "exit": 0,
+   "wall_s": 4.12,
+   "peak_kb": 2366068
+  },
+  "Limit": {
+   "exit": 0,
+   "wall_s": 14.78,
+   "peak_kb": 2439224
+  }
+ },
+ "wall_s": 368.7,
+ "peak_kb": 2715808,
+ "axioms": {
+  "hh1_reads": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "fixedSpeed_eq": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "flux_fst": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "flux_snd": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "one_face": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "update_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "rowStep_pos": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "hh1_run_positive": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "flux_apart": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "hh1_limit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "mutants": {
+  "CFL number at most 1": {
+   "module": "Hh1Run",
+   "exit": 1,
+   "errors_in": [
+    "hh1_run_positive"
+   ]
+  },
+  "q1 = |l1|": {
+   "module": "Flux",
+   "exit": 1,
+   "errors_in": [
+    "flux_fst",
+    "flux_snd"
+   ]
+  },
+  "depths > 1/100": {
+   "module": "Hh1Run",
+   "exit": 1,
+   "errors_in": [
+    "hh1_run_positive"
+   ]
+  }
+ }
+}
