@@ -974,4 +974,155 @@ theorem fan_limit {a b : ℝ} (hab : a < b) (T : ℝ) {ε : ℝ} (hε : 0 < ε) 
   have k2 := (le_div_iff₀ (by linarith : 0 < C + 1)).mp hD
   linarith
 
+/-! ## Between two steps -/
+
+/-- One accepted step moves the right cells by at most `max b 0 - max a 0` in all. -/
+theorem right_step_dist {L j R : ℤ} {a b : ℝ} {lam : ℕ → ℝ} (hL : L ≤ j) (hR : j < R) (hab : a < b) (n : ℕ)
+    (hacc : Accepted L R lam (jump a b j) (n + 1)) :
+    ∑ i ∈ Icc (j + 1) R, |windowRun L R lam (jump a b j) (n + 1) i - windowRun L R lam (jump a b j) n i| ≤
+      max b 0 - max a 0 := by
+  rcases lt_or_ge 0 b with hb | hb
+  · have h := rightCells_run hL hR hab hb n hacc.pred
+    obtain ⟨hlam, ha⟩ := hacc n n.lt_succ_self
+    rw [sum_right]
+    set v := windowRun L R lam (jump a b j) n
+    have c0 : 0 ≤ max a 0 := le_max_right _ _
+    have z : rightPart j v 0 = max a 0 := by simpa [rightPart] using h.left j hL le_rfl
+    have w : ∀ i < (R - j).toNat, rightPart j v (i + 1) = v (j + i + 1) := by
+      intro i hi
+      rw [rightPart, show j + ((i + 1 : ℕ) : ℤ) = j + i + 1 by push_cast; ring]
+      exact max_eq_left (c0.trans (h.low _ (by omega) (by omega)))
+    have one : ∀ i ∈ range (R - j).toNat, |windowRun L R lam (jump a b j) (n + 1) (j + i + 1) - v (j + i + 1)| ≤
+        rightPart j v (i + 1) - rightPart j v i := by
+      intro i hi
+      have hi := mem_range.mp hi
+      have e := h.step_eq (lam := lam n) hL (i := j + i + 1) (by omega) (by omega)
+      have p := (h.pred_le hL (i := j + i + 1) (by omega) (by omega)).2
+      have u := right_update hlam (le_max_right _ _) p
+        ((mul_le_mul_of_nonneg_left (le_abs_self _) hlam).trans (ha _ (by omega) (by omega)))
+      rw [← e, add_sub_cancel_right] at u
+      change _ ≤ windowRun L R lam (jump a b j) (n + 1) (j + i + 1) ∧
+        windowRun L R lam (jump a b j) (n + 1) (j + i + 1) ≤ _ at u
+      rw [w i hi, abs_of_nonpos (by linarith [u.2]), rightPart]
+      linarith [u.1]
+    refine (sum_le_sum one).trans ?_
+    rw [sum_range_sub, z, max_eq_left hb.le]
+    obtain ⟨m, hm⟩ : ∃ m, (R - j).toNat = m + 1 := ⟨(R - j).toNat - 1, by omega⟩
+    have : rightPart j v (R - j).toNat ≤ b := by
+      rw [hm, w m (by omega)]
+      exact h.high _ (by omega) (by omega)
+    linarith
+  · rw [max_eq_right hb, max_eq_right (hab.le.trans hb), sub_self]
+    refine (sum_eq_zero fun i hi => ?_).le
+    rw [mem_Icc] at hi
+    rw [(right_const hL hR hab hb _ hacc).2 i (by omega) hi.2, (right_const hL hR hab hb _ hacc.pred).2 i (by omega) hi.2,
+      sub_self, abs_zero]
+
+/-- One accepted step moves the window by at most `b - a` in all. -/
+theorem step_dist {L j R : ℤ} {a b : ℝ} {lam : ℕ → ℝ} (hL : L ≤ j) (hR : j < R) (hab : a < b) (n : ℕ)
+    (hacc : Accepted L R lam (jump a b j) (n + 1)) :
+    ∑ i ∈ Icc L R, |windowRun L R lam (jump a b j) (n + 1) i - windowRun L R lam (jump a b j) n i| ≤ b - a := by
+  have r := right_step_dist hL hR hab n hacc
+  have l := right_step_dist (L := 2 * j + 1 - R) (R := 2 * j + 1 - L) (j := j) (a := -b) (b := -a) (by omega)
+    (by omega) (by linarith) n (hacc.mirror (by omega))
+  rw [sum_window hL hR, sum_left, ← positive_parts a b]
+  refine add_le_add ((sum_congr rfl fun i _ => ?_).trans_le l) r
+  rw [windowRun_jump_mirror (by omega), windowRun_jump_mirror (by omega), ← abs_neg]
+  congr 1
+  ring
+
+/-- Step `n` of the run uses only the ratios before it. -/
+theorem windowRun_congr {L R : ℤ} {lam mu : ℕ → ℝ} (u : ℤ → ℝ) (n : ℕ) (h : ∀ k < n, lam k = mu k) :
+    windowRun L R lam u n = windowRun L R mu u n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [windowRun, windowRun, ih fun k hk => h k (hk.trans n.lt_succ_self), h n n.lt_succ_self]
+
+theorem l1Error_triangle {a b dx : ℝ} (hab : a ≤ b) (hdx : 0 < dx) (L j R : ℤ) (t : ℝ) (v v' : ℤ → ℝ) :
+    l1Error L j R dx a b t v ≤ l1Error L j R dx a b t v' + dx * ∑ i ∈ Icc L R, |v' i - v i| := by
+  unfold l1Error
+  rw [mul_sum, ← sum_add_distrib]
+  refine sum_le_sum fun i _ => ?_
+  have le : ((i : ℝ) - j - 1) * dx ≤ ((i : ℝ) - j) * dx := mul_le_mul_of_nonneg_right (by linarith) hdx.le
+  have I := fun c => l1Error_integrable hab t c (((i : ℝ) - j - 1) * dx) (((i : ℝ) - j) * dx)
+  have K : IntervalIntegrable (fun _ : ℝ => |v' i - v i|) volume (((i : ℝ) - j - 1) * dx) (((i : ℝ) - j) * dx) :=
+    _root_.intervalIntegrable_const
+  have h := integral_mono_on le (I (v i)) ((I (v' i)).add K) fun x _ => by
+    have := abs_sub_le (v i) (v' i) (fan a b t x)
+    rw [abs_sub_comm (v i) (v' i)] at this
+    linarith
+  rw [integral_add (I (v' i)) K, intervalIntegral.integral_const, smul_eq_mul] at h
+  linarith
+
+/-- **Theorem 2.** The values of step `n`, kept until the next step, stay within `(b - a) (√(M t dx) + dx)` of the fan
+at every time `t` from step `n` to step `n + 1`. -/
+theorem fan_rate_between {L j R : ℤ} {a b dx t : ℝ} {lam : ℕ → ℝ} (hL : L ≤ j) (hR : j < R) (hab : a < b)
+    (hdx : 0 < dx) (n : ℕ)
+    (hacc : ∀ k < n + 1, 0 ≤ lam k ∧ ∀ i, L ≤ i → i ≤ R → lam k * |windowRun L R lam (jump a b j) k i| ≤ 1)
+    (h1 : dx * ∑ k ∈ range n, lam k ≤ t) (h2 : t ≤ dx * ∑ k ∈ range (n + 1), lam k) :
+    l1Error L j R dx a b t (windowRun L R lam (jump a b j) n) ≤ (b - a) * (√(max |a| |b| * t * dx) + dx) := by
+  -- the shorter step that ends at `t` is accepted too
+  set m := t / dx - ∑ k ∈ range n, lam k with hm
+  have et : dx * (∑ k ∈ range n, lam k + m) = t := by rw [hm]; field_simp; ring
+  have m0 : 0 ≤ m := by
+    have : dx * 0 ≤ dx * m := by linarith
+    exact le_of_mul_le_mul_left this hdx
+  have m1 : m ≤ lam n := by
+    rw [sum_range_succ] at h2
+    have : dx * m ≤ dx * lam n := by linarith
+    exact le_of_mul_le_mul_left this hdx
+  set mu := Function.update lam n m with hmu
+  have mun : mu n = m := Function.update_self _ _ _
+  have muk : ∀ k < n, mu k = lam k := fun k hk => Function.update_of_ne hk.ne _ _
+  have run : ∀ k ≤ n, windowRun L R mu (jump a b j) k = windowRun L R lam (jump a b j) k := fun k hk =>
+    windowRun_congr _ k fun i hi => muk i (hi.trans_le hk)
+  have acc : Accepted L R mu (jump a b j) (n + 1) := by
+    intro k hk
+    rw [run k (by omega)]
+    rcases eq_or_lt_of_le (Nat.lt_succ_iff.mp hk) with e | e
+    · subst e
+      rw [mun]
+      exact ⟨m0, fun i l r => (mul_le_mul_of_nonneg_right m1 (abs_nonneg _)).trans ((hacc k hk).2 i l r)⟩
+    · rw [muk k e]
+      exact hacc k hk
+  have es : dx * ∑ k ∈ range (n + 1), mu k = t := by
+    rw [sum_range_succ, mun, sum_congr rfl fun k hk => muk k (mem_range.mp hk), et]
+  have r := fan_rate hL hR hab hdx (n + 1) acc
+  rw [es] at r
+  have d := mul_le_mul_of_nonneg_left (step_dist hL hR hab n acc) hdx.le
+  rw [run n le_rfl] at d
+  have tri := l1Error_triangle hab.le hdx L j R t (windowRun L R lam (jump a b j) n)
+    (windowRun L R mu (jump a b j) (n + 1))
+  linarith
+
+/-! ## An example -/
+
+/-- The hypotheses can be met with three steps that move the cells, also where `lam k * max |a| |b| ≤ 1` fails: the
+jump from `-1` to `2` on two cells, with the ratios `1/2, 1, 2`. -/
+theorem fan_rate_example : ∃ lam : ℕ → ℝ,
+    (∀ k < 3, 0 < lam k ∧ ∀ i : ℤ, 0 ≤ i → i ≤ 1 → lam k * |windowRun 0 1 lam (jump (-1) 2 0) k i| ≤ 1) ∧
+      1 < lam 1 * max |(-1 : ℝ)| |2| ∧ 1 < lam 2 * max |(-1 : ℝ)| |2| ∧
+      windowRun 0 1 lam (jump (-1) 2 0) 3 0 = -255 / 1024 ∧ windowRun 0 1 lam (jump (-1) 2 0) 3 1 = 1 / 4 := by
+  refine ⟨fun k => if k = 0 then 1 / 2 else if k = 1 then 1 else 2, ?_, ?_, ?_, ?_, ?_⟩
+  · intro k hk
+    interval_cases k <;> refine ⟨by norm_num, fun i h0 h1 => ?_⟩ <;> interval_cases i <;>
+      norm_num [windowRun, extend, step, update, jump, F_eq_max, max_def, min_def, abs_le]
+  · norm_num
+  · norm_num
+  all_goals norm_num [windowRun, extend, step, update, jump, F_eq_max, max_def, min_def]
+
+/-! ## Axioms -/
+
+#print axioms energy_step_le
+#print axioms cell_area
+#print axioms right_energy_step
+#print axioms right_area
+#print axioms windowRun_jump_mirror
+#print axioms l1Error_integrable
+#print axioms fan_rate
+#print axioms fan_rate_between
+#print axioms fan_limit
+#print axioms fan_rate_example
+
 end BurgersGodunov
