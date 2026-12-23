@@ -22,9 +22,10 @@ cannot be counted as unseen inputs later.
 
 | file | what it is |
 |---|---|
-| `SpecToBound.lean` | the statement, a wider formula parser, the translation `toFlux`, the program `run`, and the proofs |
+| `SpecToBound.lean` | the statement, a wider formula parser, the rule for the maximum of two squares, the translation `toFlux`, the program `run`, and the proofs |
 | `Controls.lean` | small inputs with the answer each must get, checked by Lean |
-| `check.py` | the recorded runs (`build`, `measure`, `mutants`, `coverage`), kept in `runs.json` |
+| `check.py` | the recorded runs (`build`, `measure`, `mutants`, `coverage`), kept in `runs.json`, and `parser`, kept in `parsers.json` |
+| `parsers.py` | the formulas on which our parser is compared with `physverify/expr.py`, and the comparison |
 | `tools/sharp_bound.py` | the command: compiles the modules once, asks Lean about one file, compares with exact Python |
 
 `SpecReader.lean`, the solver and the files of `research/numspec-semantics` are used unchanged.
@@ -33,7 +34,7 @@ To run it (DIR is a `.lake/packages` with a built Mathlib; without the option, `
 
     uv run python tools/sharp_bound.py build --lean-packages=DIR
     uv run python -m physverify specs/generated/burgers/rusanov.json --lean-packages=DIR
-    uv run python research/next-paper/spec-to-bound/check.py build measure mutants coverage --lean-packages=DIR
+    uv run python research/next-paper/spec-to-bound/check.py build measure mutants coverage parser --lean-packages=DIR
 
 ## Part A: the theorem
 
@@ -88,6 +89,31 @@ The refusals carry no theorem. They say only that no bound is given.
 `max`, `min`, `abs` and a leading minus were small, so they are included: they are rewritten to the `sqrt(x^2)` form,
 and `maxE_meaning`, `minE_meaning`, `absE_meaning` and `negE_meaning` prove that the rewriting has the intended value.
 
+### The maximum of two squares
+
+The solver has no rule for `max` or `abs` of quadratic expressions, and the max form of Godunov's flux is one. We did not
+extend the solver. A step before it, `factorSquares`, rewrites the formula, and is proved to keep its value:
+
+```lean
+def absDiffSquares (k : ℚ) (p q : Expr) : Expr :=
+  .divNum (.mul (.num k.num.natAbs) (.mul (absE (.sub p q)) (absE (.add p q)))) k.den
+
+theorem absDiffSquares_meaning (env : ℕ → ℝ) (k : ℚ) (p q : Expr) :
+    (absDiffSquares k p q).meaning env = |k * p.meaning env ^ 2 - k * q.meaning env ^ 2|
+theorem factorSquares_meaning (env : ℕ → ℝ) (e : Expr) : (factorSquares e).meaning env = e.meaning env
+```
+
+In words: `|k p^2 - k q^2| = |k| |p - q| |p + q|`, for all real `p`, `q` and every rational `k`. On the right, `abs` is
+taken of `p - q` and `p + q` only, and the solver can do that when they are linear in the states on each of its pieces.
+
+- `max a b`, `min a b` and the spelling `(a + b ± sqrt((a - b)^2))/2` give the same `Expr` tree (checked in
+  `Controls.lean`), and all contain `|a - b|`. So one rule at the square root serves `max`, `min` and `abs`.
+- The scale may be written as `/n`, as a constant factor on either side, with a leading minus, or outside the `max`.
+- A negative `k` is rewritten too, correctly: the rule has `|k|`. Controls: `max(-A, -B)` for the two halves `A`, `B` of
+  Godunov's flux is inconsistent, and `-min(-A, -B)` is certified 1.
+- Unequal scales are not rewritten, and those controls are `unsupported`. The same holds for a square written `p*p`, and
+  for a `max` of three squares.
+
 ### Controls
 
 `Controls.lean` holds small inputs. The table is for changed copies of real spec files (`check.py mutants`):
@@ -107,43 +133,59 @@ and `maxE_meaning`, `minE_meaning`, `absE_meaning` and `negE_meaning` prove that
 
 ### Coverage of the development set, before and after
 
-After: the real bytes of the files, no rewriting script. The counts did not change: 4 certified, 2 unsupported, 11 not
-handled. What changed is that the 4 are now theorems about the files' bytes, and each of the 11 has a stated reason.
+After: the real bytes of the files, no rewriting script. The first Lean reader had the same counts as the script: 4
+certified, 2 unsupported, 11 not handled. With the rule for two squares: **5 certified, 1 proved inconsistent, 11 not
+handled**. Each answer in the first two groups is a theorem about the files' bytes, and each of the 11 has a stated reason.
 
-| numerical flux | before (script, 200-point tests) | after (Lean reader) |
-|---|---|---|
-| Rusanov | certified 1/3 | certified 1/3 |
-| Engquist-Osher | certified 1 | certified 1 |
-| Godunov, square form | certified 1 | certified 1 |
-| Roe without entropy fix (broken twin) | certified 0 | certified 0 |
-| Godunov, max form | unsupported | unsupported |
-| Godunov, min form (broken twin) | unsupported | unsupported |
-| Lax-Friedrichs, `/(2*lam)` | not rewritten | outside: name `lam` |
-| Lax-Friedrichs times 1.01 (broken twin) | not rewritten | outside: decimal number |
-| Roe with Harten's fix, `/(2*delta)` | not rewritten | outside: name `delta` |
-| HLL middle state (broken twin) | not rewritten | outside: division by a formula |
-| HLL with one wave (broken twin) | not rewritten | outside: division by a formula |
-| wave propagation, 6 rows | not rewritten | outside: name `lam` (all 6) |
+| numerical flux | script, 200-point tests | first Lean reader | with the rule for two squares |
+|---|---|---|---|
+| Rusanov | certified 1/3 | certified 1/3 | the same |
+| Engquist-Osher | certified 1 | certified 1 | the same |
+| Godunov, square form | certified 1 | certified 1 | the same |
+| Roe without entropy fix (broken twin) | certified 0 | certified 0 | the same |
+| Godunov, max form | unsupported | unsupported | **certified 1** |
+| Godunov, min form (broken twin) | unsupported | unsupported | **inconsistent** |
+| Lax-Friedrichs, `/(2*lam)` | not rewritten | outside: name `lam` | the same |
+| Lax-Friedrichs times 1.01 (broken twin) | not rewritten | outside: decimal number | the same |
+| Roe with Harten's fix, `/(2*delta)` | not rewritten | outside: name `delta` | the same |
+| HLL middle state (broken twin) | not rewritten | outside: division by a formula | the same |
+| HLL with one wave (broken twin) | not rewritten | outside: division by a formula | the same |
+| wave propagation, 6 rows | not rewritten | outside: name `lam` (all 6) | the same |
 
 **The 6 wave-propagation rows: the language is the limit, not the old script.** All six fluxes contain `lam`, and four
 also use `minmod` and the outer states `uLL`, `uRR`. Our reader's formulas, the solver, and the statement itself know
 only a flux `F(uL, uR)` that does not change with the step ratio. No rewriting script can remove that; it needs a new
 statement. The reader stops at the first thing it cannot read, so only `lam` is reported.
 
-**The same Godunov flux, certified in one form and `unsupported` in the other.** The solver takes `abs` and `max` of
-expressions linear in the states, and then squares, sums and scales the pieces. The square form is written in that order.
-The max form takes the maximum of two squares, and the solver has no rule for a maximum of quadratic expressions, so it
-refuses. We did not extend it.
+**The two forms of Godunov's flux now get the same answer.** The solver takes `abs` and `max` of expressions linear in
+the states, and then squares, sums and scales the pieces. The square form is written in that order. The max form takes
+the maximum of two squares, and was `unsupported` until the rule above put it in an order the solver handles. Both are
+certified at 1. The min form in place of the max form is wrong (at `u > 0` it gives 0, not `u^2/2`), and Lean now proves
+that it is inconsistent.
+
+Four strings changed their answer, all four on purpose, and no other did:
+
+| string | files and rows | before | now |
+|---|---|---|---|
+| `max(max(uL, 0)^2/2, min(uR, 0)^2/2)` | 3 | unsupported | certified 1 |
+| the same with `sqrt((a - b)^2)` written out | 6 | unsupported | certified 1 |
+| `max(max(uL, 0)^2, min(uR, 0)^2)/2` | 1 | unsupported | certified 1 |
+| the min form (broken twin) | 1 | unsupported | inconsistent |
+
+We knew these strings when we wrote the rule. They are development inputs, not a test on unseen ones.
 
 ### Other strings in the repo
 
 The repo has 25 more distinct strings outside `specs/` with PDE flux `u^2/2` or `u^2`. The old probe did not list them.
-We do not call them unseen: they were in the repo while we wrote the reader. 10 are certified (five at 0, 1/3 for three
-spellings of Rusanov, 1 for two of Engquist-Osher; the full list is in `runs.json`), 4 are unsupported, 1 is
-inconsistent, 3 have another PDE, and 7 are outside (4 `lam`, 3 `minmod`).
+We do not call them unseen: they were in the repo while we wrote the reader. 12 are certified (five at 0, 1/3 for three
+spellings of Rusanov, 1 for two of Engquist-Osher and two of Godunov; the full list is in `runs.json`), 2 are
+unsupported, 1 is inconsistent, 3 have another PDE, and 7 are outside (4 `lam`, 3 `minmod`). Before the rule for two
+squares, 10 were certified and 4 unsupported. The two that are left are `(uL^2 + uL*uR + uR^2)/6 - (uR - uL)/2` and
+`(uL^2/2 + uR^2/2)/2 - ((uR - uL) + sqrt((uR - uL)^2))/2/8`. Both have a linear term beside the squares, and no maximum
+of two squares.
 
-Over all 123 files and rows of the 42 strings, no answer contradicts exact Python. In 18 files Lean certified a radius
-and exact Python decided a claimed bound, and they agree in all 18.
+Over all 123 files and rows of the 42 strings, no answer contradicts exact Python. In 21 files Lean certified a radius
+and exact Python decided a claimed bound, and they agree in all 21.
 
 ### Seconds per file
 
@@ -151,16 +193,19 @@ Three runs each, one process at a time, on this 4-CPU VM, which other jobs share
 
 | file | answer | Lean process (s) | whole command (s) |
 |---|---|---|---|
-| (import only) | | 3.31, 3.38, 3.29 | |
-| Engquist-Osher | 1 | 4.57, 4.50, 3.95 | 9.95, 9.06, 9.36 |
-| Rusanov | 1/3 | 3.96, 8.16, 7.05 | 9.85, 10.25, 9.81 |
-| Godunov, square form | 1 | 13.07, 10.35, 14.68 | |
-| Roe without entropy fix | 0 | 6.75, 4.04, 3.97 | |
-| Godunov, max form | unsupported | 3.90, 3.81, 3.78 | |
+| (import only) | | 2.85, 2.77, 2.85 | |
+| Engquist-Osher | 1 | 3.84, 3.86, 3.90 | 9.81, 8.94, 8.94 |
+| Rusanov | 1/3 | 4.10, 4.11, 4.13 | 9.95, 10.12, 9.77 |
+| Godunov, square form | 1 | 4.07, 4.12, 4.20 | |
+| Roe without entropy fix | 0 | 3.82, 3.81, 3.84 | |
+| Godunov, max form | 1 | 4.28, 4.33, 4.28 | |
+
+These runs replace earlier ones, in which single runs took up to 14.7 s. The machine was busier then; we did not time the
+old and the new version side by side. In the old runs the max form was refused, so its time cannot be compared.
 
 The old route took 84 to 247 s per file. Inside the Lean time: the whole process, with start, imports, reading the bytes,
 solving, the kernel's check and the axiom report. The command adds Python and the exact Python checks. Outside: compiling the modules once
-(29.8 s and 31.1 s at the same time, then 6.5 s), and building Mathlib.
+(26.6 s and 29.0 s at the same time, then 6.9 s), and building Mathlib.
 
 ### Proven, tested, not covered
 
@@ -168,13 +213,15 @@ solving, the kernel's check and the axiom report. The command adds Python and th
 - for each file with a certified radius, that it is the sharp one in the sense of `SharpRadius` for the flux the reader
   finds in those bytes, that the flux is consistent, and that the PDE flux read is `u^2/2`;
 - the answers "PDE flux is not u^2/2" and "inconsistent";
-- that `toFlux` keeps the real value of a formula at every pair of states.
+- that `toFlux`, with the rule for two squares in it, keeps the real value of a formula at every pair of states.
 
-**Tested**: the controls and changed files above, the 42 strings, and the agreement with exact Python on 18 claims.
+**Tested**: the controls and changed files above, the 42 strings, the agreement with exact Python on 21 claims, and our
+formula parser against Python's on 963 texts (next section).
 
 **Trusted, not proved**:
 - the reader's meaning of JSON and formulas. `read` and `Expr.meaning` *define* what the file says. That this is what a
-  person or `physverify` reads there is tested only. This covers our parser for `max`, `min`, `abs` and the leading minus.
+  person or `physverify` reads there is tested only. This covers our parser for `max`, `min`, `abs` and the leading minus,
+  now compared with Python's;
 - that a step is `u - lam (F(u, right) - F(left, u))` and the CFL condition is `lam |u| <= c`: definitions, to be read;
 - the Lean kernel, and the compiled Mathlib we were given;
 - `tools/sharp_bound.py`: it copies the bytes into a Lean file, reads back one line and checks the stamps (sha256 of the
@@ -186,8 +233,31 @@ solving, the kernel's check and the axiom report. The command adds Python and th
 `licensed_by` and the rows not asked for. They do not enter the theorem. The claims are checked by exact Python.
 
 **Not covered**: fluxes with `lam`, a parameter, limiters or more than two states; decimals; division by a formula; `abs`
-or `max` of quadratic expressions; any PDE but Burgers; `update` forms; boundaries, floating point and time integrators
-other than one forward Euler step.
+or `max` of quadratic expressions, but for two squares with the same scale; any PDE but Burgers; `update` forms;
+boundaries, floating point and time integrators other than one forward Euler step.
+
+### Our parser against Python's
+
+`check.py parser` asks Lean for the tree of each text and keeps it in `parsers.json`. `parsers.py` reads the same text with
+`physverify/expr.py` and compares the two trees, and their values at 10 pairs of rational states, without rounding.
+
+| texts | number | same tree | other tree, same values | both refuse | only Python reads | different value | only Lean reads |
+|---|---|---|---|---|---|---|---|
+| written by hand | 163 | 95 | 4 | 28 | 36 | 0 | 0 |
+| generated (seed 2645) | 500 | 230 | 270 | 0 | 0 | 0 | 0 |
+| the first 300 of these, one token damaged | 300 | 26 | 32 | 176 | 66 | 0 | 0 |
+
+- **No text is read by both with different values.** This is a test on these texts, not a proof.
+- "Other tree, same values" was looked at for the texts written by hand: a leading minus before a product or a
+  quotient. Python reads `-x*y` as `(-x)*y`, Lean as `0 - x*y`. For the generated and damaged texts of this kind we rely on
+  the values.
+- Only Python reads: a sign inside a product or doubled (`2*-x`, `--x`, `+x`), `x**2`, a power that is not a plain
+  numeral, `x/2^2`, decimals, `/(2)` and other division by a formula, division by zero, `minmod`, `sin`, `exp`, `log`,
+  `pi`, names with a digit or `_`, and a tab. Our reader refuses these, so they cost an answer and cannot make a wrong one.
+- In 30 of the 66 damaged texts Python takes a stray sign for a **name**: `expr.parse("/")` is a variable called `/`. Lean
+  refuses all 30. In the three specs we tried with such a flux, `python -m physverify.schemes` stopped with a `KeyError`
+  and gave no verdict. We did not change `physverify`.
+- A root of a number that is not a square has no exact rational value. There both sides use the same rational stand-in.
 
 ## Part B: the command
 
@@ -202,8 +272,8 @@ unchanged, and then who decided the sharp bound. For Rusanov (real run, with Lea
 1. **The Lean program**, on the bytes of the file.
 2. If it refuses, or Lean, Mathlib or the compiled modules are missing: **exact Python**. It cannot give a sharp value,
    only an interval: the claimed bound holds and 101/100 of it fails. It never prints "certified" for the sharp bound.
-3. Else **nobody**. In the cases 2 and 3 the reason for not using Lean is printed. For the max form of Godunov: the
-   solver does not support this form of the flux.
+3. Else **nobody**. In the cases 2 and 3 the reason for not using Lean is printed. For the flux
+   `(uL^2 + uL*uR + uR^2)/6 - (uR - uL)/2`: the solver does not support this form of the flux.
 
 A claimed bound is still checked by exact Python. If the two routes contradict each other (on the claimed bound, on
 consistency, or on the PDE flux), the command prints `THE TWO ROUTES DISAGREE`, gives no bound and exits with 5. If
@@ -218,4 +288,5 @@ a row). The modules are not compiled by themselves: the command says which line 
 that the sharp bound was not asked for. The route lives in `tools/`, so an installed package without the repo does not have it.
 
 **Tested** (not proved) in `tests/test_sharp_bound.py`, which needs no Lean: the choice of the route, the refusals, the
-disagreement, the reading of Lean's line, the copy of the bytes, the unchanged report, and that `runs.json` was made from these Lean sources.
+disagreement, the reading of Lean's line, the copy of the bytes, the unchanged report, that
+`runs.json` and `parsers.json` were made from these Lean sources, and that Python still reads the texts in `parsers.json` as Lean did.

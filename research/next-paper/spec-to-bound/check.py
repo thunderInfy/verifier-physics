@@ -5,6 +5,7 @@ measure   seconds per file, 3 runs each: Lean with the import only, Lean on one 
 mutants   changed copies of real spec files, each with the answer it must get
 coverage  every tracked one-scheme file whose PDE flux is u^2/2 or u^2, through the Lean reader; exact Python on the
           claimed bound of the same files; no answer may contradict the other
+parser    the reader's tree of each formula in parsers.py, kept in parsers.json, and the comparison with Python
 
 At most two Lean processes run at a time."""
 
@@ -22,6 +23,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import sharp_bound as tool  # noqa: E402
+import parsers  # noqa: E402
 
 RUNS = HERE / "runs.json"
 BURGERS = "specs/generated/burgers/"
@@ -149,8 +151,23 @@ def coverage(pkgs: Path) -> None:
                         "strings": table})
 
 
+def parser(pkgs: Path) -> None:
+    """The record is written before the comparison, so a difference stays visible in it."""
+    assert tool.not_ready(pkgs) is None
+    groups = parsers.texts()
+    rows = [t for g in groups.values() for t in g]
+    run = tool.lean(pkgs, "Parser", parsers.question(rows), limit=tool.LIMIT)
+    assert run["exit"] == 0, run["output"][:2000]
+    got = iter(parsers.answers(run["output"], len(rows)))
+    out = {"stamp": tool.stamps()["SpecToBound"], "answers": {g: [[t, next(got)] for t in ts] for g, ts in groups.items()}}
+    parsers.RECORD.write_text(json.dumps(out, indent=0) + "\n")
+    print(run["wall_s"], "s", json.dumps(parsers.summary(out), indent=1))
+    bad = [(t, a, k) for rows in out["answers"].values() for t, a in rows if (k := parsers.compare(t, a)).isupper()]
+    assert not bad, bad
+
+
 if __name__ == "__main__":
     pkgs = tool.packages(sys.argv)
     for part in [a for a in sys.argv[1:] if not a.startswith("--")]:
-        {"build": build, "measure": measure, "mutants": mutants, "coverage": coverage}[part](pkgs)
+        {"build": build, "measure": measure, "mutants": mutants, "coverage": coverage, "parser": parser}[part](pkgs)
         print(part, "done")

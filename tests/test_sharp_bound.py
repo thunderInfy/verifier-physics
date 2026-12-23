@@ -1,5 +1,5 @@
 """The sharp Burgers bound in `python -m physverify SCHEME.json` (tools/sharp_bound.py), without Lean: Lean's answers are
-given by hand here, and the recorded real ones are in research/next-paper/spec-to-bound/runs.json."""
+given by hand here, and the recorded real ones are in runs.json and parsers.json in research/next-paper/spec-to-bound."""
 
 import functools
 import importlib.util
@@ -12,16 +12,24 @@ import pytest
 from physverify.__main__ import main as command
 
 ROOT = Path(__file__).resolve().parents[1]
-_spec = importlib.util.spec_from_file_location("sharp_bound", ROOT / "tools/sharp_bound.py")
-tool = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(tool)
+FOLDER = ROOT / "research/next-paper/spec-to-bound"
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+tool = load("sharp_bound", ROOT / "tools/sharp_bound.py")
+parsers = load("sharp_bound_parsers", FOLDER / "parsers.py")
 real_check = tool.check
 
-FOLDER = ROOT / "research/next-paper/spec-to-bound"
 RUNS = json.loads((FOLDER / "runs.json").read_text())
 SPECS = ROOT / "specs/generated/burgers"
-EO, RUSANOV, WIDE, MAX_FORM = (str(SPECS / f"{n}.json") for n in
-                               ("engquist-osher", "rusanov", "broken-rusanov-wide-cfl", "godunov-max-form"))
+EO, RUSANOV, WIDE, MAX_FORM, MIN_FORM = (str(SPECS / f"{n}.json") for n in (
+    "engquist-osher", "rusanov", "broken-rusanov-wide-cfl", "godunov-max-form", "broken-flux-equality-godunov-min-form"))
 GOOD = "ANSWER SpecToBound.Run.checked0 certified 1/3 AXIOMS [Classical.choice, Quot.sound, propext]"
 
 
@@ -160,7 +168,8 @@ def test_the_recorded_answers():
         "inconsistent", "pde-not-burgers", "outside extra-key update", "outside bare-sqrt")
     # the claimed bounds exact Python verifies are inside Lean's radius, on the strings of the development set
     got = {s["numerical_flux"]: s["answers"] for s in RUNS["coverage"]["strings"]}
-    for path, answer in ((EO, "certified 1/1"), (RUSANOV, "certified 1/3"), (MAX_FORM, "unsupported")):
+    for path, answer in ((EO, "certified 1/1"), (RUSANOV, "certified 1/3"), (MAX_FORM, "certified 1/1"),
+                         (MIN_FORM, "inconsistent")):
         assert answer in got[tool.load(path)["scheme"]["numerical_flux"]]
 
 
@@ -170,3 +179,22 @@ def test_exact_python_agrees_with_the_changed_flux():
     at = lambda c: tool.checks.monotonicity(spec | {"scheme": {"numerical_flux": flux},
                                                     "claims": {"monotone_cfl": c}})["status"]
     assert at("1/6") == "VERIFIED" and at("17/100") == "REFUTED"
+
+
+def test_python_reads_the_formulas_as_the_recorded_lean_reader_did():
+    """physverify/expr.py against parsers.json, in exact arithmetic. Lean may refuse what Python reads, not the reverse."""
+    record = json.loads(parsers.RECORD.read_text())
+    assert record["stamp"] == tool.stamps()["SpecToBound"]
+    assert {g: [t for t, _ in rows] for g, rows in record["answers"].items()} == parsers.texts()
+    assert not [(t, a) for rows in record["answers"].values() for t, a in rows if parsers.compare(t, a).isupper()]
+    kinds = parsers.summary(record)
+    assert kinds["generated"]["same tree"] + kinds["generated"]["other tree, same values"] == 500
+
+
+@pytest.mark.parametrize("text, wrong", [
+    ("x-y-3", "sub var 0 sub var 1 num 3"), ("-x^2", "pow 2 sub num 0 var 0"), ("x/2*y", "div 2 var 0"),
+    ("max(x,y)", "div 2 sub add var 0 var 1 sqrt pow 2 sub var 0 var 1"), ("sqrt(x)", "sqrt var 1"), ("x*z", "var 0")])
+def test_the_comparison_sees_a_wrong_reading(text, wrong):
+    assert parsers.compare(text, "read " + wrong) == "DIFFERENT VALUE"
+    assert parsers.compare("x+*", "read var 0") != "same tree"
+    assert parsers.compare("(x", "read var 0") == "ONLY LEAN READS"
