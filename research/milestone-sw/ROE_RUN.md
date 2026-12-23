@@ -52,16 +52,18 @@ strictly negative depth. All depths are positive before the last step. The state
 can be the same constant at every step, except possibly the last.
 
 **Theorem 2.** Let 0 < c ≤ 1/2. Take any sequence of steps whose state CFL is
-positive and at most 1/2 at every step, and at least c from the second step on. Then
-after finitely many steps the depth of cell 1 is zero or negative.
+positive and at most 1/2 at every step, and at least c from some step on. Then after
+finitely many steps the depth of cell 1 is zero or negative.
 
 **Corollary (PyClaw's step rule).** Let PyClaw choose the steps, with
-0 < `cfl_desired` ≤ `cfl_max` ≤ 1/2, any positive `dt_initial`, an end time of at
-least 3, and `max_steps` and `dt_max` large enough not to interfere. In real
+0 < `cfl_desired` ≤ `cfl_max` ≤ 1/2, any positive `dt_initial`, and `max_steps` and
+`dt_max` large enough not to interfere. Call `evolve_to_time` once for each of finitely
+many output times 0 < T₁ < … < Tₙ, with Tₙ ≥ 3. Assume that PyClaw's rounding allowance
+(step 9) does not lengthen a step at an intermediate output time T₁, …, Tₙ₋₁. In real
 arithmetic the depth of cell 1 becomes zero or negative before time 2.7. Lowering
-`cfl_max` or `cfl_desired` does not prevent it. The defaults are `cfl_max` = 1.0 and
-`cfl_desired` = 0.9, which the corollary does not cover, and `order` = 2, while
-everything here is order 1.
+`cfl_max` or `cfl_desired` does not prevent it. With a single call (n = 1) the assumption
+holds by itself. The defaults are `cfl_max` = 1.0 and `cfl_desired` = 0.9, which the
+corollary does not cover, and `order` = 2, while everything here is order 1.
 
 **General g and dx.** Keep the depths, multiply the momenta by √g and the time steps
 by dx/√g. The CFL numbers and depths do not change.
@@ -141,9 +143,10 @@ Moreover, with state CFL κ = λM,
     a = κ/(1 + s³/p),    s³/p ≤ s²/R < 5/16,    so    (16/21) κ < a < κ.
 
 **7. The run ends (Theorem 2).** By steps 1–6, while x > 0 the recurrence in step 1
-holds, 0 < a < 1/2, and from the second step a ≥ c₀ = 16c/21. Suppose x stays positive
-forever. From x' = (1 − a)x − λq < (1 − c₀)x, x tends to 0. From x' > 0,
-a(1 + q/p) < 1, so p > a q/(1 − a) ≥ c₀q at every step from the second on. But
+holds and 0 < a < 1/2. Let the state CFL be at least c from step k on. Then
+a ≥ c₀ = 16c/21 from step k on. Suppose x stays positive forever. From step k on,
+x' = (1 − a)x − λq < (1 − c₀)x, so x tends to 0. From x' > 0, a(1 + q/p) < 1, so
+p > a q/(1 − a) > c₀q at every step from step k on. But from step k on also
 
     p' ≤ (1 − a)p + λf₂ ≤ (1 − c₀)p + λf₂,    λ = a x/p ≤ x/(2c₀q) → 0,
 
@@ -157,22 +160,48 @@ CFL stays below C. ∎
 **9. PyClaw's rule (Corollary).** PyClaw proposes dt = dt_prev · `cfl_desired`/(the
 wave CFL just seen), and
 [rejects a step](../../physverify/solvers/vendor/clawpack/pyclaw/solver.py#L524-L533)
-whose wave CFL is above `cfl_max`. By step 6 that number is the state CFL. A retry
-after a rejection has CFL exactly `cfl_desired`. After an accepted step it is
-`cfl_desired` · M_new/M_old. We show that M grows, so that every accepted step after
-the first has CFL between `cfl_desired` and `cfl_max`, and Theorem 2 applies.
+whose wave CFL is above `cfl_max`. By step 6 that number is the state CFL. So every
+accepted step has CFL at most `cfl_max` ≤ 1/2, and steps 1–6 apply to it.
 
-With u = p/x and N = f₂ − x²/2 + qu, the recurrence gives
+*M grows.* With u = p/x and N = f₂ − x²/2 + qu, the recurrence gives, while x' > 0,
 
     u' − u = λN/x',    s − s' = λ(p + q)/(s + s') < λ(p + q)s'/x',
 
 the last because x' = s'² < s'(s + s'). Here N > 0.51 − 1/32 > 0.47, while
-(p + q)s' ≤ (4/5)(1/2) = 0.4. So u' + s' > u + s.
+(p + q)s' ≤ (4/5)(1/2) = 0.4. So u' + s' > u + s. This holds for any step with CFL at
+most 1/2.
 
-For the time, the steps before the last satisfy Σλ(p + q) < 1/4, so Σλ < 5/2. The last
-one adds at most (1/2)/M < 1/6, because M ≥ 33/10. The total is below 2.7, so no step is
-shortened to hit an end time of 3 or more. The corollary says zero or negative because
-here we may not adjust the last step. ∎
+*Time.* The steps before the last satisfy Σλ(p + q) < 1/4, so Σλ < 5/2. The last one
+adds at most (1/2)/M < 1/6, because M ≥ 33/10. The total is below 2.7. This needs no
+lower bound on the CFL.
+
+*Output times.* PyClaw
+[adjusts the proposed dt](../../physverify/solvers/vendor/clawpack/pyclaw/solver.py#L547-L552)
+in two ways, where `tend` is the output time of the current call.
+
+- If t + dt > `tend`, it shortens the step to dt = `tend` − t. This only lowers the CFL,
+  possibly below `cfl_desired`.
+- If `tend` − t − dt < 10⁻¹⁴ t, it also sets dt = `tend` − t. This rounding allowance can
+  lengthen a step slightly. A lengthened step above `cfl_max` is rejected, and the retry
+  may be lengthened again. We do not treat this case: the corollary assumes that no step
+  is lengthened at an intermediate output time. In the last call, where `tend` ≥ 3, it
+  cannot happen while the depth is positive. At t = 0 the allowance is zero. Later
+  t < 5/2 and the proposed dt is at most (1/2)/M_old < 1/6, with M_old as below.
+
+*The CFL from some step on.* Let M_old and M_new be the values of M at the last accepted
+step and now. After an accepted step, shortened or not, PyClaw proposes
+dt = `cfl_desired`/M_old. The CFL is then `cfl_desired` · M_new/M_old > `cfl_desired`,
+unless this step is shortened. If the step is rejected, the retry has CFL exactly
+`cfl_desired`. It is smaller than the rejected step, so it is not shortened, and it is
+accepted. Hence every accepted step after the first that is not shortened has CFL
+between `cfl_desired` and `cfl_max`.
+
+Suppose the depth of cell 1 stays positive forever. Then all accepted steps end before
+2.7, so the last output time is never reached and there are infinitely many of them. An
+accepted shortened step ends exactly at an output time, and there are finitely many of
+those. So from some step on no accepted step is shortened, the CFL is at least
+`cfl_desired`, and Theorem 2 gives a contradiction. The corollary says zero or negative
+because here we may not adjust the last step. ∎
 
 ## Longer grids
 
@@ -226,7 +255,9 @@ G_V = ρ²z(z − κ − 3c) + ρ⁴/2 is a convex quadratic in z with its minim
 
     H = x(v − κ − 3c)(1 − λv) + c³ − λx²/2 − λT ≥ 0.
 
-H is concave in v, and κ + 2r ≤ v ≤ 1/λ, so we check the two ends.
+With x, λ and c held fixed at their actual values, H is concave in v. (c depends on v
+through x', but we do not vary it.) As κ + 2r ≤ v ≤ 1/λ, we check the two ends, where we
+use only facts about the actual values: c < (5/4)r_m, c² = x' ≥ x/2 and λ(κ + 3r_m) ≤ 1/2.
 
 - At v = κ + 2r, H = (c − r)² [(c + 2r) − λ(κ(c + 2r) + (3/2)(c² + 2cr + 3r²))]. Since
   c² + 2cr + 3r² ≤ (c + 2r)², this is at least
@@ -245,8 +276,9 @@ cell 1. So M ≤ (3/2)(9/8)^N v₁, and
 
     λ(v₁ + r₁) ≥ (2/3)(8/9)^N λM.
 
-Thus grid CFL in [c, 1/2] gives cell 1 a CFL in [c₁, 1/2] with c₁ > 0, and steps 7 and 8
-apply. ∎
+Thus grid CFL at most 1/2 at every step, and at least c from some step on, gives cell 1 a
+CFL at most 1/2 at every step, and at least c₁ = (2/3)(8/9)^N c > 0 from that step on. So
+steps 7 and 8 apply. ∎
 
 This does not extend the corollary to longer grids. There the largest wave speed can
 be smaller than M, and we did not treat that rule.
