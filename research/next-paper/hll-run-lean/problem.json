@@ -1,0 +1,23 @@
+{
+ "state": [
+  "h",
+  "m"
+ ],
+ "parameters": {
+  "g": "positive"
+ },
+ "domain": {
+  "h": "positive"
+ },
+ "flux": [
+  "m",
+  "m^2/h + g*h^2/2"
+ ],
+ "numerical_flux": [
+  "((-min(min(-((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2)), -(mR/hR + sqrt(g*hR))), 0))*mL + (-min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2), mL/hL - sqrt(g*hL)), 0))*mR - (-min(min(-((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2)), -(mR/hR + sqrt(g*hR))), 0))*(-min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2), mL/hL - sqrt(g*hL)), 0))*(hR - hL))/((-min(min(-((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2)), -(mR/hR + sqrt(g*hR))), 0)) + (-min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2), mL/hL - sqrt(g*hL)), 0)))",
+  "((-min(min(-((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2)), -(mR/hR + sqrt(g*hR))), 0))*(mL^2/hL + g*hL^2/2) + (-min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2), mL/hL - sqrt(g*hL)), 0))*(mR^2/hR + g*hR^2/2) - (-min(min(-((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2)), -(mR/hR + sqrt(g*hR))), 0))*(-min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2), mL/hL - sqrt(g*hL)), 0))*(mR - mL))/((-min(min(-((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) + sqrt(g*(hL + hR)/2)), -(mR/hR + sqrt(g*hR))), 0)) + (-min(min((mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2), mL/hL - sqrt(g*hL)), 0)))"
+ ],
+ "speed": "abs(m/h) + sqrt(g*h)",
+ "pair_hypotheses": [],
+ "keep_positive": "h"
+}
