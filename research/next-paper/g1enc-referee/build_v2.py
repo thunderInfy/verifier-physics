@@ -252,10 +252,25 @@ QUOTE_EDITS = [(', "expect": ..., "why": ...}', "}", 1),
                 1)]
 
 
+# The bundles are published and their sha256 is recorded by the runs that read them, so they keep quoting the source they
+# were staged from. {repo file: (stored copy, its sha256)}. physverify/expr.py changed on 2026-12-23: a damaged formula
+# raises ValueError. No well-formed formula changed its reading.
+QUOTED_COPY = {"physverify/expr.py": (HERE / "quoted" / "expr.py.txt",
+                                      "3ff042bc274a90868c7cf6c38a44b0e9f235c3aaaca863d05d23b57bd4c1c3da")}
+
+
+def quoted_source(path: str) -> str:
+    if path not in QUOTED_COPY:
+        return (ROOT / path).read_text()
+    copy, digest = QUOTED_COPY[path]
+    assert sha256(copy.read_bytes()) == digest, f"{copy} was changed"
+    return copy.read_text()
+
+
 def md_excerpt(title, intro, parts, edits=()) -> bytes:
     md = [f"# {title}\n\n{intro}\n"]
     for path, a, b, lang, head in parts:
-        lines = (ROOT / path).read_text().splitlines(keepends=True)[a - 1:b]
+        lines = quoted_source(path).splitlines(keepends=True)[a - 1:b]
         md.append(f"\n## {head}: `{path}:{a}-{b}`\n\n```{lang}\n{''.join(lines)}```\n")
     text = "".join(md)
     for old, new, times in edits:
