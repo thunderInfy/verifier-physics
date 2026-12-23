@@ -591,11 +591,11 @@ per unit, a benchmark copy of Rusanov's spec included; all accepted; median \rn{
 
 \paragraph{Notes to the paper's Table~4.} $^a$~Three fixed finite-difference schemes; the user supplies the flux.
 $^b$~Real arithmetic, not floating-point sound. $^c$~Symbolic rewriting; constants are floating-point literals.
-$^d$~Racket code re-run on the same rewriting system, not a proof-assistant kernel. $^e$~Proofs over Coq's reals;
-nothing is computed. $^f$~Checked by Coq, with a few stated axioms or hypotheses. $^g$~Abstracts only: FSTAB derives
-amplification matrices of schemes built in its own algebra; Ganzha--Vorozhtsov analyse given Euler schemes,
-rationals in numeric stages, output not stated. $^h$~Levandovskyy--Martin: linear constant-coefficient schemes as
-polynomials in shift operators, exact rationals and CAD, the stable region, no certificate; Hong--Liska--Steinberg
+$^d$~Racket code re-run on the same rewriting system, not a proof-assistant kernel. $^e$~The two cited papers only:
+proofs over Coq's reals; nothing is computed. $^f$~Checked by Coq, with a few stated axioms or hypotheses.
+$^g$~Abstracts only: FSTAB derives amplification matrices of schemes built in its own algebra; Ganzha--Vorozhtsov
+analyse given Euler schemes, rationals in numeric stages, output not stated.
+$^h$~Levandovskyy--Martin: linear constant-coefficient schemes as polynomials in shift operators, exact rationals and CAD, the stable region, no certificate; Hong--Liska--Steinberg
 read in abstract only. $^i$~cvc5 uses exact rationals; the z3 paper does not say; dReal's $\delta$-sat models witness
 only a weakened formula. $^j$~cvc5 emits unsat proofs (Alethe, Lean~4, LFSC); dReal has its own proof checker; the
 z3 paper describes none. $^k$~Runge--Kutta and multistep coefficients; exact for SymPy input, floating point for

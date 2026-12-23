@@ -1269,9 +1269,13 @@ The test against two SMT solvers covers \rn{diff.kinds} of the \rn{diff.schemeki
 \paragraph{Formal proofs about schemes.} Boldo et al.\ \cite{boldo2010} proved in Coq the convergence, with its
 order, of the centred three-point scheme for the one-dimensional wave equation: a proof for one
 scheme, not a tool for an arbitrary update formula. Tekriwal, Duraisamy and Jeannin \cite{tekriwal2021}
-proved the Lax equivalence theorem in Coq for a family of finite-difference schemes; it derives convergence from
-consistency and stability and decides neither for a given scheme. A formal library of such theorems would let the
-premises of our relation table be checked.
+proved in Coq the direction of the Lax equivalence theorem that derives convergence from consistency and stability,
+for finite-difference schemes. The general theorem takes both as hypotheses; the paper also proves both for its one
+example, a central difference scheme. Formal libraries that include theorems about schemes now exist in Lean:
+TauCeti \cite{tauceti2026} proves that a monotone conservative scheme is $L^1$-contractive and hence
+TVD, and Google DeepMind's Formal Papers \cite{formalpapers2026} proves Godunov's scheme monotone and TVD under a CFL
+condition. We read these statements but did not compile them, and we have not connected our relation table to either
+library.
 
 \paragraph{Symbolic analysis of schemes.} Computer algebra has long automated stability and modified-equation
 analysis: Wirth's FSTAB \cite{wirth1980} for von Neumann analyses, Ganzha and Vorozhtsov \cite{ganzha1999} for

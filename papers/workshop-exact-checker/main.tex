@@ -454,8 +454,9 @@ entropy theory \cite{tadmor1987}), printed as premises. Harten's lemma is proved
 \section{Related work}\label{sec:related}
 
 Computer algebra automates stability analysis of schemes \cite{wirth1980,ganzha1999,martin2012}, and quantifier
-elimination \cite{hongliskasteinberg1997} can return the sharp bound where our checker takes a bound as given. Coq
-proofs cover one scheme \cite{boldo2010} and one direction of the Lax equivalence theorem \cite{tekriwal2021}; nonlinear real
+elimination \cite{hongliskasteinberg1997} can return the sharp bound where our checker takes a bound as given. Two
+Coq papers cover one scheme \cite{boldo2010} and one direction of the Lax equivalence theorem \cite{tekriwal2021};
+\href{https://doi.org/10.1007/s10817-012-9255-4}{Boldo et al.\ 2013} add rounding error and C code. Nonlinear real
 inequalities have been proved from certificates a prover checks \cite{harrison2007,solovyev2013}; generated
 finite-difference code has been verified against its specification \cite{hueckelheim2017}. Phocus
 \cite{laurel2025phocus} and the DSL pipeline \cite{shockconfidence2025} handle the schemes their transformers or DSL
@@ -477,7 +478,7 @@ refutation. Cert.: output a third party can check without trusting the tool. Not
 tool & in & output & ex. & wit. & cert. & claims \\ \midrule
 Phocus \cite{laurel2025phocus} & part.$^a$ & bound & no$^b$ & no & no & range, CFL, TV \\
 DSL pipeline \cite{shockconfidence2025} & DSL & proof & part.$^c$ & no & part.$^d$ & hyperbolicity, CFL, Lipschitz, Roe cons., limiters \\
-Coq \cite{boldo2010,tekriwal2021} & by hand & proof & --$^e$ & no & yes$^f$ & one scheme; Lax thm.\ (one way) \\
+Coq \cite{boldo2010,tekriwal2021} & by hand & proof & --$^e$ & no & yes$^f$ & these two: one scheme; Lax thm.\ (one way) \\
 comp.\ algebra \cite{wirth1980,ganzha1999} & part.$^g$ & cond.\,/\,?$^g$ & part.$^g$ & ? & ? & Fourier stability \\
 CAD, QE \cite{martin2012,hongliskasteinberg1997} & part.$^h$ & condition & yes$^h$ & no/?$^h$ & no/?$^h$ & von Neumann \\
 SMT, $\delta$ \cite{z3,cvc5,dreal2013} & formula & decision & part.$^i$ & yes$^i$ & part.$^j$ & first-order theories incl.\ NRA \\
