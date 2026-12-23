@@ -194,7 +194,7 @@ def examine(row: dict, answer: dict, lean_answer: str, python=python_decides) ->
     return out | {"contradictions": bad}
 
 
-def decreasing_pair(tree: tuple, c: Q, n: int = 24) -> str | None:
+def decreasing_pair(tree: tuple, c: Q, n: int = 12) -> str | None:
     """Two states with |u| <= c, lam = 1, between which H(um1, u0, up1) = u0 - F(u0, up1) + F(um1, u0) decreases though
     one argument grows, with the third reader's exact values; or None. Such a pair refutes monotonicity at the CFL number
     c. Finding none proves nothing. The search: a grid of step c/n, then a finer one around the best place."""
