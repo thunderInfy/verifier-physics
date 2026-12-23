@@ -9,7 +9,8 @@ TESTED, which proves nothing. Four parts:
    rearranged, are the scheme's step, which is computed from the fluxes; (iii) the L1 error, read along x from the cells and
    the exact solution alone, is below the bound of Statement N, also with x0 off the face and between two steps.
 2. `control_case`: PyClaw's step rule in exact rationals with the factor 1e-14 replaced by a large one, so that lengthened
-   steps matter.
+   steps matter. `window_case`: the same rule for any nonincreasing s_n in place of the cells: where a lengthened attempt
+   can be rejected.
 3. `float_case`: runs of the vendored PyClaw solver, L1 error against the bound.
 4. `lengthened_run`, `late_start`: runs of the vendored solver in which its own lengthening fires.
 No file is written.
@@ -251,6 +252,42 @@ def control_case(rng):
     return len(longer), len(stuck), max(e["dt"] * b for e in log)
 
 
+def window_case(rng, outputs=4, attempts=60):
+    """The step rule (dx = 1, M = 1) with s_0 = 1 and s_n random, positive, nonincreasing, in place of the scheme. After step 0
+    a lengthened attempt is rejected exactly when cmax/s_n < tend - t (and tend - t < kappa/s_n + rho*t always holds for
+    it). Asserts: no other attempt is rejected after step 0; nothing is rejected there and every output is reached if
+    kappa < cmax and 1 >= rho*T/(cmax - kappa). Returns (rejected lengthened attempts, outputs missed, kind), kind "equal"
+    for kappa = cmax, else "above" or "below" that threshold on dx."""
+    cmax, rho = rng.choice([Q(1), Q(4, 5)]), rng.choice([Q(1, 200), Q(1, 50), Q(1, 10)])
+    kappa = cmax * rng.choice([Q(1, 2), Q(9, 10), Q(19, 20), Q(1)])
+    gap = Q(rng.randint(4, 24), 8)
+    targets, falls = [gap * k for k in range(1, outputs + 1)], rng.choice([0.1, 0.5])
+    kind = "equal" if kappa == cmax else "above" if cmax - kappa >= rho * targets[-1] else "below"
+    t, dt, p, s, rejected, missed = Q(0), None, None, Q(1), 0, 0
+    for tend in targets:
+        for _ in range(attempts):
+            free = Q(rng.randint(1, 40), 10) if dt is None else dt * kappa / p
+            dt = min(free, tend - t)
+            longer = tend - t - dt < rho * t and tend - t > dt
+            dt = tend - t if longer else dt
+            p = dt * s
+            if longer:
+                assert t > 0 and tend - t < kappa / s + rho * t
+                assert (p > cmax) == (cmax / s < tend - t)
+            if p > cmax:
+                assert t == 0 or longer and rho * t * s > cmax - kappa  # the window is not empty
+                rejected += longer
+                continue
+            t += dt
+            if rng.random() < falls:
+                s *= Q(rng.randint(12, 16), 16)
+            if t >= tend:
+                break
+        missed += t < tend
+    assert kind != "above" or rejected == missed == 0
+    return rejected, missed, kind
+
+
 # ---- 3. and 4. the vendored solver --------------------------------------------------------------------------------------
 
 def float_case(a, b, n, t_end=0.5, kappa=0.9):
@@ -334,6 +371,15 @@ def main():
     print(f"2. {len(got)} runs of the step rule, factor 1/100 to 1/3 for 1e-14, exact: every claim holds. "
           f"{sum(g[0] for g in got)} accepted lengthened steps, {sum(g[1] for g in got)} outputs never reached, "
           f"lam*M at most {float(max(g[2] for g in got)):.3g}")
+    rng = random.Random(1)
+    got = [window_case(rng) for _ in range(3000)]
+    print(f"   {len(got)} runs of the rule with a random nonincreasing s_n, 4 outputs, 60 attempts each, exact: every rejected "
+          "lengthened attempt is in the window")
+    for kind, name in (("above", "cfl_desired < cfl_max, dx at or above the threshold"),
+                       ("below", "cfl_desired < cfl_max, dx below it"), ("equal", "cfl_desired = cfl_max")):
+        part = [g for g in got if g[2] == kind]
+        print(f"   {name}: {len(part)} runs, {sum(g[0] for g in part)} rejected lengthened attempts, "
+              f"{sum(g[1] > 0 for g in part)} runs that miss an output")
     print("3. vendored solver: data, T, cfl_desired, N, max lam*M, L1 error at T, largest over the steps (N = 200), bound at T")
     for a, b, t_end, kappa in ((2, 1, 0.5, 0.9), (1, 2, 0.5, 0.9), (-1, 2, 0.5, 0.9), (1, 2, 1.0, 1.0)):
         for n in (200, 1600) if kappa < 1 else (200,):

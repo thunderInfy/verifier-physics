@@ -63,6 +63,16 @@ def test_the_step_rule_with_a_large_factor(script):
     assert sum(g[0] for g in got) > 10 and sum(g[1] for g in got) > 5  # lengthened steps, and outputs never reached
 
 
+def test_where_a_lengthened_attempt_can_be_rejected(script):
+    """Only for cfl_max dx/s < tend - t < cfl_desired dx/s + rho t, so never when cfl_desired < cfl_max and dx is at or above
+    rho T M/(cfl_max - cfl_desired). window_case asserts both; here: all three kinds occur and the other two do reject."""
+    rng = random.Random(7)
+    got = [script.window_case(rng) for _ in range(600)]
+    rejected = {k: sum(r for r, _, kind in got if kind == k) for k in ("above", "below", "equal")}
+    assert sum(kind == "above" for _, _, kind in got) > 100
+    assert rejected["above"] == 0 < min(rejected["below"], rejected["equal"])
+
+
 def test_the_vendored_solver_lengthens(script):
     p, run, e, k = script.lengthened_run()
     dt, s = run["log"][k]
