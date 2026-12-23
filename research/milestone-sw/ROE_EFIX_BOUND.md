@@ -275,7 +275,11 @@ negative depth below the limit.
 
 ## 7. How it would go in Lean
 
-Not done. State the one-face inequality for x = √hL, y = √hR > 0 and c > 0 with 2c² = x² + y², so that no square root is left
+Done for hh1: the one-face inequality, the whole run at CFL 2/3 and a failing step for every CFL number above 2/3 are in
+[hh1-run-lean](../next-paper/hh1-run-lean/RESULTS.md), which also says where that proof leaves this page. Not done for hh2.
+The plan below was written before the hh1 proof.
+
+State the one-face inequality for x = √hL, y = √hR > 0 and c > 0 with 2c² = x² + y², so that no square root is left
 except c, and S with S ≥ x + |u|, S ≥ y + |v|. Scale to x = 1 or keep it homogeneous.
 1. *Flux to M:* identity (1), by `field_simp` and `ring`, with 2c² = 1 + t².
 2. *Which cell gives δ:* four inequalities, each from 1 + t ≤ 2c. Then `max` and `|·|` are gone, by `split_ifs` or `max_cases`.
@@ -292,9 +296,12 @@ hh1 alone needs neither 6 nor 7 and gives CFL 2/3, so it is the natural part to 
 
 ## 8. What stands on what
 
-- *Proved by hand, not in Lean:* the one-face inequality, Bounds A and B, the whole-run statement (at the limits too), and
-  the families of section 5. The densest steps are 3c for hh2 and 2a for û < 0. A second reader checked every case by hand.
-  An independent derivation by another route, made without sight of this one, gave the same two constants.
+- *Proved in Lean, for hh1:* the one-face inequality, the whole-run statement (at CFL 2/3 too), and that 2/3 cannot be raised
+  ([hh1-run-lean](../next-paper/hh1-run-lean/RESULTS.md)).
+- *Proved by hand, not in Lean:* the same for hh2, with Bounds A and B and the family of section 5; and for hh1 the bounds
+  M ≤ W of single cases, where Lean has only M < 3W/2. The densest steps are 3c for hh2 and 2a for û < 0. A second
+  reader checked every case by hand. An independent derivation by another route, made without sight of this one, gave the
+  same two constants.
 - *Exact arithmetic on a computer:* that K′ has one root in (0, 1), the decimals of κ₂ and t*, the example at CFL 8/9.
 - *Measured, as support only:* `uv run python -B research/milestone-sw/roe_efix_bound.py` (about 40 s) tests the bound of
   every case on 6 million random pairs and repeats the tightest in 60 digits. No bound fails. It also prints the numbers of
