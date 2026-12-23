@@ -1,6 +1,6 @@
 """Lengthened steps on a Burgers rarefaction (research/milestone-burgers/notebook_lengthening.py), a short version.
 
-The cases assert, in exact rationals, the inequalities of steps L1 to L5 of NOTEBOOK_RUNS_STATEMENT.md, "Lengthened steps".
+The cases assert, in exact rationals, the inequalities of steps L1, L2, L4, L5 and L6 of NOTEBOOK_RUNS_STATEMENT.md, "Lengthened steps".
 TESTED, not a proof. The full counts are the script's.
 """
 import importlib.util

@@ -4,7 +4,8 @@
 
 TESTED, which proves nothing. Four parts:
 1. `scheme_case`: the bounded run of (G) from a random jump a < b with random accepted steps, in exact rationals (dx = 1).
-   Only lam_n * s_n <= 1 is asked, so lam_n * M is often far above 1. Every inequality of steps L1 and L4 is asserted.
+   Only lam_n * s_n <= 1 is asked, so lam_n * M is often far above 1. Asserted: the one-step claims of L1 and
+   the comparison with linear upwind, L4, and the squared-error step of L6. Not the exponential bound, which is in Lean.
 2. `control_case`: PyClaw's step rule in exact rationals with the factor 1e-14 replaced by a large one, so that lengthened
    steps matter. Asserts the claims of steps L2 and L5 about the rule.
 3. `kappa_one`: float runs at cfl_desired = 1 without lengthening, for the size of the L1 error.
@@ -88,6 +89,25 @@ def check_pair(u, v, lam, a, b, M, nl):
     return u1, v1, lam - cut
 
 
+def level_errors(w, w0, t):
+    """Step L6, dx = 1: (integral of (X - Y)^2, integral of |X - Y|) over the levels v in (w0, M), exact. X(v) = number of
+    cells below v, Y(v) = min(v*t, R), for the cells w_1 <= ... <= w_R; the levels above w_R sit at R."""
+    M, R, two, one = w[-1], len(w) - 1, Q(0), Q(0)
+    for i, (lo, hi) in enumerate(zip([w0, *w], w)):
+        cuts = sorted({lo, hi, *(c for c in ((Q(i) / t, Q(R) / t) if t else ()) if lo < c < hi)})
+        for p, q in zip(cuts, cuts[1:]):
+            x, y = i - min(p * t, R), i - min(q * t, R)  # X - Y is linear between the cuts and keeps its sign
+            two, one = two + (q - p) * (x * x + x * y + y * y) / 3, one + (q - p) * abs(x + y) / 2
+    return two, one
+
+
+def check_levels(right, M, w0, t, last, lam):
+    """Step L6 for one step that ends at time t: the squared error grows by at most lam*(M^2 - w0^2)/2."""
+    two, one = level_errors([*right, M], w0, t)
+    assert two <= last + lam * (M * M - w0 * w0) / 2 and one * one <= (M - w0) * two
+    return two
+
+
 def scheme_case(rng, steps=6):
     """One random jump. Returns the largest lam_n * M and the largest (distance) / (bound of step L4)."""
     a, b, nl, nr = random_jump(rng)
@@ -95,14 +115,19 @@ def scheme_case(rng, steps=6):
     eta = M * Q(rng.randint(1, 15), 16)
     v, whole = list(u), [a] * (nl + steps + 1) + [b] * (nr + steps + 1)
     upwind, J, excess, top, used = [Q(0)] * nr, pos(M - max(a, Q(0)) - eta), Q(0), Q(0), Q(0)
+    t, squares = Q(0), [Q(0), Q(0)]
     for _ in range(steps):
         s = max(map(abs, u))
         lam = ratio(rng, s)
+        t += lam
         new = step(u, lam)
         assert max(map(abs, new)) <= s
         nu = check_right_end(u, new, lam, a, M, nl, eta)
         upwind = [(1 - nu) * x + nu * y for x, y in zip(upwind, [J, *upwind])]
         assert all(pos(M - x - eta) <= y for x, y in zip(new[nl:], upwind))
+        squares[0] = check_levels(new[nl:], b, max(a, Q(0)), t, squares[0], lam)
+        if a < 0:  # the left side, reflected
+            squares[1] = check_levels([-x for x in reversed(new[:nl])], -a, Q(0), t, squares[1], lam)
         whole = step(whole, min(lam, 1 / M))
         mirror = step([-x for x in reversed(u)], lam)  # the other side carries M: the same run, reflected
         assert mirror == [-x for x in reversed(new)]
@@ -118,8 +143,8 @@ def scheme_case(rng, steps=6):
 
 # ---- 2. the step rule ---------------------------------------------------------------------------------------------------
 
-def control_run(u, kappa, rho, targets, first, attempts=30, limit=7):
-    """PyClaw's rule in exact arithmetic (dx = 1, cfl_max = 1, dt_max infinite): propose, cut, lengthen by up to rho*t, accept
+def control_run(u, kappa, rho, targets, first, cmax=Q(1), attempts=30, limit=7):
+    """PyClaw's rule in exact arithmetic (dx = 1, cfl_max = cmax, dt_max infinite): propose, cut, lengthen by up to rho*t, accept
     or reject, for each output time in turn. One dict per accepted step, and the outputs that were not reached. Stops
     after `limit` accepted steps, because the exact cells double in length at every step."""
     t, dt, p, log, stuck = Q(0), None, None, [], []
@@ -132,7 +157,7 @@ def control_run(u, kappa, rho, targets, first, attempts=30, limit=7):
                 dt = tend - t
             s = max(map(abs, u))
             p = dt * s
-            if p > 1:
+            if p > cmax:
                 fails.append((free, dt))
                 continue
             log.append({"free": free, "dt": dt, "t": t, "t_prev": t_prev, "s": s, "interval": k, "lands": t + dt == tend,
@@ -151,23 +176,24 @@ def control_case(rng):
     """The claims of steps L2 and L5 on one random run. Returns (accepted lengthened steps, stuck outputs, largest lam*M)."""
     a, b, nl, nr = random_jump(rng)
     kappa, rho = rng.choice([Q(3, 10), Q(1, 2), Q(9, 10), Q(1)]), rng.choice([Q(1, 100), Q(1, 10), Q(1, 3)])
+    cmax = rng.choice([Q(1), kappa])
     t1 = Q(rng.randint(8, 48), 8) / b
-    log, stuck = control_run([a] * nl + [b] * nr, kappa, rho, [t1, 2 * t1], first=Q(rng.randint(1, 40), 10) / b)
+    log, stuck = control_run([a] * nl + [b] * nr, kappa, rho, [t1, 2 * t1], Q(rng.randint(1, 40), 10) / b, cmax)
     longer = [e for e in log[1:] if e["dt"] > e["free"]]
     assert log[0]["dt"] * b <= 1  # step 0: s_0 = M, and t = 0 so nothing is lengthened
     for e in log[1:]:
         if e["dt"] <= e["free"]:
             assert e["dt"] * e["s"] <= kappa
         else:
-            assert e["lands"] and e["dt"] - e["free"] < rho * e["t"] and e["dt"] * e["s"] <= 1
+            assert e["lands"] and e["dt"] - e["free"] < rho * e["t"] and e["dt"] * e["s"] <= cmax
     assert len({e["interval"] for e in longer}) == len(longer)  # at most one an output interval
     for e in log[1:]:
         assert not e["fails"]  # after step 0 no rejected attempt is followed by an accepted one in the same interval ...
         if e["lands"] and e["t_prev"]:
-            assert rho * e["t_prev"] <= e["dt"] <= 1 / e["s"]  # the landing condition of step L5
+            assert rho * e["t_prev"] <= e["dt"] <= cmax / e["s"]  # the landing condition of step L5
     for e in stuck:  # ... because the retry is lengthened to the same step, for ever
         assert len({dt for _, dt in e["fails"][1:]}) == 1 and e["fails"][-1][1] == e["short"]
-        assert e["short"] * e["s"] > 1 and e["short"] < rho * e["t"] + kappa / e["s"]
+        assert e["short"] * e["s"] > cmax and e["short"] < rho * e["t"] + kappa / e["s"]
     return len(longer), len(stuck), max(e["dt"] * b for e in log)
 
 
@@ -175,7 +201,7 @@ def control_case(rng):
 
 def kappa_one(a, b, n, t_end=0.5, kappa=1.0, outputs=10):
     """Floats, window [-1, 1], x0 = 0, first step 0.1*dx, then kappa*dx/s_(n-1), cut at the output times. Returns (max lam*M,
-    the sum X of step L3, the L1 window error at t_end against the exact fan)."""
+    the sum X of step L3, the L1 distance at t_end to the cell averages of the exact fan)."""
     dx, t, over = 2 / n, 0.0, 0.0
     u = np.where(np.arange(n) < n // 2, float(a), float(b))
     M = max(abs(a), abs(b))
@@ -260,11 +286,12 @@ def main():
     print(f"2. {len(got)} runs of the step rule, factor 1/100 to 1/3 for 1e-14, exact: every claim holds. "
           f"{sum(g[0] for g in got)} accepted lengthened steps, {sum(g[1] for g in got)} outputs never reached, "
           f"lam*M at most {float(max(g[2] for g in got)):.3g}")
-    print("3. cfl_desired = 1, T = 1/2, window [-1, 1], floats: N, max lam*M, X, L1 window error")
-    for a, b in ((1, 2), (-1, 2)):
-        for n in (200, 400, 800, 1600):
-            top, over, err = kappa_one(a, b, n)
-            print(f"   ({a}, {b}) {n:5d}  {top:.4f}  {over:.2e}  {err:.4f}")
+    print("3. cfl_desired = 1, window [-1, 1], floats: T, N, max lam*M, X, L1 error to the fan's cell averages, bound of L6")
+    for a, b, t_end in ((1, 2, 0.5), (-1, 2, 0.5), (1, 2, 1.0), (-1, 2, 1.0)):
+        for n in (200, 1600):
+            top, over, err = kappa_one(a, b, n, t_end)
+            bound = (b - a) * ((b * t_end * 2 / n) ** 0.5 + 3 / n)
+            print(f"   ({a}, {b}) T = {t_end} {n:5d}  {top:.4f}  {over:.2e}  {err:.4f}  {bound:.4f}")
     p, run, e, k = lengthened_run()
     dt, s = run["log"][k]
     first, t = replay(p, run)[0][k]
