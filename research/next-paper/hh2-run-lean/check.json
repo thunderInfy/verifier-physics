@@ -1,0 +1,237 @@
+{
+ "sources": {
+  "research/milestone-burgers/SpecReader.lean": "e7c19eb23cb94f1427f1777c79e525bc61fc6e7e0231fbce4f0f2266e9a853c8",
+  "research/next-paper/roe-lean/Statement.lean": "7ba41ed6bd21e2321f51d35a1cc25790783ef685ca3d75fb188d4c1f9a2e98b8",
+  "research/next-paper/roe-run-lean/RunStatement.lean": "2372a7d676a442e5cfb40e849fc599948cb89f733cd50d8fb6c8431783e9fb13",
+  "research/next-paper/roe-run-lean/LongStatement.lean": "f814b1e7cffa0f6dd08143156aab1b47442fb212ad5379b73954adf0e5c68422",
+  "research/next-paper/hh1-run-lean/Hh1Problem.lean": "6240b961751b6df714732370db9c86d90e110297ec29b68a3a435ebfbdd7f8a1",
+  "research/next-paper/hh1-run-lean/Flux.lean": "fed6c5406dba27dba7eca64ca13fe81b3eb426059da3172ffcbc037fadacc1d9",
+  "research/next-paper/hh2-run-lean/Hh2Problem.lean": "292400fc5d1b870ecb5005b0d82a089fed95e79ad9d68e3d668a1c9da53e055b",
+  "research/next-paper/hh2-run-lean/Hh2Flux.lean": "e2b73c5faa2fa80ebda214792c9a9647a02b5958694c3c585aea9d7e6b74e931",
+  "research/next-paper/hh2-run-lean/Kappa.lean": "7f1423ee7ddef56b27b5795c3de897f33599ef638d39b0980cf5a34c7a4028dc",
+  "research/next-paper/hh2-run-lean/SchemeRun.lean": "cabe9ba9add4a7885e2e7e2842292fcc1db24211972799a52cfaa2438a77ed55",
+  "research/next-paper/hh2-run-lean/HalfJump.lean": "dc3273c3637922e1a75513ecdf6d2acf430038d361f28f153db549fe2ec700c6",
+  "research/next-paper/hh2-run-lean/CertClosing.lean": "6530b884a07c4d708e052603ef1d0caa31a5ef013fa30b6ab415a5888c98bff9",
+  "research/next-paper/hh2-run-lean/CaseSlower.lean": "499de192b07ad0bce9b1dbeba9f305478ef88ea3dce0429251abc63563a8971d",
+  "research/next-paper/hh2-run-lean/CertDeep.lean": "3bab324189346b892080c66f845cc106523b3e578c5400774bcf0408fda9aa61",
+  "research/next-paper/hh2-run-lean/CaseFasterDeep.lean": "bf2dd42ab154e2cfcd6c7464515516ab54beed34e611bbc2d34810ffaef99322",
+  "research/next-paper/hh2-run-lean/CertShallow.lean": "25f38c0cf27910cff8c2d0450787635f624de21496b6a27cb01ce4a109109cf3",
+  "research/next-paper/hh2-run-lean/CaseFasterShallow.lean": "a9c76311e43c67073b2f5d1dcac2dbdfcbbb550582dd367a5bdb30728aa877f2",
+  "research/next-paper/hh2-run-lean/CaseBothFixed.lean": "c53412720173e7312d0fcfbf313591adb74db9101f4d49eeded1827194e680c5",
+  "research/next-paper/hh2-run-lean/CaseFaster.lean": "fbab59dcd5e466b4e0d51d19a9792c3acb74a79cc33e68ea9aeb87d33705dc83",
+  "research/next-paper/hh2-run-lean/SchemeFace.lean": "643970782fb4bb386a0b62765b02c6ed32db0919333a6950ea669d57ed27f1f2",
+  "research/next-paper/hh2-run-lean/Hh2Run.lean": "9c66fcd0f267f95f3f8e5945fdd2a2b8309a206532fef7529b31d502a9c18306",
+  "research/next-paper/hh2-run-lean/Hh2Limit.lean": "9157356e2d856676631d11855f35b01023a361133b9f447718ca46c614805452",
+  "research/next-paper/hh2-run-lean/problem.json": "e7ff03c2786a8e39e1932d1173f134e1e3db00207e6d70f705cbc6b11a8b33c8",
+  "research/next-paper/roe-run-lean/check.py": "c1e147d78a50464e58f0647d9796273415818d533bea6317a16ed5db8a7ce453",
+  "research/next-paper/hll-run-lean/check.py": "3a81b084f66bbae48d11d7154b854513200b150ad5ee15178c311dd65e073a62",
+  "research/next-paper/hh1-run-lean/check.py": "34ae156f2225119d6345aad3761a81e265d3307b562b2b6dd562e6e1b62a6b8b"
+ },
+ "check_py_sha256": "2e8b20d5fad0e2fc690bc52d325353aebc938835a549dca3815af087345e878d",
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN",
+ "runs": {
+  "SpecReader": {
+   "exit": 0,
+   "wall_s": 20.53,
+   "peak_kb": 2559736
+  },
+  "Statement": {
+   "exit": 0,
+   "wall_s": 26.24,
+   "peak_kb": 2546256
+  },
+  "RunStatement": {
+   "exit": 0,
+   "wall_s": 3.07,
+   "peak_kb": 2358712
+  },
+  "LongStatement": {
+   "exit": 0,
+   "wall_s": 3.09,
+   "peak_kb": 2354572
+  },
+  "Hh1Problem": {
+   "exit": 0,
+   "wall_s": 7.79,
+   "peak_kb": 2742208
+  },
+  "Flux": {
+   "exit": 0,
+   "wall_s": 4.04,
+   "peak_kb": 2387400
+  },
+  "Hh2Problem": {
+   "exit": 0,
+   "wall_s": 11.32,
+   "peak_kb": 2952960
+  },
+  "Hh2Flux": {
+   "exit": 0,
+   "wall_s": 4.15,
+   "peak_kb": 2380608
+  },
+  "Kappa": {
+   "exit": 0,
+   "wall_s": 7.5,
+   "peak_kb": 2414572
+  },
+  "SchemeRun": {
+   "exit": 0,
+   "wall_s": 3.92,
+   "peak_kb": 2383252
+  },
+  "HalfJump": {
+   "exit": 0,
+   "wall_s": 4.98,
+   "peak_kb": 2394088
+  },
+  "CertClosing": {
+   "exit": 0,
+   "wall_s": 3.9,
+   "peak_kb": 2005960
+  },
+  "CaseSlower": {
+   "exit": 0,
+   "wall_s": 6.8,
+   "peak_kb": 2397480
+  },
+  "CertDeep": {
+   "exit": 0,
+   "wall_s": 9.64,
+   "peak_kb": 2107240
+  },
+  "CaseFasterDeep": {
+   "exit": 0,
+   "wall_s": 7.71,
+   "peak_kb": 2438428
+  },
+  "CertShallow": {
+   "exit": 0,
+   "wall_s": 6.61,
+   "peak_kb": 2075668
+  },
+  "CaseFasterShallow": {
+   "exit": 0,
+   "wall_s": 17.65,
+   "peak_kb": 2524212
+  },
+  "CaseBothFixed": {
+   "exit": 0,
+   "wall_s": 25.78,
+   "peak_kb": 2480632
+  },
+  "CaseFaster": {
+   "exit": 0,
+   "wall_s": 8.98,
+   "peak_kb": 2423808
+  },
+  "SchemeFace": {
+   "exit": 0,
+   "wall_s": 9.54,
+   "peak_kb": 2439220
+  },
+  "Hh2Run": {
+   "exit": 0,
+   "wall_s": 3.24,
+   "peak_kb": 2362848
+  },
+  "Hh2Limit": {
+   "exit": 0,
+   "wall_s": 27.51,
+   "peak_kb": 2498272
+  }
+ },
+ "wall_s": 224.0,
+ "peak_kb": 2952960,
+ "axioms": {
+  "hh2_reads": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "bytes_eq_scheme": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "bytes_eq_scheme_zero_div_zero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "defined_pair_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "undefined_face": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "kappa2_attained": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "one_div_kappa2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "one_face": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "hh2_scheme_run_positive": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "hh2_run_positive": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "hh2_run_defined_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "hh2_limit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "mutants": {
+  "CFL number at most 8/9": {
+   "module": "Hh2Run",
+   "exit": 1,
+   "errors_in": [
+    "hh2_scheme_run_positive"
+   ]
+  },
+  "q1 = |l1|": {
+   "module": "Hh2Flux",
+   "exit": 1,
+   "errors_in": [
+    "bytes_fst",
+    "bytes_snd",
+    "defined_pair_divisors"
+   ]
+  },
+  "depths > 1/100": {
+   "module": "Hh2Run",
+   "exit": 1,
+   "errors_in": [
+    "hh2_scheme_run_positive",
+    "hh2_run_positive",
+    "hh2_run_defined_iff"
+   ]
+  }
+ }
+}

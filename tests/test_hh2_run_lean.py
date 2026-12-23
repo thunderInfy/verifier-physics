@@ -8,6 +8,9 @@ a wave has l = d = 0 the formula divides 0 by 0 and Python refuses it, while the
 import json
 import math
 import random
+import re
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 HERE = ROOT / "research" / "next-paper" / "hh2-run-lean"
 HH1 = ROOT / "research" / "next-paper" / "hh1-run-lean" / "problem.json"
 EFIX = ROOT / "research" / "milestone-sw" / "roe_efix.py"
+
+RECORD = json.loads((HERE / "check.json").read_text())
+RESULTS = (HERE / "RESULTS.md").read_text()
+FINAL = "hh2_scheme_run_positive"
+STANDARD = {"Classical.choice", "Quot.sound", "propext"}
 
 TOLERANCE = 1e-11       # times the size of the terms of the flux, see `size`
 FACES = 6000
@@ -153,3 +161,142 @@ def test_the_comparison_rejects_a_wrong_flux(problem, faces, middle_flux):
     assert min(worst_errors(json.loads(HH1.read_text())["numerical_flux"], faces, middle_flux)) > 1e-3
     for fix in ("hh1", "none"):
         assert min(worst_errors(problem["numerical_flux"], faces, middle_flux, fix)) > 1e-3
+
+
+def step(flux, cells, lam):
+    """The depths after one step of a row of cells with a ghost copy at each end, g = 1."""
+    depth_flux = compiled(flux)
+    row = [cells[0], *cells, cells[-1]]
+    F = [depth_flux(dict(zip(("hL", "mL", "hR", "mR", "g"), (*a, *b, 1.0)))) for a, b in zip(row, row[1:])]
+    return [h - lam * (right - left) for (h, _), left, right in zip(cells, F, F[1:])]
+
+
+def test_the_examples_against_the_changed_statements(problem):
+    """The table in RESULTS.md, in binary64: each start meets the changed hypothesis and breaks the changed claim."""
+    flux = problem["numerical_flux"][0]
+    unfixed = flux.replace(*ask("check.MUTANTS['q1 = |l1|'][1][0][:2]"))
+    assert unfixed != flux
+
+    def cfl(cells, lam):
+        return lam * max(abs(m / h) + math.sqrt(h) for h, m in cells)
+
+    apart = ((1, -10000), (1 / 49, 70006 / 343))
+    spread = ((1 / 16, -19 / 80), (1 / 100, 1 / 25), (1 / 16, 21 / 160))
+    thin = ((1 / 64, 0), (1 / 64, -1 / 32), (1 / 64, 1 / 32))
+    assert cfl(apart, 8 / 90009) == pytest.approx(8 / 9)
+    assert step(flux, apart, 8 / 90009)[0] == pytest.approx(-0.000238, abs=5e-7)
+    assert min(step(flux, apart, 0.8885 / 10001)) > 0   # the same start below the limit
+    assert cfl(spread, 35 / 164) == pytest.approx(7 / 8)
+    assert step(unfixed, spread, 35 / 164)[1] == pytest.approx(-0.0695, abs=5e-5)
+    assert min(step(flux, spread, 35 / 164)) > 0        # the right flux keeps this start positive
+    assert cfl(thin, 7 / 17) == pytest.approx(7 / 8)
+    assert 0 < step(flux, thin, 7 / 17)[1] == pytest.approx(0.0028, abs=5e-5)
+    for row in ("| CFL number at most 8/9 | (1, −10000), (1/49, 70006/343) | 8/90009 | depth −0.000238 in cell 1 |",
+                "| q1 = \\|l1\\| | (1/16, −19/80), (1/100, 1/25), (1/16, 21/160) | 35/164 | depth −0.0695 in cell 2 |",
+                "| depths > 1/100 | (1/64, 0), (1/64, −1/32), (1/64, 1/32) | 7/17 | depth 0.0028 in cell 2 |"):
+        assert row in RESULTS
+
+
+def kappa(t):
+    return (9 + 5 * t ** 2 - 2 * t ** 3 - t ** 2 * (1 + t) * (3 - t) / math.sqrt((1 + t ** 2) / 2)) / 8
+
+
+@pytest.mark.parametrize("cfl", [0.889, 0.9, 1, 2])
+def test_the_start_above_the_limit(problem, cfl):
+    """The start of `hh2_limit` with the numbers of its proof, in binary64; and the same start at CFL number 0.8885."""
+    t = max((i / 10 ** 4 for i in range(10 ** 4 + 1)), key=kappa)
+    assert t == pytest.approx(0.119, abs=1e-3) and 0.88856 < 1 / kappa(t) < 0.88857
+    V = (2 + 13 * cfl) / (cfl * kappa(t) - 1) + 10
+    cells = ((1, -V), (t ** 2, t ** 2 * (V + 1 - t)))
+    assert [abs(m / h) + math.sqrt(h) for h, m in cells] == pytest.approx([V + 1, V + 1])
+    flux = problem["numerical_flux"][0]
+    assert step(flux, cells, cfl / (V + 1))[0] < -1e-4 < 0 < min(step(flux, cells, 0.8885 / (V + 1)))
+    assert "V = (2 + 13C)/(C·κ₂ − 1) + 10 and lam = C/(V + 1)" in RESULTS
+
+
+def ask(expression: str):
+    """The value of an expression about check.py, in a process of its own: another directory has a `check` too."""
+    code = ("import json, sys; sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1]); import check\n"
+            f"print(json.dumps({expression}))")
+    done = subprocess.run([sys.executable, "-c", code, str(HERE)], capture_output=True, text=True)
+    assert done.returncode == 0, done.stderr
+    return json.loads(done.stdout)
+
+
+def test_the_record_belongs_to_these_files():
+    assert RECORD["sources"] == ask("check.hashes()")
+    assert RECORD["check_py_sha256"] == ask("check.sha256(check.HERE / 'check.py')")
+    assert RECORD["toolchain"] == (ROOT / "lean/lean-toolchain").read_text().strip()
+    assert RECORD["lake_manifest_sha256"] == ask("check.sha256(check.LEAN / 'lake-manifest.json')")
+
+
+def test_the_bytes_in_lean_are_the_problem_file():
+    ours, raw = "check.text_of('Hh2Problem') == check.problem_module", "check.PROBLEM.read_bytes()"
+    assert ask(f"[{ours}({raw}), {ours}({raw}.replace(b'positive', b'positivf', 1))]") == [True, False]
+
+
+def test_every_module_compiled_and_only_the_standard_axioms_are_used():
+    assert list(RECORD["runs"]) == ask("list(check.SOURCES)")
+    assert all(run["exit"] == 0 for run in RECORD["runs"].values())
+    assert {f"{m}.lean" for m in ask("check.OWN")} == {p.name for p in HERE.glob("*.lean")}
+    assert list(RECORD["axioms"]) == ask("list(check.THEOREMS)") and FINAL in RECORD["axioms"]
+    assert all(set(axioms) == STANDARD for axioms in RECORD["axioms"].values())
+
+
+def test_no_module_skips_a_proof():
+    assert ask("[m for m in check.SOURCES if check.FORBIDDEN.search(check.text_of(m))]") == []
+    assert ask("[bool(check.FORBIDDEN.search(s)) for s in ('by sorry', 'by native_decide', 'axiom a : 1 = 2')]") == [
+        True, True, True]
+
+
+def test_lean_rejected_every_changed_statement():
+    """The changes still apply to the sources: check.mutate counts the text it replaces."""
+    changed = ask("{n: [list(check.mutate(n)), any(t != check.text_of(m) for m, t in check.mutate(n).items()),"
+                  " c[2], c[3]] for n, c in check.MUTANTS.items()}")
+    assert len(changed) == 3 and list(changed) == list(RECORD["mutants"])
+    for name, (modules, differs, last, must_fail) in changed.items():
+        run, cell = RECORD["mutants"][name], name.replace("|", "\\|")
+        assert differs and modules[-1] == run["module"] == last and run["exit"] != 0 and must_fail in run["errors_in"]
+        assert f"| {cell} | {', '.join(f'`{t}`' for t in run['errors_in'])} |" in RESULTS
+
+
+def test_the_results_file_quotes_the_sources():
+    source = "\n".join((HERE / f"{m}.lean").read_text() for m in ask("check.OWN"))
+    quoted = [q.strip() for q in re.findall(r"```lean\n(.*?)```", RESULTS, re.S)]
+    for text in quoted:
+        whole = f"\n{text}\n\n" if " def " in text or text.startswith("def ") else f"\n{text} :="
+        assert whole in source, text
+    assert [re.search(r"(?:theorem|def) (\w+)", q)[1] for q in quoted] == [
+        "gap", "fix2", "schemeFlux", "waveSpeed", "K", "kappa2", "one_div_kappa2", FINAL, "OneFace", "hh2_run_positive",
+        "hh2_run_defined_iff", "apart", "hh2_limit"]
+    assert f"{RECORD['wall_s']} s in all, peak {RECORD['peak_kb'] / 1024 ** 2:.2f} GiB" in RESULTS
+
+
+def test_the_final_theorems_have_no_hidden_hypothesis_and_no_pair_condition():
+    text = (HERE / "Hh2Run.lean").read_text()
+    assert not re.search(r"^(variable|include|axiom|section)\b", text, re.M)
+    assert "Pair" not in text
+
+    def statement(name, end):
+        return " ".join(re.search(rf"^theorem {name} (.*?) {end}\n", text, re.M | re.S)[1].split())
+
+    assert statement(FINAL, ":=") == (
+        "(g : ℝ) (n : ℕ) (W : Row) (hg : 0 < g) (hW : ∀ i < n, 0 < (W i).1) (N : ℕ) (lam : ℕ → ℝ) "
+        "(cfl : ∀ k < N, 0 < lam k ∧ ∀ i < n, lam k * waveSpeed g (schemeRun g n lam W k i) ≤ 1 / kappa2) : "
+        "∀ k ≤ N, ∀ i < n, 0 < (schemeRun g n lam W k i).1")
+    assert statement("hh2_run_positive", ":= by") == (
+        ": ∃ p : Problem, readProblem hh2Bytes = some p ∧ "
+        "∀ (g : ℝ) (n : ℕ) (W : Row), 0 < g → (∀ i < n, 0 < (W i).1) → "
+        "∀ (N : ℕ) (lam : ℕ → ℝ), "
+        "(∀ k < N, 0 < lam k ∧ ∀ i < n, lam k * p.speedAt g (p.rowRun g n lam W k i) ≤ 1 / kappa2) → "
+        "∀ k ≤ N, (∀ i < n, 0 < (p.rowRun g n lam W k i).1) ∧ "
+        "p.PositiveRow g n (p.rowRun g n lam W k) ∧ p.rowRun g n lam W k = schemeRun g n lam W k")
+
+
+def test_the_qualification_stands_beside_the_theorem_about_the_file():
+    """`DefinedRow` is not concluded; the docstring and RESULTS.md say so next to the statement."""
+    text = (HERE / "Hh2Run.lean").read_text()
+    doc = " ".join(text[:text.index("theorem hh2_run_positive")].rsplit("/--", 1)[1].split())
+    assert "not a theorem about the bytes alone" in doc and "0/0 = 0" in doc and "`DefinedRow` is not concluded" in doc
+    after = RESULTS[RESULTS.index("theorem hh2_run_positive"):].split("```", 1)[1]
+    assert after.strip().startswith("**This is not a theorem about the bytes alone.**")
