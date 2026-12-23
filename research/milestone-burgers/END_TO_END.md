@@ -348,15 +348,15 @@ Command: `physverify.schemes.check(load(row))` on every `*flux-equality*.json` r
 | BA-11 | speeds uL/2, uR/2 give q_m = 0 | `flux-equality-hll-sonic-speeds-middle-state` | VERIFIED | holds |
 | BA-11 | as a solver: Godunov at a transonic rarefaction | `flux-equality-hll-sonic-speeds-godunov-transonic` | VERIFIED | holds |
 
-Not decided (UNKNOWN), and why:
+Not decided, or only in part, and why:
 
 - BA-02, part 2: an argument about one-step updates (both conservative, one cell affected, a CFL bound that is not printed), not an identity between fluxes.
 - BA-03, BA-04, readings about fluctuations (PyClaw's wave-propagation form): not stated.
-- BA-05, parts 1-3: statements about the notebook's runs ((2, 1), (1, 2), (-1, 2), N = 200, efix=False, PyClaw's variable dt) and their limit under refinement. No kind compares a finite run with the exact solution at the notebook's grid, part 2 is a property of one finite run, and part 3 is a limit. The scalar Riemann study (step 5) ran the Roe/Murman flux on (-1, 2) and found it REFUTED_EMPIRICALLY (TESTED, its own runs at fixed dt/dx); that is related evidence, not this claim. With efix=False the link REFUTES H9 (rows below), so the cited theorem does not cover such a run either way.
+- BA-05, parts 1-3: statements about the notebook's runs ((2, 1), (1, 2), (-1, 2), N = 200, efix=False, PyClaw's variable dt) and their limit under refinement. No kind compares a finite run with the exact solution at the notebook's grid, part 2 is a property of one finite run, and part 3 is a limit. The scalar Riemann study (step 5) ran the Roe/Murman flux on (-1, 2) and found it REFUTED_EMPIRICALLY (TESTED, its own runs at fixed dt/dx); that is related evidence, not this claim. With efix=False the flux is not Godunov's at a transonic rarefaction, so H9 is not met and the (-1, 2) run is not covered either way. For (2, 1) and (1, 2) the run is the same as with the fix (argued), so the variable-step route covers convergence of those two families in L1 on [-1, 1], under the same assumption for (1, 2) (see BA-12). "Good approximations" at N = 200 has no measure and is not decided.
 - BA-08, parts 1 and 3: part 1 is the structure of the exact Riemann solution (a PDE fact); part 3 is convergence, as BA-05 part 3.
 - BA-09, reading A: a definition plus W1 + W2 = uR - uL, true by substitution and saying nothing about the solver; not stated.
 - BA-10, parts 1 and 2; part 3's signs: parts 1 and 2 are PDE facts; part 3's sign conditions are inequalities, which the flux-equality form cannot state.
-- BA-12, parts 1-3: statements about the notebook's efix=True runs and their limit. Part 1 needs a comparison of two runs (or a spec that writes PyClaw's entropy-fixed solver as one flux; none does), part 2 has no measure, part 3 is convergence. The link below shows what is decided for an efix=True run: with PyClaw's variable dt (setup_corrected.py, the notebook's configuration) the run is NOT COVERED by H7, and the report's variable-step route needs literal data, which that setup leaves to its caller. So no cited theorem reaches the notebook's runs here; what is COVERED is one run at one Δx each, whose data (-1, 1) are not the notebook's (-1, 2).
+- BA-12, parts 1-3: part 1: for (2, 1) and (1, 2) the runs with and without the fix are the same run in exact arithmetic, because the cell values stay between the two data, so the fix's branch is never taken (argued; the range bound is proved in Lean for the scheme with accepted steps; the runs also agree bit for bit on the grids we tested, `notebook_runs.py`). Part 2 has no measure: UNKNOWN. Part 3: with PyClaw's variable dt the runs are NOT COVERED by H7, but the variable-step route covers the family for each of (2, 1), (1, 2) and (-1, 2): convergence as dx -> 0 to the entropy solution, in L1 on [-1, 1], for t <= 1/2, no rate (Osher & Sanders, Theorem 3, cited; the reduction argued; for the rarefactions the family is PyClaw's step control without its lengthening of a step by up to 1e-14*t, an assumption). Whether a small glitch remains at N = 200 is not decided.
 
 Per claim, today:
 
@@ -364,14 +364,14 @@ Per claim, today:
 - **BA-02** (fictitious (expansion) shock gives the rarefaction's numerical effect when it is on one side): part 1, reading A (whole fan on one side, flux level), uL >= 0: row VERIFIED, so holds for uL >= 0; part 1, reading A (whole fan on one side, flux level), uR <= 0: row VERIFIED, so holds for uR <= 0; part 1, reading B (transonic data included): row REFUTED, so false: this reading of the printed claim fails at a transonic rarefaction; part 3 (the flux for rarefaction data, by its branches): row VERIFIED, so holds; part 2: UNKNOWN.
 - **BA-03** (Roe and HLL reduce to the single-wave solver): reading A (the full HLL flux = single-wave flux): row REFUTED, so false: this reading of the printed claim fails; reading B (Roe average): row VERIFIED, so holds; reading B (one-wave HLL): row VERIFIED, so holds; readings about fluctuations (PyClaw's wave-propagation form): UNKNOWN.
 - **BA-04** (Roe average for Burgers and its equivalence to the single-wave solver): part 1 (Roe average satisfies Rankine-Hugoniot; also BA-06 part 1): row VERIFIED, so holds; part 2 (Roe solver = single-wave solver, flux level): row VERIFIED, so holds; readings about fluctuations (PyClaw's wave-propagation form): UNKNOWN.
-- **BA-05** (solver without entropy fix: good on shock and one-sided rarefaction, wrong limit at a transonic rarefaction): parts 1-3: UNKNOWN.
+- **BA-05** (solver without entropy fix: good on shock and one-sided rarefaction, wrong limit at a transonic rarefaction): part 1, reading B (convergence for (2, 1) and (1, 2)): COVERED for the family as dx -> 0 (cited and argued, not VERIFIED); part 1, reading A, and parts 2 and 3: UNKNOWN.
 - **BA-06** (one-wave HLL gives the Rankine-Hugoniot speed and the same solver): part 1 (as BA-04 part 1): row VERIFIED, so holds; part 2 (one-wave HLL = single-wave solver): row VERIFIED, so holds.
 - **BA-07** (full HLL middle state is the average): the HLL middle state is the average: row VERIFIED, so holds.
 - **BA-08** (why the single-wave solver fails at a transonic rarefaction): part 2, at the flux level (stated as the equality the printed claim denies): row REFUTED, so the printed claim holds at one transonic point (that it holds at every one is an inequality, not stated); parts 1 and 3: UNKNOWN.
 - **BA-09** (entropy fix: two waves, each capturing the net effect of its part of the fan): reading B (each wave's averaged effect = its part of the fan, flux at x/t = 0): row VERIFIED, so holds; reading A: UNKNOWN.
 - **BA-10** (entropy fix with q_m = 0: sonic point and the simplified waves): part 3, the fix's flux at x/t = 0 (the sign conditions s1 < 0 < s2 are not stated): row VERIFIED, so holds; parts 1 and 2; part 3's signs: UNKNOWN.
 - **BA-11** (the entropy fix as an HLL solver with speeds q_l/2, q_r/2): speeds uL/2, uR/2 give q_m = 0: row VERIFIED, so holds; as a solver: Godunov at a transonic rarefaction: row VERIFIED, so holds.
-- **BA-12** (solver with entropy fix: no change off the transonic case, convergence to the entropy solution): parts 1-3: UNKNOWN.
+- **BA-12** (solver with entropy fix: no change off the transonic case, convergence to the entropy solution): part 1, reading A (identical runs): ARGUED for (2, 1) and (1, 2), no cited theorem; part 3, convergence: COVERED for the family as dx -> 0 (cited and argued, not VERIFIED); part 2, and the glitch in part 3: UNKNOWN.
 
 All flux-equality rows (each EXACT):
 
@@ -424,15 +424,15 @@ NOT COVERED: H7 not met (dt_variable=True, time_integrator='order 2'); H8 not me
 ```
 
   Link exit 1.
-- The notebook's own runs are not covered: with PyClaw's default variable dt the link REFUTES H7 (dt_variable) for both named setups, whatever efix is. `cfl_monitor` (and, with variable dt, `per_step_monotone`) stay OPEN: PyClaw's Courant check does not bound dt/dx·max|u|.
+- The notebook's own runs are not covered by the link (H7): with PyClaw's default variable dt the link REFUTES H7 (dt_variable) for both named setups, whatever efix is. `cfl_monitor` (and, with variable dt, `per_step_monotone`) stay OPEN: PyClaw's Courant check does not bound dt/dx·max|u|. The variable-step route, next, does reach them.
 - A variable-step run of literal Riemann data has a second route in the convergence report, [OS] Theorem 3 (cited, with argued steps; VARIABLE_DT_STATEMENT.md). For `tests/fixtures/clawpack/setup_variable_step.py` the route says HOLDS, report exit 0; the link on its own still prints exit 1, as H7 is about the fixed-step theorem. The report's summary:
 
 ```
 COVERED through [OS] Theorem 3 (Osher & Sanders, Math. Comp. 41 (1983), p. 331) (cited; argued: H10 u0 not in L1(R), reduced to compact support by H11 and a weighted comparison for unequal steps; and that the CFL bound holds on finer grids, research/milestone-burgers/VARIABLE_DT_STATEMENT.md; that the CFL bound gives the theorem's condition (4.5) is proved in Lean, in real arithmetic). Convergence only, no rate. Exact on this run's log: dt_n/dx * max|u^n| <= 1 and dt_n/dx * max|u0| <= 1 at all 60 accepted steps (largest about 0.9), and every output time up to T = 1/2 is met. Ends of the window: by the step count (H11). Assumed, the family: dx -> 0 with dt_max, cfl_desired and the output times fixed, and max_steps raised with the grid. PyClaw's lengthening of a step by up to 1e-14*t to land on an output time does no harm here (argued). Checked exactly: T * max|u0| / cfl_desired = 4503599627370496/8106479329266893 (about 0.555556) < 1, the distance from the jump to the nearer end, so the constant cells suffice on every fine enough grid of the family (argued). Real arithmetic: float rounding is not modelled
 ```
 
-  For `setup_corrected.py` the route says REFUSED: grid: num_cells: `N` is a parameter of setup() (default 500): the caller chooses it; initial data: `q_l` is a parameter of setup(): the caller chooses it; `q_r` is a parameter of setup(): the caller chooses it.
-- BA-05 and BA-12 (the runs and their limits) stay UNKNOWN; so do the parts listed in step 6.
+  For `setup_corrected.py` the route says REFUSED: grid: num_cells: `N` is a parameter of setup() (default 500): the caller chooses it; initial data: `q_l` is a parameter of setup(): the caller chooses it; `q_r` is a parameter of setup(): the caller chooses it. With the caller's values given it says HOLDS, report exit 0: `uv run python -m physverify.spec.convergence specs/burgers.json --scheme godunov --run tests/fixtures/clawpack/setup_corrected.py --arg q_l=2 --arg q_r=1 --arg N=200 --arg efix=True` (NOTEBOOK_RUNS_STATEMENT.md, which also has (1, 2) and (-1, 2)).
+- BA-05 and BA-12 (the runs and their limits) are decided only in part (step 6); the other parts listed in step 6 stay UNKNOWN.
 
 ## Findings against the expected verdicts
 

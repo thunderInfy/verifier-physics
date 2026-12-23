@@ -53,6 +53,10 @@ EXPECT = {
     f"{FIX}/setup_fixed_step_no_efix.py": ("off", "REFUTED, by the efix row"),
 }
 
+# The notebook's setup leaves its data to the caller; these are the values of its first run.
+NOTEBOOK = f"{FIX}/setup_corrected.py"
+NOTEBOOK_ARGS = ["--arg", "q_l=2", "--arg", "q_r=1", "--arg", "N=200", "--arg", "efix=True"]
+
 
 def sha(path: str) -> str:
     return hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
@@ -83,6 +87,8 @@ def run_all() -> dict:
         out["setups"][setup] = {"exit": code, "text": text, "conv_exit": ccode, "conv": json.loads(js)}
     code, js = capture(C.main, [SPEC, "--scheme", SCHEME, "--json"])
     out["spec_level"] = json.loads(js)
+    code, js = capture(C.main, [SPEC, "--scheme", SCHEME, "--run", NOTEBOOK, *NOTEBOOK_ARGS, "--json"])
+    out["notebook"] = {"exit": code, "route": json.loads(js)["schemes"][0]["run"]["route"]["verdict"]}
     for p in sorted((ROOT / GEN).glob("*flux-equality*.json")):
         row = json.loads(p.read_text())
         c = check(load(str(p)))["claims"][0]
@@ -175,7 +181,7 @@ FLUX_CLAIMS = [
      "holds", "false"),
 ]
 
-# Parts no row states, with the reason (FLUX_EQUALITY.md, "Not stated, and why", and claims.json's checker field).
+# Parts no row states or that are decided only in part, with the reason (FLUX_EQUALITY.md, "Not stated, and why", and claims.json's checker field).
 UNKNOWN = [
     ("BA-02", "part 2", "an argument about one-step updates (both conservative, one cell affected, a CFL bound "
      "that is not printed), not an identity between fluxes"),
@@ -184,22 +190,35 @@ UNKNOWN = [
      "PyClaw's variable dt) and their limit under refinement. No kind compares a finite run with the exact "
      "solution at the notebook's grid, part 2 is a property of one finite run, and part 3 is a limit. The scalar "
      "Riemann study (step 5) ran the Roe/Murman flux on (-1, 2) and found it REFUTED_EMPIRICALLY (TESTED, its own "
-     "runs at fixed dt/dx); that is related evidence, not this claim. With efix=False the link REFUTES H9 (rows "
-     "below), so the cited theorem does not cover such a run either way"),
+     "runs at fixed dt/dx); that is related evidence, not this claim. With efix=False the flux is not Godunov's at a "
+     "transonic rarefaction, so H9 is not met and the (-1, 2) run is not covered either way. For (2, 1) and (1, 2) the "
+     "run is the same as with the fix (argued), so the variable-step route covers convergence of those two families in "
+     "L1 on [-1, 1], under the same assumption for (1, 2) (see BA-12). \"Good approximations\" at N = 200 has no "
+     "measure and is not decided"),
     ("BA-08", "parts 1 and 3", "part 1 is the structure of the exact Riemann solution (a PDE fact); part 3 is "
      "convergence, as BA-05 part 3"),
     ("BA-09", "reading A", "a definition plus W1 + W2 = uR - uL, true by substitution and saying nothing "
      "about the solver; not stated"),
     ("BA-10", "parts 1 and 2; part 3's signs", "parts 1 and 2 are PDE facts; part 3's sign conditions are "
      "inequalities, which the flux-equality form cannot state"),
-    ("BA-12", "parts 1-3", "statements about the notebook's efix=True runs and their limit. Part 1 needs a "
-     "comparison of two runs (or a spec that writes PyClaw's entropy-fixed solver as one flux; none does), part 2 "
-     "has no measure, part 3 is convergence. The link below shows what is decided for an efix=True run: with "
-     "PyClaw's variable dt (setup_corrected.py, the notebook's configuration) the run is NOT COVERED by H7, and "
-     "the report's variable-step route needs literal data, which that setup leaves to its caller. So "
-     "no cited theorem reaches the notebook's runs here; what is COVERED is one run at one Δx each, "
-     "whose data (-1, 1) are not the notebook's (-1, 2)"),
+    ("BA-12", "parts 1-3", "part 1: for (2, 1) and (1, 2) the runs with and without the fix are the same run "
+     "in exact arithmetic, because the cell values stay between the two data, so the fix's branch is never taken "
+     "(argued; the range bound is proved in Lean for the scheme with accepted steps; the runs also agree bit for bit "
+     "on the grids we tested, `notebook_runs.py`). Part 2 has no measure: UNKNOWN. Part 3: with PyClaw's variable dt "
+     "the runs are NOT COVERED by H7, but the variable-step route covers the family for each of (2, 1), (1, 2) and "
+     "(-1, 2): convergence as dx -> 0 to the entropy solution, in L1 on [-1, 1], for t <= 1/2, no rate (Osher & "
+     "Sanders, Theorem 3, cited; the reduction argued; for the rarefactions the family is PyClaw's step control "
+     "without its lengthening of a step by up to 1e-14*t, an assumption). Whether a small glitch remains at N = 200 "
+     "is not decided"),
 ]
+
+# The per-claim line of the claims decided only in part, in place of "UNKNOWN" for all their parts.
+IN_PART = {
+    "BA-05": "part 1, reading B (convergence for (2, 1) and (1, 2)): COVERED for the family as dx -> 0 (cited and argued, "
+             "not VERIFIED); part 1, reading A, and parts 2 and 3: UNKNOWN",
+    "BA-12": "part 1, reading A (identical runs): ARGUED for (2, 1) and (1, 2), no cited theorem; part 3, convergence: "
+             "COVERED for the family as dx -> 0 (cited and argued, not VERIFIED); part 2, and the glitch in part 3: UNKNOWN",
+}
 
 
 # ------------------------------------------------------------------ the document
@@ -419,7 +438,7 @@ def render(res: dict) -> str:
         mean = {"VERIFIED": yes, "REFUTED": no}.get(v, "UNEXPECTED")
         w(f"| {cid} | {cell(part)} | `{slug}` | {v} | {cell(mean)} |")
     w("")
-    w("Not decided (UNKNOWN), and why:")
+    w("Not decided, or only in part, and why:")
     w("")
     for cid, part, why in UNKNOWN:
         w(f"- {cid}, {part}: {why}.")
@@ -434,7 +453,8 @@ def render(res: dict) -> str:
                 v = flux.get(slug, {}).get("verdict", "MISSING")
                 rows.append((part, v, {"VERIFIED": yes, "REFUTED": no}.get(v, "UNEXPECTED")))
         unk = [part for cid, part, _ in UNKNOWN if c["id"] in cid.split(", ")]
-        bits = [f"{p}: row {v}, so {m}" for p, v, m in rows] + [f"{p}: UNKNOWN" for p in unk]
+        bits = [f"{p}: row {v}, so {m}" for p, v, m in rows]
+        bits += [IN_PART[c["id"]]] if c["id"] in IN_PART else [f"{p}: UNKNOWN" for p in unk]
         w(f"- **{c['id']}** ({c['topic']}): {'; '.join(bits) if bits else 'UNKNOWN'}.")
     w("")
     w("All flux-equality rows (each EXACT):")
@@ -471,9 +491,9 @@ def render(res: dict) -> str:
                               link_line(trap, "time_integrator"), link_line(trap, "dt_variable")[:160] + " ..."])))
     w("")
     w(f"  Link exit {S[ORDER_TRAP]['exit']}.")
-    w("- The notebook's own runs are not covered: with PyClaw's default variable dt the link REFUTES H7 "
+    w("- The notebook's own runs are not covered by the link (H7): with PyClaw's default variable dt the link REFUTES H7 "
       "(dt_variable) for both named setups, whatever efix is. `cfl_monitor` (and, with variable dt, "
-      "`per_step_monotone`) stay OPEN: PyClaw's Courant check does not bound dt/dx·max|u|.")
+      "`per_step_monotone`) stay OPEN: PyClaw's Courant check does not bound dt/dx·max|u|. The variable-step route, next, does reach them.")
     var, own = S[VARIABLE], S[f"{FIX}/setup_corrected.py"]
     vrun, orun = (x["conv"]["schemes"][0]["run"] for x in (var, own))
     w(f"- A variable-step run of literal Riemann data has a second route in the convergence report, [OS] Theorem 3 "
@@ -483,8 +503,11 @@ def render(res: dict) -> str:
     w("")
     L.extend(fence(vrun["summary"]))
     w("")
-    w(f"  For `setup_corrected.py` the route says {orun['route']['verdict']}: {'; '.join(orun['route']['reasons'])}.")
-    w("- BA-05 and BA-12 (the runs and their limits) stay UNKNOWN; so do the parts listed in step 6.")
+    w(f"  For `setup_corrected.py` the route says {orun['route']['verdict']}: {'; '.join(orun['route']['reasons'])}. "
+      f"With the caller's values given it says {res['notebook']['route']}, report exit {res['notebook']['exit']}: `uv run python -m "
+      f"physverify.spec.convergence {SPEC} --scheme {SCHEME} --run {NOTEBOOK} {' '.join(NOTEBOOK_ARGS)}` "
+      "(NOTEBOOK_RUNS_STATEMENT.md, which also has (1, 2) and (-1, 2)).")
+    w("- BA-05 and BA-12 (the runs and their limits) are decided only in part (step 6); the other parts listed in step 6 stay UNKNOWN.")
     w("")
 
     # ---- findings
