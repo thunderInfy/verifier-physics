@@ -181,6 +181,14 @@ FLUX_CLAIMS = [
      "holds", "false"),
 ]
 
+# The labels of the L1 bound for the notebook's runs (NOTEBOOK_RUNS_STATEMENT.md, Statement N).
+BOUND_LABELS = ("proved in Lean for the scheme with the jump on a cell face, for real numbers and accepted steps; argued: that "
+                "PyClaw's accepted steps satisfy the theorems' hypotheses and that the code computes the scheme, and the dx/2 part "
+                "of the bound, for a jump off a cell face; cited: that the explicit fan and shock are the entropy solutions; "
+                "floating-point numbers are not covered")
+BOUND_THEOREMS = ("`fan_rate`, `fan_rate_between`, `fan_limit` in FanRate.lean; `shock_rate`, `shock_rate_between`, "
+                  "`shock_limit`, and `jump_rate` for both cases at the end of a step, in ShockRate.lean")
+
 # Parts no row states or that are decided only in part, with the reason (FLUX_EQUALITY.md, "Not stated, and why", and claims.json's checker field).
 UNKNOWN = [
     ("BA-02", "part 2", "an argument about one-step updates (both conservative, one cell affected, a CFL bound "
@@ -192,8 +200,9 @@ UNKNOWN = [
      "Riemann study (step 5) ran the Roe/Murman flux on (-1, 2) and found it REFUTED_EMPIRICALLY (TESTED, its own "
      "runs at fixed dt/dx); that is related evidence, not this claim. With efix=False the flux is not Godunov's at a "
      "transonic rarefaction, so H9 is not met and the (-1, 2) run is not covered either way. For (2, 1) and (1, 2) the "
-     "run is the same as with the fix (argued), so the variable-step route covers convergence of those two families in "
-     "L1 on [-1, 1], under the same assumption for (1, 2) (see BA-12). \"Good approximations\" at N = 200 has no "
+     "run is the same as with the fix (argued), so the bound of BA-12 part 3 carries over, with its labels: the L1 error on "
+     "[-1, 1] is at most sqrt(2 T dx) + (3/2) dx on every grid, at every time up to the one the run reaches (T = 1/2), and "
+     "tends to 0 with dx. \"Good approximations\" at N = 200 has no "
      "measure and is not decided"),
     ("BA-08", "parts 1 and 3", "part 1 is the structure of the exact Riemann solution (a PDE fact); part 3 is "
      "convergence, as BA-05 part 3"),
@@ -205,19 +214,24 @@ UNKNOWN = [
      "in exact arithmetic, because the cell values stay between the two data, so the fix's branch is never taken "
      "(argued; the range bound is proved in Lean for the scheme with accepted steps; the runs also agree bit for bit "
      "on the grids we tested, `notebook_runs.py`). Part 2 has no measure: UNKNOWN. Part 3: with PyClaw's variable dt "
-     "the runs are NOT COVERED by H7, but the variable-step route covers the family for each of (2, 1), (1, 2) and "
-     "(-1, 2): convergence as dx -> 0 to the entropy solution, in L1 on [-1, 1], for t <= 1/2, no rate (Osher & "
-     "Sanders, Theorem 3, cited; the reduction argued; for the rarefactions the family is PyClaw's step control "
-     "without its lengthening of a step by up to 1e-14*t, an assumption). Whether a small glitch remains at N = 200 "
+     "the runs are NOT COVERED by H7, but for each of (2, 1), (1, 2) and (-1, 2) there is a direct bound with a rate "
+     "(NOTEBOOK_RUNS_STATEMENT.md, Statement N). On every grid, at every time up to the one the run reaches, the L1 error on "
+     "[-1, 1] against the entropy solution is at most |a - b| (sqrt(M T dx) + (3/2) dx), with M = max(|a|, |b|) = 2 and "
+     "T = 1/2; for (-1, 2) that is 3 (sqrt(dx) + (3/2) dx). So the runs converge as dx -> 0. The bound is "
+     + BOUND_LABELS + ". It uses no cited convergence theorem. Lean: " + BOUND_THEOREMS + ". A second way is the "
+     "variable-step route of the convergence report, through Osher & Sanders, Theorem 3 (cited; the reduction argued; for "
+     "the rarefactions the family is PyClaw's step control without its lengthening of a step by up to 1e-14*t, an "
+     "assumption); that route gives convergence with no rate. Whether a small glitch remains at N = 200 "
      "is not decided"),
 ]
 
 # The per-claim line of the claims decided only in part, in place of "UNKNOWN" for all their parts.
 IN_PART = {
-    "BA-05": "part 1, reading B (convergence for (2, 1) and (1, 2)): COVERED for the family as dx -> 0 (cited and argued, "
-             "not VERIFIED); part 1, reading A, and parts 2 and 3: UNKNOWN",
+    "BA-05": "part 1, reading B (convergence for (2, 1) and (1, 2)): COVERED, with the L1 bound of BA-12 part 3 (proved in "
+             "Lean for the scheme; the link to the code, and that these runs are the runs with the fix, argued; not VERIFIED); part 1, reading A, and parts 2 and 3: UNKNOWN",
     "BA-12": "part 1, reading A (identical runs): ARGUED for (2, 1) and (1, 2), no cited theorem; part 3, convergence: "
-             "COVERED for the family as dx -> 0 (cited and argued, not VERIFIED); part 2, and the glitch in part 3: UNKNOWN",
+             "COVERED, with the L1 bound |a - b| (sqrt(M T dx) + (3/2) dx) (proved in Lean for the scheme; the link to the "
+             "code argued; not VERIFIED); part 2, and the glitch in part 3: UNKNOWN",
 }
 
 
@@ -507,6 +521,8 @@ def render(res: dict) -> str:
       f"With the caller's values given it says {res['notebook']['route']}, report exit {res['notebook']['exit']}: `uv run python -m "
       f"physverify.spec.convergence {SPEC} --scheme {SCHEME} --run {NOTEBOOK} {' '.join(NOTEBOOK_ARGS)}` "
       "(NOTEBOOK_RUNS_STATEMENT.md, which also has (1, 2) and (-1, 2)).")
+    w("- That route gives no rate. The notebook's runs have a direct L1 bound as well, |a - b| (sqrt(M T dx) + (3/2) dx), "
+      "which the report does not use (step 6, BA-12). It is " + BOUND_LABELS + ".")
     w("- BA-05 and BA-12 (the runs and their limits) are decided only in part (step 6); the other parts listed in step 6 stay UNKNOWN.")
     w("")
 
