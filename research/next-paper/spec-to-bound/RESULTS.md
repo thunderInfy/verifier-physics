@@ -174,6 +174,23 @@ Four strings changed their answer, all four on purpose, and no other did:
 
 We knew these strings when we wrote the rule. They are development inputs, not a test on unseen ones.
 
+### Decimals and constant divisors: what we expected, and what came out
+
+Written before the code was changed. The formula parser is about to read decimals (`0.05`, `.5`, `2.`) exactly, and
+division by any formula without a state that it can evaluate (`/(2*2)`, `/2^2`, `/0.5`, `/(1-3)`). We looked at the 42
+strings recorded in `runs.json` (the 17 of the development set and the 25 others):
+
+- One string has a decimal, Lax-Friedrichs times 1.01 (broken twin). It occurs in 4 files. It also has `/(2*lam)`.
+- Every divisor in the 42 strings is a plain numeral, or contains `lam`, `delta` or a state. No string has a constant
+  divisor of the new kind.
+
+| string | files and rows | before | expected | found |
+|---|---|---|---|---|
+| `1.01*(uL^2 + uR^2)/4 - (uR - uL)/(2*lam)` | 4 | outside: decimal number | outside: name `lam` | (not run yet) |
+| the other 41 | 119 | see `runs.json` | the same | (not run yet) |
+
+So we expect no new certified bound. The change is for fluxes that others write.
+
 ### Other strings in the repo
 
 The repo has 25 more distinct strings outside `specs/` with PDE flux `u^2/2` or `u^2`. The old probe did not list them.
