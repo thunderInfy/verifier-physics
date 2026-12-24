@@ -242,3 +242,62 @@ allow for h⋆ < 0 with the fix and ask for a smaller step.
 - [48] Toro, *Riemann Solvers and Numerical Methods for Fluid Dynamics*, 3rd ed., Springer 2009, and [53] Harten, Hyman, "Self adjusting
   grid methods for one-dimensional hyperbolic conservation laws", J. Comput. Phys. 50 (1983) 235–269: the entropy fix; [48] also
   for CFL 1/2 in 2D.
+
+## 8. Added 2026-12-24: Murillo and García-Navarro (2010), "Weak solutions for partial differential equations with source terms: application to the shallow water equations", J. Comput. Phys. 229, 4327–4368, doi 10.1016/j.jcp.2010.02.016
+
+**What was read.** The published PDF, its whole text (all sections, appendices A–D, references). Every formula and quote below was
+also checked on the page image. This is [32] of section 7.
+
+**Result.** It states none of our four limits. Its step rule for a negative middle depth is not the 2016 paper's (214): it covers
+subcritical faces only and uses half a cell. For supercritical faces it says that no extra restriction is needed, which our
+calculation below contradicts. That does not touch our own statements.
+
+| Our statement | In the paper |
+|---|---|
+| 1. one step from wet data, exact limit 0.885433 | not stated; minimising (76) over wet data gives half of it (below) |
+| 2. no CFL limit protects every whole run | not stated, not contradicted |
+| 3. two Harten-Hyman fixes, whole-run limits 2/3 and about 0.88856 | not stated; the fix is the one of section 7, no CFL number |
+| 4. HLL with Einfeldt speeds, positive up to 1 | not treated |
+
+**The time-step passages.** U_i* and U**_{i+1} are the states left and right of the face between the two waves; without source terms
+both depths equal our h⋆.
+- Scalar equation, pp. 4331–4332: Δt ≤ Δx/|λ̃| (20) if the inner states are positive, otherwise half-cell limits (25)–(27), minimum (33).
+- p. 4338, both inner depths ≥ 0: Δt ≤ Δx/max_m|λ̃^m| (74), taken from LeVeque's book.
+- pp. 4338–4339, subcritical face, h**_{i+1} < 0: Δt** = ½(Δx/λ̃²) h_{i+1}/(h_{i+1} − h**_{i+1}) (76), so that the average over
+  the half cell next to the face stays positive (75). Mirror, h_i* < 0: Δt* = ½(Δx/λ̃¹) h_i/(h_i − h_i*) (77), printed without the
+  absolute value on λ̃¹ < 0. At a wet/dry face the step would be zero, so the fluxes are redistributed instead (78)–(82).
+- p. 4339, together: Δt ≤ min(Δt**, Δt*, Δt^λ̃) if λ̃¹λ̃² < 0, and Δt^λ̃, that is (74), otherwise (83). Reason given for the second
+  line: in supercritical conditions "the cell averaging in the Godunov method avoids negative values of h, as the source term does
+  not participate in the updating of the water depth". Repeated on p. 4341, and for 2D on pp. 4358–4359.
+- pp. 4341–4342: to avoid very small steps the source term is limited, (100)–(103), at subcritical wet/wet faces. Cases where both
+  inner depths are negative "are omitted". Without source terms a negative h⋆ is always that case, so only (76)–(77) remain.
+- 2D, pp. 4356–4358: the same with (144)–(147), (152); CFL 1/2 on rectangles, near 1 on unstructured triangles "according to
+  computational experience". The dam-break tests use CFL = 1 (pp. 4342, 4346), the 2D test 1.0 (p. 4360).
+- p. 4327: positive intermediate states "are the only way to control the global stability of the method". As in section 7 this is not
+  used literally: (76)–(77) allow a negative middle depth.
+
+**Our calculations** (`roe_murillo2010_check.py`; g = 1, flat bottom, no entropy fix).
+- *(76) against (214).* With h⋆ = h_R − α₂, (76) reads Δt ≤ ½h_RΔx/(λ̃²α₂), while (214) has δ(hu) = λ̃¹α₁ + λ̃²α₂ in the
+  denominator and no ½. When λ̃¹ < 0 and h⋆ < 0, α₁ = h⋆ − h_L < 0, so λ̃²α₂ < δ(hu); the two agree, up to the ½, as λ̃¹ → 0.
+- *Least CFL number of (76).* By that inequality and the lower bound of section 7, (76) always allows more than ½ · 0.885433 in our
+  λS, and it comes arbitrarily close to 0.442717 at the edge data of section 7. There the paper would first apply its entropy fix.
+- *Supercritical faces.* Depths 961/2401, 1, 1, 1 with velocities 31049/49000, 191/49, 51/49, 51/49: every cell and every face is
+  supercritical to the right, every pair is wet, and no cell speed changes sign. (83) then leaves only (74), which allows
+  Δt/Δx = 3920000/13601519, and the second depth becomes about −0.0503 (exact fractions). Our λS is about 1.41 here, above our
+  limit. So (74) is not enough at supercritical faces, and (214) of 2016 is the kind of restriction that is missing.
+- *The row of section 7* (velocities −1, 5/2, −1): (76) applies, gives Δt/Δx = 8/49, and the middle depth is 4/7.
+- *Two faces.* If both half-cell averages are nonnegative, so is the cell. But (83) lets a face with h⋆ ≥ 0 use the full-cell step,
+  and we saw no argument for that mix. A random search over wet data with both faces subcritical found no negative depth under
+  (83). That is a numerical search, not a proof.
+
+**On sufficiency.** The paper presents (83) as the "stability region". The argument is the average over the half cell at one face. We
+saw no theorem and no proof for a cell with two faces.
+
+**On statement 3.** The fix ((84)–(88), pp. 4339–4340, cited to Toro's book) splits the wave as in section 7, so it is neither of our
+variants and our numbers do not carry over to it.
+
+**Works it cites on time steps or positive depth, not looked at by us** (its numbers): [4] Brufau, Vázquez-Cendón, García-Navarro, Int. J.
+Numer. Meth. Fluids 39 (2002) 247–275 (wetting and drying); [9] LeVeque 2002, p. 311; [11] Murillo, Burguete, Brufau, García-Navarro, "The
+influence of source terms on stability, accuracy and conservation in two-dimensional shallow flow simulation using triangular finite
+volumes", same journal 54 (2007) 543–590; [18] Toro 1997, p. 526; [19] Toro, *Shock-Capturing Methods for Free-Surface Shallow Flows*,
+Wiley 2001, p. 109. [12] and [13] are the 2008 and 2009 papers of section 6; [12] is again given as "56 (2008) 661–686".
