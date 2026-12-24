@@ -257,8 +257,9 @@ not look for them.
 ## 6. What this does not give: the run may still not reach its final time
 
 Positive depths do not stop the time steps from shrinking. With dt = C dx/S, the total time is finite if S grows fast
-enough. That is what hh2 does in `ROE_EFIX.md` (equal depths, velocities −V, V with √h < V < 2√h: total time ≤ 3/d₀). The
-theorem holds there at every step, and the run still never passes a finite time.
+enough. That is what hh2 does in `ROE_EFIX.md` (equal depths, velocities −V, V with √h < V: total time < 2/d₀, d₀ = V − √h).
+The theorem holds there at every step, and the run still never passes a finite time. Both are in Lean:
+[hh2-run-lean](../next-paper/hh2-run-lean/RESULTS.md).
 
 For hh1 we leave the question open. What is known:
 - If S stays bounded, time does not stop. So a stop needs speeds that grow without bound.

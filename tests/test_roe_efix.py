@@ -107,6 +107,7 @@ def test_identities_for_equal_depths():
                 assert h1 == c * c * (1 - lam * V) > 0
                 assert V1 == V + lam * (V * V - c * c) / (2 * (1 - lam * V))
                 assert V1 - c >= (1 + C / 2) * (V - c)
+                assert lam <= 2 * (1 / (V - c) - 1 / (V1 - c))  # with c in place of the new c, which is smaller
 
 
 def test_equal_depths_collapse_at_every_limit(efix):

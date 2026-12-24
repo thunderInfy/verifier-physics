@@ -10,7 +10,7 @@ what happens with a fix, first in Clawpack's Fortran solver, then for the two fi
 - *Harten and Hyman's first fix* saved every run we tried, at every CFL limit, 1/2 included.
 - *Harten and Hyman's second fix* saves this start but not others: of 1000 random wet pairs at 1/2, 36 collapse by time
   40. No depth becomes negative there; the time steps shrink to nothing, so the run never reaches its final time. All 36
-  still collapse at 1/50. For some starts a hand proof shows that no CFL limit helps.
+  still collapse at 1/50. For equal depths moving apart faster than √h, no CFL limit helps: proved in Lean (section 2).
 - That neither fix empties a cell at 1/2 was an observation here. It is now proved: [ROE_EFIX_BOUND.md](ROE_EFIX_BOUND.md).
 
 ## 1. The Fortran solver
@@ -95,19 +95,26 @@ step at all five limits; the script prints each start, step, time and depth. One
 (0.8192, 1.9731) rounded, collapses near time 2.94 at 1/2 and 3.15 at 1/50. hh1 also had no failure on 100000 harder
 pairs (depth ratio down to 1e-6, uR − uL from half the wet limit up to it) to time 3 at 1/2 and 1/10.
 
-**Why hh2 fails (by hand, exact arithmetic).** Take equal depths h and velocities −V, V with c = √h < V < 2c, a wet
-pair. The start stays of this form. With λ = C/(V + c) and 0 < C < 1, one step of either fix gives h⁺ = h(1 − λV) > 0.
+**Why hh2 fails from equal depths (exact arithmetic).** Take equal depths h and velocities −V, V with c = √h < V; for
+V < 2c this is a wet pair. The start stays of this form. With λ = C/(V + c) and 0 < C ≤ 1, one step of either fix gives
+h⁺ = h(1 − λV) > 0.
 - hh1: V⁺ = V. The speed is constant, the depth stays positive and drains by a bounded factor per step.
 - hh2: V⁺ = V + λ(V² − c²)/(2(1 − λV)). So V⁺ − c⁺ ≥ (1 + C/2)(V − c): V grows geometrically, the steps λ ≤ C/V have a
-  finite sum, and the run never passes a finite time. C may also change from step to step: with d = V − c and x = λd,
-  c⁺ ≤ c gives d⁺ ≥ d(1 + x/2), and x < 1 because d < V + c, so λ ≤ 3(1/d − 1/d⁺). Summed over the steps, the total time
-  is at most 3/d₀, with d₀ the value of d at the start. This holds at every C, fixed or varying, so no CFL limit helps.
+  finite sum, and the run never passes a finite time. C may also change from step to step. Let d = V − c. From c⁺ ≤ c,
+  V² − c² ≥ d² and V ≥ d/2, d⁺ ≥ d + λd²/(2(1 − λd/2)) = d/(1 − λd/2), so λ ≤ 2(1/d − 1/d⁺). Summed over the steps, the
+  total time is less than 2/d₀, with d₀ the value of d at the start. This holds at every C ≤ 1, fixed or varying, so no
+  CFL limit helps. We do not claim that 2 is the best constant.
 
-The failing random pairs end near this pattern. In the run of `ROE_RUN.md` only one cell empties, and hh2 stops that.
+Both items are proved in Lean for every g > 0, and there the same run keeps every depth positive:
+[hh2-run-lean](../next-paper/hh2-run-lean/RESULTS.md). (The geometric growth is by hand only.) The theorem is about equal
+depths with opposite velocities and nothing else. It does not explain the random pairs that collapse: that they end near
+this pattern is a measurement. In the run of `ROE_RUN.md` only one cell empties, and hh2 stops that.
 
 ## What stands on what
 
-- *Exact, by hand, not in Lean:* the formula and sign condition for h*, and the paragraph on equal depths.
+- *Exact, by hand, not in Lean:* the formula and sign condition for h*, and that V − c grows geometrically with hh2.
+- *Proved in Lean* ([hh2-run-lean](../next-paper/hh2-run-lean/RESULTS.md)): from equal depths with velocities −V, V and
+  √(gh) < V, the total time with hh2 is less than 2/d₀ at every C ≤ 1; with hh1 a constant step works for ever.
 - *Measured:* the Fortran runs (one compiler, one machine), the tables, the 50-digit repeats.
 - *Proved since, by hand, in `ROE_EFIX_BOUND.md`* (it was a conjecture here): hh1 keeps every depth positive at C ≤ 1/2. The
   proof covers any number of cells and any positive data, up to C = 2/3, and hh2 up to C = 0.88856. It does not say that
