@@ -169,8 +169,9 @@ At nu = L + 1/100, so e = 1/100, the script gives (EXACT CHECK; rounded for prin
 
 ## How large is the violation?
 
-**It is tiny when measured by lam.** For L < lam <= 1, for the whole class and with the fix on or off, a new cell leaves
-the range of its three old cells by at most
+**Measured by lam it is small: at lam = 9/10 at most 1/2880 of max|u| (0.035%) with minmod, and at most 1/80 (1.25%) with
+the P = 2 limiters.** For L < lam <= 1, for the whole class and with the fix on or off, a new cell leaves the range of its
+three old cells by at most
 
     (lam - L)^2 / (2 nu) = max|u| (lam - L)^2 / (2 lam).        PROVED BY HAND
 
@@ -187,18 +188,23 @@ For limiters with phi(r) = P r near 0 the bound is attained at small lam - L, by
 and B = 1/nu - 1 + e (EXACT CHECK at lam = L + 1/40). In Lean this is proved only for minmod at nu = lam = 9/10
 (`excess_attained`).
 
-**At 0.9 with minmod, PyClaw's defaults.** PyClaw classic takes minmod, order 2 and `cfl_desired` = 0.9 unless told
-otherwise, which is above 7/8. The size of the effect in one step, as a fraction of max|u|, fix off:
+**At 0.9 with the P = 2 limiters.** At lam = 9/10 the bound is (9/10 - 3/4)^2/(2 * 9/10) = 1/80 of max|u| (upper bound: Lean,
+`excess` and `excess_fix`). MC and both superbees reach it (EXACT CHECK, not a Lean theorem): on the periodic data
+1, 1, 5/6, 5/18, 5/18, 5/18 at nu = 9/10 the third cell ends at 1 + 1/80, with the fix off and on. Van Leer gives 1 + 3/1040
+on the same data (EXACT CHECK). The largest value for van Leer is not known; the upper bound 1/80 holds for it too.
 
-| what is held at 0.9 | range excess | rise of TV |
+**At 0.9 with minmod, PyClaw's defaults.** PyClaw classic takes minmod, order 2 and `cfl_desired` = 0.9 unless told
+otherwise, which is above 7/8. The size of the effect in one step with minmod, as a fraction of max|u|, fix off:
+
+| minmod: what is held at 0.9 | range excess | rise of TV |
 |---|---|---|
 | lam = nu max\|u\| | 1/2880 = 0.035% (PROVED, attained; both also in Lean) | 1/1440 = 0.069%, largest found (SEARCHED) |
 | wave Courant number, which PyClaw controls | 0.95%, largest found, data of one sign (SEARCHED) | 1.9%, largest found (SEARCHED) |
 
-So with speeds measured by lam the overshoot is tiny. With the wave Courant number it is larger, about one percent, on data
-with a one-cell peak (0.813, 1.352, 0.816, 0.280, 0.14, 0.14), where max|u| is well above every |s_j|. For data of both
-signs the range excess at a given wave Courant number can be far larger; see the 5/2 example in the next section. Each
-search is 12 hill climbs of 2500 moves on 5 to 8 cells, two of them started near the best data known; a longer search
+So for minmod, with speeds measured by lam, the overshoot is at most 0.035% of max|u|. With the wave Courant number it is
+larger, about one percent, on data with a one-cell peak (0.813, 1.352, 0.816, 0.280, 0.14, 0.14), where max|u| is well above
+every |s_j|. For data of both signs the range excess at a given wave Courant number can be far larger; see the 5/2 example
+in the next section. Each search is 12 hill climbs of 2500 moves on 5 to 8 cells, two of them started near the best data known; a longer search
 could find more. PyClaw controls the wave Courant number and not lam, and does not claim either property at 0.9, so this
 is not a bug report.
 

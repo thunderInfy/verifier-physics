@@ -243,6 +243,29 @@ def excess_bound(samples=600, seed=4) -> None:
             assert excess(u, step(u, nu, phi, False)) == (nu - L) ** 2 / (2 * nu), name
 
 
+def excess_at_nine_tenths() -> dict:
+    """nu = lam = 9/10, one data set for the P = 2 limiters: how far the third cell ends above 1, its old maximum. The
+    fix off and on give the same; for the limiters PyClaw has, the vendored step is compared as well."""
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from physverify.solvers.order2 import exact_step
+    nu, out = Fr(9, 10), {}
+    u = [Fr(1), Fr(1), Fr(5, 6), Fr(5, 18), Fr(5, 18), Fr(5, 18)]
+    assert u == family(nu, Fr(1, 6), B=1 / nu - 1 + Fr(1, 6))       # the data of `excess_bound`, e = (nu - 3/4)/nu
+    for name, (number, P, phi) in LIMITERS.items():
+        if P != 2:
+            continue
+        for efix in (False, True):
+            v = step(u, nu, phi, efix)
+            if number is not None:
+                assert exact_step(u[-3:] + u + u[:3], nu, number, efix)[3:-3] == v, (name, efix)
+            assert excess(u, v) == v[2] - 1 == out.setdefault(name, v[2] - 1), (name, efix)
+    bound = (nu - limit(2)) ** 2 / (2 * nu)
+    assert bound == Fr(1, 80)
+    assert out == {name: Fr(3, 1040) if name == "van Leer" else bound for name in out} and len(out) == 4
+    return out
+
+
 def wave_courant() -> dict:
     """Step 5's data at wave Courant number 3/4, efix off: max(C_j + D_j), and TV before and after."""
     u = [Fr(x, 1000) for x in (0, 305, 195, -1695, 695, 705, 795, 705, 300)]
@@ -349,6 +372,8 @@ def main() -> None:
         print(f"control lam = 1: {name}: range broken in {r}, TV in {t} of 300")
     excess_bound()
     print("range excess <= (lam - L)^2/(2 nu) for L < lam <= 1, attained by all but van Leer")
+    for name, x in excess_at_nine_tenths().items():
+        print(f"lam = 9/10, data 1, 1, 5/6, 5/18, 5/18, 5/18: {name}: third cell 1 + {x}, efix off and on")
     for name, (m, before, after) in wave_courant().items():
         print(f"wave Courant 3/4: {name}: max(C + D) = {m}, TV {float(before)} -> {float(after)}")
     print("wave Courant 3/4, Python superbee: %d data sets, %d TV rises, %d with max(C + D) > 1" % wave_courant_search())

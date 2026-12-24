@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 from fractions import Fraction as Fr
 from pathlib import Path
 
@@ -49,6 +50,44 @@ def test_excess_bound_and_named_data():
     u = X.family(nu, Fr(1, 36), B=Fr(1, 9) + Fr(1, 36))
     v = X.step(u, nu, phi, False)
     assert X.excess(u, v) == Fr(1, 2880) and X.tv(v) - X.tv(u) == Fr(1, 1440)
+
+
+def test_excess_at_nine_tenths():
+    """1/80 of max|u| is reached by MC and both superbees at nu = 9/10; van Leer gives 3/1040 on the same data."""
+    assert Fr(1, 80) == (Fr(9, 10) - Fr(3, 4)) ** 2 / (2 * Fr(9, 10))
+    assert X.excess_at_nine_tenths() == {"MC": Fr(1, 80), "PyClaw's Python superbee": Fr(1, 80),
+                                         "textbook superbee": Fr(1, 80), "van Leer": Fr(3, 1040)}
+
+
+def lean_theorems(text):
+    """The whole names after `theorem` in Lean source, without line comments and (nested) block comments."""
+    code, depth, i = [], 0, 0
+    while i < len(text):
+        if text.startswith("/-", i):
+            depth, i = depth + 1, i + 2
+        elif depth and text.startswith("-/", i):
+            depth, i = depth - 1, i + 2
+        elif not depth and text.startswith("--", i):
+            i = text.find("\n", i) if "\n" in text[i:] else len(text)
+        else:
+            code.append(" " if depth else text[i])
+            i += 1
+    return set(re.findall(r"\btheorem\s+([^\s:({\[]+)", "".join(code)))
+
+
+def test_cited_lean_theorems_exist():
+    """Every bare name in backticks in EXACT_LIMIT.md is a theorem of exact-limit-lean, except PyClaw's `cfl_desired`.
+    This compares names only; it does not run Lean."""
+    sample = "/- theorem a /- b -/ theorem c -/ -- theorem d\ntheorem excess_fix {n} : x\nlemma e : y"
+    assert lean_theorems(sample) == {"excess_fix"}
+    here = ROOT / "research" / "milestone-order2"
+    declared = set().union(*(lean_theorems(f.read_text(encoding="utf-8"))
+                             for f in (here / "exact-limit-lean").glob("*.lean")))
+    note = (here / "EXACT_LIMIT.md").read_text(encoding="utf-8")
+    names = set(re.findall(r"`([^\W\d][\w'.]*)`", note))
+    cited = {n for n in names if not n.endswith((".md", ".py", ".lean", ".json"))} - {"cfl_desired"}
+    assert {"excess", "excess_fix", "excess_attained", "not_above", "changed_speed"} <= cited
+    assert cited <= declared, cited - declared
 
 
 def test_wave_courant_examples_are_first_order():
