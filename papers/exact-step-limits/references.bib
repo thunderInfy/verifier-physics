@@ -229,20 +229,27 @@
 }
 
 @misc{formalpapers,
-  title        = {formal-papers},
-  howpublished = {Lean 4 library, \url{https://github.com/google-deepmind/formal-papers}},
-  note         = {File \path{PaperLib/NumericalAnalysis/FiniteVolume/ScalarRiemannEntropy.lean}, version of 5 December 2026, read 23 December 2026}
+  author = {{The Formal Papers Authors}},
+  title  = {{F}ormal {P}apers: {A} {S}hared {L}ean 4 {L}ibrary and {F}ormalized {P}aper {C}orpus},
+  year   = {2026},
+  url    = {https://github.com/google-deepmind/formal-papers},
+  note   = {File \path{PaperLib/NumericalAnalysis/FiniteVolume/ScalarRiemannEntropy.lean}, revision \texttt{91adefe64612} of 5 December 2026, read 23 December 2026}
 }
 
 @misc{tauceti,
-  title        = {{TauCeti}},
-  howpublished = {Lean 4 library, \url{https://github.com/TauCetiProject/TauCeti}},
-  note         = {Directory \path{TauCeti/NumericalAnalysis/ConservationLaws}, read 23 December 2026}
+  author = {{The Tau Ceti contributors}},
+  title  = {{Tau Ceti}},
+  year   = {2026},
+  url    = {https://github.com/TauCetiProject/TauCeti},
+  note   = {Lean 4 library. Directory \path{TauCeti/NumericalAnalysis/ConservationLaws}, read 23 December 2026}
 }
 
 @misc{clawpack,
-  title = {{Clawpack} and {PyClaw}},
-  note  = {Software, version 5.15.0}
+  author = {{Clawpack Development Team}},
+  title  = {{Clawpack} software},
+  year   = {2026},
+  url    = {https://www.clawpack.org},
+  note   = {Version 5.15.0, which includes {PyClaw}}
 }
 
 @article{einfeldt1991,
@@ -250,94 +257,143 @@
   title   = {On {G}odunov-type methods near low densities},
   journal = {Journal of Computational Physics},
   volume  = {92},
+  number  = {2},
   pages   = {273--295},
-  year    = {1991}
+  year    = {1991},
+  doi     = {10.1016/0021-9991(91)90211-3}
 }
 
 @book{bouchut2004,
-  author    = {Bouchut, F.},
-  title     = {Nonlinear Stability of Finite Volume Methods for Hyperbolic Conservation Laws},
+  author    = {Bouchut, Fran{\c{c}}ois},
+  title     = {Nonlinear Stability of Finite Volume Methods for Hyperbolic Conservation Laws and Well-Balanced Schemes for Sources},
+  series    = {Frontiers in Mathematics},
   publisher = {Birkh{\"a}user},
-  year      = {2004}
+  address   = {Basel},
+  year      = {2004},
+  isbn      = {9783764366650},
+  doi       = {10.1007/b93802}
 }
 
 @article{gallice2003,
-  author  = {Gallice},
+  author  = {Gallice, G{\'e}rard},
   title   = {Positive and entropy stable {G}odunov-type schemes for gas dynamics and {MHD} equations in {L}agrangian or {E}ulerian coordinates},
   journal = {Numerische Mathematik},
   volume  = {94},
+  number  = {4},
   pages   = {673--713},
-  year    = {2003}
+  year    = {2003},
+  doi     = {10.1007/s00211-002-0430-0}
 }
 
-@misc{pelanti2011,
-  author       = {Pelanti and Bouchut and Mangeney},
-  howpublished = {Journal of Computational Physics, 230:515--550},
-  year         = {2011},
-  note         = {Preprint: \url{https://www.ipgp.fr/~mangeney/Pelantietal2010.pdf}}
+@article{pelanti2011,
+  author  = {Pelanti, Marica and Bouchut, Fran{\c{c}}ois and Mangeney, Anne},
+  title   = {A {R}iemann solver for single-phase and two-phase shallow flow models based on relaxation. {R}elations with {R}oe and {VFRoe} solvers},
+  journal = {Journal of Computational Physics},
+  volume  = {230},
+  number  = {3},
+  pages   = {515--550},
+  year    = {2011},
+  doi     = {10.1016/j.jcp.2010.10.001},
+  note    = {Preprint: \url{https://www.ipgp.fr/~mangeney/Pelantietal2010.pdf}}
 }
 
 @misc{pelantireview,
-  author       = {Pelanti and Quartapelle and Vigevano},
-  howpublished = {Review of entropy fixes for {R}oe's scheme},
-  note         = {\url{https://perso.ensta.fr/~pelanti/ef_PQV.pdf}}
+  author = {Pelanti, M. and Quartapelle, L. and Vigevano, L.},
+  title  = {A review of entropy fixes as applied to {R}oe's linearization},
+  url    = {https://perso.ensta.fr/~pelanti/ef_PQV.pdf}
 }
 
-@misc{murillo2008,
-  author       = {Murillo and others},
-  howpublished = {International Journal for Numerical Methods in Fluids, 56:661--686},
-  year         = {2008},
-  note         = {Not read}
+@article{murillo2008,
+  author  = {Murillo, J. and Garc{\'i}a-Navarro, P. and Burguete, J.},
+  title   = {Analysis of a second-order upwind method for the simulation of solute transport in {2D} shallow water flow},
+  journal = {International Journal for Numerical Methods in Fluids},
+  volume  = {56},
+  number  = {6},
+  pages   = {661--686},
+  year    = {2008},
+  doi     = {10.1002/fld.1546},
+  note    = {Not read}
 }
 
-@misc{murillo2009,
-  author       = {Murillo and others},
-  howpublished = {Journal of Computational Physics, 228:5539},
-  year         = {2009},
-  note         = {Not read}
+@article{murillo2009,
+  author  = {Murillo, J. and Garc{\'i}a-Navarro, P. and Burguete, J.},
+  title   = {Conservative numerical simulation of multi-component transport in two-dimensional unsteady shallow water flow},
+  journal = {Journal of Computational Physics},
+  volume  = {228},
+  number  = {15},
+  pages   = {5539--5573},
+  year    = {2009},
+  doi     = {10.1016/j.jcp.2009.04.039},
+  note    = {Not read}
 }
 
-@misc{jiang2009,
-  author       = {Jiang, N.},
-  howpublished = {Methods and Applications of Analysis, 16:403--422},
-  year         = {2009},
-  note         = {Not read}
+@article{jiang2009,
+  author  = {Jiang, Nan},
+  title   = {On the convergence of fully-discrete high-resolution schemes with van {L}eer's flux limiter for conservation laws},
+  journal = {Methods and Applications of Analysis},
+  volume  = {16},
+  number  = {3},
+  pages   = {403--422},
+  year    = {2009},
+  doi     = {10.4310/maa.2009.v16.n3.a8},
+  note    = {Not read}
 }
 
 @article{tongyanchen2023,
-  author  = {Tong and Yan and Chen},
+  author  = {Tong, Wei and Yan, Ruifang and Chen, Guoxian},
   title   = {On a class of robust bound-preserving {MUSCL}-{H}ancock schemes},
   journal = {Journal of Computational Physics},
   volume  = {474},
   pages   = {111805},
   year    = {2023},
+  doi     = {10.1016/j.jcp.2022.111805},
   note    = {Preview read only}
 }
 
 @article{sabac1997,
-  author  = {{\c{S}}abac, F.},
+  author  = {{\c{S}}abac, Florin},
   title   = {The optimal convergence rate of monotone finite difference methods for hyperbolic conservation laws},
   journal = {SIAM Journal on Numerical Analysis},
   volume  = {34},
+  number  = {6},
   pages   = {2306--2318},
-  year    = {1997}
+  year    = {1997},
+  doi     = {10.1137/S003614299529347X}
 }
 
-@misc{boldo2014,
-  author       = {Boldo and others},
-  howpublished = {arXiv:1112.1795 and arXiv:1212.6641},
-  year         = {2014},
-  note         = {Two reports on the verified wave equation program, 2013 and 2014}
+@article{boldo2014,
+  author  = {Boldo, Sylvie and Cl{\'e}ment, Fran{\c{c}}ois and Filli{\^a}tre, Jean-Christophe and Mayero, Micaela and Melquiond, Guillaume and Weis, Pierre},
+  title   = {Trusting computations: A mechanized proof from partial differential equations to actual program},
+  journal = {Computers \& Mathematics with Applications},
+  volume  = {68},
+  number  = {3},
+  pages   = {325--352},
+  year    = {2014},
+  doi     = {10.1016/j.camwa.2014.06.004},
+  note    = {Preprint: arXiv:1212.6641. Earlier paper by the same authors: Wave Equation Numerical Resolution: A Comprehensive Mechanized Proof of a {C} Program, Journal of Automated Reasoning, 50(4):423--456, 2013, \url{https://doi.org/10.1007/s10817-012-9255-4}, preprint arXiv:1112.1795}
 }
 
-@misc{tekriwal2023,
-  author       = {Tekriwal and others},
-  howpublished = {Paper on the {J}acobi iteration, Conference on Intelligent Computer Mathematics (CICM)},
-  year         = {2023}
+@inproceedings{tekriwal2023,
+  author    = {Tekriwal, Mohit and Appel, Andrew W. and Kellison, Ariel E. and Bindel, David and Jeannin, Jean-Baptiste},
+  title     = {Verified Correctness, Accuracy, and Convergence of a Stationary Iterative Linear Solver: {J}acobi Method},
+  booktitle = {Intelligent Computer Mathematics (CICM 2023)},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {14101},
+  pages     = {206--221},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2023},
+  doi       = {10.1007/978-3-031-42753-4_14}
 }
 
-@misc{immler2018,
-  author       = {Immler},
-  howpublished = {Journal of Automated Reasoning, PMC6044317},
-  year         = {2018}
+@article{immler2018,
+  author  = {Immler, Fabian},
+  title   = {A Verified {ODE} Solver and the {L}orenz Attractor},
+  journal = {Journal of Automated Reasoning},
+  volume  = {61},
+  number  = {1--4},
+  pages   = {73--111},
+  year    = {2018},
+  doi     = {10.1007/s10817-017-9448-y},
+  note    = {PMC6044317}
 }
