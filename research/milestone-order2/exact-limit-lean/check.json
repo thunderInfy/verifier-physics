@@ -1,0 +1,209 @@
+{
+ "sources": {
+  "lean/PhysVerify/Harten.lean": "ecb9f27c2aeb1d0ae24f52c1d7de6c13ee2f1d72d0b537dd91e71712ec49ab4a",
+  "lean/PhysVerify/BurgersOrder2.lean": "170291398f224a2cfabb68ba91cb65b9125d03b1b4f5ff7b3700741e744c07df",
+  "research/milestone-order2/exact-limit-lean/PyClawStep.lean": "25bf66abad9f6daf01040e1342d6c212330fe4282f5422f5aaf51256ad94d69c",
+  "research/milestone-order2/exact-limit-lean/Enough.lean": "f5f4796ea864c1b90b42033ff6a3151927b687dc6c36ce88c48b73ebc77b1cf0",
+  "research/milestone-order2/exact-limit-lean/NotAbove.lean": "297a0c0557ea6677b80f8d9b2453e6237c8dec459c9ab6f7de2f0233da400b4a",
+  "research/milestone-order2/exact-limit-lean/Excess.lean": "9cf3d932fed482c9743aa10c7ab2c7b175d05b900dd616f899a0448bbd36a406",
+  "research/milestone-order2/exact-limit-lean/Changed.lean": "6296b012df036d806040bb143a4a68c2d1b5a99cc711f537855cf82ffba018c4",
+  "physverify/solvers/vendor/clawpack/riemann/burgers_1D_py.py": "ca41bc4e29bfd911733e3ea85c6458e3e9411f2b2041b94f1f08c89d95cd2d42",
+  "physverify/solvers/vendor/clawpack/pyclaw/limiters/tvd.py": "58d51bc57363921884265d071a75683bda0a9c32e44dc14a41fd15cd7409cb87",
+  "physverify/solvers/vendor/clawpack/pyclaw/classic/solver.py": "a1e890b919f300726d2556aeef5724b0bbc7c063b48bb5744104c8e74d3bf0e2"
+ },
+ "check_py_sha256": "398a80c238432e9dc9c3f33d48accd644cf67a896ec42da2c5347d19fa5be0bf",
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "command": "lean -j2 [-DwarningAsError=true, own modules] --root=DIR SOURCE -o OLEAN",
+ "runs": {
+  "PhysVerify/Harten": {
+   "exit": 0,
+   "wall_s": 41.19,
+   "peak_kb": 2132360
+  },
+  "PhysVerify/BurgersOrder2": {
+   "exit": 0,
+   "wall_s": 43.18,
+   "peak_kb": 2202504
+  },
+  "PyClawStep": {
+   "exit": 0,
+   "wall_s": 4.31,
+   "peak_kb": 2133380
+  },
+  "Enough": {
+   "exit": 0,
+   "wall_s": 27.96,
+   "peak_kb": 2215928
+  },
+  "NotAbove": {
+   "exit": 0,
+   "wall_s": 31.17,
+   "peak_kb": 2233916
+  },
+  "Excess": {
+   "exit": 0,
+   "wall_s": 9.7,
+   "peak_kb": 2151068
+  },
+  "Changed": {
+   "exit": 0,
+   "wall_s": 3.95,
+   "peak_kb": 2122012
+  }
+ },
+ "wall_s": 161.5,
+ "peak_kb": 2233916,
+ "axioms": {
+  "pyclawStep_false": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "pyclawStep_true": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "enough": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "enough_fix": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "NamedLimiter.inClass": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "not_above": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "pyclaw_range_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "pyclaw_tv_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "superbee_range_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "superbee_tv_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "superbee_fix_range_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "superbee_fix_tv_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "excess": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "excess_fix": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "excess_attained": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed_ninth": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed_slope": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed_speed": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "comparison": {
+  "sets": 50,
+  "cells": 263,
+  "sets_with_u_j_negative_and_next_positive": 35,
+  "sets_with_equal_neighbours": 16,
+  "sets_with_a_speed_0_and_a_jump": 13,
+  "nu": [
+   "3/4",
+   "9/10",
+   "7/4"
+  ],
+  "limiters": [
+   "minmod",
+   "superbeePy",
+   "vanLeer",
+   "mc"
+  ],
+  "efix": [
+   false,
+   true
+  ],
+  "cells_compared": 6312,
+  "cells_different": 0,
+  "cells_where_the_choice_matters": {
+   "efix off or on": 1176,
+   "limiter 1 or 2": 324,
+   "limiter 1 or 3": 558,
+   "limiter 1 or 4": 558,
+   "limiter 2 or 3": 564,
+   "limiter 2 or 4": 474,
+   "limiter 3 or 4": 558
+  },
+  "steps_sha256": "e6a9945a71daa72d25763ffe4f4ec75ab1d25fb38a918e3438cf6a3b8f3199f8"
+ },
+ "changed_statements": {
+  "1 - P/9 for 1 - P/8": {
+   "module": "Enough",
+   "exit": 1,
+   "errors_in": [
+    "coeffs_same",
+    "extraStep_inRange"
+   ]
+  },
+  "phi r <= P r dropped": {
+   "module": "Enough",
+   "exit": 1,
+   "errors_in": [
+    "slope_bounds"
+   ]
+  },
+  "nu |s_j| for nu |u j| in (R)": {
+   "module": "Enough",
+   "exit": 1,
+   "errors_in": [
+    "extraStep_inRange",
+    "enough",
+    "enough_fix"
+   ]
+  }
+ }
+}
