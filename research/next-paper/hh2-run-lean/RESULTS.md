@@ -185,17 +185,17 @@ theorem hh2_stalls_at_every_cfl (g h V : ℝ) (hg : 0 < g) (hh : 0 < h) (hV : �
 
 The proof: one step gives two cells of this form again (`mirror_step`), with depth h(1 − lam·V) and velocity
 V + lam(V² − g·h)/(2(1 − lam·V)), and 2/d falls by at least lam. For the file, `hh2_file_stalls` says the same about
-`rowRun` and also concludes `DefinedRow` at every step. On these rows no wave has l = 0, so no convention about 0/0 enters.
+`rowRun` and also concludes `DefinedRow` at every step. On these rows no wave has l = 0, so no rule for 0/0 enters.
 
-With hh1 the velocities do not change. `hh1_same_start` proves that from these starts one constant step, at a CFL number of
-at most 1 at the start, keeps the CFL number at most 1 and every depth positive for ever. So the time has no bound.
+With hh1 the velocities do not change. `hh1_same_start` proves that from these starts one constant step, at a CFL number
+of at most 1 at the start, keeps the CFL number at most 1 and every depth positive for ever. So the time has no bound.
 
 These theorems are about equal depths with opposite velocities only. They do not explain the random pairs that collapse in
 [ROE_EFIX.md](../../milestone-sw/ROE_EFIX.md); those are measured. We do not claim that the constant 2 is the best one.
 
 ## Axioms, modules and proof
 
-For all eighteen theorems that `check.py` prints, Lean prints only `propext`, `Classical.choice` and `Quot.sound` as axioms.
+For all eighteen theorems in `check.py`, Lean prints only `propext`, `Classical.choice` and `Quot.sound` as axioms.
 There is no `sorry` and no `native_decide`, and we add no axiom.
 
 | module | content |
