@@ -219,7 +219,7 @@ The second minmod row is at Courant 9/10 exactly, PyClaw's `cfl_desired`. So one
 can raise TV.
 
 So the true TVD threshold (as opposed to the threshold for the coefficient bounds) is in [7/8, 22/25] for minmod
-and [3/4, 19/25] for MC. Its exact value is open.
+and [3/4, 19/25] for MC. Its exact value is the lower end, 7/8 and 3/4: see `EXACT_LIMIT.md`.
 
 ### Why it is stricter than Sweby's region
 
