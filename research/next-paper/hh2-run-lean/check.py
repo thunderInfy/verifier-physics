@@ -33,16 +33,19 @@ RECORD = HERE / "check.json"
 PROBLEM = HERE / "problem.json"
 OWN = ("Hh2Problem", "Hh2Flux", "Kappa", "SchemeRun", "HalfJump", "CertClosing", "CaseSlower", "CertDeep",
        "CaseFasterDeep", "CertShallow", "CaseFasterShallow", "CaseBothFixed", "CaseFaster", "SchemeFace", "Hh2Run",
-       "Hh2Limit")
+       "Hh2Limit", "Hh2Stall")
 BEFORE = ("SpecReader", "Statement", "RunStatement", "LongStatement", "Hh1Problem", "Flux")
 SOURCES = {**{m: hh1.SOURCES[m] for m in BEFORE}, **{m: HERE / f"{m}.lean" for m in OWN}}
 THEOREMS = ("hh2_reads", "bytes_eq_scheme", "bytes_eq_scheme_zero_div_zero", "defined_pair_iff", "undefined_face",
             "kappa2_attained", "one_div_kappa2", "one_face", "hh2_scheme_run_positive", "hh2_run_positive",
-            "hh2_run_defined_iff", "hh2_limit")
+            "hh2_run_defined_iff", "hh2_limit", "mirror_step", "hh2_run_stalls", "hh2_positive_and_stalls",
+            "hh2_stalls_at_every_cfl", "hh2_file_stalls", "hh1_same_start")
 
 L1 = "(mL/sqrt(hL) + mR/sqrt(hR))/(sqrt(hL) + sqrt(hR)) - sqrt(g*(hL + hR)/2)"
 Q1 = f"(-min(min(-abs({L1}), mL/hL - sqrt(g*hL) - ({L1})), {L1} - (mR/hR - sqrt(g*hR))))"
 START, AFTER = "(W : Row) (hg : 0 < g) (hW : ∀ i < n, {} < (W i).1)", "{} < (schemeRun g n lam W k i).1 :="
+STALL = "theorem hh2_run_stalls (g h V : ℝ) (hg : 0 < g) (hh : 0 < h) (hV : √(g * h) {} V)"
+TIME = "lam k < {} / (V - √(g * h)) ∧\n      ∀ k ≤ N, ∀ i < 2,"
 # name: (file, [(old text, new text, how often the old text occurs)], module that must fail, theorem that must fail)
 MUTANTS = {
     "CFL number at most 8/9": ("Hh2Run", [("≤ 1 / kappa2)", "≤ 8 / 9)", 3)], "Hh2Run", "hh2_scheme_run_positive"),
@@ -50,6 +53,8 @@ MUTANTS = {
     "depths > 1/100": (
         "Hh2Run", [(text.format(0), text.format("1 / 100"), 1) for text in (START, AFTER)],
         "Hh2Run", "hh2_scheme_run_positive"),
+    "√(g h) ≤ V": ("Hh2Stall", [(STALL.format("<"), STALL.format("≤"), 1)], "Hh2Stall", "hh2_run_stalls"),
+    "sum < 1/(V − √(g h))": ("Hh2Stall", [(TIME.format(2), TIME.format(1), 1)], "Hh2Stall", "hh2_run_stalls"),
 }
 
 
@@ -113,7 +118,7 @@ def main() -> int:
                 return 1
             runs[module] = {k: run[k] for k in ("exit", "wall_s", "peak_kb")}
         asks = "".join(f"#check @{t}\n#print axioms {t}\n" for t in THEOREMS)
-        shown = base.lean(folder, "Shown", f"import Hh2Limit\nopen OneStep\n{asks}", env, False)
+        shown = base.lean(folder, "Shown", f"import Hh2Stall\nopen OneStep\n{asks}", env, False)
         print(shown["output"])
         found = re.findall(r"'OneStep\.(\w+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)",
                            shown["output"], re.S)

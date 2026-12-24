@@ -214,6 +214,67 @@ def test_the_start_above_the_limit(problem, cfl):
     assert "V = (2 + 13C)/(C·κ₂ − 1) + 10 and lam = C/(V + 1)" in RESULTS
 
 
+def mirror_step(functions, g, h, V, lam):
+    """One step of the two cells (h, -hV), (h, hV) with the formulas of the file: both cells, both components."""
+    row = [(h, -h * V)] * 2 + [(h, h * V)] * 2
+    F = [[f(dict(zip(NAMES, (*a, *b, g)))) for f in functions] for a, b in zip(row, row[1:])]
+    return [[u - lam * (right - left) for u, left, right in zip(*cell)] for cell in zip(row[1:3], F, F[1:])]
+
+
+def closed_form(g, h, V, lam):
+    """`nextDepth` and `nextVel` of Hh2Stall.lean."""
+    return h * (1 - lam * V), V + lam * (V * V - g * h) / (2 * (1 - lam * V))
+
+
+# (g, h, V) with sqrt(g h) < V: just above, wet pairs, far apart, thin cells
+MIRRORS = [(1, 1, 1.001), (1, 1, 1.5), (9.81, 0.1, 3), (0.5, 4, 1.6), (1, 1e-4, 1), (1, 0.01, 1), (2, 3, 50)]
+
+
+@pytest.mark.parametrize("g, h, V", MIRRORS)
+def test_one_step_of_equal_depths_has_the_closed_form(problem, g, h, V):
+    functions = [compiled(f) for f in problem["numerical_flux"]]
+    c = math.sqrt(g * h)
+    assert c < V
+    for cfl in (1 / 50, 1 / 2, 0.8885, 1):
+        lam = cfl / (V + c)
+        H, W = closed_form(g, h, V, lam)
+        left, right = mirror_step(functions, g, h, V, lam)
+        assert H > 0 and left == pytest.approx([H, -H * W], rel=1e-9) and right == pytest.approx([H, H * W], rel=1e-9)
+        assert lam + 2 / (W - math.sqrt(g * H)) <= 2 / (V - c) * (1 + 1e-12)
+
+
+def stalled_run(functions, g, h, V, cfl, steps):
+    """The sums of lam after each step, for a run by the formulas of the file. It stops early once V > 1e6."""
+    out, total = [], 0.0
+    for _ in range(steps):
+        lam = cfl / (V + math.sqrt(g * h))
+        _, (h, m) = mirror_step(functions, g, h, V, lam)
+        V, total = m / h, total + lam
+        assert h > 0
+        out.append(total)
+        if V > 1e6:
+            break
+    return out, V
+
+
+@pytest.mark.parametrize("cfl", [1 / 2, 1 / 50])
+@pytest.mark.parametrize("g, h, V", MIRRORS[1:])
+def test_the_total_time_stays_below_the_bound(problem, g, h, V, cfl):
+    functions = [compiled(f) for f in problem["numerical_flux"]]
+    sums, last = stalled_run(functions, g, h, V, cfl, 5000)
+    assert last > 1e6 and sums[-1] < 2 / (V - math.sqrt(g * h))
+
+
+def test_the_changed_stall_statements_are_false(problem):
+    """1 in place of 2: four steps at CFL number 1/2. `<=` in place of `<`: V = c, where the scheme does not move V, so
+    the time has no bound; in Lean the changed right side is 2/0 = 0."""
+    functions = [compiled(f) for f in problem["numerical_flux"]]
+    sums, _ = stalled_run(functions, 1, 0.01, 1, 0.5, 4)
+    assert sums[-1] == pytest.approx(1.1919, abs=5e-5) and 1 / (1 - 0.1) == pytest.approx(1.1111, abs=5e-5)
+    assert sums[-2] < 1 / (1 - 0.1) < sums[-1] < 2 / (1 - 0.1)
+    assert "add up to 1.1919, and\n1/(V − √h) = 1.1111" in RESULTS
+
+
 def ask(expression: str):
     """The value of an expression about check.py, in a process of its own: another directory has a `check` too."""
     code = ("import json, sys; sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1]); import check\n"
@@ -253,7 +314,7 @@ def test_lean_rejected_every_changed_statement():
     """The changes still apply to the sources: check.mutate counts the text it replaces."""
     changed = ask("{n: [list(check.mutate(n)), any(t != check.text_of(m) for m, t in check.mutate(n).items()),"
                   " c[2], c[3]] for n, c in check.MUTANTS.items()}")
-    assert len(changed) == 3 and list(changed) == list(RECORD["mutants"])
+    assert len(changed) == 5 and list(changed) == list(RECORD["mutants"])
     for name, (modules, differs, last, must_fail) in changed.items():
         run, cell = RECORD["mutants"][name], name.replace("|", "\\|")
         assert differs and modules[-1] == run["module"] == last and run["exit"] != 0 and must_fail in run["errors_in"]
@@ -268,7 +329,7 @@ def test_the_results_file_quotes_the_sources():
         assert whole in source, text
     assert [re.search(r"(?:theorem|def) (\w+)", q)[1] for q in quoted] == [
         "gap", "fix2", "schemeFlux", "waveSpeed", "K", "kappa2", "one_div_kappa2", FINAL, "OneFace", "hh2_run_positive",
-        "hh2_run_defined_iff", "apart", "hh2_limit"]
+        "hh2_run_defined_iff", "apart", "hh2_limit", "mirror", "hh2_run_stalls", "hh2_stalls_at_every_cfl"]
     assert f"{RECORD['wall_s']} s in all, peak {RECORD['peak_kb'] / 1024 ** 2:.2f} GiB" in RESULTS
 
 

@@ -7,13 +7,14 @@ larger CFL number there is a start with positive depths from which one step give
 ("hh1") the limit is 2/3 ([hh1-run-lean](../hh1-run-lean/RESULTS.md)).
 
 **Positive depths do not mean that a run gets to its final time.** With this fix the time steps can shrink so fast that a
-run never reaches it, although every depth stays positive. [ROE_EFIX.md](../../milestone-sw/ROE_EFIX.md) has such runs.
+run never reaches it, although every depth stays positive. We prove this for two cells of equal depth h with velocities −V
+and V, where √(g·h) < V, at every CFL number up to 1: [below](#positive-depths-and-no-progress-in-time), `hh2_run_stalls`.
 
 The theorem is about the scheme with its flux defined by cases. The flux in [problem.json](problem.json) is one formula,
 and at some faces it divides 0 by 0. So what we prove about the file needs a qualification, given below. The scheme is of
 order 1, in real arithmetic.
 
-Our proof by hand is in [ROE_EFIX_BOUND.md](../../milestone-sw/ROE_EFIX_BOUND.md). Lean 4.30.0-rc1, 2026-12-23.
+Our proof by hand is in [ROE_EFIX_BOUND.md](../../milestone-sw/ROE_EFIX_BOUND.md). Lean 4.30.0-rc1, 2026-12-24.
 
 ## The scheme
 
@@ -153,9 +154,48 @@ The formulas are defined on this row, so no convention enters. The proof takes a
 0.119), V = (2 + 13C)/(C·κ₂ − 1) + 10 and lam = C/(V + 1). The two cells move apart, at a speed that grows as C comes down
 to 1/κ₂. So 1/κ₂ is the limit over all starts. For a given start a larger CFL number may be safe.
 
+## Positive depths, and no progress in time
+
+From `Hh2Stall.lean`, the starts:
+
+```lean
+def mirror (h V : ℝ) : Row := fun i => if i = 0 then (h, -(h * V)) else (h, h * V)
+```
+
+With d = V − √(g·h) > 0, the steps dt/dx of a run from such a start add up to less than 2/d, however many there are:
+
+```lean
+theorem hh2_run_stalls (g h V : ℝ) (hg : 0 < g) (hh : 0 < h) (hV : √(g * h) < V) (N : ℕ) (lam : ℕ → ℝ)
+    (cfl : ∀ k < N, 0 < lam k ∧ ∀ i < 2, lam k * waveSpeed g (schemeRun g 2 lam (mirror h V) k i) ≤ 1) :
+    ∑ k ∈ Finset.range N, lam k < 2 / (V - √(g * h)) ∧
+      ∀ k ≤ N, ∀ i < 2, 0 < (schemeRun g 2 lam (mirror h V) k i).1
+```
+
+The time of the run is dx times this sum, so no run from these starts reaches the time 2·dx/d. This is the same
+`schemeRun` as in the theorem on positive depths, and `hh2_positive_and_stalls` states both at its limit 1/κ₂ (< 1). A
+smaller CFL number does not help. For every C in (0, 1] there is an infinite run at exactly this CFL number:
+
+```lean
+theorem hh2_stalls_at_every_cfl (g h V : ℝ) (hg : 0 < g) (hh : 0 < h) (hV : √(g * h) < V) (C : ℝ) (C0 : 0 < C)
+    (C1 : C ≤ 1) : ∃ lam : ℕ → ℝ,
+      (∀ k, 0 < lam k ∧ ∀ i < 2, lam k * waveSpeed g (schemeRun g 2 lam (mirror h V) k i) = C) ∧
+      (∀ k, ∀ i < 2, 0 < (schemeRun g 2 lam (mirror h V) k i).1) ∧
+      ∀ N, ∑ k ∈ Finset.range N, lam k < 2 / (V - √(g * h))
+```
+
+The proof: one step gives two cells of this form again (`mirror_step`), with depth h(1 − lam·V) and velocity
+V + lam(V² − g·h)/(2(1 − lam·V)), and 2/d falls by at least lam. For the file, `hh2_file_stalls` says the same about
+`rowRun` and also concludes `DefinedRow` at every step. On these rows no wave has l = 0, so no convention about 0/0 enters.
+
+With hh1 the velocities do not change. `hh1_same_start` proves that from these starts one constant step, at a CFL number of
+at most 1 at the start, keeps the CFL number at most 1 and every depth positive for ever. So the time has no bound.
+
+These theorems are about equal depths with opposite velocities only. They do not explain the random pairs that collapse in
+[ROE_EFIX.md](../../milestone-sw/ROE_EFIX.md); those are measured. We do not claim that the constant 2 is the best one.
+
 ## Axioms, modules and proof
 
-For all twelve theorems that `check.py` prints, Lean prints only `propext`, `Classical.choice` and `Quot.sound` as axioms.
+For all eighteen theorems that `check.py` prints, Lean prints only `propext`, `Classical.choice` and `Quot.sound` as axioms.
 There is no `sorry` and no `native_decide`, and we add no axiom.
 
 | module | content |
@@ -173,6 +213,7 @@ There is no `sorry` and no `native_decide`, and we add no axiom.
 | `SchemeFace.lean` | scaling to left depth 1, the reflection, the one-face inequality |
 | `Hh2Run.lean` | the theorems on the whole run |
 | `Hh2Limit.lean` | the start and the step above 1/κ₂ |
+| `Hh2Stall.lean` | equal depths moving apart: positive depths and a bounded total time; the same start with hh1 |
 
 The two bounds of `OneFace` add up to κ₂·S·h for one cell of depth h. With S = 1/(κ₂·lam), lam times this is h, so the
 depth stays above 0. For the first bound, scale the left depth to 1 and let t² be the right depth, u the left velocity and
@@ -190,20 +231,24 @@ We found no step of the page to be wrong.
 
 ## The recorded run
 
-`check.json`: twenty-two modules, one Lean process at a time, 224.0 s in all, peak 2.82 GiB.
+`check.json`: twenty-three modules, one Lean process at a time, 227.5 s in all, peak 2.80 GiB.
 
-Each change below keeps the proof. Lean rejects all three, with an error in the theorem named.
+Each change below keeps the proof. Lean rejects all five, with an error in the theorem named.
 
 | change | errors in |
 |---|---|
 | CFL number at most 8/9 | `hh2_scheme_run_positive` |
 | q1 = \|l1\| | `bytes_fst`, `bytes_snd`, `defined_pair_divisors` |
 | depths > 1/100 | `hh2_scheme_run_positive`, `hh2_run_positive`, `hh2_run_defined_iff` |
+| √(g h) ≤ V | `hh2_run_stalls`, `hh2_positive_and_stalls`, `hh2_stalls_at_every_cfl`, `hh2_file_stalls` |
+| sum < 1/(V − √(g h)) | `hh2_run_stalls`, `hh2_positive_and_stalls`, `hh2_stalls_at_every_cfl`, `hh2_file_stalls` |
 
 The second change is made in the problem file: wave 1 is not fixed. The third replaces 0 by 1/100 for the depths of the
-start and of the run. Such an error shows that the proof does not fit the changed statement, not that the statement is
-false. But all three are false. For the first, `hh2_limit` with C = 8/9 is a proof, because 1/κ₂ < 8/9. The examples below
-are one step with g = 1, tested in binary64, not in Lean:
+start and of the run. The last two change `hh2_run_stalls` only; the other three theorems fail because they use it. Such
+an error shows that the proof does not fit the changed statement, not that the statement is false. But all five are false.
+For the first, `hh2_limit` with C = 8/9 is a proof, because 1/κ₂ < 8/9. For √(g h) ≤ V take g = h = V = 1 and no step at
+all: the sum is 0, and so is the right side, because Lean sets 2/0 = 0. The examples below have g = 1 and are tested in
+binary64, not in Lean:
 
 | change | cells (h, m) | lam | after the step |
 |---|---|---|---|
@@ -211,13 +256,16 @@ are one step with g = 1, tested in binary64, not in Lean:
 | q1 = \|l1\| | (1/16, −19/80), (1/100, 1/25), (1/16, 21/160) | 35/164 | depth −0.0695 in cell 2 |
 | depths > 1/100 | (1/64, 0), (1/64, −1/32), (1/64, 1/32) | 7/17 | depth 0.0028 in cell 2 |
 
+For the sum below 1/(V − √(g h)): h = 1/100, V = 1 and four steps at CFL number 1/2. The four steps add up to 1.1919, and
+1/(V − √h) = 1.1111.
+
 ## Not covered
 
 - Floating-point arithmetic.
 - Order 2.
 - The fix in Clawpack's Fortran solver. It compares the middle state with one cell and is a different formula
   ([ROE_EFIX.md](../../milestone-sw/ROE_EFIX.md), section 1).
-- Whether the run reaches its final time; see the top of this page.
+- Whether a run from other starts than the ones in `Hh2Stall.lean` reaches its final time.
 - How small the depths get. The theorem gives no lower bound other than 0.
 - Periodic grids.
 
@@ -235,6 +283,6 @@ With a built Mathlib of the same version elsewhere, skip the first line and add 
 `.lake/packages`.
 
 The script first compares `Hh2Problem.lean` with what it writes for `problem.json` and stops if they differ. Then it
-compiles everything from source except Mathlib, prints the statements and axioms, and runs the three changes. With
+compiles everything from source except Mathlib, prints the statements and axioms, and runs the five changes. With
 `--write` it records the run. `tests/test_hh2_run_lean.py` compares the record with the files, without Lean. CI does
 not run Lean on this proof.
