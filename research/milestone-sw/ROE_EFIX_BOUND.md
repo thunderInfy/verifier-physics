@@ -307,9 +307,9 @@ hh1 alone needs neither 6 nor 7 and gives CFL 2/3, so it is the natural part to 
 - *Proved in Lean, for hh2:* the one-face inequality, the whole run of the scheme (at CFL 1/κ₂ too), that 1/κ₂ cannot be
   raised, that κ₂ is attained, and 0.88856 < 1/κ₂ < 0.88857 ([hh2-run-lean](../next-paper/hh2-run-lean/RESULTS.md)).
 - *Proved by hand, not stated in Lean:* Bounds A and B, for both fixes; for hh1 the bounds M ≤ W of single cases, where Lean
-  has only M < 3W/2; in 3d the stronger M ≤ W − 3/4. The densest steps are 3c for hh2 and 2a for û < 0. A second
-  reader checked every case by hand. An independent derivation by another route, made without sight of this one, gave the
-  same two constants.
+  has only M < 3W/2; in 3d the stronger M ≤ W − 3/4. The densest steps are 3c for hh2 and 2a for û < 0. Another AI
+  session on our team checked every case by hand. A further one, from a different model family, derived the bounds by
+  another route without sight of this proof and got the same two constants. No one outside the team has checked it.
 - *Exact arithmetic on a computer:* that K′ has one root in (0, 1), the decimals of κ₂ and t*, the example at CFL 8/9.
 - *Measured, as support only:* `uv run python -B research/milestone-sw/roe_efix_bound.py` (about 40 s) tests the bound of
   every case on 6 million random pairs and repeats the tightest in 60 digits. No bound fails. It also prints the numbers of
