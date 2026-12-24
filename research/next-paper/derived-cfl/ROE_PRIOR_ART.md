@@ -134,12 +134,17 @@ Read: pp. 1561–1566. The rest was only searched by keyword.
 > positive. Roe's linearisation can violate this [Einfeldt et al. 1991], and Bouchut [2004, p. 24] sets Roe's scheme
 > aside because “it is not possible to analyze its positivity”. Positive intermediate states are sufficient but not
 > necessary for positive cell averages [Gallice 2003, pp. 695, 700]. We bound the new cell average directly, for
-> one step on wet shallow water data. Murillo and Navas-Montilla [2016, (214), (224)] restrict the time step by the data at
-> one face when the Roe middle depth is negative; minimised over wet data, their restriction gives the same constant. We found
-> no earlier statement of it as a CFL number, and no proof for a cell with two faces, in the sources listed.
+> one step on wet shallow water data. Murillo and Navas-Montilla [2016, (214) and (224) of the author copy] restrict the time
+> step by the data at one supercritical face when the Roe middle depth is negative there; minimised over wet data (our
+> calculation), their restriction gives the same constant. For a negative middle depth at a subcritical face they ask for a
+> smaller step but give no formula. A cell has two faces, and we saw no argument that the two face conditions together are
+> enough. What we add is one CFL number for all wet data, with a proof. We found no earlier statement of the constant as a CFL
+> number in the sources listed.
 
 Note, 2026-12-23: the wording now quotes Bouchut. It used to say "in that framework", a qualifier the book does not give.
-Note, 2026-12-24: the sentence on the 2016 paper is added. Check (214) and (224) on the page before printing it.
+Note, 2026-12-24: the sentences on the 2016 paper are added. (214) and (224) were checked on the pages of the author copy
+(section 7). The numbers are the author copy's; we have not seen the journal version. Whether the two face conditions together
+are enough is open: do not write that they are not.
 
 Do not write: "first" or "new"; that we refute the 1991 paper; that Roe's scheme is positivity preserving at CFL 0.8325
 (one step and wet pairs only); that 0.8325 is sharp, or that the program found the exact limit.
@@ -162,8 +167,9 @@ No change to `ROE_BOUND.md` is needed. It could cite this file and add the examp
 
 ## 7. Added 2026-12-24: Murillo, Navas-Montilla 2016, "A comprehensive explanation and exercise of the source terms in hyperbolic systems using Roe type solutions. Application to the 1D-2D shallow water equations", Adv. Water Resour. 98, 70–96
 
-**What was read.** The extracted text of the author copy (zaguan.unizar.es, record 70660), not the PDF: we could not download the
-file, so **no formula below was checked on a page image**. Page numbers are those of the author copy, not of the journal.
+**What was read.** The extracted text of the author copy (zaguan.unizar.es, record 70660). Checked afterwards on the pages of
+that copy's PDF, 2026-12-24: (114) p. 23, (142) p. 28, (145) p. 29, (161) p. 32, (214) p. 42, (224) p. 43, (250) p. 48, and the
+quotes on pp. 20, 23, 42, 43 and 45. All match. Equation and page numbers are those of the author copy; the journal version is unseen.
 Read: abstract, §§1, 3, 4, 7, 8, the start of 9.1, conclusions, references. Only searched by keyword: §2 (scalar case), §§5–6
 (source integration, friction), the rest of §9.
 
