@@ -388,4 +388,59 @@ theorem safe_of_le {theta lam : ℝ} (h1 : 1 ≤ theta) (hl : 0 < lam) (hle : la
   · exact upper_of_le h1 hl hle (max_le ha.2 (max_le hv.2 (max_le hw.2 (max_le hu.2 hz.2))))
       hv.1 hw.1 hu.1 (by simp) (by simp) (by simp)
 
+/-! ## Above the limit the range is left: explicit data (section 2 of RUSANOV_LIMIT.md) -/
+
+theorem halfSlope_left_eq (theta w u : ℝ) : halfSlope theta w w u = 0 := by simp [halfSlope]
+
+/-- The data `1, 1, 1, 1 - e, 1 - 2 theta e` with `e = delta / (2 lam)`, `delta = lam - (2 / theta - 1)`: the new value is
+`1 + theta^2 delta^4 / (256 lam)`. -/
+theorem step_failing {theta lam delta e : ℝ} (h1 : 1 ≤ theta) (hl : 0 < lam) (hd : delta = lam - (2 / theta - 1))
+    (hd0 : 0 < delta) (he : e = delta / (2 * lam)) :
+    step theta lam 1 1 1 (1 - e) (1 - 2 * theta * e) = 1 + theta ^ 2 * delta ^ 4 / (256 * lam) := by
+  have hth : 0 < theta := by linarith
+  have he0 : 0 < e := by rw [he]; positivity
+  have hte : e ≤ theta * e := by linarith [mul_le_mul_of_nonneg_right h1 he0.le]
+  have hslope : halfSlope theta 1 (1 - e) (1 - 2 * theta * e) = -(theta * e / 2) := by
+    have e1 : (1 : ℝ) - (1 - e) = e := by ring
+    have e2 : 1 - e - (1 - 2 * theta * e) = 2 * (theta * e) - e := by ring
+    have e3 : (1 - (1 - 2 * theta * e)) / 2 = theta * e := by ring
+    have e4 : theta * e ≤ theta * (2 * (theta * e) - e) := mul_le_mul_of_nonneg_left (by linarith) hth.le
+    rw [halfSlope, if_neg (fun hc => by linarith [hc.1]), if_pos ⟨by linarith, by linarith⟩, e1, e2, e3,
+      min_eq_left e4, min_self]
+  have hQ : leftFace theta lam 1 (1 - e) (1 - 2 * theta * e) = 1 + theta * delta ^ 2 / (8 * lam) := by
+    have h2 : lam = delta + (2 / theta - 1) := by linarith
+    have h3 : theta * (lam + 1 - delta) = 2 := by rw [h2]; field_simp; ring
+    have h4 : lam * e = delta / 2 := by rw [he]; field_simp
+    have h5 : theta * delta ^ 2 / (8 * lam) = theta * e * delta / 4 := by rw [he]; field_simp; ring
+    rw [leftFace, hslope, h5]
+    linear_combination (e / 2) * h3 - (theta * e / 2) * h4
+  have hq : 0 ≤ theta * delta ^ 2 / (8 * lam) := by positivity
+  have eP : rightFace theta lam 1 1 1 = 1 := by rw [rightFace, halfSlope_left_eq]; ring
+  have eR : rightFace theta lam 1 1 (1 - e) = 1 := by rw [rightFace, halfSlope_left_eq]; ring
+  have eL : leftFace theta lam 1 1 (1 - e) = 1 := by rw [leftFace, halfSlope_left_eq]; ring
+  rw [step, eP, eR, eL, hQ, flux_right (by rw [abs_one]; linarith), flux_right (by rw [abs_one])]
+  field_simp
+  ring
+
+/-- Necessity. One family of data covers every `lam` above the limit. -/
+theorem not_safe_of_gt {theta lam : ℝ} (h1 : 1 ≤ theta) (h2 : theta ≤ 2) (hl : 0 < lam) (h : 2 / theta - 1 < lam) :
+    ¬ StaysInRange theta lam := by
+  intro hs
+  have hth : 0 < theta := by linarith
+  obtain ⟨delta, hd⟩ : ∃ delta, delta = lam - (2 / theta - 1) := ⟨_, rfl⟩
+  obtain ⟨e, he⟩ : ∃ e, e = delta / (2 * lam) := ⟨_, rfl⟩
+  have hd0 : 0 < delta := by linarith
+  have hT : 1 ≤ 2 / theta := by rwa [le_div_iff₀ hth, one_mul]
+  have he0 : 0 < e := by rw [he]; positivity
+  have he1 : e ≤ 1 / 2 := by rw [he, div_le_iff₀ (by linarith)]; linarith
+  have hte : theta * e ≤ 1 := by linarith [mul_le_mul h2 he1 he0.le zero_le_two]
+  have hte0 : 0 < theta * e := mul_pos hth he0
+  have hmax : max 1 (max 1 (max 1 (max (1 - e) (1 - 2 * theta * e)))) ≤ (1 : ℝ) :=
+    max_le le_rfl (max_le le_rfl (max_le le_rfl (max_le (by linarith) (by linarith))))
+  have := (hs 1 1 1 (1 - e) (1 - 2 * theta * e) (by norm_num) (by norm_num) (by norm_num)
+    (abs_le.2 ⟨by linarith, by linarith⟩) (abs_le.2 ⟨by linarith, by linarith⟩)).2.trans hmax
+  rw [step_failing h1 hl hd hd0 he] at this
+  have : 0 < theta ^ 2 * delta ^ 4 / (256 * lam) := by positivity
+  linarith
+
 end MusclHancockRusanov
