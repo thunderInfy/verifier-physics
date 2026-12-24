@@ -28,8 +28,8 @@ can also prove that the file's equation is not Burgers'. If it gives no answer, 
 
 The command that a user runs is a Python program around this one. It copies the bytes into the proof, uses the verified
 program where it applies, and says when it does not. For formulas outside the verified part it can fall back on exact Python
-arithmetic, and it then reports an interval that has no Lean proof. For a flux that fails, the Python part also prints a pair of
-triples that shows the failure, while Lean proves that such a pair exists.
+arithmetic, and it then reports an interval that has no Lean proof. For a flux that fails, the Python part can also print,
+when it finds one, a pair of triples that shows the failure, while Lean proves that such a pair exists.
 
 On the 17 flux formulas we used during development, five get a number: Rusanov $1/3$, Engquist--Osher $1$, two forms of
 Godunov's flux $1$, and Roe's flux without an entropy fix $0$. One wrong form of Godunov's flux is proved inconsistent. The

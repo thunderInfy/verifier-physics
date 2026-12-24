@@ -73,9 +73,10 @@ the square root of the negative middle depth, gets NaN, and both comparisons are
 compiler). Other fixes behave differently. Both fixes of Harten and Hyman, in the form given in~\cite{pelantireview}, kept
 this start positive at the three CFL limits we ran, up to time $40$ (measured). For a whole run from any positive depths and
 any momenta they have exact limits: state CFL number $2/3$ for the first and about $0.88856$ for the second (both proved in
-Lean). Positive depths do not mean that a run gets to its final time. Take two cells of equal depth $h$ that move apart, each
-faster than $\sqrt{gh}$. From this start the second fix never gets past a finite time at any constant CFL number up to $1$
-(proved in Lean).
+Lean). The theorem for the second fix is about the flux defined by cases; the single formula in our input file divides $0$ by
+$0$ at some faces. Positive depths do not mean that a run gets to its final time. Take two cells of equal depth $h$ with
+velocities $-V$ and $V$, where $V>\sqrt{gh}$. From this start the second fix never gets past a finite time at any constant CFL
+number up to $1$ (proved in Lean).
 
 \paragraph{HLL.} The HLL scheme with Einfeldt's wave speeds has no such problem. For any $g>0$, any number of cells, any
 positive starting depths and any momenta, if every step has state CFL number at most $1$, every depth stays positive for the

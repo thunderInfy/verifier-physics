@@ -13,12 +13,13 @@ or on, each property holds for all periodic data with $\lambda\max|u|\le L$ exac
   L\;\le\;1-\frac P8 ,
 \end{equation}
 where $P$ is the least number with $\varphi(r)\le P\,r$ for all $r>0$. Minmod has $P=1$ and limit $7/8$. Van Leer, MC and
-the table's second entry, which computes $\min(1,2r)$ for $r>0$, have $P=2$ and limit $3/4$. Textbook superbee also has
-limit $3/4$.
+the table's second entry, which computes $\min(1,2r)$ for $r>0$, have $P=2$ and limit $3/4$. The same step with the textbook
+superbee formula also has limit $3/4$.
 
 The reason is short. The first-order step alone allows $\lambda\max|u|$ up to $1$. The correction at a
 neighbouring interface with Courant number $c$ adds at most $P\,c(1-c)/2$, and $c(1-c)/2$ is at most $1/8$. Data of the
-form $1,1,1-\varepsilon,B,B,B$ come as close to using up both amounts as we like, so the limit cannot be raised.
+form $1,1,1-\varepsilon,B,B,B$, with $B=1/\lambda-1$ and small $\varepsilon>0$, come as close to using up both amounts as we
+like, so the limit cannot be raised.
 
 Both directions are proved in Lean, in exact arithmetic. The bound holds for any number of cells, and six cells are enough
 to break it above the limit. Three things are outside the proof. We transcribed the step from the Python source by hand,
@@ -27,7 +28,8 @@ proof says nothing about rounding. And our continuous integration checks the rec
 not run Lean on this proof again.
 
 An AI session in a clean room, given only the scheme and the question, reached the same limits in one run, with textbook
-superbee as the second limiter.
+superbee as the second limiter. That session was blind to our notes, not to the literature it was trained on. We read its
+proof and found no gap, but the proof is not machine-checked.
 
 \paragraph{How much it matters.} PyClaw aims at Courant number $0.9$ with minmod by default, which is above $7/8$. It claims
 neither property there, so this is not a bug, and the damage from the correction is small. If $\lambda\max|u|\le0.9$, a cell
@@ -42,8 +44,9 @@ exist. Data of both signs can do worse for a reason that has nothing to do with 
 
 \paragraph{What was known.} Harten's lemma~\cite{harten1983} gives the method of proof. Sweby~\cite{sweby1984} gives
 sufficient conditions for a scheme whose ratio $r$ is defined differently. LeVeque~\cite[\S12.8]{leveque2002} shows that
-this step does not raise the total variation of monotone data below $1/2$, when the wave speed keeps one sign. We found no
-exact threshold in what we could read. We have not been able to read Jiang~\cite{jiang2009}, who treats van Leer's limiter.
+this step does not raise the total variation of monotone data at Courant numbers below $1/2$, when the wave speed keeps one
+sign. We found no exact threshold in what we could read. There are papers we have not been able to read, among others
+Jiang~\cite{jiang2009}, who treats van Leer's limiter.
 
 \paragraph{MUSCL-Hancock.} The same question has an exact answer for a second scheme on Burgers' equation. Its limited slope
 is the smallest in size of $\theta$ times the left jump, $\theta$ times the right jump and their average, or zero if the
@@ -65,5 +68,5 @@ code that people run. Tong, Yan and Chen~\cite{tongyanchen2023} publish a suffic
 curve, at CFL number $(\sqrt3-1)/2$. We have read only a preview of that paper, so part of the curve may follow from
 theirs.
 
-People and AI sessions found the limits in this section by hand. The automatic method of Section~\ref{sec:sharp} was not
+Language-model sessions derived the limits in this section by hand. The automatic method of Section~\ref{sec:sharp} was not
 used for any of them.
