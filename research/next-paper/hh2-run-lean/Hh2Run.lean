@@ -14,7 +14,7 @@ namespace OneStep
 at most `1 / kappa2` = 0.8885...**, on a row of any length, from any positive depths and any momenta. The flux is
 `schemeFlux`, defined by cases; no division by 0 occurs in it. The steps `lam k` may differ and are bounded only through
 the CFL number of the row they start from. They can shrink so fast that a run never reaches its final time, although
-every depth stays positive: this theorem does not exclude it, and there are such runs. -/
+every depth stays positive: this theorem does not exclude it, and `Hh2Stall.lean` proves that there are such runs. -/
 theorem hh2_scheme_run_positive (g : ℝ) (n : ℕ) (W : Row) (hg : 0 < g) (hW : ∀ i < n, 0 < (W i).1)
     (N : ℕ) (lam : ℕ → ℝ)
     (cfl : ∀ k < N, 0 < lam k ∧ ∀ i < n, lam k * waveSpeed g (schemeRun g n lam W k i) ≤ 1 / kappa2) :
