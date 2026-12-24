@@ -13,8 +13,14 @@ book in part. So has Gallice (2003), except for some algebra that was only
 skimmed. Notes: [ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md).
 The verdict has not changed: no earlier statement of a CFL number for positive
 depth with the unmodified Roe scheme was found. It is still provisional,
-because two papers by Murillo et al. (2008, 2009) are unread. Details are
-[below](#not-read-and-what-to-look-up).
+because three papers by Murillo et al. (two of 2009, one of 2010) are unread.
+Details are [below](#not-read-and-what-to-look-up).
+
+**Note, 2026-12-24.** Murillo and Navas-Montilla (2016) is now read in part, from
+extracted text. It has a time-step restriction for positive depth with Roe's
+solver that depends on the data. It gives no CFL number for it, but minimised
+over wet data (our calculation) it gives our one-step constant 0.885433. See
+section 7 of [ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md).
 
 Part of what we have is already known, or follows in a few lines:
 
@@ -196,9 +202,11 @@ few time-steps". The notes check the one-step bound only, not our multi-step
 and controller results.
 
 *Still unread:* Linde and Roe (item 4), Dubroca (item 5) and Parent (item 6,
-abstract only). Also two papers not listed below: Murillo et al., Int. J.
-Numer. Meth. Fluids 56 (2008) 661–686, and Murillo et al., J. Comput. Phys. 228
-(2009) 5539. Of the works we saw cited, these two are the likeliest to hold a
+abstract only). Also three papers not listed below: Murillo et al., Int. J.
+Numer. Meth. Fluids 60(12) (2009) 1351–1377, doi 10.1002/fld.1939 (corrected
+2026-12-24; we had volume 56, 661–686, which is another paper); Murillo et al.,
+J. Comput. Phys. 228 (2009) 5539; and Murillo and García-Navarro, J. Comput.
+Phys. 229 (2010) 4327. Of the works we saw cited, these three are the likeliest to hold a
 time-step condition for Roe's scheme in shallow water, so they, not item 1, are
 now the ones to check before any claim of priority.
 
@@ -228,5 +236,5 @@ now the ones to check before any claim of priority.
    Roe-type schemes. Check for a restriction to wet data.
 
 The absence of a statement in a search is weak evidence. Item 1 has been read.
-The two papers by Murillo et al. (2008, 2009) are still unread and should be
+The three papers by Murillo et al. (two of 2009, one of 2010) are still unread and should be
 checked before any claim of priority.

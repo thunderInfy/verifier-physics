@@ -18,8 +18,10 @@ because “it is not possible to analyze its positivity”. Positive intermediat
 for positive cell averages [Gallice 2003, pp. 695, 700]. Pelanti et al. [2011] give the Roe middle depth, eq. (48), and
 a positivity lemma (Lemma 4.2) that covers wave CFL up to 1/2 when all middle depths are nonnegative. A few routine
 lines from (48) already give some positive limit on wet data (1/5). We bound the new cell average directly, for one step
-on wet data. We found no earlier statement of the exact limit in the sources we read; two papers likely to contain a
-time-step condition for this scheme (Murillo et al. 2008, 2009) we have not been able to read.
+on wet data. Murillo and Navas-Montilla [2016, (214), (224)] restrict the time step by the data at one face when the
+Roe middle depth is negative; minimised over wet data (our calculation), their restriction gives the same constant. We found
+no earlier statement of it as a CFL number in the sources we read; three papers likely to contain a time-step condition for
+this scheme (Murillo et al., two of 2009 and one of 2010) we have not been able to read.
 
 **A whole run.** The bound covers one step from wet data, and a step can return data that is no longer wet. After that
 it says nothing, and no CFL limit, however small, protects every run. Take g = Δx = 1 and two cells with
@@ -64,7 +66,7 @@ kernel accepts. That our formulas match PyClaw's HLL solver is tested, not prove
 | exact one-step limit, root safe, failing case above it | hand, then Lean | `research/milestone-sw/ROE_WET.md`: the limit by hand, as 1/B between 0.885 and 0.886; `research/next-paper/roe-limit-lean/RESULTS.md`: the cubic, 0.885433 and the Lean proof |
 | blind run: 0.8325, 0.885706, unsound checker | run result | `research/next-paper/derived-cfl/RUN_REPORT.md` |
 | both blind-run numbers in Lean afterwards | Lean | `research/next-paper/roe-lean/RESULTS.md` |
-| prior art: Einfeldt, Bouchut, Gallice; Murillo unread | literature, five sources, most read in part | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` section 6 |
+| prior art: Einfeldt, Bouchut, Gallice; Murillo and Navas-Montilla 2016, (214); three Murillo papers unread | literature, six sources, most read in part, the 2016 one from extracted text only | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` sections 6 and 7 |
 | prior art: Pelanti et al., eq. (48), Lemma 4.2, limit 1/5 | literature; 1/5 by hand | `research/milestone-sw/ROE_PRIOR_WORK.md` |
 | run statements 1 to 3 | Lean, g = Δx = 1 | `research/next-paper/roe-run-lean/RESULTS.md` |
 | step counts, mechanism, PyClaw's step rule | certified runs; hand | `research/milestone-sw/ROE_RUN.md` |
