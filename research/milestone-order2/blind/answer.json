@@ -1,0 +1,377 @@
+{
+  "limits": [
+    {
+      "property": "R",
+      "limiter": "minmod",
+      "efix": false,
+      "L": "7/8",
+      "status": "proved"
+    },
+    {
+      "property": "R",
+      "limiter": "minmod",
+      "efix": true,
+      "L": "7/8",
+      "status": "proved"
+    },
+    {
+      "property": "R",
+      "limiter": "superbee",
+      "efix": false,
+      "L": "3/4",
+      "status": "proved"
+    },
+    {
+      "property": "R",
+      "limiter": "superbee",
+      "efix": true,
+      "L": "3/4",
+      "status": "proved"
+    },
+    {
+      "property": "R",
+      "limiter": "vanleer",
+      "efix": false,
+      "L": "3/4",
+      "status": "proved"
+    },
+    {
+      "property": "R",
+      "limiter": "vanleer",
+      "efix": true,
+      "L": "3/4",
+      "status": "proved"
+    },
+    {
+      "property": "R",
+      "limiter": "mc",
+      "efix": false,
+      "L": "3/4",
+      "status": "proved"
+    },
+    {
+      "property": "R",
+      "limiter": "mc",
+      "efix": true,
+      "L": "3/4",
+      "status": "proved"
+    },
+    {
+      "property": "T",
+      "limiter": "minmod",
+      "efix": false,
+      "L": "7/8",
+      "status": "proved"
+    },
+    {
+      "property": "T",
+      "limiter": "minmod",
+      "efix": true,
+      "L": "7/8",
+      "status": "proved"
+    },
+    {
+      "property": "T",
+      "limiter": "superbee",
+      "efix": false,
+      "L": "3/4",
+      "status": "proved"
+    },
+    {
+      "property": "T",
+      "limiter": "superbee",
+      "efix": true,
+      "L": "3/4",
+      "status": "proved"
+    },
+    {
+      "property": "T",
+      "limiter": "vanleer",
+      "efix": false,
+      "L": "3/4",
+      "status": "proved"
+    },
+    {
+      "property": "T",
+      "limiter": "vanleer",
+      "efix": true,
+      "L": "3/4",
+      "status": "proved"
+    },
+    {
+      "property": "T",
+      "limiter": "mc",
+      "efix": false,
+      "L": "3/4",
+      "status": "proved"
+    },
+    {
+      "property": "T",
+      "limiter": "mc",
+      "efix": true,
+      "L": "3/4",
+      "status": "proved"
+    }
+  ],
+  "counterexamples": [
+    {
+      "property": "R",
+      "limiter": "minmod",
+      "efix": false,
+      "nu": "1/1",
+      "cells": [
+        "177/200",
+        "177/200",
+        "177/200",
+        "221/250",
+        "29/250",
+        "29/250",
+        "29/250"
+      ]
+    },
+    {
+      "property": "R",
+      "limiter": "minmod",
+      "efix": true,
+      "nu": "1/1",
+      "cells": [
+        "177/200",
+        "177/200",
+        "177/200",
+        "221/250",
+        "29/250",
+        "29/250",
+        "29/250"
+      ]
+    },
+    {
+      "property": "R",
+      "limiter": "superbee",
+      "efix": false,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    },
+    {
+      "property": "R",
+      "limiter": "superbee",
+      "efix": true,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    },
+    {
+      "property": "R",
+      "limiter": "vanleer",
+      "efix": false,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    },
+    {
+      "property": "R",
+      "limiter": "vanleer",
+      "efix": true,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    },
+    {
+      "property": "R",
+      "limiter": "mc",
+      "efix": false,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    },
+    {
+      "property": "R",
+      "limiter": "mc",
+      "efix": true,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    },
+    {
+      "property": "T",
+      "limiter": "minmod",
+      "efix": false,
+      "nu": "1/1",
+      "cells": [
+        "177/200",
+        "177/200",
+        "177/200",
+        "221/250",
+        "29/250",
+        "29/250",
+        "29/250"
+      ]
+    },
+    {
+      "property": "T",
+      "limiter": "minmod",
+      "efix": true,
+      "nu": "1/1",
+      "cells": [
+        "177/200",
+        "177/200",
+        "177/200",
+        "221/250",
+        "29/250",
+        "29/250",
+        "29/250"
+      ]
+    },
+    {
+      "property": "T",
+      "limiter": "superbee",
+      "efix": false,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    },
+    {
+      "property": "T",
+      "limiter": "superbee",
+      "efix": true,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    },
+    {
+      "property": "T",
+      "limiter": "vanleer",
+      "efix": false,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    },
+    {
+      "property": "T",
+      "limiter": "vanleer",
+      "efix": true,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    },
+    {
+      "property": "T",
+      "limiter": "mc",
+      "efix": false,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    },
+    {
+      "property": "T",
+      "limiter": "mc",
+      "efix": true,
+      "nu": "1/1",
+      "cells": [
+        "19/25",
+        "19/25",
+        "19/25",
+        "759/1000",
+        "241/1000",
+        "241/1000",
+        "241/1000"
+      ]
+    }
+  ],
+  "proof": [
+    "1. For minmod set k = 1. For superbee, vanleer and mc set k = 2. In both properties and with either switch the exact bound is L = 1 - k/8. Throughout, nu = dt/dx is nonnegative as for a forward time step. At nu = 0 the step is the identity. For nu > 0 put x_i = nu u_i and denote the scaled output by x'_i. Then x' is exactly step(x, 1, limiter, efix). Indeed jumps and speeds scale by nu, ratios and signs are unchanged, the factor 1 - nu |s| becomes 1 - |scaled speed|, and all three fluctuation and correction arrays scale by nu squared. This scaling preserves range comparisons and multiplies both variations by nu. Write M = max_i |x_i| = lam and assume M <= L for the sufficiency proof. All indices are periodic.",
+    "2. For r <= 0 the four limiters give zero. For r > 0 all obey 0 <= phi(r) <= k min(1,r). Minmod gives equality. For superbee each of min(1,2r) and min(2,r) is bounded by both 2 and 2r. For vanleer use 2r/(1+r), and for mc use the two caps 2 and 2r in its minimum. We will use both bounds, one relative to the jump being corrected and one relative to the upwind jump.",
+    "3. At interface j write a = x_j, b = x_{j+1}, w_j = b-a and s_j = (a+b)/2. Define P_j and N_j so the code's right and left arrays are P_j w_j and -N_j w_j. When efix is off, or a < 0 < b fails, take (P_j,N_j) = (s_j,0) for s_j > 0, (0,-s_j) for s_j < 0, and (0,0) for s_j = 0. This includes downward crossings a > 0 > b, endpoints equal to zero, and w_j = 0. With efix on and a < 0 < b, take P_j = b^2/[2(b-a)] and N_j = a^2/[2(b-a)] for every sign of s_j. In particular even at s_j = 0 these two terms remain in the update. In every case P_j,N_j >= 0 and P_j - N_j = s_j, so P_j >= max(s_j,0) and N_j >= max(-s_j,0).",
+    "4. Two bounds on these coefficients will be useful. First, P_j + N_j = |s_j| in the ordinary case. In the split case put A = -a > 0 and B = b > 0. Then P_j + N_j = (A^2+B^2)/[2(A+B)] <= M/2, with P_j <= B/2 and N_j <= A/2. Second, at a cell with value x_i = b we have P_{i-1} <= (M+b)/2 and N_i <= (M-b)/2. In the ordinary case this follows by bounding x_{i-1} above by M and x_{i+1} below by -M and observing that both displayed bounds are nonnegative. A split on the left gives P_{i-1} <= b/2 with b > 0, and a split on the right gives N_i <= -b/2 with b < 0. Thus P_{i-1} + N_i <= M.",
+    "5. Put h(t) = t(1-t)/2. For 0 <= t <= M <= 1 we have 0 <= h(t) <= 1/8 and k h(t) <= t because k <= 2. Split the signed correction q_j into q_j^+ and q_j^- according to speed, so q_j = q_j^+ + q_j^-. When s_j > 0 and w_j != 0, q_j^+ = h(s_j) phi(w_{j-1}/w_j) w_j. When s_j < 0 and w_j != 0, q_j^- = h(-s_j) phi(w_{j+1}/w_j) w_j. All other components are zero, including both at zero speed or zero jump. The superscripts refer only to the speed. This same rule applies at a split interface.",
+    "6. In any quotient of a correction by a jump below, set the quotient to zero for zero denominator. This preserves the multiplication identity since the correction vanishes if its own jump or its upwind jump is zero. Opposite jump signs also give zero. With t = |s_j|, each of q_j^+/w_j and q_j^-/w_j lies in [0,k h(t)] by the bound phi <= k. Each of q_j^+/w_{j-1} and q_j^-/w_{j+1} also lies in [0,k h(t)] since for a positive upwind ratio r it uses phi(r)/r <= k. These statements include negative jumps.",
+    "7. Define D_j = P_j - q_j^+/w_j + q_{j+1}^+/w_j and C_j = N_j - q_j^-/w_j + q_{j-1}^-/w_j. Both are nonnegative. For positive speed only P_j is subject to subtraction and it is at least s_j >= k h(s_j). For negative speed only N_j is subject to subtraction and it is at least -s_j >= k h(-s_j). At zero speed neither subtraction occurs. The last term of each coefficient is nonnegative. Expanding gives x'_i = x_i - D_{i-1} w_{i-1} + C_i w_i, because the corrections in this expression sum to q_{i-1} - q_i as in the code.",
+    "8. For R, dropping the subtractions gives D_{i-1} + C_i <= P_{i-1} + N_i + q_i^+/w_{i-1} + q_{i-1}^-/w_i. Each extra term is at most k/8. If s_{i-1} >= 0 and s_i <= 0 neither occurs. If s_{i-1} >= 0 and s_i > 0 only the first can occur. If s_{i-1} < 0 and s_i <= 0 only the second can occur. In all three cases the sum is at most M + k/8 <= 1.",
+    "9. In the remaining case s_{i-1} < 0 < s_i both extra terms are possible. Here P_{i-1} vanishes unless the left interface is split, which requires b = x_i > 0 and gives P_{i-1} <= b/2. Also N_i vanishes unless the right interface is split, which requires b < 0 and gives N_i <= -b/2. Thus for b positive, negative or zero the base sum is at most |b|/2. We get D_{i-1} + C_i <= M/2 + k/4 <= 1. Consequently x'_i is a convex combination of x_{i-1}, x_i, x_{i+1} with weights D_{i-1}, 1-D_{i-1}-C_i, C_i. This gives even the three-cell range bound and hence R.",
+    "10. For T we bound a different sum, D_j + C_j <= P_j + N_j + q_{j+1}^+/w_j + q_{j-1}^-/w_j. For s_{j-1} >= 0 and s_{j+1} <= 0 there is no extra term. For s_{j-1} >= 0 and s_{j+1} > 0 only the first is possible, and for s_{j-1} < 0 and s_{j+1} <= 0 only the second is possible. In these cases P_j + N_j <= M gives D_j + C_j <= M + k/8 <= 1.",
+    "11. Suppose s_{j-1} < 0 < s_{j+1}. If j is split, every sign of s_j gives D_j + C_j <= M/2 + k/4 <= 1. Otherwise P_j + N_j = |s_j|. When s_j = 0 the sum is at most k/4. When s_j > 0, s_j - s_{j-1} = (x_{j+1} - x_{j-1})/2 <= M, so the second extra term is at most k h(-s_{j-1}) <= -s_{j-1} <= M - |s_j|. When s_j < 0, s_{j+1} - s_j = (x_{j+2} - x_j)/2 <= M, so the first extra term is at most k h(s_{j+1}) <= s_{j+1} <= M - |s_j|. For either nonzero sign the other extra term is at most k/8. This proves D_j + C_j <= 1 in every case.",
+    "12. Subtract consecutive updates to obtain w'_j = D_{j-1} w_{j-1} + (1-D_j-C_j) w_j + C_{j+1} w_{j+1}. All coefficients are nonnegative, and the contributions from each old jump w_j have weights D_j, 1-D_j-C_j and C_j summing to one. The triangle inequality followed by periodic reindexing yields sum_j |w'_j| <= sum_j |w_j|, proving T.",
+    "13. For sharpness take any L' > L and choose a rational delta with 0 < delta <= min(1/100, L'-L). Set H = L + delta, e = delta/10, y = H-e and z = 1-y. Use nu = 1 and the seven cells (H,H,H,y,z,z,z) numbered from 0. They satisfy 0 < z < y < H < 1, so lam = H <= L' and efix has no effect. The small drop w_2 = -e is followed by w_3 = -d with d = 2y-1 >= 1/2. Their speeds are H-e/2 and 1/2. The first correction is zero since w_1 = 0. The second is -d phi(r)/8 with r = e/d. Thus x'_3 = y + e [H-e/2 + phi(r)/(8r)].",
+    "14. Here 0 < r <= 2e <= 1/500. For minmod phi(r)/r = 1. For superbee and mc it equals 2 since 2r <= 1 and 2r <= (1+r)/2. For vanleer it equals 2/(1+r) >= 2-2r. Hence for all four phi(r)/r >= k-4e. The bracket in step 13 is at least H + k/8 - e = 1 + delta - e > 1. It follows that x'_3 > y+e = H, violating R even with the global old maximum.",
+    "15. Cell 5 stays at z because both adjacent jumps vanish. The initial periodic variation is 2(H-z). Each of the two paths around the new row between cells 3 and 5 has variation at least x'_3-z by the triangle inequality. The new variation therefore exceeds 2(H-z), violating T on the very same data. This works arbitrarily close above each stated bound.",
+    "16. The counterexamples below use delta = 1/100. I ran scheme.step with Fraction inputs for every entry and compared cell 3 to its five-cell maximum and the new periodic variation to the old one. For minmod, superbee and mc the excesses were 19/2000000 and 19/1000000 respectively. For vanleer they were 9361/1038000000 and 9361/519000000 respectively. Both switch settings gave the same results."
+  ],
+  "unproved": []
+}
