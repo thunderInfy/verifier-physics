@@ -106,8 +106,10 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Einfeldt et al., Bouchut p. 24, Gallice pp. 695 and 700 | source | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` |
 | Pelanti et al., eq. (48) and Lemma 4.2 | source | `research/milestone-sw/ROE_PRIOR_WORK.md` |
 | Murillo and Navas-Montilla 2016, (214) and (224): step restriction at one supercritical face; no formula at a subcritical one | source, author copy; the journal version is unseen | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` section 7 |
-| Minimised over wet data, it gives the same constant | by hand | same section |
-| No earlier statement of the constant as a CFL number found; three papers not read | source, with the limits stated there | same file, sections 6 and 7 |
+| Minimised over wet data, (214) gives the same constant | by hand | same section |
+| Murillo and García-Navarro 2010, (76), (77) and (83): step restriction at one subcritical face | source, published version | same file, section 8 |
+| Neither paper states one CFL number for all wet data | source | same file, sections 7 and 8 |
+| No earlier statement of the constant as a CFL number found; three papers not read (one of 2007, two of 2009) | source, with the limits stated there | same file, sections 6 to 8 |
 | A few lines from (48) give the limit 1/5 | by hand | `research/milestone-sw/ROE_PRIOR_WORK.md` |
 | Run, statements 1 and 2 (two cells) | Lean | `research/next-paper/roe-run-lean/Run.lean` `run_ends`, `no_cfl_limit_for_a_run` |
 | Run, statement 3 (longer rows) | Lean | `research/next-paper/roe-run-lean/LongRun.lean` `long_run_ends`, `no_cfl_limit_on_a_row` |

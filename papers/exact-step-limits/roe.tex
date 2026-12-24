@@ -29,13 +29,15 @@ eq.~(48), and a positivity lemma (Lemma~4.2) for the case that all middle depths
 to $1/2$, where the \emph{wave CFL number} is $\lambda$ times the largest Roe wave speed at the interfaces. A few routine lines
 from (48) already give some positive limit on wet data, $1/5$ (by hand).
 
-Murillo and Navas-Montilla~\cite{murillonavas2016} come closest. When the Roe middle depth is negative at one supercritical
-face, they restrict the time step by the data at that face, in eqs.~(214) and (224) of the author copy. (We have not seen the
-journal version.) Minimised over wet data, which is our calculation, their restriction gives the same constant $c_*$. For a
-negative middle depth at a subcritical face they ask for a smaller step but give no formula. A cell has two faces, and we saw no
-argument that the two face conditions together are enough. What we add is one CFL number for all wet data, with a proof. We found
-no earlier statement of $c_*$ as a CFL number in the sources we read. Three papers likely to contain a time-step condition for
-this scheme~\cite{murillo2009timestep,murillo2009,murillo2010} we have not been able to read.
+Two papers come closest. Murillo and Garc{\'i}a-Navarro~\cite[(76), (77), (83)]{murillo2010} and Murillo and
+Navas-Montilla~\cite[(214), (224)]{murillonavas2016} restrict the time step by the data at one face when the Roe middle depth is
+negative, the first at subcritical and the second at supercritical faces. (The equation numbers of the second are those of the
+author copy; we have not seen the journal version.) Minimised over wet data, which is our calculation, (214) gives the same
+constant $c_*$. Neither states one CFL number for all wet data. For a negative middle depth at a subcritical face the 2016 paper
+asks for a smaller step but gives no formula. A cell has two faces, and we saw no argument that the two face conditions together
+are enough. What we add is one CFL number for all wet data, with a proof. We found no earlier statement of $c_*$ as a CFL number
+in the sources we read. Three papers likely to contain a time-step condition for this
+scheme~\cite{murillo2007,murillo2009timestep,murillo2009} we have not read.
 
 \paragraph{A whole run.} The bound covers one step from wet data, and a step can return data that is no longer wet. After
 that it says nothing, and no CFL limit, however small, protects every run. Take $g=\Delta x=1$ and two cells with

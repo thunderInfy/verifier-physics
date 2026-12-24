@@ -1,7 +1,8 @@
-# Does an earlier paper already give our Roe depth bound? Six sources checked
+# Does an earlier paper already give our Roe depth bound? Seven sources checked
 
 **Update, 2026-12-24.** A sixth source, Murillo and Navas-Montilla 2016 (section 7), does not state our limit but comes closest:
-its time-step restriction (214), minimised over wet data, gives our constant 0.885433. The minimisation is ours. The next
+its time-step restriction (214), minimised over wet data, gives our constant 0.885433. The minimisation is ours. A seventh,
+Murillo and García-Navarro 2010 (section 8), does not state it either; its restriction (76)–(77) is for subcritical faces. The next
 paragraphs are about the first five sources.
 
 **Answer: not found in the first five.** None states a CFL number for positive depth with the unmodified Roe scheme, and
@@ -16,9 +17,9 @@ Read literally for one step at a fixed CFL number and carried over to depth in s
 wet pairs can have a negative Roe middle depth. Section 1 explains why we see no conflict, and Gallice 2003
 (pp. 695, 700) says outright that positive intermediate states are not necessary.
 
-Limits: this is a check of six sources, not a literature search. Einfeldt et al. was read in full. Gallice was read
-except for the MHD algebra, which was skimmed. The others were read in part, as listed below. Formulas quoted here were
-checked on the page images, except those in section 7.
+Limits: this is a check of seven sources, not a literature search. Einfeldt et al. and the 2010 paper were read in full. Gallice
+was read except for the MHD algebra, which was skimmed. The others were read in part, as listed below. Formulas quoted here were
+checked on the page images; for section 7 these are the pages of the author copy.
 
 **Our result**, as defined in `ROE_BOUND.md`: 1D shallow water, Roe's scheme without entropy fix, first order, one
 step, three cells, positive depths, both pairs wet (v_R − v_L < 2(√(g·h_L) + √(g·h_R))), real arithmetic. State CFL is λS with
@@ -27,7 +28,8 @@ fails at λS = 0.885706. Both are proved in Lean (`../roe-lean/RESULTS.md`; 0.83
 sharp. The exact state limit, about 0.885433, is a limit we proved by hand on 18 Dec, now in Lean
 (`../roe-limit-lean/RESULTS.md`): it is the one real root of 864c³ − 1161c² + 738c − 343, it is itself safe, and every
 larger c has a failing case. The program did not find it: its number stays 0.8325. We claim no novelty for any of these.
-The prior-art question stays open until the Murillo papers are read (section 4 in full, and the three at the end of section 6).
+The prior-art question stays open until the 2008 and 2009 Murillo papers are read (end of section 6), and the rest of the 2012 one
+(section 4). The 2007 paper listed at the end of section 8 is unread too.
 
 ## 1. Einfeldt, Munz, Roe, Sjögreen 1991, "On Godunov-type methods near low densities", J. Comput. Phys. 92, 273–295
 
@@ -149,7 +151,7 @@ are enough is open: do not write that they are not.
 Do not write: "first" or "new"; that we refute the 1991 paper; that Roe's scheme is positivity preserving at CFL 0.8325
 (one step and wet pairs only); that 0.8325 is sharp, or that the program found the exact limit.
 
-Sources to read before a stronger statement, all cited in the papers above and not checked by us:
+Sources to read before a stronger statement, all cited in the papers above and not checked by us unless marked as read:
 - B. Dubroca, "Positively conservative schemes for Gas Dynamics", C. R. Acad. Sci. Paris 329 (1999), 827–832. Gallice (p. 674)
   cites it for positive Roe schemes; it appears to use a different Roe matrix.
 - Murillo, García-Navarro, Burguete, "Time step restrictions for well-balanced shallow water solutions in non-zero velocity
@@ -157,8 +159,8 @@ Sources to read before a stronger statement, all cited in the papers above and n
   is about friction terms.
 - Murillo, García-Navarro, Burguete, "Conservative numerical simulation of multicomponent transport in two-dimensional unsteady
   shallow water flow", J. Comput. Phys. 228 (2009) 5539–5573.
-- Murillo, García-Navarro, J. Comput. Phys. 229 (2010) 4327–4368, added 2026-12-24 (section 7). Of the works we saw cited, these
-  three are the likeliest to hold a time-step condition for Roe's scheme in shallow water.
+- Murillo, García-Navarro, J. Comput. Phys. 229 (2010) 4327–4368, added 2026-12-24 (section 7): read, see section 8. Of the unread
+  works we saw cited, the two before this one are the likeliest to hold a time-step condition for Roe's scheme in shallow water.
 
 Correction, 2026-12-24: this list gave the first of these as volume 56 (2008), 661–686, as the reference lists of the 2012 and 2016
 papers do. Those data belong to a paper on solute transport by the same authors (doi 10.1002/fld.1546). Checked on Crossref.
@@ -221,7 +223,7 @@ a cell with two faces. (214) looks at one face; we saw no argument that the cond
 **What the paper has:** the mechanism behind the failure side. Minimising (214) over wet data shows that no larger CFL number works.
 
 **A gap in the step rule, our calculation.** With h⋆ < 0 at a subcritical face the paper asks for a smaller step but gives no
-formula, and (114) alone is not enough. Unmodified Roe, depths 1, 1, 1, velocities −1, 5/2, −1, g = 1: both faces are wet and
+formula (the 2010 paper does, (76)–(77), section 8), and (114) alone is not enough. Unmodified Roe, depths 1, 1, 1, velocities −1, 5/2, −1, g = 1: both faces are wet and
 subcritical, (114) allows Δt/Δx = 4/7 (our λS = 2), and the middle depth becomes −1/2 (exact fractions).
 
 **On statement 3.** The fix is that of Harten and Hyman, used only when a cell speed changes sign, λ_i < 0 < λ_{i+1}
@@ -236,7 +238,7 @@ allow for h⋆ < 0 with the fix and ask for a smaller step.
 - [2] LeVeque, *Finite Volume Methods for Hyperbolic Problems*, Cambridge 2002: the step (114); h⋆ < 0 in strong expansions.
 - [14] Murillo, García-Navarro, J. Comput. Phys. 231 (2012) 6861–6906 (section 4), and [32] Murillo, García-Navarro, "Weak solutions
   for partial differential equations with source terms: application to the shallow water equations", J. Comput. Phys. 229 (2010)
-  4327–4368: negative depth "explained and remedied" (p. 3). **[32] is the Roe solver with source terms itself; we have not read it.**
+  4327–4368: negative depth "explained and remedied" (p. 3). **[32] is the Roe solver with source terms itself; read in section 8.**
 - [36] Murillo, García-Navarro, Burguete, "Time step restrictions…" (full, corrected data in section 6), and [34] Burguete,
   García-Navarro, Murillo, "Friction term discretization and limitation to preserve stability and conservation in the 1D
   shallow-water model…", Int. J. Numer. Meth. Fluids 54 (2008) 403–425: step size with explicit friction (p. 3).
