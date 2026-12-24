@@ -18,6 +18,11 @@ For every nu in (L, 1] there are data with max|u| = 1, so lam = nu, for which bo
 or off. So L cannot be raised in any of the four statements. PROVED BY HAND below; the script checks each line on
 exact rational data (EXACT CHECK).
 
+**Independent derivation.** One clean-room AI session (gpt-6.3-astra, effort high) that had not seen this note was given the
+step with minmod, textbook superbee, van Leer and MC. It reached the same limits, with a proof of both directions. One of
+us, an AI session on our team, read that proof in full and found no gap; it is not machine-checked. See
+[blind/README.md](blind/README.md).
+
 **Prior art.** In the sources we could read we found sufficient conditions, for this step under extra assumptions and
 for different schemes, and no exact threshold and no bound 7/8, 3/4 or 1 - P/8. Some relevant papers could not be
 obtained. See "Prior art" for what was and was not read.
@@ -195,6 +200,17 @@ is not a bug report.
   [-1, -5/8, 5/2, -7/8]. A cell reaches 5/2, above every old cell, while the total variation falls from 8 to 7.
 - Periodic [1, -1], fix on: both wave speeds are 0, so the wave Courant number is 0 at every step size. At nu = 10 the
   result is [-4, 4]. Both (R) and (T) fail, so with the fix on no bound on the wave Courant number is enough.
+
+**Both are first-order effects.** In these two examples the limited correction is zero at every interface, so the first-order step
+gives the same values, for limiters 1 to 4, fix off and on (EXACT CHECK). The cause is how the speed is measured, not the
+limiter and not the first-order scheme. (l + r)/2 is the true speed of a shock between l and r, but the edges of a rarefaction
+move at l and r. In [-1, 2, -1, 0] the jumps -1 to 2 and -1 to 0 are rarefactions with largest edge speeds 2 and 1, and both are
+reported as 1/2. [1, -1] has one rarefaction, with edges at -1 and 1, reported as 0. If rarefactions are measured by their edge
+speeds, the wave Courant number of periodic non-constant data equals nu max|u|: no speed exceeds max|u|, and it is reached
+where |u| is largest, since a positive maximum has a jump up to it and a negative minimum a jump up from it (PROVED BY HAND).
+
+The size at wave Courant number 9/10, on one example, not a maximum: nu = 9/5 on [-1, 2, -1, 0] gives a cell 13/5, against an
+old maximum of 2, with the fix off or on. With the fix on the total variation goes from 8 to 10 (EXACT CHECK).
 
 **Total variation with the fix off**, the setting of `SCOPE.md`. The family above has two neighbouring cells equal to 1,
 so its wave Courant number is nu as well. Hence (T) can fail just above L for each of the five limiters. PROVED BY HAND
