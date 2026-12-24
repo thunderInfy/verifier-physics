@@ -12,11 +12,13 @@ finite sum (a "stall"), and no complete proof that there is none.
   proved. One cell is trivial: ghost copies leave it unchanged.
 
 **Status.** The proof is by hand *with computer help*: six inequalities in two variables and two depth bounds (marked [c]) are
-proved by interval arithmetic on rational numbers, without rounding. A second reader rederived sections 2 to 4 and the statements
-of section 3, found four gaps in section 4, which are repaired here, and tested every bound of section 4 on 1.5 million random pairs
-with speeds up to 1e7 and r down to 1e-7. The repair also corrects the lower bound of h_b⁺ in zone F. The hand part is not
-machine-checked. Its weakest place is section 4, zones T1, T2 and Z. No step rests on sampling. The script is
-`uv run python -B research/milestone-sw/roe_hh1_time.py` (about 70 s); it prints every measured or computed number below.
+proved by interval arithmetic on rational numbers, without rounding. Two further AI sessions on our team refereed it. The first
+rederived sections 2 to 4 and the statements of section 3, found four gaps in section 4, which are now fixed, and tested every bound
+of section 4 on 1.5 million random pairs with speeds up to 1e7 and r down to 1e-7. The second rederived by hand only the repaired
+parts of section 4, without the two [c] bounds of zone Z. No one outside the team has checked the proof. The repair also corrects
+the lower bound of h_b⁺ in zone F. The hand part is not machine-checked. Its weakest place is section 4, zones T1, T2 and Z. No step
+rests on sampling. The script is `uv run python -B research/milestone-sw/roe_hh1_time.py` (about 70 s); it prints every measured or
+computed number below.
 
 Setting: that of [ROE_EFIX_BOUND.md](ROE_EFIX_BOUND.md) with hh1, g = 1, dt/dx = λ = C/S, S = max(|u| + √h) at the start of
 the step. That page proves that all depths stay positive for C ≤ 2/3.
