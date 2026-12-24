@@ -17,13 +17,13 @@ min(β(θ), 4 − 2θ).
 Q(1, θ) = 16(θ − 1)², and the short form of β put into Q) and the root count (Sturm, where the curves cross) are all in section 2.
 The sufficiency proof (section 4) is entirely by hand and uses none of the four. The proof was written and checked by one AI session on our team. Since then two
 further AI sessions on our team have each read every step of the hand proof and found no fault. No one outside the team has
-checked it. This hand proof is not machine-checked, but the result is; see the next paragraph.
+checked it. This hand proof is not machine-checked; the limit in its short form is, see the next paragraph.
 
 **Lean.** `lean/GodunovLimit.lean` proves the limit in Lean 4 with Mathlib (`exact_limit`, no `sorry`, standard axioms only): for
 1 ≤ θ ≤ 2 the t₀ of section 2 exists and is unique, and for every λ > 0 the range is kept if and only if λ ≤ min(D(t₀), 4 − 2θ), where
 D(t₀) is the short form of β. It follows the proof of the independent derivation below, not sections 3 and 4. The quartic, the
 curve crossing and the equality of D(t₀) with the first definition of β are not in Lean. The run is recorded in
-`lean/GodunovLimit.check.txt`; `lean/check_godunov_limit.py` repeats it and compares the Lean scheme with `blind/scheme.py`.
+`lean/GodunovLimit.check.txt`; `lean/check_godunov_limit.py` repeats it and compares the Lean scheme with `blind/scheme.py` on 300 rational stencils.
 
 **Independent derivation.** A clean-room AI session that had not seen this note was given only the scheme and the question, and
 reached the same limit with its own proof. The question hinted at the answer for θ = 2. It was one run of gpt-6.3-astra at high effort,
