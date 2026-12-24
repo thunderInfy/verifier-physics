@@ -428,8 +428,9 @@ conservative" means that density and internal energy stay positive (the set G in
   physical ones.
 - p.283 (CITED): weaker speed conditions (4.9) also suffice: (b_r - u_r)² ≥ β²c_r² and (u_l - b_l)² ≥ β²c_l², with
   β² = (γ-1)/(2γ). The Appendix (pp.290-294) proves this for the middle state, with b_r ≥ u_r and b_l ≤ u_l ((A4),
-  p.292) and some algebra left out. (4.9) is called "the sharpest possible (in the one-dimensional case)"; no proof
-  of that is written out.
+  p.292) and some algebra left out. The paper calls these conditions "the sharpest possible" only among speeds where
+  each side's speed depends on that side's state alone: "(in the one-dimensional case) for" b_l = b_l(v_i) and
+  b_r = b_r(v_{i+1}) (p.283), "of the form" a_l = a(q_l) and a_r = a(q_r) (p.294); no proof of that is written out.
 - The proof states no time-step condition and no CFL number. Its cell average (4.3), p.281, takes each Riemann
   solution over half a cell. That the waves must stay within that half is our reading, not a sentence of the paper.
   The CFL bound 1/2 in (6.1), p.286, is the setting of the numerical tests.
