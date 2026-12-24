@@ -28,7 +28,7 @@ fails at λS = 0.885706. Both are proved in Lean (`../roe-lean/RESULTS.md`; 0.83
 sharp. The exact state limit, about 0.885433, is a limit we proved by hand on 18 Dec, now in Lean
 (`../roe-limit-lean/RESULTS.md`): it is the one real root of 864c³ − 1161c² + 738c − 343, it is itself safe, and every
 larger c has a failing case. The program did not find it: its number stays 0.8325. We claim no novelty for any of these.
-The prior-art question stays open until the 2008 and 2009 Murillo papers are read (end of section 6), and the rest of the 2012 one
+The prior-art question stays open until the two Murillo papers of 2009 are read (end of section 6), and the rest of the 2012 one
 (section 4). The 2007 paper listed at the end of section 8 is unread too.
 
 ## 1. Einfeldt, Munz, Roe, Sjögreen 1991, "On Godunov-type methods near low densities", J. Comput. Phys. 92, 273–295
@@ -136,17 +136,24 @@ Read: pp. 1561–1566. The rest was only searched by keyword.
 > positive. Roe's linearisation can violate this [Einfeldt et al. 1991], and Bouchut [2004, p. 24] sets Roe's scheme
 > aside because “it is not possible to analyze its positivity”. Positive intermediate states are sufficient but not
 > necessary for positive cell averages [Gallice 2003, pp. 695, 700]. We bound the new cell average directly, for
-> one step on wet shallow water data. Murillo and Navas-Montilla [2016, (214) and (224) of the author copy] restrict the time
-> step by the data at one supercritical face when the Roe middle depth is negative there; minimised over wet data (our
-> calculation), their restriction gives the same constant. For a negative middle depth at a subcritical face they ask for a
-> smaller step but give no formula. A cell has two faces, and we saw no argument that the two face conditions together are
-> enough. What we add is one CFL number for all wet data, with a proof. We found no earlier statement of the constant as a CFL
-> number in the sources listed.
+> one step on wet shallow water data.
+>
+> Two papers come closest. Murillo and García-Navarro [2010, (76), (77), (83)] and Murillo and Navas-Montilla [2016, (214),
+> (224)] restrict the time step by the data at one face when the Roe middle depth is negative, the 2010 paper at subcritical
+> and the 2016 paper at supercritical faces. (The equation numbers of the 2016 paper are those of the author copy; we have not
+> seen the journal version.) Minimised over wet data, which is our calculation, (214) gives the same constant. Neither states
+> one CFL number for all wet data. For a negative middle depth at a subcritical face the 2016 paper asks for a smaller step but
+> gives no formula. A cell has two faces, and we saw no argument that the two face conditions together are enough. What we add
+> is one CFL number for all wet data, with a proof. We found no earlier statement of the constant as a CFL number in the
+> sources we read. Three papers likely to contain a time-step condition for this scheme (Murillo et al., one of 2007 and two of
+> 2009) we have not read.
 
 Note, 2026-12-23: the wording now quotes Bouchut. It used to say "in that framework", a qualifier the book does not give.
 Note, 2026-12-24: the sentences on the 2016 paper are added. (214) and (224) were checked on the pages of the author copy
 (section 7). The numbers are the author copy's; we have not seen the journal version. Whether the two face conditions together
 are enough is open: do not write that they are not.
+Later note, 2026-12-24: the second paragraph now follows "Two papers come closest" in `papers/exact-step-limits/roe.tex`. It adds
+the 2010 paper (section 8) and the three unread papers.
 
 Do not write: "first" or "new"; that we refute the 1991 paper; that Roe's scheme is positivity preserving at CFL 0.8325
 (one step and wet pairs only); that 0.8325 is sharp, or that the program found the exact limit.
@@ -160,7 +167,8 @@ Sources to read before a stronger statement, all cited in the papers above and n
 - Murillo, García-Navarro, Burguete, "Conservative numerical simulation of multicomponent transport in two-dimensional unsteady
   shallow water flow", J. Comput. Phys. 228 (2009) 5539–5573.
 - Murillo, García-Navarro, J. Comput. Phys. 229 (2010) 4327–4368, added 2026-12-24 (section 7): read, see section 8. Of the unread
-  works we saw cited, the two before this one are the likeliest to hold a time-step condition for Roe's scheme in shallow water.
+  works we saw cited, the two before this one and the 2007 paper ([11] at the end of section 8) are the likeliest to hold a
+  time-step condition for Roe's scheme in shallow water.
 
 Correction, 2026-12-24: this list gave the first of these as volume 56 (2008), 661–686, as the reference lists of the 2012 and 2016
 papers do. Those data belong to a paper on solute transport by the same authors (doi 10.1002/fld.1546). Checked on Crossref.
@@ -305,7 +313,9 @@ saw no theorem and no proof for a cell with two faces.
 variants and our numbers do not carry over to it.
 
 **Works it cites on time steps or positive depth, not looked at by us** (its numbers): [4] Brufau, Vázquez-Cendón, García-Navarro, Int. J.
-Numer. Meth. Fluids 39 (2002) 247–275 (wetting and drying); [9] LeVeque 2002, p. 311; [11] Murillo, Burguete, Brufau, García-Navarro, "The
+Numer. Meth. Fluids 39 (2002) 247–275 (wetting and drying); [9] LeVeque 2002, p. 311; [11] Murillo, García-Navarro, Burguete, Brufau, "The
 influence of source terms on stability, accuracy and conservation in two-dimensional shallow flow simulation using triangular finite
-volumes", same journal 54 (2007) 543–590; [18] Toro 1997, p. 526; [19] Toro, *Shock-Capturing Methods for Free-Surface Shallow Flows*,
-Wiley 2001, p. 109. [12] and [13] are the 2008 and 2009 papers of section 6; [12] is again given as "56 (2008) 661–686".
+volumes", same journal 54(5) (2007) 543–590, doi 10.1002/fld.1417 (publisher's author order; the 2010 paper's list prints
+García-Navarro last); [18] Toro 1997, p. 526; [19] Toro, *Shock-Capturing Methods for Free-Surface Shallow Flows*,
+Wiley 2001, p. 109. [12] and [13] are the two 2009 papers of section 6 ([12] went online in
+December 2008); [12] is again given as "56 (2008) 661–686".

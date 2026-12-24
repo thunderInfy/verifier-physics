@@ -13,7 +13,8 @@ book in part. So has Gallice (2003), except for some algebra that was only
 skimmed. Notes: [ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md).
 The verdict has not changed: no earlier statement of a CFL number for positive
 depth with the unmodified Roe scheme was found. It is still provisional,
-because three papers by Murillo et al. (two of 2009, one of 2010) are unread.
+because three papers by Murillo et al. (two of 2009, one of 2010) were unread
+on that date; the next note updates this.
 Details are [below](#not-read-and-what-to-look-up).
 
 **Note, 2026-12-24.** Murillo and Navas-Montilla (2016) is now read in part, from
@@ -21,6 +22,11 @@ extracted text. It has a time-step restriction for positive depth with Roe's
 solver that depends on the data. It gives no CFL number for it, but minimised
 over wet data (our calculation) it gives our one-step constant 0.885433. See
 section 7 of [ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md).
+Murillo and García-Navarro (2010) is read too (section 8 there). None of our
+limits is in it. It restricts the step by the data at one subcritical face when
+the Roe middle depth is negative, and states no one CFL number for all wet data.
+The verdict stays provisional: three papers by Murillo et al., two of 2009 and
+one of 2007, are unread.
 
 Part of what we have is already known, or follows in a few lines:
 
@@ -205,10 +211,16 @@ and controller results.
 abstract only). Also three papers not listed below: Murillo et al., Int. J.
 Numer. Meth. Fluids 60(12) (2009) 1351–1377, doi 10.1002/fld.1939 (corrected
 2026-12-24; we had volume 56, 661–686, which is another paper); Murillo et al.,
-J. Comput. Phys. 228 (2009) 5539; and Murillo and García-Navarro, J. Comput.
-Phys. 229 (2010) 4327. Of the works we saw cited, these three are the likeliest to hold a
+J. Comput. Phys. 228 (2009) 5539–5573; and Murillo, García-Navarro, Burguete and
+Brufau, Int. J. Numer. Meth. Fluids 54(5) (2007) 543–590, doi 10.1002/fld.1417.
+Of the unread works we saw cited, these three are the likeliest to hold a
 time-step condition for Roe's scheme in shallow water, so they, not item 1, are
 now the ones to check before any claim of priority.
+
+*Update, 2026-12-24:* the third paper here used to be Murillo and García-Navarro,
+J. Comput. Phys. 229 (2010) 4327–4368. It is now read, and none of our limits is in
+it: [ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md), section 8. The
+2007 paper is added.
 
 1. **Einfeldt, Munz, Roe, Sjögreen**, JCP 92 (1991) 273–295,
    doi 10.1016/0021-9991(91)90211-3. **This one can change the verdict.** Read
@@ -236,5 +248,6 @@ now the ones to check before any claim of priority.
    Roe-type schemes. Check for a restriction to wet data.
 
 The absence of a statement in a search is weak evidence. Item 1 has been read.
-The three papers by Murillo et al. (two of 2009, one of 2010) are still unread and should be
+So has the 2010 paper by Murillo and García-Navarro (update, 2026-12-24). Three
+papers by Murillo et al. (two of 2009, one of 2007) are still unread and should be
 checked before any claim of priority.
