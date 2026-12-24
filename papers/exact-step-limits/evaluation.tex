@@ -1,10 +1,7 @@
 \section{Evaluation}
 \label{sec:eval}
 
-This section is about the program of Section~\ref{sec:sharp}, on fluxes it had not seen.
-Appendix~\ref{sec:oldchecker} has two more measurements, which are about the older Python checker of Section~\ref{sec:claim}.
-
-We knew the 17 development formulas while building the program. To see how it does on others, we froze the program and the
+This section is about the program of Section~\ref{sec:sharp}, on fluxes it had not seen. We knew the 17 development formulas while building the program. To see how it does on others, we froze the program and the
 judge that checks its answers, and wrote down the inputs, the failure rules and ten predictions before any input existed. The
 run was done once. There were three sets of flux formulas for Burgers' equation.
 \begin{itemize}
@@ -17,8 +14,9 @@ construction.
 The plan written before the run also promises one more list, of about 10 fluxes from a colleague, with a row of its own. It has
 not been run.
 
-The judge tries to contradict each answer by routes outside Lean: a check in exact rational arithmetic, a separate search for
-two triples that show a failure, and another reader of the formula.
+The judge tries to contradict each answer by routes outside Lean: a check in exact rational arithmetic, by the same Python code
+as the fallback in Section~\ref{sec:sharp}; a separate search for two triples that show a failure; and another reader of the
+formula.
 
 \begin{table}[h]
 \centering\small
@@ -37,16 +35,22 @@ I & 20 & 0 & 0 & 20 & 0 & 0\\
 No answer was contradicted (Table~\ref{tab:unseen}), and each of the 151 limits comes with a Lean proof. On set A the median
 time was 3.5 seconds and the largest 10.6 seconds.
 
-Coverage is narrow. The 17 answered formulas of set A are only 7 distinct functions, and 6 of those were already among our
-development fluxes. The seventh is Tadmor's entropy-conservative flux~\cite{tadmor1987} with local Lax--Friedrichs dissipation.
-We counted two formulas as the same function when they have equal values at 55 pairs of states. That is a test and not a
-proof, and they may differ elsewhere.
-So set A shows that the program reads other people's spelling of textbook fluxes, and says little about other functions. Of the
-33 formulas without an answer, 16 use \texttt{if} and 14 others use $\Delta t/\Delta x$ inside the flux. The second group
-includes the Lax--Friedrichs scheme, which the program cannot treat. We wrote the generator of set B, so its answer rate says
+Coverage is narrow. The 17 answered formulas of set A are only 7 distinct functions, and 6 of those were already among the 42
+formulas we had run before the freeze, the 17 development formulas and 25 others. The seventh is Tadmor's entropy-conservative
+flux~\cite{tadmor1987} with local Lax--Friedrichs dissipation. We counted two formulas as the same function when they have equal
+values at 55 pairs of states. That is a test and not a proof, and they may differ elsewhere. So set A shows that the program
+reads other people's spelling of textbook fluxes, and says little about other functions.
+
+Of the 33 formulas of set A without an answer, 16 use \texttt{if} and 14 others use $\Delta t/\Delta x$ inside the flux, one of
+them together with a CFL number. The last three have a parameter, a square root, and a division by an expression in the states.
+The group with $\Delta t/\Delta x$ includes the Lax--Friedrichs scheme, which the program cannot treat. The 66 formulas of
+set B without an answer have one reason: the program reads them but does not support that form of flux. They all come from the
+one part of our generator that makes no promise of monotonicity. We wrote the generator, so the answer rate on set B says
 nothing about coverage.
 
-Three of the ten predictions failed, all on set A. The program answered more of the plain formulas than we expected, 17 of 18.
+Three of the ten predictions failed, all on set A. We call a formula \emph{plain} if it uses only the two states and, of the
+functions, only \texttt{abs}, \texttt{max} and \texttt{min}. The program answered more of these than we expected, 17 of 18. The
+one it refused divides by an expression in the states.
 The exact check confirmed more of the positive limits alone than we expected, 11 of 11. And we expected at least one
 formula that is not the flux its author named, but two model readers found none. They opened no source, so this does not
 verify the names.

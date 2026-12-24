@@ -5,19 +5,21 @@
 \item \emph{Rounding.} Our theorems are about real numbers. A solver uses floating point, and
 Section~\ref{sec:roe} has an example where a depth that is positive in real arithmetic rounds to zero.
 \item \emph{Running code.} The link in Section~\ref{sec:burgers} reads the source of a setup and does not observe its run. In
-Section~\ref{sec:order2} the step was transcribed by hand and compared by tests.
-\item \emph{Other equations and orders.} The automatic method is for three-point fluxes on Burgers' equation. Our second-order
-limits are for Burgers' equation only, and our results for systems are for shallow water in one dimension, over a flat bottom.
-\item \emph{Fluxes the program cannot read.} It gives no answer for a flux that uses $\Delta t/\Delta x$ or \texttt{if}. This
-leaves out the Lax--Friedrichs scheme.
-\item \emph{The Python parts.} The wrapper around the verified program and the older checker are ordinary code. No proof covers
-them.
-\item \emph{Automation beyond Burgers.} We tried once to find Roe's limit automatically, and it failed. One failure does not
-show that the task is out of reach, and we have no success to report either.
+Section~\ref{sec:order2} we transcribed the step and compared it with the source by tests.
+\item \emph{Other equations and orders.} The program of Section~\ref{sec:sharp} is for three-point fluxes on Burgers' equation.
+Our second-order limits are for Burgers' equation only, and our results for systems are for shallow water in one dimension, over
+a flat bottom.
+\item \emph{Fluxes without an answer.} The program cannot read a flux that uses $\Delta t/\Delta x$ or \texttt{if}. This leaves
+out the Lax--Friedrichs scheme. Some fluxes that it can read get no number either.
+\item \emph{The Python parts.} The command around the verified program, with its fallback, is ordinary code. No proof covers it.
+\item \emph{Automation beyond Burgers.} One AI session wrote one program to find Roe's limit, and it failed. One failure does
+not show that the task is out of reach, and we have no success to report either.
 \item \emph{Independent replay.} The proofs behind Sections~\ref{sec:order2} and~\ref{sec:roe} are not compiled again by
-our continuous integration, which checks recorded runs against the files. Nobody outside our team has replayed them.
+our continuous integration, which only checks that the files have not changed since our recorded runs. Nobody outside our team has
+replayed them.
 \item \emph{Open values.} For van Leer's limiter we do not know the largest excess at $0.9$. We have no proved bound on the rise
 of the total variation above the limits of Section~\ref{sec:order2}.
 \item \emph{Unread papers.} We could not read some papers that may bear on our limits, among
-others~\cite{murillo2008,murillo2009,jiang2009}, and we read only a preview of another~\cite{tongyanchen2023}. Some of our limits may be in them.
+others~\cite{murillo2009timestep,murillo2009,murillo2010,jiang2009}, and we read only a preview of another~\cite{tongyanchen2023}.
+Some of our limits may be in them.
 \end{itemize}

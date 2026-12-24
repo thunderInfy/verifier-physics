@@ -88,34 +88,6 @@
   doi       = {10.1145/3372885.3373824}
 }
 
-@inproceedings{z3,
-  author    = {de Moura, L. and Bj{\o}rner, N.},
-  title     = {{Z3}: An Efficient {SMT} Solver},
-  booktitle = {Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2008)},
-  series    = {Lecture Notes in Computer Science},
-  volume    = {4963},
-  pages     = {337--340},
-  publisher = {Springer},
-  address   = {Berlin, Heidelberg},
-  year      = {2008},
-  doi       = {10.1007/978-3-540-78800-3_24}
-}
-
-@inproceedings{cvc5,
-  author    = {Barbosa, H. and Barrett, C. and Brain, M. and Kremer, G. and Lachnitt, H. and Mann, M. and
-               Mohamed, A. and Mohamed, M. and Niemetz, A. and N{\"o}tzli, A. and Ozdemir, A. and Preiner, M. and
-               Reynolds, A. and Sheng, Y. and Tinelli, C. and Zohar, Y.},
-  title     = {{cvc5}: A Versatile and Industrial-Strength {SMT} Solver},
-  booktitle = {Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2022)},
-  series    = {Lecture Notes in Computer Science},
-  volume    = {13243},
-  pages     = {415--442},
-  publisher = {Springer},
-  address   = {Cham},
-  year      = {2022},
-  doi       = {10.1007/978-3-030-99524-9_24}
-}
-
 @inproceedings{boldo2010,
   author    = {Boldo, Sylvie and Cl{\'e}ment, Fran{\c{c}}ois and Filli{\^a}tre, Jean-Christophe and Mayero, Micaela and Melquiond, Guillaume and Weis, Pierre},
   title     = {Formal Proof of a Wave Equation Resolution Scheme: The Method Error},
@@ -190,15 +162,6 @@
   doi     = {10.1006/jsco.1997.0121}
 }
 
-@misc{mishranotes2023,
-  author       = {Mishra, Siddhartha and Fjordholm, Ulrik S. and Abgrall, R{\'e}mi},
-  title        = {Numerical methods for conservation laws and related equations},
-  howpublished = {Lecture notes, course MAT4301, University of Oslo, autumn 2023 course copy},
-  year         = {2023},
-  url          = {https://www.uio.no/studier/emner/matnat/math/MAT4301/h23/numcl_notes.pdf},
-  note         = {Accessed December 2026}
-}
-
 @article{laurel2025phocus,
   author    = {Laurel, Jacob and Laguna, Ignacio and H{\"u}ckelheim, Jan},
   title     = {Synthesizing Sound and Precise Abstract Transformers for Nonlinear Hyperbolic {PDE} Solvers},
@@ -222,6 +185,7 @@
 }
 
 @misc{shockconfidence2025,
+  author       = {Gorard, Jonathan and Hakim, Ammar},
   title        = {{Shock with Confidence: Formal Proofs of Correctness for Hyperbolic Partial Differential Equation Solvers}},
   howpublished = {arXiv:2503.13877 [cs.LO]},
   year         = {2025},
@@ -233,7 +197,7 @@
   title  = {{F}ormal {P}apers: {A} {S}hared {L}ean 4 {L}ibrary and {F}ormalized {P}aper {C}orpus},
   year   = {2026},
   url    = {https://github.com/google-deepmind/formal-papers},
-  note   = {File \path{PaperLib/NumericalAnalysis/FiniteVolume/ScalarRiemannEntropy.lean}, revision \texttt{91adefe64612} of 5 December 2026, read 23 December 2026}
+  note   = {Revision \texttt{91adefe64612} of 5 December 2026. Files \path{ScalarRiemannEntropy.lean} (scalar fluxes) and \path{KineticFlux.lean} (shallow water, one step) in \path{PaperLib/NumericalAnalysis/FiniteVolume}. Whole runs for shallow water: \path{SchemePositivity.lean} in the project's separate repository for the paper arXiv:2512.02989. Read 23 December 2026}
 }
 
 @misc{tauceti,
@@ -303,16 +267,37 @@
   url    = {https://perso.ensta.fr/~pelanti/ef_PQV.pdf}
 }
 
-@article{murillo2008,
+@article{murillo2009timestep,
   author  = {Murillo, J. and Garc{\'i}a-Navarro, P. and Burguete, J.},
-  title   = {Analysis of a second-order upwind method for the simulation of solute transport in {2D} shallow water flow},
+  title   = {Time step restrictions for well-balanced shallow water solutions in non-zero velocity steady states},
   journal = {International Journal for Numerical Methods in Fluids},
-  volume  = {56},
-  number  = {6},
-  pages   = {661--686},
-  year    = {2008},
-  doi     = {10.1002/fld.1546},
-  note    = {Not read}
+  volume  = {60},
+  number  = {12},
+  pages   = {1351--1377},
+  year    = {2009},
+  doi     = {10.1002/fld.1939}
+}
+
+@article{murillo2010,
+  author  = {Murillo, J. and Garc{\'i}a-Navarro, P.},
+  title   = {Weak solutions for partial differential equations with source terms: Application to the shallow water equations},
+  journal = {Journal of Computational Physics},
+  volume  = {229},
+  number  = {11},
+  pages   = {4327--4368},
+  year    = {2010},
+  doi     = {10.1016/j.jcp.2010.02.016}
+}
+
+@article{murillonavas2016,
+  author  = {Murillo, J. and Navas-Montilla, A.},
+  title   = {A comprehensive explanation and exercise of the source terms in hyperbolic systems using {Roe} type solutions. {A}pplication to the {1D}-{2D} shallow water equations},
+  journal = {Advances in Water Resources},
+  volume  = {98},
+  pages   = {70--96},
+  year    = {2016},
+  doi     = {10.1016/j.advwatres.2016.10.019},
+  note    = {Author copy: \url{https://zaguan.unizar.es/record/70660}}
 }
 
 @article{murillo2009,
@@ -323,8 +308,7 @@
   number  = {15},
   pages   = {5539--5573},
   year    = {2009},
-  doi     = {10.1016/j.jcp.2009.04.039},
-  note    = {Not read}
+  doi     = {10.1016/j.jcp.2009.04.039}
 }
 
 @article{jiang2009,
@@ -335,8 +319,7 @@
   number  = {3},
   pages   = {403--422},
   year    = {2009},
-  doi     = {10.4310/maa.2009.v16.n3.a8},
-  note    = {Not read}
+  doi     = {10.4310/maa.2009.v16.n3.a8}
 }
 
 @article{tongyanchen2023,
@@ -346,8 +329,7 @@
   volume  = {474},
   pages   = {111805},
   year    = {2023},
-  doi     = {10.1016/j.jcp.2022.111805},
-  note    = {Preview read only}
+  doi     = {10.1016/j.jcp.2022.111805}
 }
 
 @article{sabac1997,

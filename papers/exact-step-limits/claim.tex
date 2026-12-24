@@ -45,13 +45,12 @@ they describe what the author of the file had in mind.
 of its library Mathlib~\cite{mathlib2020}. What remains to be trusted is the kernel, the compiled library, and that the
 definitions say what we mean.
 \item \emph{By hand}: a written proof that no machine has checked.
-\item \emph{Exact check}: a computation in exact arithmetic that decides one finite question, such as a counterexample.
+\item \emph{Exact check}: a computation in exact arithmetic, without a Lean proof, that decides one finite question, such as a
+counterexample or whether two polynomials are equal.
+\item \emph{Outward-rounded intervals}: a computation that replaces each number by an interval and rounds its ends outward, so
+that the true value stays inside. No proof covers the code.
+\item \emph{Argued}: a written argument about code or settings, less formal than a proof.
 \item \emph{Tested}, \emph{searched} or \emph{measured}: evidence from running code. Tests can miss a failure, and a search
 that finds nothing proves nothing.
 \end{itemize}
 Results from other authors carry a citation. Everything about schemes is in real arithmetic unless we say otherwise.
-
-The files are also read by an older checker, written in Python with exact arithmetic, which handles more kinds of claims than
-the verified program of the next section. It answers \emph{verified}, \emph{refuted}, \emph{unknown} or \emph{malformed}. A
-claim about an empty set of states is malformed: every statement about such a set is true, so calling it verified would
-mislead. Section~\ref{sec:eval} reports how the program did, and Appendix~\ref{sec:oldchecker} how the older checker did.

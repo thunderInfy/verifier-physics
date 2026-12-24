@@ -1,0 +1,38 @@
+\section{Where the proofs are}
+\label{sec:proofs}
+
+The proofs, programs and records are in the public repository \url{https://github.com/thunderInfy/verifier-physics}. The paths
+in Table~\ref{tab:proofs} are those of commit \texttt{ee11a44d}. The Lean version is 4.30.0-rc1.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{The main theorems. Paths are under \texttt{research/}.}\label{tab:proofs}
+\begin{tabular}{@{}>{\raggedright}p{0.23\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\toprule
+Statement & File & Theorem\\
+\midrule
+The program's answer is right (Section~\ref{sec:sharp}) & \path{next-paper/spec-to-bound/SpecToBound.lean} &
+\path{sound}, \path{sound_inconsistent}, \path{sound_pde}\\
+\addlinespace
+Godunov, Lean rows of Table~\ref{tab:links} & \path{milestone-burgers/Godunov.lean} & \path{godunov_H2_to_H6}\\
+Error for one jump, variable steps & \path{milestone-burgers/ShockRate.lean} & \path{jump_rate}\\
+\addlinespace
+PyClaw step, $1-P/8$ & \path{milestone-order2/exact-limit-lean/NotAbove.lean} & \path{pyclaw_range_iff},
+\path{pyclaw_tv_iff}\\
+Superbee formula, $3/4$ & same file & \path{superbee_range_iff}, \path{superbee_tv_iff}; with the fix
+\path{superbee_fix_range_iff}, \path{superbee_fix_tv_iff}\\
+Excess at $0.9$ & \path{milestone-order2/exact-limit-lean/Excess.lean} & \path{excess}, \path{excess_fix},
+\path{excess_attained}\\
+MUSCL-Hancock & \path{muscl-hancock/lean/RusanovLimit.lean}, \path{muscl-hancock/lean/GodunovLimit.lean} &
+\path{exact_limit} in each\\
+\addlinespace
+Roe, one step & \path{next-paper/roe-limit-lean/Limit.lean} & \path{result}\\
+Roe, whole run & \path{next-paper/roe-run-lean/Run.lean} & \path{run_ends}, \path{no_cfl_limit_for_a_run}\\
+Roe, longer rows & \path{next-paper/roe-run-lean/LongRun.lean} & \path{long_run_ends}, \path{no_cfl_limit_on_a_row}\\
+First entropy fix, $2/3$ & \path{next-paper/hh1-run-lean/Limit.lean} & \path{hh1_limit}\\
+Second entropy fix, $0.88856$ & \path{next-paper/hh2-run-lean/Hh2Limit.lean} & \path{hh2_limit}\\
+Second fix, finite time & \path{next-paper/hh2-run-lean/Hh2Stall.lean} & \path{hh2_stalls_at_every_cfl}\\
+HLL, whole run & \path{next-paper/hll-run-lean/HllRun.lean} & \path{hll_run_positive}\\
+\bottomrule
+\end{tabular}
+\end{table}

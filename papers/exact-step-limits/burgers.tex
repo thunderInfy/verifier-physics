@@ -1,18 +1,18 @@
-\section{From one spec to a solver run: Burgers}
+\section{From one spec to one solver setup: Burgers}
 \label{sec:burgers}
 
 A theorem about a scheme says something about a computation only if the computation runs that scheme, with a step the theorem
 allows. This section follows one example through every link. The scheme is Godunov's for Burgers' equation, written as a spec
-file. The computation is one PyClaw setup. The conclusion wanted at the end is convergence to the entropy solution.
+file. The computation is the one that a PyClaw setup file describes. We read that file and PyClaw's defaults, and we did not run
+PyClaw for this. The conclusion wanted at the end is convergence to the entropy solution.
 
 The setup has fixed steps with $\Delta t/\Delta x=1/2$, the entropy fix on, a jump from $-1$ to $1$ as initial data, 200 cells
-and 100 steps to time $1/2$. Table~\ref{tab:links} lists the links. ``Exact check'' means an exact computation in Python with
-rational numbers or polynomials, without a Lean proof. ``Argued'' means a written argument.
+and 100 steps to time $1/2$. Table~\ref{tab:links} lists the links.
 
 \begin{table}[t]
 \centering\small
-\caption{Every link from the spec to the run, and how it is known.}\label{tab:links}
-\begin{tabular}{@{}p{0.60\linewidth}p{0.34\linewidth}@{}}
+\caption{Every link from the spec to the run that the setup describes, and how it is known.}\label{tab:links}
+\begin{tabular}{@{}p{0.60\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}@{}}
 \toprule
 Link & How it is known\\
 \midrule
@@ -42,8 +42,7 @@ theorems are used as published. We did not prove them. The error rate for monoto
 Kuznetsov~\cite{kuznetsov1976}, whose proof is for the Lax scheme only.
 
 All links hold for this setup, so we call it covered. That statement has limits. One run has one $\Delta x$, and a
-convergence theorem is about a sequence of grids with the same ratio. We read the setup's source; the link does not come from
-running PyClaw. Rounding is not modelled.
+convergence theorem is about a sequence of grids with the same ratio. Rounding is not modelled.
 
 We looked at three more setups for the same equation, and none of them is covered. One is from a published notebook. It lets the
 solver choose variable steps and leaves the entropy fix as a parameter. One is a corrected setup that also has variable
@@ -56,8 +55,8 @@ jump from $a$ to $b$ at a cell face, with $a\le0$ or $b\ge0$, and let every step
 Then the $L^1$ error of the scheme at time $t$ is at most $|a-b|\bigl(\sqrt{Mt\Delta x}+\Delta x\bigr)$ on the computed
 window, where $M=\max(|a|,|b|)$. This is proved in Lean for the scheme in exact arithmetic, with the error measured against the
 explicit rarefaction or shock. A jump inside a cell adds at most $|a-b|\Delta x/2$. That addition, and that PyClaw's accepted
-steps meet the condition, are argued. This route applies to the three runs that the published notebook itself makes, which have
-the entropy fix on.
+steps meet the condition, are argued. This route applies to three runs of the notebook setup above, the ones the notebook itself
+makes. They have the entropy fix on.
 
 \paragraph{Which speed goes into the CFL number.} Godunov's scheme keeps the range and the total variation exactly up to
 $\lambda\max|u|=1$ (by hand). A Courant number computed from the mean speed $(l+r)/2$, as PyClaw does, misses how fast the

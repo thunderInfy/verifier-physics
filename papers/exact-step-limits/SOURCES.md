@@ -4,10 +4,11 @@ One row per claim in the draft. "How known" uses the words of Section 2:
 
 - **Lean**: a theorem checked by the Lean kernel. The theorem names are in backticks after the file.
 - **by hand**: a written proof that no machine has checked.
-- **exact check**: a computation in exact arithmetic that decides one finite question.
+- **exact check**: a computation in exact arithmetic, without a Lean proof, that decides one finite question.
 - **tested**, **searched**, **measured**: evidence from running code.
 - **source**: taken from a published work, as quoted in the note named.
-- **argued**: a written argument about code or settings.
+- **argued**: a written argument about code or settings, less formal than a proof.
+- **outward-rounded intervals**: a computation whose rounding always widens the interval; no proof covers the code.
 
 Paths are from the root of the repository.
 
@@ -17,12 +18,14 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 
 | Claim | How known | File |
 |---|---|---|
-| Roe, one step: positive exactly up to about 0.885433, for wet data | Lean | see Section 6 |
-| Roe, whole run: no CFL limit protects every run | Lean | see Section 6 |
-| The automatic method did not find the one-step limit | recorded run | `research/next-paper/derived-cfl/RUN_REPORT.md` |
+| Roe without an entropy fix, one step: positive exactly up to about 0.885433 in λ max(\|v\| + √(gh)), for wet data | Lean | see Section 6 |
+| Roe without an entropy fix, whole run: no CFL limit protects every run | Lean | see Section 6 |
+| Two Harten–Hyman fixes, whole run: exact limits 2/3 and about 0.88856 | Lean | see Section 6 |
+| One AI session, asked to write a program that finds the one-step limit, did not succeed | recorded run | `research/next-paper/derived-cfl/RUN_REPORT.md` |
 | Program finds the largest monotone CFL number from a file | Lean | see Section 3 |
-| 270 unseen formulas, none contradicted, no answer for 33 of 50 | measured | see Section 7 |
-| PyClaw order 2: exact limit 1 − P/8, minmod 7/8, default target 0.9 | Lean for the limit, source code for the default | see Section 5 |
+| 270 unseen formulas, none contradicted, no answer for 33 of 50 (set A) and 66 of 200 (set B, one reason) | measured | see Section 7 |
+| PyClaw order 2: exact limit 1 − P/8 in λ max\|u\| for the four transcribed limiters, minmod 7/8; textbook superbee formula 3/4 | Lean | see Section 5 |
+| PyClaw's default target 0.9, measured with interface speeds | source code | see Section 5 |
 | HLL: positive for a whole run up to CFL number 1 | Lean | see Section 6 |
 
 ## 2 A claim and its meaning
@@ -33,7 +36,6 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Rusanov at λ = 1: (−0.4, 0.4, −0.4) gives 0.08 and (−0.4, 0.5, −0.4) gives 0.05 | exact check | `papers/sclit-2027/paper.tex` |
 | Its limit is 1/3 | Lean | see Section 3 |
 | Each accepted text stands for one function on the reals | Lean definition | `research/next-paper/spec-to-bound/SpecToBound.lean` |
-| Older checker: four answers; a claim about an empty set is malformed | description of the tool | `papers/sclit-2027/evaluation.tex` |
 
 ## 3 Finding a sharp bound automatically
 
@@ -46,14 +48,15 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | 17 development formulas: five numbers, one inconsistent, eleven without an answer | measured; the six answers in Lean | `research/next-paper/spec-to-bound/RESULTS.md` |
 | The verified search behind the program | Lean | `research/numspec-semantics/pipeline/Pipeline.lean` `sound`, `success_iff`, `certified_iff` |
 | The Python command around it, its fallback, and the triples it prints when it finds them | description of the tool | `research/next-paper/spec-to-bound/RESULTS.md` |
+| An earlier version of the fallback's checker answered "verified" on 12 of 30 controls; repaired since | measured | `papers/sclit-2027/evaluation.tex` |
+| The forms the program reads and refuses; a flux that is read and gets no number | description of the tool, measured | `research/next-paper/spec-to-bound/RESULTS.md`, "The accepted syntax" |
 | General theorem: monotone when λ(L₁ + L₂) ≤ 1 | source, read as text and not compiled | `research/next-paper/spec-to-bound/GENERAL_THEOREM.md` |
-| Table 1, middle column: 1/4, 1/2, 1/2 | by hand, with a check on grids | same note |
+| Its bound cannot be raised from L₁ and L₂ alone: some physical flux and numerical flux leave [0, 1] | source: a Lean theorem of that library, read and not compiled | `research/next-paper/spec-to-bound/GENERAL_THEOREM.md` `threePointStep_cfl_sharp_counterexample` |
+| Such a step is not monotone, because constant data do not change | by hand, one line, ours | this row |
+| Table 1, middle column: 1/4, 1/2, 1/2 | by hand, with a check on grids | `research/next-paper/spec-to-bound/GENERAL_THEOREM.md` |
 | Table 1, right column: 1/3, 1, 1 | Lean | `research/next-paper/spec-to-bound/SpecToBound.lean` `sound` |
-| Reverse question: the largest possible number, and a flux that reaches it, for real t > 0 and real a, b, z ≥ 0 | Lean | `research/numspec-semantics/rigidity/joint/Joint.lean` `Joint.radius_isGreatest` |
-| The same at t = 1 with rational values, found by a program | Lean | `research/numspec-semantics/rigidity/inverse/Inverse.lean` `upper_bound`, `synthesize_sound`, `synthesize_complete`, `rejected_iff` |
-| With Rusanov's three values the largest number is 1/2 | Lean | `research/numspec-semantics/rigidity/inverse/Inverse.lean` `local_observations`, `synthesized_half` |
 
-## 4 From one spec to a solver run: Burgers
+## 4 From one spec to one solver setup: Burgers
 
 | Claim | How known | File |
 |---|---|---|
@@ -74,13 +77,15 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 
 | Claim | How known | File |
 |---|---|---|
-| Range and total variation kept exactly when L ≤ 1 − P/8, four limiters, entropy fix off or on | Lean | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `pyclaw_range_iff`, `pyclaw_tv_iff` |
-| The same step with the textbook superbee formula: 3/4 | Lean, for a formula we wrote and not a transcription | same file, `superbee_range_iff`, `superbee_tv_iff`, `superbee_fix_range_iff`, `superbee_fix_tv_iff` |
+| Range and total variation kept exactly when λ max\|u\| ≤ C with C ≤ 1 − P/8, four limiters, entropy fix off or on | Lean | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `pyclaw_range_iff`, `pyclaw_tv_iff` |
+| The correction term, the upwind side of r, and the size P c(1 − c)/2 against the upwind jump | Lean definitions; the size by hand in the paper | `lean/PhysVerify/BurgersOrder2.lean` `bCorr`, `bRatio`; `research/milestone-order2/EXACT_LIMIT.md` |
+| The same step with the textbook superbee formula: 3/4 | Lean, for a formula we wrote and not a transcription | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `superbee_range_iff`, `superbee_tv_iff`, `superbee_fix_range_iff`, `superbee_fix_tv_iff` |
 | Enough for any number of cells | Lean | `research/milestone-order2/exact-limit-lean/Enough.lean` `enough`, `enough_fix` |
 | Six cells break it above the limit, with data 1, 1, 1 − ε, B, B, B, B = 1/λ − 1, small ε | Lean | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `not_above` |
 | The Python source means the Lean definition | tested, 6312 cells | `research/milestone-order2/exact-limit-lean/RESULTS.md` |
-| Continuous integration checks the recorded run and does not run Lean | description | `tests/test_order2_exact_limit_lean.py` |
-| A clean-room AI session, blind to our notes and not to the literature, reached the same limits | recorded run; its proof is by hand, read by another language-model session and not machine-checked | `research/milestone-order2/blind/README.md` |
+| Continuous integration compares the files with the recorded run and does not run Lean on this proof | description | `tests/test_order2_exact_limit_lean.py` |
+| A monotone step with a consistent flux keeps the range, and the two limits can differ for one flux | by hand; the paper gives no number | this row. Rusanov is monotone only up to 1/3 (Section 3). With cells t, u, w its new value is u + λ(w − u)(a/2 − (u + w)/4) + λ(t − u)(b/2 + (t + u)/4), a = max(\|u\|, \|w\|), b = max(\|t\|, \|u\|). Both factors are ≥ 0 and add up to at most 3 max\|u\|/2, so the range is kept at least up to λ max\|u\| = 2/3 |
+| A step at 0.9 by PyClaw's measure has λ max\|u\| ≥ 0.9, since a mean of two values is at most the largest | by hand, one line | this row |
 | At 0.9 the excess is at most 1/2880 (minmod) and 1/80 (others) | Lean | `research/milestone-order2/exact-limit-lean/Excess.lean` `excess`, `excess_fix` |
 | Minmod reaches 1/2880 | Lean | same file, `excess_attained` |
 | MC, the second entry and textbook superbee reach 1/80; van Leer unknown | exact check | `research/milestone-order2/EXACT_LIMIT.md` |
@@ -96,18 +101,21 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Claim | How known | File |
 |---|---|---|
 | One step: positive for all wet data exactly when the cubic is ≤ 0 | by hand, then Lean | `research/milestone-sw/ROE_WET.md`; `research/next-paper/roe-limit-lean/Limit.lean` `lowerBound_iff_cubic`, `failingCase_iff_cubic`, `result` |
-| Blind test: 0.8325 and 0.885706, both targets missed, its checker unsound | recorded run | `research/next-paper/derived-cfl/RUN_REPORT.md` |
+| One session, one program: 0.8325 and 0.885706; the targets 0.8 and gap 0.01, both missed; its checker accepts false certificates | recorded run | `research/next-paper/derived-cfl/RUN_REPORT.md` |
 | Both numbers proved afterwards | Lean | `research/next-paper/roe-lean/Lower.lean` `lower`, `result` |
 | Einfeldt et al., Bouchut p. 24, Gallice pp. 695 and 700 | source | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` |
-| Pelanti et al., eq. (48) and Lemma 4.2; no earlier statement of the exact limit found; two papers not read | source | `research/milestone-sw/ROE_PRIOR_WORK.md` |
-| A few lines from (48) give the limit 1/5 | by hand | same note |
+| Pelanti et al., eq. (48) and Lemma 4.2 | source | `research/milestone-sw/ROE_PRIOR_WORK.md` |
+| Murillo and Navas-Montilla 2016, (214) and (224): step restriction at one supercritical face; no formula at a subcritical one | source, author copy; the journal version is unseen | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` section 7 |
+| Minimised over wet data, it gives the same constant | by hand | same section |
+| No earlier statement of the constant as a CFL number found; three papers not read | source, with the limits stated there | same file, sections 6 and 7 |
+| A few lines from (48) give the limit 1/5 | by hand | `research/milestone-sw/ROE_PRIOR_WORK.md` |
 | Run, statements 1 and 2 (two cells) | Lean | `research/next-paper/roe-run-lean/Run.lean` `run_ends`, `no_cfl_limit_for_a_run` |
 | Run, statement 3 (longer rows) | Lean | `research/next-paper/roe-run-lean/LongRun.lean` `long_run_ends`, `no_cfl_limit_on_a_row` |
 | Table 3 | outward-rounded intervals, not Lean | `research/milestone-sw/ROE_RUN.md` |
 | PyClaw's step rule: zero or negative before time 2.7 | by hand, under the stated assumption | same note |
 | Pelanti et al. report a crash at CFL number 0.1 | source | `research/milestone-sw/ROE_PRIOR_WORK.md` |
 | Clawpack's Fortran entropy fix changes nothing at this start | measured, one compiler | `research/milestone-sw/ROE_EFIX.md` |
-| Both Harten–Hyman fixes keep this start positive to time 40 | measured | same note |
+| The two Harten–Hyman fixes as described; both keep this start positive to time 40 | source for the formulas; measured | same note |
 | First fix: exact whole-run limit 2/3 | Lean | `research/next-paper/hh1-run-lean/Hh1Run.lean` `hh1_run_positive`; `research/next-paper/hh1-run-lean/Limit.lean` `hh1_limit` |
 | Second fix: exact whole-run limit about 0.88856 | Lean | `research/next-paper/hh2-run-lean/Hh2Run.lean` `hh2_scheme_run_positive`; `research/next-paper/hh2-run-lean/Hh2Limit.lean` `hh2_limit`; `research/next-paper/hh2-run-lean/Kappa.lean` `one_div_kappa2`, `kappa2_attained` |
 | That theorem is about the flux defined by cases; the single formula in the file divides 0 by 0 at some faces | description | `research/next-paper/hh2-run-lean/RESULTS.md` |
@@ -125,7 +133,10 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Freeze, three sets, failure rules and ten predictions before any input | record made before the run | `benchmark/prereg/20261223T171921Z-burgers-unseen-fluxes.md` |
 | Table 4, set A; times; distinct functions; reasons for no answer | measured; each number in Lean | `research/next-paper/unseen-fluxes/set-a/README.md` |
 | Two formulas count as the same function when they agree at 55 pairs of states | tested, not proved | same file |
+| 6 of the 7 answered functions were among the 42 formulas run before (17 and 25 others) | tested at 55 pairs of states | same file; `research/next-paper/spec-to-bound/runs.json` |
+| The 33 without an answer: 16 `if`, 14 with `lam` (one also `cfl`), 1 parameter, 1 square root, 1 division by the states; 17 of 18 plain formulas answered | recounted from the strings | `research/next-paper/unseen-fluxes/set-a/A.json` |
 | Table 4, sets B and I | measured; each number in Lean | `research/next-paper/unseen-fluxes/run-1/README.md` |
+| All 66 of set B without an answer are of the generator's kind F and have one reason | measured | `research/next-paper/unseen-fluxes/run-1/README.md`; the kinds: `research/next-paper/unseen-fluxes/README.md` |
 | Three of ten predictions failed | measured | `research/next-paper/unseen-fluxes/README.md` |
 | All 131 positive limits: monotone at R by exact check, failing pair 1% above | exact check and searched pairs | `research/next-paper/draft/unseen-fluxes-section.md` |
 | The 20 answers R = 0: failure at 1/100 by exact check, the value 0 by Lean alone | exact check, Lean | same note |
@@ -136,7 +147,7 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 
 | Claim | How known | File |
 |---|---|---|
-| Boldo, Tekriwal, Immler; the Lean libraries; the separate tool; what we did not find | source, with the limits stated there | `research/next-paper/PROVER_COMPARISON.md` |
+| Boldo, Tekriwal, Immler; the Lean libraries, with `KineticFlux.lean` and the per-paper repository for shallow water; the separate tool; what we did not find | source, with the limits stated there | `research/next-paper/PROVER_COMPARISON.md` |
 | Computer algebra and quantifier elimination for stability | source | `papers/scheme-claims/main.tex` |
 | Phocus bounds the Courant number and total variation | source | `papers/sclit-2027/discussion.tex` |
 | Pilot with Phocus on one Burgers example, no ranking | measured | `research/phocus-comparison/README.md`, `research/phocus-comparison/RESULTS.md` |
@@ -146,10 +157,6 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 This section repeats limits stated in the files above. The replay limits are in `research/milestone-order2/exact-limit-lean/RESULTS.md`
 and `research/next-paper/roe-limit-lean/RESULTS.md`.
 
-## Appendix: the older Python checker
+## 10 Where the proofs are
 
-| Claim | How known | File |
-|---|---|---|
-| 486 claims against Z3 and cvc5; 428, 1 and 57; the 30 controls | measured | `papers/sclit-2027/evaluation.tex` |
-| Sections of 14 sources, 64 claims, 63 readings selected; 56, 3 and 4; the lecture notes' "like" | measured; the intended interpretation recorded before the run and matched to a reading afterwards | same file |
-| Rusanov example included on purpose; 102 eligible textbook entries left out under a cap set in advance | description | same file |
+Each row of Table 5 names a file and its theorems at the commit given there. The Lean version is in `lean/lean-toolchain`.

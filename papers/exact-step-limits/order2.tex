@@ -8,39 +8,48 @@ one step: every new cell stays between the smallest and largest of its three old
 rise.
 
 \paragraph{The limit.} For each of the four limiters in PyClaw's Python table that we transcribed, with its entropy fix off
-or on, each property holds for all periodic data with $\lambda\max|u|\le L$ exactly when
+or on, each property holds for all periodic data with $\lambda\max|u|\le C$ exactly when
 \begin{equation}\label{eq:order2}
-  L\;\le\;1-\frac P8 ,
+  C\;\le\;1-\frac P8 ,
 \end{equation}
 where $P$ is the least number with $\varphi(r)\le P\,r$ for all $r>0$. Minmod has $P=1$ and limit $7/8$. Van Leer, MC and
 the table's second entry, which computes $\min(1,2r)$ for $r>0$, have $P=2$ and limit $3/4$. The same step with the textbook
 superbee formula also has limit $3/4$.
 
-The reason is short. The first-order step alone allows $\lambda\max|u|$ up to $1$. The correction at a
-neighbouring interface with Courant number $c$ adds at most $P\,c(1-c)/2$, and $c(1-c)/2$ is at most $1/8$. Data of the
-form $1,1,1-\varepsilon,B,B,B$, with $B=1/\lambda-1$ and small $\varepsilon>0$, come as close to using up both amounts as we
-like, so the limit cannot be raised.
+The reason is short. Let $\Delta$ be the jump at an interface, right value minus left, let $s$ be the mean of the two values,
+and let $c=\lambda|s|$. The correction to $\lambda$ times the flux there is
+\begin{equation}\label{eq:correction}
+  \frac{c(1-c)}{2}\,\varphi(r)\,\Delta,\qquad r=\frac{\Delta_{\rm up}}{\Delta},
+\end{equation}
+where $\Delta_{\rm up}$ is the jump at the next interface on the side the wave comes from: on the left if $s>0$, otherwise on
+the right. The limiters are $0$ for $r\le0$, and for $r>0$ we have $\varphi(r)\Delta=(\varphi(r)/r)\,\Delta_{\rm up}$ with $\varphi(r)/r\le P$. So, measured against
+the upwind jump $\Delta_{\rm up}$, the correction is at most $P\,c(1-c)/2$, which is at most $P/8$. The first-order step alone
+allows $\lambda\max|u|$ up to $1$, and the correction can use up $P/8$ of that. Data of the form $1,1,1-\varepsilon,B,B,B$,
+with $B=1/\lambda-1$ and small $\varepsilon>0$, come as close to using up both amounts as we like, so the limit cannot be
+raised.
 
 Both directions are proved in Lean, in exact arithmetic. The bound holds for any number of cells, and six cells are enough
-to break it above the limit. Three things are outside the proof. We transcribed the step from the Python source by hand,
-and that the source means our Lean definition is tested (6312 cells in rational arithmetic, all equal), not proved. The
-proof says nothing about rounding. And our continuous integration checks the recorded Lean run against the files; it does
-not run Lean on this proof again.
+to break it above the limit. Three things are outside the proof. We transcribed the step from the Python source, and that the
+source means our Lean definition is tested (6312 cells in rational arithmetic, all equal), not proved. The proof says nothing
+about rounding. And we ran Lean on this proof ourselves and recorded the run. Our continuous integration only checks that the
+files are still the ones in the record; it does not compile the proof again.
 
-An AI session in a clean room, given only the scheme and the question, reached the same limits in one run, with textbook
-superbee as the second limiter. That session was blind to our notes, not to the literature it was trained on. Another
-language-model session read its proof and found no gap, but the proof is not machine-checked.
+Keeping the range asks less than being monotone. A monotone step with a consistent flux keeps the range, but a step can keep
+the range without being monotone. The two properties can have different limits for the same flux (by hand), so the numbers here should
+not be compared with those of Section~\ref{sec:sharp}.
 
-\paragraph{How much it matters.} PyClaw aims at Courant number $0.9$ with minmod by default, which is above $7/8$. It claims
-neither property there, so this is not a bug, and the damage from the correction is small. If $\lambda\max|u|\le0.9$, a cell
-leaves the range by at most $1/2880$ of $\max|u|$ with minmod, and by at most $1/80$ with the other limiters. Both bounds
-are proved in Lean, and so is that minmod reaches the first. MC, the second entry and textbook superbee reach $1/80$ on an
-example we computed exactly. For van Leer we do not know the largest value.
+\paragraph{How much it matters.} By default PyClaw uses minmod and aims at Courant number $0.9$. That is its own measure, taken
+from the interface speeds $s$ and not from the cell values, so it is not directly comparable with $7/8$. Since $|s|\le\max|u|$,
+though, a step that reaches $0.9$ by PyClaw's measure has $\lambda\max|u|\ge0.9$, which is above $7/8$. PyClaw claims neither
+property there, so this is not a bug.
 
-PyClaw measures its Courant number with interface speeds, not cell values. At $0.9$ by that measure, the largest excess we
-found with minmod on data of one sign was about $1\%$ of $\max|u|$. That comes from a numerical search, so larger ones may
-exist. Data of both signs can do worse for a reason that has nothing to do with the correction
-(Section~\ref{sec:burgers}). We have no proved bound on how much the total variation rises above the limit.
+The damage from the correction is small. If $\lambda\max|u|\le0.9$, a cell leaves the range by at most $1/2880$ of $\max|u|$
+with minmod, and by at most $1/80$ with the other limiters. Both bounds are proved in Lean, and so is that minmod reaches the
+first. MC, the second entry and textbook superbee reach $1/80$ on an example we computed exactly. For van Leer we do not know
+the largest value. At $0.9$ by PyClaw's own measure, the largest excess we found with minmod on data of one sign was about
+$1\%$ of $\max|u|$. That comes from a numerical search, so larger ones may exist. Data of both signs can do worse for a reason
+that has nothing to do with the correction (Section~\ref{sec:burgers}). We have no proved bound on how much the total variation
+rises above the limit.
 
 \paragraph{What was known.} Harten's lemma~\cite{harten1983} gives the method of proof. Sweby~\cite{sweby1984} gives
 sufficient conditions for a scheme whose ratio $r$ is defined differently. LeVeque~\cite[\S12.8]{leveque2002} shows that
@@ -68,5 +77,5 @@ code that people run. Tong, Yan and Chen~\cite{tongyanchen2023} publish a suffic
 curve, at CFL number $(\sqrt3-1)/2$. We have read only a preview of that paper, so part of the curve may follow from
 theirs.
 
-Language-model sessions derived the limits in this section by hand. The automatic method of Section~\ref{sec:sharp} was not
-used for any of them.
+Language-model sessions derived the limits in this section. The program of Section~\ref{sec:sharp} was not used for any of
+them.

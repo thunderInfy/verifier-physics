@@ -3,9 +3,8 @@
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
-\usepackage{booktabs}
+\usepackage{booktabs,array}
 \usepackage{microtype}
-\usepackage{xcolor}
 \usepackage{enumitem}
 \setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
 \usepackage[numbers]{natbib}
@@ -13,8 +12,6 @@
 \renewcommand{\bibfont}{\small}
 \usepackage[hyphens]{url}
 \usepackage[hidelinks]{hyperref}
-% A visible mark for a missing fact.
-\newcommand{\todo}[1]{\textcolor{red}{\textbf{[To do: #1]}}}
 
 \title{Exact Step Limits for Finite-Volume Schemes}
 \author{Draft, December 2026}
@@ -26,13 +23,16 @@
 
 \begin{abstract}
 \noindent A scheme for a conservation law often comes with a promise that holds up to some CFL number. We ask for the largest
-such number, with a proof that it cannot be raised. For a family of three-point fluxes on Burgers' equation, a program reads
-the flux from a file and returns the exact limit for monotonicity, with a proof in the Lean proof assistant. For PyClaw's
-second-order step on Burgers' equation, the exact limit for keeping the range and the total variation is $1-P/8$, where $P$
-depends on the limiter. For Roe's scheme for shallow water, one step from data without a dry region keeps the depth positive
-exactly up to a CFL number of about $0.8854$, yet no CFL limit protects every run. These limits are proved in Lean in real
-arithmetic, the second for our transcription of the step. Only the limits of the first kind were found by the program. We say
-for each result how it is known, and what it leaves out.
+such number, with a proof that it cannot be raised. On Burgers' equation we measure the step by $\lambda\max|u|$, with
+$\lambda=\Delta t/\Delta x$. For a family of three-point fluxes, a program reads the flux from a file and returns the exact
+limit for monotonicity, with a proof in the Lean proof assistant. For PyClaw's second-order step, the exact limit for keeping
+the range and the total variation is $1-P/8$ for the four limiters we transcribed from its table, where $P$ depends on the
+limiter, and $3/4$ with the textbook superbee formula. For shallow water we measure the step by $\lambda\max(|v|+\sqrt{gh})$.
+With Roe's scheme without an entropy fix, one step from data without a dry region keeps the depth positive exactly up to
+about $0.8854$, yet no CFL limit protects every run. With either of two entropy fixes of Harten and Hyman, whole runs do have
+an exact limit, $2/3$ for one and about $0.88856$ for the other. These limits are proved in Lean in real arithmetic, those for
+PyClaw's step for our transcription of it. Only the limits of the first kind were found by the program. We say for each result
+how it is known, and what it leaves out.
 \end{abstract}
 
 \input{intro}
@@ -44,13 +44,11 @@ for each result how it is known, and what it leaves out.
 \input{evaluation}
 \input{related}
 \input{notshown}
+\input{proofs}
 
 \section*{Acknowledgements}
 Language models derived results, wrote Lean proofs and code, ran the experiments and drafted the text of this paper.
 
 \bibliographystyle{plainurl}
 \bibliography{references}
-
-\appendix
-\input{appendix}
 \end{document}

@@ -16,20 +16,34 @@ $(-a,a,-a)$ to $c$. The new value drops by $(c-1/3)^2$.
 
 The argument is elementary and we claim no priority for the number. The point is that the slope is a maximum over infinitely
 many triples, and a program can find it exactly. For fluxes built from squares, products, absolute values and maxima of the two
-states, the plane of state pairs splits into sectors. For the fluxes the program accepts, on each sector the flux is a quadratic polynomial and its slopes are
-linear, so the largest slope is reached on an edge of a sector. The program adds the slopes on the two sides of the shared
-middle state, takes the largest sum, and returns its inverse. If the flux decreases in its left argument or increases in its
-right one, no positive CFL number works and the answer is $0$.
+states, the plane of state pairs splits into sectors. For the fluxes the program solves, the flux is a quadratic polynomial on
+each sector and its slopes are linear, so the largest slope is reached on an edge of a sector. The program adds the slopes on
+the two sides of the shared middle state, takes the largest sum, and returns its inverse. If the flux decreases in its left
+argument or increases in its right one, no positive CFL number works and the answer is $0$.
 
-\paragraph{What is proved.} The program is written in Lean. Its input is the list of bytes in the file. If it returns a number $R$, a Lean theorem says that the bytes describe a flux $F$ consistent with $u^2/2$,
-that~\eqref{eq:step} with this $F$ is monotone up to CFL number $c$ for every $c\le R$, and that it fails for every $c>R$. If
-it answers \emph{inconsistent}, another theorem says that $F(u,u)=u^2/2$ is false for some $u$. It
-can also prove that the file's equation is not Burgers'. If it gives no answer, that says nothing about the flux.
+\paragraph{Which fluxes.} The program reads a closed list of forms, for the equation with $f(u)=u^2/2$:
+\begin{itemize}
+\item the two states \texttt{uL} and \texttt{uR}, and decimal numbers such as \texttt{0.5};
+\item \texttt{+}, \texttt{-}, \texttt{*}, brackets, powers up to $4$, and division by constants other than $0$;
+\item \texttt{abs}, \texttt{max}, \texttt{min}, and \texttt{sqrt} only of a written square, as in \texttt{sqrt(uL\char`\^2)}.
+\end{itemize}
+It refuses everything else: $\Delta t/\Delta x$, parameters, other cells, \texttt{if}, other functions, any other square root,
+and numbers written like \texttt{1e-3}. A flux that is read can still get no number. One example is
+$(u_L^2+u_Lu_R+u_R^2)/6-(u_R-u_L)/2$, and Section~\ref{sec:eval} has 66 more. We have no simple description of the fluxes
+that do get one.
+
+\paragraph{What is proved.} The program is written in Lean. Its input is the list of bytes in the file. If it returns a number
+$R$, a Lean theorem says that the bytes describe a flux $F$ consistent with $u^2/2$, that~\eqref{eq:step} with this $F$ is
+monotone up to CFL number $c$ for every $c\le R$, and that it fails for every $c>R$. If it answers \emph{inconsistent}, another
+theorem says that $F(u,u)=u^2/2$ is false for some $u$. It can also prove that the file's equation is not Burgers'. If it gives
+no answer, that says nothing about the flux.
 
 The command that a user runs is a Python program around this one. It copies the bytes into the proof, uses the verified
 program where it applies, and says when it does not. For formulas outside the verified part it can fall back on exact Python
-arithmetic, and it then reports an interval that has no Lean proof. For a flux that fails, the Python part can also print,
-when it finds one, a pair of triples that shows the failure, while Lean proves that such a pair exists.
+arithmetic, and it then reports an interval that has no Lean proof. This fallback is ordinary Python that no proof covers, and
+an earlier version of it wrongly answered ``verified'' on 12 of 30 control cases, which has since been repaired. For a flux
+that fails, the Python part can also print, when it finds one, a pair of triples that shows the failure, while Lean proves that
+such a pair exists.
 
 On the 17 flux formulas we used during development, five get a number: Rusanov $1/3$, Engquist--Osher $1$, two forms of
 Godunov's flux $1$, and Roe's flux without an entropy fix $0$. One wrong form of Godunov's flux is proved inconsistent. The
@@ -56,16 +70,10 @@ Godunov & $1/2$ & $1$\\
 \end{tabular}
 \end{table}
 
-The gap is no fault of the theorem. It is sharp for the class of all fluxes with given $L_1$ and $L_2$, and a single flux in
-the class can do better. The library does not state the number $1/4$: its own example has a constant speed. We read the library
-as text and did not compile it. The better condition, one maximum over the shared middle state, is also easy to write on paper,
-and we do not claim it. What the program adds is the number itself, computed from the file and proved to be exact.
-
-\paragraph{The question in reverse.} One can also fix a few values of a flux and ask how large the CFL number of a consistent
-flux with those values can be. Let $t>0$, and prescribe $F(t,0)=(1+a)t^2/2$, $F(0,-t)=(1+b)t^2/2$ and $F(-t,t)=-zt^2/2$ with
-$a,b,z\ge0$. The largest possible number is
-\[
-  \frac{1}{1+\max\{a,\,b,\,(a+b+z)/2\}} ,
-\]
-and one piecewise quadratic flux reaches it (proved in Lean). With the three values of Rusanov's flux, $a=b=1/2$ and $z=1$, this
-is $1/2$. So Rusanov's $1/3$ is not forced by those three values.
+The gap is no fault of the theorem. A second theorem of that library, which we read and did not compile, says that its bound
+cannot be raised when only $L_1$ and $L_2$ are known: if $\lambda(L_1+L_2)>1$, there are a physical flux and a numerical flux
+with these bounds for which the step takes values in $[0,1]$ out of $[0,1]$. Such a step is not monotone either, because
+constant data do not change (our remark). The physical flux is free there, so this does not say that the bound is sharp among
+fluxes for Burgers' equation, and a single flux can do better. The library does not state the number $1/4$: its own example has
+a constant speed. The better condition, one maximum over the shared middle state, is also easy to write on paper, and we do not
+claim it. What the program adds is the number itself, computed from the file and proved to be exact.
