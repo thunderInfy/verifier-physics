@@ -28,8 +28,8 @@ proof says nothing about rounding. And our continuous integration checks the rec
 not run Lean on this proof again.
 
 An AI session in a clean room, given only the scheme and the question, reached the same limits in one run, with textbook
-superbee as the second limiter. That session was blind to our notes, not to the literature it was trained on. We read its
-proof and found no gap, but the proof is not machine-checked.
+superbee as the second limiter. That session was blind to our notes, not to the literature it was trained on. Another
+language-model session read its proof and found no gap, but the proof is not machine-checked.
 
 \paragraph{How much it matters.} PyClaw aims at Courant number $0.9$ with minmod by default, which is above $7/8$. It claims
 neither property there, so this is not a bug, and the damage from the correction is small. If $\lambda\max|u|\le0.9$, a cell

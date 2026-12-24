@@ -80,7 +80,7 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Six cells break it above the limit, with data 1, 1, 1 − ε, B, B, B, B = 1/λ − 1, small ε | Lean | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `not_above` |
 | The Python source means the Lean definition | tested, 6312 cells | `research/milestone-order2/exact-limit-lean/RESULTS.md` |
 | Continuous integration checks the recorded run and does not run Lean | description | `tests/test_order2_exact_limit_lean.py` |
-| A clean-room AI session, blind to our notes and not to the literature, reached the same limits | recorded run; its proof is by hand, read by us and not machine-checked | `research/milestone-order2/blind/README.md` |
+| A clean-room AI session, blind to our notes and not to the literature, reached the same limits | recorded run; its proof is by hand, read by another language-model session and not machine-checked | `research/milestone-order2/blind/README.md` |
 | At 0.9 the excess is at most 1/2880 (minmod) and 1/80 (others) | Lean | `research/milestone-order2/exact-limit-lean/Excess.lean` `excess`, `excess_fix` |
 | Minmod reaches 1/2880 | Lean | same file, `excess_attained` |
 | MC, the second entry and textbook superbee reach 1/80; van Leer unknown | exact check | `research/milestone-order2/EXACT_LIMIT.md` |
