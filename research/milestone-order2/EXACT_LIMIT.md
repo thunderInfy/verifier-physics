@@ -16,7 +16,13 @@ If lam <= L, then with the entropy fix on or off:
 
 For every nu in (L, 1] there are data with max|u| = 1, so lam = nu, for which both (R) and (T) fail, with the fix on
 or off. So L cannot be raised in any of the four statements. PROVED BY HAND below; the script checks each line on
-exact rational data (EXACT CHECK).
+exact rational data (EXACT CHECK). For one step on periodic cells also proved in Lean, both directions, for the five
+limiters below, fix off and on: [exact-limit-lean/RESULTS.md](exact-limit-lean/RESULTS.md).
+
+**What the Lean proof is about.** For PyClaw's four limiters the theorems are about a transcription of the Python step, made
+by hand. That the Python file means that transcription is tested on 6312 cells, not proved. For textbook superbee, which is not
+in PyClaw's Python table, they are about the formula under "Setting". All of it is exact arithmetic, periodic cells, one step.
+CI checks file hashes and the Python side; it does not run Lean on this proof.
 
 **Independent derivation.** One clean-room AI session (gpt-6.3-astra, effort high) that had not seen this note was given the
 step with minmod, textbook superbee, van Leer and MC. It reached the same limits, with a proof of both directions. One of
@@ -168,6 +174,9 @@ the range of its three old cells by at most
 
     (lam - L)^2 / (2 nu) = max|u| (lam - L)^2 / (2 lam).        PROVED BY HAND
 
+On periodic cells this bound is also proved in Lean, for the whole class, fix off and on (`excess`, `excess_fix` in
+[exact-limit-lean/RESULTS.md](exact-limit-lean/RESULTS.md)).
+
 Proof. For lam <= 1 and P <= 2 every bound of step 2 other than lam + P/8 is still <= 1, so only the case of two speeds
 of one sign can fail. Take both > 0 (the other is the mirror image). There C_i = 0: interface i is not transonic
 with the fix on, by the bound for that case. So v_i = u_i + D (u_{i-1} - u_i), D = D_{i-1}, and if D > 1 it passes u_{i-1}
@@ -175,14 +184,15 @@ by (D - 1) d with d = |u_{i-1} - u_i|. The larger of the two cells is at most ma
 (D - 1) d <= (lam - L) d - nu d^2/2 <= (lam - L)^2/(2 nu). QED
 
 For limiters with phi(r) = P r near 0 the bound is attained at small lam - L, by the family above with e = (lam - L)/nu
-and B = 1/nu - 1 + e (EXACT CHECK at lam = L + 1/40).
+and B = 1/nu - 1 + e (EXACT CHECK at lam = L + 1/40). In Lean this is proved only for minmod at nu = lam = 9/10
+(`excess_attained`).
 
 **At 0.9 with minmod, PyClaw's defaults.** PyClaw classic takes minmod, order 2 and `cfl_desired` = 0.9 unless told
 otherwise, which is above 7/8. The size of the effect in one step, as a fraction of max|u|, fix off:
 
 | what is held at 0.9 | range excess | rise of TV |
 |---|---|---|
-| lam = nu max\|u\| | 1/2880 = 0.035% (PROVED, attained) | 1/1440 = 0.069%, largest found (SEARCHED) |
+| lam = nu max\|u\| | 1/2880 = 0.035% (PROVED, attained; both also in Lean) | 1/1440 = 0.069%, largest found (SEARCHED) |
 | wave Courant number, which PyClaw controls | 0.95%, largest found, data of one sign (SEARCHED) | 1.9%, largest found (SEARCHED) |
 
 So with speeds measured by lam the overshoot is tiny. With the wave Courant number it is larger, about one percent, on data
@@ -213,17 +223,21 @@ The size at wave Courant number 9/10, on one example, not a maximum: nu = 9/5 on
 old maximum of 2, with the fix off or on. With the fix on the total variation goes from 8 to 10 (EXACT CHECK).
 
 **Total variation with the fix off**, the setting of `SCOPE.md`. The family above has two neighbouring cells equal to 1,
-so its wave Courant number is nu as well. Hence (T) can fail just above L for each of the five limiters. PROVED BY HAND
+so its wave Courant number is nu as well. Hence (T) can fail just above L for each of the five limiters. PROVED BY HAND.
+That (T) fails on this family is also proved in Lean (`not_above` in [exact-limit-lean/RESULTS.md](exact-limit-lean/RESULTS.md));
+that its wave Courant number is nu is not.
 
 At L itself, `SCOPE.md` section 2 proves (T) for limiters with phi(r)/r = phi(1/r). This holds for minmod, MC, van Leer and
 textbook superbee. So for these four the exact limit in the wave Courant number is again L: 7/8 for minmod, 3/4 for the
-other three. PROVED BY HAND (that proof plus the family)
+other three. PROVED BY HAND (that proof plus the family). There is no Lean theorem for this exact limit. Lean has the
+sufficient half for limiters with that symmetry (`lean/PhysVerify/BurgersOrder2.lean`, applied there to minmod and MC only),
+and the failure of (T) on the family as above.
 
 PyClaw's Python superbee has no such symmetry, and the coefficient bound does fail for it. On the periodic data
 [0, 305, 195, -1695, 695, 705, 795, 705, 300]/1000 at wave Courant number 3/4, max(C_j + D_j) = 413/400 > 1 (textbook
 superbee: 159999/160000). The total variation still falls, from 5.59 to 4.445. The script's 4000 seeded data sets at 3/4,
 340 of them with a coefficient sum above 1, show no rise. So for this limiter: (T) can fail just above 3/4 (PROVED BY
-HAND); at 3/4 it is SEARCHED, not proved.
+HAND, in Lean only as far as said above); at 3/4 it is SEARCHED, not proved.
 
 ## Prior art
 
@@ -257,8 +271,11 @@ whatever the speed at the interface itself. That is the P/8 in L.
 
 - Other equations, systems, source terms, non-uniform grids, other PyClaw limiters, and the Fortran kernel (we ran only
   the Python one).
-- Floating-point rounding. All checks are in exact fractions; there is no Lean proof of this note. (`SCOPE.md`'s
-  sufficient bound, fix off, is in `lean/PhysVerify/BurgersOrder2.lean`.)
+- Floating-point rounding. All checks and Lean theorems are in exact arithmetic.
+- In Lean: the line with finite total variation, many steps, failure above L for limiters other than the five, the bound
+  attained by limiters other than minmod, and the exact limit in the wave Courant number, with its examples and the
+  rarefaction argument. These rest on the hand proofs and exact checks here. (`SCOPE.md`'s sufficient bound, fix off, is in
+  `lean/PhysVerify/BurgersOrder2.lean`.)
 - The exact size of the TV rise above L, and the exact range excess at a given wave Courant number.
 - PyClaw's Python superbee at wave Courant number exactly 3/4 (searched only).
 - Convergence to the entropy solution: (R) and (T) do not give it.
