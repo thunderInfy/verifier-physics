@@ -11,7 +11,7 @@ We found no other work, in the sources listed, that has any of these three:
 (b) an exact one-step depth-positivity limit for Roe's flux in shallow water;
 (c) a proof that Roe's scheme has no CFL limit that keeps depths positive over a whole run.
 
-**Limits of this answer.** Results (a) to (c) are narrow: (a) accepts two fixed file layouts and Burgers fluxes only, and (b) and (c) are
+**Limits of this answer.** Results (a) to (c) are narrow: (a) accepts Burgers fluxes in a closed formula syntax only, and (b) and (c) are
 proofs for one scheme each. The Lean libraries change daily. We read their statements but compiled none of them, and their
 authors warn that AI-written statements may not say what the source paper says. Of 24,831 formalised papers we searched the
 Lean sources of 184, by name, docstring and statement pattern; a result under an unexpected name would be missed.
@@ -25,7 +25,7 @@ Lean sources of 184, by name, docstring and statement pattern; a result under an
 
 | Work | Prover | Equation, scheme | Property proved | Time-step limit | Sharpness proved | Rounding / real code | Starts from a user's file |
 |---|---|---|---|---|---|---|---|
-| 1. File to certificate, `research/numspec-semantics/pipeline/` | Lean 4 | Burgers; three-point schemes with fluxes quadratic on cones, incl. local-speed Rusanov | One step is monotone | **Found** by a proved program (1/3 for the paper's file) | Yes: monotone at c if and only if c ≤ the limit, with a failing case for every larger c | No / no | **Yes**, the file's bytes; two fixed layouts only. The production command line does not use it |
+| 1. File to certificate, `research/numspec-semantics/pipeline/`, `spec-to-bound/` | Lean 4 | Burgers; three-point schemes with fluxes quadratic on cones, incl. local-speed Rusanov | One step is monotone | **Found** by a proved program (1/3 for the paper's file) | Yes: monotone at c if and only if c ≤ the limit, with a failing case for every larger c | No / no | **Yes**, the bytes of the user's own JSON spec, for flux formulas in a closed syntax; others get no answer. `python -m physverify SPEC.json` uses it when Lean and the compiled modules are there; otherwise it uses exact Python, with no Lean proof |
 | 2. Roe, `roe-limit-lean/`, `roe-run-lean/` | Lean 4 | Shallow water, Roe without entropy fix | One step on three wet cells: depth positive exactly up to a cubic's root (about 0.8854). Whole run: no CFL limit suffices | Found by hand, then proved | Yes for one step; over a run, failure at every CFL limit | No / no | Flux read from a file's bytes; the proof is for that one flux |
 | 3. HLL, `hll-run-lean/` | Lean 4 | Shallow water, HLL with Einfeldt speeds, any row of cells | All depths stay positive for a whole run | Input (CFL ≤ 1) | **No** | No / no (a test compares it with PyClaw; binary64 can return depth 0.0) | Flux read from a file's bytes; the proof is for that one flux |
 
