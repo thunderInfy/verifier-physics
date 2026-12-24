@@ -31,9 +31,9 @@ sqrt(g(h_l + h_r)/2) rational. With g = 1 we use depth chains such as 1, 49, 289
 Paths below are relative to `physverify/solvers/vendor/clawpack/` unless they start with `docs/`, `tests/` or
 `physverify/`. Line numbers are those of the vendored files.
 
-The one printed source we read is **[L02]**: R. J. LeVeque, *Finite Volume Methods for Hyperbolic Problems*,
+The printed source for this note is **[L02]**: R. J. LeVeque, *Finite Volume Methods for Hyperbolic Problems*,
 Cambridge University Press, 2002, doi:10.1017/CBO9780511791253. We read it from a local PDF, where PDF page =
-printed page + 22. Page numbers below are printed pages.
+printed page + 22. Page numbers below are printed pages. Since then we also read **[122]** (section e).
 
 Notation: cells j on a periodic grid of N cells; interface j+1/2 between cells j and j+1; λ = dt/dx; u_j =
 (hu)_j/h_j, c_j = sqrt(g h_j). The two speeds at an interface are s1 (`s[0,:]`) and s2 (`s[1,:]`).
@@ -57,7 +57,7 @@ See [docs/systems.md](../../docs/systems.md) for the Lean citation. Sections f a
 | L02's Fig 15.3(b) data (Roe middle state h_m = -4/5) is **not** a cell witness on a PyClaw grid: ν* = 14/9 > 1 | CHECKED |
 | Roe with `efix = True` raises NotImplementedError; no entropy-fixed run exists | CHECKED |
 | A dry cell (h = 0): exact run raises ZeroDivisionError; the float64 run returns NaN cells and PyClaw *accepts* the step, cfl = 0.0 | CHECKED |
-| HLL is "positively conservative" ([122] in L02) | CITED as L02's statement, made for the Euler equations; [122] itself UNVERIFIED |
+| HLL is "positively conservative" ([122] in L02) | CITED: [122] pp.282-283, for the Euler equations, not shallow water. Its proof states no CFL number (section e) |
 
 ## a. The one-step update and PyClaw's CFL
 
@@ -406,21 +406,40 @@ CHECKED). These docstrings give no positivity or CFL guarantee.
     Riemann problems there is no linearization that will preserve positivity". The method is called *positively
     conservative* "for the Euler equations if the density and internal energy always remain positive for any
     physical data", and [122] "also show this for methods based on the HLLE approximate Riemann solver" (CITED as
-    L02's report; [122] UNVERIFIED). **L02 states this for the Euler equations, not for shallow water.**
+    L02's report; [122] is read below). **L02 states this for the Euler equations, not for shallow water.**
 - §15.3.7, p.328 (CITED):
   - (15.58) is the HLL conservation condition and (15.59) is Q̂.
   - (15.60) gives the Einfeldt speeds, which match l.134-143.
 - p.329: "It is also shown in [122] that this method is positively conservative …, and hence may be advantageous
   for problems where low densities are expected." CITED as L02's statement; the "previous section" is the Euler
-  definition above. [122] itself is UNVERIFIED, so we cannot say under which CFL bound or which speed hypotheses
-  [122] proves it. Section b proves shallow-water depth positivity in real arithmetic
-  for PyClaw's speeds at exact wave CFL ν ≤ 1.
+  definition above. What [122] itself proves is below. Section b proves shallow-water depth positivity in real
+  arithmetic for PyClaw's speeds at exact wave CFL ν ≤ 1.
 - [L02] prints no CFL number for HLL positivity on the pages we read.
+
+### [122], read
+
+B. Einfeldt, C.-D. Munz, P. L. Roe, B. Sjögreen, "On Godunov-type methods near low densities", J. Comput. Phys. 92
+(1991) 273-295. All of it is for the Euler equations of an ideal gas; shallow water is not treated. "Positively
+conservative" means that density and internal energy stay positive (the set G in (2.4), p.276).
+
+- p.282 (CITED): the HLLE scheme with speeds (4.5), min(a¹, u_l - c_l) and max(a⁴, u_r + c_r), where a¹ and a⁴ are
+  the smallest and largest Roe eigenvalues, "is positively conservative". The proof takes averages of the exact
+  Riemann solutions, "As long as no vacuum is present". It asserts, without an argument, that these speeds bound the
+  physical ones.
+- p.283 (CITED): weaker speed conditions (4.9) also suffice: (b_r - u_r)² ≥ β²c_r² and (u_l - b_l)² ≥ β²c_l², with
+  β² = (γ-1)/(2γ). The Appendix (pp.290-294) proves this for the middle state, with b_r ≥ u_r and b_l ≤ u_l ((A4),
+  p.292) and some algebra left out. (4.9) is called "the sharpest possible (in the one-dimensional case)"; no proof
+  of that is written out.
+- The proof states no time-step condition and no CFL number. Its cell average (4.3), p.281, takes each Riemann
+  solution over half a cell. That the waves must stay within that half is our reading, not a sentence of the paper.
+  The CFL bound 1/2 in (6.1), p.286, is the setting of the numerical tests.
+- p.276, Prop. 3.1 (CITED): for some data no linearisation keeps the states positive. The proof (pp.277-278) is about
+  the intermediate states, not cell averages.
+
+None of this is a statement about depth. For shallow water we rely on section b.
 
 ### Named, not read (UNVERIFIED)
 
-- [122] B. Einfeldt, C.-D. Munz, P. L. Roe, B. Sjögreen, "On Godunov-type methods near low densities", J. Comput.
-  Phys. 92 (1991), as cited in [L02].
 - [121] Einfeldt (1988) and [187] Harten, Lax and van Leer (1983), cited in [L02] p.328.
 - The PyClaw and Clawpack web documentation (clawpack.org): not read. We make no claim about what it says on
   positivity, the CFL default or the exact solver.
@@ -548,7 +567,7 @@ The CFL there is the state CFL, not PyClaw's ν.
 | "PyClaw's Roe step keeps h > 0 under CFL ≤ 1" | **REFUTED** once a Roe spec can be stated: R3 is an exact positive 3-cell stencil state, (49, 289, 961), u = (-155/2, -155/2, 31/2), λ = 2/189, at state CFL exactly 1, with h'_1 = -121/400. The run replays through the vendored solver (the test does this) | the cells i-1, i, i+1 of R3 give the same h'_1 as the periodic run, because h'_1 reads only interfaces 1/2 and 3/2. D is a second stencil, (1, 49, 289), u = (-102, -102, 51/2), λ = 1/109 |
 | "… under CFL ≤ 1/2" (Roe) | REFUTED by R2 at wave CFL ν = 1/2, where the state CFL is 6760/6529 > 1 and h'_0 < 0. R2 reaches h'_0 = 0 at state CFL ≈ 0.9013. State CFL ≤ 1/2 was NOT COVERED (not searched at the time) | the verifier's CFL is the state CFL, so the claim must say which one |
 | HLL positivity with a dry cell, h ≥ 0 | NOT_APPLICABLE (domain must be h > 0) | section d: PyClaw returns NaN there, so no depth claim survives a dry cell |
-| "HLL is positively conservative" ([L02] p.329, from [122]) | UNKNOWN: the source is not read, so the hypotheses and CFL are not known | L02 states it for the Euler equations; section b is the shallow-water proof |
+| "HLL is positively conservative" ([L02] p.329, from [122]) | UNKNOWN: [122] proves it for the Euler equations only, and states no CFL number (section e) | section b is the shallow-water proof |
 
 Gaps, without inventing spec keys:
 
@@ -622,4 +641,6 @@ Lean proof.
 
 - Does the gap-1 relation make the LP check fail on HLL, or would z_j alone already suffice for a weaker bound
   (e.g. ν ≤ 1/2 with the max over the stencil)?
-- What does [122] prove, under what CFL? UNVERIFIED.
+- What does [122] prove, under what CFL? **Answered** (CITED, section e): for the Euler equations, HLLE keeps density
+  and internal energy positive with the speeds (4.5), if no vacuum forms (p.282), or under the weaker speed
+  conditions (4.9) (p.283). The proof states no CFL number.

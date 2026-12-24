@@ -4,9 +4,9 @@
 
 **No prior statement found in the sources listed** for our sharp one-step
 limits, or for our multi-step and controller results on wet data.
-**The verdict is provisional**: the source most likely to overlap,
-Einfeldt, Munz, Roe and Sjögreen (1991), has no open copy we could find and
-**was not read**. Bouchut's 2004 book was not read either.
+**The verdict is provisional.** When it was first written, two sources had
+not been read: Einfeldt, Munz, Roe and Sjögreen (1991), then the likeliest to
+overlap, and Bouchut's 2004 book.
 
 **Note, 2026-12-23.** Both have been read since: the 1991 paper in full, the
 book in part. So has Gallice (2003), except for some algebra that was only
@@ -21,7 +21,7 @@ Part of what we have is already known, or follows in a few lines:
 | Our statement | Status |
 |---|---|
 | Middle depth of the Roe solver, and when it is negative | **Known**: Pelanti et al. (2011), eq. (48) |
-| Roe is not depth-positive in general | **Known**: 1991 paper (second-hand), and many later ones |
+| Roe is not depth-positive in general | **Known**: 1991 paper (read; Euler, not shallow water; proof through intermediate states), and many later ones |
 | No CFL number suffices without the wet condition ([ROE_CFL](ROE_CFL.md)) | **Known in kind**: Gressier et al. define exactly this failure; we saw no explicit Roe example with a CFL number |
 | Wave CFL ≤ 1/2 is safe when all Roe middle depths are nonnegative | **Known**: Pelanti et al., Lemma 4.2 |
 | Some positive CFL number suffices on wet data | **Implied**: 1/5 follows from eq. (48) in a few routine lines (below) |
@@ -97,7 +97,9 @@ is why Roe scheme provides admissible results in many cases".
 **Is it shown that no CFL number suffices without a restriction?** Gressier
 et al. define a non-positive scheme by this property (p. 203, eq. 14): for
 every constant some data fail. They attribute Roe's failure to the 1991 paper
-(p. 200). We could not check what that paper proves.
+(p. 200). That paper proves, for the Euler equations, that for some data every
+linearised solver has an intermediate state whose density or internal energy is
+not positive (Prop. 3.1, pp. 276–278). It attaches no CFL number to this.
 
 **Is anything said about several steps?** Two statements come close.
 
@@ -225,5 +227,6 @@ now the ones to check before any claim of priority.
    **Parent** (2013, abstract only): time-step limits for depth positivity in
    Roe-type schemes. Check for a restriction to wet data.
 
-The absence of a statement in a search is weak evidence. Item 1 should be
-checked in a library before any claim of priority.
+The absence of a statement in a search is weak evidence. Item 1 has been read.
+The two papers by Murillo et al. (2008, 2009) are still unread and should be
+checked before any claim of priority.
