@@ -9,15 +9,23 @@ The companion note `GODUNOV_LIMIT.md` treats the same scheme and data with the G
 **Status.** PROVED BY HAND, all of it: necessity in section 2, sufficiency in sections 3 to 5. Computer checks support the two
 inequalities (B) and (C), which are the longest part; section 6 lists them. We wrote the proof and the checks ourselves. Since
 then two further AI sessions on our team have each read every step of the hand proof and found no fault. Nobody outside the team has
-checked the proof or the checks, and nothing here is formalised in a proof assistant.
+checked the proof or the checks. The hand proof of sections 3 to 5 is not machine-checked; the limit itself is, by another proof, see the
+next paragraph.
+
+**Lean.** `lean/RusanovLimit.lean` proves the theorem above in Lean 4 with Mathlib (`exact_limit`, no `sorry`, standard axioms only): for
+1 ≤ θ ≤ 2 and every λ > 0, the new value stays in the range of its stencil for all data with |w| ≤ 1 if and only if λ ≤ 2/θ − 1. The safe
+direction follows the proof of the independent derivation below, not sections 3 to 5. The failing data are those of section 2 with
+e = δ/(2λ), including the exact overshoot θ²δ⁴/(256λ). The inequalities (B) and (C), other limiters and the checks of section 6 are
+not in Lean, and the three-cell range of section 3 is not stated there as a theorem. The run is recorded in `lean/RusanovLimit.check.txt`; `lean/check_rusanov_limit.py` repeats it and compares
+the Lean scheme with `blind/scheme.py` on 300 rational stencils.
 
 Labels: **PROVED BY HAND**; **EXACT CHECK** (rational or symbolic arithmetic by a program, for all values unless we say "at points");
 **SAMPLED** (tried on finitely many points, support only).
 
 **Independent derivation.** A clean-room AI session that had not seen this note was given only the scheme and the question, and
 reached the same limit with its own proof. The question hinted at the answer for θ = 2. It was one run of gpt-6.3-astra at high effort,
-6 minutes. One of us (an AI session on our team) read its Rusanov proof in full and found no gap; that proof is not machine-checked
-either. Details: `blind/README.md`.
+6 minutes. One of us (an AI session on our team) read its Rusanov proof in full and found no gap; the Lean proof
+follows its steps 2 to 13, with steps 4 and 13 argued a little differently, and does not use its step 14. Details: `blind/README.md`.
 
 Script: `uv run python -B research/muscl-hancock/rusanov_limit.py [section ...]`. Test: `tests/test_rusanov_limit.py`.
 

@@ -1,0 +1,17 @@
+RusanovLimit.lean, checked 2026-12-24 with: lean -j1 RusanovLimit.lean
+LEAN_PATH pointed at an existing build of the packages pinned in lean/lake-manifest.json; `lake env` was not used, because
+this checkout has no lean/.lake. With one: from lean/, lake env lean -j1 ../research/muscl-hancock/lean/RusanovLimit.lean
+file sha256: ed07227f3cb16e6d4c12e2cdc23c661beb48119152054f9d26f0a49ce1228295
+toolchain: leanprover/lean4:v4.30.0-rc1 (lean/lean-toolchain); Mathlib as pinned in lean/lake-manifest.json
+exit status 0; no errors, no warnings; 30 s, 2.1 GB peak; full output:
+
+'MusclHancockRusanov.exact_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MusclHancockRusanov.not_alteredLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MusclHancockRusanovAltered.not_exactLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+check_rusanov_limit.py, same day and LEAN_PATH: exit status 0, 30 s; after the same three lines it printed:
+
+step: Lean and blind/scheme.py (flux A) agree exactly on 300 stencils
+control: the same Lean values differ from flux B on 279 of them
+
+Not part of the PhysVerify library and not in the measured Lean store: no lakefile entry, so the Lean key is unchanged.

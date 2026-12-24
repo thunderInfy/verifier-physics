@@ -1,7 +1,9 @@
-"""research/muscl-hancock/RUSANOV_LIMIT.md: the exact identities, the written inequalities, attacks on (B) and (C), the full scheme."""
+"""research/muscl-hancock/RUSANOV_LIMIT.md: the exact identities, the written inequalities, attacks on (B) and (C), the full scheme, the Lean record."""
+import hashlib
 import importlib.util
 import itertools
 import random
+import re
 from fractions import Fraction as Q
 from pathlib import Path
 
@@ -90,3 +92,31 @@ def test_smallest_ratio(rl):
         lam = rl.limit(theta)
         assert (1 - lam) / (1 + lam) == theta - 1
         assert abs(rl.tight(lam, Q(1, 10**6), Q(1, 10**3)) - (theta - 1)) < Q(1, 10**5)
+
+
+def lean_def(text, name):
+    """The definition `name` with its docstring, up to the next blank line."""
+    found = re.findall(rf"^/--(?:(?!-/).)*-/\ndef {name} .*?(?=\n\n)", text, re.M | re.S)
+    assert len(found) == 1, name
+    return found[0]
+
+
+def test_the_two_lean_files_define_the_same_scheme():
+    """Same text, docstrings included; only the flux (and the limit) differs."""
+    rusanov, godunov = ((HERE / "lean" / f"{name}Limit.lean").read_text(encoding="utf-8") for name in ("Rusanov", "Godunov"))
+    for name in ("halfSlope", "rightFace", "leftFace", "step", "StaysInRange"):
+        assert lean_def(rusanov, name) == lean_def(godunov, name)
+    assert lean_def(rusanov, "flux") != lean_def(godunov, "flux")
+
+
+def test_the_lean_record_is_about_the_current_file():
+    """Without Lean: the recorded run is of this text, which has no shortcut and only the standard axioms."""
+    text = (HERE / "lean/RusanovLimit.lean").read_text(encoding="utf-8")
+    record = (HERE / "lean/RusanovLimit.check.txt").read_text(encoding="utf-8")
+    assert f"file sha256: {hashlib.sha256(text.encode()).hexdigest()}\n" in record and "exit status 0; no errors" in record
+    assert not re.search(r"\b(sorry|native_decide|axiom|admit|unsafe|implemented_by|extern)\b", text)
+    assert "theorem exact_limit : ExactLimit :=" in text
+    assert "0 < lam → (StaysInRange theta lam ↔ lam ≤ 2 / theta - 1)" in lean_def(text, "ExactLimit")
+    printed = re.findall(r"^#print axioms (\S+)$", text, re.M)
+    assert len(printed) == 3 and all(
+        f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]\n" in record for name in printed)
