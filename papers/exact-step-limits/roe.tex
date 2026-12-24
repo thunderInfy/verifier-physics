@@ -1,0 +1,85 @@
+\section{When does Roe's scheme keep the depth positive?}
+\label{sec:roe}
+
+This section is about the shallow water equations in one dimension over a flat bottom. The unknowns are the depth $h$ and
+the momentum $hv$, where $v$ is the velocity and $g$ is gravity. The scheme is Roe's, at first order, with no entropy fix, in
+real arithmetic. The \emph{state CFL number} of a step is $\lambda S$, with $\lambda=\Delta t/\Delta x$ and $S$ the maximum
+of $|v|+\sqrt{gh}$ over the step's input cells. A pair of neighbouring states is \emph{wet} when both depths are positive and
+$v_R-v_L<2(\sqrt{gh_L}+\sqrt{gh_R})$. The exact solution between them then has no dry region.
+
+\paragraph{One step.} Take three cells whose two pairs are both wet. The new depth of the middle cell is positive for all
+such data at state CFL number $c>0$ if and only if
+\begin{equation}\label{eq:roe}
+  864c^3-1161c^2+738c-343\;\le\;0 .
+\end{equation}
+The cubic has one real root, $c_*\approx0.885433$. The root itself is safe, and for every $c$ above it some wet data gives a
+depth that is not positive. We proved this by hand and then in Lean.
+
+A blind test of an automatic method did not find this limit. In that test, which is separate from the method of
+Section~\ref{sec:sharp}, an AI session was given the formulas and asked for a program that brackets the limit and proves the
+bracket. It missed both targets we had set beforehand. Its program returned the weaker number $0.8325$ and a failing case at
+$0.885706$, and its own checker turned out to be unsound. We proved both numbers in Lean afterwards.
+
+Positivity arguments for approximate Riemann solvers often ask that every state of the approximate Riemann solution be
+positive. Roe's linearisation can violate this~\cite{einfeldt1991}, and Bouchut~\cite[p.~24]{bouchut2004} sets Roe's scheme
+aside because ``it is not possible to analyze its positivity''. Positive intermediate states are sufficient but not necessary
+for positive cell averages~\cite[pp.~695, 700]{gallice2003}. Pelanti et al.~\cite{pelanti2011} give the Roe middle depth,
+eq.~(48), and a positivity lemma (Lemma~4.2) that covers wave CFL numbers up to $1/2$ when all middle depths are nonnegative.
+A few routine lines from (48) already give some positive limit on wet data ($1/5$). We bound the new cell average directly,
+for one step on wet data. We found no earlier statement of the exact limit in the sources we read. Two papers likely to
+contain a time-step condition for this scheme~\cite{murillo2008,murillo2009} we have not been able to read.
+
+\paragraph{A whole run.} The bound covers one step from wet data, and a step can return data that is no longer wet. After
+that it says nothing, and no CFL limit, however small, protects every run. Take $g=\Delta x=1$ and two cells with
+$(h,hv)=(1/4,-7/10)$ and $(1,1/10)$, with outflow boundaries that copy the end cells. This start is wet. Then:
+\begin{enumerate}
+\item For every $C>0$ there are finitely many steps, each at state CFL number at most $C$ on its own input, after which the
+depth of the first cell is negative. Every step's input has positive depths.
+\item If every step has state CFL number at most $1/2$, and from some step on at least some fixed $\delta>0$, the run always
+reaches a depth that is zero or negative.
+\item Both statements also hold on longer rows with the same jump: extra copies of the left state on the left and of the right
+state on the right. The cell that empties is then the last one left of the jump, and the CFL number is the maximum over the
+whole row.
+\end{enumerate}
+All three are proved in Lean, for $g=\Delta x=1$ and the state CFL number. The step limit does not bound the water a cell
+loses, as a fraction of its depth, when its neighbour moves away. Table~\ref{tab:roerun} shows how long it takes at three
+constant CFL numbers.
+\begin{table}[h]
+\centering\small
+\caption{Roe's scheme from the two-cell start, at constant state CFL number. Computed with outward-rounded intervals, not in
+Lean.}\label{tab:roerun}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+State CFL number & $1/2$ & $1/10$ & $1/50$\\
+\midrule
+First step that starts from data that is not wet & 2 & 2 & 5\\
+Step that gives the first negative depth & 6 & 52 & 349\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By hand only, we extended the two-cell result to PyClaw's rule for choosing steps. At order 1, with
+$0<\texttt{cfl\_desired}\le\texttt{cfl\_max}\le1/2$, a last output time of at least $3$, and \texttt{max\_steps} and
+\texttt{dt\_max} too large to matter, the depth becomes zero or negative before time $2.7$. This assumes that PyClaw's
+rounding of output times never lengthens a step, and it does not cover the longer rows of statement~3. PyClaw's defaults
+(order 2, $0.9$ and $1.0$) are outside it.
+
+This is one special start: it does not show that typical runs fail. Failures at small CFL numbers have been seen before.
+Pelanti, Bouchut and Mangeney~\cite{pelanti2011} report a crash of Roe's scheme at CFL number $0.1$, for data whose exact
+solution has a dry region from the start, so not wet in our sense. The evidence there is numerical.
+
+\paragraph{Entropy fixes.} Clawpack's Fortran solver has an entropy fix, but at this start it changes nothing: its test takes
+the square root of the negative middle depth, gets NaN, and both comparisons are false (measured, version 5.15.0, one
+compiler). Other fixes behave differently. Both fixes of Harten and Hyman, in the form given in~\cite{pelantireview}, kept
+this start positive at the three CFL limits we ran, up to time $40$ (measured). For a whole run from any positive depths and
+any momenta they have exact limits: state CFL number $2/3$ for the first and about $0.88856$ for the second (both proved in
+Lean). Positive depths do not mean that a run gets to its final time. Take two cells of equal depth $h$ that move apart, each
+faster than $\sqrt{gh}$. From this start the second fix never gets past a finite time at any constant CFL number up to $1$
+(proved in Lean).
+
+\paragraph{HLL.} The HLL scheme with Einfeldt's wave speeds has no such problem. For any $g>0$, any number of cells, any
+positive starting depths and any momenta, if every step has state CFL number at most $1$, every depth stays positive for the
+whole run. This includes the start above. Results of this kind are classical: LeVeque~\cite[p.~329]{leveque2002} reports one
+for the Euler equations. What we add is a Lean proof for shallow water. It holds for order 1, the same outflow boundaries and
+real arithmetic. In binary64 a depth can still round to zero: our example is one step on two periodic cells that PyClaw's
+kernel accepts. That our formulas match PyClaw's HLL solver is tested, not proved.

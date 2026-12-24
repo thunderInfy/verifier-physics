@@ -1,0 +1,34 @@
+\section{Introduction}
+\label{sec:intro}
+
+Roe's scheme for the shallow water equations can produce a negative water depth. How small must the time step be to prevent
+this? For one step the answer is a number. If the exact solution between neighbouring cells has no dry region, the new depth
+is positive for all such data exactly when the CFL number is at most about $0.885433$, the root of a cubic. For a whole run
+there is no such number. From one simple start with positive depths, and for any CFL limit, however small, some run that
+respects the limit reaches a negative depth. We proved both statements in Lean, a proof assistant whose kernel checks every
+step of a proof. People and AI sessions found both by hand. We also asked an automatic method for the
+one-step limit, and it did not find it.
+
+Limits like this one are part of how schemes are described. A paper or a manual says that a scheme is monotone, or keeps
+depths positive, up to some CFL number. Such a sentence is easy to get slightly wrong. The number may be sufficient but
+not the largest possible. It may be right for one definition of the wave speed and wrong for another. It may hold for one step
+and fail over a run. This paper asks: from the text of a scheme, what can a machine decide about such a claim, find by itself,
+and leave with a proof that someone else can check?
+
+Our answer is complete in one small case and partial beyond it.
+\begin{itemize}
+\item For a family of three-point fluxes on Burgers' equation, a program reads the flux from a file and finds the largest CFL
+number for which the scheme is monotone. That the number is right, and that no larger one works, is proved in Lean
+(Section~\ref{sec:sharp}). On 270 formulas that the program had not seen, no answer was contradicted, but it gave no answer for 33
+of the 50 that came from outside our own generator (Section~\ref{sec:eval}).
+\item For one scheme and one PyClaw setup we follow every link from the file to the convergence theorem, and say which links are
+proved, checked, argued or cited (Section~\ref{sec:burgers}).
+\item For PyClaw's second-order step on Burgers' equation, one step keeps the range of the data, and does not raise the total
+variation, exactly up to $1-P/8$, where $P$ is read off the limiter. With the default limiter this is $7/8$, slightly below the
+default target of $0.9$. The limit is proved in Lean for our transcription of the step (Section~\ref{sec:order2}).
+\item For Roe's scheme we prove the two statements above, and for the HLL scheme with Einfeldt's speeds that depths stay
+positive for a whole run at CFL numbers up to $1$ (Section~\ref{sec:roe}).
+\end{itemize}
+Only the first of these limits was found by a program. The others were found by hand and proved in Lean afterwards. All the
+theorems are about exact real arithmetic, and Section~\ref{sec:notshown} lists what they leave out. Section~\ref{sec:claim} fixes
+the terms.

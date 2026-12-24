@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage[numbers]{natbib}
+\setlength{\bibsep}{2pt}
+\renewcommand{\bibfont}{\small}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+% A visible mark for a missing fact.
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[To do: #1]}}}
+
+\title{Exact Step Limits for Finite-Volume Schemes}
+\author{Draft, December 2026}
+\date{}
+
+\begin{document}
+\emergencystretch=1em
+\maketitle
+
+\begin{abstract}
+\noindent A scheme for a conservation law often comes with a promise that holds up to some CFL number. We ask for the largest
+such number, with a proof that it cannot be raised. For a family of three-point fluxes on Burgers' equation, a program reads
+the flux from a file and returns the exact limit for monotonicity, with a proof in the Lean proof assistant. For PyClaw's
+second-order step on Burgers' equation, the exact limit for keeping the range and the total variation is $1-P/8$, where $P$
+depends on the limiter. For Roe's scheme for shallow water, one step from data without a dry region keeps the depth positive
+exactly up to a CFL number of about $0.8854$, yet no CFL limit protects every run. These limits are proved in Lean in real
+arithmetic, the second for our transcription of the step. Only the limits of the first kind were found by the program. We say
+for each result how it is known, and what it leaves out.
+\end{abstract}
+
+\input{intro}
+\input{claim}
+\input{sharp}
+\input{burgers}
+\input{order2}
+\input{roe}
+\input{evaluation}
+\input{related}
+\input{notshown}
+
+\bibliographystyle{plainurl}
+\bibliography{references}
+\end{document}

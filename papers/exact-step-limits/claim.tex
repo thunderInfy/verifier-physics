@@ -1,0 +1,57 @@
+\section{A claim and its meaning}
+\label{sec:claim}
+
+\paragraph{The step.} We consider schemes on a uniform grid with cells of width $\Delta x$ and time step $\Delta t$. The new
+value of a cell depends on its old value and those of its neighbours. For a three-point scheme in conservation form,
+\begin{equation}\label{eq:step}
+  H_\lambda(a,b,d)=b-\lambda\bigl(F(b,d)-F(a,b)\bigr),\qquad \lambda=\frac{\Delta t}{\Delta x},
+\end{equation}
+where $a,b,d$ are the old values of the left, middle and right cell. The function $F$ is the \emph{numerical flux}, the
+amount that passes through the interface between two cells per unit time. It is \emph{consistent} with the equation
+$u_t+f(u)_x=0$ if $F(u,u)=f(u)$ for every $u$.
+
+\paragraph{The property.} A step is \emph{monotone} if raising any old value never lowers the new one. Monotone schemes in
+conservation form with a consistent flux converge to the entropy solution, under the conditions
+of~\cite{crandallmajda1980}. Monotonicity usually holds only when the time step is small enough. For Burgers' equation the
+largest wave speed is $\max|u|$, so the natural measure of the step is $c=\lambda\max|u|$. We say that a scheme is
+\emph{monotone up to CFL number} $c$ if, for every $\lambda>0$, the step is monotone for all old values in
+$[-c/\lambda,\,c/\lambda]$.
+
+\paragraph{Sharp limits.} A \emph{sharp} limit $R$ is one that cannot be raised. The property holds for every $c\le R$, and for
+every $c>R$ there are old values that break it. A sharp limit therefore needs two proofs, one for each half. A sufficient
+condition gives only the first half. A failure at some larger number does not say where the limit is.
+
+\paragraph{An example.} Rusanov's flux~\cite{rusanov1961} with the local speed is
+\[
+  F(u_L,u_R)=\frac{u_L^2+u_R^2}{4}-\frac{\max(|u_L|,|u_R|)}{2}\,(u_R-u_L).
+\]
+Take $\lambda=1$. The old values $(-0.4,\,0.4,\,-0.4)$ give the new value $0.08$. Raise the middle value to $0.5$. Now
+$(-0.4,\,0.5,\,-0.4)$ gives $0.05$. An old value went up and the new value went down, so the step is not monotone at
+CFL number $0.5$. This settles CFL number $0.5$ but does not find the limit. Section~\ref{sec:sharp} shows that it is $1/3$.
+
+\paragraph{What the file says.} The input to our tools is a short file. It names the equation and gives the numerical flux as
+a formula:
+\begin{quote}\small
+\verb|"numerical_flux":|\\
+\verb|  "(uL^2+uR^2)/4-max(abs(uL),abs(uR))*(uR-uL)/2"|
+\end{quote}
+The meaning of such a formula is fixed by a definition: each accepted text stands for one function on the real numbers. A
+person who relies on a result has to agree with that definition and with the definitions above. No proof can check that
+they describe what the author of the file had in mind.
+
+\paragraph{How a result is known.} Our results do not all have the same support, and we say each time which one it has.
+\begin{itemize}
+\item \emph{Proved in Lean}: the statement is a theorem checked by the kernel of the Lean proof assistant~\cite{lean4}, on top
+of its library Mathlib~\cite{mathlib2020}. What remains to be trusted is the kernel, the compiled library, and that the
+definitions say what we mean.
+\item \emph{By hand}: a written proof that no machine has checked.
+\item \emph{Exact check}: a computation in exact arithmetic that decides one finite question, such as a counterexample.
+\item \emph{Tested}, \emph{searched} or \emph{measured}: evidence from running code. Tests can miss a failure, and a search
+that finds nothing proves nothing.
+\end{itemize}
+Results from other authors carry a citation. Everything about schemes is in real arithmetic unless we say otherwise.
+
+The files are also read by an older checker, written in Python with exact arithmetic, which handles more kinds of claims than
+the verified program of the next section. It answers \emph{verified}, \emph{refuted}, \emph{unknown} or \emph{malformed}. A
+claim about an empty set of states is malformed: every statement about such a set is true, so calling it verified would
+mislead. Section~\ref{sec:eval} reports how both tools did.

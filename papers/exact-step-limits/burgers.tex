@@ -1,0 +1,68 @@
+\section{From one spec to a solver run: Burgers}
+\label{sec:burgers}
+
+A theorem about a scheme says something about a computation only if the computation runs that scheme, with a step the theorem
+allows. This section follows one example through every link. The scheme is Godunov's for Burgers' equation, written as a spec
+file. The computation is one PyClaw setup. The conclusion wanted at the end is convergence to the entropy solution.
+
+The setup has fixed steps with $\Delta t/\Delta x=1/2$, the entropy fix on, a jump from $-1$ to $1$ as initial data, 200 cells
+and 100 steps to time $1/2$. Table~\ref{tab:links} lists the links. ``Exact check'' means an exact computation in Python with
+rational numbers or polynomials, without a Lean proof. ``Argued'' means a written argument.
+
+\begin{table}[t]
+\centering\small
+\caption{Every link from the spec to the run, and how it is known.}\label{tab:links}
+\begin{tabular}{@{}p{0.60\linewidth}p{0.34\linewidth}@{}}
+\toprule
+Link & How it is known\\
+\midrule
+The equation is $u_t+(u^2/2)_x=0$ & given as input\\
+The update is a difference of interface fluxes & Lean\\
+Equal states give the physical flux & Lean\\
+The flux is Lipschitz on bounded sets & Lean\\
+The step is monotone up to CFL number $1$ & Lean\\
+The CFL condition at the initial data holds at every later step & Lean\\
+\addlinespace
+The run's initial data satisfy the condition & exact check\\
+The ratio $\Delta t/\Delta x$ is fixed during the run & exact check\\
+The settings select the first-order method with fixed steps & exact check\\
+The solver's flux equals the spec's flux & exact check (polynomial identity)\\
+The initial data belong to the class the convergence theorem needs & argued\\
+The boundary does not affect the part of the solution compared & exact check\\
+\addlinespace
+A scheme with these properties converges to the entropy solution & cited: Crandall and Majda~\cite{crandallmajda1980}\\
+Its error is of order $\sqrt{\Delta x}$ & cited: \c{S}abac~\cite{sabac1997}, who restates an earlier result\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Lean rows are one theorem about the flux read from the spec, in real arithmetic on the whole line. The files that enter
+that proof are generated from the spec, and we check that they are equal to the generated ones byte for byte. The convergence
+theorems are used as published. We did not prove them. The error rate for monotone schemes goes back to
+Kuznetsov~\cite{kuznetsov1976}, whose proof is for the Lax scheme only.
+
+All links hold for this setup, so we call it covered. That statement has limits. One run has one $\Delta x$, and a
+convergence theorem is about a sequence of grids with the same ratio. We read the setup's source; the link does not come from
+running PyClaw. Rounding is not modelled.
+
+We looked at three more setups for the same equation, and none of them is covered. One is from a published notebook. It lets the
+solver choose variable steps and leaves the entropy fix as a parameter. One is a corrected setup that also has variable
+steps. In the last, the entropy fix is off, and then the solver's flux differs from Godunov's, for example between the states
+$-1$ and $2$. Not covered means that a link is missing. It does not make the run or its results wrong. PyClaw's
+default settings, which are second order with variable steps, are not covered either.
+
+For variable steps there is a second route that does not use the cited convergence theorems. Let the initial data be a single
+jump from $a$ to $b$ at a cell face, with $a\le0$ or $b\ge0$, and let every step satisfy the CFL condition on its own input.
+Then the $L^1$ error of the scheme at time $t$ is at most $|a-b|\bigl(\sqrt{Mt\Delta x}+\Delta x\bigr)$ on the computed
+window, where $M=\max(|a|,|b|)$. This is proved in Lean for the scheme in exact arithmetic, with the error measured against the
+explicit rarefaction or shock. A jump inside a cell adds at most $|a-b|\Delta x/2$. That addition, and that PyClaw's accepted
+steps meet the condition, are argued. This route applies to the three runs that the published notebook itself makes, which have
+the entropy fix on.
+
+\paragraph{Which speed goes into the CFL number.} Godunov's scheme keeps the range and the total variation exactly up to
+$\lambda\max|u|=1$ (by hand). A Courant number computed from the mean speed $(l+r)/2$, as PyClaw does, misses how fast the
+edges of a rarefaction move. The mean is the true speed of a shock between $l$ and $r$, but the edges of a rarefaction move
+at $l$ and $r$. Take the periodic data $-1,2,-1,0$ with $\lambda=7/4$. By the mean speed the Courant number is $7/8$, and one
+step gives a cell $5/2$ although no old cell exceeds $2$. With edge speeds the Courant number of non-constant periodic data
+equals $\lambda\max|u|$, here $7/2$, and a solver that measured it would have refused the step. This is why our limits are
+stated in $\lambda\max|u|$.

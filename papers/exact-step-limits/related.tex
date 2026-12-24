@@ -1,0 +1,26 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Proof assistants.} Proof assistants have been applied to numerical schemes for over a decade. Boldo et al.\ proved
+the convergence of a scheme for the wave equation in Coq~\cite{boldo2010}, and later verified a C program for it, including
+rounding error~\cite{boldo2014}. Tekriwal et al.\ proved the Lax equivalence theorem~\cite{tekriwal2021} and the accuracy of a
+Jacobi solver~\cite{tekriwal2023}. Immler verified enclosures for ordinary differential equations in
+Isabelle~\cite{immler2018}. We treat neither rounding nor compiled code.
+
+Recent Lean libraries, written largely by AI, are the closest work~\cite{formalpapers,tauceti}. They prove that schemes for a
+general scalar flux are monotone, and that shallow-water depths stay positive, under an assumed CFL condition. They also
+contain exact stability limits for schemes on linear advection. Our HLL theorem is of the same kind as one of theirs, for
+another flux. They cover any scalar flux, while the program of Section~\ref{sec:sharp} covers one family of fluxes for one
+equation.
+
+\paragraph{From a description to a proof.} A separate tool~\cite{shockconfidence2025} generates solvers and proofs from a
+description of the equations. It covers more equations than we do and produces C code. The CFL number is an input there. In
+the sources we read we found no verified program that computes the exact monotonicity limit of a nonlinear scheme from its
+description, and no machine-checked limit for positive depth with Roe's scheme. This rests on a search with limits. The
+libraries change daily, we read their statements and compiled none of them, and a result under an unexpected name would have
+been missed.
+
+\paragraph{Symbolic methods.} Computer algebra has long been used to study the stability of schemes~\cite{wirth1980,ganzha1999}, and
+quantifier elimination can derive stability regions~\cite{hongliskasteinberg1997,martin2012}. Phocus bounds quantities such as
+the Courant number and the total variation in nonlinear solvers~\cite{laurel2025phocus}. We ran it beside our Python checker
+only in a small pilot on one Burgers example. The two tools are built for different questions, so the pilot ranks neither.
