@@ -208,6 +208,8 @@ is not a bug report.
 
 - Periodic [-1, 2, -1, 0], minmod, fix off, wave Courant number 7/8 (nu = 7/4, lam = 7/2): the result is
   [-1, -5/8, 5/2, -7/8]. A cell reaches 5/2, above every old cell, while the total variation falls from 8 to 7.
+  That a wave Courant number of at most L is not enough for (R), fix off, is also proved in Lean, with these data
+  (`changed_speed` in [exact-limit-lean/RESULTS.md](exact-limit-lean/RESULTS.md)).
 - Periodic [1, -1], fix on: both wave speeds are 0, so the wave Courant number is 0 at every step size. At nu = 10 the
   result is [-4, 4]. Both (R) and (T) fail, so with the fix on no bound on the wave Courant number is enough.
 
@@ -273,9 +275,9 @@ whatever the speed at the interface itself. That is the P/8 in L.
   the Python one).
 - Floating-point rounding. All checks and Lean theorems are in exact arithmetic.
 - In Lean: the line with finite total variation, many steps, failure above L for limiters other than the five, the bound
-  attained by limiters other than minmod, and the exact limit in the wave Courant number, with its examples and the
-  rarefaction argument. These rest on the hand proofs and exact checks here. (`SCOPE.md`'s sufficient bound, fix off, is in
-  `lean/PhysVerify/BurgersOrder2.lean`.)
+  attained by limiters other than minmod, the exact limit in the wave Courant number, the other examples of that
+  section and the rarefaction argument. These rest on the hand proofs and exact checks here. (`SCOPE.md`'s sufficient
+  bound, fix off, is in `lean/PhysVerify/BurgersOrder2.lean`.)
 - The exact size of the TV rise above L, and the exact range excess at a given wave Courant number.
 - PyClaw's Python superbee at wave Courant number exactly 3/4 (searched only).
 - Convergence to the entropy solution: (R) and (T) do not give it.
