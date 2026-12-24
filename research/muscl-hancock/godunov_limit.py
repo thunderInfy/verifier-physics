@@ -181,6 +181,23 @@ def limit(theta):
     return min(lo, 4 - 2 * theta), min(hi, 4 - 2 * theta)
 
 
+def short_form(t):
+    """(theta, beta) from t: theta = J(t), beta = D(t) in the note's short form."""
+    c = 1 + 2 * t - t * t
+    return c * (1 + t) ** 2 / (1 + t * t), 1 - 4 * t * t / (c * (1 + t))
+
+
+def short_form_identity(points=60):
+    """Q(D(t), J(t)) = 0 for all t: more zeros than the numerator's degree. Returns the degree bound."""
+    # D is degree 3 over 3, J is 4 over 2; over the common denominator lam^k theta^j has degree <= 3*4 + 4j + 2(3 - j)
+    degree = max(3 * 4 + 4 * j + 2 * (3 - j) for _, j, _ in Q_POLY)
+    assert points > degree
+    for i in range(1, points + 1):
+        theta, lam = short_form(Fr(i, points + 1))
+        assert Q(lam, theta) == 0
+    return degree
+
+
 def identities():
     disc = discriminant()
     # discriminant = c lam^i theta^j Q with c > 0: no other factor vanishes for lam > 0, theta > 0
@@ -195,7 +212,7 @@ def identities():
     assert ev(p, Fr(3, 2)) > 0 > ev(p, Fr(2))
     assert roots_between(p, Fr(3, 2), Fr(2)) == 1
     cross = bisect(lambda t: -ev(p, t), Fr(3, 2), Fr(2))
-    return {"factor": factor, "cross": cross}
+    return {"factor": factor, "cross": cross, "short_form_degree": short_form_identity()}
 
 
 # ---------------------------------------------------------------- necessity
@@ -353,6 +370,7 @@ def main():
     (e, c), = ids["factor"].items()
     print(f"discriminant = {c} lam^{e[0]} theta^{e[1]} Q(lam, theta)")
     print(f"curves cross at theta = {float(ids['cross'][0]):.6f}")
+    print(f"short form of beta solves Q = 0: zero at 60 points, degree at most {ids['short_form_degree']}")
     for theta, lam, name, data, over in necessity():
         lo = float(limit(theta)[0])
         print(f"theta {float(theta):.2f}  limit {lo:.6f}  family {name}  lam {float(lam):.6f}  overshoot {float(over):.2e}")

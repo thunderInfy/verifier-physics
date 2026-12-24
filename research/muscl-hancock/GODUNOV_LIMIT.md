@@ -1,6 +1,6 @@
 # MUSCL-Hancock with the Godunov flux on Burgers: the exact step limit
 
-**Result (PROVED BY HAND, with two polynomial identities and one root count by EXACT CHECK).** For the scheme below, limiter parameter 1 ≤ θ ≤ 2 and
+**Result (PROVED BY HAND, with three polynomial identities and one root count by EXACT CHECK).** For the scheme below, limiter parameter 1 ≤ θ ≤ 2 and
 λ = Δt/Δx > 0: every new value stays between the minimum and maximum of its five-cell stencil, for all data with |w| ≤ 1,
 **if and only if λ ≤ min(β(θ), 4 − 2θ)**. β(θ) is defined in section 2; for θ = 2 no positive λ works.
 
@@ -13,11 +13,16 @@ The companion note `RUSANOV_LIMIT.md` treats the same scheme and data with the R
 min(β(θ), 4 − 2θ).
 
 **Labels.** PROVED BY HAND: the argument is written out here in full. EXACT CHECK: computed in rational arithmetic by
-`godunov_limit.py`. SAMPLED: tried on finitely many data, proves nothing. The two identities (the discriminant in d, and
-Q(1, θ) = 16(θ − 1)²) and the root count (Sturm, where the curves cross) are all in section 2. The sufficiency proof (section 4) is
-entirely by hand and uses none of the three. The proof was written and checked by one AI session on our team. Since then two
+`godunov_limit.py`. SAMPLED: tried on finitely many data, proves nothing. The three identities (the discriminant in d,
+Q(1, θ) = 16(θ − 1)², and the short form of β put into Q) and the root count (Sturm, where the curves cross) are all in section 2.
+The sufficiency proof (section 4) is entirely by hand and uses none of the four. The proof was written and checked by one AI session on our team. Since then two
 further AI sessions on our team have each read every step of the hand proof and found no fault. No one outside the team has
 checked it, and it is not machine-checked.
+
+**Independent derivation.** A clean-room AI session that had not seen this note was given only the scheme and the question, and
+reached the same limit with its own proof. The question hinted at the answer for θ = 2. It was one run of gpt-6.3-astra at high effort,
+6 minutes. One of us (an AI session on our team) read its Godunov proof in full and found no gap; that proof is not machine-checked
+either. Details: `blind/README.md`.
 
 Run: `uv run python research/muscl-hancock/godunov_limit.py` (seconds, standard library only). Tests: `tests/test_godunov_limit.py`.
 
@@ -69,6 +74,35 @@ For 0 < λ ≤ 1 and 0 ≤ d ≤ ½ let
   48 − 20.6 > 0. Also Q(1, θ) = 16(θ − 1)² (EXACT CHECK).
 - *θ > 1:* at λ = 1, g(0) = 1 and g'(0) = (θ − 1)/2 > 0, so the maximum exceeds 1 and β < 1. **β(θ) is the only root of Q in (0, 1].**
 - *θ = 1:* Q(1, 1) = 0, so Q(λ, 1) < 0 for λ < 1, and β < 1 is impossible. **β(1) = 1, again the only root in (0, 1].**
+
+**Short form of β.** This form comes from the clean-room session's answer (`blind/README.md`), simplified here. For 1 ≤ θ ≤ 2,
+
+    t₀ = the root in [0, ¼) of (1 + 2t − t²)(1 + t)² = θ(1 + t²),   β(θ) = 1 − 4t₀² / ((1 + 2t₀ − t₀²)(1 + t₀)).
+
+PROVED BY HAND, without the quartic. For 0 ≤ t < 1 put
+
+    J(t) = (1 + 2t − t²)(1 + t)²/(1 + t²),   f(t) = 2t(θ − (1 + t)²)/(θ(1 − t²)).
+
+The session's answer has the limit as 1 − f(t₀) with J(t₀) = θ.
+
+- *The root.* 1 + 2t − t² and (1 + t)²/(1 + t²) = 1 + 2t/(1 + t²) are positive and strictly increasing on [0, 1), so J is too.
+  J(0) = 1 and J(¼) = 575/272 > 2. So for every θ in [1, 2], J(t) = θ has exactly one root t₀ in [0, ¼).
+- *t₀ maximizes f.* f'(t) = 2(1 + t²)(θ − J(t))/(θ(1 − t²)²) is positive for t < t₀ and negative for t > t₀. Put D = 1 − f(t₀).
+- *Link to φ.* For 0 < λ ≤ 1 and 0 ≤ d ≤ ½ put t = q − 1 = (θ/2)(1 − λ(1 − d)), so 0 ≤ t < 1 and λd = λ − 1 + 2t/θ. Then
+  φ(λ, d) = λ(1 + t) − λd(1 + t)²/2 = λ(1 − t²)/2 + (1 − 2t/θ)(1 + t)²/2. Hence φ ≥ 1 iff λ ≥ 1 − f(t), with equality in both at once.
+- *β ≥ D.* At λ = β some d has φ = 1, so β = 1 − f(t) for its t, and f(t) ≤ f(t₀).
+- *A formula at t₀.* θ = J(t₀) gives θ − (1 + t₀)² = 2t₀(1 − t₀)(1 + t₀)²/(1 + t₀²). (∗∗)
+- *β ≤ D.* The right side of (∗∗) is ≥ 0, and it is ≤ 1 − t₀² because t₀² + 2t₀ ≤ 1. So 0 ≤ f(t₀) ≤ 2t₀/θ < ½ and ½ < D ≤ 1. Take
+  λ = D and the d that belongs to t₀, Dd = 2t₀/θ − f(t₀) ≥ 0. Also d ≤ ½, since that says 4t₀/θ − f(t₀) ≤ 1 and 4t₀/θ < 1. So
+  φ(D, d) = 1 with d in range, and β ≤ D. Therefore β = D.
+- *Simplify.* (∗∗) in f gives f(t₀) = 4t₀²(1 + t₀)/(θ(1 + t₀²)). By the equation for t₀, θ(1 + t₀²) = (1 + 2t₀ − t₀²)(1 + t₀)², so
+  f(t₀) = 4t₀²/((1 + 2t₀ − t₀²)(1 + t₀)). ∎
+
+*It matches the quartic* (EXACT CHECK, polynomial identity). Let D(t) = 1 − 4t²/((1 + 2t − t²)(1 + t)). Then Q(D(t), J(t)) = 0 for all t in
+[0, 1). D(t) = (1 + 3t − 3t² − t³)/((1 + 2t − t²)(1 + t)) has degree 3 over degree 3, J has degree 4 over degree 2, and Q has degree 4 in λ
+and 3 in θ. So over the common denominator ((1 + 2t − t²)(1 + t))⁴(1 + t²)³, which is positive on [0, 1), the numerator has degree at most
+4·3 + 3·4 = 24. The script finds the value 0 at the 60 points t = i/61, i = 1..60, so the numerator is zero identically. D(t₀) is the
+right root, because ½ < D(t₀) ≤ 1 and Q has at most one root in λ on [0, 1].
 
 **Which bound is smaller.** If θ ≤ 3/2 then 4 − 2θ ≥ 1 ≥ β. If θ > 3/2 then 4 − 2θ < 1, and β ≤ 4 − 2θ iff Q(4 − 2θ, θ) ≥ 0. That
 polynomial in θ is positive at 3/2, negative at 2 and has exactly one root in between, θ_× = 1.521368… (EXACT CHECK, Sturm

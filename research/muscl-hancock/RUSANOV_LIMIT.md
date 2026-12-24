@@ -14,6 +14,11 @@ checked the proof or the checks, and nothing here is formalised in a proof assis
 Labels: **PROVED BY HAND**; **EXACT CHECK** (rational or symbolic arithmetic by a program, for all values unless we say "at points");
 **SAMPLED** (tried on finitely many points, support only).
 
+**Independent derivation.** A clean-room AI session that had not seen this note was given only the scheme and the question, and
+reached the same limit with its own proof. The question hinted at the answer for θ = 2. It was one run of gpt-6.3-astra at high effort,
+6 minutes. One of us (an AI session on our team) read its Rusanov proof in full and found no gap; that proof is not machine-checked
+either. Details: `blind/README.md`.
+
 Script: `uv run python -B research/muscl-hancock/rusanov_limit.py [section ...]`. Test: `tests/test_rusanov_limit.py`.
 
 ## 1. Scheme

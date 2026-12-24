@@ -32,6 +32,22 @@ def test_a_wrong_quartic_is_refused(script, monkeypatch):
         script.identities()
 
 
+def test_short_form_solves_the_quartic(script, monkeypatch):
+    assert script.short_form_identity() == 24 and "4·3 + 3·4 = 24" in TEXT
+    right = script.short_form
+    monkeypatch.setattr(script, "short_form", lambda t: (right(t)[0], right(t)[1] + Fr(1, 100)))
+    with pytest.raises(AssertionError):
+        script.short_form_identity()
+
+
+def test_short_form_gives_beta(script):
+    assert script.short_form(Fr(0)) == (1, 1) == script.beta(Fr(1))
+    assert script.short_form(Fr(1, 4))[0] == Fr(575, 272) > 2 and "575/272" in TEXT
+    for theta in (Fr(11, 10), Fr(5, 4), Fr(3, 2), Fr(7, 4), Fr(2)):
+        t0, _ = script.bisect(lambda t: script.short_form(t)[0] - theta, Fr(0), Fr(1, 4))
+        assert abs(script.short_form(t0)[1] - script.beta(theta)[0]) < Fr(1, 10**15)
+
+
 def test_beta_is_the_first_lam_where_the_maximum_reaches_one(script):
     """Independent of the quartic: maximum of lam g(d) over a grid in d, just below and just above beta."""
     grid = [Fr(n, 1000) for n in range(501)]
