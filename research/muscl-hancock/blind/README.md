@@ -29,7 +29,8 @@ on our team. This is an independent derivation, not a run of our verifier.
 | proof | 14 steps, no gap found | 21 steps, no gap found |
 
 - Each proof was read in full by one of us, a different one for each flux. Neither was read in full by both.
-- Neither proof is machine-checked. The failing data show only that the limit cannot be raised at the nine θ; for all other θ, and for the
+- The flux A proof is not machine-checked. The flux B limit is proved in Lean along the lines of this proof
+  (`../lean/GodunovLimit.lean`). The failing data show only that the limit cannot be raised at the nine θ; for all other θ, and for the
   safe side, the result rests on the proofs.
 - D is the session's form of β(θ). Section 2 of `../GODUNOV_LIMIT.md` proves that they are equal and simplifies D.
 - One line is compressed, but it is not a gap. Flux B, step 12, drops P from the maximum. For x < 0 this needs |x| ≤ L₋, which holds
