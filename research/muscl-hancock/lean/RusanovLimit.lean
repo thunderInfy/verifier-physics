@@ -110,4 +110,56 @@ theorem step_scale {lam : ℝ} (hl : 0 < lam) (theta a v w u z : ℝ) :
     intro p q r; rw [leftFace, leftFace, halfSlope_scale hl]; ring
   rw [step, step, hr, hr, hf, hf, flux_scale hl, flux_scale hl]; ring
 
+/-! ## Flux monotonicity (step 4, without derivatives) -/
+
+/-- The flux when the speed is `a`, `-a`, `b` or `-b`. -/
+theorem flux_left {a b : ℝ} (h : |b| ≤ a) : flux a b = (a ^ 2 + b ^ 2) / 4 - a * (b - a) / 2 := by
+  rw [flux, abs_of_nonneg ((abs_nonneg b).trans h), max_eq_left h]
+
+theorem flux_left_neg {a b : ℝ} (h : |b| ≤ -a) : flux a b = (a ^ 2 + b ^ 2) / 4 - -a * (b - a) / 2 := by
+  rw [flux, abs_of_nonpos (by linarith [abs_nonneg b]), max_eq_left h]
+
+theorem flux_right {a b : ℝ} (h : |a| ≤ b) : flux a b = (a ^ 2 + b ^ 2) / 4 - b * (b - a) / 2 := by
+  rw [flux, abs_of_nonneg ((abs_nonneg a).trans h), max_eq_right h]
+
+theorem flux_right_neg {a b : ℝ} (h : |a| ≤ -b) : flux a b = (a ^ 2 + b ^ 2) / 4 - -b * (b - a) / 2 := by
+  rw [flux, abs_of_nonpos (by linarith [abs_nonneg a] : b ≤ 0), max_eq_right h]
+
+/-- Step 4, first argument, where the speed is `|b|` at both ends. -/
+theorem flux_mono_mid {a a' b : ℝ} (h : a ≤ a') (ha : |a| ≤ |b|) (ha' : |a'| ≤ |b|) : flux a b ≤ flux a' b := by
+  rw [flux, flux, max_eq_right ha, max_eq_right ha']
+  linarith [mul_nonneg (by linarith : 0 ≤ a' - a) (by linarith [neg_abs_le a] : 0 ≤ a + a' + 2 * |b|)]
+
+/-- Where `a` and `a'` are at least `|b|`. -/
+theorem flux_mono_high {a a' b : ℝ} (h : a ≤ a') (ha : |b| ≤ a) : flux a b ≤ flux a' b := by
+  rw [flux_left ha, flux_left (ha.trans h)]
+  linarith [mul_nonneg (by linarith : 0 ≤ a' - a) (by linarith [le_abs_self b, abs_nonneg b] : 0 ≤ 3 * (a + a') - 2 * b)]
+
+/-- Where `a` and `a'` are at most `-|b|`. -/
+theorem flux_mono_low {a a' b : ℝ} (h : a ≤ a') (ha' : |b| ≤ -a') : flux a b ≤ flux a' b := by
+  rw [flux_left_neg (by linarith), flux_left_neg ha']
+  linarith [mul_nonneg (by linarith : 0 ≤ a' - a) (by linarith [neg_abs_le b] : 0 ≤ 2 * b - (a + a'))]
+
+theorem flux_mono_above {a a' b : ℝ} (h : a ≤ a') (ha : -|b| ≤ a) : flux a b ≤ flux a' b := by
+  have hb := abs_nonneg b
+  have eb : |(|b|)| = |b| := abs_abs b
+  rcases le_total a |b| with h1 | h1
+  · rcases le_total a' |b| with h2 | h2
+    · exact flux_mono_mid h (abs_le.2 ⟨ha, h1⟩) (abs_le.2 ⟨ha.trans h, h2⟩)
+    · exact (flux_mono_mid h1 (abs_le.2 ⟨ha, h1⟩) eb.le).trans (flux_mono_high h2 le_rfl)
+  · exact flux_mono_high h h1
+
+/-- Step 4, first argument: the three regions of step 4 joined at `-|b|` and `|b|`. -/
+theorem flux_mono_left {a a' : ℝ} (b : ℝ) (h : a ≤ a') : flux a b ≤ flux a' b := by
+  rcases le_total (-|b|) a with h1 | h1
+  · exact flux_mono_above h h1
+  · rcases le_total (-|b|) a' with h2 | h2
+    · exact (flux_mono_low h1 (by rw [neg_neg])).trans (flux_mono_above h2 le_rfl)
+    · exact flux_mono_low h (by linarith)
+
+/-- Step 4, second argument, by reflection. -/
+theorem flux_anti_right {b b' : ℝ} (a : ℝ) (h : b ≤ b') : flux a b' ≤ flux a b := by
+  rw [← flux_mirror a b', ← flux_mirror a b]
+  exact flux_mono_left _ (neg_le_neg h)
+
 end MusclHancockRusanov
