@@ -1,6 +1,6 @@
 # MUSCL-Hancock with the Godunov flux on Burgers: the exact step limit
 
-**Result (PROVED BY HAND, one root count by EXACT CHECK).** For the scheme below, limiter parameter 1 ≤ θ ≤ 2 and
+**Result (PROVED BY HAND, with two polynomial identities and one root count by EXACT CHECK).** For the scheme below, limiter parameter 1 ≤ θ ≤ 2 and
 λ = Δt/Δx > 0: every new value stays between the minimum and maximum of its five-cell stencil, for all data with |w| ≤ 1,
 **if and only if λ ≤ min(β(θ), 4 − 2θ)**. β(θ) is defined in section 2; for θ = 2 no positive λ works.
 
@@ -9,10 +9,15 @@
 | limit | 1 | 0.987822 | 0.960093 | 0.957265 | 0.8 | 0.5 | 0.2 | none |
 | set by | β | β | β | both | 4 − 2θ | 4 − 2θ | 4 − 2θ | 4 − 2θ |
 
+The companion note `RUSANOV_LIMIT.md` treats the same scheme and data with the Rusanov flux: the limit there is 2/θ − 1, here it is
+min(β(θ), 4 − 2θ).
+
 **Labels.** PROVED BY HAND: the argument is written out here in full. EXACT CHECK: computed in rational arithmetic by
-`godunov_limit.py`. SAMPLED: tried on finitely many data, proves nothing. The sufficiency proof is entirely by hand; it needed no
-polynomial certificates. The proof was written and checked by one AI session on our team. No one outside the team has checked
-it, and it is not machine-checked.
+`godunov_limit.py`. SAMPLED: tried on finitely many data, proves nothing. The two identities (the discriminant in d, and
+Q(1, θ) = 16(θ − 1)²) and the root count (Sturm, where the curves cross) are all in section 2. The sufficiency proof (section 4) is
+entirely by hand and uses none of the three. The proof was written and checked by one AI session on our team. Since then two
+further AI sessions on our team have each read every step of the hand proof and found no fault. No one outside the team has
+checked it, and it is not machine-checked.
 
 Run: `uv run python research/muscl-hancock/godunov_limit.py` (seconds, standard library only). Tests: `tests/test_godunov_limit.py`.
 

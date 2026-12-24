@@ -424,7 +424,9 @@ def show_scheme():
 def show_solver(names):
     for name in names:
         start = time.time()
-        print(f"solver {name}: {solver(name)} ({time.time() - start:.1f} s)", flush=True)
+        answer = solver(name)
+        remark = "; no answer in the time limit, which is not a failure of the hand proof" if answer == "unknown" else ""
+        print(f"solver {name}: {answer} ({time.time() - start:.1f} s){remark}", flush=True)
 
 
 SECTIONS = {

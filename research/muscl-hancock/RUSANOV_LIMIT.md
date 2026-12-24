@@ -3,9 +3,13 @@
 **Theorem.** Take the scheme of section 1 with θ in [1, 2] and λ = dt/dx > 0. The new value w_i' lies between the smallest and the
 largest value of its five-cell stencil for all data with |w| ≤ 1 if and only if λ ≤ 2/θ − 1. For θ = 2 no positive λ works.
 
+The companion note `GODUNOV_LIMIT.md` treats the same scheme and data with the Godunov flux: the limit there is min(β(θ), 4 − 2θ), with
+β(θ) defined in that note; here it is 2/θ − 1.
+
 **Status.** PROVED BY HAND, all of it: necessity in section 2, sufficiency in sections 3 to 5. Computer checks support the two
-inequalities (B) and (C), which are the longest part; section 6 lists them. We wrote the proof and the checks ourselves. Nobody
-outside the team has checked either, and nothing here is formalised in a proof assistant.
+inequalities (B) and (C), which are the longest part; section 6 lists them. We wrote the proof and the checks ourselves. Since
+then two further AI sessions on our team have each read every step of the hand proof and found no fault. Nobody outside the team has
+checked the proof or the checks, and nothing here is formalised in a proof assistant.
 
 Labels: **PROVED BY HAND**; **EXACT CHECK** (rational or symbolic arithmetic by a program, for all values unless we say "at points");
 **SAMPLED** (tried on finitely many points, support only).
@@ -131,7 +135,10 @@ prove that nothing smaller occurs.
 - **EXACT CHECK.** The formula for E in each of the eight cases is an identity between polynomials in w, d, k, λ.
 - **EXACT CHECK, by the solver z3** (nonlinear real arithmetic; it rests on z3 being right). For each case we ask for a point of (S) with λE > d,
   or, in some cases, with E > d, where "no such point" says more because λ ≤ 1. The solver gets the faces and the flux, not our formulas. The answer is "unsat", no such point, in
-  all eight cases. It also finds no point of (S) outside the cases. B3 took 27 s and C1 took 52 s; other ways to write these two ran out of time.
+  seven cases: all but C1. It also finds no point of (S) outside the cases. B3 took 27 s; other ways to write B3 and C1 ran out of time.
+- **C1 is not settled reliably by z3.** We ran it three times: "unsat" after 52 s, "unknown" after 91.5 s (the script stops z3 at 90 s),
+  and "unknown" after 601 s with the limit raised to 600 s. So z3 settled C1 in one run of three. "Unknown" means that z3 gave no answer in the
+  time limit; it does not mean that it found a point. C1 rests on the hand proof in section 5, and the hand proof does not use z3 anywhere.
 - **SAMPLED, exact at points.** We tried to break (B) and (C) at 14,641 grid points of (S), which include the edges (λ = 0 and 1, w = ±1, M = 1)
   and values next to them, and at 8,420 points where the two arguments of a max tie or a face is 0. No failure. The main inequalities
   of sections 4 and 5 (function `steps`) also hold at all of these points with d > 0.
@@ -139,6 +146,9 @@ prove that nothing smaller occurs.
   5.1e-7 for (C), so no failure.
 - **SAMPLED, exact at points.** The full scheme, 30,000 random rational stencils, θ in {1, 5/4, 3/2, 7/4}, λ at 1, 0.99 and ½ times the limit: always within the
   three-cell range. The overshoot formula of section 2 agrees exactly for θ in {1, 5/4, 3/2, 7/4, 2}.
+- **SAMPLED, binary64.** A separate hill-climbing search on five-cell data, with its own code for the scheme, at seven values of θ with
+  100,000 starts each. At the limit it found no overshoot above rounding (3e-16); at 1.1 times the limit it found overshoots at every
+  one of the seven θ. That script is not in this repository.
 
 ## 7. What this does not cover
 
