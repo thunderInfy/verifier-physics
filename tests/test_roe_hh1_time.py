@@ -1,5 +1,6 @@
 """research/milestone-sw/ROE_HH1_TIME.md: the exact certificates of the proof, its lemmas on random pairs, a few whole runs."""
 import importlib.util
+import math
 import re
 from fractions import Fraction as Q
 from pathlib import Path
@@ -25,8 +26,49 @@ def test_every_certificate_is_proved(time_script):
         assert proved and f"| {name} | {boxes} | {deepest} |" in TEXT, (name, boxes, deepest)
 
 
-def test_the_certified_expressions_are_the_inequalities(time_script):
-    assert time_script.identities(60) == 60
+def test_the_identities_are_proved(time_script):
+    """Each grid has more points in each variable than the degree there, so zero on the grid means zero everywhere."""
+    points = 0
+    for name in time_script.IDENTITIES:
+        proved, degree, size = time_script.identity(name)
+        assert proved and size == math.prod(n + 1 for n in degree), name
+        points += size
+    assert f"({points} points in all)" in TEXT
+
+
+def test_degree_bounds(time_script):
+    x, y = time_script.Degree((1, 0), (0, 0)), time_script.Degree((0, 1), (0, 0))
+    z = (1 - x * y)**2 / (x + 3) - y / x  # [x (1 - x y)^2 - y (x + 3)] / (x (x + 3))
+    assert z.n == (3, 2) and z.d == (2, 0)
+    assert (5 / x).n == (0, 0) and (5 / x).d == (1, 0)
+
+
+@pytest.mark.parametrize("name, part, wrong", [
+    ("flux in T1", "remainder", lambda f: lambda size, r, u, v: f(-size, r, u, v)),  # wrong sign of the rest
+    ("flux in T2", "remainder", lambda f: lambda size, r, u, v: f(-size, r, u, v)),
+    ("flux in T1", "remainder", lambda f: lambda size, r, u, v: (0, 0)),  # "between F and L" without a rest
+    ("flux in T2", "remainder", lambda f: lambda size, r, u, v: (0, 0)),
+    ("flux in T1", "t1_inflow", lambda f: lambda r, c, u, v: tuple(-z for z in f(r, c, u, v))),
+    ("flux in T2", "t2_shallow", lambda f: lambda r, c, v, tau: f(r, c, v, -tau)),
+    ("losses in Z", "m0b", lambda f: lambda r, z, w: [e + Q(1, 100) for e in f(r, z, w)]),
+    ("losses in Z", "m0c", lambda f: lambda r, z, w: f(r, -z, w)),
+    ("slacks of J1-J3", "j3c_rest", lambda f: lambda r, t, w: f(r, t, w) + t * t),
+    ("slacks of J1-J3", "j2b", lambda f: lambda r, t, w: f(r, t, -w))])
+def test_a_wrong_formula_is_refused(time_script, monkeypatch, name, part, wrong):
+    right = getattr(time_script, part)
+
+    def mutant(*z):  # the degree bounds stay those of the right formula
+        return (right if any(isinstance(e, time_script.Degree) for e in z) else wrong(right))(*z)
+    monkeypatch.setattr(time_script, part, mutant)
+    assert not time_script.identity(name)[0]
+
+
+def test_pressure_on_the_deep_cell(time_script):
+    """The bound x/3 is false, 2x/3 is what the page proves; and the new depth can be below x^3/(M + x), not below x^3/(2S)."""
+    after, speed = time_script.deep_cell(1e-9, 0, 1.418)
+    assert 1 / 3 < speed < 2 / 3 and "gives 0.3526x" in TEXT and f"{float(speed):.4f}" == "0.3526"
+    after, _ = time_script.deep_cell(1e-9, -9, 10)
+    assert 1 / 20 < after < 1 / 11
 
 
 def test_a_false_inequality_is_not_certified(time_script, monkeypatch):
@@ -45,6 +87,10 @@ def test_lemmas_on_random_pairs(time_script):
     assert got["largest depth after, D <= 0"] > 2  # so the depth bound does need an argument
     assert all(value < -0.1 for name, value in got.items() if name.startswith("minus"))
     assert got["lam mbar, D <= 0"] <= 2 / 3 + 1e-12
+    assert got["speed from the pressure, deep cell, both waves fixed"] < 2 / 3
+    assert got["-v after minus V, T1, v < 0"] < 1 / 3 and got["mbar/S, alpha <= c - y"] < 1
+    assert got["loss of the deep cell/(S lam), T2"] < 1.09
+    assert got["minus shallow cell after/(bound of section 4), T2"] < -1
 
 
 def test_formula_with_both_waves_fixed(time_script):

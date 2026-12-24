@@ -3,7 +3,8 @@
     uv run python -B research/milestone-sw/roe_hh1_time.py
 
 1. `certify`: inequalities in two variables, proved with interval arithmetic on rational numbers (no rounding). The proof
-   uses them. `identities` checks, exactly and at random rational points, that they are the inequalities of the page.
+   uses them. `identity` proves, with exact arithmetic, that they are the inequalities of the page, and the formulas of
+   section 4.
 2. `sweep`: every lemma on random pairs with the real flux (binary64, support only).
 3. `weight_growth`: the depth weight W that would close the last gap for two cells (binary64 search, worst points again in
    40 digits; support only).
@@ -13,8 +14,11 @@ Notation of the page: the deeper cell is on the left, x = sqrt(hL) >= y = sqrt(h
 w = x/c with c = sqrt((hL + hR)/2), so w = sqrt(2/(1 + r^2)).
 """
 import importlib.util
+import itertools
 import math
+import os
 import random
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as Q
 from pathlib import Path
 
@@ -105,14 +109,14 @@ def j3a(r, s, w):  # p = 1, q = s
     return [(N / (1 + G * R) - e).a, ((1 + R * s) / (1 + R) * N - e).a]
 
 
-def j2b(r, t, w):  # q = 1, p = t
+def j2b(r, t, w):  # q = 1, p = t. The slack with the mean is t a + R b, so a, b > 0 is enough (third entry)
     R, L, up = r * r, 1 + t, (t - r) / (1 + r)
     N = 2 - 2 * t - R + R * w * L + G * (1 + 2 * R - R * w * L)
     a, b = N / (1 + R) - 2 * (1 - t), N / (1 + R) - 1 - up * w * L
     return [(t * (N / (1 + G * R)) - 2 * t * (1 - t) - R * (1 + up * w * L)).a, (t * a + R * b).a, min(a.a, b.a)]
 
 
-def j3b(r, t, w):  # q = 1, p = t
+def j3b(r, t, w):  # q = 1, p = t. The slack with q r^2/(r^2 + G) is t + R b, so b > 0 is enough (third entry)
     R, L, up = r * r, 1 + t, (t - r) / (1 + r)
     N = 1 + 2 * R - R * w * L + G * (2 - 2 * t - R + R * w * L)
     b, n = N / (R + G) - 2 - up * w * L, N / (1 + R)
@@ -175,44 +179,195 @@ def limit_flux(r, p, q, w):
     return ((1 + R) * q - R * w * D) / 2, (R * q * q - p * q - roe * R * w * D) / 2
 
 
-def limit_step(r, p, q, w):
-    """New depths and outward momenta (left, right) in the limit, at dt/dx = (2/3)/max(|p|, |q|)."""
-    lam, R = CFL / max(abs(p), abs(q)), r * r
+def limit_step(r, p, q, w, lam=None):
+    """New depths and outward momenta (left, right) in the limit, at dt/dx = lam or (2/3)/max(|p|, |q|)."""
+    lam, R = lam or CFL / max(abs(p), abs(q)), r * r
     F, M = limit_flux(r, p, q, w)
     return 1 - lam * p - lam * F, R * (1 - lam * q) + lam * F, p + lam * (M - p * p), R * q - lam * (R * q * q - M)
 
 
-def identities(count=300, seed=SEED):
-    """The certified expressions are the inequalities of the page: exact equality at random rational r, s, w."""
-    rng = random.Random(seed)
-    for _ in range(count):
-        r, s = Q(rng.randint(1, 999), 1000), Q(rng.randint(1, 999), 1000)
-        w, R = 1 + Q(rng.randint(0, 414), 1000), r * r
-        point = [I(z) for z in (r, s, w)]
-        slack = {}
-        for case, p, q in (("a", Q(1), s), ("b", s, Q(1)), ("c", -s, Q(1))):
-            b, c, eb, ec = (3 * z for z in limit_step(r, p, q, w))
-            V = {"left": p / (1 + G * R), "mean": (p + R * q) / (1 + R), "right": R * q / (R + G), "p-": -p}
-            for k, v in V.items():
-                slack["1", case, k] = v * (b + c) - eb - ec
-                slack["2", case, k] = v * (b + G * c) - eb
-                slack["3", case, k] = v * (c + G * b) - ec
-        a = j1a(*point)
-        assert a[0] == slack["1", "a", "left"] * (1 + G * R) / (2 * R)
-        a = j2a(*point)
-        assert a[0] == slack["2", "a", "left"] * (1 + G * R) / R and a[1] == slack["2", "a", "mean"]
-        a = j3a(*point)
-        assert a == [slack["3", "a", "left"], slack["3", "a", "mean"]]
-        a = j2b(*point)
-        assert a[:2] == [slack["2", "b", "left"], slack["2", "b", "mean"]]
-        a = j3b(*point)
-        assert a[:2] == [slack["3", "b", "right"], slack["3", "b", "mean"]]
-        if s <= (1 - r) / 2:
-            a = j3c(*point)
-            assert a[:3] == [slack["3", "c", "right"], slack["3", "c", "mean"], slack["3", "c", "p-"]]
-            # "right" (times (R + G)/R) plus half of "p-" (over R) is at least r times the fourth entry
-            assert a[0] * (R + G) / R + a[2] / (2 * R) >= r * a[3]
-    return count
+# Identities between rational functions, proved by exact evaluation on a grid.
+#
+# Each function in IDENTITIES returns differences that must vanish. Such a difference is N/D with polynomials N, D. `Degree`
+# runs through the same code and returns a bound for the degree of N in each variable: for N1/D1 + N2/D2, that is
+# (N1 D2 + N2 D1)/(D1 D2), it takes max(deg N1 + deg D2, deg N2 + deg D1), and for products it adds. Nothing is ever cancelled,
+# so the bound is safe. If N vanishes on a product grid with more points in each variable than its degree there, N = 0 (one
+# variable after the other). D is not 0 at the grid points, as the evaluation divides by it.
+
+class Degree:
+    """(degrees of the numerator, degrees of the denominator), one entry per variable."""
+    __slots__ = ("n", "d")
+
+    def __init__(self, n, d):
+        self.n, self.d = n, d
+
+    def _of(self, o):
+        zero = (0,) * len(self.n)
+        return o if isinstance(o, Degree) else Degree(zero, zero)
+
+    def __add__(self, o):
+        o = self._of(o)
+        return Degree(tuple(max(a + d, b + c) for a, b, c, d in zip(self.n, self.d, o.n, o.d)),
+                      tuple(b + d for b, d in zip(self.d, o.d)))
+    __radd__ = __sub__ = __rsub__ = __add__
+
+    def __mul__(self, o):
+        o = self._of(o)
+        return Degree(tuple(a + c for a, c in zip(self.n, o.n)), tuple(b + d for b, d in zip(self.d, o.d)))
+    __rmul__ = __mul__
+
+    def __truediv__(self, o):
+        o = self._of(o)
+        return self * Degree(o.d, o.n)
+
+    def __rtruediv__(self, o):
+        return self._of(o) / self
+
+    def __pow__(self, k):
+        return Degree(tuple(k * a for a in self.n), tuple(k * b for b in self.d))
+
+    def __neg__(self):
+        return self
+
+    def __lt__(self, o):  # only for the entries that are a minimum, which no identity uses
+        return False
+    __gt__ = __lt__
+    a = b = property(lambda self: self)  # both ends of an interval
+
+
+def j3c_rest(r, t, w):
+    """>= 0 for t <= 1: (R + G)/R (first slack of j3c) + (third slack)/(2R) - r (fourth entry)."""
+    R = r * r
+    return (w * R * (1 - t) * (14 * R * t + r * (7 - 6 * t) + 3 * t) + 3 * r * R * t + 3 * R * t + 2 * r * t * t
+            + 2 * t * t) / (14 * R * (1 + r))
+
+
+def slacks(r, s, w):
+    """The entries of j1a ... j3c are the slacks of J1-J3 (times a positive factor)."""
+    R, slack = r * r, {}
+    point = [z if isinstance(z, Degree) else I(z) for z in (r, s, w)]
+    for case, p, q in (("a", 1, s), ("b", s, 1), ("c", -s, 1)):
+        b, c, eb, ec = (3 * z for z in limit_step(r, p, q, w, CFL))
+        for k, v in (("left", p / (1 + G * R)), ("mean", (p + R * q) / (1 + R)), ("right", R * q / (R + G)), ("p-", -p)):
+            slack["1", case, k] = v * (b + c) - eb - ec
+            slack["2", case, k] = v * (b + G * c) - eb
+            slack["3", case, k] = v * (c + G * b) - ec
+    out = [j1a(*point)[0] - slack["1", "a", "left"] * (1 + G * R) / (2 * R)]
+    a = j2a(*point)
+    out += [a[0] - slack["2", "a", "left"] * (1 + G * R) / R, a[1] - slack["2", "a", "mean"]]
+    a = j3a(*point)
+    out += [a[0] - slack["3", "a", "left"], a[1] - slack["3", "a", "mean"]]
+    a = j2b(*point)
+    out += [a[0] - slack["2", "b", "left"], a[1] - slack["2", "b", "mean"]]
+    a = j3b(*point)
+    out += [a[0] - slack["3", "b", "right"], a[1] - slack["3", "b", "mean"], a[0] - s - R * a[2]]
+    a = j3c(*point)
+    out += [a[0] - slack["3", "c", "right"], a[1] - slack["3", "c", "mean"], a[2] - slack["3", "c", "p-"]]
+    return out + [a[0] * (R + G) / R + a[2] / (2 * R) - r * a[3] - j3c_rest(r, s, w)]
+
+
+# The real flux. All r, c with 2c^2 = 1 + r^2 are rational functions of one k; r runs from 0 to 1 for k from 1 - 1/sqrt(2) to 1/2.
+
+def curve(k):
+    return (2 * k * k - 4 * k + 1) / (2 * k * k - 1), (2 * k - 2 * k * k - 1) / (2 * k * k - 1)
+
+
+def roe_flux(r, c, u, v, q1, q2):
+    """Fluxes of depth and momentum for x = 1 with the given q1, q2, and (a1, l1), (a2, l2)."""
+    R, z, roe = r * r, r * (v - u) / c, (u + r * v) / (1 + r)
+    a1, a2, l1, l2 = (R - 1 - z) / 2, (R - 1 + z) / 2, roe - c, roe + c
+    return ((u + R * v - q1 * a1 - q2 * a2) / 2,
+            (u * u + R * v * v + (1 + R * R) / 2 - q1 * a1 * l1 - q2 * a2 * l2) / 2), (a1, l1), (a2, l2)
+
+
+def zone_flux(zone, r, c, u, v):
+    """The flux of a zone. At numbers, checks that the definition in `fluxes` gives the same; so the numbers are in the zone."""
+    alpha, roe = (v - u) / (1 + r), (u + r * v) / (1 + r)
+    left, right, fixed1, fixed2 = -(roe - c), roe + c, alpha + c - r, alpha - c + r
+    got = roe_flux(r, c, u, v, fixed1 if zone == "T2" else left, fixed2 if zone == "T1" else right)
+    if not isinstance(got[0][0], Degree):
+        roots = {Q(1): Q(1), r * r: r, (1 + r * r) / 2: c}
+        assert fluxes(Q(1), u, r * r, v, "hh1", roots.__getitem__) == got[0], (zone, r, u, v)
+    return got
+
+
+def remainder(size, r, u, v):
+    """Real flux of T1 or T2 minus the weighted mean of its two neighbours."""
+    return size * (1 - r * r), -size * (r * r * v - u)
+
+
+def t1_inflow(r, c, u, v):
+    """T1: what cell c gains in depth and in momentum, per unit of dt/dx."""
+    n2, a2, l2 = (v + r) / 2, (r * r - 1 + r * (v - u) / c) / 2, (u + r * v) / (1 + r) + c
+    return -n2 * a2, -n2 * a2 * l2
+
+
+def zone_t1(k, u, v):
+    r, c = curve(k)
+    R, alpha, roe, W = r * r, (v - u) / (1 + r), (u + r * v) / (1 + r), (r - v) / (2 * r)
+    (F, M), _, (_, l2) = zone_flux("T1", r, c, u, v)
+    fan, low = (roe_flux(r, c, u, v, *q)[0] for q in ((alpha + c - r, alpha - c + r), (c - roe, -c - roe)))
+    dF, dM = remainder((R - v * v) / (4 * r), r, u, v)
+    gain, push = t1_inflow(r, c, u, v)
+    return [F - (1 - W) * fan[0] - W * low[0] - dF, M - (1 - W) * fan[1] - W * low[1] - dM,
+            F - R * v - gain, M - R * v * v - R * R / 2 - push, v - l2 - alpha + c,
+            R * v - fan[0] - (R * (v - u) / c - v * (1 - R)) / 2]
+
+
+def t2_shallow(r, c, v, tau):
+    """T2: what the shallow cell gains per unit of dt/dx."""
+    alpha, n1 = (v + tau) / 2, (v - r) / 2
+    n2 = v - alpha + c
+    return (1 - r * r) * (n1 + n2) / 2 - r * (1 + r) * alpha * (n2 - n1) / (2 * c)
+
+
+def zone_t2(k, v, tau):  # tau = alpha - (Roe mean), n = 2c - r
+    r, c = curve(k)
+    R, alpha, n = r * r, (v + tau) / 2, 2 * c - r
+    u, roe, W = v - (1 + r) * alpha, v - alpha, (n - tau) / (2 * n)
+    (F, M), (a1, _), _ = zone_flux("T2", r, c, u, v)
+    fan, high = (roe_flux(r, c, u, v, *q)[0] for q in ((alpha + c - r, alpha - c + r), (roe - c, roe + c)))
+    dF, dM = remainder((n * n - tau * tau) / (4 * n), r, u, v)
+    return [F - (1 - W) * fan[0] - W * high[0] - dF, M - (1 - W) * fan[1] - W * high[1] - dM,
+            F - R * v - t2_shallow(r, c, v, tau), F - u + (tau + n) / 2 * a1]
+
+
+def losses(k, z, t):
+    """Wave 1 left, wave 2 right, v = z r: what m0b and m0c bound. t in (0, 1) places alpha between its two limits."""
+    r, c = curve(k)
+    R, v, point = r * r, r * z, [e if isinstance(e, Degree) else I(e) for e in (r, z, 1 / c)]
+    top = (v - r) / 2 + c  # wave 2 goes right up to here, and the loss of b increases in alpha
+    b = zone_flux("Z", r, c, v - (1 + r) * top, v)[0][0] - (v - (1 + r) * top)
+    alpha = c - r + t * (v + r) / 2
+    loss = R * v - zone_flux("Z", r, c, v - (1 + r) * alpha, v)[0][0]
+    slope = r * (1 + r) / c
+    best = (c + v + (1 - R) / slope) / 2  # the loss of c is quadratic in alpha, largest here
+    return [Q(13, 10) - b - m0b(*point)[0], Q(6, 5) * R - loss - slope * (alpha - best)**2 / 2 - shallow_end(r, z, c, point)]
+
+
+def shallow_end(r, z, c, point):
+    """m0c; for degrees the same without the maximum over the two ends of an interval."""
+    if not isinstance(r, Degree):
+        return m0c(*point)[0]
+    k = (r + r * r) / c
+    return Q(6, 5) * r * r - k * (c + r * z - (1 - r * r) / k)**2 / 8
+
+
+BOX = (Q(3, 10), Q(2, 5))  # of k: r from 0.024 to 0.412
+IDENTITIES = {"slacks of J1-J3": (slacks, ((0, Q(1, 2)), (0, Q(1, 4)), (1, Q(7, 5)))),
+              "flux in T1": (zone_t1, ((Q(1, 3), Q(2, 5)), (-7, -5), (Q(-1, 10), Q(1, 10)))),
+              "flux in T2": (zone_t2, (BOX, (3, 4), (Q(-1, 2), Q(1, 2)))),
+              "losses in Z": (losses, (BOX, (Q(-1, 2), Q(1, 2)), (0, 1)))}
+
+
+def identity(name):
+    """(proved, degree bounds, grid points) for one entry of IDENTITIES."""
+    f, box = IDENTITIES[name]
+    unit = [tuple(int(i == j) for j in range(len(box))) for i in range(len(box))]
+    bounds = [d.n for d in f(*(Degree(e, (0,) * len(box)) for e in unit))]
+    degree = tuple(max(z) for z in zip(*bounds))
+    axes = [[lo + (hi - lo) * Q(i, n + 2) for i in range(1, n + 2)] for (lo, hi), n in zip(box, degree)]  # n + 1 points
+    return all(not any(f(*z)) for z in itertools.product(*axes)), degree, math.prod(map(len, axes))
 
 
 # 2. the lemmas on random pairs, real flux
@@ -278,7 +433,25 @@ def sweep(n=1000000, seed=SEED):
     most("minus deep cell after (S/x), both waves fixed", -hb * S, fan)
     most("minus shallow cell after/(y^2 + lam v), both waves fixed", -hc / (R + lam * v), fan)
     most("lam mbar, D <= 0", lam * mbar, ~wide)
+    one1 = wide & (v > -y) & (v <= y) & (np.abs(l2) < d2)
+    two = wide & (np.abs(l1) < d1) & (roe >= alpha - 2 * c + y) & (roe < alpha + 2 * c - y)
+    face = (R * R + y * c * (1 - R)) / 2
+    most("speed from the pressure, deep cell, both waves fixed", lam * (0.5 - face) / hb, fan)
+    most("-v after minus V, T1, v < 0", -vc - old, one1 & (v < 0))
+    most("mbar/S, alpha <= c - y", mbar / S, wide & (alpha <= c - y))
+    most("loss of the deep cell/(S lam), T2", (1 - hb) / (S * lam), two)
+    most("minus shallow cell after/(bound of section 4), T2", -hc / (R / 15 + lam * (1 - R) * nbar / 20 + lam * v / 5), two)
     return out
+
+
+def deep_cell(r, u, v):
+    """Zone F, x = 1, C = 2/3, 40 digits: (new depth of the deep cell, speed it gets from the pressure). u = 0 or below."""
+    from mpmath import mp, mpf, sqrt
+    with mp.workdps(40):
+        r, u, v = mpf(r), mpf(u), mpf(v)
+        R, c, lam = r * r, sqrt((1 + r * r) / 2), mpf(2) / 3 / max(1 + abs(u), r + abs(v))
+        after = 1 + lam * (u - fluxes(mpf(1), u, R, v, "hh1", sqrt)[0])
+        return after, lam * (mpf(1) / 2 - (R * R + r * c * (1 - R)) / 2) / after
 
 
 def formula_gap(count=300, digits=60, seed=SEED):
@@ -484,9 +657,13 @@ def main():
     for name in CERTIFICATES:
         proved, boxes, deepest = certify(name)
         print(f"  {name}: {'proved' if proved else 'NOT PROVED'}, {boxes} boxes, {deepest} bisections at most")
-    print(f"  identities: equal at {identities()} random rational points")
+    for name in IDENTITIES:
+        proved, degree, points = identity(name)
+        print(f"  identities, {name}: {'proved' if proved else 'NOT PROVED'}, degrees <= {degree}, {points} grid points")
     used, gap = formula_gap()
     print(f"\nBoth waves fixed, 60 digits: {used} pairs, largest relative difference to the closed formula {gap:.1e}")
+    print(f"Deep cell, both waves fixed, r = 1e-9: speed from the pressure {float(deep_cell(1e-9, 0, 1.418)[1]):.4f} at u = 0, "
+          f"v = 1.418; new depth {float(deep_cell(1e-9, -9, 10)[0]):.4f} at u = -9, v = 10")
     print("\nRandom pairs, binary64, x = 1 (support only): count, largest value")
     for name, (count, value) in sweep().items():
         print(f"  {name}: {count}, {value:.4f}")
@@ -498,13 +675,15 @@ def main():
               f"largest of the 5 worst in 40 digits {exact:.1e}")
     print(f"  20 stationary shocks, 40 digits: largest change {shocks():.1e}")
     print("\nRuns, 100 steps, 60 digits:\n| cells | C | runs | largest S_k/S_0 | same, k >= 50 | largest depth ratio |")
-    worst = 0
-    for row in RUNS:
-        line, gap = run_row(*row)
-        worst = max(worst, gap)
-        print(line, flush=True)
-    print(f"largest relative difference between 60 and 120 digits: {worst:.1e}")
 
 
 if __name__ == "__main__":
-    main()
+    with ProcessPoolExecutor(min(3, os.cpu_count() or 1)) as workers:
+        table = [workers.submit(run_row, *row) for row in RUNS]  # the rows do not depend on each other
+        main()
+        worst = 0
+        for future in table:
+            line, gap = future.result()
+            worst = max(worst, gap)
+            print(line, flush=True)
+    print(f"largest relative difference between 60 and 120 digits: {worst:.1e}")
