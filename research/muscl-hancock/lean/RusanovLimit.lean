@@ -443,4 +443,75 @@ theorem not_safe_of_gt {theta lam : ℝ} (h1 : 1 ≤ theta) (h2 : theta ≤ 2) (
   have : 0 < theta ^ 2 * delta ^ 4 / (256 * lam) := by positivity
   linarith
 
+/-- The step limit: the statement `ExactLimit`, with no hypothesis added. -/
+theorem exact_limit : ExactLimit := fun _ h1 h2 _ hl =>
+  ⟨fun hs => not_lt.1 fun h => not_safe_of_gt h1 h2 hl h hs, safe_of_le h1 hl⟩
+
+/-! ## Controls: two altered statements, each proved false from explicit data -/
+
+/-- Control 1: `ExactLimit` with `2 / theta - 1 + 1 / 100` for `2 / theta - 1`. -/
+def AlteredLimit : Prop :=
+  ∀ theta : ℝ, 1 ≤ theta → theta ≤ 2 →
+    ∀ lam : ℝ, 0 < lam → (StaysInRange theta lam ↔ lam ≤ 2 / theta - 1 + 1 / 100)
+
+/-- `theta = 2`, `lam = 1/200`: the new value is above the maximum -1/2 of the data. -/
+theorem altered_step :
+    step (2 : ℝ) (1 / 200) (-1) (-5 / 8) (-1 / 2) (-1 / 2) (-1 / 2) = -1 / 2 + 1 / 5242880000 := by
+  norm_num [step, flux, rightFace, leftFace, halfSlope, abs_of_neg]
+
+/-- The altered limit allows `lam = 1/200` at `theta = 2`. -/
+theorem altered_allows : (1 / 200 : ℝ) ≤ 2 / 2 - 1 + 1 / 100 := by norm_num
+
+theorem not_alteredLimit : ¬ AlteredLimit := by
+  intro h
+  have := ((h 2 (by norm_num) le_rfl (1 / 200) (by norm_num)).2 altered_allows (-1) (-5 / 8) (-1 / 2) (-1 / 2) (-1 / 2)
+    (by norm_num) (by norm_num [abs_le]) (by norm_num [abs_le]) (by norm_num [abs_le]) (by norm_num [abs_le])).2
+  rw [altered_step] at this
+  norm_num at this
+
 end MusclHancockRusanov
+
+/-! Control 2: the wave speed is taken from the left value only, `|a|` for `max |a| |b|`; everything that depends on the
+flux is a copy. -/
+
+namespace MusclHancockRusanovAltered
+open MusclHancockRusanov (rightFace leftFace)
+
+noncomputable def flux (a b : ℝ) : ℝ := (a ^ 2 + b ^ 2) / 4 - |a| * (b - a) / 2
+
+noncomputable def step (theta lam a v w u z : ℝ) : ℝ :=
+  w - lam * (flux (rightFace theta lam v w u) (leftFace theta lam w u z)
+           - flux (rightFace theta lam a v w) (leftFace theta lam v w u))
+
+def StaysInRange (theta lam : ℝ) : Prop :=
+  ∀ a v w u z : ℝ, |a| ≤ 1 → |v| ≤ 1 → |w| ≤ 1 → |u| ≤ 1 → |z| ≤ 1 →
+    min a (min v (min w (min u z))) ≤ step theta lam a v w u z ∧
+    step theta lam a v w u z ≤ max a (max v (max w (max u z)))
+
+def ExactLimit : Prop :=
+  ∀ theta : ℝ, 1 ≤ theta → theta ≤ 2 →
+    ∀ lam : ℝ, 0 < lam → (StaysInRange theta lam ↔ lam ≤ 2 / theta - 1)
+
+/-- `theta = 1`, `lam = 1/2`: `1/8` below the minimum 0 of the data. -/
+theorem altered_step : step 1 (1 / 2) 0 0 0 1 1 = -1 / 8 := by
+  norm_num [step, flux, rightFace, leftFace, MusclHancockRusanov.halfSlope]
+
+/-- With the right wave speed the same data give `1/8`, inside `[0, 1]`. -/
+theorem right_step : MusclHancockRusanov.step (1 : ℝ) (1 / 2) 0 0 0 1 1 = 1 / 8 := by
+  norm_num [MusclHancockRusanov.step, MusclHancockRusanov.flux, rightFace, leftFace, MusclHancockRusanov.halfSlope]
+
+/-- `lam = 1/2` is within the limit at `theta = 1`. -/
+theorem limit_allows : (1 / 2 : ℝ) ≤ 2 / 1 - 1 := by norm_num
+
+theorem not_exactLimit : ¬ ExactLimit := by
+  intro h
+  have := ((h 1 le_rfl (by norm_num) (1 / 2) (by norm_num)).2 limit_allows 0 0 0 1 1
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)).1
+  rw [altered_step] at this
+  norm_num at this
+
+end MusclHancockRusanovAltered
+
+#print axioms MusclHancockRusanov.exact_limit
+#print axioms MusclHancockRusanov.not_alteredLimit
+#print axioms MusclHancockRusanovAltered.not_exactLimit
