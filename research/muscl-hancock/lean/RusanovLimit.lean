@@ -162,4 +162,230 @@ theorem flux_anti_right {b b' : ℝ} (a : ℝ) (h : b ≤ b') : flux a b' ≤ fl
   rw [← flux_mirror a b', ← flux_mirror a b]
   exact flux_mono_left _ (neg_le_neg h)
 
+/-! ## At or below the limit: the inequalities on real numbers (steps 6 to 13), at step ratio 1
+
+`M` is an upper bound of the middle three values and `w` is the middle one. -/
+
+/-- Step 6. -/
+theorem zero_slope {w M : ℝ} (hw : -1 ≤ w) (hwM : w ≤ M) (hM : M ≤ 1) : flux M w - flux w M ≤ M - w := by
+  have e : flux M w - flux w M = max |M| |w| * (M - w) := by
+    rw [flux, flux, max_comm |w| |M|]; ring
+  rw [e]
+  exact mul_le_of_le_one_left (by linarith)
+    (max_le (abs_le.2 ⟨by linarith, hM⟩) (abs_le.2 ⟨hw, by linarith⟩))
+
+/-- Steps 7 to 9: positive slope. `p` is the distance from `w` to its left face. -/
+theorem pos_slope {w M p : ℝ} (hw : -1 ≤ w) (hwM : w ≤ M) (hM : M ≤ 1) (hp0 : 0 ≤ p) (hpd : p ≤ M - w)
+    (hpw : w ≤ 0 → p ≤ (1 + w) * (M - w)) (hp1 : w ≤ 0 → p ≤ 1 + w) : flux w (w - p) - flux w M ≤ M - w := by
+  have hd0 : 0 ≤ M - w := by linarith
+  rcases le_total 0 w with h | h
+  · -- step 9 with `n = 0`
+    have hG : flux w M = (w ^ 2 + M ^ 2) / 4 - M * (M - w) / 2 := flux_right (by rwa [abs_of_nonneg h])
+    have hp := mul_le_mul hpd hpd hp0 hd0
+    have hd : (M - w) * (M - w) ≤ 1 * (M - w) := mul_le_mul_of_nonneg_right (by linarith) hd0
+    rcases le_or_gt |w - p| w with h1 | h1
+    · rw [flux_left h1, hG]
+      linarith
+    · have h2 : w ≤ p - w := by
+        rcases abs_cases (w - p) with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e] at h1 <;> linarith
+      rw [flux_right_neg (by rw [abs_of_nonneg h]; linarith), hG]
+      linarith [mul_nonneg h hp0]
+  · have hp := hpw h
+    have hq := hp1 h
+    have hn : 0 ≤ 1 + w := by linarith
+    -- step 7, last line
+    have hE : p * (-w + 3 * p / 4) ≤ (1 + w) * (M - w) * ((3 - w) / 4) :=
+      mul_le_mul hp (by linarith) (by linarith) (mul_nonneg hn hd0)
+    rw [flux_right_neg (by rw [abs_of_nonpos h]; linarith)]
+    rcases le_total M (-w) with h1 | h1
+    · -- step 8
+      rw [flux_left_neg (abs_le.2 ⟨by linarith, h1⟩)]
+      linarith [mul_le_mul_of_nonneg_left (by linarith : (3 - w) / 4 ≤ 1) (mul_nonneg hn hd0), mul_nonneg hd0 hd0]
+    · -- step 9
+      rw [flux_right (by rwa [abs_of_nonpos h])]
+      linarith [mul_le_mul_of_nonneg_right (by linarith : M - w ≤ 1 - w) hd0,
+        mul_nonneg hd0 (by linarith [sq_nonneg w] : 0 ≤ w ^ 2 - w)]
+
+/-- Step 13, the case where the bound is tight as `lam` goes to 1. `H` is minus the half slope. -/
+theorem neg_slope_tight {w M H : ℝ} (hw : 0 ≤ w) (hwM : w ≤ M) (hM : M ≤ 1) (hH : 0 ≤ H)
+    (hp : H * (1 + w) ≤ M - w) (hs : H * (1 - w) ≤ 2 * w) :
+    flux M (w + H * (1 + w)) - flux (w - H * (1 - w)) w ≤ M - w := by
+  have hp0 : 0 ≤ H * (1 + w) := mul_nonneg hH (by linarith)
+  have hs0 : 0 ≤ H * (1 - w) := mul_nonneg hH (by linarith)
+  have hHw : 0 ≤ H * w := mul_nonneg hH hw
+  rw [flux_left (abs_le.2 ⟨by linarith, by linarith⟩), flux_right (abs_le.2 ⟨by linarith, by linarith⟩)]
+  -- `x q^2 <= 1/4`, times `d^2`
+  have k1 := mul_le_mul hp hp hp0 (by linarith)
+  have k2 := mul_nonneg (mul_nonneg hH hH) (sq_nonneg (1 - w))
+  -- `q x <= 1`, times `d (1 - M)`
+  have k3 := mul_nonneg (by linarith : 0 ≤ M - w - H * w) (by linarith : 0 ≤ 1 - M)
+  have k4 := mul_nonneg hs0 (by linarith : 0 ≤ M - w)
+  linarith
+
+/-- Steps 10 to 13: negative slope. -/
+theorem neg_slope {w M H : ℝ} (hw : -1 ≤ w) (hwM : w ≤ M) (hM : M ≤ 1) (hH : 0 ≤ H)
+    (hp : H * (1 + w) ≤ M - w) (hs : H * (1 - w) ≤ M - w) :
+    flux M (w + H * (1 + w)) - flux (w - H * (1 - w)) w ≤ M - w := by
+  have hd0 : 0 ≤ M - w := by linarith
+  have hs0 : 0 ≤ H * (1 - w) := mul_nonneg hH (by linarith)
+  rcases le_total (H * (1 - w)) (2 * w) with h | h
+  · exact neg_slope_tight (by linarith) hwM hM hH hp h
+  have hU : flux M (w + H * (1 + w)) ≤ flux M w :=
+    flux_anti_right M (by linarith [mul_nonneg hH (by linarith : 0 ≤ 1 + w)])
+  have hV : flux (w - H * (1 - w)) w = ((w - H * (1 - w)) ^ 2 + w ^ 2) / 4 - -(w - H * (1 - w)) * (w - (w - H * (1 - w))) / 2 :=
+    flux_left_neg (abs_le.2 ⟨by linarith, by linarith⟩)
+  have hss := mul_le_mul hs hs hs0 hd0
+  rcases le_total M (-w) with h1 | h1
+  · -- step 11
+    have e : flux M w = (M ^ 2 + w ^ 2) / 4 - -w * (w - M) / 2 := flux_right_neg (abs_le.2 ⟨by linarith, h1⟩)
+    rw [e] at hU
+    linarith [mul_le_mul_of_nonneg_right (by linarith : M - w ≤ 2) hd0]
+  · -- step 12
+    have e : flux M w = (M ^ 2 + w ^ 2) / 4 - M * (w - M) / 2 := flux_left (abs_le.2 ⟨by linarith, hwM⟩)
+    rw [e] at hU
+    linarith [mul_le_mul_of_nonneg_right hM hd0]
+
+/-! ## Face bounds (step 5) and the safe direction, at step ratio 1
+
+`r = theta / 2` and `c` bounds the scaled data; `r (1 + c) <= 1` is the step limit. -/
+
+/-- The bounds on a half slope (step 3, last sentence). -/
+theorem halfSlope_cases {theta : ℝ} (hth : 0 ≤ theta) (v w u : ℝ) :
+    halfSlope theta v w u = 0 ∨
+    (v < w ∧ w < u ∧ 0 ≤ halfSlope theta v w u ∧ halfSlope theta v w u ≤ theta / 2 * (w - v) ∧
+      halfSlope theta v w u ≤ theta / 2 * (u - w) ∧ halfSlope theta v w u ≤ (u - v) / 4) ∨
+    (w < v ∧ u < w ∧ halfSlope theta v w u ≤ 0 ∧ -halfSlope theta v w u ≤ theta / 2 * (v - w) ∧
+      -halfSlope theta v w u ≤ theta / 2 * (w - u) ∧ -halfSlope theta v w u ≤ (v - u) / 4) := by
+  have aux : ∀ p q s : ℝ, 0 < p → 0 < q → 0 < s → 0 ≤ min (min (theta * p) (theta * q)) (s / 2) / 2 ∧
+      min (min (theta * p) (theta * q)) (s / 2) / 2 ≤ theta / 2 * p ∧
+      min (min (theta * p) (theta * q)) (s / 2) / 2 ≤ theta / 2 * q ∧
+      min (min (theta * p) (theta * q)) (s / 2) / 2 ≤ s / 4 := by
+    intro p q s hp hq hs
+    have h0 : 0 ≤ min (min (theta * p) (theta * q)) (s / 2) :=
+      le_min (le_min (by positivity) (by positivity)) (by positivity)
+    have h1 := min_le_left (min (theta * p) (theta * q)) (s / 2)
+    have h2 := min_le_right (min (theta * p) (theta * q)) (s / 2)
+    have h3 := min_le_left (theta * p) (theta * q)
+    have h4 := min_le_right (theta * p) (theta * q)
+    refine ⟨by linarith, by linarith, by linarith, by linarith⟩
+  unfold halfSlope
+  split_ifs with h1 h2
+  · obtain ⟨a, b, c, d⟩ := aux (w - v) (u - w) (u - v) h1.1 h1.2 (by linarith [h1.1, h1.2])
+    exact Or.inr (Or.inl ⟨by linarith [h1.1], by linarith [h1.2], a, b, c, d⟩)
+  · obtain ⟨a, b, c, d⟩ := aux (v - w) (w - u) (v - u) (by linarith [h2.1]) (by linarith [h2.2])
+      (by linarith [h2.1, h2.2])
+    exact Or.inr (Or.inr ⟨by linarith [h2.1], by linarith [h2.2], by linarith, by linarith, by linarith,
+      by linarith⟩)
+  · exact Or.inl rfl
+
+/-- Step 5: a displacement of at most `r (1 + c)` times the distance `d` to the neighbour is at most `d`. -/
+theorem move_le {theta c h d y : ℝ} (hrc : theta / 2 * (1 + c) ≤ 1) (h0 : 0 ≤ h) (hd : 0 ≤ d)
+    (hh : h ≤ theta / 2 * d) (hy0 : 0 ≤ y) (hy : y ≤ 1 + c) : h * y ≤ d := by
+  have e1 := mul_le_mul hh hy hy0 (h0.trans hh)
+  have e2 := mul_le_mul_of_nonneg_right hrc hd
+  linarith
+
+/-- Step 5: the right face of a cell is at most the larger of the cell and its right neighbour. -/
+theorem rightFace_le {theta c v w u : ℝ} (h0 : 0 ≤ theta) (hrc : theta / 2 * (1 + c) ≤ 1) (hc1 : c ≤ 1)
+    (hw : -c ≤ w) (hwc : w ≤ c) : rightFace theta 1 v w u ≤ max w u := by
+  unfold rightFace
+  rcases halfSlope_cases h0 v w u with h | h | h
+  · rw [h]; linarith [le_max_left w u]
+  · linarith [le_max_right w u, move_le hrc h.2.2.1 (by linarith [h.2.1] : 0 ≤ u - w) h.2.2.2.2.1
+      (by linarith : 0 ≤ 1 - 1 * w) (by linarith)]
+  · linarith [le_max_left w u, mul_nonneg (neg_nonneg.2 h.2.2.1) (by linarith : 0 ≤ 1 - 1 * w)]
+
+/-- Step 5: the left face of a cell is at most the larger of the cell and its left neighbour. -/
+theorem leftFace_le {theta c v w u : ℝ} (h0 : 0 ≤ theta) (hrc : theta / 2 * (1 + c) ≤ 1) (hc1 : c ≤ 1)
+    (hw : -c ≤ w) (hwc : w ≤ c) : leftFace theta 1 v w u ≤ max v w := by
+  unfold leftFace
+  rcases halfSlope_cases h0 v w u with h | h | h
+  · rw [h]; linarith [le_max_right v w]
+  · linarith [le_max_right v w, mul_nonneg h.2.2.1 (by linarith : 0 ≤ 1 + 1 * w)]
+  · linarith [le_max_left v w, move_le hrc (neg_nonneg.2 h.2.2.1) (by linarith [h.1] : 0 ≤ v - w) h.2.2.2.1
+      (by linarith : 0 ≤ 1 + 1 * w) (by linarith)]
+
+/-- Steps 5 to 13 put together: the upper bound at step ratio 1 for data in `[-c, c]`. -/
+theorem upper_scaled {theta c M a v w u z : ℝ} (h0 : 0 ≤ theta) (hrc : theta / 2 * (1 + c) ≤ 1) (hc1 : c ≤ 1)
+    (hMc : M ≤ c) (hv : -c ≤ v) (hw : -c ≤ w) (hu : -c ≤ u)
+    (hvM : v ≤ M) (hwM : w ≤ M) (huM : u ≤ M) : step theta 1 a v w u z ≤ M := by
+  have hP : rightFace theta 1 a v w ≤ max v w := rightFace_le h0 hrc hc1 hv (by linarith)
+  have hQ : leftFace theta 1 w u z ≤ max w u := leftFace_le h0 hrc hc1 hu (by linarith)
+  suffices flux (rightFace theta 1 a v w) (leftFace theta 1 v w u) -
+      flux (rightFace theta 1 v w u) (leftFace theta 1 w u z) ≤ M - w by
+    unfold step; linarith
+  have hd : 0 ≤ M - w := by linarith
+  rcases halfSlope_cases h0 v w u with h | h | h
+  · -- step 6
+    have eR : rightFace theta 1 v w u = w := by rw [rightFace, h]; ring
+    have eL : leftFace theta 1 v w u = w := by rw [leftFace, h]; ring
+    rw [eR, eL]
+    linarith [flux_mono_left w (hP.trans (max_le hvM hwM)), flux_anti_right w (hQ.trans (max_le hwM huM)),
+      zero_slope (by linarith : -1 ≤ w) hwM (by linarith)]
+  · -- steps 7 to 9
+    obtain ⟨hvw, hwu, hh, hh1, hh2, -⟩ := h
+    rw [max_eq_right hvw.le] at hP
+    have eL : leftFace theta 1 v w u = w - halfSlope theta v w u * (1 + w) := by rw [leftFace, one_mul]
+    have hR : w ≤ rightFace theta 1 v w u := by
+      unfold rightFace; linarith [mul_nonneg hh (by linarith : 0 ≤ 1 - 1 * w)]
+    have hw1 : 0 ≤ 1 + w := by linarith
+    have hr1 : halfSlope theta v w u ≤ M - w := by
+      have := move_le (y := 1) hrc hh (by linarith : 0 ≤ u - w) hh2 zero_le_one (by linarith)
+      linarith
+    have hpd : halfSlope theta v w u * (1 + w) ≤ M - w := by
+      linarith [move_le hrc hh (by linarith : 0 ≤ u - w) hh2 hw1 (by linarith)]
+    have hpv : halfSlope theta v w u * (1 + w) ≤ 1 + w := by
+      linarith [move_le hrc hh (by linarith : 0 ≤ w - v) hh1 hw1 (by linarith)]
+    have hS := pos_slope (by linarith : -1 ≤ w) hwM (by linarith) (mul_nonneg hh hw1) hpd
+      (fun _ => by linarith [mul_le_mul_of_nonneg_right hr1 hw1]) (fun _ => hpv)
+    rw [← eL] at hS
+    linarith [flux_mono_left (leftFace theta 1 v w u) hP, flux_mono_left (leftFace theta 1 w u z) hR,
+      flux_anti_right w (hQ.trans (max_le hwM huM))]
+  · -- steps 10 to 13
+    obtain ⟨hwv, huw, hh, hh1, -, -⟩ := h
+    rw [max_eq_left hwv.le] at hP
+    rw [max_eq_left huw.le] at hQ
+    have hH := neg_nonneg.2 hh
+    have eL : leftFace theta 1 v w u = w + -halfSlope theta v w u * (1 + w) := by rw [leftFace]; ring
+    have eR : rightFace theta 1 v w u = w - -halfSlope theta v w u * (1 - w) := by rw [rightFace]; ring
+    have hS := neg_slope (by linarith : -1 ≤ w) hwM (by linarith) hH
+      (by linarith [move_le hrc hH (by linarith : 0 ≤ v - w) hh1 (by linarith : 0 ≤ 1 + w) (by linarith)])
+      (by linarith [move_le hrc hH (by linarith : 0 ≤ v - w) hh1 (by linarith : 0 ≤ 1 - w) (by linarith)])
+    rw [← eL, ← eR] at hS
+    linarith [flux_mono_left (leftFace theta 1 v w u) (hP.trans hvM), flux_anti_right (rightFace theta 1 v w u) hQ]
+
+/-- The upper bound for the step as defined, by scaling. -/
+theorem upper_of_le {theta lam M a v w u z : ℝ} (h1 : 1 ≤ theta) (hl : 0 < lam) (hle : lam ≤ 2 / theta - 1)
+    (hM : M ≤ 1) (hv : -1 ≤ v) (hw : -1 ≤ w) (hu : -1 ≤ u)
+    (hvM : v ≤ M) (hwM : w ≤ M) (huM : u ≤ M) : step theta lam a v w u z ≤ M := by
+  have low : ∀ {x : ℝ}, -1 ≤ x → -lam ≤ lam * x := fun h => by linarith [mul_le_mul_of_nonneg_left h hl.le]
+  have hth : 0 < theta := by linarith
+  have hrc : theta / 2 * (1 + lam) ≤ 1 := by
+    have h := mul_le_mul_of_nonneg_left hle hth.le
+    have e : theta * (2 / theta - 1) = 2 - theta := by field_simp
+    rw [e] at h; linarith
+  have h := upper_scaled (a := lam * a) (v := lam * v) (w := lam * w) (u := lam * u) (z := lam * z) (M := lam * M)
+    hth.le hrc (by linarith [mul_le_mul_of_nonneg_right h1 (by linarith : 0 ≤ 1 + lam)])
+    (by linarith [mul_le_mul_of_nonneg_left hM hl.le])
+    (low hv) (low hw) (low hu) (mul_le_mul_of_nonneg_left hvM hl.le)
+    (mul_le_mul_of_nonneg_left hwM hl.le) (mul_le_mul_of_nonneg_left huM hl.le)
+  rw [step_scale hl] at h
+  exact le_of_mul_le_mul_left h hl
+
+/-- Sufficiency (steps 5 to 13, and step 3 for the lower bound). -/
+theorem safe_of_le {theta lam : ℝ} (h1 : 1 ≤ theta) (hl : 0 < lam) (hle : lam ≤ 2 / theta - 1) :
+    StaysInRange theta lam := by
+  intro a v w u z ha hv hw hu hz
+  rw [abs_le] at ha hv hw hu hz
+  constructor
+  · have h := upper_of_le (a := -z) (v := -u) (w := -w) (u := -v) (z := -a)
+      (M := -min a (min v (min w (min u z)))) h1 hl hle
+      (by linarith [le_min ha.1 (le_min hv.1 (le_min hw.1 (le_min hu.1 hz.1)))])
+      (by linarith) (by linarith) (by linarith)
+      (neg_le_neg (by simp)) (neg_le_neg (by simp)) (neg_le_neg (by simp))
+    rw [step_mirror] at h
+    linarith
+  · exact upper_of_le h1 hl hle (max_le ha.2 (max_le hv.2 (max_le hw.2 (max_le hu.2 hz.2))))
+      hv.1 hw.1 hu.1 (by simp) (by simp) (by simp)
+
 end MusclHancockRusanov
