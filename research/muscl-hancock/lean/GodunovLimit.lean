@@ -17,7 +17,7 @@ The definitions copy section 1 of research/muscl-hancock/GODUNOV_LIMIT.md. They 
 same definition is run on rationals (against blind/scheme.py) and reasoned about on reals.
 
 The proof follows `flux_B.proof` in research/muscl-hancock/blind/answer.json; "step n" below is its numbered step n.
-Checked with `lake env lean` from lean/. There is no lakefile entry: this file is not part of the PhysVerify library, so
+Check it with `lake env lean` from lean/. There is no lakefile entry: this file is not part of the PhysVerify library, so
 it does not move the Lean key. The output is in GodunovLimit.check.txt.
 -/
 
@@ -152,5 +152,149 @@ theorem lt_D {theta t : ℝ} (hth : 0 < theta) (h2 : theta ≤ 2) (ht : IsT0 the
   have hr : 0 < 2 * t / theta * (1 + t) - t := by nlinarith
   have := pos_of_mul_pos_left (e ▸ (by linarith : 0 < 2 * (2 * t / theta * (1 + t) - t))) hm.le
   linarith
+
+/-! ## Mirror and scaling (steps 2 and 3) -/
+
+theorem halfSlope_mirror (theta v w u : ℝ) : halfSlope theta (-u) (-w) (-v) = halfSlope theta v w u := by
+  have e1 : -w - -u = u - w := by ring
+  have e2 : -v - -w = w - v := by ring
+  have e3 : -v - -u = u - v := by ring
+  have e4 : -u - -w = w - u := by ring
+  have e5 : -w - -v = v - w := by ring
+  have e6 : -u - -v = v - u := by ring
+  simp only [halfSlope, e1, e2, e3, e4, e5, e6, and_comm (a := 0 < u - w), and_comm (a := u - w < 0),
+    min_comm (theta * (u - w)), min_comm (theta * (w - u))]
+
+theorem flux_mirror (a b : ℝ) : flux (-b) (-a) = flux a b := by
+  have e1 : max (-b) 0 = -min b 0 := by rw [← neg_zero, max_neg_neg, neg_zero]
+  have e2 : min (-a) 0 = -max a 0 := by rw [← neg_zero, min_neg_neg, neg_zero]
+  rw [flux, flux, e1, e2, neg_sq, neg_sq, max_comm]
+
+theorem step_mirror (theta lam a v w u z : ℝ) :
+    step theta lam (-z) (-u) (-w) (-v) (-a) = -step theta lam a v w u z := by
+  have hr : ∀ p q r : ℝ, rightFace theta lam (-r) (-q) (-p) = -leftFace theta lam p q r := by
+    intro p q r; rw [rightFace, leftFace, halfSlope_mirror]; ring
+  have hl : ∀ p q r : ℝ, leftFace theta lam (-r) (-q) (-p) = -rightFace theta lam p q r := by
+    intro p q r; rw [rightFace, leftFace, halfSlope_mirror]; ring
+  rw [step, step, hr, hr, hl, hl, flux_mirror, flux_mirror]; ring
+
+theorem halfSlope_scale {c : ℝ} (hc : 0 < c) (theta v w u : ℝ) :
+    halfSlope theta (c * v) (c * w) (c * u) = c * halfSlope theta v w u := by
+  have e : ∀ p q : ℝ, c * p - c * q = c * (p - q) := fun p q => by ring
+  have e1 : ∀ p : ℝ, theta * (c * p) = c * (theta * p) := fun p => by ring
+  have e2 : ∀ p : ℝ, c * p / 2 = c * (p / 2) := fun p => by ring
+  have hpos : ∀ p : ℝ, 0 < c * p ↔ 0 < p := fun p => mul_pos_iff_of_pos_left hc
+  have hneg : ∀ p : ℝ, c * p < 0 ↔ p < 0 := fun p => by
+    rw [← not_le, ← not_le, mul_nonneg_iff_of_pos_left hc]
+  simp only [halfSlope, e, e1, e2, hpos, hneg, ← mul_min_of_nonneg _ _ hc.le]
+  split_ifs <;> ring
+
+theorem flux_scale {c : ℝ} (hc : 0 < c) (a b : ℝ) : flux (c * a) (c * b) = c ^ 2 * flux a b := by
+  have e1 : max (c * a) 0 = c * max a 0 := by rw [mul_max_of_nonneg _ _ hc.le, mul_zero]
+  have e2 : min (c * b) 0 = c * min b 0 := by rw [mul_min_of_nonneg _ _ hc.le, mul_zero]
+  rw [flux, flux, e1, e2, mul_pow, mul_pow, ← mul_max_of_nonneg _ _ (sq_nonneg c)]; ring
+
+/-- Step 2: on the data times `lam` the scheme runs with the step ratio 1. -/
+theorem step_scale {lam : ℝ} (hl : 0 < lam) (theta a v w u z : ℝ) :
+    step theta 1 (lam * a) (lam * v) (lam * w) (lam * u) (lam * z) = lam * step theta lam a v w u z := by
+  have hr : ∀ p q r : ℝ, rightFace theta 1 (lam * p) (lam * q) (lam * r) = lam * rightFace theta lam p q r := by
+    intro p q r; rw [rightFace, rightFace, halfSlope_scale hl]; ring
+  have hf : ∀ p q r : ℝ, leftFace theta 1 (lam * p) (lam * q) (lam * r) = lam * leftFace theta lam p q r := by
+    intro p q r; rw [leftFace, leftFace, halfSlope_scale hl]; ring
+  rw [step, step, hr, hr, hf, hf, flux_scale hl, flux_scale hl]; ring
+
+/-! ## At or below the limit: the parts (steps 3 and 6 to 10), at step ratio 1 -/
+
+/-- The bounds on a half slope (step 3, last sentence), with the centred bound of step 8. -/
+theorem halfSlope_cases {theta : ℝ} (hth : 0 ≤ theta) (v w u : ℝ) :
+    halfSlope theta v w u = 0 ∨
+    (v < w ∧ w < u ∧ 0 ≤ halfSlope theta v w u ∧ halfSlope theta v w u ≤ theta / 2 * (w - v) ∧
+      halfSlope theta v w u ≤ theta / 2 * (u - w) ∧ halfSlope theta v w u ≤ (u - v) / 4) ∨
+    (w < v ∧ u < w ∧ halfSlope theta v w u ≤ 0 ∧ -halfSlope theta v w u ≤ theta / 2 * (v - w) ∧
+      -halfSlope theta v w u ≤ theta / 2 * (w - u) ∧ -halfSlope theta v w u ≤ (v - u) / 4) := by
+  have aux : ∀ p q s : ℝ, 0 < p → 0 < q → 0 < s → 0 ≤ min (min (theta * p) (theta * q)) (s / 2) / 2 ∧
+      min (min (theta * p) (theta * q)) (s / 2) / 2 ≤ theta / 2 * p ∧
+      min (min (theta * p) (theta * q)) (s / 2) / 2 ≤ theta / 2 * q ∧
+      min (min (theta * p) (theta * q)) (s / 2) / 2 ≤ s / 4 := by
+    intro p q s hp hq hs
+    have h0 : 0 ≤ min (min (theta * p) (theta * q)) (s / 2) :=
+      le_min (le_min (by positivity) (by positivity)) (by positivity)
+    have h1 := min_le_left (min (theta * p) (theta * q)) (s / 2)
+    have h2 := min_le_right (min (theta * p) (theta * q)) (s / 2)
+    have h3 := min_le_left (theta * p) (theta * q)
+    have h4 := min_le_right (theta * p) (theta * q)
+    refine ⟨by linarith, by linarith, by linarith, by linarith⟩
+  unfold halfSlope
+  split_ifs with h1 h2
+  · obtain ⟨a, b, c, d⟩ := aux (w - v) (u - w) (u - v) h1.1 h1.2 (by linarith [h1.1, h1.2])
+    exact Or.inr (Or.inl ⟨by linarith [h1.1], by linarith [h1.2], a, b, c, d⟩)
+  · obtain ⟨a, b, c, d⟩ := aux (v - w) (w - u) (v - u) (by linarith [h2.1]) (by linarith [h2.2])
+      (by linarith [h2.1, h2.2])
+    exact Or.inr (Or.inr ⟨by linarith [h2.1], by linarith [h2.2], by linarith, by linarith, by linarith,
+      by linarith⟩)
+  · exact Or.inl rfl
+
+/-- Step 6. -/
+theorem left_neighbour_ge {theta a v w : ℝ} (hth : 0 ≤ theta) (hv : v ≤ 1) (hvw : w ≤ v) :
+    rightFace theta 1 a v w ≤ v := by
+  unfold rightFace
+  rcases halfSlope_cases hth a v w with h | h | h
+  · rw [h]; linarith
+  · linarith [h.2.1]
+  · nlinarith [h.2.2.1]
+
+/-- Steps 7 and 8. The bound `c <= 4 - 2 theta` is used here and nowhere else. -/
+theorem left_neighbour_lt {theta c a v w : ℝ} (h0 : 0 ≤ theta) (h2 : theta ≤ 2) (hc1 : c ≤ 1)
+    (hc : c ≤ 4 - 2 * theta) (ha : -c ≤ a) (hv : -c ≤ v) (hw : w ≤ c) (hvw : v < w) :
+    rightFace theta 1 a v w ≤ |w| := by
+  set g := halfSlope theta a v w with hg
+  have hP : rightFace theta 1 a v w = v + g * (1 - v) := by rw [rightFace, one_mul]
+  have hs : 0 ≤ g ∧ g ≤ theta / 2 * (w - v) ∧ g ≤ (w + c) / 4 := by
+    rcases halfSlope_cases h0 a v w with h | h | h
+    · rw [← hg] at h; rw [h]
+      exact ⟨le_rfl, mul_nonneg (by linarith) (by linarith), by linarith⟩
+    · exact ⟨h.2.2.1, h.2.2.2.2.1, by linarith [h.2.2.2.2.2]⟩
+    · linarith [h.2.1]
+  obtain ⟨g0, g1, g2⟩ := hs
+  have hv1 : 0 ≤ 1 - v := by linarith
+  rw [hP]
+  rcases le_or_gt (theta / 2 * (1 - v)) 1 with h | h
+  · have e1 := mul_le_mul_of_nonneg_right g1 hv1
+    have e2 := mul_le_mul_of_nonneg_right h (by linarith : 0 ≤ w - v)
+    linarith [le_abs_self w]
+  · have hv0 : v < 0 := by nlinarith
+    have e1 := mul_le_mul_of_nonneg_right g2 hv1
+    have e2 := mul_le_mul_of_nonneg_right hc hv1
+    have e3 : v + g * (1 - v) ≤ w * (1 - v) / 4 := by linarith
+    have e4 := mul_le_mul_of_nonneg_right (le_abs_self w) hv1
+    have e5 : |w| * (1 - v) ≤ |w| * 2 := mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg w)
+    linarith [abs_nonneg w]
+
+/-- Step 9. -/
+theorem right_neighbour_ge {theta w u z : ℝ} (hth : 0 ≤ theta) (hu : -1 ≤ u) (hwu : w ≤ u) :
+    leftFace theta 1 w u z ≤ u := by
+  unfold leftFace
+  rcases halfSlope_cases hth w u z with h | h | h
+  · rw [h]; linarith
+  · nlinarith [h.2.2.1]
+  · linarith [h.1]
+
+/-- Step 10. -/
+theorem right_neighbour_lt {theta w u z : ℝ} (h0 : 0 ≤ theta) (h2 : theta ≤ 2) (hu : -1 ≤ u) (hwu : u < w) :
+    min (leftFace theta 1 w u z) 0 ≤ min w 0 := by
+  rcases le_or_gt w 0 with hw | hw
+  · rw [min_eq_left hw]
+    refine le_trans (min_le_left _ _) ?_
+    unfold leftFace
+    set j := halfSlope theta w u z with hj
+    have hs : -j ≤ w - u := by
+      rcases halfSlope_cases h0 w u z with h | h | h
+      · rw [← hj] at h; rw [h]; linarith
+      · linarith [h.1]
+      · have := h.2.2.2.1
+        rw [← hj] at this
+        nlinarith
+    nlinarith
+  · rw [min_eq_right hw.le]; exact min_le_right _ _
 
 end MusclHancock
