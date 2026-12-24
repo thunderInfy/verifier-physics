@@ -46,6 +46,7 @@ varies from step to step, on a periodic row or with ghost cells whose states sat
 **Positive depths do not mean that the run finishes.** With hh2 the time steps can shrink to nothing, and the run then never
 reaches its final time. In `ROE_EFIX.md`, of 1000 random wet pairs at CFL 1/2, 36 hh2 runs do that by time 40, and none
 empties a cell. With hh1 we have seen no such run in many digits, but the theorem does not exclude it (section 6).
+For two cells [ROE_HH1_TIME.md](ROE_HH1_TIME.md) excludes it as long as the depths stay bounded.
 
 Above the limit there is data for which one step gives a negative depth. In particular the limit for hh2 is a little
 below 8/9: at CFL 8/9 a step can fail (section 5). At CFL 1/2 both fixes keep the depths positive, with room to
@@ -261,7 +262,8 @@ enough. That is what hh2 does in `ROE_EFIX.md` (equal depths, velocities −V, V
 d₀ = V − √h). The theorem holds there at every step, and the run still never passes a finite time. Both are in Lean:
 [hh2-run-lean](../next-paper/hh2-run-lean/RESULTS.md).
 
-For hh1 we leave the question open. What is known:
+For hh1 the question is still open in general. For two cells with ghost copies and C ≤ 2/3 a stop needs unbounded depth
+([ROE_HH1_TIME.md](ROE_HH1_TIME.md), a proof by hand with computer help). What else is known:
 - If S stays bounded, time does not stop. So a stop needs speeds that grow without bound.
 - Equal depths and opposite velocities do not do it: the speed is constant (`ROE_EFIX.md`).
 - Measured: 48 random rows of 2 to 4 cells with ghost copies, 200 digits, CFL 1/2, 120 steps. With hh1 S never exceeds
@@ -312,7 +314,8 @@ hh1 alone needs neither 6 nor 7 and gives CFL 2/3, so it is the natural part to 
 - *Measured, as support only:* `uv run python -B research/milestone-sw/roe_efix_bound.py` (about 40 s) tests the bound of
   every case on 6 million random pairs and repeats the tightest in 60 digits. No bound fails. It also prints the numbers of
   sections 5, 6 and 9.
-- *Open:* whether time can stop with hh1; the best limits for wet pairs only.
+- *Open:* whether time can stop with hh1 (for two cells only if the depth is unbounded, [ROE_HH1_TIME.md](ROE_HH1_TIME.md));
+  the best limits for wet pairs only.
 - *Not covered:* order 2, dry cells, a bottom that is not flat, other fixes, floating-point arithmetic.
 
 ## 9. Two more tests
