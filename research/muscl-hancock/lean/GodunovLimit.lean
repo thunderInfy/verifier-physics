@@ -501,4 +501,135 @@ theorem safe_of_le {theta t lam : ℝ} (h1 : 1 ≤ theta) (h2 : theta ≤ 2) (ht
   · exact upper_of_le h1 h2 ht hl hle (max_le ha.2 (max_le hv.2 (max_le hw.2 (max_le hu.2 hz.2))))
       ha.1 hv.1 hw.1 hu.1 (by simp) (by simp) (by simp)
 
+/-! ## Above the limit the range is left (steps 19 to 21): explicit data -/
+
+theorem halfSlope_left_eq (theta w u : ℝ) : halfSlope theta w w u = 0 := by simp [halfSlope]
+
+theorem halfSlope_right_eq (theta v w : ℝ) : halfSlope theta v w w = 0 := by simp [halfSlope]
+
+theorem flux_of_nonneg {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : flux a b = a ^ 2 / 2 := by
+  rw [flux, max_eq_left ha, min_eq_right hb, max_eq_left (by simpa using sq_nonneg a)]
+
+/-- Step 19: data `-1, -1/(2 theta), 0, 0, 0`, for `lam > 4 - 2 theta`. -/
+theorem not_safe_of_gt_C {theta lam : ℝ} (h1 : 1 ≤ theta) (hl : 0 < lam) (h : 4 - 2 * theta < lam) :
+    ¬ StaysInRange theta lam := by
+  intro hs
+  obtain ⟨q, hq⟩ : ∃ q, q = 1 / (2 * theta) := ⟨_, rfl⟩
+  have hth : 0 < theta := by linarith
+  have e : theta * q = 1 / 2 := by rw [hq]; field_simp
+  have hq0 : 0 < q := by rw [hq]; positivity
+  have hq1 : q ≤ 1 / 2 := by nlinarith
+  have hslope : halfSlope theta (-1) (-q) 0 = 1 / 4 := by
+    rw [halfSlope, if_pos ⟨by linarith, by linarith⟩, min_eq_right (le_min (by linarith) (by linarith))]
+    norm_num
+  have hP : 0 < rightFace theta lam (-1) (-q) 0 := by
+    rw [rightFace, hslope]
+    have : q * 4 < q * (2 * theta + lam) := mul_lt_mul_of_pos_left (by linarith) hq0
+    nlinarith
+  have hstep : step theta lam (-1) (-q) 0 0 0 = lam * (rightFace theta lam (-1) (-q) 0 ^ 2 / 2) := by
+    have eR : rightFace theta lam (-q) 0 0 = 0 := by rw [rightFace, halfSlope_right_eq]; ring
+    have eL : leftFace theta lam (-q) 0 0 = 0 := by rw [leftFace, halfSlope_right_eq]; ring
+    have eQ : leftFace theta lam 0 0 0 = 0 := by rw [leftFace, halfSlope_right_eq]; ring
+    rw [step, eR, eL, eQ, flux_of_nonneg le_rfl le_rfl, flux_of_nonneg hP.le le_rfl]; ring
+  have hmax : max (-1) (max (-q) (max 0 (max 0 0))) ≤ (0 : ℝ) :=
+    max_le (by norm_num) (max_le (by linarith) (by simp))
+  have := (hs (-1) (-q) 0 0 0 (by norm_num) (by rw [abs_neg, abs_of_pos hq0]; linarith)
+    (by norm_num) (by norm_num) (by norm_num)).2
+  rw [hstep] at this
+  have : 0 < lam * (rightFace theta lam (-1) (-q) 0 ^ 2 / 2) := by positivity
+  linarith
+
+/-- Step 20: data `1, 1, x, x, x` with `x = (1 + lam) / (2 lam)`, for `lam > 1` and every `theta`. -/
+theorem not_safe_of_gt_one {theta lam : ℝ} (h : 1 < lam) : ¬ StaysInRange theta lam := by
+  intro hs
+  obtain ⟨x, hx⟩ : ∃ x, x = (1 + lam) / (2 * lam) := ⟨_, rfl⟩
+  have hl : 0 < lam := by linarith
+  have e : lam * x = (1 + lam) / 2 := by rw [hx]; field_simp
+  have hx0 : 0 < x := by rw [hx]; positivity
+  have hx1 : x < 1 := by nlinarith
+  have hstep : step theta lam 1 1 x x x = x - lam * (x ^ 2 / 2 - 1 ^ 2 / 2) := by
+    have eR : rightFace theta lam 1 x x = x := by rw [rightFace, halfSlope_right_eq]; ring
+    have eL : leftFace theta lam 1 x x = x := by rw [leftFace, halfSlope_right_eq]; ring
+    have eQ : leftFace theta lam x x x = x := by rw [leftFace, halfSlope_right_eq]; ring
+    have eP : rightFace theta lam 1 1 x = 1 := by rw [rightFace, halfSlope_left_eq]; ring
+    rw [step, eR, eL, eQ, eP, flux_of_nonneg hx0.le hx0.le, flux_of_nonneg zero_le_one hx0.le]
+  have hmax : max 1 (max 1 (max x (max x x))) = 1 := by
+    rw [max_self, max_self, max_eq_left hx1.le, max_self]
+  have hax : |x| ≤ 1 := by rw [abs_of_pos hx0]; exact hx1.le
+  have := (hs 1 1 x x x (by norm_num) (by norm_num) hax hax hax).2
+  rw [hstep, hmax] at this
+  have : 0 < (1 - x) * (lam * (1 + x) / 2 - 1) := mul_pos (by linarith) (by linarith)
+  linarith
+
+/-- Step 21, with `M = lam` instead of a value between `D` and `lam`: data `1, 1, x/lam, z/lam, z/lam`, where
+`x = 1 - 2 t / theta`, `d = lam - x`, `z = x - (2 theta - 1) d`, for `D t < lam <= 1`. -/
+theorem not_safe_of_gt_D {theta t lam : ℝ} (h1 : 1 ≤ theta) (h2 : theta ≤ 2) (ht : IsT0 theta t)
+    (h : D t < lam) (hl1 : lam ≤ 1) : ¬ StaysInRange theta lam := by
+  intro hs
+  have hth : 0 < theta := by linarith
+  have t4 := ht.2.1
+  have hl : 0 < lam := by linarith [half_le_D ht.1 t4]
+  have htpos : 0 < t := by
+    refine lt_of_le_of_ne ht.1 ?_
+    rintro rfl
+    norm_num [D] at h
+    linarith
+  have hD := D_at ht
+  have hxD := lt_D hth h2 ht htpos
+  obtain ⟨x, hx⟩ : ∃ x, x = 1 - 2 * t / theta := ⟨_, rfl⟩
+  rw [← hx] at hD hxD
+  obtain ⟨d, hd⟩ : ∃ d, d = lam - x := ⟨_, rfl⟩
+  obtain ⟨z, hz⟩ : ∃ z, z = x - (2 * theta - 1) * d := ⟨_, rfl⟩
+  have ex : theta * (1 - x) = 2 * t := by rw [hx]; field_simp; ring
+  have hd0 : 0 < d := by linarith
+  have hd1 : theta * d ≤ 2 * t := by rw [← ex]; exact mul_le_mul_of_nonneg_left (by linarith) hth.le
+  have hdh : d < 1 / 2 := by nlinarith
+  have hxh : 1 / 2 < x := by nlinarith
+  have hz0 : 0 < z := by nlinarith
+  have hzx : z < x := by nlinarith
+  have hslope : halfSlope theta lam x z = -(theta * d / 2) := by
+    have e1 : lam - x = d := hd.symm
+    have e2 : x - z = (2 * theta - 1) * d := by rw [hz]; ring
+    have e3 : (lam - z) / 2 = theta * d := by rw [hz, hd]; ring
+    have e4 : theta * d ≤ theta * ((2 * theta - 1) * d) := mul_le_mul_of_nonneg_left (by nlinarith) hth.le
+    rw [halfSlope, if_neg (fun hc => by linarith [hc.1]), if_pos ⟨by linarith, by linarith⟩, e1, e2, e3,
+      min_eq_left e4, min_self]
+  have hstep : step theta 1 lam lam x z z = x - ((x - t * d) ^ 2 / 2 - lam ^ 2 / 2) := by
+    have eR : rightFace theta 1 lam x z = x - t * d := by
+      rw [rightFace, hslope]; linear_combination (-d / 2) * ex
+    have hL : 0 ≤ leftFace theta 1 lam x z := by
+      rw [leftFace, hslope]
+      have : 0 ≤ theta * d / 2 * (1 + 1 * x) := by positivity
+      linarith
+    have eQ : leftFace theta 1 x z z = z := by rw [leftFace, halfSlope_right_eq]; ring
+    have eP : rightFace theta 1 lam lam x = lam := by rw [rightFace, halfSlope_left_eq]; ring
+    rw [step, eR, eQ, eP, flux_of_nonneg (by nlinarith) hz0.le, flux_of_nonneg hl.le hL]; ring
+  have hgt : lam < step theta 1 lam lam x z z := by
+    have hm : 0 < 1 - t ^ 2 := by nlinarith
+    have k1 : D t * (1 - t ^ 2) < lam * (1 - t ^ 2) := mul_lt_mul_of_pos_right h hm
+    have k2 : 0 < d * (lam * (1 - t ^ 2) - (2 - x * (1 + t) ^ 2)) := mul_pos hd0 (by linarith)
+    have k3 : lam ^ 2 - (x - t * d) ^ 2 - 2 * (lam - x) = d * (lam * (1 - t ^ 2) - (2 - x * (1 + t) ^ 2)) := by
+      rw [hd]; ring
+    rw [hstep]; linarith
+  have cancel : ∀ y : ℝ, lam * (y / lam) = y := fun y => by field_simp
+  have hsc := step_scale hl theta 1 1 (x / lam) (z / lam) (z / lam)
+  rw [cancel, cancel, mul_one] at hsc
+  have ax : 0 < x / lam ∧ x / lam ≤ 1 := ⟨by positivity, by rw [div_le_one hl]; linarith⟩
+  have az : 0 < z / lam ∧ z / lam ≤ 1 := ⟨by positivity, by rw [div_le_one hl]; linarith⟩
+  have := (hs 1 1 (x / lam) (z / lam) (z / lam) (by norm_num) (by norm_num) (by rw [abs_of_pos ax.1]; exact ax.2)
+    (by rw [abs_of_pos az.1]; exact az.2) (by rw [abs_of_pos az.1]; exact az.2)).2
+  have := mul_le_mul_of_nonneg_left
+    (this.trans (max_le le_rfl (max_le le_rfl (max_le ax.2 (max_le az.2 az.2))))) hl.le
+  rw [← hsc] at this
+  linarith
+
+/-- Necessity (steps 19 to 21). -/
+theorem not_safe_of_gt {theta t lam : ℝ} (h1 : 1 ≤ theta) (h2 : theta ≤ 2) (ht : IsT0 theta t) (hl : 0 < lam)
+    (h : min (D t) (4 - 2 * theta) < lam) : ¬ StaysInRange theta lam := by
+  rcases min_lt_iff.1 h with h | h
+  · rcases le_or_gt lam 1 with hl1 | hl1
+    · exact not_safe_of_gt_D h1 h2 ht h hl1
+    · exact not_safe_of_gt_one hl1
+  · exact not_safe_of_gt_C h1 hl h
+
 end MusclHancock
