@@ -44,6 +44,8 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_chain_drift.py:79` | `test_a_short_run_gives_the_recorded_numbers` | expected | A C compiler `cc` (present in CI, so it runs there). |
 | `test_chain_drift.py:89` | `test_a_wrong_program_is_seen` | expected | A C compiler `cc` (present in CI, so it runs there). |
 | `test_chain_drift.py:103` | `test_after_enough_rounds_only_even_or_odd_matters` | expected | A C compiler `cc` (present in CI, so it runs there). |
+| `test_chain_iterates.py:72` | `test_the_changed_programs_give_the_same_bits` | expected | A C compiler `cc` (present in CI, so it runs there). |
+| `test_chain_iterates.py:78` | `test_a_small_case_gives_the_recorded_numbers` | expected | A C compiler `cc` (present in CI, so it runs there). |
 | `test_commits_on_history.py:184` | `test_a_missing_commit_fails_unless_listed` | other | Shallow clone only: there a missing object may be an unfetched old commit, so the check proves nothing. Never fires in CI. |
 | `test_commits_on_history.py:214` | `test_newly_scanned_types_are_judged_on_prose_only` | other | Shallow clone only, same reason. Never fires in CI. |
 | `test_convexity_assumption.py:79` | `test_a_non_convex_flux_is_not_verified_to_select_the_entropy_solution` | other | Strict xfail: pins a known open fault (docs/FAULTS.md, 2026-11-30: the entropy-solution claim checks no convexity of the flux; the fix waits for the next real Lean measurement). Strict, so it turns into a failure the day the fault is fixed and the mark must be removed. |
