@@ -36,9 +36,13 @@ calculation) it gives 0.885433. The wording of (97)–(98) in the 2007 paper, p.
 allows two readings. The literal one lists (98), new values between neighbouring
 ones, as a second condition next to the Courant condition in Roe speeds, and we
 claim no conflict. That Courant condition does not by itself keep the depth
-positive on wet data (our exact example, section 9 there). The verdict stays
-provisional: a 2006 paper by the same group (Int. J. Numer. Meth. Fluids 52,
-1059–1092) is unread.
+positive on wet data (our exact example, section 9 there).
+
+**Later note, 2026-12-25.** The group's 2006 paper (Int. J. Numer. Meth. Fluids 52,
+1059–1092) is read too (section 12 there). None of our limits is stated in it. Its
+(73) is the same rule as (49), and it is the earliest source we found for this
+whole-cell step. The verdict stays provisional: it holds for the sources we read,
+and some works they cite are unread.
 
 Part of what we have is already known, or follows in a few lines:
 
@@ -235,8 +239,8 @@ it: [ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md), section 8. The
 2007 paper is added.
 
 *Update, 2026-12-25:* all three are read, and none of our limits is stated in them
-(same file, sections 9–11). The likeliest of the works still unread is now the 2006
-paper named in the note at the top.
+(same file, sections 9–11). The 2006 paper named in the notes at the top is read as
+well, with the same result (section 12).
 
 1. **Einfeldt, Munz, Roe, Sjögreen**, JCP 92 (1991) 273–295,
    doi 10.1016/0021-9991(91)90211-3. **This one can change the verdict.** Read
@@ -266,5 +270,7 @@ paper named in the note at the top.
 The absence of a statement in a search is weak evidence. Item 1 has been read.
 So has the 2010 paper by Murillo and García-Navarro (update, 2026-12-24). Three
 papers by Murillo et al. (two of 2009, one of 2007) are still unread and should be
-checked before any claim of priority. *Update, 2026-12-25:* these three are read; the
-2006 paper named in the note at the top is not, and should be checked first.
+checked before any claim of priority. *Update, 2026-12-25:* these three and the
+2006 paper named in the notes at the top are read. Works they cite are still unread;
+they are listed at the ends of sections 8–12 of
+[ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md).

@@ -1,8 +1,9 @@
-# Does an earlier paper already give our Roe depth bound? Ten sources checked
+# Does an earlier paper already give our Roe depth bound? Eleven sources checked
 
-**Update, 2026-12-25.** Three more papers by Murillo et al. are read (sections 9–11: one of 2007, two of 2009). None states our
-limit. The 2009 paper on solute transport (section 11) has a whole-cell reference step for positive depth, (49), which is earlier
-than (214) of 2016 and equal to it at a single draining supercritical face. The wording of one passage
+**Update, 2026-12-25.** Four more papers by Murillo et al. are read (sections 9–12: one of 2007, two of 2009, one of 2006). None
+states our limit. The 2006 paper (section 12) has a whole-cell time step for positive depth, (73). It is the earliest source we found
+for that rule. Equation (49) of the 2009 paper on solute transport (section 11) is the same rule. At a single draining supercritical
+face it equals (214) of 2016. The wording of one passage
 of the 2007 paper, (97)–(98), allows two readings; the literal one lists a second condition, and we claim no conflict (section 9).
 
 **Update, 2026-12-24.** A sixth source, Murillo and Navas-Montilla 2016 (section 7), does not state our limit but comes closest:
@@ -22,7 +23,7 @@ Read literally for one step at a fixed CFL number and carried over to depth in s
 wet pairs can have a negative Roe middle depth. Section 1 explains why we see no conflict, and Gallice 2003
 (pp. 695, 700) says outright that positive intermediate states are not necessary.
 
-Limits: this is a check of ten sources, not a literature search. Einfeldt et al. and the papers of sections 8–11 were read in full. Gallice
+Limits: this is a check of eleven sources, not a literature search. Einfeldt et al. and the papers of sections 8–12 were read in full. Gallice
 was read except for the MHD algebra, which was skimmed. The others were read in part, as listed below. Formulas quoted here were
 checked on the page images; for section 7 these are the pages of the author copy.
 
@@ -33,9 +34,10 @@ fails at λS = 0.885706. Both are proved in Lean (`../roe-lean/RESULTS.md`; 0.83
 sharp. The exact state limit, about 0.885433, is a limit we proved by hand on 18 Dec, now in Lean
 (`../roe-limit-lean/RESULTS.md`): it is the one real root of 864c³ − 1161c² + 738c − 343, it is itself safe, and every
 larger c has a failing case. The program did not find it: its number stays 0.8325. We claim no novelty for any of these.
-Update, 2026-12-25: the two Murillo papers of 2009 and the 2007 one are now read (sections 9–11). The prior-art question stays
-open: the rest of the 2012 paper (section 4) and the works listed at the ends of sections 9–11 are unread, above all the 2006
-inundation paper. On the 2007 passage (97)–(98) we claim no conflict (section 9).
+Update, 2026-12-25: the Murillo papers of 2006 and 2007 and the two of 2009 are now read (sections 9–12). The prior-art question
+stays open: the rest of the 2012 paper (section 4) and the works listed as not looked at at the ends of sections 8–12 are unread,
+among them the source the 2006 paper gives for the stability of its step (57), its [31]. On the 2007 passage (97)–(98) we claim no
+conflict (section 9), and on (70) of the 2006 paper no error (section 12).
 
 ## 1. Einfeldt, Munz, Roe, Sjögreen 1991, "On Godunov-type methods near low densities", J. Comput. Phys. 92, 273–295
 
@@ -144,21 +146,20 @@ Read: pp. 1561–1566. The rest was only searched by keyword.
 > necessary for positive cell averages [Gallice 2003, pp. 695, 700]. We bound the new cell average directly, for
 > one step on wet shallow water data.
 >
-> Three papers come closest. Murillo, García-Navarro and Burguete [2009, J. Comput. Phys., (49)] define a reference step for a
-> whole cell: its depth divided by the sum of the contributions that drain it. (We drop an extra Δt in the printed
-> denominator, which we take to be a misprint.) Their scheme keeps a larger step and redistributes the fluxes instead of using
-> (49) as a limit. Used as a limit for plain Roe, (49) keeps the depth of the cell nonnegative for one step (one line, ours),
-> and minimised over wet data (also ours) it gives c_*. Murillo and García-Navarro [2010, (76), (77), (83)] and Murillo and
-> Navas-Montilla [2016, (214), (224)] restrict the time step by the data at one face when the Roe middle depth is negative,
-> the first at subcritical and the second at supercritical faces. (The 2016 equation numbers are those of the author copy; we
-> have not seen the journal version.) Minimised over wet data, again by us, (214) gives c_* too. For a negative middle depth
-> at a subcritical face the 2016 paper asks for a smaller step but gives no formula. None of the three states one CFL number
-> for all wet data. We add such a number, a proof, and that it is sharp.
+> Four papers come closest. Murillo et al. [2006, (73)] define a local time step for a whole cell: its depth divided by the
+> total rate at which its faces drain it. Equation (49) of Murillo, García-Navarro and Burguete [2009, J. Comput. Phys.] is the
+> same rule; we read an extra Δt in its denominator as a misprint. Both papers use the rule to redistribute the fluxes at a larger
+> step, not to limit the step. Used as a limit for Roe's scheme without an entropy fix, it keeps the depth of the cell nonnegative
+> for one step (one line, ours), and minimised over wet data (also ours) it gives c_*. Murillo and García-Navarro [2010, (76),
+> (77), (83)] in 2010 and Murillo and Navas-Montilla [2016, (214), (224)] in 2016 restrict the time step by the data at one face
+> when the Roe middle depth is negative, the first at subcritical and the second at supercritical faces. (For the second we cite
+> the author copy.) Minimised over wet data, again by us, (214) gives c_* too. For a negative middle depth at a subcritical face
+> the 2016 paper asks for a smaller step but gives no formula. None of the four states one CFL number for all wet data. We add
+> such a number, a proof, and that it is sharp.
 >
 > The Courant condition in Roe speeds, (101) in a 2007 paper of the group, does not by itself keep the depth positive on wet
-> data: for depths 1, 1, 1, velocities −1, 5/2, −1 and g = 1 it allows Δt/Δx = 4/7, and the middle depth becomes −1/2. The
-> step limits in their other 2009 paper are about friction. We found no earlier statement of c_* as a CFL number in the
-> sources we read. We have not read a 2006 paper of the group, a likely origin of (49).
+> data: for depths 1, 1, 1, velocities −1, 5/2, −1 and g = 1 it allows Δt/Δx = 4/7, and the middle depth becomes −1/2. We found
+> no earlier statement of c_* as a CFL number in the sources we read.
 
 Note, 2026-12-23: the wording now quotes Bouchut. It used to say "in that framework", a qualifier the book does not give.
 Note, 2026-12-24: the sentences on the 2016 paper are added. (214) and (224) were checked on the pages of the author copy
@@ -168,6 +169,8 @@ Later note, 2026-12-24: the second paragraph now follows `papers/exact-step-limi
 Note, 2026-12-25: the last two paragraphs follow `roe.tex` again, now that the three papers of sections 9–11 are read. The sentence
 "we saw no argument that the two face conditions together are enough" is gone: (49) in section 11 sums over all draining faces of
 the cell, and that sum is enough for one step.
+Later note, 2026-12-25: the last two paragraphs follow `roe.tex` once more, now that the 2006 paper is read (section 12). The sentence on
+the friction limits of the other 2009 paper (section 10) is dropped on purpose.
 
 Do not write: "first" or "new"; that we refute the 1991 paper; that Roe's scheme is positivity preserving at CFL 0.8325
 (one step and wet pairs only); that 0.8325 is sharp, or that the program found the exact limit.
@@ -183,7 +186,8 @@ Sources to read before a stronger statement, all cited in the papers above and n
 - Murillo, García-Navarro, J. Comput. Phys. 229 (2010) 4327–4368, added 2026-12-24 (section 7): read, see section 8. Of the unread
   works we saw cited, the two before this one and the 2007 paper ([11] at the end of section 8) are the likeliest to hold a
   time-step condition for Roe's scheme in shallow water. *Update 2026-12-25: all three are read. Of the works still unread, the
-  likeliest is now Murillo, García-Navarro, Burguete, Brufau (2006), same journal 52, 1059–1092 (end of section 9).*
+  likeliest was then Murillo, García-Navarro, Burguete, Brufau (2006), Int. J. Numer. Meth. Fluids 52, 1059–1092. It is read too, see
+  section 12.*
 
 Correction, 2026-12-24: this list gave the first of these as volume 56 (2008), 661–686, as the reference lists of the 2012 and 2016
 papers do. Those data belong to a paper on solute transport by the same authors (doi 10.1002/fld.1546). Checked on Crossref.
@@ -379,8 +383,9 @@ here. Even if (105) were used at θ = 1, it would not help on section 7's row: t
 with several draining edges for systems.
 
 **Works it cites on time steps or positive depth, not looked at by us** (its numbers): [8] Murillo, García-Navarro, Burguete, Brufau, "A
-conservative 2D model of inundation flow with solute transport over dry bed", same journal 52 (2006) 1059–1092, **the likely origin of (49) in
-section 11**; [9] the same group, "Extension of an explicit finite volume method to large time steps (CFL > 1)", same journal 50 (2005) 63–102; [6] Audusse,
+conservative 2D model of inundation flow with solute transport over dry bed", same journal 52 (2006) 1059–1092 (*update 2026-12-25: read, see
+section 12; its (73) is (49) of section 11*); [9] Murillo, García-Navarro, Brufau, Burguete, "Extension of an explicit finite volume method to large time
+steps (CFL>1): application to shallow water flows", same journal 50(1) (2006) 63–102, doi 10.1002/fld.1036 (online 2005; checked on Crossref); [6] Audusse,
 Bristeau, J. Comput. Phys. 206 (2005) 311–333; [17] Batten, Lambert, Causon, Int. J. Numer. Meth. Eng. 39 (1996) 1821–1838.
 
 ## 10. Added 2026-12-25: Murillo, García-Navarro, Burguete (2009), "Time step restrictions for well-balanced shallow water solutions in non-zero velocity steady states", Int. J. Numer. Meth. Fluids 60, 1351–1377, doi 10.1002/fld.1939
@@ -409,14 +414,15 @@ CFL condition of the shallow water equations on triangles it refers to the 2007 
 steady-state conditions are avoided" (p. 1360). No proof is given.
 
 **Works it cites on time steps, not looked at by us** (its number): [9] Burguete, García-Navarro, Murillo, "Friction term discretization and
-limitation…" (listed in section 7). Its [11] and [12] are the 2006 and 2007 papers of section 9.
+limitation…" (listed in section 7). Its [11] and [12] are the 2006 and 2007 papers (sections 12 and 9).
 
 ## 11. Added 2026-12-25: Murillo, García-Navarro, Burguete (2009), "Conservative numerical simulation of multi-component transport in two-dimensional unsteady shallow water flow", J. Comput. Phys. 228, 5539–5573, doi 10.1016/j.jcp.2009.04.039
 
 **What was read.** The published PDF, its whole text; the formulas and quotes below also on the page images.
 
 **Result.** It states none of our four limits and contradicts none. But its reference step (49) is a whole-cell condition for positive depth
-with Roe's solver, earlier than (214) of 2016, and minimised over wet data (our calculation) it gives 0.885433.
+with Roe's solver, earlier than (214) of 2016, and minimised over wet data (our calculation) it gives 0.885433. The same rule is already (73) of the 2006
+paper (section 12).
 
 | Our statement | In the paper |
 |---|---|
@@ -446,7 +452,7 @@ with Roe's solver, earlier than (214) of 2016, and minimised over wet data (our 
 **Negative Roe middle depth, sufficiency.** We found no mention of a negative middle depth; (49) does not need one. The paper gives no proof that the redistributed scheme
 keeps depth nonnegative. In particular we saw no argument for the neighbour that is charged the rest.
 
-**Works it cites on time steps or positive depth, not looked at by us** (its numbers): [16] the 2006 inundation paper (section 9); [15] Murillo, Burguete, Brufau,
+**Works it cites on time steps or positive depth, not looked at by us** (its numbers; [16], the 2006 inundation paper, is read, see section 12): [15] Murillo, Burguete, Brufau,
 García-Navarro, "Coupling between shallow water and solute flow equations…", Int. J. Numer. Meth. Fluids 49 (2005) 267–299, cited for the redistribution with one
 solute; [18] same journal 56 (2008) 661–686.
 
@@ -455,7 +461,7 @@ solute; [18] same journal 56 (2008) 661–686.
 **What was read.** The published PDF, its whole text; the formulas and quotes below also on the page images. This is [8] of section 9 and [16] of section 11.
 
 **Result.** It states none of our four limits and no CFL number for positive depth. Its (73) is the rule (49) of section 11, three years earlier. Its other
-rule (70)–(71) is presented as if it kept depth positive; for Roe's scheme on wet data that is false (our calculation below), which agrees with statement 1.
+rule, (70)–(71), does not by itself keep the depth positive on wet data (our calculation below). We claim no error in the paper.
 
 | Our statement | In the paper |
 |---|---|
@@ -485,6 +491,8 @@ almost no water, hence step 8. That step 8 "always" ends in a solution is assert
 **Our calculation on (70)–(71)** (`roe_murillo2006_check.py`, exact; g = 1, flat bed, four equal equilateral triangles, velocities along x). The middle cell has depth 1, velocity 21/5;
 upstream (71/97)², 3/4; the two downstream cells 1, 21/10. Every pair is wet, no cell speed changes sign (so the paper's fix does not act), γ = 1 at each edge, and (70) allows
 Δt·l/A ≈ 0.2764. The middle depth becomes about −0.0497. (73) allows 0.2633.
+- *Decision, 2026-12-25:* the paper calls (70) sufficient for stability and gives positivity as the reason for γ. It does not state that (70) keeps the depth
+  positive. So we do not say or hint that the paper is wrong. We state only a fact about the rule: (70) by itself does not keep the depth positive on wet data.
 
 **Negative Roe middle depth, entropy fix.** We found no mention of a negative middle depth. The fix (25), p. 1066, cited to Harten and Hyman, acts only if λ_i < 0 < λ_j and uses the
 speed λ_i(λ_j − λ̃)/(λ_j − λ_i): the split of section 7, neither of our two variants. It acts at the edge data of section 7, so there (73) in the paper's own scheme has another value.
