@@ -1,0 +1,597 @@
+"""From a Lagrangian to a C program, one checked link at a time (`research/lagrangian-to-code/SPEC.md`).
+
+    uv run python -m physverify.pipeline research/lagrangian-to-code/oscillator.json --out DIR
+
+The input has the coordinate, the symbols, L, the domain and the rule name `midpoint`, and nothing else. Python
+derives the equation of motion, the energy H = v dL/dv - L, the discrete Lagrangian and the program (untrusted),
+writes them as claim files, and writes one Lean file with a statement per link. Lean decides. A row says VERIFIED
+or REFUTED only when Lean accepted the theorem for it; a missing Lean gives UNKNOWN.
+
+Scope: L = q_dot^2/2 - w^2*q^2/2, one coordinate and one parameter (either sign of the potential is derived, only
+this one is stable for every step). Everything else is refused.
+
+Link 6 (rounding) is an open slot: its row is `NOT PROVED YET`, and while it is, the command exits non-zero.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import random
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from collections.abc import Callable
+from dataclasses import dataclass
+from fractions import Fraction
+from math import lcm
+from pathlib import Path
+
+from . import conserved, derivation, kernel_c, lean_backend, variational
+from .expr import diff, lit, parse, substitute, to_lean, to_str, var
+from .kernel import Junk, Kernel, load_kernel, qvalue, run, run_float
+from .variational import NotPolynomial, Poly, p_add, p_const, p_mul, p_var, to_poly
+
+ROOT = Path(__file__).resolve().parent.parent
+LINKS_LEAN = ROOT / "research/lagrangian-to-code/lean/Links.lean"
+PINNED = ROOT / "benchmark/kernels/oscillator-implicit-midpoint.json"
+MODULES = "PhysVerify.EulerLagrange\nimport PhysVerify.Conserved\nimport PhysVerify.MidpointProgram"
+OPENS = "PhysVerify"
+KEYS = {"name", "coordinates", "symbols", "lagrangian", "domain", "integrator"}
+VERIFIED, REFUTED, UNKNOWN = "VERIFIED", "REFUTED", "UNKNOWN"
+OPEN_SLOT = "NOT PROVED YET"
+TESTED, NOT_TESTED, TEST_FAILED = "TESTED", "NOT TESTED", "TEST FAILED"
+CFLAGS = ["-O2", "-std=c99", "-ffp-contract=off"]
+
+
+class Refused(ValueError):
+    """The input is outside what this command handles."""
+
+
+# ---------------------------------------------------------------- input
+
+def load(spec: dict | str | Path) -> dict:
+    if not isinstance(spec, dict):
+        spec = json.loads(Path(spec).read_text())
+    if not isinstance(spec, dict) or set(spec) != KEYS:
+        got = sorted(spec) if isinstance(spec, dict) else type(spec).__name__
+        raise Refused(f"the input must have exactly the keys {sorted(KEYS)}, got {got}")
+    if spec["integrator"] != "midpoint":
+        raise Refused(f"integrator {spec['integrator']!r}: only 'midpoint' is handled")
+    if len(spec["coordinates"]) != 1:
+        raise Refused("only one coordinate is handled")
+    q, = spec["coordinates"]
+    params = sorted(set(spec["symbols"]) - {q})
+    if q not in spec["symbols"] or len(params) != 1:
+        raise Refused("only one coordinate and one parameter are handled, both declared in `symbols`")
+    w, = params
+    if {q, w} & {"h", "p", f"{q}n"} or w < "h":
+        raise Refused("h, p and the coordinate's name followed by n are taken, and the parameter's name must sort after h")
+    if [a.replace(" ", "") for a in spec["domain"]] != [f"{w}>0"]:
+        raise Refused(f"the domain must be exactly `{w} > 0`")
+    try:
+        L = to_poly(parse(spec["lagrangian"]), {})
+    except NotPolynomial as ex:
+        raise Refused(f"the Lagrangian is not quadratic: {ex}") from ex
+    kin, pot = _mono({f"{q}_dot": 2}), _mono({q: 2, w: 2})
+    if set(L) != {kin, pot} or L[kin] != Fraction(1, 2) or abs(L[pot]) != Fraction(1, 2):
+        raise Refused(f"only {q}_dot^2/2 - {w}^2*{q}^2/2 (or + for the potential's sign) is handled, "
+                      f"got {spec['lagrangian']}")
+    derivation.load_claim({**_base(spec), "eom": [{"lhs": "0", "rhs": "0"}]})      # names, dimensions, domain
+    return spec
+
+
+def _base(spec: dict) -> dict:
+    return {k: spec[k] for k in ("name", "coordinates", "symbols", "lagrangian", "domain")}
+
+
+# ---------------------------------------------------------------- derivation (Python, untrusted)
+
+def _mono(powers: dict[str, int]) -> tuple:
+    return tuple(sorted(powers.items()))
+
+
+def _pdiff(a: Poly, x: str) -> Poly:
+    out: Poly = {}
+    for m, c in a.items():
+        d = dict(m)
+        k = d.get(x, 0)
+        if k:
+            d[x] = k - 1
+            out = p_add(out, {tuple(sorted((v, e) for v, e in d.items() if e)): c * k})
+    return out
+
+
+def _coeff(a: Poly, x: str) -> tuple[Poly, Poly]:
+    """(b, c) with a = b + c x, for a linear in x."""
+    c = _pdiff(a, x)
+    return p_add(a, p_mul(c, p_var(x)), -1), c
+
+
+def _show(a: Poly, order: list[str]) -> str:
+    """The polynomial as text: low degree first, factors in the given order of names."""
+    out = ""
+    for m, c in sorted(a.items(), key=lambda t: (sum(e for _, e in t[0]), [order.index(v) for v, _ in t[0]])):
+        fs = [v if e == 1 else f"{v}^{e}" for v, e in sorted(m, key=lambda t: order.index(t[0]))]
+        if abs(c) != 1 or not fs:
+            fs.insert(0, str(abs(c)))
+        out += (" - " if c < 0 else " + ") if out else ("-" if c < 0 else "")
+        out += "*".join(fs)
+    return out or "0"
+
+
+def _show_linear(a: Poly, first: str, second: str, order: list[str]) -> str:
+    """a = A*first + B*second as text, each coefficient collected."""
+    out = ""
+    for x in (first, second):
+        c = _pdiff(a, x)
+        if len(c) == 1:
+            t = _show(p_mul(c, p_var(x)), order)
+        else:
+            t = f"({_show(c, order)})*{x}"
+        out = t if not out else out + (f" - {t[1:]}" if t.startswith("-") else f" + {t}")
+    return out
+
+
+def _over_denominator(a: Poly, order: list[str]) -> str:
+    d = lcm(*(c.denominator for c in a.values()))
+    return f"({_show(p_mul(p_const(d), a), order)})/{d}"
+
+
+@dataclass(frozen=True)
+class Derived:
+    """Everything the chain is about, as text. The traps of the tests replace one field."""
+    spec: dict
+    eom: str                            # q_ddot = eom
+    energy: str                         # in q, q_dot
+    discrete_lagrangian: str            # in q_0, q_1, h
+    program: tuple[tuple[str, str], ...]
+    hamiltonian: str                    # in q, p
+
+    @property
+    def q(self) -> str:
+        return self.spec["coordinates"][0]
+
+    @property
+    def w(self) -> str:
+        return next(s for s in self.spec["symbols"] if s != self.q)
+
+    def claims(self) -> dict[str, dict]:
+        """The derived claim files, in the formats the other commands read."""
+        s, q = _base(self.spec), self.q
+        dims = derivation.load_claim({**s, "eom": [{"lhs": "0", "rhs": "0"}]}).dims
+        return {
+            "1-equation-of-motion": {**s, "eom": [{"lhs": f"{q}_ddot", "rhs": self.eom}]},
+            "2-energy": {**s, "kind": "conserved", "quantity": self.energy},
+            "3-discrete-lagrangian": {**s, "kind": "variational",
+                                      "discrete_lagrangian": self.discrete_lagrangian,
+                                      "claims": [{"claim": "consistent_order_p", "p": 2}]},
+            "4-program": {"kind": "kernel", "name": s["name"], "state": [q, "p"],
+                          "symbols": {**s["symbols"], "p": {"dim": _dim_text(dims[f"{q}_dot"])}, "h": {"dim": "T"}},
+                          "program": [{"set": x, "to": e} for x, e in self.program],
+                          "domain": s["domain"],
+                          "claims": [{"claim": "update_conserves", "quantity": self.hamiltonian}]},
+        }
+
+    def kernel(self) -> Kernel:
+        return load_kernel(self.claims()["4-program"])
+
+
+def _dim_text(d) -> str:
+    from .units import fmt_dim, parse_dim
+    text = fmt_dim(d)
+    if parse_dim(text) != d:
+        raise AssertionError(f"dimension {d} does not survive printing as {text!r}")
+    return text
+
+
+def derive(spec: dict) -> Derived:
+    q, = spec["coordinates"]
+    w = next(s for s in spec["symbols"] if s != q)
+    v, q0, q1 = f"{q}_dot", f"{q}_0", f"{q}_1"
+    order = ["h", w, q, v, "p", q0, q1]
+    Le = parse(spec["lagrangian"])
+    L = to_poly(Le, {})
+    Lv = _pdiff(L, v)                                                   # = v: the mass is 1, so p = v
+    eom = p_add(_pdiff(L, q), p_mul(_pdiff(Lv, q), p_var(v)), -1)
+    H = p_add(p_mul(p_var(v), Lv), L, -1)
+    Ld = f"h*({to_str(substitute(Le, {q: parse(f'({q0} + {q1})/2'), v: parse(f'({q1} - {q0})/h')}))})"
+    # p = -D1 Ld(q, q') is linear in q'; p' = D2 Ld(q, q')
+    ends = to_poly(parse(Ld), {q0: p_var(q)})
+    clear = p_mul(p_const(4), p_var("h"))
+    a, b = _coeff(p_mul(clear, p_add({}, _pdiff(to_poly(parse(Ld), {}), q0), -1)), q1)
+    a = _rename(a, q0, q)                                               # 4 h p = a + b q'
+    num, den = p_add(p_mul(clear, p_var("p")), a, -1), b
+    c, d = _coeff(_pdiff(ends, q1), q1)                                 # p' = c + d q'
+    pnum = p_add(p_mul(c, den), p_mul(d, num))
+    program = ((f"{q}n", f"({_show_linear(num, q, 'p', order)})/({_show(den, order)})"),
+               ("p", f"({_show_linear(pnum, 'p', q, order)})/({_show(den, order)})"),
+               (q, f"{q}n"))
+    return Derived(spec, _show(eom, order), _over_denominator(H, [w, v, q]), Ld, program,
+                   _over_denominator(_rename(H, v, "p"), [w, "p", q]))
+
+
+def _rename(a: Poly, x: str, y: str) -> Poly:
+    return {tuple(sorted((y if v == x else v, e) for v, e in m)): c for m, c in a.items()}
+
+
+# ---------------------------------------------------------------- Lean statements and proofs
+
+EVAL = "Expr.eval, Expr.deriv, Expr.dir, Expr.basis, Expr.diffOK, Expr.physOK, zpow_ofNat"
+RUN = "exec, ExecOK, Function.update_apply"
+
+ENERGY_PROOF = f"""refine isEnergy_of_symbolic (fun q v w => by simp [{EVAL}, lagEnv]) (fun q v w => ?_)
+simp [{EVAL}, lagEnv]
+try ring"""
+
+HAMILTONIAN_PROOF = f"""refine isHamiltonian_of_symbolic (fun q v w => by simp [{EVAL}, lagEnv]) (fun env v hp => ?_)
+simp [{EVAL}, lagEnv] at hp ⊢
+try rw [hp]
+try ring"""
+
+LINK3_PROOF = f"""refine ⟨by decide, fun q0 q1 h w hh => ?_⟩
+have h0 : h ≠ 0 := hh.ne'
+simp [Expr.eval, ldEnv, lagEnv]"""
+
+LINK4_PROOF = f"""refine link4_of_symbolic (fun q q' h w hh hw => ?_) (fun env hh hw => ?_)
+· have h0 : h ≠ 0 := hh.ne'
+  simp [{EVAL}, ldEnv, h0]
+have h0 : env 2 ≠ 0 := hh.ne'
+have hd : (4 : ℝ) + env 2 ^ 2 * env 3 ^ 2 ≠ 0 := by positivity
+refine ⟨by simp [midpointProg, {RUN}, {EVAL}, hd], fun q' p' => ?_⟩
+have e1 : ∀ y : ℝ, y = -(D1) ↔ 4 * env 2 * y = (4 + env 2 ^ 2 * env 3 ^ 2) * q' - (4 - env 2 ^ 2 * env 3 ^ 2) * env 0 := by
+  intro y
+  constructor
+  · intro e
+    rw [e]
+    simp [{EVAL}, ldEnv]
+    field_simp
+    ring
+  · intro e
+    apply mul_left_cancel₀ (mul_ne_zero four_ne_zero h0)
+    rw [e]
+    simp [{EVAL}, ldEnv]
+    field_simp
+    ring
+have e2 : ∀ y : ℝ, y = D2 ↔ 4 * env 2 * y = (4 - env 2 ^ 2 * env 3 ^ 2) * q' - (4 + env 2 ^ 2 * env 3 ^ 2) * env 0 := by
+  intro y
+  constructor
+  · intro e
+    rw [e]
+    simp [{EVAL}, ldEnv]
+    field_simp
+    ring
+  · intro e
+    apply mul_left_cancel₀ (mul_ne_zero four_ne_zero h0)
+    rw [e]
+    simp [{EVAL}, ldEnv]
+    field_simp
+    ring
+rw [e1, e2]
+have r0 : exec midpointProg env 0 = ((4 - env 2 ^ 2 * env 3 ^ 2) * env 0 + 4 * env 2 * env 1) / (4 + env 2 ^ 2 * env 3 ^ 2) := by
+  simp [midpointProg, {RUN}, {EVAL}]
+have r1 : exec midpointProg env 1 = ((4 - env 2 ^ 2 * env 3 ^ 2) * env 1 - 4 * env 2 * env 3 ^ 2 * env 0) / (4 + env 2 ^ 2 * env 3 ^ 2) := by
+  simp [midpointProg, {RUN}, {EVAL}]
+rw [r0, r1]
+constructor
+· rintro ⟨rfl, rfl⟩
+  constructor <;> field_simp <;> ring
+· rintro ⟨h1, h2⟩
+  constructor
+  · rw [div_eq_iff hd]
+    linear_combination h1
+  · rw [div_eq_iff hd]
+    apply mul_left_cancel₀ (mul_ne_zero four_ne_zero h0)
+    linear_combination (4 - env 2 ^ 2 * env 3 ^ 2) * h1 - (4 + env 2 ^ 2 * env 3 ^ 2) * h2"""
+
+LINK5_PROOF = """exact link5_of_kernelVerified (by decide) (by decide)
+  (fun env hh hw => by simpa [Expr.eval] using And.intro hw hh) link5_step.2.2"""
+
+
+def _point(K: Kernel, env: dict) -> str:
+    from .tools.eulerlagrange import _env_lean
+    return _env_lean(K, env)
+
+
+def link4_point(d: Derived, K: Kernel) -> dict | None:
+    """A rational start where one step of the program breaks p = -D1 Ld or p' = D2 Ld, by exact arithmetic."""
+    q0, q1 = f"{d.q}_0", f"{d.q}_1"
+    Ld = parse(d.discrete_lagrangian)
+    D1, D2 = diff(Ld, q0), diff(Ld, q1)
+    for env in _starts(K):
+        try:
+            after = run(K.program, env)
+            at = {**env, q0: env[d.q], q1: after[d.q]}
+            if env["p"] != -qvalue(D1, at) or after["p"] != qvalue(D2, at):
+                return env
+        except Junk:
+            continue
+    return None
+
+
+def _starts(K: Kernel, n: int = 60):
+    rng = random.Random(0)
+    small = [Fraction(1), Fraction(2), Fraction(1, 2), Fraction(3)]
+    for _ in range(n):
+        env = {s: rng.choice(small) * rng.choice([1, -1]) for s in K.state}
+        env.update({s: rng.choice(small) for s in K.params()})
+        env.update({t: Fraction(0) for t in K.temps})
+        yield env
+
+
+@dataclass(frozen=True)
+class Item:
+    link: int
+    name: str
+    verdict: str                # what the row says if Lean accepts it
+    statement: str
+    proof: str
+
+
+def is_pinned(K: Kernel) -> bool:
+    return K.lean_prog() == load_kernel(PINNED).lean_prog()
+
+
+def lean_items(d: Derived) -> list[Item]:
+    from .tools import conserved as TC
+    from .tools import eulerlagrange as TE
+    from .tools import kernel as TK
+    files, items = d.claims(), []
+
+    c1 = derivation.load_claim(files["1-equation-of-motion"])
+    for i, (kind, proof) in enumerate(TE.propose(c1)):
+        if kind == "verified":
+            proof = derivation.witness_proof(c1, derivation.find_witness(c1)) + proof
+        items.append(Item(1, f"link1_{kind}_{i}", kind.upper(), derivation.statement(kind, c1), proof))
+
+    c2 = conserved.load_conserved(files["2-energy"])
+    L, idx = to_lean(c2.lagrangian, c2.index()), c2.index()
+    for i, (kind, proof) in enumerate(TC.propose(c2)):
+        proof = conserved.PREFIX + proof if kind == "verified" else proof
+        items.append(Item(2, f"link2_{kind}_{i}", kind.upper(), conserved.statement(kind, c2), proof))
+    items.append(Item(2, "link2_energy", VERIFIED, f"IsEnergy {L} {to_lean(c2.quantity, idx)}", ENERGY_PROOF))
+
+    I = variational.load_variational(files["3-discrete-lagrangian"])
+    t = variational.lean_terms(I)
+    Ld = t["Ld"]
+    items.append(Item(3, "link3", VERIFIED,
+                      f"(Expr.dimOf {t['ctx']} {Ld}).isSome = true ∧ Link3 {L} {Ld}", LINK3_PROOF))
+
+    K = d.kernel()
+    claim, prog, pinned = K.claims[0], K.lean_prog(), is_pinned(K)
+    J = to_lean(claim.quantity, K.index())
+    P = "midpointProg" if pinned else prog
+    if pinned:
+        items.append(Item(4, "generated_program_is_the_pinned_one", VERIFIED, f"{prog} = midpointProg", "rfl"))
+    bad = link4_point(d, K)
+    simp = f"simp [{RUN}, {EVAL}, ldEnv] <;> norm_num"
+    if bad is not None:
+        items.append(Item(4, "link4_refuted", REFUTED, f"¬ Link4 {P} {Ld}",
+                          f"refine not_link4_of_step {_point(K, bad)} ?_ ?_ ?_ ?_\n· norm_num\n· norm_num\n· {simp}\n· {simp}"))
+    elif pinned:
+        ld_at = f"(({Ld} : Expr).deriv %d).eval (ldEnv (env 0) q' (env 2) (env 3))"
+        proof = LINK4_PROOF.replace("D1", ld_at % 0).replace("D2", ld_at % 1)
+        items.append(Item(4, "link4", VERIFIED, f"Link4 midpointProg {Ld}", proof))
+
+    bad = TK.kernel_refutation_point(K, claim)
+    if bad is not None:
+        items.append(Item(5, "link5_refuted", REFUTED, f"¬ Link5 {P} {J}",
+                          f"refine not_link5_of_step {_point(K, bad)} ?_ ?_ ?_\n· norm_num\n· norm_num\n"
+                          f"· simp [{'midpointProg, ' if pinned else ''}{RUN}, Expr.eval] <;> norm_num"))
+    else:
+        point = derivation.lean_point(K, {**{s: 1 for s in K.params()}})
+        items.append(Item(5, "link5_step", VERIFIED, K.lean_statement("verified", claim),
+                          K.verified_prefix(point) + TK.kernel_verified_tactic(K, claim)))
+        items.append(Item(5, "link5", VERIFIED, f"Link5 {P} {J}", LINK5_PROOF))
+        items.append(Item(5, "link5_energy", VERIFIED, f"IsHamiltonian {L} {J}", HAMILTONIAN_PROOF))
+    return items
+
+
+def preamble() -> str:
+    return LINKS_LEAN.read_text()
+
+
+def lean_source(items: list[Item]) -> str:
+    """The Lean file, character for character what `lean_backend.check_batch` runs."""
+    return (f"import {MODULES}\nopen {OPENS}\n\n{preamble()}\n"
+            + "".join(lean_backend._theorem(i.name, i.statement, i.proof) + "\n" for i in items))
+
+
+# ---------------------------------------------------------------- the C file and its test
+
+def c_driver(n_state: int, n_par: int) -> str:
+    return f"""#include <stdio.h>
+#include <stdlib.h>
+#include "step.c"
+
+int main(int argc, char **argv) {{
+    double z[{n_state}], par[{n_par}];
+    int a = 1;
+    if (argc != {n_state + n_par + 2}) return 2;
+    for (int i = 0; i < {n_state}; i++) z[i] = strtod(argv[a++], 0);
+    for (int i = 0; i < {n_par}; i++) par[i] = strtod(argv[a++], 0);
+    for (int k = atoi(argv[a]); k > 0; k--) {{
+        step(z, par);
+        for (int i = 0; i < {n_state}; i++) printf("%a ", z[i]);
+        printf("\\n");
+    }}
+    return 0;
+}}
+"""
+
+
+C_STARTS = [("1", "0", "1/10", "1"), ("1/2", "-3/4", "1/16", "3/2"), ("-7/3", "11/7", "5/3", "9/4"),
+            ("1/1000", "1000", "1/3", "1/7")]
+C_STEPS = 1000
+
+
+def c_test(K: Kernel, source: str, workdir: Path) -> tuple[str, str]:
+    """Compile the C file and compare every step, bit for bit, with the same double operations in Python."""
+    cc = shutil.which("cc")
+    if cc is None:
+        return NOT_TESTED, "no C compiler here"
+    (workdir / "step.c").write_text(source)
+    (workdir / "main.c").write_text(c_driver(K.n, len(K.params())))
+    exe = workdir / "main"
+    r = subprocess.run([cc, *CFLAGS, "-o", str(exe), str(workdir / "main.c"), "-lm"], capture_output=True, text=True)
+    if r.returncode:
+        return TEST_FAILED, "the C file does not compile: " + " ".join(r.stderr.split())[:200]
+    for start in C_STARTS:
+        env = dict(zip([*K.state, *K.params()], (float(Fraction(x)) for x in start)))
+        args = [v.hex() for v in env.values()]
+        out = subprocess.run([str(exe), *args, str(C_STEPS)], capture_output=True, text=True, check=True).stdout
+        rows = [[float.fromhex(x).hex() for x in line.split()] for line in out.splitlines()]
+        if len(rows) != C_STEPS:
+            return TEST_FAILED, f"{len(rows)} steps printed, not {C_STEPS}"
+        for k, row in enumerate(rows):
+            env = run_float(K.program, env)
+            if row != [env[s].hex() for s in K.state]:
+                return TEST_FAILED, f"start {start}, step {k + 1}: C {row}, Python {[env[s].hex() for s in K.state]}"
+    return TESTED, f"{len(C_STARTS)} starts x {C_STEPS} steps, every bit equal to the Python doubles"
+
+
+# ---------------------------------------------------------------- the rows
+
+@dataclass(frozen=True)
+class Row:
+    link: int
+    what: str
+    verdict: str
+    backed: str
+    trusted: str
+    note: str = ""
+
+
+STATEMENT = "that the Lean statement says this"
+LEAN = "Lean and Mathlib"
+WHAT = {
+    1: "L gives the equation of motion {q}_ddot = {eom}",
+    2: "along the motion the energy {energy} never changes, and it is v dL/dv - L",
+    3: "the discrete Lagrangian is h L((q0+q1)/2, (q1-q0)/h)",
+    4: "one program step holds iff p = -D1 Ld(q,q') and p' = D2 Ld(q,q'), for h > 0, {w} > 0",
+    5: "exact arithmetic: {hamiltonian} is the same after N program steps, every N, h > 0, {w} > 0",
+    6: "doubles: the energy error after N steps is at most eps(N) times the energy",
+    7: "the C file does what the program does",
+}
+TRUST = {
+    1: f"{LEAN}; the reading of L; {STATEMENT}",
+    2: f"{LEAN}; {STATEMENT}",
+    3: f"{LEAN}; the definition Link3 in Links.lean",
+    4: f"{LEAN}; the definition Link4 in Links.lean",
+    5: f"{LEAN}; the definition Link5 in Links.lean",
+    6: "nothing is claimed",
+    7: "the C printer, the compiler and the hardware; a test is not a proof",
+}
+
+
+def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str]) -> list[Row]:
+    fill = {"q": d.q, "w": d.w, "eom": d.eom, "energy": d.energy, "hamiltonian": d.hamiltonian}
+    out = []
+    for n in range(1, 6):
+        mine = [i for i in items if i.link == n]
+        no = [i for i in mine if i.verdict == REFUTED and results[i.name].ok]
+        yes = [i for i in mine if i.verdict == VERIFIED]
+        what, note = WHAT[n].format(**fill), ""
+        if no:
+            verdict, backed = REFUTED, f"Lean theorem {no[0].name}"
+        elif yes and len(yes) == len(mine) and _complete(n, yes) and all(results[i.name].ok for i in yes):
+            verdict, backed = VERIFIED, "Lean theorem" + ("s " if len(yes) > 1 else " ") + ", ".join(i.name for i in yes)
+        else:
+            verdict, backed = UNKNOWN, "nothing"
+            failed = [i for i in mine if not results[i.name].ok]
+            note = (f"{failed[0].name}: {_reason(results[failed[0].name].log, _lines(items, failed[0]))}" if failed
+                    else "no proof was attempted: the program is not the pinned one")
+        out.append(Row(n, what, verdict, backed, TRUST[n], note))
+    out.append(Row(6, WHAT[6], OPEN_SLOT, "nothing", TRUST[6], "open slot for the rounding half"))
+    out.append(Row(7, WHAT[7], c_result[0], c_result[1], TRUST[7]))
+    return out
+
+
+def _lines(items: list[Item], item: Item) -> range:
+    """The lines of the Lean file that hold this item."""
+    k = items.index(item)
+    first = lean_source(items[:k]).count("\n") + 1
+    return range(first, lean_source(items[:k + 1]).count("\n") + 1)
+
+
+def _reason(log: str, lines: range = range(0)) -> str:
+    """The first Lean error in these lines, else the first one, else the message; one line, no local paths."""
+    errors = [m for m in re.finditer(r"\S+\.lean:(\d+):\d+: error", log) if int(m[1]) in lines]
+    text = " ".join(log[errors[0].start() if errors else 0:].split())
+    return text[max(text.find("error"), 0):].replace(str(ROOT) + "/", "")[:160]
+
+
+def _complete(link: int, yes: list[Item]) -> bool:
+    """The theorem that carries the row's claim is among the accepted ones, not only its side conditions."""
+    need = {1: "link1_verified", 2: "link2_verified", 3: "link3", 4: "link4", 5: "link5"}[link]
+    return any(i.name == need or i.name.startswith(need + "_") for i in yes)
+
+
+def exit_code(rs: list[Row]) -> int:
+    """0 only if links 1 to 6 are all VERIFIED and the C test of link 7 passed. 1 otherwise."""
+    v = {r.link: r.verdict for r in rs}
+    return 0 if all(v.get(n) == VERIFIED for n in range(1, 7)) and v.get(7) == TESTED else 1
+
+
+def table(rs: list[Row]) -> str:
+    out = []
+    for r in rs:
+        out += [f"[{r.link}] {r.verdict}: {r.what}", f"      backed by: {r.backed}", f"      trusted:   {r.trusted}"]
+        if r.note:
+            out.append(f"      note:      {r.note}")
+    return "\n".join(out)
+
+
+def summary(rs: list[Row]) -> str:
+    left = [f"link {r.link} is {r.verdict}" for r in rs if r.verdict not in (VERIFIED, TESTED)]
+    if exit_code(rs) == 0:
+        return "Links 1 to 6 are proved. Link 7 is tested, not proved."
+    return "The chain is NOT complete: " + "; ".join(left) + "."
+
+
+def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | None = None) -> list[Row]:
+    items = lean_items(d) if items is None else items
+    check = check or lean_backend.check_batch
+    results = check([(i.name, i.statement, i.proof) for i in items], preamble=preamble(), module=MODULES, opens=OPENS)
+    K = d.kernel()
+    with tempfile.TemporaryDirectory() as tmp:
+        c_result = c_test(K, kernel_c.emit(K), Path(tmp))
+    return rows(d, items, results, c_result)
+
+
+def write(d: Derived, items: list[Item], out: Path) -> list[Path]:
+    out.mkdir(parents=True, exist_ok=True)
+    files = {f"{k}.json": json.dumps(v, indent=2) + "\n" for k, v in d.claims().items()}
+    files["step.c"] = kernel_c.emit(d.kernel())
+    files["Chain.lean"] = lean_source(items)
+    for name, text in files.items():
+        (out / name).write_text(text)
+    return [out / name for name in files]
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m physverify.pipeline", description=__doc__.split("\n\n")[0])
+    ap.add_argument("file", type=Path)
+    ap.add_argument("--out", type=Path, required=True)
+    a = ap.parse_args(argv)
+    try:
+        spec = load(a.file)
+    except (Refused, ValueError, OSError) as ex:
+        print(f"REFUSED: {ex}")
+        return 3
+    d = derive(spec)
+    items = lean_items(d)
+    written = write(d, items, a.out)
+    print(f"{spec['name']}: L = {spec['lagrangian']}, rule: {spec['integrator']}")
+    print("derived program: " + "; ".join(f"{x} := {e}" for x, e in d.program))
+    print(f"wrote {', '.join(p.name for p in written)} in {a.out}\n")
+    rs = run_chain(d, items=items)
+    print(table(rs))
+    print("\n" + summary(rs))
+    return exit_code(rs)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,8 @@
+{
+  "name": "harmonic oscillator",
+  "coordinates": ["q"],
+  "symbols": {"q": {"dim": "L"}, "w": {"dim": "T^-1"}},
+  "lagrangian": "q_dot^2/2 - w^2*q^2/2",
+  "domain": ["w > 0"],
+  "integrator": "midpoint"
+}

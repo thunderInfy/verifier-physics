@@ -1426,3 +1426,67 @@ def test_whole_domain_depth_positivity_accepted_and_a_wider_cfl_rejected():
     assert good[-1][0] == "live_positive_depth_all_n"
     assert out["wide_depth_pos"].ok and not out["wide_depth_whole"].ok and not out["wide_positive_depth"].ok
     assert not out["wide_positive_depth_all_n"].ok
+
+
+# ---------------------------------------------------------------- from a Lagrangian to a program
+# `physverify/pipeline.py`: links 1 to 5 of research/lagrangian-to-code/SPEC.md, and the five traps. Each trap
+# breaks one derived object and must fail at the link the spec names.
+
+def _chain(**change):
+    from dataclasses import replace
+
+    from physverify import pipeline as pl
+    d = pl.derive(pl.load(ROOT / "research/lagrangian-to-code/oscillator.json"))
+    return pl, replace(d, **change)
+
+
+def _verdicts(**change):
+    pl, d = _chain(**change)
+    return [r.verdict for r in pl.run_chain(d)[:6]]
+
+
+@needs_lean
+def test_pipeline_links_1_to_5_are_proved_and_link_6_is_open():
+    pl, d = _chain()
+    rs = pl.run_chain(d)
+    assert [r.verdict for r in rs[:6]] == [pl.VERIFIED] * 5 + [pl.OPEN_SLOT], pl.table(rs)
+    assert pl.exit_code(rs) == 1
+
+
+@needs_lean
+def test_pipeline_trap_old_energy_fails_at_link_2():
+    """The potential's sign is flipped in L and everything is derived again except the energy."""
+    pl, good = _chain()
+    flipped = pl.derive(pl.load({**good.spec, "lagrangian": "q_dot^2/2 + w^2*q^2/2"}))
+    assert flipped.energy != good.energy
+    v = _verdicts(**{**vars(flipped), "energy": good.energy})
+    assert v[0] == pl.VERIFIED and v[1] == pl.REFUTED
+    assert pl.VERIFIED not in v[3:5]                        # its program divides by 0 at h*w = 2
+
+
+@needs_lean
+def test_pipeline_trap_wrong_equation_of_motion_fails_at_link_1():
+    v = _verdicts(eom="w^2*q")
+    assert v == ["REFUTED"] + ["VERIFIED"] * 4 + ["NOT PROVED YET"]
+
+
+@needs_lean
+def test_pipeline_trap_do_nothing_fails_at_link_4():
+    """A program that does nothing conserves the energy, so link 5 holds and only link 4 catches it."""
+    v = _verdicts(program=(("q", "q"),))
+    assert v == ["VERIFIED"] * 3 + ["REFUTED", "VERIFIED", "NOT PROVED YET"]
+
+
+@needs_lean
+def test_pipeline_trap_explicit_euler_fails_at_links_4_and_5():
+    v = _verdicts(program=(("qn", "q + h*p"), ("p", "p - h*w^2*q"), ("q", "qn")))
+    assert v == ["VERIFIED"] * 3 + ["REFUTED", "REFUTED", "NOT PROVED YET"]
+
+
+@needs_lean
+def test_pipeline_trap_swapped_assignments_fail_at_link_4():
+    """q is overwritten before p reads it."""
+    _, good = _chain()
+    (_, qn), p, _ = good.program
+    v = _verdicts(program=(("q", qn), p))
+    assert v == ["VERIFIED"] * 3 + ["REFUTED", "REFUTED", "NOT PROVED YET"]

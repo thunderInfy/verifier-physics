@@ -109,6 +109,7 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_paper_numbers.py:1855` | `test_every_commit_the_paper_names_is_an_ancestor_of_head` | other | Shallow clone only. Never fires in CI. |
 | `test_paper_numbers.py:3151` | `test_outside_set_two_was_scored_at_a_pin_with_a_kind_added_after_its_freeze` | other | Shallow clone only. Until 2026-12-11 it also skipped when commit 63337e1 was missing; that case now fails (`assert_on_history`). |
 | `test_paper_numbers.py:3780` | `test_the_timeline_is_the_record` | other | Shallow clone only. Never fires in CI. |
+| `test_pipeline.py:109` | `test_c_matches_the_python_doubles_bit_for_bit` | expected | A C compiler `cc` (present in CI, so it runs there). |
 | `test_population_r4.py:153` | `julia` | expected | The pinned Julia binary (not in CI). |
 | `test_prereg_layout.py:125` | `_require_history` | other | Shallow clone only (the add-once history of `benchmark/prereg/`). Never fires in CI. |
 | `test_probe_g1_member_r7.py:231` | `fake_run` | expected | The probe's Julia (not in CI). |
