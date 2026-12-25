@@ -28,6 +28,17 @@ the Roe middle depth is negative, and states no one CFL number for all wet data.
 The verdict stays provisional: three papers by Murillo et al., two of 2009 and
 one of 2007, are unread.
 
+**Note, 2026-12-25.** Those three are read too (sections 9–11 of
+[ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md)). None states one of our
+limits. One of 2009 (J. Comput. Phys. 228) has a whole-cell reference step for
+positive depth, (49), that depends on the data; minimised over wet data (our
+calculation) it gives 0.885433. In the 2007 paper, p. 562, (97)–(98) can be read as
+saying that depth stays between neighbouring values up to Courant number 1 in Roe
+speeds. Under that reading it contradicts our sharp limits, wave CFL 0.4261 and
+state CFL 0.8854, and our exact example shows the claim fails on wet data. The text
+also allows a reading without conflict. The verdict stays provisional: a 2006
+paper by the same group (Int. J. Numer. Meth. Fluids 52, 1059–1092) is unread.
+
 Part of what we have is already known, or follows in a few lines:
 
 | Our statement | Status |
@@ -222,6 +233,10 @@ J. Comput. Phys. 229 (2010) 4327–4368. It is now read, and none of our limits 
 it: [ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md), section 8. The
 2007 paper is added.
 
+*Update, 2026-12-25:* all three are read, and none of our limits is stated in them
+(same file, sections 9–11). The likeliest of the works still unread is now the 2006
+paper named in the note at the top.
+
 1. **Einfeldt, Munz, Roe, Sjögreen**, JCP 92 (1991) 273–295,
    doi 10.1016/0021-9991(91)90211-3. **This one can change the verdict.** Read
    the section on linearised solvers and p. 285. Look for (a) any condition
@@ -250,4 +265,5 @@ it: [ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md), section 8. The
 The absence of a statement in a search is weak evidence. Item 1 has been read.
 So has the 2010 paper by Murillo and García-Navarro (update, 2026-12-24). Three
 papers by Murillo et al. (two of 2009, one of 2007) are still unread and should be
-checked before any claim of priority.
+checked before any claim of priority. *Update, 2026-12-25:* these three are read; the
+2006 paper named in the note at the top is not, and should be checked first.
