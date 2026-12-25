@@ -80,8 +80,10 @@ def test_the_variable_fixture_is_covered_with_a_bound(run):
     for part in ("At every t <= 1/2, the scheme's L1 error on the window [-1, 1] is at most 0.1715. That is |a-b| (sqrt(M t dx) "
                  "+ 1.5 dx) at t = 1/2, rounded up, with a = -1, b = 1, M = max(|a|, |b|) = 1, dx = 0.01",
                  "not a measured error of the floating-point run", "we print the number and do not judge it",
-                 "Proved in Lean, in real arithmetic: the bound for PyClaw's step and Courant test as we transcribed them, with "
-                 "the jump anywhere in its cell", "Read: the transcription matches PyClaw's source",
+                 "Proved in Lean, in real arithmetic: the bound for PyClaw's step as we transcribed it, for steps with a Courant "
+                 "number of at most 1 (accepted steps, if cfl_max <= 1), with the jump anywhere in its cell",
+                 "Read and tested, not proved: the transcription matches PyClaw's source (5,120 exact cases, 0 differences, on a "
+                 "stand-in for NumPy arrays)",
                  "Cited: the fan is the entropy solution",
                  "Checked exactly on this log: dt_n/dx * max|u^n| <= 1 at all 60 accepted steps (largest about 0.9)",
                  "by the rounding of PyClaw's clock", "The same formula, with that grid's dx, holds for any other run of the same data "

@@ -6,7 +6,7 @@
   "NotebookCfl.lean": "7d2269863ed753aa75cee1704b12d876de2794b7c0ffe9654ac59504b93393d8",
   "FanRate.lean": "cbffc6675ca0ffa6cf72fd01fc8936931c7fe3aa1e9e24d9e73eb7fb04da1811",
   "ShockRate.lean": "ee9cba076fe0e75a4ec235ea85f47df375db23d878ffaad24a01ebc7483addbc",
-  "JumpRun.lean": "6fccb780bf13441ad265aedd0287104e6933ac8114946f9a3755d1dd02bfd013"
+  "JumpRun.lean": "9b0dafddace0973272f4d2bb870c8fe6b8d28fb370cc56f7c72226e468a22d7d"
  },
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
@@ -14,7 +14,7 @@
  "runs": {
   "Godunov.lean": {
    "exit": 0,
-   "seconds": 11,
+   "seconds": 255,
    "peak_gb": 2.3,
    "axioms": {
     "BurgersGodunov.F_eq_max": "[propext, Classical.choice, Quot.sound]",
@@ -23,7 +23,7 @@
   },
   "VariableDt.lean": {
    "exit": 0,
-   "seconds": 8,
+   "seconds": 129,
    "peak_gb": 2.6,
    "axioms": {
     "BurgersGodunov.summable_weight": "[propext, Classical.choice, Quot.sound]",
@@ -39,7 +39,7 @@
   },
   "NotebookRuns.lean": {
    "exit": 0,
-   "seconds": 14,
+   "seconds": 35,
    "peak_gb": 2.6,
    "axioms": {
     "BurgersGodunov.run_right_nonneg": "[propext, Classical.choice, Quot.sound]",
@@ -61,7 +61,7 @@
   },
   "NotebookCfl.lean": {
    "exit": 0,
-   "seconds": 24,
+   "seconds": 126,
    "peak_gb": 2.8,
    "axioms": {
     "BurgersGodunov.shock_cfl": "[propext, Classical.choice, Quot.sound]",
@@ -82,7 +82,7 @@
   },
   "FanRate.lean": {
    "exit": 0,
-   "seconds": 43,
+   "seconds": 210,
    "peak_gb": 3.3,
    "axioms": {
     "BurgersGodunov.energy_step_le": "[propext, Classical.choice, Quot.sound]",
@@ -99,7 +99,7 @@
   },
   "ShockRate.lean": {
    "exit": 0,
-   "seconds": 32,
+   "seconds": 55,
    "peak_gb": 3.2,
    "axioms": {
     "BurgersGodunov.shock_energy_step": "[propext, Classical.choice, Quot.sound]",
@@ -117,8 +117,8 @@
   },
   "JumpRun.lean": {
    "exit": 0,
-   "seconds": 18,
-   "peak_gb": 3.1,
+   "seconds": 32,
+   "peak_gb": 3.2,
    "axioms": {
     "BurgersGodunov.amdq_eq": "[propext, Classical.choice, Quot.sound]",
     "BurgersGodunov.apdq_eq": "[propext, Classical.choice, Quot.sound]",

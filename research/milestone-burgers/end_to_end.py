@@ -227,10 +227,10 @@ UNKNOWN = [
 # The per-claim line of the claims decided only in part, in place of "UNKNOWN" for all their parts.
 IN_PART = {
     "BA-05": "part 1, reading B (convergence for (2, 1) and (1, 2)): COVERED up to the time each run reaches, with the L1 bound of BA-12 part 3 (proved in "
-             "Lean for our transcription of PyClaw's step, which is read; that these runs are the runs with the fix is argued; not VERIFIED); part 1, reading A, and parts 2 and 3: UNKNOWN",
+             "Lean for our transcription of PyClaw's step, which is read and tested, not proved; that these runs are the runs with the fix is argued; not VERIFIED); part 1, reading A, and parts 2 and 3: UNKNOWN",
     "BA-12": "part 1, reading A (identical runs): ARGUED for (2, 1) and (1, 2), no cited theorem; part 3, convergence: "
              "COVERED up to the time each run reaches, with the L1 bound |a - b| (sqrt(M T dx) + (3/2) dx) (proved in Lean for our "
-             "transcription of PyClaw's step, which is read; not VERIFIED); part 2, and the glitch in part 3: UNKNOWN",
+             "transcription of PyClaw's step, which is read and tested, not proved; not VERIFIED); part 2, and the glitch in part 3: UNKNOWN",
 }
 
 

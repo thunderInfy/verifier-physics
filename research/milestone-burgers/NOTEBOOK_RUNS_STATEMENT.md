@@ -4,8 +4,9 @@ Note, 2026-12-22, corrected 2026-12-23; on 2026-12-25 the last argued steps went
 
 **Answer.** Yes, for all three data (2, 1), (1, 2), (−1, 2), with the entropy fix. On every grid the L1 window error is at most
 |a − b|·(√(M·T·Δx) + (3/2)Δx), up to the time the run reaches. The proof is direct. In real arithmetic it is
-one Lean theorem about PyClaw's step and Courant test as we transcribed them: `pyclaw_jump_bound` in `JumpRun.lean`. It asks for accepted steps
-and nothing else of the step control, so it covers fixed steps too. This is what the code checks. A second, older proof goes through [OS] Theorem 3. It asks for more and gives no
+one Lean theorem about PyClaw's step and Courant test as we transcribed them: `pyclaw_jump_bound` in `JumpRun.lean`. It asks for
+steps with Δt ≥ 0 and a Courant number of at most 1, and nothing else of the step control. Every step with Δt ≥ 0 that PyClaw accepts with
+`cfl_max` ≤ 1 is one, so it covers accepted fixed steps too. This is what the code checks. A second, older proof goes through [OS] Theorem 3. It asks for more and gives no
 rate, and the code does not use it. The one case left out is a > 0 > b.
 
 **Correction, 2026-12-23.** The former Statement N had a fault. Its hypothesis (F) asked every run of the family to reach T. PyClaw may
@@ -16,14 +17,20 @@ statement speaks about the time the run reaches.
 Labels: CITED (published theorem), PROVEN (in Lean already), ARGUED (our proof on paper), READ (from the source code), TESTED (runs,
 which prove nothing), OPEN. Two more since 2026-12-23, both over the real numbers, with the theorem named beside the label:
 - **proved in Lean**: `NotebookRuns.lean`, `FanRate.lean` and `ShockRate.lean`, about the scheme (G) with given steps, and `JumpRun.lean`,
-  about PyClaw's step and Courant test as transcribed there;
+  about PyClaw's step and Courant number as transcribed there, for steps with a Courant number of at most 1;
 - **proved in Lean for the idealised control**: `NotebookCfl.lean`. Its structure `Control` assumes λ_k ≥ 0, λ_k s_k ≤ 1,
   λ_k s_{k−1} ≤ κ for k ≥ 1, and Σλ_k Δx ≤ T.
 
-**What stays trusted.** That the transcription matches the Python source (READ, line numbers in `JumpRun.lean`). That the fan and the shock are
-*the* entropy solutions (CITED). That the logged steps are the ones PyClaw accepted (READ: the log is written after the acceptance test).
+**What stays trusted.** That the transcription matches the Python source (READ, line numbers in `JumpRun.lean`, and TESTED, see "The test of the
+transcription"; not proved). That the fan and the shock are *the* entropy solutions (CITED). That the logged steps are the ones PyClaw accepted (READ: the log is written after the acceptance test).
 Floating point is not modelled. For the second proof only: that PyClaw's control satisfies `Control`, and steps 9 and 10. The verdict of this
 note is therefore "covered", not VERIFIED.
+
+**The test of the transcription** (`transcription_check/transcription.json`, made independently of the transcription's authors). It compares
+the transcribed step and Courant number with PyClaw's own solver lines in exact fractions: 3,120 exhaustive cases and 2,000 random ones (seed
+314159), with 0 differences. The limits: the solver lines ran on a small stand-in for NumPy arrays, not on real NumPy. The full driver and
+the state and CFL cache classes were not run. A test on finitely many cases is not a proof. It also found that a Courant number of at
+most 1 is not PyClaw's acceptance test when `cfl_max` < 1; the wording here was corrected for that on 2026-12-25. No theorem changed.
 
 Symbols, Theorem A, Propositions B and C, and [OS] are those of `VARIABLE_DT_STATEMENT.md`; "H10" is
 `H10_REDUCTION.md`, "Unequal time steps". In short: F(l, r) = max(max(l,0)²/2, min(r,0)²/2); (G) is u_i' = u_i − λ_n[F(u_i, u_{i+1}) −
@@ -48,8 +55,8 @@ Python kernel, `extrap` at both ends. The time-step settings are PyClaw's defaul
     L1 window error at t  ≤  |a − b|·( √(M·T·Δx) + (3/2)·Δx ).
 The error is the integral over the window of |run − entropy solution from the jump at x0|.
 
-**Labels of Statement N.** Proved in Lean for real numbers: `pyclaw_jump_bound`, one theorem with everything below inside. READ: the
-transcription. CITED: fan and shock are the entropy solutions. Floats not modelled. In detail:
+**Labels of Statement N.** Proved in Lean for real numbers: `pyclaw_jump_bound`, one theorem with everything below inside. READ and
+TESTED, not proved: the transcription. CITED: fan and shock are the entropy solutions. Floats not modelled. In detail:
 - *The scheme*, a jump on a cell face, and given steps with 0 ≤ λ_k and λ_k·|cell| ≤ 1 on the window. At the end t_n
   of a step the error is at most |a − b|√(M·t_n·Δx): `fan_rate` for a < b; `shock_rate` for a > b under (E), where the shock may leave the
   window. Inside a step it is at most |a − b|(√(M·t·Δx) + Δx): `fan_rate_between`,
@@ -58,8 +65,8 @@ transcription. CITED: fan and shock are the entropy solutions. Floats not modell
 - *The (3/2)Δx.* One Δx is the term inside a step. The other Δx/2 is for a jump x0 off the cell faces: moving it to the nearest
   face costs at most |a − b|Δx/2 (`jumpSolution_shift`, `JumpDataNear.face`). If x0 is a distance e < Δx/2 from a cell centre and that cell is on
   the wrong side, |a − b|e is added: `pyclaw_jump_bound_near`.
-- *The code's step* is (G): `pyRun_eq_windowRun`, for the step with the fix and `extrap` ghost cells as transcribed (READ).
-- *PyClaw's accepted steps satisfy (A)*: `accepted_of_pyAccepted` (below).
+- *The code's step* is (G): `pyRun_eq_windowRun`, for the step with the fix and `extrap` ghost cells as transcribed (READ and TESTED).
+- *PyClaw's accepted steps satisfy (A)* if `cfl_max` ≤ 1 and Δt ≥ 0: `accepted_of_pyAccepted` (below).
 - *CITED*: the explicit fan and the explicit shock, against which Lean measures the error, are the entropy solutions.
 - *Not covered*: floating-point numbers, and a > 0 > b.
 
@@ -67,11 +74,13 @@ So on any grids Δx → 0 with a, b, T fixed, the error up to τ tends to 0, uni
 the window may change with the grid. If a run stops at τ < T, nothing is said about (τ, T]. That a run reaches T is a separate fact, read
 from the log of that run.
 
-**PyClaw's accepted steps satisfy (A).** PyClaw compares with `cfl_max` its own number p_n = λ_n·(largest |mean of two neighbours| over all
+**PyClaw's accepted steps satisfy (A), if `cfl_max` ≤ 1 and Δt ≥ 0.** PyClaw compares with `cfl_max` its own number p_n = λ_n·(largest |mean of two neighbours| over all
 interfaces, the two ends with their ghost copies). The cells are monotone in i (Proposition B), so the largest mean is at an end, where
 the ghost copies the cell. There the mean is the end cell itself. So p_n = λ_n s_n, and an accepted step has λ_n s_n ≤ `cfl_max` ≤ 1.
-(Proved in Lean: `accepted_of_pyAccepted`, and `pyAccepted_iff` for both directions; the test was READ.) This needs sorted cells, not (E). For
-a fixed step with λM ≤ 1 every step is accepted (`pyAccepted_of_fixed`).
+(Proved in Lean, with the limit 1: p_n ≤ 1 at every step gives λ_n s_n ≤ 1, `accepted_of_pyAccepted`, and back, `pyAccepted_iff`. That PyClaw
+rejects exactly when p_n > `cfl_max` was READ.) This needs sorted cells, not (E). The converse, that PyClaw accepts every step with p_n ≤ 1,
+needs `cfl_max` = 1. For a fixed step with λM ≤ 1, p_n ≤ 1 at every step (`pyAccepted_of_fixed`). So with `cfl_max` = 1 every step is accepted.
+With `cfl_max` < λM the first step is rejected, as p_0 = λM.
 
 **Given up.** The bound is not sharp: for shocks one should expect better than √Δx. It says nothing on a > 0 > b, on floats, or on data
 other than the one jump of (D). A √Δx rate for monotone schemes is classical (Kuznetsov, CITED). We have not searched for this proof in print.
@@ -265,7 +274,7 @@ Window [−1, 1], x0 = 0, T = 1/2, κ = 0.9, M = 2 in all three.
 | second route: λ_n M ≤ 1 | every grid (step 5) | fine grids (step 8) | fine grids (step 8) |
 | second route: even N enough for (T) | none needed | 7146 | 8710 |
 | old condition T·M/κ < 1 | 1.11, fails | 1.11, fails | 1.11, fails |
-| **verdict** | **covered**: bound proved in Lean, transcription of the code read | same | same |
+| **verdict** | **covered**: bound proved in Lean, transcription of the code read and tested | same | same |
 
 The N in (T) comes from a crude bound, for the second route only. Statement N does not need it. (−1, 1) is covered too, as (E) holds.
 
@@ -420,7 +429,7 @@ face can be Δx/2 plus that distance away, and |a − b| times the distance is a
 
 **Constant data, a = b.** The bound is 0: a constant stays constant under the scheme and is the exact solution (ARGUED). Neither (D) nor (E) is needed.
 
-**Read or assumed, not checked.** The transcription of PyClaw's step and Courant test (READ). The log holds s_n of the floating-point run; that
+**Read, tested or assumed, not proved.** The transcription of PyClaw's step and Courant number (READ and TESTED). The log holds s_n of the floating-point run; that
 the scheme in exact arithmetic, with the same steps, meets λ_n s_n ≤ 1 as well is assumed, as floats are not modelled. We READ PyClaw's step rules
 in our copy. The output-time controller is
 not in our copy. We assume that it starts at `dt_initial` and visits K evenly spaced output times. The 12 runs above follow the rules up to rounding
@@ -457,8 +466,8 @@ and the control part of 4 (for the idealised control). Not in Lean: steps 9 and 
 second proof needs these.
 
 ## Doubts and open points
-- **Weakest link of Statement N: from the Python source to the transcription in `JumpRun.lean`**, which is READ, and floating point, which is not
-  modelled.
+- **Weakest link of Statement N: from the Python source to the transcription in `JumpRun.lean`**, which is READ and
+  TESTED but not proved, and floating point, which is not modelled.
 - In the second route the weak point is that PyClaw's control is the idealised one: READ, and assumed for the family. That route also rests on
   [OS] Theorem 3 as printed, with the doubts listed in `VARIABLE_DT_STATEMENT.md`. Statement N uses neither.
 - (R) is sufficient for λ_n M ≤ 1. We do not know that it is necessary. With κ = 1 that bound can fail: proved in Lean for the idealised control

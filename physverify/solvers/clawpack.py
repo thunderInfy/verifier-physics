@@ -1633,10 +1633,10 @@ def _data_class(config, bc) -> dict:
 
 JUMP_NOTE = "research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md"
 JUMP_BOUND = f"our bound for one jump (Statement N, {JUMP_NOTE})"
-JUMP_PROOF = (       # what the bound rests on
-    "Proved in Lean, in real arithmetic: the bound for PyClaw's step and Courant test as we transcribed them, with the jump "
-    "anywhere in its cell. Read: the transcription matches PyClaw's source")
-# for a fan and a shock together: research/milestone-burgers/end_to_end.py
+# What the bound rests on. JUMP_LABELS is for a fan and a shock together: research/milestone-burgers/end_to_end.py
+JUMP_PROOF = ("Proved in Lean, in real arithmetic: the bound for PyClaw's step as we transcribed it, for steps with a Courant number "
+              "of at most 1 (accepted steps, if cfl_max <= 1), with the jump anywhere in its cell. Read and tested, not proved: the "
+              "transcription matches PyClaw's source (5,120 exact cases, 0 differences, on a stand-in for NumPy arrays)")
 JUMP_LABELS = f"{JUMP_PROOF}. Cited: the fan and the shock are the entropy solutions"
 
 

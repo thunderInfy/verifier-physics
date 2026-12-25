@@ -9,15 +9,23 @@ real numbers:
 
 * `pyRun_eq_windowRun`: PyClaw's first-order step with the entropy fix and `extrap` ghost cells, transcribed from its
   source, is `windowRun`
-* `accepted_of_pyAccepted`: PyClaw's own Courant test, which looks at the means `|(l + r) / 2|` at the interfaces,
-  implies `lam k * |cell| ≤ 1` on every window cell, if the starting cells are sorted. It needs neither `a ≤ 0` nor
-  `b ≥ 0`. `pyAccepted_iff` is the two-sided form
+* `accepted_of_pyAccepted`: if PyClaw's own Courant number, which looks at the means `|(l + r) / 2|` at the interfaces,
+  is at most 1 at every step, then `lam k * |cell| ≤ 1` on every window cell, if the starting cells are sorted. It needs
+  neither `a ≤ 0` nor `b ≥ 0`. `pyAccepted_iff` is the two-sided form
 * `jumpSolution_shift`: moving the exact solution by `d` changes it by at most `|a - b| |d|` in `L1`, over any window
 * `pyclaw_jump_bound`: Statement N of NOTEBOOK_RUNS_STATEMENT.md, with these three steps inside
-* `pyAccepted_of_fixed`: a step ratio with `lam * max |a| |b| ≤ 1` passes the test at every step
+* `pyAccepted_of_fixed`: with a step ratio `lam * max |a| |b| ≤ 1` the Courant number is at most 1 at every step
 
-Not covered: that the transcription matches the Python source (read, line numbers below), floating-point numbers, that
-the fan and the shock are the entropy solutions of Burgers' equation (standard, not proved here), `a > 0 > b`.
+PyClaw rejects a step when its Courant number is above the setting `cfl_max` (`pyclaw/solver.py`, `accept_reject_step`).
+So a step it accepts has a Courant number of at most 1 if `cfl_max ≤ 1`, and that is all the bound uses. The converse, that
+PyClaw accepts every step with a Courant number of at most 1, needs `cfl_max = 1` (or more).
+
+Not covered: that the transcription matches the Python source, floating-point numbers, that the fan and the shock are the
+entropy solutions of Burgers' equation (standard, not proved here), `a > 0 > b`. The transcription was read against the
+source (line numbers below) and tested, not proved: transcription_check/transcription.json compares the step and the
+Courant number with PyClaw's solver lines on 3,120 exhaustive and 2,000 random cases in exact fractions, with 0
+differences. Those lines ran on a small stand-in for NumPy arrays, not on NumPy. The full driver and the state and CFL
+cache classes were not run.
 
 Checked by check_jump_run.py, which records the run in JumpRun.check.json. Not part of the PhysVerify library.
 -/
@@ -63,7 +71,8 @@ noncomputable def pyCfl (L R : ℤ) (dtdx : ℝ) (q : ℤ → ℝ) : ℝ :=
     max (dtdx * pySpeed (ghosts L R q i) (ghosts L R q (i + 1)))
       (-dtdx * pySpeed (ghosts L R q i) (ghosts L R q (i + 1)))
 
-/-- The first `n` steps go forward in time and have a Courant number of at most 1. -/
+/-- None of the first `n` steps goes back in time (a zero step is allowed), and each has a Courant number of at most 1.
+Steps with `dt ≥ 0` that PyClaw accepts satisfy this if `cfl_max ≤ 1`. The limit here is 1, not `cfl_max`. -/
 def PyAccepted (L R : ℤ) (lam : ℕ → ℝ) (u : ℤ → ℝ) (n : ℕ) : Prop :=
   ∀ k < n, 0 ≤ lam k ∧ pyCfl L R (lam k) (pyRun L R lam u k) ≤ 1
 
@@ -114,7 +123,7 @@ theorem pyRun_eq_windowRun {L R : ℤ} (hLR : L ≤ R) (lam : ℕ → ℝ) (u : 
   | zero => rfl
   | succ n ih => rw [pyRun, ih, pyStep_eq hLR, windowRun]
 
-/-! ## PyClaw's Courant test bounds every cell -/
+/-! ## A Courant number of at most 1 bounds every cell -/
 
 theorem pyCfl_le_one_iff {L R : ℤ} {lam : ℝ} (hlam : 0 ≤ lam) (q : ℤ → ℝ) :
     pyCfl L R lam q ≤ 1 ↔
@@ -131,8 +140,8 @@ theorem extend_left {L R : ℤ} (hLR : L ≤ R) (q : ℤ → ℝ) {i : ℤ} (hi 
 theorem extend_right {L R : ℤ} (hLR : L ≤ R) (q : ℤ → ℝ) {i : ℤ} (hi : R ≤ i) : extend L R q i = q R := by
   rw [extend, min_eq_right hi, max_eq_right hLR]
 
-/-- In sorted cells with copied ends the test sees the largest cell: it is an end cell, and the ghost cell there is its
-copy. -/
+/-- In sorted cells with copied ends the Courant number sees the largest cell: it is an end cell, and the ghost cell
+there is its copy. -/
 theorem cells_of_pyCfl {L R : ℤ} (hLR : L ≤ R) {lam : ℝ} (hlam : 0 ≤ lam) {q : ℤ → ℝ}
     (hq : Monotone (extend L R q) ∨ Antitone (extend L R q)) (h : pyCfl L R lam q ≤ 1) :
     lam * max |q L| |q R| ≤ 1 ∧ ∀ i, |extend L R q i| ≤ max |q L| |q R| := by
@@ -173,8 +182,8 @@ theorem step_sorted {lam K : ℝ} {p : ℤ → ℝ} (hlam : 0 ≤ lam) (hK : lam
   · intro x y hxy
     exact update_mono hlam hK (hp y) (hp x) (m (by omega)) (m hxy) (m (by omega))
 
-/-- **PyClaw's test implies the condition of the rate theorems**, from sorted cells. That the cells are still sorted at
-step `k` uses the test at the steps before `k` only. -/
+/-- **PyClaw's Courant number of at most 1 implies the condition of the rate theorems**, from sorted cells. That the cells
+are still sorted at step `k` uses the Courant numbers of the steps before `k` only. -/
 theorem accepted_of_pyAccepted {L R : ℤ} (hLR : L ≤ R) {lam : ℕ → ℝ} {u : ℤ → ℝ} (hu : Monotone u ∨ Antitone u) {n : ℕ}
     (h : PyAccepted L R lam u n) : Accepted L R lam u n := by
   have sorted : ∀ k ≤ n, Monotone (windowRun L R lam u k) ∨ Antitone (windowRun L R lam u k) := by
@@ -226,7 +235,8 @@ theorem jump_sorted (a b : ℝ) (j : ℤ) : Monotone (jump a b j) ∨ Antitone (
     unfold jump
     split_ifs <;> first | exact le_rfl | exact h | omega
 
-/-- **Fixed steps.** If `lam * max |a| |b| ≤ 1`, the test passes at every step of the run from the jump. -/
+/-- **Fixed steps.** If `lam * max |a| |b| ≤ 1`, the Courant number is at most 1 at every step of the run from the
+jump. PyClaw then accepts every step if `cfl_max = 1`; with a smaller `cfl_max` it may reject one. -/
 theorem pyAccepted_of_fixed {L R : ℤ} (hLR : L ≤ R) {a b lam : ℝ} (hlam : 0 ≤ lam) (h : lam * max |a| |b| ≤ 1) (j : ℤ)
     (n : ℕ) : PyAccepted L R (fun _ => lam) (jump a b j) n := by
   refine pyAccepted_of_accepted hLR fun k _ => ⟨hlam, ?_⟩
@@ -485,9 +495,10 @@ theorem pyclaw_jump_bound_near {L R : ℤ} {X dx a b x0 e t : ℝ} {u : ℤ → 
 
 /-- **Statement N.** PyClaw's first-order run with the entropy fix and `extrap` ghost cells, over the real numbers, on
 the cells `L, ..., R` of width `dx`, the first point of cell `i` being `X + i dx`. It starts from one jump `a | b` at
-`x0`, `a ≠ b`, `a ≤ 0` or `b ≥ 0`, with at least one cell on each side. If the first `n` steps pass PyClaw's Courant
-test, then at every time `t` from step `m` to the next (`m = n`: at the last time) the `L1` distance over the window from
-the values of step `m` to the exact fan or shock from `x0` is at most `|a - b| (√(M t dx) + (3/2) dx)`,
+`x0`, `a ≠ b`, `a ≤ 0` or `b ≥ 0`, with at least one cell on each side. If none of the first `n` steps goes back
+in time and each has a Courant number of at most 1 (so for steps PyClaw accepts with `cfl_max ≤ 1`), then at
+every time `t` from step `m` to the next (`m = n`: at the last time) the `L1` distance over the window from the values
+of step `m` to the exact fan or shock from `x0` is at most `|a - b| (√(M t dx) + (3/2) dx)`,
 `M = max |a| |b|`. By `step_at_time` this covers every `t` from 0 to the end of the last step. -/
 theorem pyclaw_jump_bound {L R : ℤ} {X dx a b x0 t : ℝ} {u : ℤ → ℝ} {lam : ℕ → ℝ} (hdx : 0 < dx) (hab : a ≠ b)
     (hE : a ≤ 0 ∨ 0 ≤ b) (hLR : L ≤ R) (hu : JumpData L R X dx a b x0 u) (hL : u L = a) (hR : u R = b) {n m : ℕ}
