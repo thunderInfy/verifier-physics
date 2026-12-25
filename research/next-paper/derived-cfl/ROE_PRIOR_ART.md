@@ -449,3 +449,45 @@ keeps depth nonnegative. In particular we saw no argument for the neighbour that
 **Works it cites on time steps or positive depth, not looked at by us** (its numbers): [16] the 2006 inundation paper (section 9); [15] Murillo, Burguete, Brufau,
 García-Navarro, "Coupling between shallow water and solute flow equations…", Int. J. Numer. Meth. Fluids 49 (2005) 267–299, cited for the redistribution with one
 solute; [18] same journal 56 (2008) 661–686.
+
+## 12. Added 2026-12-25: Murillo, García-Navarro, Burguete, Brufau (2006), "A conservative 2D model of inundation flow with solute transport over dry bed", Int. J. Numer. Meth. Fluids 52, 1059–1092, doi 10.1002/fld.1216
+
+**What was read.** The published PDF, its whole text; the formulas and quotes below also on the page images. This is [8] of section 9 and [16] of section 11.
+
+**Result.** It states none of our four limits and no CFL number for positive depth. Its (73) is the rule (49) of section 11, three years earlier. Its other
+rule (70)–(71) is presented as if it kept depth positive; for Roe's scheme on wet data that is false (our calculation below), which agrees with statement 1.
+
+| Our statement | In the paper |
+|---|---|
+| 1. one step from wet data, exact limit 0.885433 | not stated; (73) gives the constant after the minimisation of section 11 |
+| 2. no CFL limit protects every whole run | not stated; "always monotone" (p. 1091, conserved variables, no proof) is about its own scheme |
+| 3. two Harten-Hyman fixes, whole-run limits 2/3 and about 0.88856 | not stated; its fix is the one of section 7, no CFL number |
+| 4. HLL with Einfeldt speeds, positive up to 1 | not treated |
+
+**The time-step passages** (2D, triangles; a factor 2 on rectangles). h_i^{n+1} = h_i^n + ΔtΣ_k Ψ^h_{i,k} (24), p. 1066, bed slope included, friction and diffusion left out.
+- *Scalar equation, not depth:* −1 ≤ ν ≤ 0 (51), Δt_k = min{A_i, A_j}/(|λn| l)_k (55), p. 1070; times γ = min{u_i, u_j, δu}/δu (61)–(62), p. 1071.
+- *Systems:* Δt_max = min_k min_m min{A_i, A_j}/(|λ̃^m| l)_k (57), p. 1071. It "may not be sufficient" for finite jumps or zero values. Times γ: (68), p. 1072.
+- *Shallow water, wet or dry:* (70), p. 1073, is (68) with the source terms in the speeds, and γ = min{h_i, h_j, |δh|}/|δh|, or the same for hφ if smaller (71), "as their
+  positivity property must be guaranteed in all cases". For γ = 0 (wetting front) λ* ≤ 0 (72). (70) is called "sufficient to control numerical stability" but too costly.
+- *Depth, wet cell:* Δt_{h,i} = −h_i^n/Σ_k Ψ^h_{i,k}, over Ψ^h_{i,k} ≤ 0 (73), p. 1073. (74) is the same for *solute mass* hφ, a different claim.
+- p. 1074: r = min{Δt_max, Δt_{h,i}, Δt_{hφ,i}}/Δt_max (75), Δt_max from (57). If r < 1 the draining fluxes are multiplied by r and the rest is charged to the neighbour
+  (76)–(77). The step stays at (57), "the largest possible time step compatible with stability".
+- Step 8, p. 1075: if a new depth or solute mass is negative, halve Δt_max and return to step 6.
+
+**Against the later rules, no source terms.** (73) is (49) of 2009: ≤ 0 or < 0 makes no difference, and (73) has no extra Δt in the denominator, which supports
+reading the one in (49) as a misprint. So the comparisons of section 11 with (76), (77) and (214), and the least CFL number 0.885433, hold for (73) (`roe_murillo2009_check.py`, no entropy
+fix). In 1D (57) is (74) of 2010. (70) is none of the later rules. We found nothing like the case split (83).
+
+**What is claimed for (73).** It is "defined to force nonnegative values of water depth at a new time level" at every cell. We found no argument. That a step up to (73) is enough for
+the whole cell is one line from (24), ours. The redistributed scheme is not guaranteed at the full step: p. 1075 says that it "does not ensure positive values" when drying from
+almost no water, hence step 8. That step 8 "always" ends in a solution is asserted there.
+
+**Our calculation on (70)–(71)** (`roe_murillo2006_check.py`, exact; g = 1, flat bed, four equal equilateral triangles, velocities along x). The middle cell has depth 1, velocity 21/5;
+upstream (71/97)², 3/4; the two downstream cells 1, 21/10. Every pair is wet, no cell speed changes sign (so the paper's fix does not act), γ = 1 at each edge, and (70) allows
+Δt·l/A ≈ 0.2764. The middle depth becomes about −0.0497. (73) allows 0.2633.
+
+**Negative Roe middle depth, entropy fix.** We found no mention of a negative middle depth. The fix (25), p. 1066, cited to Harten and Hyman, acts only if λ_i < 0 < λ_j and uses the
+speed λ_i(λ_j − λ̃)/(λ_j − λ_i): the split of section 7, neither of our two variants. It acts at the edge data of section 7, so there (73) in the paper's own scheme has another value.
+
+**Works it cites on time steps or positive depth, not looked at by us** (its numbers): [19] Brufau, García-Navarro, Vázquez-Cendón, Int. J. Numer. Meth. Fluids 45 (2004) 1047–1082 (wetting/drying);
+[20] Vázquez-Cendón, J. Comput. Phys. 148 (1999) 497–526 (stability with source terms); [18], [23] and [31], listed in sections 8, 11 and 9. [31] is its source for (51), (55) and the stability of (57).
