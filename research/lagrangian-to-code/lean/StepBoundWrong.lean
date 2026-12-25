@@ -7,6 +7,9 @@ namespace PhysVerify.LagrangianToCode.StepBound
 
 open PhysVerify PhysVerify.Expr PhysVerify.MidpointRounding
 
+theorem q_E1_N_large : ({ q_E1 with N := 426477237441 } : Cert).checkStep potQ 18 = false := by
+  decide +kernel
+
 theorem q_E1_R_small : ({ q_E1 with R := 19155 / 2 ^ 13 } : Cert).checkIter potQ = false := by
   decide +kernel
 
@@ -19,7 +22,16 @@ theorem q_E1_L_small : ({ q_E1 with L := 2249 / 2 ^ 16 } : Cert).checkStep potQ 
 theorem q_E1_c_small : ({ q_E1 with c := 659 / 16 } : Cert).checkStep potQ 18 = false := by
   decide +kernel
 
-theorem q_E1_N_large : ({ q_E1 with N := 426477237441 } : Cert).checkStep potQ 18 = false := by
+theorem q_E1024_N_large : ({ q_E1024 with N := 775413158983 } : Cert).checkStep potQ 18 = false := by
+  decide +kernel
+
+theorem qbox_E1_N_large : ({ qbox_E1 with N := 399822410101 } : Cert).checkStep potQ 18 = false := by
+  decide +kernel
+
+theorem qbox_E1024_N_large : ({ qbox_E1024 with N := 729209784225 } : Cert).checkStep potQ 18 = false := by
+  decide +kernel
+
+theorem s_E1_N_large : ({ s_E1 with N := 229400959015 } : Cert).checkStep potS 18 = false := by
   decide +kernel
 
 theorem s_E1_R_small : ({ s_E1 with R := 42173 / 2 ^ 14 } : Cert).checkIter potS = false := by
@@ -34,8 +46,23 @@ theorem s_E1_L_small : ({ s_E1 with L := 1685 / 2 ^ 14 } : Cert).checkStep potS 
 theorem s_E1_c_small : ({ s_E1 with c := 613 / 8 } : Cert).checkStep potS 18 = false := by
   decide +kernel
 
-theorem s_E1_N_large : ({ s_E1 with N := 229400959015 } : Cert).checkStep potS 18 = false := by
+theorem s_E1024_N_large : ({ s_E1024 with N := 815869497713 } : Cert).checkStep potS 18 = false := by
   decide +kernel
+
+/-! A start with H just above 2 E, p = 2 + 2^-51 in place of 2: the hypothesis of the N-step theorem is false. -/
+
+theorem q_E1_start_limit : Quartic.quarticH (startAt 2 3) (startAt 2 4) (startAt 2 0) (startAt 2 1) = 2 * (1) := by
+  norm_num [startAt, Quartic.quarticH]
+
+theorem q_E1_start_high : ¬ Quartic.quarticH (startAt (2 + 1 / 2 ^ 51) 3) (startAt (2 + 1 / 2 ^ 51) 4)
+    (startAt (2 + 1 / 2 ^ 51) 0) (startAt (2 + 1 / 2 ^ 51) 1) ≤ 2 * (1) := by
+  norm_num [startAt, Quartic.quarticH]
+
+theorem s_E1_start_limit : sexticH (startAt 2 0) (startAt 2 1) = 2 * (1) := by
+  norm_num [startAt, sexticH]
+
+theorem s_E1_start_high : ¬ sexticH (startAt (2 + 1 / 2 ^ 51) 0) (startAt (2 + 1 / 2 ^ 51) 1) ≤ 2 * (1) := by
+  norm_num [startAt, sexticH]
 
 /-- One iteration instead of 18, with the same final bound. -/
 theorem q_E1_one : q_E1.checkStep potQ 1 = false := by decide +kernel

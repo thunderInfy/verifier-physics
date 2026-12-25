@@ -1,4 +1,4 @@
-"""The calculated rounding bound of one step: compile the Lean files, print the axioms, and record the run.
+"""The calculated rounding bound of one step and of N steps: compile the Lean files, print the axioms, and record the run.
 
     uv run python research/lagrangian-to-code/lean/check_step_bound.py [--write]
 
@@ -46,8 +46,9 @@ HEADERS = {
     "StepBoundEval": "import PhysVerify.MidpointRounding\n",
     "StepBoundIterate": "import StepBoundEval\n",
     "StepBoundFamily": "import StepBoundIterate\n",
-    "StepBoundQ": "import StepBoundFamily\nimport QuarticStep\n",
-    "StepBoundS": "import StepBoundFamily\n",
+    "StepBoundRun": "import StepBoundFamily\n",
+    "StepBoundQ": "import StepBoundRun\nimport QuarticStep\n",
+    "StepBoundS": "import StepBoundRun\n",
     "StepBoundWrong": "import StepBoundQ\nimport StepBoundS\n",
 }
 SPACE = "PhysVerify.LagrangianToCode.StepBound"
@@ -127,7 +128,8 @@ def main() -> int:
                 return refuse(module, run["output"])
             runs[module] = {k: run[k] for k in ("exit", "wall_s", "peak_kb")}
         names = [t for ts in theorems().values() for t in ts]
-        asks = "".join(f"#check @{n}_step\n" for n in gen.CASES) + "".join(f"#print axioms {t}\n" for t in names)
+        asks = "".join(f"#check @{n}_{t}\n" for n in gen.CASES for t in ("step", "run", "exists"))
+        asks += "".join(f"#print axioms {t}\n" for t in names)
         shown = lean(folder, "Shown", f"import StepBoundWrong\nopen {SPACE}\n{asks}", env)
     found = re.findall(rf"'{re.escape(SPACE)}\.([^']+(?:'(?! ))?)' (?:depends on axioms: \[(.*?)\]|does not depend)",
                        shown["output"], re.S)

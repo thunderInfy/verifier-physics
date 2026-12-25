@@ -24,6 +24,12 @@ theorem progQ (J : ℕ) : prog potQ.D J = Quartic.quarticProg J := rfl
 lemma potQ_H (env : ℕ → ℝ) : potQ.H env = Quartic.quarticH (env 3) (env 4) (env 0) (env 1) := by
   rw [Pot.H, potQ_a₁, potQ_a₂, potQ_a₃]; unfold famH famV Quartic.quarticH; ring
 
+/-- Runs of the pinned program exist, from every start. -/
+theorem potQ_run_exists (J : ℕ) (env : ℕ → ℝ) : ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check),
+    z 0 = env ∧ ∀ n, RExec (Quartic.quarticProg J) (z n) (z (n + 1)) (tr n) :=
+  run_exists (D := potQ.D) (by
+    repeat' first | exact trivial | exact roundable_lit (by decide +kernel) | refine ⟨?_, ?_⟩) J env
+
 /-! #### q_E1 -/
 
 def q_E1 : Cert :=
@@ -62,19 +68,54 @@ theorem q_E1_step {env env' : ℕ → ℝ} {t : List Check} (hh : env 2 = 1 / 8)
     (r : RExec (Quartic.quarticProg 18) env env' t) :
     |Quartic.quarticH (env 3) (env 4) (env' 0) (env' 1) - Quartic.quarticH (env 3) (env 4) (env 0) (env 1)|
       ≤ 165 / 4 * u * (1) ∧ AllOk t := by
-  rw [← progQ] at r
+  simp only [← progQ] at r
   have k := step_sound q_E1_checkIter q_E1_checkStep (q_E1_box hh hl hw)
     (by rw [potQ_H, (show (q_E1.E : ℝ) = (1) by norm_num [q_E1])]; exact hH) r
   rw [potQ_H, potQ_H, k.2.2.2.1, k.2.2.2.2, (show (q_E1.E : ℝ) = (1) by norm_num [q_E1]),
     (show (q_E1.c : ℝ) = 165 / 4 by norm_num [q_E1])] at k
   exact ⟨k.1, k.2.1⟩
 
-/-- The margin for 426477237440 steps. This is not a theorem about 426477237440 steps. -/
+/-- The margin: 426477237440 changes of c u E stay below the gap between 2 E and 2 E (1 + 2^-10). -/
 theorem q_E1_margin : (426477237440 : ℝ) * (165 / 4 * u * (1)) ≤ 2 * (1) * (1 / 2 ^ 10) := by
   have k := steps_margin q_E1_checkStep
   rw [(show (q_E1.E : ℝ) = (1) by norm_num [q_E1]), (show (q_E1.c : ℝ) = 165 / 4 by norm_num [q_E1]),
     show (q_E1.N : ℝ) = 426477237440 by norm_num [q_E1]] at k
   exact k
+
+/-- **N rounded steps** from a start with H <= 2 E, E = 1, for N <= 426477237440 (more than 2^38): after n <= N steps
+the energy has changed by at most n times 165 / 4 u E, and every check of the N steps holds. -/
+theorem q_E1_run {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 426477237440)
+    (hh : z 0 2 = 1 / 8) (hl : z 0 3 = 1) (hw : z 0 4 = 1) (hH : Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1))
+    (r : ∀ n < N, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n)) :
+    (∀ n ≤ N, |Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) - Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1)|
+        ≤ n * (165 / 4 * u * (1)) ∧
+      Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) ≤ 2 * (1) * (1 + 1 / 2 ^ 10) ∧
+      z n 2 = z 0 2 ∧ z n 3 = z 0 3 ∧ z n 4 = z 0 4) ∧
+    ∀ n < N, AllOk (tr n) := by
+  simp only [← progQ] at r
+  have k := run_sound q_E1_checkIter q_E1_checkStep hN (q_E1_box hh hl hw)
+    (by rw [potQ_H, (show (q_E1.E : ℝ) = (1) by norm_num [q_E1])]; exact hH) r
+  simp only [potQ_H, (show (q_E1.E : ℝ) = (1) by norm_num [q_E1]), (show (q_E1.c : ℝ) = 165 / 4 by norm_num [q_E1])] at k
+  exact ⟨fun n hn => ⟨(k.1 n hn).1, (k.1 n hn).2.1, (k.1 n hn).2.2.2⟩, k.2⟩
+
+/-- The same, relative to 2 E: the change after n <= N steps is at most 2^-10 of it. -/
+theorem q_E1_relative {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 426477237440)
+    (hh : z 0 2 = 1 / 8) (hl : z 0 3 = 1) (hw : z 0 4 = 1) (hH : Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1))
+    (r : ∀ n < N, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n)) :
+    ∀ n ≤ N, |Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) - Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1)| ≤ 1 / 2 ^ 10 * (2 * (1)) := by
+  simp only [← progQ] at r
+  have k := run_relative q_E1_checkIter q_E1_checkStep hN (q_E1_box hh hl hw)
+    (by rw [potQ_H, (show (q_E1.E : ℝ) = (1) by norm_num [q_E1])]; exact hH) r
+  simp only [potQ_H, (show (q_E1.E : ℝ) = (1) by norm_num [q_E1])] at k
+  exact k
+
+/-- **The hypotheses of `q_E1_run` can be met**, for any N: a run from q = 0, p = 3 / 2, h = 1/8. -/
+theorem q_E1_exists : ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = startAt (3 / 2) ∧
+    (z 0 2 = 1 / 8) ∧ (z 0 3 = 1) ∧ (z 0 4 = 1) ∧
+    0 < Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ∧ Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1) ∧
+    ∀ n, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n) := by
+  obtain ⟨z, tr, h, r⟩ := potQ_run_exists 18 (startAt (3 / 2))
+  refine ⟨z, tr, h, ?_, ?_, ?_, ?_, ?_, r⟩ <;> rw [h] <;> norm_num [startAt, Quartic.quarticH]
 
 /-! #### q_E1024 -/
 
@@ -114,19 +155,54 @@ theorem q_E1024_step {env env' : ℕ → ℝ} {t : List Check} (hh : env 2 = 1 /
     (r : RExec (Quartic.quarticProg 18) env env' t) :
     |Quartic.quarticH (env 3) (env 4) (env' 0) (env' 1) - Quartic.quarticH (env 3) (env 4) (env 0) (env 1)|
       ≤ 363 / 16 * u * (1 / 1024) ∧ AllOk t := by
-  rw [← progQ] at r
+  simp only [← progQ] at r
   have k := step_sound q_E1024_checkIter q_E1024_checkStep (q_E1024_box hh hl hw)
     (by rw [potQ_H, (show (q_E1024.E : ℝ) = (1 / 1024) by norm_num [q_E1024])]; exact hH) r
   rw [potQ_H, potQ_H, k.2.2.2.1, k.2.2.2.2, (show (q_E1024.E : ℝ) = (1 / 1024) by norm_num [q_E1024]),
     (show (q_E1024.c : ℝ) = 363 / 16 by norm_num [q_E1024])] at k
   exact ⟨k.1, k.2.1⟩
 
-/-- The margin for 775413158982 steps. This is not a theorem about 775413158982 steps. -/
+/-- The margin: 775413158982 changes of c u E stay below the gap between 2 E and 2 E (1 + 2^-10). -/
 theorem q_E1024_margin : (775413158982 : ℝ) * (363 / 16 * u * (1 / 1024)) ≤ 2 * (1 / 1024) * (1 / 2 ^ 10) := by
   have k := steps_margin q_E1024_checkStep
   rw [(show (q_E1024.E : ℝ) = (1 / 1024) by norm_num [q_E1024]), (show (q_E1024.c : ℝ) = 363 / 16 by norm_num [q_E1024]),
     show (q_E1024.N : ℝ) = 775413158982 by norm_num [q_E1024]] at k
   exact k
+
+/-- **N rounded steps** from a start with H <= 2 E, E = 1 / 1024, for N <= 775413158982 (more than 2^39): after n <= N steps
+the energy has changed by at most n times 363 / 16 u E, and every check of the N steps holds. -/
+theorem q_E1024_run {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 775413158982)
+    (hh : z 0 2 = 1 / 8) (hl : z 0 3 = 1) (hw : z 0 4 = 1) (hH : Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1 / 1024))
+    (r : ∀ n < N, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n)) :
+    (∀ n ≤ N, |Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) - Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1)|
+        ≤ n * (363 / 16 * u * (1 / 1024)) ∧
+      Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) ≤ 2 * (1 / 1024) * (1 + 1 / 2 ^ 10) ∧
+      z n 2 = z 0 2 ∧ z n 3 = z 0 3 ∧ z n 4 = z 0 4) ∧
+    ∀ n < N, AllOk (tr n) := by
+  simp only [← progQ] at r
+  have k := run_sound q_E1024_checkIter q_E1024_checkStep hN (q_E1024_box hh hl hw)
+    (by rw [potQ_H, (show (q_E1024.E : ℝ) = (1 / 1024) by norm_num [q_E1024])]; exact hH) r
+  simp only [potQ_H, (show (q_E1024.E : ℝ) = (1 / 1024) by norm_num [q_E1024]), (show (q_E1024.c : ℝ) = 363 / 16 by norm_num [q_E1024])] at k
+  exact ⟨fun n hn => ⟨(k.1 n hn).1, (k.1 n hn).2.1, (k.1 n hn).2.2.2⟩, k.2⟩
+
+/-- The same, relative to 2 E: the change after n <= N steps is at most 2^-10 of it. -/
+theorem q_E1024_relative {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 775413158982)
+    (hh : z 0 2 = 1 / 8) (hl : z 0 3 = 1) (hw : z 0 4 = 1) (hH : Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1 / 1024))
+    (r : ∀ n < N, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n)) :
+    ∀ n ≤ N, |Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) - Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1)| ≤ 1 / 2 ^ 10 * (2 * (1 / 1024)) := by
+  simp only [← progQ] at r
+  have k := run_relative q_E1024_checkIter q_E1024_checkStep hN (q_E1024_box hh hl hw)
+    (by rw [potQ_H, (show (q_E1024.E : ℝ) = (1 / 1024) by norm_num [q_E1024])]; exact hH) r
+  simp only [potQ_H, (show (q_E1024.E : ℝ) = (1 / 1024) by norm_num [q_E1024])] at k
+  exact k
+
+/-- **The hypotheses of `q_E1024_run` can be met**, for any N: a run from q = 0, p = 3 / 64, h = 1/8. -/
+theorem q_E1024_exists : ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = startAt (3 / 64) ∧
+    (z 0 2 = 1 / 8) ∧ (z 0 3 = 1) ∧ (z 0 4 = 1) ∧
+    0 < Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ∧ Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1 / 1024) ∧
+    ∀ n, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n) := by
+  obtain ⟨z, tr, h, r⟩ := potQ_run_exists 18 (startAt (3 / 64))
+  refine ⟨z, tr, h, ?_, ?_, ?_, ?_, ?_, r⟩ <;> rw [h] <;> norm_num [startAt, Quartic.quarticH]
 
 /-! #### qbox_E1 -/
 
@@ -166,19 +242,54 @@ theorem qbox_E1_step {env env' : ℕ → ℝ} {t : List Check} (hh : env 2 = 1 /
     (r : RExec (Quartic.quarticProg 18) env env' t) :
     |Quartic.quarticH (env 3) (env 4) (env' 0) (env' 1) - Quartic.quarticH (env 3) (env 4) (env 0) (env 1)|
       ≤ 44 * u * (1) ∧ AllOk t := by
-  rw [← progQ] at r
+  simp only [← progQ] at r
   have k := step_sound qbox_E1_checkIter qbox_E1_checkStep (qbox_E1_box hh hl hw)
     (by rw [potQ_H, (show (qbox_E1.E : ℝ) = (1) by norm_num [qbox_E1])]; exact hH) r
   rw [potQ_H, potQ_H, k.2.2.2.1, k.2.2.2.2, (show (qbox_E1.E : ℝ) = (1) by norm_num [qbox_E1]),
     (show (qbox_E1.c : ℝ) = 44 by norm_num [qbox_E1])] at k
   exact ⟨k.1, k.2.1⟩
 
-/-- The margin for 399822410100 steps. This is not a theorem about 399822410100 steps. -/
+/-- The margin: 399822410100 changes of c u E stay below the gap between 2 E and 2 E (1 + 2^-10). -/
 theorem qbox_E1_margin : (399822410100 : ℝ) * (44 * u * (1)) ≤ 2 * (1) * (1 / 2 ^ 10) := by
   have k := steps_margin qbox_E1_checkStep
   rw [(show (qbox_E1.E : ℝ) = (1) by norm_num [qbox_E1]), (show (qbox_E1.c : ℝ) = 44 by norm_num [qbox_E1]),
     show (qbox_E1.N : ℝ) = 399822410100 by norm_num [qbox_E1]] at k
   exact k
+
+/-- **N rounded steps** from a start with H <= 2 E, E = 1, for N <= 399822410100 (more than 2^38): after n <= N steps
+the energy has changed by at most n times 44 u E, and every check of the N steps holds. -/
+theorem qbox_E1_run {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 399822410100)
+    (hh : z 0 2 = 1 / 8) (hl : 1 ≤ z 0 3 ∧ z 0 3 ≤ 17 / 16) (hw : 1 ≤ z 0 4 ∧ z 0 4 ≤ 17 / 16) (hH : Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1))
+    (r : ∀ n < N, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n)) :
+    (∀ n ≤ N, |Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) - Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1)|
+        ≤ n * (44 * u * (1)) ∧
+      Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) ≤ 2 * (1) * (1 + 1 / 2 ^ 10) ∧
+      z n 2 = z 0 2 ∧ z n 3 = z 0 3 ∧ z n 4 = z 0 4) ∧
+    ∀ n < N, AllOk (tr n) := by
+  simp only [← progQ] at r
+  have k := run_sound qbox_E1_checkIter qbox_E1_checkStep hN (qbox_E1_box hh hl hw)
+    (by rw [potQ_H, (show (qbox_E1.E : ℝ) = (1) by norm_num [qbox_E1])]; exact hH) r
+  simp only [potQ_H, (show (qbox_E1.E : ℝ) = (1) by norm_num [qbox_E1]), (show (qbox_E1.c : ℝ) = 44 by norm_num [qbox_E1])] at k
+  exact ⟨fun n hn => ⟨(k.1 n hn).1, (k.1 n hn).2.1, (k.1 n hn).2.2.2⟩, k.2⟩
+
+/-- The same, relative to 2 E: the change after n <= N steps is at most 2^-10 of it. -/
+theorem qbox_E1_relative {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 399822410100)
+    (hh : z 0 2 = 1 / 8) (hl : 1 ≤ z 0 3 ∧ z 0 3 ≤ 17 / 16) (hw : 1 ≤ z 0 4 ∧ z 0 4 ≤ 17 / 16) (hH : Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1))
+    (r : ∀ n < N, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n)) :
+    ∀ n ≤ N, |Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) - Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1)| ≤ 1 / 2 ^ 10 * (2 * (1)) := by
+  simp only [← progQ] at r
+  have k := run_relative qbox_E1_checkIter qbox_E1_checkStep hN (qbox_E1_box hh hl hw)
+    (by rw [potQ_H, (show (qbox_E1.E : ℝ) = (1) by norm_num [qbox_E1])]; exact hH) r
+  simp only [potQ_H, (show (qbox_E1.E : ℝ) = (1) by norm_num [qbox_E1])] at k
+  exact k
+
+/-- **The hypotheses of `qbox_E1_run` can be met**, for any N: a run from q = 0, p = 3 / 2, h = 1/8. -/
+theorem qbox_E1_exists : ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = startAt (3 / 2) ∧
+    (z 0 2 = 1 / 8) ∧ (1 ≤ z 0 3 ∧ z 0 3 ≤ 17 / 16) ∧ (1 ≤ z 0 4 ∧ z 0 4 ≤ 17 / 16) ∧
+    0 < Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ∧ Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1) ∧
+    ∀ n, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n) := by
+  obtain ⟨z, tr, h, r⟩ := potQ_run_exists 18 (startAt (3 / 2))
+  refine ⟨z, tr, h, ?_, ?_, ?_, ?_, ?_, r⟩ <;> rw [h] <;> norm_num [startAt, Quartic.quarticH]
 
 /-! #### qbox_E1024 -/
 
@@ -218,18 +329,53 @@ theorem qbox_E1024_step {env env' : ℕ → ℝ} {t : List Check} (hh : env 2 = 
     (r : RExec (Quartic.quarticProg 18) env env' t) :
     |Quartic.quarticH (env 3) (env 4) (env' 0) (env' 1) - Quartic.quarticH (env 3) (env 4) (env 0) (env 1)|
       ≤ 193 / 8 * u * (1 / 1024) ∧ AllOk t := by
-  rw [← progQ] at r
+  simp only [← progQ] at r
   have k := step_sound qbox_E1024_checkIter qbox_E1024_checkStep (qbox_E1024_box hh hl hw)
     (by rw [potQ_H, (show (qbox_E1024.E : ℝ) = (1 / 1024) by norm_num [qbox_E1024])]; exact hH) r
   rw [potQ_H, potQ_H, k.2.2.2.1, k.2.2.2.2, (show (qbox_E1024.E : ℝ) = (1 / 1024) by norm_num [qbox_E1024]),
     (show (qbox_E1024.c : ℝ) = 193 / 8 by norm_num [qbox_E1024])] at k
   exact ⟨k.1, k.2.1⟩
 
-/-- The margin for 729209784224 steps. This is not a theorem about 729209784224 steps. -/
+/-- The margin: 729209784224 changes of c u E stay below the gap between 2 E and 2 E (1 + 2^-10). -/
 theorem qbox_E1024_margin : (729209784224 : ℝ) * (193 / 8 * u * (1 / 1024)) ≤ 2 * (1 / 1024) * (1 / 2 ^ 10) := by
   have k := steps_margin qbox_E1024_checkStep
   rw [(show (qbox_E1024.E : ℝ) = (1 / 1024) by norm_num [qbox_E1024]), (show (qbox_E1024.c : ℝ) = 193 / 8 by norm_num [qbox_E1024]),
     show (qbox_E1024.N : ℝ) = 729209784224 by norm_num [qbox_E1024]] at k
   exact k
+
+/-- **N rounded steps** from a start with H <= 2 E, E = 1 / 1024, for N <= 729209784224 (more than 2^39): after n <= N steps
+the energy has changed by at most n times 193 / 8 u E, and every check of the N steps holds. -/
+theorem qbox_E1024_run {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 729209784224)
+    (hh : z 0 2 = 1 / 8) (hl : 1 ≤ z 0 3 ∧ z 0 3 ≤ 17 / 16) (hw : 1 ≤ z 0 4 ∧ z 0 4 ≤ 17 / 16) (hH : Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1 / 1024))
+    (r : ∀ n < N, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n)) :
+    (∀ n ≤ N, |Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) - Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1)|
+        ≤ n * (193 / 8 * u * (1 / 1024)) ∧
+      Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) ≤ 2 * (1 / 1024) * (1 + 1 / 2 ^ 10) ∧
+      z n 2 = z 0 2 ∧ z n 3 = z 0 3 ∧ z n 4 = z 0 4) ∧
+    ∀ n < N, AllOk (tr n) := by
+  simp only [← progQ] at r
+  have k := run_sound qbox_E1024_checkIter qbox_E1024_checkStep hN (qbox_E1024_box hh hl hw)
+    (by rw [potQ_H, (show (qbox_E1024.E : ℝ) = (1 / 1024) by norm_num [qbox_E1024])]; exact hH) r
+  simp only [potQ_H, (show (qbox_E1024.E : ℝ) = (1 / 1024) by norm_num [qbox_E1024]), (show (qbox_E1024.c : ℝ) = 193 / 8 by norm_num [qbox_E1024])] at k
+  exact ⟨fun n hn => ⟨(k.1 n hn).1, (k.1 n hn).2.1, (k.1 n hn).2.2.2⟩, k.2⟩
+
+/-- The same, relative to 2 E: the change after n <= N steps is at most 2^-10 of it. -/
+theorem qbox_E1024_relative {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 729209784224)
+    (hh : z 0 2 = 1 / 8) (hl : 1 ≤ z 0 3 ∧ z 0 3 ≤ 17 / 16) (hw : 1 ≤ z 0 4 ∧ z 0 4 ≤ 17 / 16) (hH : Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1 / 1024))
+    (r : ∀ n < N, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n)) :
+    ∀ n ≤ N, |Quartic.quarticH (z n 3) (z n 4) (z n 0) (z n 1) - Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1)| ≤ 1 / 2 ^ 10 * (2 * (1 / 1024)) := by
+  simp only [← progQ] at r
+  have k := run_relative qbox_E1024_checkIter qbox_E1024_checkStep hN (qbox_E1024_box hh hl hw)
+    (by rw [potQ_H, (show (qbox_E1024.E : ℝ) = (1 / 1024) by norm_num [qbox_E1024])]; exact hH) r
+  simp only [potQ_H, (show (qbox_E1024.E : ℝ) = (1 / 1024) by norm_num [qbox_E1024])] at k
+  exact k
+
+/-- **The hypotheses of `qbox_E1024_run` can be met**, for any N: a run from q = 0, p = 3 / 64, h = 1/8. -/
+theorem qbox_E1024_exists : ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = startAt (3 / 64) ∧
+    (z 0 2 = 1 / 8) ∧ (1 ≤ z 0 3 ∧ z 0 3 ≤ 17 / 16) ∧ (1 ≤ z 0 4 ∧ z 0 4 ≤ 17 / 16) ∧
+    0 < Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ∧ Quartic.quarticH (z 0 3) (z 0 4) (z 0 0) (z 0 1) ≤ 2 * (1 / 1024) ∧
+    ∀ n, RExec (Quartic.quarticProg 18) (z n) (z (n + 1)) (tr n) := by
+  obtain ⟨z, tr, h, r⟩ := potQ_run_exists 18 (startAt (3 / 64))
+  refine ⟨z, tr, h, ?_, ?_, ?_, ?_, ?_, r⟩ <;> rw [h] <;> norm_num [startAt, Quartic.quarticH]
 
 end PhysVerify.LagrangianToCode.StepBound

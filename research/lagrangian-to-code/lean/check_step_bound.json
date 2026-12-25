@@ -7,16 +7,17 @@
   "lean/PhysVerify/MidpointRounding.lean": "913d78aee29d540de249cc117a9637c615376cba580b3a0f704d985c50a5ba75",
   "lean/PhysVerify/Rounded.lean": "a1c68fd2c80af87f51b4c07465745a76d88ef9837b24c8fc3ec82fd52617af3d",
   "lean/PhysVerify/Update.lean": "d51eadf2367bec251308e93c5d4b1e85095d359e343e555c079acff4c15bcdf4",
-  "research/lagrangian-to-code/lean/StepBoundGen.py": "b24c28281a53524aa44bf24821cc18228fc26b1e26edb36f9320a4fa3f360799",
+  "research/lagrangian-to-code/lean/StepBoundGen.py": "5f9790f22729c9d39ef89a4a582c04c17004b2b2e63db642cdad74df87761449",
   "research/lagrangian-to-code/lean/QuarticStep.lean": "b29645d3e706b676694841de51e013713dfe7887a7c5ef1f37a0d9e5ca6cd8d3",
   "research/lagrangian-to-code/lean/StepBoundEval.lean": "358b0921794dbdeab11d418de32439f6d50580e681c5663f235d0dd95b7ca00d",
   "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8",
-  "research/lagrangian-to-code/lean/StepBoundFamily.lean": "9d26aef17bbe0ae536aaaff0f8e838a7b90eb1472d5895e4317c5fc92cb53a50",
-  "research/lagrangian-to-code/lean/StepBoundQ.lean": "b43d6435324be4d9a5acbdbb6edea6a507d7f451f7f147e57febaa6fa5a96456",
-  "research/lagrangian-to-code/lean/StepBoundS.lean": "f8e0901b44b9030fbcf5e41b0ed4f43fa8f43194299f5ba193d944934b66c18e",
-  "research/lagrangian-to-code/lean/StepBoundWrong.lean": "8bacfe4423bf431823bd94aff353e7d4ead56e88654f6e51ab4d1f599f55abc7"
+  "research/lagrangian-to-code/lean/StepBoundFamily.lean": "6282bfb117838dcbbdd49a8758989498f99937336ad9811deb9798b0b4c0bf01",
+  "research/lagrangian-to-code/lean/StepBoundRun.lean": "2e0a7f6f9298f1a87b62388e43c7bdf3f96098696892f56cc8a9be2f23430a93",
+  "research/lagrangian-to-code/lean/StepBoundQ.lean": "2776143d5834abf8d3423126d264850f82b50ff4c27c15a14868bac4a1a4218d",
+  "research/lagrangian-to-code/lean/StepBoundS.lean": "d95c54d6cd96518fc70f726960abf12f6a6882188d9c00373b9d9f3e784390d1",
+  "research/lagrangian-to-code/lean/StepBoundWrong.lean": "89f7863f17c1afeb922e71c3e3ce65bf7d801eefca5cb3aefbe6bd807ab4de1e"
  },
- "check_py_sha256": "35a74f2c9c42f6b8d5a71838d9fd3cdca537c4087cfdf4ec86e9ab1277f42a47",
+ "check_py_sha256": "bbad5515c957b737d7bb4b66d74726b6ff1633e84b24ff7fd62492f7b29aec87",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN",
@@ -25,49 +26,55 @@
   "StepBoundEval": "import PhysVerify.MidpointRounding\n",
   "StepBoundIterate": "import StepBoundEval\n",
   "StepBoundFamily": "import StepBoundIterate\n",
-  "StepBoundQ": "import StepBoundFamily\nimport QuarticStep\n",
-  "StepBoundS": "import StepBoundFamily\n",
+  "StepBoundRun": "import StepBoundFamily\n",
+  "StepBoundQ": "import StepBoundRun\nimport QuarticStep\n",
+  "StepBoundS": "import StepBoundRun\n",
   "StepBoundWrong": "import StepBoundQ\nimport StepBoundS\n"
  },
  "runs": {
   "QuarticStep": {
    "exit": 0,
-   "wall_s": 134.06,
-   "peak_kb": 3869856
+   "wall_s": 55.73,
+   "peak_kb": 3882024
   },
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 16.11,
-   "peak_kb": 3010756
+   "wall_s": 55.51,
+   "peak_kb": 3005652
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 12.97,
-   "peak_kb": 2989136
+   "wall_s": 40.2,
+   "peak_kb": 2987560
   },
   "StepBoundFamily": {
    "exit": 0,
-   "wall_s": 23.47,
-   "peak_kb": 3016240
+   "wall_s": 46.84,
+   "peak_kb": 3014884
+  },
+  "StepBoundRun": {
+   "exit": 0,
+   "wall_s": 7.98,
+   "peak_kb": 2977524
   },
   "StepBoundQ": {
    "exit": 0,
-   "wall_s": 12.09,
-   "peak_kb": 3858188
+   "wall_s": 22.89,
+   "peak_kb": 3897264
   },
   "StepBoundS": {
    "exit": 0,
-   "wall_s": 6.45,
-   "peak_kb": 2990792
+   "wall_s": 9.04,
+   "peak_kb": 3024644
   },
   "StepBoundWrong": {
    "exit": 0,
-   "wall_s": 6.65,
-   "peak_kb": 3832336
+   "wall_s": 7.44,
+   "peak_kb": 3881156
   }
  },
- "wall_s": 211.8,
- "peak_kb": 3869856,
+ "wall_s": 245.6,
+ "peak_kb": 3897264,
  "axioms": {
   "sixth_not_mem_F64": [
    "Classical.choice",
@@ -164,7 +171,32 @@
    "Quot.sound",
    "propext"
   ],
+  "energy_nonneg": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "run_sound": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "run_relative": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "run_exists": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "progQ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "potQ_run_exists": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -194,6 +226,21 @@
    "Quot.sound",
    "propext"
   ],
+  "q_E1_run": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "q_E1_relative": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "q_E1_exists": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "q_E1024_checkIter": [
    "Classical.choice",
    "Quot.sound",
@@ -215,6 +262,21 @@
    "propext"
   ],
   "q_E1024_margin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "q_E1024_run": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "q_E1024_relative": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "q_E1024_exists": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -244,6 +306,21 @@
    "Quot.sound",
    "propext"
   ],
+  "qbox_E1_run": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "qbox_E1_relative": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "qbox_E1_exists": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "qbox_E1024_checkIter": [
    "Classical.choice",
    "Quot.sound",
@@ -265,6 +342,26 @@
    "propext"
   ],
   "qbox_E1024_margin": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "qbox_E1024_run": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "qbox_E1024_relative": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "qbox_E1024_exists": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "potS_run_exists": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -294,6 +391,21 @@
    "Quot.sound",
    "propext"
   ],
+  "s_E1_run": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "s_E1_relative": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "s_E1_exists": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "s_E1024_checkIter": [
    "Classical.choice",
    "Quot.sound",
@@ -319,6 +431,26 @@
    "Quot.sound",
    "propext"
   ],
+  "s_E1024_run": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "s_E1024_relative": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "s_E1024_exists": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "q_E1_N_large": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "q_E1_R_small": [
    "Classical.choice",
    "Quot.sound",
@@ -339,7 +471,22 @@
    "Quot.sound",
    "propext"
   ],
-  "q_E1_N_large": [
+  "q_E1024_N_large": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "qbox_E1_N_large": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "qbox_E1024_N_large": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "s_E1_N_large": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -364,7 +511,27 @@
    "Quot.sound",
    "propext"
   ],
-  "s_E1_N_large": [
+  "s_E1024_N_large": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "q_E1_start_limit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "q_E1_start_high": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "s_E1_start_limit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "s_E1_start_high": [
    "Classical.choice",
    "Quot.sound",
    "propext"

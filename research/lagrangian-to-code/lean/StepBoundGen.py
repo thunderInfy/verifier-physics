@@ -1,4 +1,4 @@
-"""Propose the certificates for one rounded step, and write StepBoundQ.lean, StepBoundS.lean and StepBoundWrong.lean.
+"""Propose the certificates of the rounding bound, and write StepBoundQ.lean, StepBoundS.lean and StepBoundWrong.lean.
 
     uv run python research/lagrangian-to-code/lean/StepBoundGen.py [--write]
 
@@ -250,8 +250,8 @@ def lean_pot(name: str, program: tuple) -> str:
 NAMES = {"h": ("hh", "env 2"), "lam": ("hl", "env 3"), "w": ("hw", "env 4")}
 
 
-def lean_case(name: str, cert: dict, pot: str, program: str, energy: str, energy_eq: str, coefs: str,
-              same_program: str = "") -> str:
+def lean_case(name: str, cert: dict, pot: str, program: str, energy: str, energy_eq: str, energy_def: str,
+              coefs: str, same_program: str = "") -> str:
     windows = {k: cert[k] for k in NAMES if cert[k] is not None}
     hyps, steps = [], []
     for k, (hyp, var) in NAMES.items():
@@ -268,8 +268,17 @@ def lean_case(name: str, cert: dict, pot: str, program: str, energy: str, energy
     hyp = " ".join(hyps)
     uses = " ".join(NAMES[k][0] for k in windows)
     e, eta = rat(cert["E"]), rat(cert["eta"] / U)
-    of = lambda env: energy.format(q=f"({env} 0)", p=f"({env} 1)")  # noqa: E731
     cast = lambda k, v: f"(show ({name}.{k} : ℝ) = {v} by norm_num [{name}])"  # noqa: E731
+    of = lambda env: energy.format(q=f"({env} 0)", p=f"({env} 1)")  # noqa: E731
+    at = lambda n: of("env").replace("env", f"z {n}")  # noqa: E731
+    p0 = F(3, 2) * F(isqrt(cert["E"].numerator), isqrt(cert["E"].denominator))
+    start_in = " ∧ ".join(f"({x[1:-1].split(' : ')[1]})" for x in hyps).replace("env", "z 0")
+    log_n = cert["N"].bit_length() - 1
+    run_hyps = f"""{{z : ℕ → ℕ → ℝ}} {{tr : ℕ → List Check}} {{N : ℕ}} (hN : N ≤ {cert['N']})
+    {hyp.replace("env", "z 0")} (hH : {at(0)} ≤ 2 * ({e}))
+    (r : ∀ n < N, RExec {program} (z n) (z (n + 1)) (tr n))"""
+    run_args = f"""{name}_checkIter {name}_checkStep hN ({name}_box {uses})
+    (by rw [{energy_eq}, {cast('E', f'({e})')}]; exact hH) r"""
     return f"""/-! #### {name} -/
 
 {lean_cert(name, cert)}
@@ -306,12 +315,39 @@ theorem {name}_step {{env env' : ℕ → ℝ}} {{t : List Check}} {hyp}
     {cast('c', rat(cert['c']))}] at k
   exact ⟨k.1, k.2.1⟩
 
-/-- The margin for {cert['N']} steps. This is not a theorem about {cert['N']} steps. -/
+/-- The margin: {cert['N']} changes of c u E stay below the gap between 2 E and 2 E (1 + 2^-10). -/
 theorem {name}_margin : ({cert['N']} : ℝ) * ({rat(cert['c'])} * u * ({e})) ≤ 2 * ({e}) * (1 / 2 ^ 10) := by
   have k := steps_margin {name}_checkStep
   rw [{cast('E', f'({e})')}, {cast('c', rat(cert['c']))},
     show ({name}.N : ℝ) = {cert['N']} by norm_num [{name}]] at k
   exact k
+
+/-- **N rounded steps** from a start with H <= 2 E, E = {e}, for N <= {cert['N']} (more than 2^{log_n}): after n <= N steps
+the energy has changed by at most n times {rat(cert['c'])} u E, and every check of the N steps holds. -/
+theorem {name}_run {run_hyps} :
+    (∀ n ≤ N, |{at("n")} - {at(0)}|
+        ≤ n * ({rat(cert['c'])} * u * ({e})) ∧
+      {at("n")} ≤ 2 * ({e}) * (1 + 1 / 2 ^ 10) ∧
+      z n 2 = z 0 2 ∧ z n 3 = z 0 3 ∧ z n 4 = z 0 4) ∧
+    ∀ n < N, AllOk (tr n) := by
+{same_program}  have k := run_sound {run_args}
+  simp only [{energy_eq}, {cast('E', f'({e})')}, {cast('c', rat(cert['c']))}] at k
+  exact ⟨fun n hn => ⟨(k.1 n hn).1, (k.1 n hn).2.1, (k.1 n hn).2.2.2⟩, k.2⟩
+
+/-- The same, relative to 2 E: the change after n <= N steps is at most 2^-10 of it. -/
+theorem {name}_relative {run_hyps} :
+    ∀ n ≤ N, |{at("n")} - {at(0)}| ≤ 1 / 2 ^ 10 * (2 * ({e})) := by
+{same_program}  have k := run_relative {run_args}
+  simp only [{energy_eq}, {cast('E', f'({e})')}] at k
+  exact k
+
+/-- **The hypotheses of `{name}_run` can be met**, for any N: a run from q = 0, p = {rat(p0)}, h = 1/8. -/
+theorem {name}_exists : ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = startAt ({rat(p0)}) ∧
+    {start_in} ∧
+    0 < {at(0)} ∧ {at(0)} ≤ 2 * ({e}) ∧
+    ∀ n, RExec {program} (z n) (z (n + 1)) (tr n) := by
+  obtain ⟨z, tr, h, r⟩ := {pot}_run_exists {J} (startAt ({rat(p0)}))
+  refine ⟨z, tr, h, {'?_, ' * len(windows)}?_, ?_, r⟩ <;> rw [h] <;> norm_num [startAt, {energy_def}]
 """
 
 
@@ -333,6 +369,15 @@ def lean_coefs(pot: str, coefs: tuple) -> str:
                    for a, c in zip(("a₁", "a₂", "a₃"), coefs))
 
 
+RUNS = """/-- Runs of {what} exist, from every start. -/
+theorem {pot}_run_exists (J : ℕ) (env : ℕ → ℝ) : ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check),
+    z 0 = env ∧ ∀ n, RExec ({program}) (z n) (z (n + 1)) (tr n) :=
+  run_exists (D := {pot}.D) (by
+    repeat' first | exact trivial | exact roundable_lit (by decide +kernel) | refine ⟨?_, ?_⟩) J env
+
+"""
+
+
 def lean_q() -> str:
     coefs = ("1 / 2 * (env 4 * env 4)", "1 / 4 * env 3", "0")
     text = HEAD.format(title="Program Q, V = w^2 q^2/2 + lam q^4/4: the certificates, for four windows.")
@@ -345,10 +390,10 @@ theorem progQ (J : ℕ) : prog potQ.D J = Quartic.quarticProg J := rfl
 lemma potQ_H (env : ℕ → ℝ) : potQ.H env = Quartic.quarticH (env 3) (env 4) (env 0) (env 1) := by
   rw [Pot.H, potQ_a₁, potQ_a₂, potQ_a₃]; unfold famH famV Quartic.quarticH; ring
 
-"""
+""" + RUNS.format(pot="potQ", what="the pinned program", program="Quartic.quarticProg J")
     cases = [lean_case(n, propose(*CASES[n]), "potQ", f"(Quartic.quarticProg {J})",
-                       "Quartic.quarticH (env 3) (env 4) {q} {p}", "potQ_H",
-                       "(2⁻¹ * (env 4 * env 4)) (4⁻¹ * env 3) 0", "  rw [← progQ] at r\n") for n in CASES if n.startswith("q")]
+                       "Quartic.quarticH (env 3) (env 4) {q} {p}", "potQ_H", "Quartic.quarticH",
+                       "(2⁻¹ * (env 4 * env 4)) (4⁻¹ * env 3) 0", "  simp only [← progQ] at r\n") for n in CASES if n.startswith("q")]
     return text + "\n".join(cases) + TAIL
 
 
@@ -362,8 +407,9 @@ noncomputable def sexticH (q p : ℝ) : ℝ := p ^ 2 / 2 + q ^ 2 / 2 + q ^ 4 / 4
 lemma potS_H (env : ℕ → ℝ) : potS.H env = sexticH (env 0) (env 1) := by
   rw [Pot.H, potS_a₁, potS_a₂, potS_a₃]; unfold famH famV sexticH; ring
 
-"""
-    cases = [lean_case(n, propose(*CASES[n]), "potS", f"(prog potS.D {J})", "sexticH {q} {p}", "potS_H", "2⁻¹ 4⁻¹ 8⁻¹")
+""" + RUNS.format(pot="potS", what="S", program="prog potS.D J")
+    cases = [lean_case(n, propose(*CASES[n]), "potS", f"(prog potS.D {J})", "sexticH {q} {p}", "potS_H", "sexticH",
+                       "2⁻¹ 4⁻¹ 8⁻¹")
              for n in CASES if n.startswith("s")]
     return text + "\n".join(cases) + TAIL
 
@@ -376,13 +422,15 @@ def step_below(q: F, bits: int = 14) -> F:
 # name: (certificate, field, new value, the check that must fail). Each changes one number by one unit of its last place.
 def wrong_numbers() -> dict:
     out = {}
-    for n in ("q_E1", "s_E1"):
+    for n in CASES:
         cert = propose(*CASES[n])
+        out[f"{n}_N_large"] = (n, "N", cert["N"] + 1, "checkStep")
+        if n not in ("q_E1", "s_E1"):
+            continue
         out |= {f"{n}_R_small": (n, "R", cert["R"] - F(1, 2**14), "checkIter"),
                 f"{n}_eta_small": (n, "eta", step_below(cert["eta"]), "checkIter"),
                 f"{n}_L_small": (n, "L", step_below(cert["L"], 12), "checkStep"),
-                f"{n}_c_small": (n, "c", cert["c"] - F(1, 16), "checkStep"),
-                f"{n}_N_large": (n, "N", cert["N"] + 1, "checkStep")}
+                f"{n}_c_small": (n, "c", cert["c"] - F(1, 16), "checkStep")}
     return out
 
 
@@ -392,7 +440,22 @@ def lean_wrong() -> str:
         pot = "potQ" if n.startswith("q") else "potS"
         text += (f"theorem {name} : ({{ {n} with {field} := {value if field == 'N' else rat(value)} }} : Cert).{check} {pot}"
                  f"{f' {J}' if check == 'checkStep' else ''} = false := by\n  decide +kernel\n\n")
-    text += """/-- One iteration instead of 18, with the same final bound. -/
+    text += """/-! A start with H just above 2 E, p = 2 + 2^-51 in place of 2: the hypothesis of the N-step theorem is false. -/
+
+theorem q_E1_start_limit : Quartic.quarticH (startAt 2 3) (startAt 2 4) (startAt 2 0) (startAt 2 1) = 2 * (1) := by
+  norm_num [startAt, Quartic.quarticH]
+
+theorem q_E1_start_high : ¬ Quartic.quarticH (startAt (2 + 1 / 2 ^ 51) 3) (startAt (2 + 1 / 2 ^ 51) 4)
+    (startAt (2 + 1 / 2 ^ 51) 0) (startAt (2 + 1 / 2 ^ 51) 1) ≤ 2 * (1) := by
+  norm_num [startAt, Quartic.quarticH]
+
+theorem s_E1_start_limit : sexticH (startAt 2 0) (startAt 2 1) = 2 * (1) := by
+  norm_num [startAt, sexticH]
+
+theorem s_E1_start_high : ¬ sexticH (startAt (2 + 1 / 2 ^ 51) 0) (startAt (2 + 1 / 2 ^ 51) 1) ≤ 2 * (1) := by
+  norm_num [startAt, sexticH]
+
+/-- One iteration instead of 18, with the same final bound. -/
 theorem q_E1_one : q_E1.checkStep potQ 1 = false := by decide +kernel
 
 theorem s_E1_one : s_E1.checkStep potS 1 = false := by decide +kernel

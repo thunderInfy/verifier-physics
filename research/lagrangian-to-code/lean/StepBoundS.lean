@@ -24,6 +24,12 @@ noncomputable def sexticH (q p : ℝ) : ℝ := p ^ 2 / 2 + q ^ 2 / 2 + q ^ 4 / 4
 lemma potS_H (env : ℕ → ℝ) : potS.H env = sexticH (env 0) (env 1) := by
   rw [Pot.H, potS_a₁, potS_a₂, potS_a₃]; unfold famH famV sexticH; ring
 
+/-- Runs of S exist, from every start. -/
+theorem potS_run_exists (J : ℕ) (env : ℕ → ℝ) : ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check),
+    z 0 = env ∧ ∀ n, RExec (prog potS.D J) (z n) (z (n + 1)) (tr n) :=
+  run_exists (D := potS.D) (by
+    repeat' first | exact trivial | exact roundable_lit (by decide +kernel) | refine ⟨?_, ?_⟩) J env
+
 /-! #### s_E1 -/
 
 def s_E1 : Cert :=
@@ -68,12 +74,45 @@ theorem s_E1_step {env env' : ℕ → ℝ} {t : List Check} (hh : env 2 = 1 / 8)
     (show (s_E1.c : ℝ) = 1227 / 16 by norm_num [s_E1])] at k
   exact ⟨k.1, k.2.1⟩
 
-/-- The margin for 229400959014 steps. This is not a theorem about 229400959014 steps. -/
+/-- The margin: 229400959014 changes of c u E stay below the gap between 2 E and 2 E (1 + 2^-10). -/
 theorem s_E1_margin : (229400959014 : ℝ) * (1227 / 16 * u * (1)) ≤ 2 * (1) * (1 / 2 ^ 10) := by
   have k := steps_margin s_E1_checkStep
   rw [(show (s_E1.E : ℝ) = (1) by norm_num [s_E1]), (show (s_E1.c : ℝ) = 1227 / 16 by norm_num [s_E1]),
     show (s_E1.N : ℝ) = 229400959014 by norm_num [s_E1]] at k
   exact k
+
+/-- **N rounded steps** from a start with H <= 2 E, E = 1, for N <= 229400959014 (more than 2^37): after n <= N steps
+the energy has changed by at most n times 1227 / 16 u E, and every check of the N steps holds. -/
+theorem s_E1_run {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 229400959014)
+    (hh : z 0 2 = 1 / 8) (hH : sexticH (z 0 0) (z 0 1) ≤ 2 * (1))
+    (r : ∀ n < N, RExec (prog potS.D 18) (z n) (z (n + 1)) (tr n)) :
+    (∀ n ≤ N, |sexticH (z n 0) (z n 1) - sexticH (z 0 0) (z 0 1)|
+        ≤ n * (1227 / 16 * u * (1)) ∧
+      sexticH (z n 0) (z n 1) ≤ 2 * (1) * (1 + 1 / 2 ^ 10) ∧
+      z n 2 = z 0 2 ∧ z n 3 = z 0 3 ∧ z n 4 = z 0 4) ∧
+    ∀ n < N, AllOk (tr n) := by
+  have k := run_sound s_E1_checkIter s_E1_checkStep hN (s_E1_box hh)
+    (by rw [potS_H, (show (s_E1.E : ℝ) = (1) by norm_num [s_E1])]; exact hH) r
+  simp only [potS_H, (show (s_E1.E : ℝ) = (1) by norm_num [s_E1]), (show (s_E1.c : ℝ) = 1227 / 16 by norm_num [s_E1])] at k
+  exact ⟨fun n hn => ⟨(k.1 n hn).1, (k.1 n hn).2.1, (k.1 n hn).2.2.2⟩, k.2⟩
+
+/-- The same, relative to 2 E: the change after n <= N steps is at most 2^-10 of it. -/
+theorem s_E1_relative {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 229400959014)
+    (hh : z 0 2 = 1 / 8) (hH : sexticH (z 0 0) (z 0 1) ≤ 2 * (1))
+    (r : ∀ n < N, RExec (prog potS.D 18) (z n) (z (n + 1)) (tr n)) :
+    ∀ n ≤ N, |sexticH (z n 0) (z n 1) - sexticH (z 0 0) (z 0 1)| ≤ 1 / 2 ^ 10 * (2 * (1)) := by
+  have k := run_relative s_E1_checkIter s_E1_checkStep hN (s_E1_box hh)
+    (by rw [potS_H, (show (s_E1.E : ℝ) = (1) by norm_num [s_E1])]; exact hH) r
+  simp only [potS_H, (show (s_E1.E : ℝ) = (1) by norm_num [s_E1])] at k
+  exact k
+
+/-- **The hypotheses of `s_E1_run` can be met**, for any N: a run from q = 0, p = 3 / 2, h = 1/8. -/
+theorem s_E1_exists : ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = startAt (3 / 2) ∧
+    (z 0 2 = 1 / 8) ∧
+    0 < sexticH (z 0 0) (z 0 1) ∧ sexticH (z 0 0) (z 0 1) ≤ 2 * (1) ∧
+    ∀ n, RExec (prog potS.D 18) (z n) (z (n + 1)) (tr n) := by
+  obtain ⟨z, tr, h, r⟩ := potS_run_exists 18 (startAt (3 / 2))
+  refine ⟨z, tr, h, ?_, ?_, ?_, r⟩ <;> rw [h] <;> norm_num [startAt, sexticH]
 
 /-! #### s_E1024 -/
 
@@ -119,11 +158,44 @@ theorem s_E1024_step {env env' : ℕ → ℝ} {t : List Check} (hh : env 2 = 1 /
     (show (s_E1024.c : ℝ) = 345 / 16 by norm_num [s_E1024])] at k
   exact ⟨k.1, k.2.1⟩
 
-/-- The margin for 815869497712 steps. This is not a theorem about 815869497712 steps. -/
+/-- The margin: 815869497712 changes of c u E stay below the gap between 2 E and 2 E (1 + 2^-10). -/
 theorem s_E1024_margin : (815869497712 : ℝ) * (345 / 16 * u * (1 / 1024)) ≤ 2 * (1 / 1024) * (1 / 2 ^ 10) := by
   have k := steps_margin s_E1024_checkStep
   rw [(show (s_E1024.E : ℝ) = (1 / 1024) by norm_num [s_E1024]), (show (s_E1024.c : ℝ) = 345 / 16 by norm_num [s_E1024]),
     show (s_E1024.N : ℝ) = 815869497712 by norm_num [s_E1024]] at k
   exact k
+
+/-- **N rounded steps** from a start with H <= 2 E, E = 1 / 1024, for N <= 815869497712 (more than 2^39): after n <= N steps
+the energy has changed by at most n times 345 / 16 u E, and every check of the N steps holds. -/
+theorem s_E1024_run {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 815869497712)
+    (hh : z 0 2 = 1 / 8) (hH : sexticH (z 0 0) (z 0 1) ≤ 2 * (1 / 1024))
+    (r : ∀ n < N, RExec (prog potS.D 18) (z n) (z (n + 1)) (tr n)) :
+    (∀ n ≤ N, |sexticH (z n 0) (z n 1) - sexticH (z 0 0) (z 0 1)|
+        ≤ n * (345 / 16 * u * (1 / 1024)) ∧
+      sexticH (z n 0) (z n 1) ≤ 2 * (1 / 1024) * (1 + 1 / 2 ^ 10) ∧
+      z n 2 = z 0 2 ∧ z n 3 = z 0 3 ∧ z n 4 = z 0 4) ∧
+    ∀ n < N, AllOk (tr n) := by
+  have k := run_sound s_E1024_checkIter s_E1024_checkStep hN (s_E1024_box hh)
+    (by rw [potS_H, (show (s_E1024.E : ℝ) = (1 / 1024) by norm_num [s_E1024])]; exact hH) r
+  simp only [potS_H, (show (s_E1024.E : ℝ) = (1 / 1024) by norm_num [s_E1024]), (show (s_E1024.c : ℝ) = 345 / 16 by norm_num [s_E1024])] at k
+  exact ⟨fun n hn => ⟨(k.1 n hn).1, (k.1 n hn).2.1, (k.1 n hn).2.2.2⟩, k.2⟩
+
+/-- The same, relative to 2 E: the change after n <= N steps is at most 2^-10 of it. -/
+theorem s_E1024_relative {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 815869497712)
+    (hh : z 0 2 = 1 / 8) (hH : sexticH (z 0 0) (z 0 1) ≤ 2 * (1 / 1024))
+    (r : ∀ n < N, RExec (prog potS.D 18) (z n) (z (n + 1)) (tr n)) :
+    ∀ n ≤ N, |sexticH (z n 0) (z n 1) - sexticH (z 0 0) (z 0 1)| ≤ 1 / 2 ^ 10 * (2 * (1 / 1024)) := by
+  have k := run_relative s_E1024_checkIter s_E1024_checkStep hN (s_E1024_box hh)
+    (by rw [potS_H, (show (s_E1024.E : ℝ) = (1 / 1024) by norm_num [s_E1024])]; exact hH) r
+  simp only [potS_H, (show (s_E1024.E : ℝ) = (1 / 1024) by norm_num [s_E1024])] at k
+  exact k
+
+/-- **The hypotheses of `s_E1024_run` can be met**, for any N: a run from q = 0, p = 3 / 64, h = 1/8. -/
+theorem s_E1024_exists : ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = startAt (3 / 64) ∧
+    (z 0 2 = 1 / 8) ∧
+    0 < sexticH (z 0 0) (z 0 1) ∧ sexticH (z 0 0) (z 0 1) ≤ 2 * (1 / 1024) ∧
+    ∀ n, RExec (prog potS.D 18) (z n) (z (n + 1)) (tr n) := by
+  obtain ⟨z, tr, h, r⟩ := potS_run_exists 18 (startAt (3 / 64))
+  refine ⟨z, tr, h, ?_, ?_, ?_, r⟩ <;> rw [h] <;> norm_num [startAt, sexticH]
 
 end PhysVerify.LagrangianToCode.StepBound

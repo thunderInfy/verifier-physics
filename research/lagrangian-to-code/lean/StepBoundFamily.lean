@@ -5,7 +5,7 @@ The residual after J rounded iterates, and the energy change of one rounded step
 then for EVERY state in the windows with H <= 2 E (1 + 2^-10) one rounded step changes H by at most c u E, u = 2^-53, and
 every check of the step holds. `steps_margin`: N c u E <= 2 E 2^-10 for the N of the certificate.
 
-This is a statement on one step. N steps are not treated here.
+This is a statement on one step. N steps are in StepBoundRun.lean.
 
 This file has no `import` lines: check_step_bound.py puts them in front of it.
 -/

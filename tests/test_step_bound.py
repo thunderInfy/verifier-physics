@@ -1,8 +1,8 @@
-"""The calculated rounding bound of one step (research/lagrangian-to-code/STEP_BOUND.md), without Lean.
+"""The calculated rounding bound of one step and of N steps (research/lagrangian-to-code/STEP_BOUND.md), without Lean.
 
 The bound is proved in Lean; check_step_bound.json records the run. Here: the record belongs to the files, the generated
-files are what the script writes, the script refuses what it must refuse, and the TEST at the end compares the bound with
-binary64 steps from random starts."""
+files are what the script writes, the script refuses what it must refuse, and the TESTs at the end compare the bounds with
+binary64 steps from random starts and with runs of 3000 steps."""
 from __future__ import annotations
 
 import json
@@ -24,6 +24,7 @@ DIR = ROOT / "research/lagrangian-to-code/lean"
 RECORD = json.loads((DIR / "check_step_bound.json").read_text())
 NOTE = (ROOT / "research/lagrangian-to-code/STEP_BOUND.md").read_text()
 U = Fr(1, 2 ** 53)
+CASES = ("q_E1", "q_E1024", "qbox_E1", "qbox_E1024", "s_E1", "s_E1024")
 
 
 def ask(body: str):
@@ -63,7 +64,8 @@ def test_axioms_and_limits_of_the_recorded_run():
     assert set().union(*RECORD["axioms"].values()) == {"propext", "Classical.choice", "Quot.sound"}
     assert all(r["exit"] == 0 and r["peak_kb"] < 6 * 1024 ** 2 for r in RECORD["runs"].values())
     assert max(RECORD["runs"][m]["wall_s"] for m in ("StepBoundQ", "StepBoundS")) < 300
-    for name in ("evalB_sound", "iterate_sound", "step_sound", "q_E1_step", "qbox_E1024_step", "s_E1_step"):
+    for name in ("evalB_sound", "iterate_sound", "step_sound", "q_E1_step", "qbox_E1024_step", "s_E1_step",
+                 "energy_nonneg", "run_sound", "run_relative", "run_exists", "potQ_run_exists", "potS_run_exists"):
         assert name in RECORD["axioms"]
 
 
@@ -74,12 +76,30 @@ def test_the_generated_files_are_what_the_script_writes():
 def test_every_wrong_certificate_has_a_lean_theorem():
     """They compiled in the recorded run, so Lean refuses each of these."""
     wrong = (DIR / "StepBoundWrong.lean").read_text()
-    names = [f"{p}_{x}" for p in ("q_E1", "s_E1") for x in ("R_small", "eta_small", "L_small", "c_small", "N_large", "one")]
+    names = [f"{p}_{x}" for p in ("q_E1", "s_E1") for x in ("R_small", "eta_small", "L_small", "c_small", "one")]
+    names += [f"{p}_N_large" for p in CASES]
     for name in names + ["stiff_E1_step"]:
         assert re.search(rf"theorem {name} : [^\n]* = false := by\s+decide \+kernel", wrong), name
         assert name in RECORD["axioms"]
-    for name in ("sixth_refused", "sixth_no_double", "flipped_no_pot"):
+    for name in ("sixth_refused", "sixth_no_double", "flipped_no_pot", "q_E1_start_high", "s_E1_start_high"):
         assert re.search(rf"^theorem {name}\b", wrong, re.M) and name in RECORD["axioms"], name
+
+
+def test_n_steps_of_every_certificate(certs):
+    """The N-step theorem of each case has the N and the energy of its certificate, a start with H <= 2 E and nothing
+    more, and a run that meets its hypotheses. One step more is refused in StepBoundWrong.lean and by the arithmetic."""
+    wrong = (DIR / "StepBoundWrong.lean").read_text()
+    for name in CASES:
+        _, _, cert, _ = certs[name]
+        n, e, text = int(cert["N"]), cert["E"], (DIR / f"StepBound{name[0].upper()}.lean").read_text()
+        for kind in ("run", "relative"):
+            statement = re.search(rf"^theorem {name}_{kind} (.*?) := by", text, re.M | re.S)[1]
+            assert f"(hN : N ≤ {n})" in statement
+            assert re.search(rf"\(hH : [^≤]* ≤ 2 \* \({str(e).replace('/', ' / ')}\)\)\n", statement)
+            assert "(r : ∀ n < N, RExec" in statement and f"{name}_{kind}" in RECORD["axioms"]
+        assert re.search(rf"^theorem {name}_exists : ∃", text, re.M) and f"{name}_exists" in RECORD["axioms"]
+        assert f"theorem {name}_N_large : ({{ {name} with N := {n + 1} }} : Cert)" in wrong
+        assert n * cert["c"] * U * e <= 2 * e / 1024 < (n + 1) * cert["c"] * U * e
 
 
 @pytest.mark.parametrize("program, reason", [
@@ -157,10 +177,33 @@ def largest(d: str, coefs: list, cert: dict, starts: int) -> Fr:
     return max(change(d, coefs, cert, random_start(rng, coefs, cert)) for _ in range(starts))
 
 
-@pytest.mark.parametrize("name", ["q_E1", "q_E1024", "qbox_E1", "qbox_E1024", "s_E1", "s_E1024"])
+@pytest.mark.parametrize("name", CASES)
 def test_steps_from_random_starts_are_below_the_certificate(certs, name):
     d, coefs, cert, _ = certs[name]
     assert Fr(1, 2) < largest(d, coefs, cert, 1000) < cert["c"]
+
+
+def drift(d: str, coefs: list, cert: dict, steps: int) -> tuple[Fr, Fr, Fr]:
+    """A run from the start of `<name>_exists`. The largest of |H_n - H_0| / (u E) and of |H_n - H_0| / (n c u E), and the
+    largest H_n; all exact."""
+    env = {"q": 0.0, "p": 1.5 * sqrt(cert["E"]), "h": 0.125, "lam": 1.0, "w": 1.0}
+    text, start = program(d), hamiltonian(coefs, env)
+    assert 0 < start <= 2 * cert["E"]
+    far = share = high = Fr(0)
+    for n in range(1, steps + 1):
+        after = run_float(text, env)
+        env |= {k: after[k] for k in "qp"}
+        energy = hamiltonian(coefs, env)
+        off = abs(energy - start) / (U * cert["E"])
+        far, share, high = max(far, off), max(share, off / (n * cert["c"])), max(high, energy)
+    return far, share, high
+
+
+@pytest.mark.parametrize("name", ["q_E1", "q_E1024", "s_E1", "s_E1024"])
+def test_a_run_of_3000_steps_is_below_n_times_the_bound(certs, name):
+    d, coefs, cert, _ = certs[name]
+    far, share, high = drift(d, coefs, cert, 3000)
+    assert far > 1 and 0 < share < 1 and high <= 2 * cert["E"] * (1 + Fr(1, 1024))
 
 
 @pytest.mark.parametrize("name", ["q_E1", "s_E1"])
@@ -188,12 +231,16 @@ def test_the_table_of_the_note(certs):
 def test_the_note_quotes_the_theorem():
     quotes = re.findall(r"```lean\n(.*?)```", NOTE, re.S)
     assert quotes
-    text = "".join("".join((DIR / f"StepBound{m}.lean").read_text() for m in ("Family", "Q", "S")).split())
+    text = "".join("".join((DIR / f"StepBound{m}.lean").read_text() for m in ("Family", "Run", "Q", "S")).split())
     for q in quotes:
         assert "".join(q.split()) + ":=by" in text
 
 
-if __name__ == "__main__":      # the measured column of the note: uv run python tests/test_step_bound.py [case] [starts]
-    d, coefs, cert, _ = certificates()[sys.argv[1]]
-    print(sys.argv[1], sys.argv[2], float(largest(d, coefs, cert, int(sys.argv[2]))), "of", float(cert["c"]),
-          "u E; energy scale", sqrt(2 * cert["E"]))
+if __name__ == "__main__":      # the measured columns: uv run python tests/test_step_bound.py [step|run] [case] [starts|steps]
+    kind, case, count = sys.argv[1], sys.argv[2], int(sys.argv[3])
+    d, coefs, cert, _ = certificates()[case]
+    if kind == "step":
+        print(case, count, float(largest(d, coefs, cert, count)), "of", float(cert["c"]), "u E")
+    else:
+        far, share, _ = drift(d, coefs, cert, count)
+        print(case, count, "steps: drift", float(far), "u E, n c =", float(count * cert["c"]), "; largest share", float(share))
