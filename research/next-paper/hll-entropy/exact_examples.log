@@ -1,0 +1,16 @@
+HLLC DAVIS gamma=7/5  L(rho,u,p)=(1, 61/140, 5/7)  R=(5, 117/140, 7)  pR/pL=9.8
+  left star: state rho=140/79 u=0 p=85921/55300
+     rho*=1.77215  p*=1.55373  sL=-0.564286 sR=2.23571  s*/min(s)=0.976340  below both inputs (exact): True
+     HLL state with the same speeds: s*/min(s)=1.071091
+HLLC DAVIS gamma=5/3  L(rho,u,p)=(1, 12/55, 3/5)  R=(3, 79/110, 81/20)  pR/pL=6.75
+  left star: state rho=55/43 u=0 p=2127/2365
+     rho*=1.27907  p*=0.899366  sL=-0.781818 sR=2.21818  s*/min(s)=0.994553  below both inputs (exact): True
+     HLL state with the same speeds: s*/min(s)=1.135444
+HLL PVRS gamma=7/5  L(rho,u,p)=(1, 26/25, 5/7)  R=(1, -313/300, 5/7)  roots rational
+  middle state: state rho=36/11 u=-1/600 p=4555/1232
+     rho*=3.27273  p*=3.69724  sL=-0.46 sR=0.456667  s*/min(s)=0.984310  below both inputs (exact): True
+HLL PVRS gamma=5/3  L(rho,u,p)=(1, 26/25, 3/5)  R=(1, -3154/3025, 3/5)  roots rational
+  middle state: state rho=187/61 u=-4/3025 p=1531923/405955
+     rho*=3.06557  p*=3.77363  sL=-0.505455 sR=0.50281  s*/min(s)=0.972198  below both inputs (exact): True
+HLL PVRS gamma=7/5  L(rho,u,p)=(1, 49/20, 5/7)  R=(5/2, -31/20, 18/7)  roots enclosed to 1e-30, state below is at the outer ends
+     rho*=24.2378 p*=48.0582 sL=-0.14505 sR=0.135908 s*/min(s)=0.776994  below both inputs (exact, by convexity): True
