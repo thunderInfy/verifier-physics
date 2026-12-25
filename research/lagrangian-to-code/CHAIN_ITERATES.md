@@ -36,7 +36,11 @@ exponent, 1/2 for a random walk and 1 for a steady drift.
   low (0.33 to 0.57), not high.
 - **Rule of 2008.** The drift is smaller but **not gone**. The growth is "not clear" in all 8 cases and "sqrt(j)" in none. For n = 1 all 14
   starts went down at H = 2 and all 14 up at H = 1. For n = 2, H = 2 single starts still drift by up to 0.051 u per step, against
-  0.134 u for J = 20. The paper also found that changing only the stopping does not remove the drift. It needed exact coefficients too.
+  0.134 u for J = 20. **We do not know the cause of the drift that is left.** The paper names a second cause of drift: Runge-Kutta
+  coefficients that are not exact doubles. With only the stopping changed, its runs still drifted; with both changed, the error grew like
+  sqrt(t). Inexact coefficients cannot be the cause here: every constant in our C text (1/2, 1/4, 1/8 and 2) and h = 1/8 is an exact double.
+  We know two differences from the paper: we do not use compensated summation, and we read its update in our own way (see "Method"). We
+  have not tested whether either one matters.
 
 ## Verdicts
 
@@ -126,6 +130,7 @@ Two helper scripts printed values of D for some steps and running times.
 ## What is not measured
 
 - Why the even choice raises H and the odd one lowers it.
+- Where the drift left by the rule of 2008 comes from.
 - Long runs and the split by step for n = 1024. There only the last rounds were looked at.
 - More than 2^22 steps (n = 32: 2^20), other h, other potentials, H above 2, other compilers or machines.
 - The literal reading of the 2008 update, compensated summation, and the mean of the two last rounds.

@@ -47,7 +47,8 @@ the same starts, over 2^15 steps for n <= 3, 2^14 for n = 32 and 2^9 for n = 102
 at every step we looked at, and J = 35 and 51 the same as J = 21. For n = 32 and 1024 this holds for 4 of 5 starts; for the fifth (one
 particle) the numbers that differ are below 1e-17. J = 20 and J = 21 round about 3 to 6 % of single steps differently for n <= 3, 21 to
 23 % for n = 32 and 85 % for n = 1024. This fits an iteration that ends by jumping between two neighbouring values, so that J decides
-at which one it stops. We have not looked at the iterates themselves, and we have not proved any of this.
+at which one it stops. We have not looked at the iterates themselves, and we have not proved any of this. A later measurement does look at
+them, and at the cause of the drift: `CHAIN_ITERATES.md`.
 
 **No measured change is above a proved bound.** The largest ratio for one step is 0.067 (n = 1, H = 1, J = 20), and for j steps, against
 j times the bound, 0.035 (same case). At n = 32 they are 0.0054 and 0.0017 for H = 1, J = 20, and 0.0027 and 0.0012 for H = 2, J = 35.
