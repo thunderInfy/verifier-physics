@@ -38,6 +38,14 @@ theorem another {P₀ : Prog} (hs : s = String.ofList l) (hp : prelude = String.
   | none => simp [hr] at h
   | some P => rw [hr] at h; exact ⟨P, of_lists hs hp hr, of_decide_eq_true h⟩
 
+/-- Closes `readStep n m base x = r` for a string constant `x`: the kernel runs the reader on the whole text. -/
+macro "read_text " x:ident : tactic =>
+  `(tactic| set_option maxRecDepth 1000000 in exact of_lists (text% $x) (text% prelude) (by decide +kernel))
+
+/-- Closes `∃ P, readStep n m base x = some P ∧ P ≠ P₀` in the same way. -/
+macro "read_another " x:ident : tactic =>
+  `(tactic| set_option maxRecDepth 1000000 in exact another (text% $x) (text% prelude) (by decide +kernel))
+
 /-- What holds for the program that the text reads back as, holds for whatever the text reads back as. -/
 theorem compose {P₀ : Prog} {C : Prog → Prop} (h : readStep n m base s = some P₀) (hC : C P₀) :
     (∃ P, readStep n m base s = some P) ∧ ∀ P, readStep n m base s = some P → C P :=

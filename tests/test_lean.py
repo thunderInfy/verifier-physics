@@ -1446,10 +1446,10 @@ def _verdicts(**change):
 
 
 @needs_lean
-def test_pipeline_links_1_to_6_are_proved():
+def test_pipeline_links_1_to_6_and_7a_are_proved():
     pl, d = _chain()
     rs, _ = pl.run_chain(d)
-    assert [r.verdict for r in rs[:6]] == [pl.VERIFIED] * 6, pl.table(rs)
+    assert [r.verdict for r in rs[:7]] == [pl.VERIFIED] * 7, pl.table(rs)
 
 
 @needs_lean
@@ -1542,10 +1542,11 @@ def _quartic_rows(**change):
 
 
 @needs_lean
-def test_quartic_pipeline_links_1_to_6_are_proved():
+def test_quartic_pipeline_links_1_to_6_and_7a_are_proved():
     from physverify import pipeline as pl
-    rs = _quartic_rows()
-    assert [r.verdict for r in rs] == ["VERIFIED"] * 6, pl.table(rs)
+    pq, d = _quartic()
+    rs = pq.run_chain(d)[0][:7]
+    assert [r.verdict for r in rs] == ["VERIFIED"] * 7, pl.table(rs)
 
 
 @needs_lean

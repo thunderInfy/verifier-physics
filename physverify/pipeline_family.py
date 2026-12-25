@@ -15,17 +15,16 @@ import importlib.util
 import json
 import math
 import re
-import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass, fields
 from fractions import Fraction
 from functools import cache
 from pathlib import Path
 
-from . import kernel_c, lean_backend, pipeline, pipeline_quartic, variational
+from . import kernel_c, pipeline, pipeline_quartic, variational
 from .expr import parse, to_lean
 from .kernel import Kernel, qvalue
-from .pipeline import EVAL, LEAN, PIN, TEST_FAILED, TESTED, VERIFIED, Item, Refused, Row
+from .pipeline import EVAL, LEAN, PIN, TEST_FAILED, VERIFIED, Item, Refused, Row
 from .variational import NotPolynomial, Poly, p_add, p_const, p_mul, p_var, to_poly
 
 HERE = pipeline.ROOT / "research/lagrangian-to-code/lean"
@@ -322,12 +321,13 @@ def lean_items(d: Derived) -> list[Item]:
         ("check_step", f"cert.checkStep pot {ITERATIONS} = true", "decide +kernel"),
         ("step_size_in_box", f"∀ env : ℕ → ℝ, env 2 = {h} → cert.InBox env", BOX_PROOF)]
     items += [Item(4, name, VERIFIED, statement, proof) for name, statement, proof in side]
-    return items + [
+    items += [
         Item(4, "link4", VERIFIED,
              f"Link4 cProgram discreteLagrangian energyH defect {h} {at} {limit} {rat(b.rho)}", LINK4_PROOF),
         Item(5, "energy_of_lagrangian", VERIFIED, f"IsHamiltonian lagrangian energyH {at}", HAMILTONIAN_PROOF),
         Item(5, "link5", VERIFIED, f"Link5 cProgram energyH {h} {E} {limit} {rat(b.exact_step)} {b.N}", LINK5_PROOF),
         Item(6, "link6", VERIFIED, f"Link6 cProgram energyH {h} {E} {rat(b.step)} {b.N}", LINK6_PROOF)]
+    return items + pipeline.text_items(d.kernel(), items)
 
 
 GENERATED = """
@@ -404,7 +404,7 @@ def above_bound(d: Derived, drift: list) -> str:
 
 def measured(d: Derived, drift: list, link6: str) -> str:
     if not drift:
-        return "TEST, one run of the C program: NOT MEASURED (no C compiler, or link 7 failed)"
+        return "TEST, one run of the C program: NOT MEASURED (no C compiler, or link 7b failed)"
     q, p, h = (float(Fraction(x)) for x in starts(d)[0])
     n, H0 = drift[-1][0], float(energy(d)({"q": q, "p": p}))
     out = (f"TEST, one run of the C program: h = {h:g}, q = {q:.6g}, p = {p:g}, H_0 = {H0:.4g}, {n} steps; "
@@ -454,16 +454,17 @@ def _trust(n: int) -> str:
             + (". It says nothing about C: that is link 7" if n == 6 else ""))
 
 
-def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str]) -> list[Row]:
-    out, text = [], preamble(d)
+def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str], definitions: str | None = None,
+         mismatch: str = "") -> list[Row]:
+    K, H, out = d.kernel(), energy(d), []
+    definitions = definitions or pipeline.with_text(preamble(d), kernel_c.emit(K))
     for n in range(1, 7):
         mine = [i for i in items if i.name in NEED[n] or (i.link == n and i.name not in SIDE)]
-        verdict, backed, note = pipeline.judge(items, mine, NEED[n], results, text)
+        verdict, backed, note = pipeline.judge(items, mine, NEED[n], results, definitions)
         out.append(Row(n, _what(d, n), verdict, backed, _trust(n), note))
-    K, H = d.kernel(), energy(d)
     inside = sum(H(pipeline.doubles(K, s)) <= 2 * d.values["E"] for s in starts(d))
-    return [*out, Row(7, pipeline.WHAT[7], *c_result, pipeline.TRUST[7],
-                      f"{inside} of the {len(starts(d))} starts are in the range of link 6")]
+    return out + pipeline.link7(K, items, results, c_result, definitions, out[5].verdict, mismatch,
+                                f"{inside} of the {len(starts(d))} starts are in the range of link 6")
 
 
 def summary(rs: list[Row]) -> str:
@@ -475,18 +476,15 @@ def summary(rs: list[Row]) -> str:
     return text
 
 
-def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | None = None) -> tuple[list[Row], str]:
-    """The rows, and the text of the measured run."""
+def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | None = None,
+              out: Path | None = None) -> tuple[list[Row], str]:
+    """The rows, and the text of the measured run. `out`: a folder that `write` has filled."""
     items = lean_items(d) if items is None else items
-    check = check or lean_backend.check_batch
-    results = check([(i.name, i.statement, i.proof) for i in items], preamble=preamble(d), module=pipeline.MODULES,
-                    opens=pipeline.OPENS)
     K = d.kernel()
-    with tempfile.TemporaryDirectory() as tmp:
-        c_result, drift = pipeline.c_test(K, kernel_c.emit(K), Path(tmp), starts(d)), []
-        if c_result[0] == TESTED:
-            drift = drifts(d, K, Path(tmp) / "main")
-    if above := above_bound(d, drift):
-        c_result = TEST_FAILED, above
-    rs = rows(d, items, results, c_result)
-    return rs, measured(d, drift, rs[5].verdict)
+
+    def go(folder: Path) -> tuple[list[Row], str]:
+        r = pipeline.run_files(K, items, folder, preamble(d), check, starts(d), lambda exe: drifts(d, K, exe))
+        above = above_bound(d, r.drift)
+        rs = rows(d, items, r.results, (TEST_FAILED, above) if above else r.c_result, r.definitions, r.mismatch)
+        return rs, measured(d, r.drift, rs[5].verdict)
+    return pipeline.in_folder(go, lambda folder: write(d, items, folder), out)

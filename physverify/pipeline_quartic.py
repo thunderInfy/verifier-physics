@@ -13,16 +13,15 @@ nothing is said about the phase. Exactly this Lagrangian and this rule are handl
 from __future__ import annotations
 
 import itertools
-import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 
-from . import kernel_c, lean_backend, pipeline, variational
+from . import kernel_c, pipeline, variational
 from .expr import parse, to_lean
 from .kernel import Kernel, load_kernel, qvalue, run
-from .pipeline import EVAL, LEAN, PIN, REFUTED, RUN, TEST_FAILED, TESTED, VERIFIED, Item, Refused, Row
+from .pipeline import EVAL, LEAN, PIN, REFUTED, RUN, TEST_FAILED, VERIFIED, Item, Refused, Row
 from .variational import NotPolynomial, Poly, p_add, p_const, p_mul, p_var, to_poly
 
 HERE = pipeline.ROOT / "research/lagrangian-to-code"
@@ -227,7 +226,7 @@ def lean_items(d: Derived) -> list[Item]:
                        f"exact link5_quarticProg (fun env => by simp [{EVAL}]) {ENERGY}"),
                   Item(5, "link5_energy", VERIFIED, f"IsHamiltonian {L} {J}", HAMILTONIAN_PROOF),
                   Item(6, "link6", VERIFIED, f"Link6 {P} {J}", LINK6_PROOF)]
-        return items
+        return items + pipeline.text_items(K, items)
 
     four, five = bad_points(d, K)
     easy = "· simp [StepRange] <;> norm_num\n· simp [Expr.eval] <;> norm_num\n"
@@ -293,7 +292,6 @@ WHAT = {
        "      H = {hamiltonian} is evaluated exactly on the computed states,\n"
        "      eps(N) = N * 2^-47, eps(10^6) = 7.2e-9 (rounded up); no operation overflows or divides by 0. It bounds the\n"
        "      energy only, not the phase. Range: 0 <= h <= 1/8, 0 <= lam <= 4, 1/4 <= w <= 2, 2^-10 <= H_0 <= 2, N <= 2^37",
-    7: pipeline.WHAT[7],
 }
 TRUST = {
     1: pipeline.TRUST[1],
@@ -302,25 +300,26 @@ TRUST = {
     4: f"{LEAN}; the definitions Link4, StepRange, IsDefect in LinksQuartic.lean and quarticD in QuarticStep.lean",
     5: f"{LEAN}; the definitions Link5, StepRange, IsHamiltonian in LinksQuartic.lean",
     6: f"{LEAN}; the definitions Link6, RExec, IsNearest, Check. It says nothing about C: that is link 7",
-    7: pipeline.TRUST[7],
 }
 NEED = {1: ["link1_verified"], 2: ["link2_verified", "link2_energy"], 3: ["link3"],
         4: [PIN, ENERGY, "link4_defect", "link4"], 5: [PIN, ENERGY, "link5", "link5_energy"],
         6: [PIN, ENERGY, "link5_energy", "link6"]}
 
 
-def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str]) -> list[Row]:
+def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str], definitions: str | None = None,
+         mismatch: str = "") -> list[Row]:
+    K = d.kernel()
+    definitions = definitions or pipeline.with_text(preamble(items), kernel_c.emit(K))
     fill = {"q": d.q, "eom": d.eom, "energy": d.energy, "hamiltonian": d.hamiltonian}
-    out, text = [], preamble(items)
+    out = []
     for n in range(1, 7):
         mine = [i for i in items if i.link == n or i.name in NEED[n]]
-        verdict, backed, note = pipeline.judge(items, mine, NEED[n], results, text)
+        verdict, backed, note = pipeline.judge(items, mine, NEED[n], results, definitions)
         what = WHAT[n] if n == 4 else WHAT[n].format(**fill)
         out.append(Row(n, what, verdict, backed, TRUST[n], note))
-    K = d.kernel()
     outside = [str(n) for n, s in enumerate(C_STARTS, 1) if not in_range(d, K, pipeline.doubles(K, s))]
     where = f"starts outside it: {', '.join(outside)}" if outside else f"all {len(C_STARTS)} starts are inside"
-    return [*out, Row(7, WHAT[7], *c_result, TRUST[7], f"{where} {RANGE_TEXT}")]
+    return out + pipeline.link7(K, items, results, c_result, definitions, out[5].verdict, mismatch, f"{where} {RANGE_TEXT}")
 
 
 def summary(rs: list[Row]) -> str:
@@ -331,18 +330,19 @@ def summary(rs: list[Row]) -> str:
     return text
 
 
-def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | None = None) -> tuple[list[Row], str]:
-    """The rows, and the text of the measured run."""
+def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | None = None,
+              out: Path | None = None) -> tuple[list[Row], str]:
+    """The rows, and the text of the measured run. `out`: a folder that `write` has filled."""
     items = lean_items(d) if items is None else items
-    results = (check or lean_backend.check_batch)([(i.name, i.statement, i.proof) for i in items], opens=pipeline.OPENS,
-                                                  preamble=preamble(items), module=pipeline.MODULES)
     K = d.kernel()
-    with tempfile.TemporaryDirectory() as tmp:
-        c_result, drift = pipeline.c_test(K, kernel_c.emit(K), Path(tmp), C_STARTS), []
-        if c_result[0] == TESTED and is_pinned(K):
-            drift = pipeline.drifts(K, Path(tmp) / "main", pipeline.doubles(K, RUN_START), RUN_STEPS, RUN_EVERY,
-                                    energy(d))
-    if above := pipeline.above_bound(drift):
-        c_result = TEST_FAILED, above
-    rs = rows(d, items, results, c_result)
-    return rs, pipeline.worked_number(drift, rs[5].verdict, "h = 0.1, w = 1, lam = 1")
+
+    def measure(exe: Path) -> list:
+        start = pipeline.doubles(K, RUN_START)
+        return pipeline.drifts(K, exe, start, RUN_STEPS, RUN_EVERY, energy(d)) if is_pinned(K) else []
+
+    def go(folder: Path) -> tuple[list[Row], str]:
+        r = pipeline.run_files(K, items, folder, preamble(items), check, C_STARTS, measure)
+        above = pipeline.above_bound(r.drift)
+        rs = rows(d, items, r.results, (TEST_FAILED, above) if above else r.c_result, r.definitions, r.mismatch)
+        return rs, pipeline.worked_number(r.drift, rs[5].verdict, "h = 0.1, w = 1, lam = 1")
+    return pipeline.in_folder(go, lambda folder: write(d, items, folder), out)

@@ -158,7 +158,7 @@ def test_refused_with_the_reason(spec, why, tmp_path, capsys):
 
 def test_all_links_when_lean_accepts_everything(no_c):
     rs, worked = pf.run_chain(derived(), check=answer())
-    assert [r.verdict for r in rs] == [pl.VERIFIED] * 6 + [pl.TESTED] and pl.exit_code(rs) == 0
+    assert [r.verdict for r in rs] == [pl.VERIFIED] * 7 + [pl.TESTED] and pl.exit_code(rs) == 0
     for r in rs[3:6]:
         assert "at a1 = 1/2, a2 = 1/4, a3 = 1/8" in r.what
     assert "proved (every run in the range)" in worked
@@ -166,28 +166,32 @@ def test_all_links_when_lean_accepts_everything(no_c):
 
 def test_without_lean_the_lean_rows_are_unknown(no_c):
     rs, worked = pf.run_chain(derived(), check=answer(ok=False))
-    assert [r.verdict for r in rs] == [pl.UNKNOWN] * 6 + [pl.TESTED] and pl.exit_code(rs) == 1
+    assert [r.verdict for r in rs] == [pl.UNKNOWN] * 7 + [pl.TESTED] and pl.exit_code(rs) == 1
     assert "no bound is proved here" in worked
 
 
+ALL = {4, 5, 6, "7a"}
+
+
 @pytest.mark.parametrize("name, links", [
-    (pf.SAME_L, {3, 4, 5, 6}), (pl.PIN, {4, 5, 6}), (pf.VALUES, {4, 5, 6}), (pf.COEFS, {4, 5, 6}), (pf.ENERGY, {4, 5, 6}),
-    *((n, {4, 5, 6}) for n in pf.CHECKS), ("link2_energy", {2}), ("link3", {3}), ("link4", {4}),
-    ("energy_of_lagrangian", {5, 6}), ("link5", {5}), ("link6", {6})])
+    (pf.SAME_L, {3, 4, 5, 6, "7a"}), (pl.PIN, ALL), (pf.VALUES, ALL), (pf.COEFS, ALL), (pf.ENERGY, ALL),
+    *((n, ALL) for n in pf.CHECKS), ("link2_energy", {2}), ("link3", {3}), ("link4", {4}),
+    ("energy_of_lagrangian", {5, 6, "7a"}), ("link5", {5}), ("link6", {6, "7a"}), ("reads_back", {"7a"}),
+    ("text_to_bound", {"7a"})])
 def test_each_link_needs_all_its_theorems(name, links, no_c):
     d = derived()
     items = pf.lean_items(d)
     assert name in [i.name for i in items]
     for rs, _ in (pf.run_chain(d, check=answer([name]), items=items),
                   pf.run_chain(d, check=answer(), items=[i for i in items if i.name != name])):
-        assert {r.link for r in rs[:6] if r.verdict != pl.VERIFIED} == links
+        assert {r.link for r in rs[:7] if r.verdict != pl.VERIFIED} == links
 
 
-def test_a_measured_drift_above_the_bound_fails_link_7(no_c, monkeypatch):
+def test_a_measured_drift_above_the_bound_fails_link_7b(no_c, monkeypatch):
     d = derived()
     monkeypatch.setattr(pf, "drifts", lambda *_: [(5000, 5001 * pf.bounds(d).step)])
     rs, _ = pf.run_chain(d, check=answer())
-    assert rs[6].verdict == pl.TEST_FAILED and pl.exit_code(rs) == 1
+    assert rs[6].verdict == pl.VERIFIED and rs[7].verdict == pl.TEST_FAILED and pl.exit_code(rs) == 1
 
 
 # --- C: a TEST ---
@@ -224,7 +228,7 @@ def test_the_record_belongs_to_the_files():
               "out = [c.sources(), c.base.sha256(Path(c.__file__)), c.base.sha256(c.base.LEAN / 'lake-manifest.json'),"
               " (c.base.LEAN / 'lean-toolchain').read_text().strip(),"
               " {n: hashlib.sha256(c.text(c.derived(n)).encode()).hexdigest() for n in c.POTENTIALS},"
-              " {n: sorted(w[2]) for n, w in c.wrong(c.derived('sextic')).items()}]")
+              " {n: sorted(w[2], key=str) for n, w in c.wrong(c.derived('sextic')).items()}]")
     assert now == [RECORD["sources"], RECORD["check_py_sha256"], RECORD["lake_manifest_sha256"], RECORD["toolchain"],
                    {n: r["chain_sha256"] for n, r in RECORD["potentials"].items()},
                    {n: w["must_not_be_verified"] for n, w in RECORD["wrong"].items()}]
@@ -233,7 +237,7 @@ def test_the_record_belongs_to_the_files():
 def test_lean_accepted_both_potentials():
     assert set(RECORD["potentials"]) == {"sextic", "sextic-other"}
     for name, r in RECORD["potentials"].items():
-        assert r["links"] == [pl.VERIFIED] * 6 and not r["rejected"]
+        assert r["links"] == dict.fromkeys([*"123456", "7a"], pl.VERIFIED) and not r["rejected"]
         assert set().union(*r["axioms"].values()) <= STANDARD
         assert set(r["axioms"]) == {i.name for i in pf.lean_items(derived(SEXTIC if name == "sextic" else OTHER))}
         assert r["wall_s"] < 300 and r["peak_kb"] < 6 * 1024 ** 2
@@ -243,7 +247,7 @@ def test_lean_rejected_every_wrong_chain():
     assert len(RECORD["wrong"]) == 9
     for name, w in RECORD["wrong"].items():
         assert w["must_not_be_verified"] and w["rejected"], name
-        assert all(w["links"][n - 1] == pl.UNKNOWN for n in w["must_not_be_verified"]), name
+        assert all(w["links"][str(n)] == pl.UNKNOWN for n in w["must_not_be_verified"]), name
 
 
 def test_nothing_is_written_for_one_potential():

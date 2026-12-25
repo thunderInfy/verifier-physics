@@ -14,6 +14,10 @@ V = a1 q^2 + a2 q^4 + a3 q^6 with the numbers of the file. Everything else is re
 
 Link 6 (rounding) holds on a stated range of h, w, energy and N, and only for the program that
 `lean/PhysVerify/MidpointRounding.lean` is about; for any other program no proof is attempted and it is UNKNOWN.
+
+Link 7 has two rows, the same for all three modules. 7a: Lean reads the bytes of step.c back as the program of link 6,
+with the reader `CReader.lean`. 7b: the compiled C does what the reader says, which is a test. Both are about one file:
+if step.c, the text in Chain.lean and the file given to the compiler differ in one byte, there is no 7a and no 7b.
 """
 
 from __future__ import annotations
@@ -40,6 +44,7 @@ from .variational import NotPolynomial, Poly, p_add, p_const, p_mul, p_var, to_p
 
 ROOT = Path(__file__).resolve().parent.parent
 LINKS_LEAN = ROOT / "research/lagrangian-to-code/lean/Links.lean"
+READER = tuple(LINKS_LEAN.with_name(f) for f in ("CReader.lean", "CReaderProof.lean"))
 PINNED = ROOT / "benchmark/kernels/oscillator-implicit-midpoint.json"
 MODULES = "PhysVerify.EulerLagrange\nimport PhysVerify.Conserved\nimport PhysVerify.MidpointRounding"
 OPENS = "PhysVerify"
@@ -351,7 +356,7 @@ def _starts(K: Kernel, n: int = 60):
 
 @dataclass(frozen=True)
 class Item:
-    link: int
+    link: int | str
     name: str
     verdict: str                # what the row says if Lean accepts it
     statement: str
@@ -425,17 +430,114 @@ def lean_items(d: Derived) -> list[Item]:
         items.append(Item(6, "link6_energy", VERIFIED, f"∀ env : ℕ → ℝ, ({J} : Expr).eval env = oscEnergy env",
                           "intro env\nsimp [Expr.eval, oscEnergy, zpow_ofNat]\ntry ring"))
         items.append(Item(6, "link6", VERIFIED, f"Link6 midpointProg {J}", LINK6_PROOF))
-    return items
+    return items + text_items(K, items)
 
 
 def preamble() -> str:
     return LINKS_LEAN.read_text()
 
 
-def lean_source(items: list[Item], definitions: str | None = None) -> str:
+def lean_source(items: list[Item], definitions: str) -> str:
     """The Lean file, character for character what `lean_backend.check_batch` runs."""
-    return (f"import {MODULES}\nopen {OPENS}\n\n{definitions or preamble()}\n"
+    return (f"import {MODULES}\nopen {OPENS}\n\n{definitions}\n"
             + "".join(lean_backend._theorem(i.name, i.statement, i.proof) + "\n" for i in items))
+
+
+# ---------------------------------------------------------------- link 7a: the text of step.c
+
+SOURCE = "def source : String := "
+
+
+class NotTheText(ValueError):
+    """The files are not about one and the same text."""
+
+
+def link6_parts(items: list[Item]) -> tuple[str, str] | None:
+    """(the program P, the other arguments) of the statement `Link6 P ...` among the items; None without link 6."""
+    text = next((i.statement for i in items if i.name == "link6"), None)
+    if text is None:
+        return None
+    head, rest = text.split(" ", 1)
+    depth = k = 0
+    while depth or rest[k] != " ":
+        depth += {"(": 1, ")": -1}.get(rest[k], 0)
+        k += 1
+    if head != "Link6":
+        raise AssertionError(f"link 6 is not a statement about Link6: {head}")
+    return rest[:k], rest[k + 1:]
+
+
+def reader_arguments(K: Kernel) -> tuple[int, int, int]:
+    """n, m and base of `readStep`: the state variables, the parameters, the number of the first temporary."""
+    n, m = K.n, len(K.params())
+    return n, m, K.index()[K.temps[0]] if K.temps else n + m
+
+
+def text_items(K: Kernel, items: list[Item]) -> list[Item]:
+    """Link 7a: `source` reads back as the program of link 6, and link 6 holds for whatever it reads back as. The
+    statement is the one of the item link6. Without that item there is nothing to say about the text."""
+    parts = link6_parts(items)
+    if parts is None:
+        return []
+    prog, rest = parts
+    read = "readStep {} {} {} source".format(*reader_arguments(K))
+    return [Item("7a", "reads_back", VERIFIED, f"{read} = some {prog}", "read_text source"),
+            Item("7a", "text_to_bound", VERIFIED,
+                 f"(∃ P, {read} = some P) ∧ ∀ P, {read} = some P → Link6 P {rest}",
+                 f"exact LagrangianToCode.CReader.compose (C := fun P => Link6 P {rest}) reads_back link6")]
+
+
+def literal(text: str) -> str:
+    """A Lean string literal: newlines and printable ASCII as they are, the rest as escapes."""
+    def one(c: str) -> str:
+        if c in '\\"':
+            return "\\" + c
+        return c if c == "\n" or " " <= c <= "~" else f"\\u{ord(c):04x}"
+    return '"' + "".join(map(one, text)) + '"'
+
+
+def decode(lean: str) -> str:
+    """The text of the one `source` in a Lean file. Written apart from `literal`; ValueError for what it does not know."""
+    if lean.count(SOURCE + '"') != 1:
+        raise ValueError("not exactly one source in the Lean file")
+    s, out = lean.split(SOURCE + '"')[1], []
+    k = 0
+    while s[k] != '"':
+        if s[k] != "\\":
+            out.append(s[k])
+            k += 1
+        elif s[k + 1] in '\\"':
+            out.append(s[k + 1])
+            k += 2
+        elif s[k + 1] == "u" and re.fullmatch("[0-9a-f]{4}", s[k + 2:k + 6]):
+            out.append(chr(int(s[k + 2:k + 6], 16)))
+            k += 6
+        else:
+            raise ValueError(f"escape {s[k:k + 2]!r}")
+    if s[k + 1] != "\n":
+        raise ValueError("more than a literal after source")
+    return "".join(out)
+
+
+def with_text(definitions: str, text: str) -> str:
+    """The definitions with the reader in front of them and the text of step.c, as `source`, after them."""
+    reader = "\n".join(f.read_text() for f in READER)
+    return (f"{reader}\n{definitions}\n/-! The text of step.c, byte for byte. -/\n\n"
+            f"open PhysVerify.LagrangianToCode.CReader (readStep)\n\n{SOURCE}{literal(text)}\n")
+
+
+def same_text(chain: Path, step_c: Path, checked: str) -> str:
+    """The text in Chain.lean, if it is the bytes of step.c and Chain.lean is what Lean checked; else NotTheText."""
+    lean = chain.read_bytes().decode(errors="replace")          # read_text would turn CR LF into LF
+    try:
+        text = decode(lean)
+    except (ValueError, IndexError) as ex:
+        raise NotTheText(f"{chain.name}: {ex}") from ex
+    if text.encode() != step_c.read_bytes():
+        raise NotTheText(f"the text in {chain.name} is not the text of {step_c.name}")
+    if lean != checked:
+        raise NotTheText(f"{chain.name} is not the file that Lean checked")
+    return text
 
 
 # ---------------------------------------------------------------- the C file and its test
@@ -464,12 +566,20 @@ int main(int argc, char **argv) {
 
 def c_compile(K: Kernel, source: str, workdir: Path) -> Path:
     """The program that runs `step` in a loop. CalledProcessError if it does not compile."""
-    (workdir / "step.c").write_text(source)
+    (workdir / "step.c").write_bytes(source.encode())
     (workdir / "main.c").write_text(C_MAIN.replace("STATE", str(K.n)).replace("PARAMS", str(len(K.params()))))
     exe = workdir / "main"
     subprocess.run(["cc", *CFLAGS, "-o", str(exe), str(workdir / "main.c"), "-lm"],
                    capture_output=True, text=True, check=True)
+    if (workdir / "step.c").read_bytes() != source.encode():
+        raise NotTheText("the file given to the C compiler is not the text of step.c")
     return exe
+
+
+def compiler() -> str:
+    """The C compiler's name for itself, and the flags."""
+    said = subprocess.run(["cc", "--version"], capture_output=True, text=True).stdout.split("\n")[0]
+    return " ".join([said or "cc", *CFLAGS])
 
 
 def c_states(K: Kernel, exe: Path, env: dict[str, float], steps: int, every: int = 1) -> list[dict[str, float]]:
@@ -555,7 +665,7 @@ def worked_number(drift: list[tuple[int, Fraction | float]], link6: str, start: 
         out += (f"      measured (one run, sampled):     {float(max(x for _, x in drift)):.2e}"
                 f"   (exact energy at every {RUN_EVERY}th step and at the end)\n")
     else:
-        out += "      NOT MEASURED (no C compiler, link 7 failed, or the program is not the pinned one)\n"
+        out += "      NOT MEASURED (no C compiler, link 7b failed, or the program is not the pinned one)\n"
     if link6 == VERIFIED:
         return out + "      proved (every run in the range): 7.2e-9    (eps(10^6) = 10^6 * 2^-47, rounded up)"
     return out + f"      no bound is proved here: link 6 is {link6}"
@@ -565,7 +675,7 @@ def worked_number(drift: list[tuple[int, Fraction | float]], link6: str, start: 
 
 @dataclass(frozen=True)
 class Row:
-    link: int
+    link: int | str
     what: str
     verdict: str
     backed: str
@@ -585,7 +695,9 @@ WHAT = {
        "      H = {hamiltonian} is evaluated exactly, eps(N) = N * 2^-47, eps(10^6) = 7.2e-9 (rounded up);\n"
        "      no operation overflows or divides by 0. Range: h and {w} doubles, h in [2^-10, 1], {w} in [1/4, 4],\n"
        "      H_0 in [2^-20, 2^20], N <= 2^45",
-    7: "the C file does what the program does",
+    "7a": "the text of step.c reads back as the program of link 6 ({program}): theorem reads_back.\n"
+          "      So our reader gives step.c a meaning, and link 6 holds for the program that it reads: theorem text_to_bound",
+    "7b": "the compiler and the hardware do what the reader says",
 }
 TRUST = {
     1: f"{LEAN}; the reading of L; {STATEMENT}",
@@ -594,17 +706,19 @@ TRUST = {
     4: f"{LEAN}; the definition Link4 in Links.lean",
     5: f"{LEAN}; the definition Link5 in Links.lean",
     6: f"{LEAN}; the definitions Link6, RExec, IsNearest, Check. It says nothing about C: that is link 7",
-    7: "the C printer, the compiler (no fused or reordered operations), the hardware (rounds to nearest, keeps\n"
-       "                 subnormal numbers); a test is not a proof",
+    "7a": f"{LEAN}; our reader, the definitions in CReader.lean (what this small part of C means); REval and\n"
+          "                 RExec (what a rounded run of a program is); the comparison of the bytes of step.c with the text in\n"
+          "                 Chain.lean, in Python",
+    "7b": "the compiler with these flags (no fused or reordered operations); the hardware (rounds to nearest, keeps\n"
+          "                 subnormal numbers); <math.h>; the caller main.c; a test is not a proof",
 }
 
 
 NEED = {1: ["link1_verified"], 2: ["link2_verified"], 3: ["link3"], 4: ["link4"], 5: ["link5"],
-        6: [PIN, "link6_energy", "link6"]}
+        6: [PIN, "link6_energy", "link6"], "7a": ["reads_back", "text_to_bound"]}
 
 
-def judge(items: list[Item], mine: list[Item], need: list[str], results: dict,
-          definitions: str | None = None) -> tuple[str, str, str]:
+def judge(items: list[Item], mine: list[Item], need: list[str], results: dict, definitions: str) -> tuple[str, str, str]:
     """(verdict, what backs it, note) of the row that rests on the items `mine`, from Lean's answers."""
     no = [i for i in mine if i.verdict == REFUTED and results[i.name].ok]
     yes = [i for i in mine if i.verdict == VERIFIED]
@@ -618,20 +732,45 @@ def judge(items: list[Item], mine: list[Item], need: list[str], results: dict,
     return UNKNOWN, "nothing", note
 
 
-def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str]) -> list[Row]:
+def link7(K: Kernel, items: list[Item], results: dict, c_result: tuple[str, str], definitions: str, link6: str,
+          mismatch: str, starts: str) -> list[Row]:
+    """The rows 7a and 7b. Neither stands in for the other. `link6`: the verdict of link 6. `mismatch`: why the files are
+    not about one text, else empty. `starts`: how the starts of the test lie in the range of link 6."""
+    parts = link6_parts(items)
+    if mismatch:
+        a = UNKNOWN, "nothing", mismatch
+        c_result = NOT_TESTED, mismatch
+    elif parts is None:
+        a = UNKNOWN, "nothing", "no proof was attempted: there is no theorem of link 6 about this program"
+    else:
+        a = judge(items, [i for i in items if i.link == "7a"], NEED["7a"], results, definitions)
+        if a[0] == VERIFIED and link6 != VERIFIED:
+            a = UNKNOWN, "nothing", f"text_to_bound rests on link 6, which is {link6}"
+    verdict, backed = c_result
+    if verdict == TESTED:
+        backed += f"; {compiler()}"
+        if a[0] != VERIFIED:
+            starts += ". Tested against the derived program only: 7a does not show that the reader reads that program"
+    what = WHAT["7a"].format(program=parts[0].strip("()") if parts else "none")
+    return [Row("7a", what, *a[:2], TRUST["7a"], a[2]), Row("7b", WHAT["7b"], verdict, backed, TRUST["7b"], starts)]
+
+
+def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str], definitions: str | None = None,
+         mismatch: str = "") -> list[Row]:
+    K = d.kernel()
+    definitions = definitions or with_text(preamble(), kernel_c.emit(K))
     fill = {"q": d.q, "w": d.w, "eom": d.eom, "energy": d.energy, "hamiltonian": d.hamiltonian}
     out = []
     for n in range(1, 7):
         mine = [i for i in items if i.link == n or (n == 6 and i.name == PIN)]
-        verdict, backed, note = judge(items, mine, NEED[n], results)
+        verdict, backed, note = judge(items, mine, NEED[n], results, definitions)
         out.append(Row(n, WHAT[n].format(**fill), verdict, backed, TRUST[n], note))
-    K = d.kernel()
     where = [f"{n} {'inside' if in_range(K, doubles(K, s)) else 'outside'}" for n, s in enumerate(C_STARTS, 1)]
-    out.append(Row(7, WHAT[7], *c_result, TRUST[7], "starts and the range of link 6: " + ", ".join(where)))
-    return out
+    return out + link7(K, items, results, c_result, definitions, out[5].verdict, mismatch,
+                       "starts and the range of link 6: " + ", ".join(where))
 
 
-def _lines(items: list[Item], item: Item, definitions: str | None = None) -> range:
+def _lines(items: list[Item], item: Item, definitions: str) -> range:
     """The lines of the Lean file that hold this item."""
     k = items.index(item)
     first = lean_source(items[:k], definitions).count("\n") + 1
@@ -651,9 +790,9 @@ def _complete(need: list[str], yes: list[Item]) -> bool:
 
 
 def exit_code(rs: list[Row]) -> int:
-    """0 only if links 1 to 6 are all VERIFIED and the C test of link 7 passed. 1 otherwise."""
+    """0 only if links 1 to 6 and 7a are all VERIFIED and the C test, 7b, passed. 1 otherwise."""
     v = {r.link: r.verdict for r in rs}
-    return 0 if all(v.get(n) == VERIFIED for n in range(1, 7)) and v.get(7) == TESTED else 1
+    return 0 if all(v.get(n) == VERIFIED for n in (*range(1, 7), "7a")) and v.get("7b") == TESTED else 1
 
 
 def table(rs: list[Row]) -> str:
@@ -668,34 +807,79 @@ def table(rs: list[Row]) -> str:
 def summary(rs: list[Row]) -> str:
     left = [f"link {r.link} is {r.verdict}" for r in rs if r.verdict not in (VERIFIED, TESTED)]
     if exit_code(rs) == 0:
-        return "Links 1 to 6 are proved, link 6 on the range it states. Link 7 is tested, not proved."
+        return ("Links 1 to 6 are proved, link 6 on the range it states. Link 7a is proved, given our reader of C. Link 7b is "
+                "tested, not proved.\nTogether (reads_back, text_to_bound): the bytes of step.c that the compiler got mean one "
+                "program to our reader, and\nthe bound of link 6 holds for every rounded run of that program on the range of "
+                "link 6. That the compiled code\nruns that program is 7b.")
     return "The chain is NOT complete: " + "; ".join(left) + "."
 
 
-def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | None = None) -> tuple[list[Row], str]:
-    """The rows, and the text of the worked number."""
-    items = lean_items(d) if items is None else items
-    check = check or lean_backend.check_batch
-    results = check([(i.name, i.statement, i.proof) for i in items], preamble=preamble(), module=MODULES, opens=OPENS)
-    K = d.kernel()
+@dataclass(frozen=True)
+class Outcome:
+    """What one run gives to the rows."""
+    results: dict               # Lean's answers
+    c_result: tuple[str, str]
+    drift: list                 # the measured run; empty if there is none
+    definitions: str            # what stood in front of the theorems, with the text of step.c
+    mismatch: str               # why the files are not about one text, else empty
+
+
+def run_files(K: Kernel, items: list[Item], out: Path, definitions: str, check: Callable | None, starts: list,
+              measure: Callable[[Path], list]) -> Outcome:
+    """Lean on the step.c in `out`, then the C compiler on the same bytes: the text is taken out of the Chain.lean in
+    `out`, which must be what Lean checked. `measure`: the program -> the measured run, after a test that passed."""
+    step_c, chain = out / "step.c", out / "Chain.lean"
+    definitions = with_text(definitions, step_c.read_bytes().decode(errors="replace"))
+    results = (check or lean_backend.check_batch)([(i.name, i.statement, i.proof) for i in items], preamble=definitions,
+                                                  module=MODULES, opens=OPENS)
+    drift = []
     with tempfile.TemporaryDirectory() as tmp:
-        c_result, drift = c_test(K, kernel_c.emit(K), Path(tmp)), []
-        if c_result[0] == TESTED and is_pinned(K):
-            drift = drifts(K, Path(tmp) / "main", doubles(K, RUN_START), RUN_STEPS, RUN_EVERY)
-    if above := above_bound(drift):
-        c_result = TEST_FAILED, above
-    rs = rows(d, items, results, c_result)
-    return rs, worked_number(drift, rs[5].verdict)
+        try:
+            c_result = c_test(K, same_text(chain, step_c, lean_source(items, definitions)), Path(tmp), starts)
+        except NotTheText as why:
+            return Outcome(results, (NOT_TESTED, str(why)), [], definitions, str(why))
+        if c_result[0] == TESTED:
+            drift = measure(Path(tmp) / "main")
+    return Outcome(results, c_result, drift, definitions, "")
+
+
+def in_folder(run: Callable[[Path], tuple], write: Callable[[Path], object], out: Path | None) -> tuple:
+    """`run` on the files in `out`; without `out`, on files written for it in a temporary folder."""
+    if out is not None:
+        return run(out)
+    with tempfile.TemporaryDirectory() as tmp:
+        write(Path(tmp))
+        return run(Path(tmp))
+
+
+def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | None = None,
+              out: Path | None = None) -> tuple[list[Row], str]:
+    """The rows, and the text of the worked number. `out`: a folder that `write` has filled."""
+    items = lean_items(d) if items is None else items
+    K = d.kernel()
+
+    def measure(exe: Path) -> list:
+        return drifts(K, exe, doubles(K, RUN_START), RUN_STEPS, RUN_EVERY) if is_pinned(K) else []
+
+    def go(folder: Path) -> tuple[list[Row], str]:
+        r = run_files(K, items, folder, preamble(), check, C_STARTS, measure)
+        above = above_bound(r.drift)
+        rs = rows(d, items, r.results, (TEST_FAILED, above) if above else r.c_result, r.definitions, r.mismatch)
+        return rs, worked_number(r.drift, rs[5].verdict)
+    return in_folder(go, lambda folder: write(d, items, folder), out)
 
 
 def write(d: Derived, items: list[Item], out: Path, definitions: str | None = None) -> list[Path]:
+    """The claim files, step.c, and Chain.lean with the bytes of step.c as they are on the disk."""
     out.mkdir(parents=True, exist_ok=True)
     files = {f"{k}.json": json.dumps(v, indent=2) + "\n" for k, v in d.claims().items()}
-    files["step.c"] = kernel_c.emit(d.kernel())
-    files["Chain.lean"] = lean_source(items, definitions)
     for name, text in files.items():
         (out / name).write_text(text)
-    return [out / name for name in files]
+    step_c, chain = out / "step.c", out / "Chain.lean"
+    step_c.write_bytes(kernel_c.emit(d.kernel()).encode())
+    text = step_c.read_bytes().decode()
+    chain.write_bytes(lean_source(items, with_text(preamble() if definitions is None else definitions, text)).encode())
+    return [*(out / name for name in files), step_c, chain]
 
 
 def system(file: Path):
@@ -729,7 +913,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f'input: the rule "{spec["integrator"]}". It is chosen, not derived from L.')
     print("derived program: " + d.program_text)
     print(f"wrote {', '.join(p.name for p in written)} in {a.out}\n")
-    rs, worked = chain.run_chain(d, items=items)
+    rs, worked = chain.run_chain(d, items=items, out=a.out)
     print(table(rs) + "\n\n" + worked)
     print("\n" + chain.summary(rs))
     return exit_code(rs)

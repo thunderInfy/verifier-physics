@@ -97,12 +97,12 @@ def test_other_input_is_refused(spec, tmp_path, capsys):
 
 def test_without_lean_the_lean_rows_are_unknown(no_c):
     rs, _ = pq.run_chain(_derived(), check=_answer(False))
-    assert [r.verdict for r in rs] == [pl.UNKNOWN] * 6 + [pl.TESTED]
+    assert [r.verdict for r in rs] == [pl.UNKNOWN] * 7 + [pl.TESTED]
 
 
-def test_all_six_links_when_lean_accepts_everything(no_c):
+def test_all_links_when_lean_accepts_everything(no_c):
     rs, worked = pq.run_chain(_derived(), check=_answer(True))
-    assert [r.verdict for r in rs] == [pl.VERIFIED] * 6 + [pl.TESTED]
+    assert [r.verdict for r in rs] == [pl.VERIFIED] * 7 + [pl.TESTED]
     assert pl.exit_code(rs) == 0
     assert "Links 4 to 6 all hold for 0 < h <= 1/8, 0 <= lam <= 4, 1/4 <= w <= 2, 2^-10 <= H_0 <= 2, N <= 2^37." in pq.summary(rs)
     assert "h = 0.1, w = 1, lam = 1, q = 1, p = 0" in worked and "measured (one run, sampled)" in worked
@@ -112,17 +112,17 @@ def test_all_six_links_when_lean_accepts_everything(no_c):
 
 def test_no_bound_is_printed_when_link_6_is_not_verified(no_c):
     rs, worked = pq.run_chain(_derived(), check=_answer(True, but=["link6"]))
-    assert [r.verdict for r in rs] == [pl.VERIFIED] * 5 + [pl.UNKNOWN, pl.TESTED]
+    assert [r.verdict for r in rs] == [pl.VERIFIED] * 5 + [pl.UNKNOWN, pl.UNKNOWN, pl.TESTED]
     assert pl.exit_code(rs) == 1
-    assert pq.summary(rs) == "The chain is NOT complete: link 6 is UNKNOWN."
+    assert pq.summary(rs) == "The chain is NOT complete: link 6 is UNKNOWN; link 7a is UNKNOWN."
     assert "no bound is proved here: link 6 is UNKNOWN" in worked and "7.2e-9" not in worked
 
 
-def test_a_measured_drift_above_the_bound_fails_link_7(no_c, monkeypatch):
+def test_a_measured_drift_above_the_bound_fails_link_7b(no_c, monkeypatch):
     monkeypatch.setattr(pl, "drifts", lambda *_: [(5000, pl.eps(5000)), (10000, pl.eps(10000) * 2)])
     rs, _ = pq.run_chain(_derived(), check=_answer(True))
-    assert [r.verdict for r in rs] == [pl.VERIFIED] * 6 + [pl.TEST_FAILED]
-    assert "after 10000 steps is above eps" in rs[6].backed and pl.exit_code(rs) == 1
+    assert [r.verdict for r in rs] == [pl.VERIFIED] * 7 + [pl.TEST_FAILED]
+    assert "after 10000 steps is above eps" in rs[7].backed and pl.exit_code(rs) == 1
 
 
 @pytest.mark.parametrize("program", [(("p", "-p"),), (("q", "q"), ("p", "p")), pq.program("q", 18), "one iteration"])
@@ -133,7 +133,7 @@ def test_no_link_6_proof_is_attempted_for_another_program(program, no_c):
         program = pq.program(pq._slope(pq.to_poly(parse(SPEC["lagrangian"]), {})), 1)
     d = replace(d, program=program)
     items = pq.lean_items(d)
-    assert 6 not in {i.link for i in items}
+    assert not {6, "7a"} & {i.link for i in items}
     rs, worked = pq.run_chain(d, check=_answer(True), items=items)
     assert rs[5].verdict == pl.UNKNOWN and rs[5].note.startswith("no proof was attempted")
     assert pl.exit_code(rs) == 1 and "7.2e-9" not in worked
@@ -158,8 +158,9 @@ def test_the_rounding_proof_is_loaded_only_with_link_6(program, no_c, monkeypatc
         seen.append(preamble)
         return _answer(True)(items)
     pq.run_chain(d, check=check, items=items)
-    same = [text == want for text in seen]
-    assert same == [True] * 7                               # Lean once, then the rows of links 1 to 6
+    whole = pl.with_text(want, kernel_c.emit(d.kernel()))
+    same = [text == whole for text in seen]
+    assert same == [True] * (8 if program is None else 7)   # Lean once, then the rows of links 1 to 6, and 7a
     pq.write(d, items, tmp_path)
     chain = (tmp_path / "Chain.lean").read_text()
     written = want in chain, rounding in chain
@@ -167,14 +168,15 @@ def test_the_rounding_proof_is_loaded_only_with_link_6(program, no_c, monkeypatc
 
 
 @pytest.mark.parametrize("name, links", [
-    (pl.PIN, {4, 5, 6}), (pq.ENERGY, {4, 5, 6}), ("link2_energy", {2}), ("link3", {3}), ("link4_defect", {4}), ("link4", {4}),
-    ("link5", {5}), ("link5_energy", {5, 6}), ("link6", {6})])
+    (pl.PIN, {4, 5, 6, "7a"}), (pq.ENERGY, {4, 5, 6, "7a"}), ("link2_energy", {2}), ("link3", {3}), ("link4_defect", {4}), ("link4", {4}),
+    ("link5", {5}), ("link5_energy", {5, 6, "7a"}), ("link6", {6, "7a"}),
+    ("reads_back", {"7a"}), ("text_to_bound", {"7a"})])
 def test_each_link_needs_all_its_theorems(name, links, no_c):
     items = pq.lean_items(_derived())
     assert name in [i.name for i in items]
     for rs, _ in (pq.run_chain(_derived(), check=_answer(True, but=[name]), items=items),
                   pq.run_chain(_derived(), check=_answer(True), items=[i for i in items if i.name != name])):
-        assert {r.link for r in rs[:6] if r.verdict != pl.VERIFIED} == links
+        assert {r.link for r in rs[:7] if r.verdict != pl.VERIFIED} == links
 
 
 def test_the_bounds_in_the_lean_definitions_are_the_ones_printed():
