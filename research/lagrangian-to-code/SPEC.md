@@ -1,0 +1,53 @@
+# SPEC v1: from a Lagrangian to running code, harmonic oscillator
+
+Goal: ONE command takes `L = v^2/2 - w^2 q^2/2` and produces the equations, a time-stepping program, C code, and one Lean
+theorem that bounds the energy drift of the rounded program over N steps. Every link is either proved in Lean or listed as trusted.
+
+## The chain
+| # | Link | Status wanted |
+|---|---|---|
+| 1 | L -> equation of motion `qdd = -w^2 q` | derived by untrusted Python, proved with the existing `EulerLagrange.lean` (`verified_meaning_at`) |
+| 2 | H = v^2/2 + w^2 q^2/2 is constant along real solutions | existing `Conserved.lean` (`conserved_meaning`) |
+| 3 | L -> discrete Lagrangian `L_d(q0,q1) = h L((q0+q1)/2, (q1-q0)/h)` | built from L by a fixed rule (midpoint), not typed in by hand |
+| 4 | program step (q,p) -> (q',p') holds IFF `p = -D1 L_d(q,q')` and `p' = D2 L_d(q,q')` (real derivatives) | NEW Lean theorem; h > 0, w > 0 |
+| 5 | exact arithmetic: H(z_N) = H(z_0) for every N, no "orbit stays in D" hypothesis left | from `kernel_conserves_meaning`; discharge the domain hypothesis (D mentions only h, w) |
+| 6 | binary64 arithmetic: `|H(z_N) - H(z_0)| <= eps(N) * H(z_0)` | NEW Lean theorem, the rounding half |
+| 7 | C text from the same program | existing `kernel_c.emit`; printer, compiler and hardware TRUSTED, tested bit for bit |
+
+Link 4 matters because energy conservation alone is weak: the program that does nothing conserves energy exactly.
+
+## The pinned program (both halves use exactly this)
+The program in `benchmark/kernels/oscillator-implicit-midpoint.json`, node for node as `physverify/kernel.py` parses it:
+`qn := ((4 - h^2*w^2)*q + 4*h*p)/(4 + h^2*w^2)`; `p := ((4 - h^2*w^2)*p - 4*h*w^2*q)/(4 + h^2*w^2)`; `q := qn`.
+The generator must output this program from L; if its natural form differs, normalise it. Do not change the pinned program without telling
+the owner of the other half.
+
+In Lean it is defined once, as `midpointProg` in `lean/PhysVerify/MidpointProgram.lean`, with a test against the serialised JSON. The
+rounding half owns that file; the exact half imports or matches it, never a second copy.
+
+## The rounding half (link 6)
+- Values: the binary64 format WITHOUT an upper exponent limit, as a set of reals (a nearest FINITE number would saturate where IEEE gives
+  infinity). Rounding: the result of each + - * / is SOME nearest number of that format to the exact result (any tie rule). Derive the relative error 2^-53 and the underflow term from that definition; do not assume them.
+- Semantics: a relation "the rounded program can take state z to z'" over the same `Prog`/`Expr` as `exec`, with a rounding at each operation
+  the C performs: `powi` is `kp_ipow`'s multiplication loop, and a literal n/d is the division n.0/d.0.
+- H is evaluated exactly on the rounded states. The theorem says nothing about an energy printed by the program.
+- Range: h, w binary64, h in [2^-10, 1], w in [1/4, 4], 2^-20 <= H(z_0) <= 2^20. Narrowing to one fixed (h, w) is an acceptable
+  first landing if the statement says so.
+- No overflow is a CONCLUSION: every exact intermediate is proved below the overflow threshold, by induction on the energy bound itself.
+- Underflow can happen (q or p near 0). Its 2^-1075 terms are carried and absorbed using the lower bound on H(z_0).
+- A rounded run EXISTS from every allowed start (proved), so the bound is not vacuous.
+- Target: N = 10^6 steps, relative drift at most 1e-8, with an explicit eps(N). Hand count, maximised numerically: 25.6u per
+  step, 2.84e-9 at 10^6 steps, worst at h w = 4 (a first-order hand count, not machine-checked).
+
+## Traps that must fail, each at the named link
+sign-flipped potential in L with the old H (2); a wrong equation of motion (1); the do-nothing program (4); explicit Euler (4 and 5);
+the two assignments swapped without the temporary (4).
+
+## Not claimed in v1
+Closeness of q(t) to the true solution; nonlinear systems (this method does not conserve a general nonlinear energy exactly); a proved C
+printer or compiler; that any of this is new. Prior work to cite after reading: Kellison and Appel, "Verified Numerical Methods for
+Ordinary Differential Equations" (2022), and the VerifiedLeapfrog repository (Coq, C leapfrog for this same oscillator).
+
+## Done
+One Lean theorem whose hypotheses are only the ranges above and "z_k is a rounded run of the pinned program", concluding link 6, printed beside
+links 1-5 by one command, with axioms at most propext, Classical.choice, Quot.sound, no sorry, no native_decide.
