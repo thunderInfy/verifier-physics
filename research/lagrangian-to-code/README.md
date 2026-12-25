@@ -126,13 +126,13 @@ the rule; the command derives D from L by exact polynomial division.
 
 The step is not variational and not symplectic, and keeping H says nothing about phase accuracy.
 
-This is the output, run on 2026-12-25. It exits with 1, because link 6 is open.
+This is the output, run on 2026-12-25. It exits with 0.
 
 ```
 quartic oscillator: L = q_dot^2/2 - w^2*q^2/2 - lam*q^4/4
 input: the rule "energy-keeping". It is chosen, not derived from L.
 derived program: m := p; 18 times: (y := q + h*m; m := p - (0.5*h)*((q + y)*(0.5*(w*w) + (0.25*lam)*(q*q + y*y)))); q := q + h*m; p := 2*m - p
-wrote 1-equation-of-motion.json, 2-energy.json, 3-discrete-lagrangian.json, 4-program.json, step.c, Chain.lean in /tmp/w2732/quartic2
+wrote 1-equation-of-motion.json, 2-energy.json, 3-discrete-lagrangian.json, 4-program.json, step.c, Chain.lean in /tmp/w2736/quartic
 
 [1] VERIFIED: L gives the equation of motion q_ddot = -w^2*q - lam*q^3
       backed by: Lean theorem link1_verified_0
@@ -159,46 +159,61 @@ wrote 1-equation-of-motion.json, 2-energy.json, 3-discrete-lagrangian.json, 4-pr
       0 <= w <= 2, H_0 <= 2, N <= 2^45
       backed by: Lean theorems generated_program_is_the_pinned_one, energy_is_quarticH, link5, link5_energy
       trusted:   Lean and Mathlib; the definitions Link5, StepRange, IsHamiltonian in LinksQuartic.lean
-[6] UNKNOWN: doubles: a bound on the energy error with every operation rounded to nearest
-      backed by: nothing
-      trusted:   nothing is claimed
-      note:      the rounding proof for this program is not connected yet
+[6] VERIFIED: doubles: with every operation rounded to nearest, |H_N - H_0| <= eps(N) H_0 after N program steps, where
+      H = (2*p^2 + 2*w^2*q^2 + lam*q^4)/4 is evaluated exactly on the computed states,
+      eps(N) = N * 2^-47, eps(10^6) = 7.2e-9 (rounded up); no operation overflows or divides by 0. It bounds the
+      energy only, not the phase. Range: 0 <= h <= 1/8, 0 <= lam <= 4, 1/4 <= w <= 2, 2^-10 <= H_0 <= 2, N <= 2^37
+      backed by: Lean theorems generated_program_is_the_pinned_one, energy_is_quarticH, link5_energy, link6
+      trusted:   Lean and Mathlib; the definitions Link6, RExec, IsNearest, Check. It says nothing about C: that is link 7
 [7] TESTED: the C file does what the program does
       backed by: 4 starts x 1000 steps, every bit equal to the Python doubles
       trusted:   the C printer, the compiler (no fused or reordered operations), the hardware (rounds to nearest, keeps
                  subnormal numbers); a test is not a proof
-      note:      all 4 starts are inside h in [2^-10, 1/8], w in [1/4, 2], lam in [1/4, 4], H_0 in [2^-10, 2]
+      note:      all 4 starts are inside 0 < h <= 1/8, 0 <= lam <= 4, 1/4 <= w <= 2, 2^-10 <= H_0 <= 2
 
 one run of the C program: h = 0.1, w = 1, lam = 1, q = 1, p = 0, 10^6 steps; largest |H - H0| / H0:
       measured (one run, sampled):     7.49e-13   (exact energy at every 5000th step and at the end)
-      no bound on the rounding error is proved here: link 6 is UNKNOWN
+      proved (every run in the range): 7.2e-9    (eps(10^6) = 10^6 * 2^-47, rounded up)
 
-The chain is NOT complete: link 6 is UNKNOWN. Link 6: the rounding proof for this program is not connected yet.
+Links 1 to 6 are proved, link 6 on the range it states. Link 7 is tested, not proved.
+Links 4 to 6 all hold for 0 < h <= 1/8, 0 <= lam <= 4, 1/4 <= w <= 2, 2^-10 <= H_0 <= 2, N <= 2^37.
+Links 5 and 6 bound the energy only. The step is not variational and not symplectic, and nothing is claimed about the phase.
 ```
 
-- Proved in Lean: links 1 to 5, in exact arithmetic, on the ranges in the rows. Link 4 compares the program with the
-  midpoint discrete Lagrangian, which the program does not come from: it solves those equations only up to the defect
+- Proved in Lean: links 1 to 5 in exact arithmetic and link 6 for the program with every operation rounded to nearest,
+  each on the range in its row. Link 4 compares the program with the midpoint discrete Lagrangian, which the program does
+  not come from: it solves those equations only up to the defect
   `h^3 lam s m^2/8` and the residual `rho`. The bound on `rho` carries the content. Without it the first two lines also
   hold for the step `(q,p) -> (q,-p)`, which keeps H exactly. Link 5 bounds the change of H; it does not say H is
   conserved, because the solver stops after 18 iterations.
 - Tested: link 7, on four starts near different corners of its range. The measured run is one run, not a bound.
-- Open: link 6. Nothing is proved about rounding for this program.
+- Link 6 bounds the energy only, with H evaluated in exact arithmetic on the computed states. Its proof is in
+  [lean/QuarticRounding.lean](lean/QuarticRounding.lean) and is described in [ROUNDING.md](ROUNDING.md). That the C program
+  rounds this way is link 7, a test and not a proof.
+- All of links 4 to 6 hold for `0 < h <= 1/8`, `0 <= lam <= 4`, `1/4 <= w <= 2`, `2^-10 <= H_0 <= 2` and `N <= 2^37`.
+  `h > 0` comes from link 4, the lower limits on `w` and `H_0` from link 6.
 
-The definitions to read are `Link3`, `Link4`, `Link5`, `StepRange`, `IsDefect`, `IsEnergy` and `IsHamiltonian` in
-[lean/LinksQuartic.lean](lean/LinksQuartic.lean), and `quarticProg` and `quarticD` in
-[lean/QuarticStep.lean](lean/QuarticStep.lean). Lean checks that the derived program is `quarticProg 18`. The constants
-0.5 and 0.25 are the literals 1/2 and 1/4 in Lean and `(1.0 / 2.0)` and `(1.0 / 4.0)` in the C file, which are exactly
+The definitions to read are `Link3`, `Link4`, `Link5`, `Link6`, `StepRange`, `IsDefect`, `IsEnergy` and `IsHamiltonian` in
+[lean/LinksQuartic.lean](lean/LinksQuartic.lean), `quarticProg` and `quarticD` in
+[lean/QuarticStep.lean](lean/QuarticStep.lean), and for link 6 `RExec`, `IsNearest`, `F64` and `Check` in
+[lean/PhysVerify/Rounded.lean](../../lean/PhysVerify/Rounded.lean). Lean checks that the derived program is
+`quarticProg 18`. The constants 0.5 and 0.25 are the literals 1/2 and 1/4 in Lean and `(1.0 / 2.0)` and `(1.0 / 4.0)` in the C file, which are exactly
 those doubles.
 
 | broken on purpose | what Lean says |
 |---|---|
-| the step `(q,p) -> (q,-p)` | link 4 REFUTED, link 5 UNKNOWN |
-| a program that does nothing | link 4 REFUTED, link 5 UNKNOWN |
-| 1 iteration instead of 18 | links 4 and 5 REFUTED |
-| the defect term left out of link 4 | link 4 REFUTED |
-| the sign of `lam` flipped in L, old energy kept | link 2 REFUTED; links 4 and 5 not VERIFIED |
+| the step `(q,p) -> (q,-p)` | link 4 REFUTED, links 5 and 6 UNKNOWN |
+| a program that does nothing | link 4 REFUTED, links 5 and 6 UNKNOWN |
+| 1 iteration instead of 18 | links 4 and 5 REFUTED, link 6 UNKNOWN |
+| doing nothing, passed off as the pinned program | links 4, 5 and 6 UNKNOWN: Lean rejects that they are equal |
+| the defect term left out of link 4 | link 4 REFUTED; links 5 and 6 hold, they do not mention it |
+| the sign of `lam` flipped in L, old energy kept | link 2 REFUTED; links 4, 5 and 6 not VERIFIED |
+| `2*lam*q^4` instead of `lam*q^4` in the energy | Lean rejects the proof of link 6, whose bound is about the energy of L |
+| the bound of link 6 replaced by 0 | Lean rejects the proof of link 6 |
 
-The first two steps do keep H. Link 5 is UNKNOWN for them because we attempt its proof only for the pinned program.
+The first two steps do keep H, so calling links 5 and 6 VERIFIED for them would not be false. What stops them is link 4.
+Links 5 and 6 are UNKNOWN for them because their theorems are about our program and no other proof is tried. A rejected
+proof, as in the last row, does not show that the statement is false.
 
 ## What is not claimed
 

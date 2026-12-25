@@ -1527,7 +1527,7 @@ def test_pipeline_trap_energy_with_the_wrong_factor_breaks_link_6():
     assert _verdicts(hamiltonian="p^2 + w^2*q^2") == ["VERIFIED"] * 4 + ["UNKNOWN"] * 2
 
 
-# The quartic oscillator (`physverify/pipeline_quartic.py`): links 1 to 5, and its traps.
+# The quartic oscillator (`physverify/pipeline_quartic.py`): links 1 to 6, and its traps.
 
 def _quartic(**change):
     from dataclasses import replace
@@ -1542,16 +1542,17 @@ def _quartic_rows(**change):
 
 
 @needs_lean
-def test_quartic_pipeline_links_1_to_5_are_proved_and_6_is_open():
+def test_quartic_pipeline_links_1_to_6_are_proved():
     from physverify import pipeline as pl
     rs = _quartic_rows()
-    assert [r.verdict for r in rs] == ["VERIFIED"] * 5 + ["UNKNOWN"], pl.table(rs)
+    assert [r.verdict for r in rs] == ["VERIFIED"] * 6, pl.table(rs)
 
 
 @needs_lean
 @pytest.mark.parametrize("program", [(("p", "-p"),), (("q", "q"), ("p", "p"))], ids=["flip", "do-nothing"])
 def test_quartic_pipeline_trap_a_step_that_only_keeps_the_energy_fails_at_link_4(program):
-    """Both keep H exactly. Only the bound on rho tells them from the program: it is refuted at a point."""
+    """Both keep H exactly, so a VERIFIED at link 6 would not be false. What stops them is link 4: the bound on rho is
+    refuted at a point. Link 6 is UNKNOWN because its theorem is about our program, and no other proof is tried."""
     assert [r.verdict for r in _quartic_rows(program=program)] == ["VERIFIED"] * 3 + ["REFUTED", "UNKNOWN", "UNKNOWN"]
 
 
@@ -1567,7 +1568,47 @@ def test_quartic_pipeline_trap_one_iteration_fails_at_links_4_and_5():
 @needs_lean
 def test_quartic_pipeline_trap_without_the_defect_term_link_4_is_refuted():
     rs = _quartic_rows(defect="0")
-    assert [r.verdict for r in rs] == ["VERIFIED"] * 3 + ["REFUTED", "VERIFIED", "UNKNOWN"]
+    assert [r.verdict for r in rs] == ["VERIFIED"] * 3 + ["REFUTED", "VERIFIED", "VERIFIED"]
+
+
+def _quartic_link6(preamble=None, **change):
+    """Lean's answers for the theorems of link 6."""
+    from physverify import pipeline as pl
+    pq, d = _quartic(**change)
+    items = [i for i in pq.lean_items(d) if i.name in pq.NEED[6]]
+    out = lean_backend.check_batch([(i.name, i.statement, i.proof) for i in items], module=pl.MODULES, opens=pl.OPENS,
+                                   preamble=preamble or pq.preamble())
+    return {i.name: out[i.name].ok for i in items}
+
+
+@needs_lean
+def test_quartic_pipeline_trap_bound_zero_is_rejected():
+    """The same proof does not show a drift of 0. A rejected proof does not show that the statement is false."""
+    from physverify import pipeline as pl
+    pq, _ = _quartic()
+    good = "≤ N * (2 : ℝ) ^ (-47 : ℤ) * J.eval (z 0)"
+    assert pq.preamble().count(good) == 1
+    assert _quartic_link6(pq.preamble().replace(good, "≤ N * (0 : ℝ) * J.eval (z 0)")) == {
+        pl.PIN: True, pq.ENERGY: True, "link5_energy": True, "link6": False}
+
+
+@needs_lean
+def test_quartic_pipeline_trap_wrong_lam_term_in_the_energy_breaks_link_6():
+    from physverify import pipeline as pl
+    pq, good = _quartic()
+    wrong = "(2*p^2 + 2*w^2*q^2 + 2*lam*q^4)/4"
+    assert good.hamiltonian == wrong.replace("2*lam", "lam")
+    assert _quartic_link6(hamiltonian=wrong) == {pl.PIN: True, pq.ENERGY: False, "link5_energy": False, "link6": False}
+
+
+@needs_lean
+def test_quartic_pipeline_trap_wrong_program_called_the_pinned_one_fails_in_lean(monkeypatch):
+    """If Python wrongly said that doing nothing is `quarticProg 18`, Lean would reject that, and link 6 with it."""
+    from physverify import pipeline as pl
+    pq, d = _quartic(program=(("q", "q"), ("p", "p")))
+    monkeypatch.setattr(pq, "is_pinned", lambda K: True)
+    rs, _ = pq.run_chain(d)
+    assert [r.verdict for r in rs[3:6]] == ["UNKNOWN"] * 3 and pl.PIN in rs[5].note
 
 
 @needs_lean

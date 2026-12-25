@@ -1,9 +1,9 @@
 /-!
-# Links 3 to 5 for the quartic oscillator (one coordinate, the parameters `lam` and `w`)
+# Links 3 to 6 for the quartic oscillator (one coordinate, the parameters `lam` and `w`)
 
-This text is trusted for its definitions (`Link3`, `Link4`, `Link5`, `IsEnergy`, `IsHamiltonian`, `StepRange`: what the
-statements say, together with `quarticD` of `QuarticStep.lean`). Its theorems are checked by Lean.
-`physverify/pipeline_quartic.py` puts it below `QuarticStep.lean` in the Lean file it writes.
+This text is trusted for its definitions (`Link3`, `Link4`, `Link5`, `Link6`, `IsEnergy`, `IsHamiltonian`, `StepRange`:
+what the statements say, together with `quarticD` of `QuarticStep.lean`). Its theorems are checked by Lean.
+`physverify/pipeline_quartic.py` puts it below `QuarticStep.lean` and `QuarticRounding.lean` in the Lean file it writes.
 
 Layouts: `L` reads `q` 0, `q_dot` 1, `q_ddot` 2, `lam` 3, `w` 4. `Ld` and the defect read `q0` 0, `q1` 1, `q2` 2, `h` 3,
 `lam` 4, `w` 5. A program reads `q` 0, `p` 1, `h` 2, `lam` 3, `w` 4; its temporaries come after.
@@ -57,6 +57,20 @@ def Link5 (P : Prog) (J : Expr) : Prop :=
   (∀ env : ℕ → ℝ, StepRange env → J.eval env ≤ 2.02 → KernelOK P J env) ∧
   ∀ z : ℕ → ℕ → ℝ, (∀ k, z (k + 1) = exec P (z k)) → StepRange (z 0) → J.eval (z 0) ≤ 2 →
     ∀ N : ℕ, N ≤ 2 ^ 45 → |J.eval (z N) - J.eval (z 0)| ≤ N * (2 : ℝ) ^ (-52 : ℤ) * J.eval (z 0)
+
+/-- Link 6: `P` with every operation rounded to a nearest binary64 number (`RExec`). For a start with `h` in `[0, 1/8]`,
+`lam` in `[0, 4]`, `w` in `[1/4, 2]` and `J` in `[2^-10, 2]`, and `N ≤ 2^37`, every rounded run of `N` steps changes `J`,
+evaluated exactly at the computed states, by at most `N 2^-47` times its first value, and every condition the run lists
+holds (no overflow, no zero divisor: `Check.Ok`). The start may be any real numbers, so binary64 numbers are included. And
+from every start there is an endless rounded run. This is about the energy only, not about the position along the orbit. -/
+def Link6 (P : Prog) (J : Expr) : Prop :=
+  (∀ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check) (N : ℕ),
+    z 0 2 ∈ Set.Icc (0 : ℝ) (1 / 8) → z 0 3 ∈ Set.Icc (0 : ℝ) 4 → z 0 4 ∈ Set.Icc (1 / 4 : ℝ) 2 →
+    J.eval (z 0) ∈ Set.Icc ((2 : ℝ) ^ (-10 : ℤ)) 2 →
+    (∀ k < N, RExec P (z k) (z (k + 1)) (tr k)) → N ≤ 2 ^ 37 →
+    |J.eval (z N) - J.eval (z 0)| ≤ N * (2 : ℝ) ^ (-47 : ℤ) * J.eval (z 0) ∧ ∀ k < N, ∀ c ∈ tr k, c.Ok) ∧
+  ∀ env : ℕ → ℝ, ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = env ∧
+    ∀ k, RExec P (z k) (z (k + 1)) (tr k)
 
 /-- `H(q, v)` is the energy of `L`: `H = v dL/dv - L`, with Mathlib's `deriv`. -/
 def IsEnergy (L H : Expr) : Prop :=

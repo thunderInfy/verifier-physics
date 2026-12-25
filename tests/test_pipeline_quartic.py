@@ -100,24 +100,54 @@ def test_without_lean_the_lean_rows_are_unknown(no_c):
     assert [r.verdict for r in rs] == [pl.UNKNOWN] * 6 + [pl.TESTED]
 
 
-def test_link_6_stays_unknown_when_lean_accepts_everything(no_c):
+def test_all_six_links_when_lean_accepts_everything(no_c):
     rs, worked = pq.run_chain(_derived(), check=_answer(True))
+    assert [r.verdict for r in rs] == [pl.VERIFIED] * 6 + [pl.TESTED]
+    assert pl.exit_code(rs) == 0
+    assert "Links 4 to 6 all hold for 0 < h <= 1/8, 0 <= lam <= 4, 1/4 <= w <= 2, 2^-10 <= H_0 <= 2, N <= 2^37." in pq.summary(rs)
+    assert "h = 0.1, w = 1, lam = 1, q = 1, p = 0" in worked and "measured (one run, sampled)" in worked
+    assert "proved (every run in the range): 7.2e-9 " in worked
+    assert Fraction("7.1e-9") < pl.eps(10 ** 6) <= Fraction("7.2e-9")
+
+
+def test_no_bound_is_printed_when_link_6_is_not_verified(no_c):
+    rs, worked = pq.run_chain(_derived(), check=_answer(True, but=["link6"]))
     assert [r.verdict for r in rs] == [pl.VERIFIED] * 5 + [pl.UNKNOWN, pl.TESTED]
-    assert rs[5].note == "the rounding proof for this program is not connected yet"
     assert pl.exit_code(rs) == 1
-    assert pq.summary(rs).startswith("The chain is NOT complete: link 6 is UNKNOWN.")
-    assert "measured (one run, sampled)" in worked and "proved (" not in worked
+    assert pq.summary(rs) == "The chain is NOT complete: link 6 is UNKNOWN."
+    assert "no bound is proved here: link 6 is UNKNOWN" in worked and "7.2e-9" not in worked
+
+
+def test_a_measured_drift_above_the_bound_fails_link_7(no_c, monkeypatch):
+    monkeypatch.setattr(pl, "drifts", lambda *_: [(5000, pl.eps(5000)), (10000, pl.eps(10000) * 2)])
+    rs, _ = pq.run_chain(_derived(), check=_answer(True))
+    assert [r.verdict for r in rs] == [pl.VERIFIED] * 6 + [pl.TEST_FAILED]
+    assert "after 10000 steps is above eps" in rs[6].backed and pl.exit_code(rs) == 1
+
+
+@pytest.mark.parametrize("program", [(("p", "-p"),), (("q", "q"), ("p", "p")), pq.program("q", 18), "one iteration"])
+def test_no_link_6_proof_is_attempted_for_another_program(program, no_c):
+    """Lean's answer cannot matter: there is no theorem to accept."""
+    d = _derived()
+    if program == "one iteration":
+        program = pq.program(pq._slope(pq.to_poly(parse(SPEC["lagrangian"]), {})), 1)
+    d = replace(d, program=program)
+    items = pq.lean_items(d)
+    assert 6 not in {i.link for i in items}
+    rs, worked = pq.run_chain(d, check=_answer(True), items=items)
+    assert rs[5].verdict == pl.UNKNOWN and rs[5].note.startswith("no proof was attempted")
+    assert pl.exit_code(rs) == 1 and "7.2e-9" not in worked
 
 
 @pytest.mark.parametrize("name, links", [
-    (pl.PIN, {4, 5}), (pq.ENERGY, {4, 5}), ("link2_energy", {2}), ("link3", {3}), ("link4_defect", {4}), ("link4", {4}),
-    ("link5", {5}), ("link5_energy", {5})])
+    (pl.PIN, {4, 5, 6}), (pq.ENERGY, {4, 5, 6}), ("link2_energy", {2}), ("link3", {3}), ("link4_defect", {4}), ("link4", {4}),
+    ("link5", {5}), ("link5_energy", {5, 6}), ("link6", {6})])
 def test_each_link_needs_all_its_theorems(name, links, no_c):
     items = pq.lean_items(_derived())
     assert name in [i.name for i in items]
     for rs, _ in (pq.run_chain(_derived(), check=_answer(True, but=[name]), items=items),
                   pq.run_chain(_derived(), check=_answer(True), items=[i for i in items if i.name != name])):
-        assert {r.link for r in rs[:5] if r.verdict != pl.VERIFIED} == links
+        assert {r.link for r in rs[:6] if r.verdict != pl.VERIFIED} == links
 
 
 def test_the_bounds_in_the_lean_definitions_are_the_ones_printed():
@@ -127,14 +157,23 @@ def test_the_bounds_in_the_lean_definitions_are_the_ones_printed():
     assert "0 < env 2 ∧ env 2 ≤ 1 / 8 ∧ 0 ≤ env 3 ∧ env 3 ≤ 4 ∧ 0 ≤ env 4 ∧ env 4 ≤ 2" in text
     for n in (4, 5):
         assert "0 < h <= 1/8, 0 <= lam <= 4, 0 <= w <= 2" in pq.WHAT[n].replace("\n      ", " ")
+    assert "≤ N * (2 : ℝ) ^ (-47 : ℤ) * J.eval (z 0)" in text and "eps(N) = N * 2^-47" in pq.WHAT[6]
+    assert ("z 0 2 ∈ Set.Icc (0 : ℝ) (1 / 8) → z 0 3 ∈ Set.Icc (0 : ℝ) 4 → z 0 4 ∈ Set.Icc (1 / 4 : ℝ) 2 →\n"
+            "    J.eval (z 0) ∈ Set.Icc ((2 : ℝ) ^ (-10 : ℤ)) 2 →\n"
+            "    (∀ k < N, RExec P (z k) (z (k + 1)) (tr k)) → N ≤ 2 ^ 37 →") in text
+    assert "0 <= h <= 1/8, 0 <= lam <= 4, 1/4 <= w <= 2, 2^-10 <= H_0 <= 2, N <= 2^37" in pq.WHAT[6]
+    assert pq.RANGE == {"h": (0, Fraction(1, 8)), "lam": (0, 4), "w": (Fraction(1, 4), 2)}
+    assert pq.RANGE_H == (Fraction(1, 2 ** 10), 2)
 
 
 def test_every_start_is_in_the_range():
     d = _derived()
     K = d.kernel()
-    outside = [("1", "0", "1/7", "1", "1"), ("2", "0", "1/8", "1", "1")]
-    got = [pq.in_range(d, K, pl.doubles(K, s)) for s in [*pq.C_STARTS, pq.RUN_START, *outside]]
-    assert got == [True] * 5 + [False] * 2
+    inside = [*pq.C_STARTS, pq.RUN_START, ("1", "0", "1/8", "0", "2")]          # lam = 0 is allowed
+    outside = [("1", "0", "1/7", "1", "1"), ("2", "0", "1/8", "1", "1"), ("1", "0", "0", "1", "1"),
+               ("1", "0", "1/8", "1", "1/5"), ("1", "0", "1/8", "5", "1"), ("1/100", "0", "1/8", "1", "1")]
+    got = [pq.in_range(d, K, pl.doubles(K, s)) for s in [*inside, *outside]]
+    assert got == [True] * 6 + [False] * 6
 
 
 @pytest.mark.skipif(shutil.which("cc") is None, reason="no C compiler (cc) on PATH")

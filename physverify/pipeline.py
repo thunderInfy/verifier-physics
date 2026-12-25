@@ -547,9 +547,9 @@ def above_bound(drift: list[tuple[int, Fraction | float]]) -> str:
                  for k, x in drift if x > eps(k)), "")
 
 
-def worked_number(drift: list[tuple[int, Fraction | float]], link6: str) -> str:
+def worked_number(drift: list[tuple[int, Fraction | float]], link6: str, start: str = "h = 0.1, w = 1") -> str:
     """One measured run beside the bound. The bound is called proved only if link 6 is VERIFIED."""
-    out = "one run of the C program: h = 0.1, w = 1, q = 1, p = 0, 10^6 steps; largest |H - H0| / H0:\n"
+    out = f"one run of the C program: {start}, q = 1, p = 0, 10^6 steps; largest |H - H0| / H0:\n"
     if drift:
         out += (f"      measured (one run, sampled):     {float(max(x for _, x in drift)):.2e}"
                 f"   (exact energy at every {RUN_EVERY}th step and at the end)\n")

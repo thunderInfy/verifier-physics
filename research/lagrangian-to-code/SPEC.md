@@ -63,3 +63,24 @@ Ordinary Differential Equations" (2022), and the VerifiedLeapfrog repository (Co
 ## Done
 One Lean theorem whose hypotheses are only the ranges above and "z_k is a rounded run of the pinned program", concluding link 6, printed beside
 links 1-5 by one command, with axioms at most propext, Classical.choice, Quot.sound, no sorry, no native_decide.
+
+## Second system: the quartic oscillator
+`L = q_dot^2/2 - w^2 q^2/2 - lam q^4/4` with the rule `energy-keeping`, by the same command on `quartic.json`. The step and its 18
+iterations are our input, not derived from L. The step is not variational and not symplectic.
+
+| # | Link | Status |
+|---|---|---|
+| 1, 2, 3 | as above, with `V = w^2 q^2/2 + lam q^4/4` | proved |
+| 4 | the program solves the midpoint discrete equations up to a stated defect and a residual at most `2^-55 sqrt(2H)` | proved |
+| 5 | exact arithmetic: the energy changes by at most `N 2^-52 H_0` (not zero: the solver stops after 18 iterations) | proved |
+| 6 | every operation rounded to nearest: the energy changes by at most `N 2^-47 H_0`, and nothing overflows | proved |
+| 7 | the C file does what the program does | tested bit for bit, not proved |
+
+- Pinned program: `quartic-energy-step.json`, in Lean `quarticProg 18` (`lean/QuarticStep.lean`). For any other program link 6 is
+  UNKNOWN and no proof is attempted. It also needs Lean to accept that the derived H is the energy of L and the one in the bound.
+- Range where links 4 to 6 all hold: `0 < h <= 1/8`, `0 <= lam <= 4`, `1/4 <= w <= 2`, `2^-10 <= H_0 <= 2`, `N <= 2^37`. `h > 0` comes
+  from link 4, the lower limits on `w` and `H_0` from link 6. Each row states its own range.
+- H is evaluated in exact arithmetic on the computed states. A rounded run exists from every start (proved).
+- Traps: the flip `(q,p) -> (q,-p)`, doing nothing, one iteration instead of 18, a wrong `lam` term in the energy, a bound of 0. None
+  gets VERIFIED at link 6. The first two keep H, so that would not be false; link 4 is what stops them.
+- Not claimed: anything about the phase or the distance to the true solution, or about other steps, systems or ranges.

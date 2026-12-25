@@ -6,8 +6,9 @@ from L by exact polynomial division and writes the step as a straight line of as
 derived here is trusted: a row says VERIFIED or REFUTED only when Lean accepted the theorem for it.
 
 The step is not variational. Link 4 therefore says how far the program is from the discrete Euler-Lagrange equations of
-the midpoint discrete Lagrangian, and link 5 bounds the energy change instead of excluding it. Link 6 (rounding) is
-UNKNOWN. Exactly this Lagrangian and this rule are handled.
+the midpoint discrete Lagrangian, and link 5 bounds the energy change instead of excluding it. Link 6 bounds it for the
+program with every operation rounded to nearest. Links 5 and 6 are about the energy only: the step is not symplectic, and
+nothing is said about the phase. Exactly this Lagrangian and this rule are handled.
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ from pathlib import Path
 from . import kernel_c, lean_backend, pipeline, variational
 from .expr import parse, to_lean
 from .kernel import Kernel, load_kernel, qvalue, run
-from .pipeline import EVAL, LEAN, PIN, REFUTED, RUN, STATEMENT, TESTED, UNKNOWN, VERIFIED, Item, Refused, Row
+from .pipeline import EVAL, LEAN, PIN, REFUTED, RUN, TEST_FAILED, TESTED, VERIFIED, Item, Refused, Row
 from .variational import NotPolynomial, Poly, p_add, p_const, p_mul, p_var, to_poly
 
 HERE = pipeline.ROOT / "research/lagrangian-to-code"
@@ -157,7 +158,11 @@ LINK4_PROOF = f"""refine link4_quarticProg {{energy}} (fun q q' h lam w hh => ?_
   field_simp
   ring"""
 
-ENERGY = "energy_is_quarticH"           # with PIN, a side condition of links 4 and 5
+ENERGY = "energy_is_quarticH"           # with PIN, a side condition of links 4, 5 and 6
+
+LINK6_PROOF = f"""refine ⟨fun z tr N hh hlam hw hH hrun hN => ?_, LagrangianToCode.QuarticRounding.quartic_run_exists⟩
+simp only [{ENERGY}] at hH ⊢
+exact LagrangianToCode.QuarticRounding.quartic_energy_drift z tr N hh hlam hw hH hrun hN"""
 
 
 def is_pinned(K: Kernel) -> bool:
@@ -220,7 +225,8 @@ def lean_items(d: Derived) -> list[Item]:
                       Item(4, "link4", VERIFIED, f"Link4 {P} {Ld} {J} {defect}", proof)]
         items += [Item(5, "link5", VERIFIED, f"Link5 {P} {J}",
                        f"exact link5_quarticProg (fun env => by simp [{EVAL}]) {ENERGY}"),
-                  Item(5, "link5_energy", VERIFIED, f"IsHamiltonian {L} {J}", HAMILTONIAN_PROOF)]
+                  Item(5, "link5_energy", VERIFIED, f"IsHamiltonian {L} {J}", HAMILTONIAN_PROOF),
+                  Item(6, "link6", VERIFIED, f"Link6 {P} {J}", LINK6_PROOF)]
         return items
 
     four, five = bad_points(d, K)
@@ -237,7 +243,7 @@ def lean_items(d: Derived) -> list[Item]:
 
 
 def preamble() -> str:
-    return "\n".join((HERE / "lean" / f).read_text() for f in ("QuarticStep.lean", "LinksQuartic.lean"))
+    return "\n".join((HERE / "lean" / f"{f}.lean").read_text() for f in ("QuarticStep", "QuarticRounding", "LinksQuartic"))
 
 
 def write(d: Derived, items: list[Item], out: Path) -> list[Path]:
@@ -250,26 +256,16 @@ def write(d: Derived, items: list[Item], out: Path) -> list[Path]:
 C_STARTS = [("3/4", "1", "1/8", "4", "2"), ("-3/2", "-7/4", "1/1024", "1/4", "1/4"),
             ("1/50", "1/50", "1/10", "1/4", "2"), ("-1", "4/3", "1/9", "4", "1/4")]
 RUN_START = ("1", "0", "1/10", "1", "1")
-RUN_STEPS, RUN_EVERY = 10 ** 6, 5000
-RANGE = {"h": (Fraction(1, 2 ** 10), Fraction(1, 8)), "w": (Fraction(1, 4), 2), "lam": (Fraction(1, 4), 4)}
+RUN_STEPS, RUN_EVERY = pipeline.RUN_STEPS, pipeline.RUN_EVERY
+RANGE = {"h": (0, Fraction(1, 8)), "lam": (0, 4), "w": (Fraction(1, 4), 2)}         # of link 6; link 4 needs h > 0
 RANGE_H = (Fraction(1, 2 ** 10), 2)
-RANGE_TEXT = "h in [2^-10, 1/8], w in [1/4, 2], lam in [1/4, 4], H_0 in [2^-10, 2]"
+RANGE_TEXT = "0 < h <= 1/8, 0 <= lam <= 4, 1/4 <= w <= 2, 2^-10 <= H_0 <= 2"
 
 
 def in_range(d: Derived, K: Kernel, env: dict[str, float]) -> bool:
-    """Whether a start lies in the range the C test samples, by exact arithmetic."""
-    return (all(lo <= Fraction(env[s]) <= hi for s, (lo, hi) in RANGE.items())
+    """Whether links 4 to 6 all apply to this start, by exact arithmetic."""
+    return (env["h"] > 0 and all(lo <= Fraction(env[s]) <= hi for s, (lo, hi) in RANGE.items())
             and RANGE_H[0] <= energy(d)(K, env) <= RANGE_H[1])
-
-
-def worked_number(drift: list) -> str:
-    out = "one run of the C program: h = 0.1, w = 1, lam = 1, q = 1, p = 0, 10^6 steps; largest |H - H0| / H0:\n"
-    if drift:
-        out += (f"      measured (one run, sampled):     {float(max(x for _, x in drift)):.2e}"
-                f"   (exact energy at every {RUN_EVERY}th step and at the end)\n")
-    else:
-        out += "      NOT MEASURED (no C compiler, link 7 failed, or the program is not the pinned one)\n"
-    return out + f"      no bound on the rounding error is proved here: link 6 is {UNKNOWN}"
 
 
 # ---------------------------------------------------------------- the rows
@@ -290,7 +286,10 @@ WHAT = {
     5: "exact arithmetic: |H_N - H_0| <= N 2^-52 H_0 after N program steps, H = {hamiltonian}.\n"
        "      This is not exact conservation: the solver stops after 18 iterations. Range: 0 < h <= 1/8, 0 <= lam <= 4,\n"
        "      0 <= w <= 2, H_0 <= 2, N <= 2^45",
-    6: "doubles: a bound on the energy error with every operation rounded to nearest",
+    6: "doubles: with every operation rounded to nearest, |H_N - H_0| <= eps(N) H_0 after N program steps, where\n"
+       "      H = {hamiltonian} is evaluated exactly on the computed states,\n"
+       "      eps(N) = N * 2^-47, eps(10^6) = 7.2e-9 (rounded up); no operation overflows or divides by 0. It bounds the\n"
+       "      energy only, not the phase. Range: 0 <= h <= 1/8, 0 <= lam <= 4, 1/4 <= w <= 2, 2^-10 <= H_0 <= 2, N <= 2^37",
     7: pipeline.WHAT[7],
 }
 TRUST = {
@@ -299,23 +298,22 @@ TRUST = {
     3: f"{LEAN}; the definition Link3 in LinksQuartic.lean",
     4: f"{LEAN}; the definitions Link4, StepRange, IsDefect in LinksQuartic.lean and quarticD in QuarticStep.lean",
     5: f"{LEAN}; the definitions Link5, StepRange, IsHamiltonian in LinksQuartic.lean",
-    6: "nothing is claimed",
+    6: f"{LEAN}; the definitions Link6, RExec, IsNearest, Check. It says nothing about C: that is link 7",
     7: pipeline.TRUST[7],
 }
-LINK6_NOTE = "the rounding proof for this program is not connected yet"
 NEED = {1: ["link1_verified"], 2: ["link2_verified", "link2_energy"], 3: ["link3"],
-        4: [PIN, ENERGY, "link4_defect", "link4"], 5: [PIN, ENERGY, "link5", "link5_energy"]}
+        4: [PIN, ENERGY, "link4_defect", "link4"], 5: [PIN, ENERGY, "link5", "link5_energy"],
+        6: [PIN, ENERGY, "link5_energy", "link6"]}
 
 
 def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str]) -> list[Row]:
     fill = {"q": d.q, "eom": d.eom, "energy": d.energy, "hamiltonian": d.hamiltonian}
     out, text = [], preamble()
-    for n in range(1, 6):
-        mine = [i for i in items if i.link == n or (n == 5 and i.name in (PIN, ENERGY))]
+    for n in range(1, 7):
+        mine = [i for i in items if i.link == n or i.name in NEED[n]]
         verdict, backed, note = pipeline.judge(items, mine, NEED[n], results, text)
         what = WHAT[n] if n == 4 else WHAT[n].format(**fill)
         out.append(Row(n, what, verdict, backed, TRUST[n], note))
-    out.append(Row(6, WHAT[6], UNKNOWN, "nothing", TRUST[6], LINK6_NOTE))
     K = d.kernel()
     outside = [str(n) for n, s in enumerate(C_STARTS, 1) if not in_range(d, K, pipeline.doubles(K, s))]
     where = f"starts outside it: {', '.join(outside)}" if outside else f"all {len(C_STARTS)} starts are inside"
@@ -324,7 +322,10 @@ def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str]
 
 def summary(rs: list[Row]) -> str:
     text = pipeline.summary(rs)
-    return text + (f" Link 6: {LINK6_NOTE}." if any(r.link == 6 and r.verdict == UNKNOWN for r in rs) else "")
+    if all(r.verdict == VERIFIED for r in rs if r.link in (4, 5, 6)):
+        text += (f"\nLinks 4 to 6 all hold for {RANGE_TEXT}, N <= 2^37.\nLinks 5 and 6 bound the energy only. The "
+                 "step is not variational and not symplectic, and nothing is claimed about the phase.")
+    return text
 
 
 def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | None = None) -> tuple[list[Row], str]:
@@ -339,4 +340,7 @@ def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | Non
         if c_result[0] == TESTED and is_pinned(K):
             drift = pipeline.drifts(K, Path(tmp) / "main", pipeline.doubles(K, RUN_START), RUN_STEPS, RUN_EVERY,
                                     energy(d))
-    return rows(d, items, results, c_result), worked_number(drift)
+    if above := pipeline.above_bound(drift):
+        c_result = TEST_FAILED, above
+    rs = rows(d, items, results, c_result)
+    return rs, pipeline.worked_number(drift, rs[5].verdict, "h = 0.1, w = 1, lam = 1")
