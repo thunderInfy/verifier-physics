@@ -1,6 +1,6 @@
-"""The variable-step route: a PyClaw run of one jump a | b with dt_variable = True, covered with an L1 error bound by
+"""Our bound for one jump: a PyClaw run of a | b, with variable or fixed steps, covered with an L1 error bound by
 Statement N of research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md (physverify/solvers/clawpack.py jump_route,
-physverify/spec/convergence.py with_jump_route). The bound is proved in Lean and partly argued there; the tests are about
+physverify/spec/convergence.py with_jump_route). The bound is proved in Lean (JumpRun.lean); the tests are about
 what the code decides: setups and logs where all conditions hold, and for each condition one where it fails."""
 import contextlib
 import io
@@ -80,13 +80,14 @@ def test_the_variable_fixture_is_covered_with_a_bound(run):
     for part in ("At every t <= 1/2, the scheme's L1 error on the window [-1, 1] is at most 0.1715. That is |a-b| (sqrt(M t dx) "
                  "+ 1.5 dx) at t = 1/2, rounded up, with a = -1, b = 1, M = max(|a|, |b|) = 1, dx = 0.01",
                  "not a measured error of the floating-point run", "we print the number and do not judge it",
-                 "Proved in Lean: the bound for the scheme with the jump on a cell face", "Argued: the move of the jump",
+                 "Proved in Lean, in real arithmetic: the bound for PyClaw's step and Courant test as we transcribed them, with "
+                 "the jump anywhere in its cell", "Read: the transcription matches PyClaw's source",
                  "Cited: the fan is the entropy solution",
                  "Checked exactly on this log: dt_n/dx * max|u^n| <= 1 at all 60 accepted steps (largest about 0.9)",
                  "by the rounding of PyClaw's clock", "The same formula, with that grid's dx, holds for any other run of the same data "
                  "that meets the same conditions, up to the time that run reaches. Those runs were not checked"):
         assert part in r["summary"], part
-    assert "VERIFIED" not in r["summary"] and "Nothing is claimed after" not in r["summary"]
+    assert "VERIFIED" not in r["summary"] and "Nothing is claimed after" not in r["summary"] and "rgued" not in r["summary"]
     # the fixed-step result stays beside it, and H7 stays a true statement about the fixed-step theorem
     assert (r["fixed_step"]["verdict"], r["fixed_step"]["exit"]) == ("NOT COVERED", 1)
     assert r["fixed_step"]["summary"].startswith(LINK)
@@ -102,8 +103,8 @@ def test_the_variable_fixture_is_covered_with_a_bound(run):
 def test_markdown_shows_both_results():
     code, out = report(FIX / "setup_variable_step.py")
     assert code == 0
-    assert f"**Run (the solver link's summary, unchanged):** {LINK}" in out
-    assert "**Run, variable-step route:** COVERED up to t = 1/2 by our bound for one jump" in out
+    cited = f"**Run, the cited theorem (the solver link's summary, unchanged):** {LINK}"
+    assert 0 < out.index("**Run, our bound for one jump:** COVERED up to t = 1/2 by our bound for one jump") < out.index(cited)
 
 
 def test_the_printed_bound_is_never_below_the_exact_one():
@@ -118,10 +119,56 @@ def test_the_printed_bound_is_never_below_the_exact_one():
     assert K.jump_bound(Fr(1), Fr(1), Fr(1), Fr(1)) == 0
 
 
-def test_a_fixed_step_run_has_no_route():
+def test_a_fixed_step_run_has_our_bound_first_and_the_cited_theorem_beside_it():
     code, out = report(FIX / "setup_fixed_step.py", "--json")
+    s, = json.loads(out)["schemes"]
+    r, rows = s["run"], {h["id"]: h for h in s["hypotheses"]}
+    route, linked = r["route"], K.link(FIX / "setup_fixed_step.py", *K.spec_binding(ROOT / "specs/burgers.json")[:1])["summary"]
+    # verdict, exit and summary are the cited theorem's, as the link gives them, with H10 argued there
+    assert (code, r["verdict"], r["exit"], r["summary"]) == (0, "COVERED", 0, linked["text"])
+    assert r["summary"].startswith("COVERED (argued: H10") and rows["H10"]["status"] == V.ARGUED and rows["H7"]["status"] == V.CERTIFIED
+    assert not {"fixed_step", "covered_to", "reached_T"} & set(r)
+    # ours: PyClaw's fixed-step steps add up to 6.4e-15 less than T here, and the text says so instead of claiming T
+    steps, tau = rows["H7v"]["step_log"], Fr(route["tau"])
+    assert route["verdict"] == "HOLDS" and route["argued"] == [] and route["numbers"]["N"] == 100
+    assert tau == sum(Fr(d) for d, _ in steps["steps"]) and 0 < Fr(1, 2) - tau < Fr(1, 10**14) and not route["reached_T"]
+    assert route["text"].startswith("COVERED up to t = 1/2 - 6.")
+    assert "not exactly to T = 1/2, by rounding in PyClaw's clock. Nothing is claimed after it" in route["text"]
+    assert is_tight_upper_bound(Fr(route["numbers"]["bound"]), -1, 1, tau, Fr(steps["dx"]))
+    _, text = report(FIX / "setup_fixed_step.py")
+    assert 0 < text.index("**Run, our bound for one jump:** COVERED up to t = 1/2 - 6.") < text.index(
+        "**Run, the cited theorem (the solver link's summary, unchanged):** COVERED (argued: H10")
+
+
+def test_a_fixed_step_run_without_the_fix_is_covered_by_neither():
+    code, out = report(FIX / "setup_fixed_step_no_efix.py", "--json")
     r = json.loads(out)["schemes"][0]["run"]
-    assert code == 0 and "route" not in r and "fixed_step" not in r
+    assert code == 1 and any("efix=False: the flux is not Godunov's" in why for why in refused({"run": r}))
+    _, text = report(FIX / "setup_fixed_step_no_efix.py")
+    assert 0 < text.index("(the solver link's summary, unchanged):** NOT COVERED") < text.index("**Run, our bound for one jump:** NOT COVERED")
+
+
+@pytest.mark.parametrize("dt,k,t_end", [(0.005, 10, 0.5), (0.005, 1, 0.5), (0.002, 5, 0.3), (0.003, 4, 0.3), (0.004, 3, 0.3)])
+def test_the_fixed_steps_are_the_ones_pyclaw_takes(dt, k, t_end):
+    p = dict(S.step_log_params(K.read_setup(FIX / "setup_fixed_step.py"))[0], dt_initial=dt, outputs=k, t_end=Fr(t_end))
+    r = S.logged_run(p)
+    dts, clock = K._fixed_steps(p)
+    assert [Fr(d) for d in dts] == [d for d, _ in r["log"]] and clock == r["t"]
+
+
+def test_a_changed_fixed_step_log_is_refused():
+    """PyClaw's fixed-step clock depends on the last dt only, so the steps themselves are compared."""
+    config = K.read_setup(FIX / "setup_fixed_step.py")
+    r = S.logged_run(S.step_log_params(config)[0])
+    whole = dict(log(*r["log"], dx=r["dx"]), clock=r["t"])
+    assert K.jump_route(config, whole)["verdict"] == "HOLDS"
+    steps = whole["steps"]
+    other = [*steps[:50], (str(Fr(0.004)), steps[50][1]), *steps[51:]]
+    for bad in (dict(whole, steps=other), dict(whole, steps=steps[1:]), dict(whole, steps=steps[1:], accepted=99),
+                dict(whole, steps=[*steps, steps[-1]], accepted=101)):
+        assert any(w.startswith("the logged steps are not the ones PyClaw takes") for w in K.jump_route(config, bad)["reasons"])
+    why, = K.jump_route(config, dict(whole, clock=0.5))["reasons"]
+    assert why.startswith("the log is not an unbroken run of accepted steps")
 
 
 # ------------------------------------------------------------------ refused, by setup

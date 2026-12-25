@@ -186,8 +186,8 @@ FLUX_CLAIMS = [
 BOUND_LABELS = JUMP_LABELS + ". Floating-point numbers are not covered"
 MAX_STEPS = ("with PyClaw's default max_steps very fine grids may stop short of an output (NOTEBOOK_RUNS_STATEMENT.md, \"The step rule "
              "at an output time\")")
-BOUND_THEOREMS = ("`fan_rate`, `fan_rate_between`, `fan_limit` in FanRate.lean; `shock_rate`, `shock_rate_between`, "
-                  "`shock_limit`, and `jump_rate` for both cases at the end of a step, in ShockRate.lean")
+BOUND_THEOREMS = ("`pyclaw_jump_bound` in JumpRun.lean, from `fan_rate`, `fan_rate_between` (FanRate.lean) and `shock_rate`, "
+                  "`shock_rate_between` (ShockRate.lean); in the limit `fan_limit`, `shock_limit`")
 
 # Parts no row states or that are decided only in part, with the reason (FLUX_EQUALITY.md, "Not stated, and why", and claims.json's checker field).
 UNKNOWN = [
@@ -227,10 +227,10 @@ UNKNOWN = [
 # The per-claim line of the claims decided only in part, in place of "UNKNOWN" for all their parts.
 IN_PART = {
     "BA-05": "part 1, reading B (convergence for (2, 1) and (1, 2)): COVERED up to the time each run reaches, with the L1 bound of BA-12 part 3 (proved in "
-             "Lean for the scheme; the link to the code, and that these runs are the runs with the fix, argued; not VERIFIED); part 1, reading A, and parts 2 and 3: UNKNOWN",
+             "Lean for our transcription of PyClaw's step, which is read; that these runs are the runs with the fix is argued; not VERIFIED); part 1, reading A, and parts 2 and 3: UNKNOWN",
     "BA-12": "part 1, reading A (identical runs): ARGUED for (2, 1) and (1, 2), no cited theorem; part 3, convergence: "
-             "COVERED up to the time each run reaches, with the L1 bound |a - b| (sqrt(M T dx) + (3/2) dx) (proved in Lean for the scheme; the link to the "
-             "code argued; not VERIFIED); part 2, and the glitch in part 3: UNKNOWN",
+             "COVERED up to the time each run reaches, with the L1 bound |a - b| (sqrt(M T dx) + (3/2) dx) (proved in Lean for our "
+             "transcription of PyClaw's step, which is read; not VERIFIED); part 2, and the glitch in part 3: UNKNOWN",
 }
 
 
@@ -506,21 +506,25 @@ def render(res: dict) -> str:
     w(f"  Link exit {S[ORDER_TRAP]['exit']}.")
     w("- The notebook's own runs are not covered by the link (H7): with PyClaw's default variable dt the link REFUTES H7 "
       "(dt_variable) for both named setups, whatever efix is. `cfl_monitor` (and, with variable dt, "
-      "`per_step_monotone`) stay OPEN: PyClaw's Courant check does not bound dt/dx·max|u|. The variable-step route, next, does reach them.")
+      "`per_step_monotone`) stay OPEN: PyClaw's Courant check does not bound dt/dx·max|u|. Our bound for one jump, next, does reach them.")
     var, own = S[VARIABLE], S[f"{FIX}/setup_corrected.py"]
     vrun, orun = (x["conv"]["schemes"][0]["run"] for x in (var, own))
-    w(f"- A variable-step run of literal Riemann data has a second route in the convergence report, our L1 bound "
-      f"for one jump (NOTEBOOK_RUNS_STATEMENT.md, Statement N). For `{VARIABLE}` the route says {vrun['route']['verdict']}, report "
+    fixed = S[f"{FIX}/setup_fixed_step.py"]
+    froute = fixed["conv"]["schemes"][0]["run"]["route"]
+    w(f"- The convergence report also decides our L1 bound for one jump (NOTEBOOK_RUNS_STATEMENT.md, Statement N), which cites no "
+      f"convergence theorem. For a fixed step it prints it first, with the cited theorem beside it, which alone decides the exit code: for "
+      f"`{FIX}/setup_fixed_step.py` our bound says {froute['verdict']} (at most {froute['numbers']['bound_printed']}), report exit "
+      f"{fixed['conv_exit']}. For a variable step it is the only one that can cover the run. For `{VARIABLE}` it says {vrun['route']['verdict']}, report "
       f"exit {var['conv_exit']}; the link on its own still prints exit {var['exit']}, as H7 is about the fixed-step theorem. The "
       "report's summary:")
     w("")
     L.extend(fence(vrun["summary"]))
     w("")
-    w(f"  For `setup_corrected.py` the route says {orun['route']['verdict']}: {'; '.join(orun['route']['reasons'])}. "
+    w(f"  For `setup_corrected.py` it says {orun['route']['verdict']}: {'; '.join(orun['route']['reasons'])}. "
       f"With the caller's values given it says {res['notebook']['route']}, report exit {res['notebook']['exit']}: `uv run python -m "
       f"physverify.spec.convergence {SPEC} --scheme {SCHEME} --run {NOTEBOOK} {' '.join(NOTEBOOK_ARGS)}` "
       "(NOTEBOOK_RUNS_STATEMENT.md, which also has (1, 2) and (-1, 2)).")
-    w("- That route bounds the L1 error of the scheme, |a - b| (sqrt(M t dx) + (3/2) dx), up to the time the run reaches (step 6, BA-12). "
+    w("- It bounds the L1 error of the scheme, |a - b| (sqrt(M t dx) + (3/2) dx), up to the time the run reaches (step 6, BA-12). "
       "It does not measure the floating-point run. " + BOUND_LABELS + ".")
     w("- BA-05 and BA-12 (the runs and their limits) are decided only in part (step 6); the other parts listed in step 6 stay UNKNOWN.")
     w("")

@@ -42,7 +42,7 @@ def test_h7v_sits_right_after_h7_and_changes_no_other_row(reports):
         assert ids == ["H1", "H2", "H3", "H4", "H5", "H6", "H7", "H7v", "H8", "H9", "H10", "H11"], n
         assert _rows(s)["H7v"]["level"] == "run"
     # H7 stays as the link has it: fixed dt covered, variable dt not covered by the fixed-step theorem. The variable
-    # fixture is covered through the second route (tests/test_jump_route.py), the other two are not.
+    # fixture is covered by our bound for one jump (tests/test_jump_route.py), the other two are not.
     assert reports["setup_fixed_step.py"][0] == 0 and _rows(reports["setup_fixed_step.py"][1])["H7"]["status"] == V.CERTIFIED
     for n in SETUPS[1:]:
         code, s = reports[n]

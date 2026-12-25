@@ -20,14 +20,16 @@ note belongs to the spec-only report.
 Exit codes. Without --run: 0 when the report is printed, whatever it says. With --run:
 
     0  COVERED up to the requested time T
-    1  NOT COVERED: a hypothesis of the cited theorem fails, and the variable-step route does not cover the run either
+    1  NOT COVERED: a hypothesis of the cited theorem fails, and for a variable step our bound for one jump does not
+       cover the run either
     2  bad usage or invalid input: an error message and no report
-    3  one of two things: UNDETERMINED (something needed is not decided), or COVERED by the variable-step route only up
-       to a time before T, because the run stopped early
+    3  one of two things: UNDETERMINED (something needed is not decided), or, for a variable step, COVERED by our bound only
+       up to a time before T, because the run stopped early
 
 A script tells the two cases of 3 apart by the --json output, in schemes[0].run: `verdict` is "UNDETERMINED" in the
 first; in the second it is "COVERED", with `reached_T` false and `covered_to` the time reached, an exact fraction.
-`reached_T` and `covered_to` are there only when the variable-step route covers the run. An uncaught Python error, such as a
+Only a variable-step run that our bound covers has these two fields. For a fixed step our bound is printed beside the cited
+theorem's result (`route`), and the cited theorem alone decides `verdict` and the exit code. An uncaught Python error, such as a
 SPEC file that does not exist, also exits 1; then there is a traceback and no report.
 
 Two functions here read files: `lean_evidence` (the measured Lean store, the schemes/*.json files it ran and, for the
@@ -783,16 +785,18 @@ def with_per_step(scheme: dict, config: dict, flux: str, *, checked_h5=None) -> 
 
 
 def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple) -> dict:
-    """The report of a run with a variable time step, with the second route in run["route"]: our bound for one jump
-    (clawpack.jump_route, on the H7v row's step log) once H1-H5, H8 and H9 hold as for the fixed step and the link found
-    the flux to be Godunov's for Burgers. When it holds, the run's summary and verdict are the route's, run["fixed_step"]
+    """The report of a run, with our bound for one jump in run["route"] (clawpack.jump_route, on the H7v row's step log)
+    once H1-H5, H8 and H9 hold as for the fixed step and the link found the flux to be Godunov's for Burgers. Fixed step:
+    nothing else changes, so the summary, verdict and exit code stay the cited theorem's. Variable step, which that
+    theorem does not cover: when the route holds, the run's summary and verdict are the route's, run["fixed_step"]
     keeps the link's, and run["covered_to"] and run["reached_T"] say how far: the exit code is 0 only when the run
     reached T, and 3 (undecided, for the run as asked) when it is covered up to an earlier time. No hypothesis row
-    changes: H6, H7, H10 and H11 are the fixed-step theorem's. Any other run: unchanged. H9 with efix=False: the route
+    changes: H6, H7, H10 and H11 are the fixed-step theorem's. dt_variable not read: unchanged. H9 with efix=False: the route
     takes the run for data of one sign, where it is the run with the fix (clawpack.same_run_without_fix), and only if
     the flux with the fix is the spec's."""
     from ..solvers import clawpack as K
-    if K._variable(res["config"])[:2] != ("ok", True):
+    known, variable, _ = K._variable(res["config"])
+    if known != "ok":
         return scheme
     status = {r["id"]: r for r in scheme["hypotheses"]}
     s, (h5, issue) = res["summary"], checked_cfl
@@ -812,6 +816,8 @@ def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple) -> dict:
         kept = {k: route[k] for k in ("by", "argued", "numbers") if k in route}
         return dict(scheme, run=dict(scheme["run"], route={**kept, "verdict": "REFUSED", "reasons": reasons + route["reasons"]}))
     old = scheme["run"]
+    if not variable:
+        return dict(scheme, run=dict(old, route=route))
     return dict(scheme, run=dict(old, summary=route["text"], verdict="COVERED", exit=0 if route["reached_T"] else 3,
                                  covered_to=route["tau"], reached_T=route["reached_T"], route=route,
                                  fixed_step={k: old[k] for k in ("summary", "verdict", "exit")}))
@@ -840,11 +846,12 @@ def render(rep: dict, head: str = "") -> str:
         out += [f"## {s['slug']}", "", f"{s['name']}", "", f"**Verdict:** {s['verdict']}", ""]
         if "run" in s:
             run, route = s["run"], s["run"].get("route", {})
-            out += [f"**Run (the solver link's summary, unchanged):** {run.get('fixed_step', run)['summary']}", ""]
-            if route:
-                out += ["**Run, variable-step route:** " + (
-                    f"{run['summary']}." if route["verdict"] == "HOLDS" else
-                    f"NOT COVERED: {'; '.join(route['reasons'])}."), ""]
+            holds = route.get("verdict") == "HOLDS"
+            ours = ["**Run, our bound for one jump:** " + (f"{route['text']}." if holds else
+                    f"NOT COVERED: {'; '.join(route['reasons'])}."), ""] if route else []
+            cited = [f"**Run, the cited theorem (the solver link's summary, unchanged):** "
+                     f"{run.get('fixed_step', run)['summary']}", ""]
+            out += ours + cited if holds else cited + ours
         out += ["| # | level | hypothesis | status | assurance | reason |", "|---|---|---|---|---|---|"]
         for r in s["hypotheses"]:
             parts = [r["reason"]] + [f"{label}: {r[k]}" for k, label in

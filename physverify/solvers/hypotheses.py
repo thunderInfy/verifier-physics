@@ -26,8 +26,8 @@ steps: one step later the ghost value may already differ from W's cell.
 
 Boundary (H11) without a count, for Burgers with the Godunov flux and a jump a | b: if a <= 0 or b >= 0 and lam_n *
 max(|a|, |b|) <= 1 at every step, the signs of the end cells make the bounded run the whole-line run at every step
-(research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md, step 3; in Lean, `windowRun_eq_run`). The variable-step
-route (`jump_route` in solvers/clawpack.py) decides the inequalities.
+(research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md, step 3; in Lean, `windowRun_eq_run`). Our bound
+for one jump (`jump_route` in solvers/clawpack.py) decides the inequalities.
 
 Per-step CFL (H7v), exact on the logged accepted steps. A run's step log holds, for each step the code accepted, its
 time step dt_n and s_n = sup|f'| over the hull [min u^n, max u^n] of the values the step read, both exact rationals

@@ -1,6 +1,6 @@
 # Convergence with a variable time step: what theorem, and do its hypotheses hold?
 Note, 2026-12-22. Real arithmetic; **rounding is not modelled**. **Not used by the code.** This is a second proof, through [OS]
-Theorem 3 and a step count, with no rate. The convergence report decides variable-step runs by Statement N of
+Theorem 3 and a step count, with no rate. The convergence report covers variable-step runs by Statement N of
 `NOTEBOOK_RUNS_STATEMENT.md` (`jump_route` in `physverify/solvers/clawpack.py`), which gives an error bound and asks for less. Where this
 note says what "the route" or the recommendation checks, it means this second proof.
 

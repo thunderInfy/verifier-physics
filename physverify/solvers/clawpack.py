@@ -1634,8 +1634,8 @@ def _data_class(config, bc) -> dict:
 JUMP_NOTE = "research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md"
 JUMP_BOUND = f"our bound for one jump (Statement N, {JUMP_NOTE})"
 JUMP_PROOF = (       # what the bound rests on
-    "Proved in Lean: the bound for the scheme with the jump on a cell face. Argued: the move of the jump to the nearest "
-    "face (at most dx/2), and that PyClaw's accepted steps are the scheme's steps")
+    "Proved in Lean, in real arithmetic: the bound for PyClaw's step and Courant test as we transcribed them, with the jump "
+    "anywhere in its cell. Read: the transcription matches PyClaw's source")
 # for a fan and a shock together: research/milestone-burgers/end_to_end.py
 JUMP_LABELS = f"{JUMP_PROOF}. Cited: the fan and the shock are the entropy solutions"
 
@@ -1662,11 +1662,30 @@ def rounded(x: Fraction, digits: int = 4, mode=decimal.ROUND_CEILING) -> str:
         return str(decimal.Decimal(x.numerator) / decimal.Decimal(x.denominator))
 
 
+def _fixed_steps(p) -> tuple:
+    """([dt_n], clock) of PyClaw's run with dt_variable=False when no step is rejected (a rejection raises), in binary64 as
+    evolve_to_time and get_dt compute them (pyclaw/solver.py): the settings alone decide them. The clock is
+    tstart + (n+1)*dt in each output interval, and a dt clipped at an output is kept for the next interval."""
+    import numpy
+    dts, t, dt = [], 0.0, p["dt_initial"]
+    for end in map(float, numpy.linspace(0.0, float(p["t_end"]), p["outputs"] + 1)[1:]):
+        start = t
+        for n in range(int((end - start + 1e-10) / dt) if end > start else 0):
+            if t + dt > end or end - t - dt < 1.e-14 * t:
+                dt = end - t
+            dts.append(dt)
+            t = start + (n + 1) * dt
+            if t >= end:
+                break
+    return dts, t
+
+
 def _accepted_steps(p, log) -> tuple:
     """([(dt_n, s_n)], dx, reasons): the log as Fractions, and why it is not an unbroken run of accepted steps from t = 0
-    on this grid. PyClaw's clock is the binary64 sum t = t + dt from 0.0 over the accepted steps, so that sum of the
-    logged dt_n must be the clock PyClaw returned, exactly: a step left out or put in shows unless it leaves that sum
-    unchanged. dx must be the binary64 cell width of the setup's grid."""
+    on this grid. Variable step: PyClaw's clock is the binary64 sum t = t + dt from 0.0 over the accepted steps, so that
+    sum of the logged dt_n must be the clock PyClaw returned, exactly: a step left out or put in shows unless it leaves
+    that sum unchanged. Fixed step: the logged dt_n and the clock must be those of `_fixed_steps`. dx must be the binary64
+    cell width of the setup's grid."""
     steps, dx = [(Fraction(d), Fraction(s)) for d, s in log["steps"]], Fraction(log["dx"])
     reasons, clock = [], 0.0
     if dx != Fraction((float(p["upper"]) - float(p["lower"])) / p["num_cells"]):
@@ -1675,6 +1694,10 @@ def _accepted_steps(p, log) -> tuple:
         if d < 0 or Fraction(float(d)) != d:
             return steps, dx, [*reasons, f"accepted step n = {n} has dt_n = {d}, not a binary64 number >= 0"]
         clock += float(d)
+    if not p["dt_variable"]:
+        dts, clock = _fixed_steps(p)
+        if dts != [d for d, _ in steps]:
+            reasons.append("the logged steps are not the ones PyClaw takes with this fixed dt")
     if log.get("accepted") != len(steps) or log.get("clock") != clock:
         reasons.append(f"the log is not an unbroken run of accepted steps from t = 0: its {len(steps)} steps lead to t = {clock!r}, "
                        f"PyClaw reports {log.get('accepted')} accepted steps and t = {log.get('clock')!r}")
@@ -1682,7 +1705,7 @@ def _accepted_steps(p, log) -> tuple:
 
 
 def jump_route(config, log, why="") -> dict:
-    """The variable-step route: does Statement N of JUMP_NOTE bound the L1 error of this run of a Riemann problem a | b?
+    """Our bound for one jump, variable or fixed step: does Statement N of JUMP_NOTE bound the L1 error of this run of a | b?
     `log` is the step log of the H7v row (convergence.py; `why` is that row's reason). HOLDS only if each condition does,
     decided in Fraction arithmetic; else REFUSED, with the reasons. (S) Godunov for Burgers: the settings of
     pyclaw_step.step_log_params, efix=True or data of one sign (`same_run_without_fix`), cfl_max <= 1. (D) a jump with a
@@ -1701,7 +1724,6 @@ def jump_route(config, log, why="") -> dict:
     a, b = data["left"], data["right"]
     steps, dx, broken = _accepted_steps(p, log)
     need = lambda ok, why: None if ok else reasons.append(why)
-    need(p["dt_variable"], "dt_variable is false: the fixed-step route decides this run")
     need(p["efix"] or same_run_without_fix(config), "efix=False: the flux is not Godunov's")
     need(Fraction(p["cfl_max"]) <= 1, f"cfl_max = {p['cfl_max']} > 1")
     need(a == b or 0 not in H.riemann_constant_cells(g["lower"], g["upper"], g["num_cells"], data["x0"]),
@@ -1722,7 +1744,7 @@ def jump_route(config, log, why="") -> dict:
     gap = cells.get("gap", Fraction(0))
     bound = jump_bound(a, b, tau, dx, gap)
     numbers.update(bound=str(bound), bound_printed=rounded(bound), M=str(data["max_abs"]), dx=str(dx), gap=str(gap))
-    argued = [x["note"] for x in cells["argued"]]
+    argued = []
     if a == b:
         argued.append(f"a = b = {a}: a constant stays constant under the scheme and is the exact solution, so the bound is 0")
     if not p["efix"]:
@@ -1735,8 +1757,11 @@ def jump_route(config, log, why="") -> dict:
 def _jump_text(p, data, log, tau, reached, bound, gap, top) -> str:
     """jump_route's report of a covered run: the one place where it is worded."""
     a, b, T = data["left"], data["right"], p["t_end"]
-    until, off = f"{T}" if reached else rounded(tau, 6, decimal.ROUND_FLOOR), tau - T
-    head = f"COVERED up to t = {until}" + ("" if reached else f", short of the requested T = {T},")
+    off = tau - T
+    close = not reached and abs(off) <= T / 10 ** 9        # the last step ended beside T, by rounding
+    until = (f"{T}" if reached or close and off >= 0 else f"{T} - {rounded(-off, 2)}" if close else
+             rounded(tau, 6, decimal.ROUND_FLOOR))
+    head = f"COVERED up to t = {until}" + ("" if reached or close else f", short of the requested T = {T},")
     if a == b:
         said = [f"{head} by an argument for constant data", f"The data are the constant {a}, which stays constant under the scheme "
                 f"and is the exact solution, so at every t <= {until} the scheme's L1 error on the window [{p['lower']}, {p['upper']}] "
@@ -1751,7 +1776,9 @@ def _jump_text(p, data, log, tau, reached, bound, gap, top) -> str:
     said += [] if a == b else [JUMP_PROOF, f"Cited: the {'shock' if a > b else 'fan'} is the entropy solution"]
     said += [] if p["efix"] else ["Also argued: efix=False gives the same run as efix=True, as a and b have one sign"]
     said += [f"Checked exactly on this log: dt_n/dx * max|u^n| <= 1 at all {len(log['steps'])} accepted steps (largest about {float(top):.6g})"]
-    if not reached:
+    if close:
+        said += [f"The accepted steps add up to {until}, not exactly to T = {T}, by rounding in PyClaw's clock. Nothing is claimed after it"]
+    elif not reached:
         said += [f"The run was asked for T = {T} and stopped at {until}. Nothing is claimed after {until}"]
     elif off:
         said += [f"The accepted steps add up to T {'+' if off > 0 else '-'} {float(abs(off)):.2g}, by the rounding of PyClaw's clock; the bound "
@@ -2042,7 +2069,7 @@ def link(setup, required: dict, function: str | None = None, args: dict | None =
     H11 certificate leaves the run UNDETERMINED). When the setup's order reads as 2, also "order2": order2.rows (the
     spec its limiter and efix select, the step against that spec, TVD, the weak-solution limit, entropy); they leave
     the summary and the exit code as they are. `args`: the caller's arguments (`read_setup`). With efix=False also
-    "implied_flux_with_fix": the verdict the implied flux would have with the fix on (used by the variable-step route)."""
+    "implied_flux_with_fix": the verdict the implied flux would have with the fix on (used by our bound for one jump)."""
     config = read_setup(setup, function, args)
     st, efix, how = efix_value(config)
     valid = (isinstance(required, dict) and isinstance(required.get("required"), dict)

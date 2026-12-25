@@ -1,11 +1,11 @@
 # The notebook's own runs: do they converge, and how fast?
-Note, 2026-12-22, corrected 2026-12-23. The convergence report decides Statement N for one run: `jump_route` in
+Note, 2026-12-22, corrected 2026-12-23; on 2026-12-25 the last argued steps went to Lean. The convergence report decides Statement N for one run: `jump_route` in
 `physverify/solvers/clawpack.py`. Real arithmetic; **float rounding is not modelled**. We have not looked for a printed version of our own steps.
 
 **Answer.** Yes, for all three data (2, 1), (1, 2), (−1, 2), with the entropy fix. On every grid the L1 window error is at most
-|a − b|·(√(M·T·Δx) + (3/2)Δx), up to the time the run reaches. The proof is direct, and for the scheme, with the jump on a cell
-face, the bound is proved in Lean. The link to PyClaw's runs is ARGUED (labels under Statement N). It asks for accepted steps and nothing
-else of the step control. This is what the code checks. A second, older proof goes through [OS] Theorem 3. It asks for more and gives no
+|a − b|·(√(M·T·Δx) + (3/2)Δx), up to the time the run reaches. The proof is direct. In real arithmetic it is
+one Lean theorem about PyClaw's step and Courant test as we transcribed them: `pyclaw_jump_bound` in `JumpRun.lean`. It asks for accepted steps
+and nothing else of the step control, so it covers fixed steps too. This is what the code checks. A second, older proof goes through [OS] Theorem 3. It asks for more and gives no
 rate, and the code does not use it. The one case left out is a > 0 > b.
 
 **Correction, 2026-12-23.** The former Statement N had a fault. Its hypothesis (F) asked every run of the family to reach T. PyClaw may
@@ -15,12 +15,15 @@ statement speaks about the time the run reaches.
 
 Labels: CITED (published theorem), PROVEN (in Lean already), ARGUED (our proof on paper), READ (from the source code), TESTED (runs,
 which prove nothing), OPEN. Two more since 2026-12-23, both over the real numbers, with the theorem named beside the label:
-- **proved in Lean**: `NotebookRuns.lean`, `FanRate.lean` and `ShockRate.lean`, about the scheme (G) with given steps;
+- **proved in Lean**: `NotebookRuns.lean`, `FanRate.lean` and `ShockRate.lean`, about the scheme (G) with given steps, and `JumpRun.lean`,
+  about PyClaw's step and Courant test as transcribed there;
 - **proved in Lean for the idealised control**: `NotebookCfl.lean`. Its structure `Control` assumes λ_k ≥ 0, λ_k s_k ≤ 1,
   λ_k s_{k−1} ≤ κ for k ≥ 1, and Σλ_k Δx ≤ T.
 
-Not in Lean: that PyClaw's accepted steps satisfy (A), that its control satisfies `Control`, that the code computes (G), the move of x0 to
-the nearest face, steps 9 and 10, and floats. The verdict of this note is therefore "covered", not VERIFIED.
+**What stays trusted.** That the transcription matches the Python source (READ, line numbers in `JumpRun.lean`). That the fan and the shock are
+*the* entropy solutions (CITED). That the logged steps are the ones PyClaw accepted (READ: the log is written after the acceptance test).
+Floating point is not modelled. For the second proof only: that PyClaw's control satisfies `Control`, and steps 9 and 10. The verdict of this
+note is therefore "covered", not VERIFIED.
 
 Symbols, Theorem A, Propositions B and C, and [OS] are those of `VARIABLE_DT_STATEMENT.md`; "H10" is
 `H10_REDUCTION.md`, "Unequal time steps". In short: F(l, r) = max(max(l,0)²/2, min(r,0)²/2); (G) is u_i' = u_i − λ_n[F(u_i, u_{i+1}) −
@@ -35,9 +38,9 @@ Python kernel, `extrap` at both ends. The time-step settings are PyClaw's defaul
 - **(S) Settings.** Order 1, Python kernel, `efix=True`, `extrap` at both ends, equal cells, no source, capacity function or hook,
   `cfl_max` ≤ 1.
 - **(D) Data.** Each cell starts with exactly a if its centre is left of x0 and exactly b if it is right of x0 (a centre at x0: either). a ≠ b,
-  and at least one cell on each side. So the starting jump sits on a cell face, at most Δx/2 from x0.
+  and at least one cell on each side. So the starting jump sits on a cell face, at most Δx/2 from x0 (proved in Lean).
 - **(E) Ends.** a ≤ 0 or b ≥ 0. (For a < b this always holds.)
-- **(A) Steps.** Any steps with λ_n ≥ 0 and λ_n s_n ≤ 1. The run reaches the time τ = ΣΔt_n ≤ T. For t_n ≤ t < t_{n+1}, "the run at time t"
+- **(A) Steps.** Any steps with λ_n ≥ 0 and λ_n s_n ≤ 1, equal or not. The run reaches the time τ = ΣΔt_n ≤ T. For t_n ≤ t < t_{n+1}, "the run at time t"
   is u^n, constant on each cell.
 
 **Statement N.** Under (S), (D), (E), (A), on every grid and for every t ≤ τ,
@@ -45,16 +48,18 @@ Python kernel, `extrap` at both ends. The time-step settings are PyClaw's defaul
     L1 window error at t  ≤  |a − b|·( √(M·T·Δx) + (3/2)·Δx ).
 The error is the integral over the window of |run − entropy solution from the jump at x0|.
 
-**Labels of Statement N.** Proved in Lean for scheme (G) with the jump on a face; ARGUED: the Δx/2 shift, and PyClaw's accepted steps
-satisfy (A); CITED: fan and shock are the entropy solutions; floats not modelled. In detail:
-- *Proved in Lean*, for real numbers, a jump on a cell face, and given steps with 0 ≤ λ_k and λ_k·|cell| ≤ 1 on the window. At the end t_n
+**Labels of Statement N.** Proved in Lean for real numbers: `pyclaw_jump_bound`, one theorem with everything below inside. READ: the
+transcription. CITED: fan and shock are the entropy solutions. Floats not modelled. In detail:
+- *The scheme*, a jump on a cell face, and given steps with 0 ≤ λ_k and λ_k·|cell| ≤ 1 on the window. At the end t_n
   of a step the error is at most |a − b|√(M·t_n·Δx): `fan_rate` for a < b; `shock_rate` for a > b under (E), where the shock may leave the
-  window; `jump_rate`, both in one inequality. Inside a step it is at most |a − b|(√(M·t·Δx) + Δx): `fan_rate_between`,
-  `shock_rate_between`. These two need a next step, so at t = τ use the theorems for the end of a step. `fan_limit`, `shock_limit`: one mesh
+  window. Inside a step it is at most |a − b|(√(M·t·Δx) + Δx): `fan_rate_between`,
+  `shock_rate_between`. These two need a next step; `pyclaw_jump_bound` also takes t = τ. `fan_limit`, `shock_limit`: one mesh
   width serves all grids, windows, accepted steps and step ends up to T.
-- *The (3/2)Δx.* One Δx is the term inside a step, as in Lean. The other Δx/2 is for a jump x0 off the cell faces: moving it to the nearest
-  face costs at most |a − b|Δx/2 (Fan 1, Shock 1). This shift is ARGUED. The Lean theorems start from a jump on a face, so they have no such term.
-- *ARGUED*: PyClaw's accepted steps satisfy (A) (below), and the code computes (G).
+- *The (3/2)Δx.* One Δx is the term inside a step. The other Δx/2 is for a jump x0 off the cell faces: moving it to the nearest
+  face costs at most |a − b|Δx/2 (`jumpSolution_shift`, `JumpDataNear.face`). If x0 is a distance e < Δx/2 from a cell centre and that cell is on
+  the wrong side, |a − b|e is added: `pyclaw_jump_bound_near`.
+- *The code's step* is (G): `pyRun_eq_windowRun`, for the step with the fix and `extrap` ghost cells as transcribed (READ).
+- *PyClaw's accepted steps satisfy (A)*: `accepted_of_pyAccepted` (below).
 - *CITED*: the explicit fan and the explicit shock, against which Lean measures the error, are the entropy solutions.
 - *Not covered*: floating-point numbers, and a > 0 > b.
 
@@ -65,7 +70,8 @@ from the log of that run.
 **PyClaw's accepted steps satisfy (A).** PyClaw compares with `cfl_max` its own number p_n = λ_n·(largest |mean of two neighbours| over all
 interfaces, the two ends with their ghost copies). The cells are monotone in i (Proposition B), so the largest mean is at an end, where
 the ghost copies the cell. There the mean is the end cell itself. So p_n = λ_n s_n, and an accepted step has λ_n s_n ≤ `cfl_max` ≤ 1.
-(ARGUED, by induction on the steps; the acceptance test was READ.)
+(Proved in Lean: `accepted_of_pyAccepted`, and `pyAccepted_iff` for both directions; the test was READ.) This needs sorted cells, not (E). For
+a fixed step with λM ≤ 1 every step is accepted (`pyAccepted_of_fixed`).
 
 **Given up.** The bound is not sharp: for shocks one should expect better than √Δx. It says nothing on a > 0 > b, on floats, or on data
 other than the one jump of (D). A √Δx rate for monotone schemes is classical (Kuznetsov, CITED). We have not searched for this proof in print.
@@ -259,7 +265,7 @@ Window [−1, 1], x0 = 0, T = 1/2, κ = 0.9, M = 2 in all three.
 | second route: λ_n M ≤ 1 | every grid (step 5) | fine grids (step 8) | fine grids (step 8) |
 | second route: even N enough for (T) | none needed | 7146 | 8710 |
 | old condition T·M/κ < 1 | 1.11, fails | 1.11, fails | 1.11, fails |
-| **verdict** | **covered**: bound proved in Lean for (G), link to the code argued | same | same |
+| **verdict** | **covered**: bound proved in Lean, transcription of the code read | same | same |
 
 The N in (T) comes from a crude bound, for the second route only. Statement N does not need it. (−1, 1) is covered too, as (E) holds.
 
@@ -399,21 +405,24 @@ The code (`jump_route`) decides the hypotheses of Statement N on one run and pri
 - (D), except that x0 may lie anywhere inside the window with a whole cell on each side of the jump.
 - (E). For a > 0 > b the report says NOT COVERED.
 - (A), from the step log: Δt_n ≥ 0 and λ_n s_n ≤ 1 at every accepted step. The log must be an unbroken run of accepted steps from t = 0: the
-  binary64 sum of its Δt_n must be PyClaw's own final time, exactly, and the number of steps must agree. A broken log is refused.
+  binary64 sum of its Δt_n must be PyClaw's own final time, exactly, and the number of steps must agree. For a fixed step PyClaw's clock is not
+  that sum, so the log and the final time must be exactly those that the settings give (`_fixed_steps`). A broken log is refused.
 
 The report also asks for the flux hypotheses H1–H5, H8 and H9, as for a fixed step. The proof of Statement N does not need all of them.
 
-**The time reached.** τ is the exact sum of the logged Δt_n, and the bound is taken at τ. If the run stopped before T, the report says COVERED up
+**The time reached.** τ is the exact sum of the logged Δt_n, and the bound is taken at τ. For a variable step, if the run stopped before T, the report says COVERED up
 to τ, says that nothing is claimed after τ, and the command exits with 3 and not 0. If the run is complete, τ can differ from T by the rounding of
-PyClaw's clock, and the report prints the gap.
+PyClaw's clock, and the report prints the gap. For a fixed step the exit code stays that of the cited theorem. PyClaw's fixed-step clock can end just
+before T by rounding (for `setup_fixed_step.py` τ = T − 6.4e-15); then the bound is stated up to τ, and the report says so.
 
 **The number.** |a − b|(√(MτΔx) + (3/2)Δx) as a rational upper bound, printed rounded up. If x0 is within 1e-12 of a cell centre but not on it, the
 face can be Δx/2 plus that distance away, and |a − b| times the distance is added.
 
 **Constant data, a = b.** The bound is 0: a constant stays constant under the scheme and is the exact solution (ARGUED). Neither (D) nor (E) is needed.
 
-**Argued, not checked.** That PyClaw's accepted steps are steps of (G). The log holds s_n of the floating-point run; that the scheme in exact
-arithmetic, with the same steps, meets λ_n s_n ≤ 1 as well belongs to this. We READ PyClaw's step rules in our copy. The output-time controller is
+**Read or assumed, not checked.** The transcription of PyClaw's step and Courant test (READ). The log holds s_n of the floating-point run; that
+the scheme in exact arithmetic, with the same steps, meets λ_n s_n ≤ 1 as well is assumed, as floats are not modelled. We READ PyClaw's step rules
+in our copy. The output-time controller is
 not in our copy. We assume that it starts at `dt_initial` and visits K evenly spaced output times. The 12 runs above follow the rules up to rounding
 (TESTED), which proves nothing about others.
 
@@ -438,17 +447,18 @@ printed as "default of setup(), not given". An unknown name is an error.
 | BA-05 parts 2 and 3 ((−1, 2) without the fix) | no: the flux is not Godunov's there |
 
 ## Built, for all three data
-1. `jump_route`: Statement N decided on one run, with the bound in the report. It is the only route for a variable step.
+1. `jump_route`: Statement N decided on one run, with the bound in the report. It is the only route for a variable step; for a fixed step it is
+   printed before the cited theorem's result.
 2. Explicit arguments for q_l, q_r, N, `efix`, as above.
 3. `efix=False` with a, b ≥ 0 (or both ≤ 0) gives the same run on any grid, by Proposition B. The route accepts it then, and only then.
 
-In Lean since 2026-12-23: the bound of Statement N for a jump on a face, steps 1, 2, 3, 6 and the bound of step 7 (proved in Lean); steps 5, 8
-and the control part of 4 (proved in Lean for the idealised control). Not in Lean: the Δx/2 shift, steps 9 and 10, that PyClaw's accepted steps
-satisfy (A), and that its control satisfies `Control`.
+In Lean: Statement N as one theorem (2026-12-25), steps 1, 2, 3, 6 and the bound of step 7; steps 5, 8
+and the control part of 4 (for the idealised control). Not in Lean: steps 9 and 10, and that PyClaw's control satisfies `Control`. Only the
+second proof needs these.
 
 ## Doubts and open points
-- **Weakest link of Statement N: from the code to the scheme**, that the code's step is (G) with p_n = λ_n s_n, so that accepted steps satisfy (A).
-  READ and ARGUED, not in Lean.
+- **Weakest link of Statement N: from the Python source to the transcription in `JumpRun.lean`**, which is READ, and floating point, which is not
+  modelled.
 - In the second route the weak point is that PyClaw's control is the idealised one: READ, and assumed for the family. That route also rests on
   [OS] Theorem 3 as printed, with the doubts listed in `VARIABLE_DT_STATEMENT.md`. Statement N uses neither.
 - (R) is sufficient for λ_n M ≤ 1. We do not know that it is necessary. With κ = 1 that bound can fail: proved in Lean for the idealised control
