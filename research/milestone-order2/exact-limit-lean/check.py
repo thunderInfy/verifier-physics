@@ -45,14 +45,15 @@ roe = load("roe_run_check", ROOT / "research/next-paper/roe-run-lean/check.py")
 sha256, AXIOMS, FORBIDDEN, PINS = roe.sha256, roe.AXIOMS, roe.FORBIDDEN, roe.PINS
 
 IMPORTED = ("PhysVerify/Harten", "PhysVerify/BurgersOrder2")
-OWN = ("PyClawStep", "Enough", "NotAbove", "Excess", "Changed")
+OWN = ("PyClawStep", "Enough", "NotAbove", "ClassLimit", "Excess", "Changed")
 SOURCES = {**{m: LEAN / f"{m}.lean" for m in IMPORTED}, **{m: HERE / f"{m}.lean" for m in OWN}}
 VENDORED = tuple(ROOT / "physverify/solvers/vendor/clawpack" / p for p in (
     "riemann/burgers_1D_py.py", "pyclaw/limiters/tvd.py", "pyclaw/classic/solver.py"))
 THEOREMS = ("pyclawStep_false", "pyclawStep_true", "enough", "enough_fix", "NamedLimiter.inClass", "not_above",
             "pyclaw_range_iff", "pyclaw_tv_iff", "superbee_range_iff", "superbee_tv_iff", "superbee_fix_range_iff",
-            "superbee_fix_tv_iff", "excess", "excess_fix", "excess_attained", "changed_ninth", "changed_slope",
-            "changed_speed")
+            "superbee_fix_tv_iff", "class_not_above", "class_range_iff", "class_tv_iff", "NamedLimiter.slopeNearZero",
+            "koren_inClass", "koren_slopeNearZero", "excess", "excess_fix", "excess_attained", "changed_ninth",
+            "changed_slope", "changed_speed")
 
 # name: (module, old text, new text, how often the old text occurs, a lemma that must fail)
 MUTANTS = {
@@ -237,7 +238,8 @@ def main() -> int:
             runs[module] = {k: run[k] for k in ("exit", "wall_s", "peak_kb")}
 
         asks = "".join(f"#check @{t}\n#print axioms {t}\n" for t in THEOREMS)
-        shown = lean(folder, "Shown", f"import Excess\nimport Changed\nopen OrderTwoLimit\n{asks}", env, False)
+        imports = "import ClassLimit\nimport Excess\nimport Changed\n"
+        shown = lean(folder, "Shown", f"{imports}open OrderTwoLimit\n{asks}", env, False)
         print(shown["output"])
         found = dict(re.findall(r"'OrderTwoLimit\.([\w.]+)' depends on axioms: \[(.*?)\]", shown["output"], re.S))
         axioms = {t: sorted(re.split(r",\s*", ax)) for t, ax in found.items()}

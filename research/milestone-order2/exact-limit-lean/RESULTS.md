@@ -8,7 +8,9 @@ lam <= 1 - P/8, where nu = dt/dx, P = 1 for minmod (limit 7/8) and P = 2 for the
 - (R) Every new cell lies between the smallest and the largest of its three old cells.
 - (T) The total variation does not rise.
 
-The hand proof, its sources and the prior art are in [EXACT_LIMIT.md](../EXACT_LIMIT.md). Lean 4.30.0-rc1, 2026-12-24.
+The same limit 1 - P/8 is proved for our step with any limiter of a class ("The limit is exact for a class of limiters").
+
+The hand proof, its sources and the prior art are in [EXACT_LIMIT.md](../EXACT_LIMIT.md). Lean 4.30.0-rc1, 2026-12-25.
 
 These statements bound nu |u_j|, with the cell values. The wave Courant number, which PyClaw controls, is a different
 number: it is nu times the largest |u_j + u_{j+1}|/2.
@@ -176,6 +178,59 @@ theorem superbee_fix_tv_iff (lam : α) :
       TV (burgersStepFix superbee nu u) ≤ TV u) ↔ lam ≤ 1 - 2 / 8
 ```
 
+## The limit is exact for a class of limiters
+
+From `ClassLimit.lean`. Above, the failure is proved limiter by limiter. It holds for every limiter in `LimiterClass`
+whose phi(r)/r comes arbitrarily close to a number Q at arbitrarily small r > 0. It need not have a limit there. Then both
+properties fail at every nu in (1 - Q/8, 1]:
+
+```lean
+def SlopeNearZero (φ : α → α) (Q : α) : Prop :=
+  ∀ eta, 0 < eta → ∀ delta, 0 < delta → ∃ r, 0 < r ∧ r < delta ∧ (Q - eta) * r ≤ φ r
+
+theorem class_not_above {φ : α → α} {P Q : α} (h : LimiterClass φ P) (hQ : SlopeNearZero φ Q) {nu : α}
+    (h0 : 1 - Q / 8 < nu) (h1 : nu ≤ 1) :
+    ∃ u : ZMod 6 → α, (∀ j, |u j| ≤ 1) ∧ (∃ j, |u j| = 1) ∧
+      (¬ InRange u (burgersStep φ nu u) ∧ ¬ TV (burgersStep φ nu u) ≤ TV u) ∧
+      (¬ InRange u (burgersStepFix φ nu u) ∧ ¬ TV (burgersStepFix φ nu u) ≤ TV u)
+```
+
+The data are 1, 1, 1 - e, B, B, B with B = 1/nu - 1 and a small e that depends on phi. With Q = P the two halves meet,
+and 1 - P/8 is the exact limit for (R) and for (T), with the fix off and on:
+
+```lean
+def classStep {N : ℕ} (φ : α → α) (efix : Bool) : α → (ZMod N → α) → ZMod N → α :=
+  if efix = true then burgersStepFix φ else burgersStep φ
+
+theorem class_range_iff {φ : α → α} {P : α} (h : LimiterClass φ P) (hP : SlopeNearZero φ P) (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      InRange u (classStep φ efix nu u)) ↔ lam ≤ 1 - P / 8
+
+theorem class_tv_iff {φ : α → α} {P : α} (h : LimiterClass φ P) (hP : SlopeNearZero φ P) (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep φ efix nu u) ≤ TV u) ↔ lam ≤ 1 - P / 8
+```
+
+The hypotheses hold for the five limiters above, with their P, and for Koren's limiter with P = 2, so its limit is 3/4:
+
+```lean
+theorem NamedLimiter.slopeNearZero (lim : NamedLimiter) : SlopeNearZero (lim.phi : α → α) lim.P
+
+def koren (r : α) : α := max 0 (min (min (2 * r) ((1 + 2 * r) / 3)) 2)
+
+theorem koren_inClass : LimiterClass (koren : α → α) 2
+
+theorem koren_slopeNearZero : SlopeNearZero (koren : α → α) 2
+```
+
+These theorems are about our step `burgersStep` or `burgersStepFix` with that phi. Only the four limiters of
+`PyClawLimiter` are tied to a program, by the transcription and the test above.
+
+If the largest value of phi(r)/r is not approached near 0, the two halves leave a gap. For van Albada's limiter,
+(r^2 + r)/(1 + r^2) for r > 0, that largest value is (1 + sqrt 2)/2, at r = sqrt 2 - 1, and phi(r)/r tends to 1 at 0. So
+lam <= 1 - (1 + sqrt 2)/16, about 0.849, is enough, and both properties can fail just above 7/8. **The exact limit between
+the two is not known.** These numbers are derived by hand from the two halves, not proved in Lean.
+
 ## How far a cell can leave the range
 
 From `Excess.lean`, for the whole class. Below the limit `enough` says more. Between the limit and 1 a cell leaves the
@@ -214,11 +269,12 @@ The proof follows the note, with these differences.
 - The note's list of cases becomes a split on the signs of the neighbouring speeds, then linear arithmetic.
 - One lemma, `coeffs_cell`, gives both (R) and the excess bound.
 - The failure on `sharpData` is proved once for any value of phi(r)/r at the one ratio that matters. Minmod, MC and both
-  superbees then share one inequality, and van Leer has its own.
+  superbees then share one inequality, and van Leer has its own. The class theorem uses the same lemma, `sharp_fails`,
+  with an e read off from a small enough r.
 
 ## The recorded run
 
-`check.json`: seven modules, one Lean process at a time, 161.5 s in all, peak 2.13 GiB. That includes `Harten.lean` and
+`check.json`: eight modules, one Lean process at a time, 405.0 s in all, peak 2.10 GiB. That includes `Harten.lean` and
 `BurgersOrder2.lean`, compiled from source and unchanged.
 
 Each change below is made in `Enough.lean`, and the proof is kept. Lean rejects all three.
@@ -243,6 +299,7 @@ in all three cases. The cell shown is the third one, counted from 1:
 - Floating-point arithmetic.
 - The infinite line, or other boundary conditions.
 - Other equations, other PyClaw limiters and the Fortran kernel.
+- The exact limit when phi(r)/r stays away from P near 0, as for van Albada's limiter.
 - Whether van Leer attains the excess bound.
 - A bound on the rise of the total variation above the limit.
 - Convergence to the entropy solution.
@@ -257,6 +314,6 @@ uv run python research/milestone-order2/exact-limit-lean/check.py
 ```
 
 With a built Mathlib of the same version elsewhere, skip the first line and add `--packages DIR`, where DIR is its
-`.lake/packages`. The run takes about four minutes. With `--write` it is recorded in `check.json`.
+`.lake/packages`. The run takes about 4 to 11 minutes, depending on the machine's load. With `--write` it is recorded in `check.json`.
 `tests/test_order2_exact_limit_lean.py` compares the record with the files, without Lean, and runs the Python side of
 the comparison again. CI does not run Lean on this proof.

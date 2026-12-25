@@ -16,12 +16,13 @@ If lam <= L, then with the entropy fix on or off:
 
 For every nu in (L, 1] there are data with max|u| = 1, so lam = nu, for which both (R) and (T) fail, with the fix on
 or off. So L cannot be raised in any of the four statements. PROVED BY HAND below; the script checks each line on
-exact rational data (EXACT CHECK). For one step on periodic cells also proved in Lean, both directions, for the five
-limiters below, fix off and on: [exact-limit-lean/RESULTS.md](exact-limit-lean/RESULTS.md).
+exact rational data (EXACT CHECK). For one step on periodic cells also proved in Lean, both directions, fix off and on,
+for the five limiters below and for every limiter of the class under "Limiters covered" whose phi(r)/r comes arbitrarily
+close to P near 0+: [exact-limit-lean/RESULTS.md](exact-limit-lean/RESULTS.md).
 
 **What the Lean proof is about.** For PyClaw's four limiters the theorems are about a transcription of the Python step, made
 by hand. That the Python file means that transcription is tested on 6312 cells, not proved. For textbook superbee, which is not
-in PyClaw's Python table, they are about the formula under "Setting". All of it is exact arithmetic, periodic cells, one step.
+in PyClaw's Python table, and for the class they are about the formula under "Setting" with that phi, not about any other code. All of it is exact arithmetic, periodic cells, one step.
 CI checks file hashes and the Python side; it does not run Lean on this proof.
 
 **Independent derivation.** One clean-room AI session (gpt-6.3-astra, effort high) that had not seen this note was given the
@@ -63,6 +64,15 @@ No symmetry is assumed.
 
 The last line is what PyClaw's Python kernel computes for its limiter 2; it is not superbee (see `SUPERBEE.md`).
 The sufficient half holds for the whole class. The sharp half also uses phi(r)/r -> P as r -> 0+, which all five satisfy.
+It is enough that phi(r)/r comes arbitrarily close to P at arbitrarily small r > 0. If it comes arbitrarily close to Q
+there, both (R) and (T) fail for every nu in (1 - Q/8, 1], so for Q = P the limit L is exact. PROVED IN LEAN
+(`class_not_above`, `class_range_iff`, `class_tv_iff`). Koren's limiter, max(0, min(2r, (1 + 2r)/3, 2)), is a sixth example,
+with P = 2 and limit 3/4 (Lean: `koren_inClass`, `koren_slopeNearZero`).
+
+**A gap: van Albada.** For (r^2 + r)/(1 + r^2), r > 0, the largest value of phi(r)/r = (1 + r)/(1 + r^2) is
+(1 + sqrt 2)/2, at r = sqrt 2 - 1, but phi(r)/r tends to 1 at 0. So lam <= 1 - (1 + sqrt 2)/16, about 0.849, is enough,
+and (R) and (T) can fail just above 7/8. The exact limit between the two is NOT KNOWN. These numbers are derived BY HAND from
+the two halves.
 
 **Two Courant numbers.** lam = nu max|u| uses the cell values. The *wave Courant number* nu max|s_j| uses the averages
 of neighbours, so it is at most lam. PyClaw measures and controls the wave Courant number. Unless stated otherwise the
@@ -280,7 +290,8 @@ whatever the speed at the interface itself. That is the P/8 in L.
 - Other equations, systems, source terms, non-uniform grids, other PyClaw limiters, and the Fortran kernel (we ran only
   the Python one).
 - Floating-point rounding. All checks and Lean theorems are in exact arithmetic.
-- In Lean: the line with finite total variation, many steps, failure above L for limiters other than the five, the bound
+- The exact limit for limiters whose phi(r)/r stays away from P near 0, such as van Albada's.
+- In Lean: the line with finite total variation, many steps, the van Albada numbers, the bound
   attained by limiters other than minmod, the exact limit in the wave Courant number, the other examples of that
   section and the rarefaction argument. These rest on the hand proofs and exact checks here. (`SCOPE.md`'s sufficient
   bound, fix off, is in `lean/PhysVerify/BurgersOrder2.lean`.)
