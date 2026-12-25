@@ -4,8 +4,9 @@ H = sum_i p_i^2/2 + sum_b V(r_b), r = B q, V even of degree 6. The step solves m
 q' = q + h m, p' = 2m - p. Chain with fixed ends: n+1 bonds, r_b = q_b - q_(b-1).
 
 **Proved**, exact arithmetic, any finite n, any real B (`lean/CoupledExact.lean`): the change of H is sum_i 2 m_i (m_i - G_i(m)); it
-is 0 for a solved step; G contracts in the maximum norm with factor 2 h^2 K for a chain. **Tested**: `coupled_chain.py`.
-**Estimated**: the bounds below. No rounding bound for n > 1 is proved.
+is 0 for a solved step; G contracts in the maximum norm with factor 2 h^2 K for a chain. **Proved**, binary64 rounding, every n up to
+the N of a certificate: the energy bound of one step and of k steps (`lean/ChainBound.lean`, section "What is proved" below).
+**Tested**: `coupled_chain.py`. **Estimated**: the columns "lined up" and "paper" of the next table.
 
 ## How the rounding error grows with n
 
@@ -31,21 +32,29 @@ Paper terms, with V(R) = 1, K = V''(R)/2, G = V'(R), N = G - 2 a1 R, s = 2 sin(p
 Relative errors give sum |p_i| u |p_i| <= 2uE, without n; sqrt(n) appears only with one absolute error per particle. The largest
 term at mixed starts is q' from n = 3 (sextic) or 8 (quartic), before that the last subtraction in m.
 
-## The theorem to aim for
+## What is proved
 
-`chainProg` is the program in the operation order of `coupled_chain.py`, `sexticC` is `chainH` on the chain with q_i = env i, p_i = env (n+i).
-The statement was type-checked in a scratch file. It is NOT proved.
+`lean/ChainBound.lean`, details and numbers in `lean/CHAIN_BOUND.md`. For the program `chainProg n D J`, any V = a1 r^2 + a2 r^4 + a3 r^6
+with a1 > 0, a2, a3 >= 0, and a certificate c for (N, E, J, h) that the kernel checks once, for all n <= N:
 
 ```lean
-theorem chain_step {n : ℕ} (hn : 2 ≤ n) (hn' : n ≤ 128) {env env' : ℕ → ℝ} {t : List Check}
-    (hh : env (2 * n) = 1 / 8) (hH : sexticC n env ≤ 2 * (1 + 1 / 2 ^ 10))
-    (run : RExec (chainProg n sexticD 18) env env' t) :
-    |sexticC n env' - sexticC n env| ≤ (95 + 27 * √(n + 1) + 3 * (n + 1)) * u ∧ AllOk t := by
-  sorry
+theorem chain_step (S : Springs) {J : ℕ} {c : ChainNums ℚ} (hc : c.check S J = true) {n : ℕ} (hn : 1 ≤ n) (hN : n ≤ c.N)
+    {env env' : ℕ → ℝ} {t : List Check} (run : RExec (chainProg n S.D J) env env' t) (hh : |env (2 * n)| ≤ c.h)
+    (hH : S.H n env ≤ 2 * c.E * (1 + 1 / 2 ^ 10)) :
+    AllOk t ∧ |S.H n env' - S.H n env| ≤ c.cn n * u * c.E ∧ env' (2 * n) = env (2 * n)
 ```
 
-The constant is the paper estimate for H <= 2, rounded up: 161 at n = 3, 350 at n = 32 (one particle: 76.7, proved). It may have to
-grow: |q|_2 <= sqrt(n(n+2)/6) |r|_2 is elementary, but without Kantorovich it makes the 2/sin part up to 2.6 times larger.
+`chain_steps`: from H <= 2E, |H_k - H_0| <= k c(n) u E as long as k c(n) u <= 2^-10.
+
+For the sextic, h = 1/8, H <= 1 (E = 1/2), J = 37 and n <= 32 or n <= 1024:
+
+    |H' - H| <= (65/32 + 1927/16 sqrt(n) + 219/8 sqrt(n (n + 1))) u        1573 u at n = 32
+
+This is 17 times the paper estimate of the table above (92.6 u) and 60 to 127 times the largest change found by measuring. The proof takes the
+largest slope of the window for every bond, and sqrt(n) times the maximum for every 2-norm; the paper estimate does neither.
+
+An earlier version of this note aimed at H <= 2 with J = 18 and 350 u at n = 32. **That is not proved.** The certificate
+generator finds no window at H <= 2, not even for n = 1. We do not know whether the 350 u can be proved.
 
 ## Route A or route B
 
@@ -65,11 +74,10 @@ At 4 to 9 ms per operation, n = 32 with J = 18 (16,053 operations) would take 1 
 - One absolute error per variable, summed over i, brings at least sqrt(n) into terms that do not need it.
 
 **B: one checked calculation for a bond, one for a particle, and a sum over n by hand.** All bonds have the same window, so the kernel
-time does not depend on n; we expect about that of one particle (9 s for a file with two windows). The cost is Lean by hand:
-ball, contraction and energy step for vectors (614 lines for one particle), the loops of `chainProg` for every n, and the sums.
-The bond calculation must take the error of s as an input, since the error of y grows with n.
+time does not depend on n. The cost is Lean by hand: ball, contraction and energy step for vectors, the loops of `chainProg` for every n,
+and the sums. The bond calculation takes the error of s as an input, since the error of y grows with n.
 
-**We recommend B.** To work at all, A needs the same facts by hand, and then holds for one n.
+**B is what was done.** To work at all, A needs the same facts by hand, and then holds for one n.
 
 ## The state: q or r
 
@@ -91,8 +99,8 @@ bound is that of a slightly different system, and positions need separate variab
   `variational.py` already takes several coordinates.
 - **3 to 6**: `lean/LinksFamily.lean` has one coordinate throughout. `Link4` needs partial derivatives, and a defect and a
   residual per particle. `Link5` and `Link6` keep their form; their proofs change.
-- **Rounding**: `StepBoundIterate.lean`, `StepBoundFamily.lean`, `StepBoundGen.py` need a version for vectors. `StepBoundEval.lean` can
-  stay, and so can the induction in `StepBoundRun.lean`, in form.
+- **Rounding**: done for the chain, in `lean/ChainBound*.lean` and `lean/ChainBoundGen.py`. `StepBoundEval.lean` is used unchanged. Not joined
+  to links 1 to 6.
 - **7**: C printer `physverify/kernel_c.py`; C reader `lean/CReader.lean`, `CReaderProof.lean`. `readStep` takes any number of variables but no
   loops. Unrolled, n = 3 is about 4 times today's text, near the 20,586 characters that took 24 s and 1.5 GB. n = 32 is about 35
   times (estimate: many minutes, over 10 GB), so it needs loops in the reader, which is trusted.

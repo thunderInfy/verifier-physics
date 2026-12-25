@@ -1,5 +1,5 @@
 /-
-The certificate for the energy bound of the chain, its checker, and one rounded round of the iteration.
+The certificate for the energy bound of the chain, and its checker. ChainBoundSound.lean uses it for one rounded round.
 
 A certificate is a list of rational numbers, `ChainNums ℚ`, for a bound N of the number of particles. `check` runs the
 evaluator of StepBoundEval.lean ONCE for a bond and ONCE for a particle, whatever N is, and compares numbers. The

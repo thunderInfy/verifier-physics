@@ -155,8 +155,8 @@ theorem chain_steps (S : Springs) {J : ℕ} {c : ChainNums ℚ} (hc : c.check S 
   exact ⟨fun j hj => (key j hj).1, fun j hj =>
     (chain_step S hc hn hN (run j hj) (by rw [(key j hj.le).2.2]; exact hh) (key j hj.le).2.1).1⟩
 
-/-- **The same for runs that exist**: from every start with H <= 2 E there is a rounded run, and every rounded run of k
-steps from it keeps the bound and passes every check. -/
+/-- **The same for runs that exist**: from every start with H <= 2 E there is a rounded run that keeps the bound and
+passes every check. That every such run does is `chain_steps`. -/
 theorem chain_steps_exist (S : Springs) (hR : S.D.Roundable) {J : ℕ} {c : ChainNums ℚ} (hc : c.check S J = true) {n : ℕ}
     (hn : 1 ≤ n) (hN : n ≤ c.N) {k : ℕ} (hk : k * (c.cn n * u) ≤ 1 / 2 ^ 10) (env : ℕ → ℝ) (hh : |env (2 * n)| ≤ c.h)
     (hH : S.H n env ≤ 2 * c.E) :
