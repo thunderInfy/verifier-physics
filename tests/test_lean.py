@@ -1525,3 +1525,59 @@ def test_pipeline_trap_energy_with_the_wrong_factor_breaks_link_6():
     pl, _ = _chain()
     assert _link6_results(hamiltonian="p^2 + w^2*q^2") == {pl.PIN: True, "link6_energy": False, "link6": False}
     assert _verdicts(hamiltonian="p^2 + w^2*q^2") == ["VERIFIED"] * 4 + ["UNKNOWN"] * 2
+
+
+# The quartic oscillator (`physverify/pipeline_quartic.py`): links 1 to 5, and its traps.
+
+def _quartic(**change):
+    from dataclasses import replace
+
+    from physverify import pipeline_quartic as pq
+    return pq, replace(pq.derive(pq.load(ROOT / "research/lagrangian-to-code/quartic.json")), **change)
+
+
+def _quartic_rows(**change):
+    pq, d = _quartic(**change)
+    return pq.run_chain(d)[0][:6]
+
+
+@needs_lean
+def test_quartic_pipeline_links_1_to_5_are_proved_and_6_is_open():
+    from physverify import pipeline as pl
+    rs = _quartic_rows()
+    assert [r.verdict for r in rs] == ["VERIFIED"] * 5 + ["UNKNOWN"], pl.table(rs)
+
+
+@needs_lean
+@pytest.mark.parametrize("program", [(("p", "-p"),), (("q", "q"), ("p", "p"))], ids=["flip", "do-nothing"])
+def test_quartic_pipeline_trap_a_step_that_only_keeps_the_energy_fails_at_link_4(program):
+    """Both keep H exactly. Only the bound on rho tells them from the program: it is refuted at a point."""
+    assert [r.verdict for r in _quartic_rows(program=program)] == ["VERIFIED"] * 3 + ["REFUTED", "UNKNOWN", "UNKNOWN"]
+
+
+@needs_lean
+def test_quartic_pipeline_trap_one_iteration_fails_at_links_4_and_5():
+    pq, good = _quartic()
+    slope = pq._slope(pq.to_poly(pq.parse(good.spec["lagrangian"]), {}))
+    assert good.program == pq.program(slope)
+    v = [r.verdict for r in _quartic_rows(program=pq.program(slope, 1))]
+    assert v == ["VERIFIED"] * 3 + ["REFUTED", "REFUTED", "UNKNOWN"]
+
+
+@needs_lean
+def test_quartic_pipeline_trap_without_the_defect_term_link_4_is_refuted():
+    rs = _quartic_rows(defect="0")
+    assert [r.verdict for r in rs] == ["VERIFIED"] * 3 + ["REFUTED", "VERIFIED", "UNKNOWN"]
+
+
+@needs_lean
+def test_quartic_pipeline_trap_old_energy_fails_at_link_2():
+    """The sign of lam is flipped in L; the equation of motion and the discrete Lagrangian follow, the energy does not."""
+    from physverify import pipeline as pl
+    pq, good = _quartic()
+    flipped = "q_dot^2/2 - w^2*q^2/2 + lam*q^4/4"
+    L = pq.parse(flipped)
+    eom, _ = pl._motion(pq.to_poly(L, {}), "q")
+    v = [r.verdict for r in _quartic_rows(spec={**good.spec, "lagrangian": flipped}, discrete_lagrangian=pl._midpoint(L, "q"),
+                                          eom=pl._show(eom, ["w", "lam", "q"]))]
+    assert v[:3] == ["VERIFIED", "REFUTED", "VERIFIED"] and "VERIFIED" not in v[3:]
