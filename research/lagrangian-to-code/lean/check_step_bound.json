@@ -7,7 +7,7 @@
   "lean/PhysVerify/MidpointRounding.lean": "913d78aee29d540de249cc117a9637c615376cba580b3a0f704d985c50a5ba75",
   "lean/PhysVerify/Rounded.lean": "a1c68fd2c80af87f51b4c07465745a76d88ef9837b24c8fc3ec82fd52617af3d",
   "lean/PhysVerify/Update.lean": "d51eadf2367bec251308e93c5d4b1e85095d359e343e555c079acff4c15bcdf4",
-  "research/lagrangian-to-code/lean/StepBoundGen.py": "5f9790f22729c9d39ef89a4a582c04c17004b2b2e63db642cdad74df87761449",
+  "research/lagrangian-to-code/lean/StepBoundGen.py": "dd2ae3ea9857ded58d1d2b6744ed963553f8dc5a36504172710514a2798be749",
   "research/lagrangian-to-code/lean/QuarticStep.lean": "b29645d3e706b676694841de51e013713dfe7887a7c5ef1f37a0d9e5ca6cd8d3",
   "research/lagrangian-to-code/lean/StepBoundEval.lean": "358b0921794dbdeab11d418de32439f6d50580e681c5663f235d0dd95b7ca00d",
   "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8",
@@ -34,47 +34,47 @@
  "runs": {
   "QuarticStep": {
    "exit": 0,
-   "wall_s": 55.73,
-   "peak_kb": 3882024
+   "wall_s": 252.04,
+   "peak_kb": 3821760
   },
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 55.51,
-   "peak_kb": 3005652
+   "wall_s": 16.65,
+   "peak_kb": 3019100
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 40.2,
-   "peak_kb": 2987560
+   "wall_s": 16.45,
+   "peak_kb": 2990936
   },
   "StepBoundFamily": {
    "exit": 0,
-   "wall_s": 46.84,
-   "peak_kb": 3014884
+   "wall_s": 40.96,
+   "peak_kb": 3001944
   },
   "StepBoundRun": {
    "exit": 0,
-   "wall_s": 7.98,
-   "peak_kb": 2977524
+   "wall_s": 13.68,
+   "peak_kb": 2976892
   },
   "StepBoundQ": {
    "exit": 0,
-   "wall_s": 22.89,
-   "peak_kb": 3897264
+   "wall_s": 48.73,
+   "peak_kb": 3870232
   },
   "StepBoundS": {
    "exit": 0,
-   "wall_s": 9.04,
-   "peak_kb": 3024644
+   "wall_s": 13.83,
+   "peak_kb": 3007560
   },
   "StepBoundWrong": {
    "exit": 0,
-   "wall_s": 7.44,
-   "peak_kb": 3881156
+   "wall_s": 11.46,
+   "peak_kb": 3860808
   }
  },
- "wall_s": 245.6,
- "peak_kb": 3897264,
+ "wall_s": 413.8,
+ "peak_kb": 3870232,
  "axioms": {
   "sixth_not_mem_F64": [
    "Classical.choice",
