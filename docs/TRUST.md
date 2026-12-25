@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-115 files, 2,185 top-level functions and classes, 31,414 lines.
+116 files, 2,227 top-level functions and classes, 31,938 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1326 | 19,178 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1341 | 19,460 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,086 | 11 |
-| io | 133 | 1,727 | 147 |
+| io | 135 | 1,717 | 147 |
 | utils | 137 | 1,070 | 283 |
-| services | 495 | 0 | 6,855 |
-| cli | 58 | 183 (bench plumbing, run decisions and reporting) | 938 |
-| total | 2,185 | 23,168 | 8,246 |
+| services | 510 | 0 | 6,985 |
+| cli | 62 | 221 (bench plumbing, run decisions and reporting) | 946 |
+| total | 2,227 | 23,554 | 8,384 |
 
-So 74% of the package is trusted today, and kernel/ would hold 19,190 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 19,472 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -154,9 +154,9 @@ lines. The total is 23,166 of 31,412 (74%).
 That bound is refused unless the supplied report has exactly one spec-level row of each of H2, H3 and H4 with an accepted status
 (2026-12-25; `_premise`, `with_jump_route`). That adds two trusted lines. The total is 23,168 of 31,414 (74%).
 
-The command that goes from a Lagrangian to a C program (2026-12-25, `pipeline.py`, a new file) adds 327 trusted
-lines, the statements it asks Lean about and the rows it prints, and 138 untrusted ones, the derivation. The total
-is 23,468 of 31,852 (74%).
+The command that goes from a Lagrangian to a C program (2026-12-25, `pipeline.py`) adds 386 trusted
+lines, the statements it asks Lean about, the rows it prints and the C test, and 138 untrusted ones, the derivation.
+The total is 23,554 of 31,938 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
@@ -213,7 +213,7 @@ and the two glue functions are 26. The identities of the steady step (normal for
 | what | used for | what checks it |
 |---|---|---|
 | Lean 4 (`leanprover/lean4:v4.30.0-rc1`) and Mathlib (rev `f369f66`) | every `proven (Lean)` label and the Lean-only verdicts (theories, derivations, conserved quantities, discrete Euler-Lagrange and momentum, `update_conserves`) | nothing checks Lean. `lean_backend.py` accepts a theorem only if `#print axioms` lists nothing beyond `propext`, `Classical.choice`, `Quot.sound`, and rejects proof text matching its deny-list (`sorry`, `axiom`, `native_decide`, ...) |
-| `lean/PhysVerify/` (20 tracked `.lean` files, 4,605 newline characters by `wc -l`, counted separately from the Python code above) | the definitions the statements are written in; the meaning theorems | the theorems are kernel-checked; the definitions are read by people, nothing else |
+| `lean/PhysVerify/` (22 tracked `.lean` files, 5,548 newline characters by `wc -l`, counted separately from the Python code above) | the definitions the statements are written in; the meaning theorems | the theorems are kernel-checked; the definitions are read by people, nothing else |
 | Python `int` and `fractions.Fraction` (CPython) | all exact arithmetic of the kernel and utils | nothing |
 | Clawpack 5.15.0 files vendored under `solvers/vendor/clawpack/` (BSD 3-Clause): `riemann/burgers_1D_py.py`, executed by `solvers/clawpack.py`; PyClaw's `classic/solver.py`, `solver.py`, `state.py` and `limiters/tvd.py`, read with ast by `solvers/clawpack.py` and run unedited by `solvers/pyclaw_step.py`; PyClaw's `cfl.py`, run unedited by `solvers/pyclaw_step.py` (bytes from GitHub's tag v5.15.0, git blob id pinned too); with stand-ins for the PyClaw files not vendored (listed in its docstring; one test of `tests/test_solver_clawpack.py` also runs them, to check the H11 certificate). Not in the Size count | the flux link of `solvers/clawpack.py` (the Riemann solver it evaluates is upstream's, so a verdict is about that code) and PyClaw's defaults in its configuration check; the step bridge of `solvers/pyclaw_step.py` (its result is about this code) | sha256 pins in `PINS.json`, checked at every read; `tests/test_solver_clawpack.py` compares an installed clawpack with the pins when there is one, and pins the lines of the classic step the verdicts cite; `tests/test_pyclaw_step.py` pins the sha256 of every file the bridge executes. numpy's object-array arithmetic and comparisons carry the exact run |
 | PyClaw Controller assumptions (`controller.py` is outside the pins) | Start at zero with `dt_initial` and style 1 outputs equally spaced through positive `tfinal`. Replay uses binary64 `numpy.linspace` targets. | The static schedule checks exact decimal arithmetic on parsed values. It guarantees neither binary64 agreement nor completion. Replay records missed targets. |
@@ -314,7 +314,7 @@ domain, io, utils, kernel, services, cli.
 | `kernel.py` | `Kernel` | kernel | T | claim type of a straight-line program with its statement writers: index (layout with temporaries), lean_prog, lean_statement, MEANING |
 | `kernel.py` | `compose` | kernel | T | not only a cross-check, whatever its docstring says: load_kernel stores compose(state, program) as K.phi, and variational.py:judge_update_order decides update_conserves_order_p on K.phi; when Lean does not replay, that exact (Python) verdict rests on compose. When Lean replays, the statement is against `exec prog` and compose drops out. Tested against run by tests/test_kernel.py:test_run_agrees_with_compose |
 | `kernel.py` | `Kernel.verified_prefix`, `Kernel.dims_check` | services | U | proof text (re-checked by variational.py:judge and judge_file (statement from variational.py:statement / update_statement / kernel.py:Kernel.lean_statement, accepted only through lean_backend.py:check or check_batch)) and the Result.dims note; `ProgDims ctx prog = true` is in Kernel.lean_statement and proved by `decide` |
-| `kernel.py` | `Junk`, `_isqrt_q`, `qvalue`, `run` | services | U | exact evaluation for the planner's point search (only callers: tools/kernel.py:kernel_point_ok and kernel_refutation_point; pipeline.py:link4_point; tests); re-checked by variational.py:judge and judge_file (statement from variational.py:statement / update_statement / kernel.py:Kernel.lean_statement, accepted only through lean_backend.py:check or check_batch): Lean evaluates `exec prog` at the point itself |
+| `kernel.py` | `Junk`, `_isqrt_q`, `qvalue`, `run` | services | U | exact evaluation for the planner's point search (only callers: tools/kernel.py:kernel_point_ok and kernel_refutation_point; pipeline.py:link4_point; pipeline.py:energy, for the measured run only; tests); re-checked by variational.py:judge and judge_file (statement from variational.py:statement / update_statement / kernel.py:Kernel.lean_statement, accepted only through lean_backend.py:check or check_batch): Lean evaluates `exec prog` at the point itself |
 | `kernel_c.py` | `_names`, `c_expr`, `emit`, (module level) | io | T | C printer; no VERIFIED or REFUTED reads it (callers: tests/test_kernel.py and pipeline.py), but the claim that the compiled step is the program Lean verified rests on it and on the C compiler. Nothing proves it; tests/test_kernel.py compares compiled C with kernel.py:run (exactly) and with run_float (bit for bit) |
 | `lean_backend.py` | `LeanResult`, `_env`, `_theorem`, `_run`, `_axioms`, `check`, `check_batch`, (module level) | io | T | runs Lean on judge statement + planner proof; trusted for: the deny-list _DENY, assembling the file (_theorem), reading exit code / error lines / the `#print axioms` report, attribution of errors to theorems in check_batch. A fault here accepts an unproved certificate. The deny-list refuses the command words too (a proof text that ends its block and goes on with `macro_rules`, `infixl`, `variable` changed a later statement of the batch in Lean before it did: see the honest list); a deny-list, so it refuses what we tried |
 | `lean_terms.py` | `index`, `ctx`, `real`, `expr`, `law`, `bound_hyps`, (module level) | kernel | T | serializes theory objects into the Lean statement (symbol -> index, dims context, rational literals, Bnd hypotheses); no read-back of the statement text. bound_hyps's second value (hypothesis names) is used by planners only |
@@ -335,10 +335,10 @@ domain, io, utils, kernel, services, cli.
 | `parametric.py` | `sharp_statement`, `obligations`, `certify` | kernel | T | the Lean statement (for every c > c0, not monotone under the box of c; the spec's update and region through lean_cert's serializers) and the upgrade to "proven (Lean)" only if lean_backend.check_batch accepts every theorem; a wrong statement is "proven (Lean)" on another claim |
 | `parametric.py` | `sharp_proof` | services | U | planner: tactic text from the row's family; a wrong proof only makes Lean reject the theorem |
 | `parametric.py` | `main` | cli | U | prints schemes.render or the report as json |
-| `pipeline.py` | `is_pinned`, `Item`, `lean_items`, `preamble`, `Row`, `rows`, `_complete`, `exit_code`, `summary`, `run_chain`, (module level) | kernel | T | the Lagrangian-to-code chain: writes the statement of each link (statements of derivation.py, conserved.py, variational.py and kernel.py, and the predicates of research/lagrangian-to-code/lean/Links.lean) and turns lean_backend.check_batch's answers into the rows; VERIFIED or REFUTED only for an accepted theorem, link 6 a fixed NOT PROVED YET; a wrong statement or a wrong row text is VERIFIED on another claim. The module level also holds the proof texts, which Lean judges |
-| `pipeline.py` | `Refused`, `load`, `_base`, `lean_source`, `c_driver`, `c_test` | io | T | reads the input and refuses all but the oscillator's Lagrangian; prints the Lean file; compiles the C file and compares it with run_float bit for bit (TESTED, never VERIFIED) |
+| `pipeline.py` | `is_pinned`, `Item`, `lean_items`, `preamble`, `Row`, `rows`, `_complete`, `exit_code`, `summary`, `run_chain`, `eps`, `energy`, `in_range`, `drifts`, `above_bound`, (module level) | kernel | T | the Lagrangian-to-code chain: writes the statement of each link (statements of derivation.py, conserved.py, variational.py and kernel.py, and the predicates of research/lagrangian-to-code/lean/Links.lean) and turns lean_backend.check_batch's answers into the rows; VERIFIED or REFUTED only for an accepted theorem, link 6 only for the program of lean/PhysVerify/MidpointRounding.lean, and only with all three of its theorems; `eps` and `in_range` repeat in Python the bound and the range of `Link6`, for the measured run and the note on the starts of link 7, and no VERIFIED reads them; a wrong statement or a wrong row text is VERIFIED on another claim. The module level also holds the proof texts, which Lean judges |
+| `pipeline.py` | `Refused`, `load`, `_base`, `lean_source`, `c_compile`, `c_states`, `doubles`, `c_test` | io | T | reads the input and refuses all but the oscillator's Lagrangian; prints the Lean file; compiles the C file and compares it with run_float bit for bit (TESTED, never VERIFIED) |
 | `pipeline.py` | `_mono`, `_pdiff`, `_coeff`, `_show`, `_show_linear`, `_over_denominator`, `Derived`, `_dim_text`, `derive`, `_rename`, `_point`, `link4_point`, `_starts`, `_lines`, `_reason` | services | U | derives the equation of motion, energy, discrete Lagrangian and program from L, and searches for refuting starts; every result is in a statement Lean decides; `_lines` and `_reason` only pick the text of a note |
-| `pipeline.py` | `table`, `main` | cli | T | print the rows and return the exit code |
+| `pipeline.py` | `table`, `worked_number`, `main` | cli | T | print the rows and one measured run beside the bound of link 6, and return the exit code |
 | `pipeline.py` | `write` | cli | U | writes the derived files; the verdicts use the same objects in memory |
 | `planner.py` | `plan`, (module level) | services | U | collects Candidates from tools; re-checked by judge.py:judge (statement from obligations.py:build, certificate through judge.py:_verify); a tool exception is swallowed (finds nothing) |
 | `reconstruction.py` | `parse_claim`, `parse_reconstruction` | io | T | read the claim (p, form, regime, eps) and the reconstruction; no read-back (reconstruction_lean.py:obligations calls the same two parsers) |

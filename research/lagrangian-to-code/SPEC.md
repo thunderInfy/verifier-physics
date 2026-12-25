@@ -9,9 +9,9 @@ theorem that bounds the energy drift of the rounded program over N steps. Every 
 | 1 | L -> equation of motion `qdd = -w^2 q` | derived by untrusted Python, proved with the existing `EulerLagrange.lean` (`verified_meaning_at`) |
 | 2 | H = v^2/2 + w^2 q^2/2 is constant along real solutions | existing `Conserved.lean` (`conserved_meaning`) |
 | 3 | L -> discrete Lagrangian `L_d(q0,q1) = h L((q0+q1)/2, (q1-q0)/h)` | built from L by a fixed rule (midpoint), not typed in by hand |
-| 4 | program step (q,p) -> (q',p') holds IFF `p = -D1 L_d(q,q')` and `p' = D2 L_d(q,q')` (real derivatives) | NEW Lean theorem; h > 0, w > 0 |
+| 4 | program step (q,p) -> (q',p') holds IFF `p = -D1 L_d(q,q')` and `p' = D2 L_d(q,q')` (real derivatives) | Lean theorem; h > 0, w > 0 |
 | 5 | exact arithmetic: H(z_N) = H(z_0) for every N, no "orbit stays in D" hypothesis left | from `kernel_conserves_meaning`; discharge the domain hypothesis (D mentions only h, w) |
-| 6 | binary64 arithmetic: `|H(z_N) - H(z_0)| <= eps(N) * H(z_0)` | NEW Lean theorem, the rounding half |
+| 6 | binary64 arithmetic: `|H(z_N) - H(z_0)| <= eps(N) * H(z_0)` | Lean theorem, the rounding half |
 | 7 | C text from the same program | existing `kernel_c.emit`; printer, compiler and hardware TRUSTED, tested bit for bit |
 
 Link 4 matters because energy conservation alone is weak: the program that does nothing conserves energy exactly.
@@ -45,7 +45,7 @@ the two assignments swapped without the temporary (4).
 
 ## Not claimed in v1
 Closeness of q(t) to the true solution; nonlinear systems (this method does not conserve a general nonlinear energy exactly); a proved C
-printer or compiler; that any of this is new. Prior work to cite after reading: Kellison and Appel, "Verified Numerical Methods for
+printer or compiler; novelty. Prior work to cite after reading: Kellison and Appel, "Verified Numerical Methods for
 Ordinary Differential Equations" (2022), and the VerifiedLeapfrog repository (Coq, C leapfrog for this same oscillator).
 
 ## Done

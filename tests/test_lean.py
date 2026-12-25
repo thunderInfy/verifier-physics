@@ -1429,8 +1429,8 @@ def test_whole_domain_depth_positivity_accepted_and_a_wider_cfl_rejected():
 
 
 # ---------------------------------------------------------------- from a Lagrangian to a program
-# `physverify/pipeline.py`: links 1 to 5 of research/lagrangian-to-code/SPEC.md, and the five traps. Each trap
-# breaks one derived object and must fail at the link the spec names.
+# `physverify/pipeline.py`: links 1 to 6 of research/lagrangian-to-code/SPEC.md, and the traps. Each trap breaks one
+# derived object, or the statement of link 6, and must fail at the link named.
 
 def _chain(**change):
     from dataclasses import replace
@@ -1442,15 +1442,14 @@ def _chain(**change):
 
 def _verdicts(**change):
     pl, d = _chain(**change)
-    return [r.verdict for r in pl.run_chain(d)[:6]]
+    return [r.verdict for r in pl.run_chain(d)[0][:6]]
 
 
 @needs_lean
-def test_pipeline_links_1_to_5_are_proved_and_link_6_is_open():
+def test_pipeline_links_1_to_6_are_proved():
     pl, d = _chain()
-    rs = pl.run_chain(d)
-    assert [r.verdict for r in rs[:6]] == [pl.VERIFIED] * 5 + [pl.OPEN_SLOT], pl.table(rs)
-    assert pl.exit_code(rs) == 1
+    rs, _ = pl.run_chain(d)
+    assert [r.verdict for r in rs[:6]] == [pl.VERIFIED] * 6, pl.table(rs)
 
 
 @needs_lean
@@ -1461,26 +1460,26 @@ def test_pipeline_trap_old_energy_fails_at_link_2():
     assert flipped.energy != good.energy
     v = _verdicts(**{**vars(flipped), "energy": good.energy})
     assert v[0] == pl.VERIFIED and v[1] == pl.REFUTED
-    assert pl.VERIFIED not in v[3:5]                        # its program divides by 0 at h*w = 2
+    assert pl.VERIFIED not in v[3:6]                        # its program divides by 0 at h*w = 2
 
 
 @needs_lean
 def test_pipeline_trap_wrong_equation_of_motion_fails_at_link_1():
     v = _verdicts(eom="w^2*q")
-    assert v == ["REFUTED"] + ["VERIFIED"] * 4 + ["NOT PROVED YET"]
+    assert v == ["REFUTED"] + ["VERIFIED"] * 5
 
 
 @needs_lean
 def test_pipeline_trap_do_nothing_fails_at_link_4():
     """A program that does nothing conserves the energy, so link 5 holds and only link 4 catches it."""
     v = _verdicts(program=(("q", "q"),))
-    assert v == ["VERIFIED"] * 3 + ["REFUTED", "VERIFIED", "NOT PROVED YET"]
+    assert v == ["VERIFIED"] * 3 + ["REFUTED", "VERIFIED", "UNKNOWN"]
 
 
 @needs_lean
 def test_pipeline_trap_explicit_euler_fails_at_links_4_and_5():
     v = _verdicts(program=(("qn", "q + h*p"), ("p", "p - h*w^2*q"), ("q", "qn")))
-    assert v == ["VERIFIED"] * 3 + ["REFUTED", "REFUTED", "NOT PROVED YET"]
+    assert v == ["VERIFIED"] * 3 + ["REFUTED", "REFUTED", "UNKNOWN"]
 
 
 @needs_lean
@@ -1489,4 +1488,40 @@ def test_pipeline_trap_swapped_assignments_fail_at_link_4():
     _, good = _chain()
     (_, qn), p, _ = good.program
     v = _verdicts(program=(("q", qn), p))
-    assert v == ["VERIFIED"] * 3 + ["REFUTED", "REFUTED", "NOT PROVED YET"]
+    assert v == ["VERIFIED"] * 3 + ["REFUTED", "REFUTED", "UNKNOWN"]
+
+
+@needs_lean
+@pytest.mark.parametrize("program", [(("q", "q"),), (("qn", "q + h*p"), ("p", "p - h*w^2*q"), ("q", "qn"))])
+def test_pipeline_trap_wrong_program_called_the_pinned_one_fails_in_lean(program, monkeypatch):
+    """If Python wrongly said the program is `midpointProg`, Lean would reject that, and link 6 with it."""
+    pl, d = _chain(program=program)
+    monkeypatch.setattr(pl, "is_pinned", lambda K: True)
+    rs, _ = pl.run_chain(d)
+    assert rs[5].verdict == pl.UNKNOWN and pl.PIN in rs[5].note
+    assert rs[3].verdict != pl.VERIFIED
+
+
+def _link6_results(preamble=None, **change):
+    pl, d = _chain(**change)
+    items = [i for i in pl.lean_items(d) if i.link == 6 or i.name == pl.PIN]
+    out = lean_backend.check_batch([(i.name, i.statement, i.proof) for i in items], module=pl.MODULES, opens=pl.OPENS,
+                                   preamble=preamble or pl.preamble())
+    return {i.name: out[i.name].ok for i in items}
+
+
+@needs_lean
+def test_pipeline_trap_bound_zero_is_rejected():
+    pl, _ = _chain()
+    good = "N * (2 : ℝ) ^ (-47 : ℤ) * J.eval (z 0)"
+    assert pl.preamble().count(good) == 1
+    assert _link6_results(pl.preamble().replace(good, "N * (0 : ℝ) * J.eval (z 0)")) == {
+        pl.PIN: True, "link6_energy": True, "link6": False}
+
+
+@needs_lean
+def test_pipeline_trap_energy_with_the_wrong_factor_breaks_link_6():
+    """p^2 + w^2 q^2 is conserved too, but it is not the energy the rounding bound is about."""
+    pl, _ = _chain()
+    assert _link6_results(hamiltonian="p^2 + w^2*q^2") == {pl.PIN: True, "link6_energy": False, "link6": False}
+    assert _verdicts(hamiltonian="p^2 + w^2*q^2") == ["VERIFIED"] * 4 + ["UNKNOWN"] * 2
