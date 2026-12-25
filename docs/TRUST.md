@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-117 files, 2,250 top-level functions and classes, 32,225 lines.
+118 files, 2,283 top-level functions and classes, 32,588 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1351 | 19,638 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1369 | 19,873 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,086 | 11 |
-| io | 137 | 1,735 | 147 |
+| io | 141 | 1,789 | 147 |
 | utils | 137 | 1,070 | 283 |
-| services | 519 | 0 | 7,067 |
-| cli | 64 | 228 (bench plumbing, run decisions and reporting) | 948 |
-| total | 2,250 | 23,757 | 8,468 |
+| services | 529 | 0 | 7,136 |
+| cli | 65 | 231 (bench plumbing, run decisions and reporting) | 950 |
+| total | 2,283 | 24,049 | 8,539 |
 
-So 74% of the package is trusted today, and kernel/ would hold 19,650 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 19,885 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -160,6 +160,9 @@ The total is 23,554 of 31,938 (74%).
 
 The same command for the quartic oscillator (2026-12-25, `pipeline_quartic.py` and the parts of `pipeline.py` it shares) adds
 203 trusted lines and 84 untrusted ones. The total is 23,757 of 32,225 (74%).
+
+The same command for V = a1 q^2 + a2 q^4 + a3 q^6 (2026-12-25, `pipeline_family.py`) adds 292 trusted lines and 71 untrusted
+ones. The total is 24,049 of 32,588 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
