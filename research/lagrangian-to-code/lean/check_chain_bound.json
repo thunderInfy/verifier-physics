@@ -13,14 +13,14 @@
   "research/lagrangian-to-code/lean/CoupledExact.lean": "d7843849c59d5917dd0521d76f7139ac0a7d2d468f1a761f3456c18df5c39393",
   "research/lagrangian-to-code/lean/ChainBoundExact.lean": "989608cdb642a876197250ac543c3e2669ecbad0650b879f7ab3dd6cd77e08e0",
   "research/lagrangian-to-code/lean/ChainBoundWindow.lean": "ef5d17d3bc472c1f0ce31ab65b4a924e54f25a33c438613a317ba57ae1d0340c",
-  "research/lagrangian-to-code/lean/ChainBoundRound.lean": "14dabb168de75a522359f88d8a722ab14e34e493177c7c16e95e7d1b7221ea94",
-  "research/lagrangian-to-code/lean/ChainBoundSound.lean": "72e2a555d31c07f68d29b7264682d4f08d3f2f754b50cf2fa65640d8ba863266",
-  "research/lagrangian-to-code/lean/ChainBoundIterate.lean": "6fc708c64ea54d18b7885890b74e346a44e753a31a1c09cf8a77a51e381b6048",
+  "research/lagrangian-to-code/lean/ChainBoundRound.lean": "83aec6b8858602240208b45caeb94272ca6e10db9c45228c35b0c1d068741fe6",
+  "research/lagrangian-to-code/lean/ChainBoundSound.lean": "f7cecd2c80089e8cb5ffb6b44f941bedade90f8170c4eeca06969b92f4565357",
+  "research/lagrangian-to-code/lean/ChainBoundIterate.lean": "0bf4251887be57c19eb64647bf1550a55bd980b81b6e4b7576b3c90a963b5c99",
   "research/lagrangian-to-code/lean/ChainBoundEnergy.lean": "481814ebcf491446f507bd84fbd8fb7546344fd0e5f81a15c4f5d7aebdaf0ad3",
   "research/lagrangian-to-code/lean/ChainBound.lean": "48f8e1dc88c7b4f5f4cbfbea2f4dabeb709a6c63af23776c3318f45617a18b88",
-  "research/lagrangian-to-code/lean/ChainBoundS.lean": "add4b1fa89212061aa2aeeaf11e13146d938065f49550a59095f57a75fcd92d5",
-  "research/lagrangian-to-code/lean/ChainBoundS1.lean": "d332a83e3719f3cb7675b0256a764f99c9c5fee0e3289bdf3965c843ccbf2b3d",
-  "research/lagrangian-to-code/lean/ChainBoundGen.py": "27f4f9c22e968845657bec7304ae8966b34adf88b66bd5410e66cf29d4e72f08",
+  "research/lagrangian-to-code/lean/ChainBoundS.lean": "c9475b2faf9de88bde2eac2195708139c020c5e81c1d9635288b9d8c3a0f73dc",
+  "research/lagrangian-to-code/lean/ChainBoundS1.lean": "333a7da41672371ab4834f419e0da0641b3aff7c8f84f005366681c85a395b5e",
+  "research/lagrangian-to-code/lean/ChainBoundGen.py": "afd1cef917c4e2c93019cf1e64fb3fcc2d2151bf7cd1d225ca5225cca11d21ca",
   "research/lagrangian-to-code/coupled_chain.json": "c3f18c941d247014954d42c5c0fcaf0c4cff20a5cae28748d70fdbd0c7794c8b"
  },
  "check_py_sha256": "bbac087aff1be11a72c653f4dabc5a60b04d41c144e6137a1d321bf809db038c",
@@ -44,68 +44,68 @@
  "runs": {
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 10.2,
-   "peak_kb": 3033220
+   "wall_s": 11.26,
+   "peak_kb": 3041864
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 9.8,
-   "peak_kb": 3012188
+   "wall_s": 9.67,
+   "peak_kb": 3011348
   },
   "ChainProgram": {
    "exit": 0,
-   "wall_s": 8.26,
-   "peak_kb": 3056068
+   "wall_s": 7.36,
+   "peak_kb": 3048872
   },
   "CoupledExact": {
    "exit": 0,
-   "wall_s": 7.69,
-   "peak_kb": 3006408
+   "wall_s": 8.18,
+   "peak_kb": 3007368
   },
   "ChainBoundExact": {
    "exit": 0,
-   "wall_s": 7.73,
-   "peak_kb": 3013196
+   "wall_s": 8.44,
+   "peak_kb": 3016660
   },
   "ChainBoundWindow": {
    "exit": 0,
-   "wall_s": 4.93,
-   "peak_kb": 2990112
+   "wall_s": 5.07,
+   "peak_kb": 2995952
   },
   "ChainBoundRound": {
    "exit": 0,
-   "wall_s": 5.66,
-   "peak_kb": 2981604
+   "wall_s": 6.03,
+   "peak_kb": 2981836
   },
   "ChainBoundSound": {
    "exit": 0,
-   "wall_s": 15.34,
-   "peak_kb": 3067912
+   "wall_s": 18.09,
+   "peak_kb": 3080096
   },
   "ChainBoundIterate": {
    "exit": 0,
-   "wall_s": 6.89,
-   "peak_kb": 3012580
+   "wall_s": 7.06,
+   "peak_kb": 3013136
   },
   "ChainBoundEnergy": {
    "exit": 0,
-   "wall_s": 24.66,
-   "peak_kb": 3037392
+   "wall_s": 25.47,
+   "peak_kb": 3037672
   },
   "ChainBound": {
    "exit": 0,
-   "wall_s": 7.62,
-   "peak_kb": 3006000
+   "wall_s": 7.89,
+   "peak_kb": 3009696
   },
   "ChainBoundS": {
    "exit": 0,
-   "wall_s": 18.83,
-   "peak_kb": 3151876
+   "wall_s": 17.75,
+   "peak_kb": 3237716
   },
   "ChainBoundS1": {
    "exit": 0,
-   "wall_s": 9.08,
-   "peak_kb": 3130800
+   "wall_s": 11.95,
+   "peak_kb": 3183652
   }
  },
  "axioms": {
@@ -265,67 +265,67 @@
   "rows": [
    {
     "E": "1/2",
-    "J": 27,
+    "J": 20,
     "n": 2,
     "measured_in_u": 3.975,
-    "bound_in_u": 134.0,
-    "ratio": 33.7
+    "bound_in_u": 100.4,
+    "ratio": 25.3
    },
    {
     "E": "1/2",
-    "J": 27,
+    "J": 20,
     "n": 3,
     "measured_in_u": 3.346,
-    "bound_in_u": 172.2,
-    "ratio": 51.5
+    "bound_in_u": 128.7,
+    "ratio": 38.5
    },
    {
     "E": "1/2",
-    "J": 27,
+    "J": 20,
     "n": 8,
     "measured_in_u": 4.537,
-    "bound_in_u": 331.6,
-    "ratio": 73.1
+    "bound_in_u": 246.4,
+    "ratio": 54.3
    },
    {
     "E": "1/2",
-    "J": 27,
+    "J": 20,
     "n": 32,
     "measured_in_u": 12.94,
-    "bound_in_u": 945.5,
-    "ratio": 73.1
+    "bound_in_u": 697.0,
+    "ratio": 53.9
    },
    {
     "E": "1",
-    "J": 60,
+    "J": 35,
     "n": 2,
     "measured_in_u": 3.975,
-    "bound_in_u": 882.5,
-    "ratio": 222.0
+    "bound_in_u": 473.6,
+    "ratio": 119.1
    },
    {
     "E": "1",
-    "J": 60,
+    "J": 35,
     "n": 3,
     "measured_in_u": 3.346,
-    "bound_in_u": 1132.6,
-    "ratio": 338.5
+    "bound_in_u": 606.4,
+    "ratio": 181.2
    },
    {
     "E": "1",
-    "J": 60,
+    "J": 35,
     "n": 8,
     "measured_in_u": 4.537,
-    "bound_in_u": 2167.6,
-    "ratio": 477.8
+    "bound_in_u": 1154.0,
+    "ratio": 254.3
    },
    {
     "E": "1",
-    "J": 60,
+    "J": 35,
     "n": 32,
     "measured_in_u": 12.94,
-    "bound_in_u": 6091.4,
-    "ratio": 470.7
+    "bound_in_u": 3217.0,
+    "ratio": 248.6
    }
   ]
  }

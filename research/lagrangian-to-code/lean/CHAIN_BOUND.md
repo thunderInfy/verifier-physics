@@ -39,39 +39,69 @@ maximum and R; R is above the right side by the rounding errors of one round, an
 tests the inequality of one bond on 64 cells of |r|: D at the right end of a cell, V at the left end. `bond_shared` and
 `particle_shared` in `ChainBoundWindow.lean`.
 
+The slope of the iteration map uses the same step. The two bonds of a particle have slopes K_b, K_b' of D(r, s) in s, and for any
+rational mu >= 0
+
+    K_b + K_b' <= mu H + 2 max_r [K(r) - mu V(r)],     L = h^2 (K_b + K_b')
+
+(`slope_shared`; mu is `slope` in the certificate, the maximum is `W2`). The K of the certificate is an upper bound of (K_b + K_b')/2.
+
 Exact rationals, every maximum an upper bound over the cells, no rounding errors of the program (h = 1/8, J least with L^J <= 1e-15):
 
-| H <= | cells | R | lam | W | L | J |
-|---|---|---|---|---|---|---|
-| 1 | 64 | 1.4502 | 23/16 | 0.0178 | 0.2569 | 26 |
-| 1 | 4096 | 1.4473 | 23/16 | 0.0164 | 0.2566 | 26 |
-| 2 | 64 | 2.0645 | 2 | 0.0322 | 0.5531 | 59 |
-| 2 | 4096 | 2.0586 | 2 | 0.0290 | 0.5518 | 59 |
-| 3 | 64 | 2.6680 | 17/8 | 0.0968 | 0.9075 | 356 |
-| 3 | 4096 | 2.5977 | 17/8 | 0.0613 | 0.8861 | 286 |
+| H <= | cells | R | lam | W | L, shared window only | J | mu | L, both shared | J |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 64 | 1.4502 | 23/16 | 0.0178 | 0.2569 | 26 | 15/2 | 0.1559 | 19 |
+| 1 | 4096 | 1.4473 | 23/16 | 0.0164 | 0.2566 | 26 | 119/16 | 0.1489 | 19 |
+| 2 | 64 | 2.0645 | 2 | 0.0322 | 0.5531 | 59 | 8 | 0.3489 | 33 |
+| 2 | 4096 | 2.0586 | 2 | 0.0290 | 0.5518 | 59 | 127/16 | 0.3324 | 32 |
+| 3 | 64 | 2.6680 | 17/8 | 0.0968 | 0.9075 | 356 | 135/16 | 0.5931 | 67 |
+| 3 | 4096 | 2.5977 | 17/8 | 0.0613 | 0.8861 | 286 | 33/4 | 0.5517 | 59 |
 
 ## The instances
 
 Sextic (1/2, 1/4, 1/8), h = 1/8. The numbers of the window, J and L are the same for N = 32 and 1024.
 
-* **E = 1 (H <= 2)**: J = 60, L = 0.5537. |r_b| <= 1.2735, |s_b| <= 1.7899, |p_i| <= 2.0010, |m_i| <= 2.0654.
-* **E = 1/2 (H <= 1)**: J = 27, L = 0.2573. |r_b| <= 1.0431, |s_b| <= 1.4059, |p_i| <= 1.4149, |m_i| <= 1.4512.
+* **E = 1 (H <= 2)**: J = 35, L = 0.3490. |r_b| <= 1.2735, |s_b| <= 1.7899, |p_i| <= 2.0010, |m_i| <= 2.0654.
+* **E = 1/2 (H <= 1)**: J = 20, L = 0.1558. |r_b| <= 1.0431, |s_b| <= 1.4059, |p_i| <= 1.4149, |m_i| <= 1.4512.
 
 An earlier certificate gave p and the two bonds all of H each. It found |m_i| <= 2.3672, J = 37 at E = 1/2 and nothing at E = 1. That was
 our window, not the program.
 
-    E = 1:    c(n) = 4.0625 + 424.8125 sqrt(n) + 113.375 sqrt(n (n + 1))
-    E = 1/2:  c(n) = 4.0625 + 123.1875 sqrt(n) +  36.625 sqrt(n (n + 1))
+    E = 1:    c(n) = 4.0625 + 230.125 sqrt(n) + 58.8125 sqrt(n (n + 1))
+    E = 1/2:  c(n) = 4.0625 +  93.125 sqrt(n) + 26.5625 sqrt(n (n + 1))
 
-| c(n) E, so \|H' - H\| in u | n = 1 | n = 32 | n = 1024 |
-|---|---|---|---|
-| E = 1/2, earlier window | 161.2 | 1572.9 | 31901.7 |
-| E = 1/2 | 89.5 | 945.5 | 20734.2 |
-| E = 1 | 589.2 | 6091.4 | 129750.7 |
+| c(n) E, so \|H' - H\| in u | J | n = 1 | n = 32 | n = 1024 |
+|---|---|---|---|---|
+| E = 1/2, no sharing (earlier) | 37 | 161.2 | 1572.9 | 31901.7 |
+| E = 1/2, shared window | 27 | 89.5 | 945.5 | 20734.2 |
+| E = 1/2, shared window and slope | 20 | 67.4 | 697.0 | 15098.7 |
+| E = 1, shared window | 60 | 589.2 | 6091.4 | 129750.7 |
+| E = 1, shared window and slope | 35 | 317.4 | 3217.0 | 67621.5 |
+
+`ChainBoundS.lean` and `ChainBoundS1.lean` have the third and the last row, for n <= 32 and n <= 1024. The parts of c(n) E, and errors, in u
+(the column n is the certificate for N = n; the one for N = 1 is output of the generator only):
+
+| | E = 1/2: n = 1 | 32 | 1024 | E = 1: n = 1 | 32 | 1024 |
+|---|---|---|---|---|---|---|
+| rounding of p' | 2.0 | 2.0 | 2.0 | 4.0 | 4.0 | 4.0 |
+| rounding of q' | 15.0 | **291.1** | **8731.1** | 46.3 | 899.3 | 26961.5 |
+| iteration stopped after J rounds | 1.2 | 6.8 | 38.3 | 5.5 | 30.9 | 174.8 |
+| one iterate, without y and s | **37.2** | 210.2 | 1189.0 | **182.4** | 1032.0 | 5837.7 |
+| error of y and s in the iterate | 12.0 | 186.1 | 5113.4 | 79.0 | **1249.3** | **34605.5** |
+| error of a position y | 1.8 | 6.1 | 32.4 | 2.5 | 8.6 | 45.8 |
+| error of a bond length s | 5.0 | 13.6 | 66.2 | 6.8 | 19.1 | 93.4 |
+| residual of the last iterate, one particle | 17.8 | 25.2 | 70.0 | 66.7 | 102.1 | 317.2 |
+
+The k-step theorem holds for k up to about 6.3 * 10^9 (n = 32) and 2.9 * 10^8 (n = 1024) steps at E = 1/2, and 2.7 * 10^9 and 1.3 * 10^8
+at E = 1.
+
+Larger E, generator only, not compiled in Lean: E = 5/4, 11/8, 3/2, 13/8 close with J = 46, 55, 67, 87, at N = 32 and 1024. E = 7/4 needs
+J = 129, above our cap of 96. At E = 2 the generator finds no window.
 
 ## Refused
 
-* `chainS32_third`, `chainS32E1_third`: the same numbers with a third of J. That no certificate exists for this J is not proved.
+* `chainS32_third`, `chainS32E1_third`: the same numbers with a third of J (6 and 11). The generator finds no other
+  numbers for these J either (N = 32). That none exist is not proved.
 * `chainS32_half`, `chainS32E1_half`: the same numbers with h = 1/2. `half_refused`: at h = 1/2 and E >= 1/2 every certificate is
   refused, for every J.
 
@@ -82,19 +112,21 @@ Largest |change of H| in one step, sextic, in u. Measured: the largest of the co
 
 | n | measured | proved, H <= 1 | ratio | proved, H <= 2 | ratio |
 |---|---|---|---|---|---|
-| 2 | 3.975 | 134.0 | 34 | 882.5 | 222 |
-| 3 | 3.346 | 172.2 | 52 | 1132.6 | 338 |
-| 8 | 4.537 | 331.6 | 73 | 2167.6 | 478 |
-| 32 | 12.94 | 945.5 | 73 | 6091.4 | 471 |
+| 2 | 3.975 | 100.4 | 25 | 473.6 | 119 |
+| 3 | 3.346 | 128.7 | 38 | 606.4 | 181 |
+| 8 | 4.537 | 246.4 | 54 | 1154.0 | 254 |
+| 32 | 12.94 | 697.0 | 54 | 3217.0 | 249 |
 
-The 350 u at n = 32 for H <= 2 that `../COUPLED.md` once aimed at is **not proved**: the bound here is 6091 u.
+The 350 u at n = 32 for H <= 2 that `../COUPLED.md` once aimed at is **not proved**: the bound here is 3217 u,
+9 times larger. The paper estimate there for H <= 1 is 92.6 u at n = 32; the proved 697 u is 7.5 times larger.
 
 ## What is not sharp
 
 * |q_i| <= sqrt((n+1)/2) |r|_2 uses the shorter side only. With both sides it would be sqrt(n+1)/2 |r|_2.
-* The slope K is taken at the corner of the window. It multiplies the error of y and s.
+* The slope of each bond is taken with s anywhere in |s| <= |r| + 2 h R, and on only 64 cells. K multiplies the error of y and s.
+* The error of V' and of D inside one iterate is taken at the corner of the window.
 * The residual in the 2-norm is sqrt(n) times its maximum.
-* (1 + L)/(1 - L) on every local error: 3.5 at E = 1.
+* (1 + L)/(1 - L) on every local error: 1.37 at E = 1/2, 2.07 at E = 1.
 * J is what the certificate needs. The tested chain needs 10 to 13 at H <= 1.
 
 ## Files
@@ -104,13 +136,13 @@ The 350 u at n = 32 for H <= 2 that `../COUPLED.md` once aimed at is **not prove
 
 | file | seconds | content |
 |---|---|---|
-| `ChainBoundExact.lean` | 7.7 | matrix B, row and column sums, sizes of r, q from the energy |
-| `ChainBoundWindow.lean` | 4.9 | one particle and its two bonds share one energy |
-| `ChainBoundRound.lean` | 5.7 | certificate, checker, statement parts |
-| `ChainBoundSound.lean` | 15.3 | `Stretch` against B q, one `Round` against the exact G |
-| `ChainBoundIterate.lean` | 6.9 | all iterates in the window, residual of the last |
-| `ChainBoundEnergy.lean` | 24.7 | energy of one step from that residual, rounding of q' and p' |
-| `ChainBound.lean` | 7.6 | one step, k steps |
-| `ChainBoundS.lean`, `ChainBoundS1.lean` | 18.8, 9.1 | instances and refused certificates |
+| `ChainBoundExact.lean` | 8.4 | matrix B, row and column sums, sizes of r, q from the energy |
+| `ChainBoundWindow.lean` | 5.1 | one particle and its two bonds share one energy |
+| `ChainBoundRound.lean` | 6.0 | certificate, checker, statement parts |
+| `ChainBoundSound.lean` | 18.1 | `Stretch` against B q, one `Round` against the exact G |
+| `ChainBoundIterate.lean` | 7.1 | all iterates in the window, residual of the last |
+| `ChainBoundEnergy.lean` | 25.5 | energy of one step from that residual, rounding of q' and p' |
+| `ChainBound.lean` | 7.9 | one step, k steps |
+| `ChainBoundS.lean`, `ChainBoundS1.lean` | 17.8, 11.9 | instances and refused certificates |
 
-Peak memory 3.01 GB. With the four files they import, 137 s.
+Peak memory 3.09 GB. With the four files they import, 144 s.

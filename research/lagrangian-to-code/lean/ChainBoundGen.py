@@ -52,6 +52,17 @@ def window(a, h: F, hb: F, qb: F, t: F) -> tuple[F, F, F]:
     return min(options)
 
 
+def slopes(a, hb: F, qb: F, t: F) -> tuple[F, F, F]:
+    """The least K with slope hb + 2 W2 <= 2 K over the slopes of a grid, with this slope and W2: K is the mean of two bonds."""
+    cells = cells_of(a, qb, t, slope=True)
+    options = []
+    for k in range(0, 40 * 16, 2):
+        nu = F(k, 16)
+        w = grid(max(kk - nu * v for kk, v in cells), 14)
+        options.append((grid((nu * hb + 2 * w) / 2, 14), nu, w))
+    return min(options)
+
+
 def propose(program: tuple, energy: F, h: F, n_max: int, count: int | None = None) -> dict:
     """The numbers of a certificate, or `Refused` with the term that does not close."""
     d, a = parse(program[0]), program[1]
@@ -90,7 +101,7 @@ def propose(program: tuple, energy: F, h: F, n_max: int, count: int | None = Non
         r = ceil(w["need"] / unit) * unit
         if r > 100:
             raise Refused("no window: the bound of |m| grows without limit")
-    k = grid(fam_k(a, qb, w["sb"]), 14)
+    k, slope, w2 = slopes(a, hb, qb, w["sb"] - qb)
     contraction = grid(2 * h * h * k, 12)
     if contraction >= 1:
         raise Refused(f"no contraction: L = {float(contraction):.3f}")
@@ -120,8 +131,8 @@ def propose(program: tuple, energy: F, h: F, n_max: int, count: int | None = Non
     ca, cb, cc = (F(ceil(x / (U * energy) * 16), 16) for x in total)
     return {"N": n_max, "cells": CELLS, "h": h, "E": energy, "Hb": hb, "Qb": qb, "Pb": pb, "rho": rho, "rootN": root_n,
             "R": r, "ys": ys, "yc": w["yc"], "s0": w["s0"], "s1": w["s1"], "Sb": w["sb"], "lam": w["lam"], "W": w["W"],
-            "K": k, "L": contraction, "res0": res0, "res1": res1, "mu": mu, "dmax": dmax, "kap": kap, "dp": dp,
-            "A": ca, "B": cb, "C": cc, "J": j,
+            "slope": slope, "W2": w2, "K": k, "L": contraction, "res0": res0, "res1": res1, "mu": mu, "dmax": dmax, "kap": kap,
+            "dp": dp, "A": ca, "B": cb, "C": cc, "J": j,
             "_parts": parts, "_em": w["em"], "_first": first, "_ey": w["ey"], "_D": w["size_d"], "_ed": w["ed"]}
 
 
@@ -135,7 +146,8 @@ def describe(cert: dict) -> str:
     out = [f"N = {n}, E = {e}, h = {cert['h']}: J = {cert['J']}, L = {float(cert['L']):.4f}, K = {float(cert['K']):.3f}",
            f"  |r_b| <= {float(cert['Qb']):.4f}  |s_b| <= {float(cert['Sb']):.4f}  |p_i| <= {float(cert['Pb']):.4f}  "
            f"|m_i| <= {float(cert['R']):.4f}  |r|_2 <= {float(cert['rho']):.4f}  |D| <= {float(cert['_D']):.3f}  "
-           f"lam = {float(cert['lam'])}  W = {float(cert['W']):.4f}  h Dmax = {float(cert['_first']):.4f}",
+           f"lam = {float(cert['lam'])}  W = {float(cert['W']):.4f}  "
+           f"slope = {float(cert['slope'])}  W2 = {float(cert['W2']):.4f}  h Dmax = {float(cert['_first']):.4f}",
            f"  errors in u, at N: y {float(cert['_ey'] / U):.3f}  s {float((cert['s0'] + cert['s1'] * cert['rootN']) / U):.3f}  "
            f"D {float(cert['_ed'] / U):.3f}  iterate without y {float(cert['_em'] / U):.3f}  "
            f"residual {float((cert['res0'] + cert['res1'] * cert['rootN']) / U):.3f}",
@@ -149,7 +161,7 @@ def describe(cert: dict) -> str:
 
 # --- the Lean file ---
 
-ROWS = (("N", "cells", "h", "E", "Hb"), ("Qb", "Pb", "rho", "rootN"), ("R", "Sb", "lam", "W"), ("K", "L"),
+ROWS = (("N", "cells", "h", "E", "Hb"), ("Qb", "Pb", "rho", "rootN"), ("R", "Sb", "lam", "W"), ("slope", "W2", "K", "L"),
         ("ys", "yc", "s0", "s1"), ("res0", "res1", "mu"), ("dmax", "kap", "dp"), ("A", "B", "C"))
 # File: (E, N: name). Sextic, h = 1/8.
 INSTANCES = {"ChainBoundS": (F(1, 2), {32: "chainS32", 1024: "chainS1024"}),
@@ -257,11 +269,13 @@ theorem {name}_half : ({{ {name} with h := 1 / 2 }} : ChainNums ℚ).check sprin
 """
 
 GENERAL = """/-- The arithmetic of `half_refused`: with h = 1/2 and H >= 1 in the windows, 2 h^2 K < 1 is impossible. -/
-lemma half_window {Q P R S K L W e : ℝ} (Q0 : 0 ≤ Q) (P0 : 0 ≤ P) (e0 : 0 ≤ e) (w1 : 1 ≤ W)
+lemma half_window {Q P R S K L W e nu Z : ℝ} {cells : ℕ} (Q0 : 0 ≤ Q) (P0 : 0 ≤ P) (e0 : 0 ≤ e) (w1 : 1 ≤ W)
     (w2 : W < famV (1 / 2) (1 / 4) (1 / 8) Q) (w3 : 2 * W ≤ P ^ 2) (w4 : P ≤ R) (s : Q + 2 * (1 / 2 * R) + e ≤ S)
-    (k : famK (1 / 2) (1 / 4) (1 / 8) Q S S ≤ K) (l : 2 * (1 / 2) ^ 2 * K ≤ L) : 1 ≤ L := by
+    (n0 : 0 ≤ nu) (hc : 1 ≤ cells)
+    (cell : ∀ k < cells, famK (1 / 2) (1 / 4) (1 / 8) (node Q cells ((k : ℝ) + 1)) (node Q cells ((k : ℝ) + 1) + (S - Q))
+      (node Q cells ((k : ℝ) + 1) + (S - Q)) ≤ nu * famV (1 / 2) (1 / 4) (1 / 8) (node Q cells (k : ℝ)) + Z)
+    (fit : nu * W + 2 * Z ≤ 2 * K) (l : 2 * (1 / 2) ^ 2 * K ≤ L) : 1 ≤ L := by
   unfold famV at w2
-  unfold famK at k
   have P1 : 1 ≤ P := by nlinarith
   have Q1 : 1 ≤ Q := by
     by_contra q
@@ -270,14 +284,17 @@ lemma half_window {Q P R S K L W e : ℝ} (Q0 : 0 ≤ Q) (P0 : 0 ≤ P) (e0 : 0 
     have q2 : Q * Q * (Q * Q) ≤ 1 := by nlinarith
     have q3 : Q * Q * (Q * Q) * (Q * Q) ≤ 1 := by nlinarith [mul_nonneg q0 q0]
     linarith
-  have S2 : 2 ≤ S := by linarith
-  have S0 : 0 ≤ S := by linarith
-  have a2 : 4 ≤ S * S := by nlinarith
-  have a1 : 0 ≤ Q * Q := by positivity
-  have a3 : 0 ≤ Q * (S + S) := by positivity
-  have a4 : 0 ≤ Q * Q * (Q * Q) + Q * Q * (Q * (S + S)) + Q * Q * (S * S + S * S + S * S)
-      + Q * (S * S * S + S * S * S + S * (S * S) + S * S * S)
-      + (S * S * (S * S) + S * S * (S * S) + S * S * (S * S) + S * S * (S * S) + S * S * (S * S)) := by positivity
+  have T1 : 1 ≤ S - Q := by linarith
+  have at0 := slope_shared (r := 0) (s := 0) (s' := 0) (by norm_num) (by norm_num) (by norm_num) n0 hc cell
+    (by simpa using Q0) (by simp; linarith) (by simp; linarith)
+  have at1 := slope_shared (r := 1) (s := 2) (s' := 2) (by norm_num) (by norm_num) (by norm_num) n0 hc cell
+    (by simpa using Q1) (by norm_num; linarith) (by norm_num; linarith)
+  have Z0 : 0 ≤ Z := by
+    refine (abs_nonneg _).trans (at0.trans (le_of_eq ?_))
+    norm_num [famV]
+  have big : 4 ≤ |famK (1 / 2 : ℝ) (1 / 4) (1 / 8) 1 2 2| := by norm_num [famK, abs_of_nonneg]
+  have v1 : famV (1 / 2 : ℝ) (1 / 4) (1 / 8) 1 ≤ W := by norm_num [famV]; linarith
+  have := mul_le_mul_of_nonneg_left v1 n0
   linarith
 
 /-- With h = 1/2 and E at least 1/2 no numbers and no J help: the windows make 2 h^2 K at least 1. -/
@@ -285,7 +302,7 @@ theorem half_refused (c : ChainNums ℚ) (J : ℕ) (hh : c.h = 1 / 2) (hE : 1 / 
   by_contra hc
   obtain ⟨d, b, -, -, C⟩ := check_unfold (Bool.eq_true_of_not_eq_false hc)
   obtain ⟨⟨-, ⟨-, -, Q0, P0, -, N0⟩, ⟨-, -, s0, s1⟩, ⟨-, -, L1⟩, r0, r1⟩, ⟨w1, w2, w3, -, -, w4⟩, ⟨-, -, -, -, sb, -⟩,
-    ⟨-, -, -, k, l, -, -, mu⟩, -⟩ := C
+    ⟨-, -, -, ⟨n0, hc1, cell, fit⟩, l, -, -, mu⟩, -⟩ := C
   have h2 : c.real.h = 1 / 2 := by change (c.h : ℝ) = _; rw [hh]; norm_num
   have E2 : 1 / 2 ≤ c.real.E := by
     have : ((1 / 2 : ℚ) : ℝ) ≤ c.E := by exact_mod_cast hE
@@ -293,11 +310,11 @@ theorem half_refused (c : ChainNums ℚ) (J : ℕ) (hh : c.h = 1 / 2) (hE : 1 / 
   have e1 : (springsS.a₁ : ℝ) = 1 / 2 := by norm_num [springsS]
   have e2 : (springsS.a₂ : ℝ) = 1 / 4 := by norm_num [springsS]
   have e3 : (springsS.a₃ : ℝ) = 1 / 8 := by norm_num [springsS]
-  rw [e1, e2, e3] at w2 k
+  rw [e1, e2, e3] at w2 cell
   rw [h2] at sb l
   have m0 := (mul_nonneg N0 (add_nonneg r0 (mul_nonneg r1 N0))).trans mu
   have m1 := mul_nonneg (add_nonneg P0 m0) m0
-  exact absurd (half_window Q0 P0 (add_nonneg s0 (mul_nonneg s1 N0)) (by linarith) w2 w3 w4 sb k l) (not_le.2 L1)
+  exact absurd (half_window Q0 P0 (add_nonneg s0 (mul_nonneg s1 N0)) (by linarith) w2 w3 w4 sb n0 hc1 cell fit l) (not_le.2 L1)
 """
 END = "end PhysVerify.LagrangianToCode.StepBound\n"
 

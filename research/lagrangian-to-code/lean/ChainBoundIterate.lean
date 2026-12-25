@@ -13,18 +13,20 @@ lemma str_sub (n : ℕ) (x y : ℕ → ℝ) (b : ℕ) : str n x b - str n y b = 
 
 /-- **The contraction**, in the maximum norm, with the factor `L >= 2 h^2 K`. -/
 lemma Gs_sub {S : Springs} {c : ChainNums ℚ} (hs : c.real.Signs S.a₁ S.a₂ S.a₃)
-    (hK : famK (S.a₁ : ℝ) S.a₂ S.a₃ c.Qb c.Sb c.Sb ≤ c.K) (hL : 2 * (c.h : ℝ) ^ 2 * c.K ≤ c.L)
+    (hK : c.real.Slopes S.a₁ S.a₂ S.a₃) (hL : 2 * (c.h : ℝ) ^ 2 * c.K ≤ c.L)
     (hSb : (c.Qb : ℝ) + 2 * (c.h * c.R) ≤ c.Sb) {n : ℕ} {M h δ : ℝ} {q p m m' : ℕ → ℝ} (st : Start S c n M h q p)
     (hm : ∀ i < n, |m i| ≤ c.R) (hm' : ∀ i < n, |m' i| ≤ c.R) (hd : ∀ i < n, |m i - m' i| ≤ δ) {i : ℕ} (hi : i < n) :
     |Gs S n h q p m i - Gs S n h q p m' i| ≤ c.L * δ := by
-  obtain ⟨⟨a1, a2, a3⟩, ⟨ch0, -⟩, -, ⟨K0, -⟩, -⟩ := hs
-  simp only [ChainNums.real] at a1 a2 a3 ch0 K0
+  obtain ⟨slope, two⟩ := st.slopes hs hK
+  obtain ⟨-, ⟨ch0, -⟩, -⟩ := hs
+  simp only [ChainNums.real] at ch0
   have d0 : 0 ≤ δ := (abs_nonneg _).trans (hd i hi)
   have dd : ∀ b ≤ n, |famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (str n (fun i => q i + h * m i) b)
-      - famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (str n (fun i => q i + h * m' i) b)| ≤ c.K * (2 * (c.h * δ)) := fun b hb => by
+      - famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (str n (fun i => q i + h * m' i) b)|
+      ≤ slopeAt S c n q b * (2 * (c.h * δ)) := fun b hb => by
     rw [famD_sub]
-    refine abs_mul_le ((famK_le a1.le a2 a3 le_rfl le_rfl le_rfl (st.r b hb) ((st.moved hm hb).trans hSb)
-      ((st.moved hm' hb).trans hSb)).trans hK) ?_
+    refine abs_mul_le (slope b hb _ _ ((st.moved_from hm hb).trans (by linarith))
+      ((st.moved_from hm' hb).trans (by linarith))) ?_
     rw [str_sub]
     refine str_abs (mul_nonneg ch0 d0) (fun j hj => ?_) hb
     rw [show q j + h * m j - (q j + h * m' j) = h * (m j - m' j) by ring]
@@ -36,6 +38,8 @@ lemma Gs_sub {S : Springs} {c : ChainNums ℚ} (hs : c.real.Signs S.a₁ S.a₂ 
   refine le_trans (le_of_eq (congrArg abs ?_)) (e2.trans ?_)
   · unfold Gs; ring
   · have := mul_le_mul_of_nonneg_right hL d0
+    have sum := mul_le_mul_of_nonneg_left (two i hi)
+      (show 0 ≤ (c.h : ℝ) / 2 * (2 * (c.h * δ)) from mul_nonneg (by linarith) (by positivity))
     linarith
 
 /-- The value of one round is a double. -/

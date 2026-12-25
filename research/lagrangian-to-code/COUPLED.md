@@ -46,15 +46,17 @@ theorem chain_step (S : Springs) {J : ℕ} {c : ChainNums ℚ} (hc : c.check S J
 
 `chain_steps`: from H <= 2E, |H_k - H_0| <= k c(n) u E as long as k c(n) u <= 2^-10.
 
-For the sextic, h = 1/8, H <= 1 (E = 1/2), J = 37 and n <= 32 or n <= 1024:
+For the sextic, h = 1/8, and n <= 32 or n <= 1024:
 
-    |H' - H| <= (65/32 + 1927/16 sqrt(n) + 219/8 sqrt(n (n + 1))) u        1573 u at n = 32
+    H <= 1 (E = 1/2), J = 20:  |H' - H| <= (65/32 + 745/16 sqrt(n) + 425/32 sqrt(n (n + 1))) u      697 u at n = 32
+    H <= 2 (E = 1),   J = 35:  |H' - H| <= (65/16 + 1841/8 sqrt(n) + 941/16 sqrt(n (n + 1))) u     3217 u at n = 32
 
-This is 17 times the paper estimate of the table above (92.6 u) and 60 to 127 times the largest change found by measuring. The proof takes the
-largest slope of the window for every bond, and sqrt(n) times the maximum for every 2-norm; the paper estimate does neither.
+At H <= 1 this is 7.5 times the paper estimate of the table above (92.6 u) and 25 to 54 times the largest change found by measuring.
+The measured starts have H = 1, so the second bound covers them too, at 119 to 254 times. Nothing was measured near H = 2, or at these J.
+The proof lets one particle and its two bonds share H, but takes sqrt(n) times the maximum for every 2-norm; the paper estimate does not.
 
-An earlier version of this note aimed at H <= 2 with J = 18 and 350 u at n = 32. **That is not proved.** The certificate
-generator finds no window at H <= 2, not even for n = 1. We do not know whether the 350 u can be proved.
+An earlier version of this note aimed at H <= 2 with J = 18 and 350 u at n = 32. H <= 2 is now proved, with J = 35 and 3217 u. **The 350 u and
+J = 18 are not proved**, and we do not know whether they can be.
 
 ## Route A or route B
 

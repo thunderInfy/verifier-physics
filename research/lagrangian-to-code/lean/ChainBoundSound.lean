@@ -144,8 +144,8 @@ lemma Start.moved {S : Springs} {c : ChainNums ℚ} {n : ℕ} {M h : ℝ} {q p m
 
 /-- The error of a rounded place, `yc + ys sqrt(n + 1)`. -/
 lemma Start.place {S : Springs} {c : ChainNums ℚ} {n : ℕ} {M h : ℝ} {q p : ℕ → ℝ} (st : Start S c n M h q p)
-    (hS : c.real.Stretches) {i : ℕ} (hi : i < n) {m y : ℝ} {t : List Check} (hm : |m| ≤ c.R) (hy : REval (placeEnv (q i) h m) yE y t) :
-    |y - (q i + h * m)| ≤ c.yc + c.ys * M ∧ AllOk t := by
+    (hS : c.real.Stretches) {i : ℕ} (hi : i < n) {m y : ℝ} {t : List Check} (hm : |m| ≤ c.R)
+    (hy : REval (placeEnv (q i) h m) yE y t) : |y - (q i + h * m)| ≤ c.yc + c.ys * M ∧ AllOk t := by
   obtain ⟨-, k1, -, -, -, big, -⟩ := hS
   obtain ⟨a, o⟩ := place_sound hy (st.q i hi).2 (abs_mul_le st.h hm) big
   refine ⟨a.trans ?_, o⟩
@@ -153,15 +153,36 @@ lemma Start.place {S : Springs} {c : ChainNums ℚ} {n : ℕ} {M h : ℝ} {q p :
   simp only [ChainNums.real] at k1
   linarith
 
+/-- The slope bound of one bond, from its energy. -/
+noncomputable def slopeAt (S : Springs) (c : ChainNums ℚ) (n : ℕ) (q : ℕ → ℝ) (b : ℕ) : ℝ :=
+  c.slope * famV (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) + c.W2
+
+/-- D(r, .) at one bond, and the two bonds of a particle together. -/
+lemma Start.slopes {S : Springs} {c : ChainNums ℚ} {n : ℕ} {M h : ℝ} {q p : ℕ → ℝ} (st : Start S c n M h q p)
+    (hs : c.real.Signs S.a₁ S.a₂ S.a₃) (hK : c.real.Slopes S.a₁ S.a₂ S.a₃) :
+    (∀ b ≤ n, ∀ s s' : ℝ, |s| ≤ |str n q b| + (c.Sb - c.Qb) → |s'| ≤ |str n q b| + (c.Sb - c.Qb) →
+      |famK (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) s s'| ≤ slopeAt S c n q b) ∧
+      ∀ i < n, slopeAt S c n q (i + 1) + slopeAt S c n q i ≤ 2 * c.K := by
+  obtain ⟨⟨a1, a2, a3⟩, -⟩ := hs
+  obtain ⟨n0, c1, cell, fit⟩ := hK
+  simp only [ChainNums.real] at n0 c1 cell fit
+  refine ⟨fun b hb s s' h1 h2 => slope_shared a1.le a2 a3 n0 c1 cell (st.r b hb) h1 h2, fun i hi => ?_⟩
+  have e := st.e i hi
+  have k := mul_le_mul_of_nonneg_left (show famV (S.a₁ : ℝ) S.a₂ S.a₃ (str n q i)
+    + famV (S.a₁ : ℝ) S.a₂ S.a₃ (str n q (i + 1)) ≤ c.Hb by linarith [sq_nonneg (p i)]) n0
+  unfold slopeAt
+  linarith
+
 /-- **One round.** From one evaluation for a bond and one for a particle: for every n, each rounded iterate is within
 `em + h K (s0 + s1 sqrt(n + 1))` of the exact map, it stays in the window, and nothing overflows. -/
 theorem round_sound {S : Springs} {c : ChainNums ℚ} {d b : Bd} (hd : evalB c.bond S.D = some d)
     (hb : evalB (c.particle d) midE = some b) (hs : c.real.Signs S.a₁ S.a₂ S.a₃) (hS : c.real.Stretches)
-    (hW : c.real.Shared S.a₁ S.a₂ S.a₃ (val b.err)) (hK : famK (S.a₁ : ℝ) S.a₂ S.a₃ c.Qb c.Sb c.Sb ≤ c.K)
+    (hW : c.real.Shared S.a₁ S.a₂ S.a₃ (val b.err)) (hK : c.real.Slopes S.a₁ S.a₂ S.a₃)
     {n : ℕ} {M h : ℝ} {q p r m m' : ℕ → ℝ} {v : RoundData} {tr : ℕ → List Check} (st : Start S c n M h q p)
     (hr : Stretch n q r tr) (hm : ∀ i < n, |m i| ≤ c.R) (rd : Round n S.D h q p r m m' v) :
     (∀ i < n, |m' i - Gs S n h q p m i| ≤ val b.err + c.h * c.K * (c.s0 + c.s1 * M)) ∧ (∀ i < n, |m' i| ≤ c.R) ∧
       v.Ok n ∧ ∀ b ≤ n, AllOk (tr b) := by
+  obtain ⟨slope, two⟩ := st.slopes hs hK
   obtain ⟨⟨a1, a2, a3⟩, ⟨ch0, -, Qb0, -⟩, ⟨ys0, yc0, s00, s10⟩, ⟨K0, -⟩, -⟩ := hs
   have place := fun i hi => st.place hS hi (hm i hi) (rd.y i hi)
   obtain ⟨-, -, k3, k4, k5, -, k7, -⟩ := hS
@@ -179,7 +200,12 @@ theorem round_sound {S : Springs} {c : ChainNums ℚ} {d b : Bd} (hd : evalB c.b
   have ss := stretch_sound st.n1 rd.s (fun i hi => (place i hi).1) (fun b hb => st.moved hm hb) (by linarith)
   have serr : ∀ b ≤ n, |v.s b - str n (fun i => q i + h * m i) b| ≤ c.s0 + c.s1 * M := fun b hb => by
     refine (ss b hb).1.trans ?_; linarith
-  have shat : ∀ b ≤ n, |str n (fun i => q i + h * m i) b| ≤ c.Sb := fun b hb => (st.moved hm hb).trans (by linarith)
+  have shat : ∀ b ≤ n, |str n (fun i => q i + h * m i) b| ≤ |str n q b| + (c.Sb - c.Qb) := fun b hb =>
+    (st.moved_from hm hb).trans (by linarith)
+  have srel : ∀ b ≤ n, |v.s b| ≤ |str n q b| + (c.Sb - c.Qb) := fun b hb => by
+    have := abs_add_le' (st.moved_from hm hb) (serr b hb)
+    rw [add_sub_cancel] at this
+    linarith
   have sb : ∀ b ≤ n, |v.s b| ≤ c.Sb := fun b hb => by
     have := abs_add_le' (st.moved hm hb) (serr b hb)
     rw [add_sub_cancel] at this
@@ -215,25 +241,26 @@ theorem round_sound {S : Springs} {c : ChainNums ℚ} {d b : Bd} (hd : evalB c.b
   refine ⟨fun i hi => ?_, fun i hi => ?_, ⟨fun i hi => (place i hi).2, fun b hb => (ss b hb).2, fun b hb => (bond b hb).2,
     fun i hi => (part i hi).2⟩, fun b hb => (rs b hb).2⟩
   · have dd : ∀ b ≤ n, |famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (v.s b)
-        - famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (str n (fun i => q i + h * m i) b)| ≤ c.K * (c.s0 + c.s1 * M) :=
+        - famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (str n (fun i => q i + h * m i) b)|
+        ≤ slopeAt S c n q b * (c.s0 + c.s1 * M) :=
       fun b hb => by
         rw [famD_sub]
-        exact abs_mul_le ((famK_le a1.le a2 a3 le_rfl le_rfl le_rfl (st.r b hb) (sb b hb) (shat b hb)).trans hK) (serr b hb)
+        exact abs_mul_le (slope b hb _ _ (srel b hb) (shat b hb)) (serr b hb)
     have e1 := (part i hi).1.2.2
     have h2 : |h / 2| ≤ c.h / 2 := by rw [abs_div, abs_two]; linarith [st.h]
     have dl := dd i hi.le
     rw [← abs_neg] at dl
     have e2 := abs_mul_le h2 (abs_add_le' (dd (i + 1) hi) dl)
-    refine le_trans (le_of_eq (congrArg abs ?_)) ((abs_add_le' e1 e2).trans (le_of_eq (by ring)))
-    unfold Gs; ring
+    have sum := mul_le_mul_of_nonneg_left (two i hi)
+      (show 0 ≤ (c.h : ℝ) / 2 * (c.s0 + c.s1 * M) from mul_nonneg (by linarith) (by linarith))
+    refine le_trans (le_of_eq (congrArg abs ?_)) ((abs_add_le' e1 e2).trans ?_)
+    · unfold Gs; ring
+    · linarith
   · obtain ⟨l0, c1, cell, fit⟩ := hW
     simp only [ChainNums.real] at l0 c1 cell fit
     have one : ∀ b ≤ n, (c.h : ℝ) / 2 * |famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (v.s b)|
         ≤ famV (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) / c.lam + c.W := fun b hb => by
-      refine bond_shared a1.le a2 a3 ch0 l0 c1 cell (st.r b hb) ?_
-      have := abs_add_le' (st.moved_from hm hb) (serr b hb)
-      rw [add_sub_cancel] at this
-      linarith
+      exact bond_shared a1.le a2 a3 ch0 l0 c1 cell (st.r b hb) (srel b hb)
     have share := particle_shared l0 (st.e i hi) (one i hi.le) (one (i + 1) hi)
     have h2 : |h / 2| ≤ c.h / 2 := by rw [abs_div, abs_two]; linarith [st.h]
     have force := abs_mul_le h2 (abs_sub (famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q i) (v.s i))

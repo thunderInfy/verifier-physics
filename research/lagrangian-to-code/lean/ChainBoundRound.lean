@@ -27,12 +27,13 @@ structure Springs where
 `h` bounds |h|. `E`: the energy is at most 2 E (1 + 2^-10) before the step, and `Hb` before the last rounding.
 `Qb`, `Pb`, `R` bound one bond length, one momentum (also their 2-norm), one iterate. `rho`: the 2-norm of the bond
 lengths. `yc + ys M`: error of a position. `s0 + s1 M`: error of a bond length s, and `Sb` bounds |s|. `K`: slope of D in
-s. `L`: contraction. `lam`, `W`, `cells`: the window of an iterate, see `Shared`. `res0 + res1 M`: residual of the last
+s, the mean of the two bonds of a particle. `L`: contraction. `lam`, `W`, `cells`: the window of an iterate, see `Shared`.
+`slope`, `W2`: the proof of K, see `Slopes`. `res0 + res1 M`: residual of the last
 iterate, and `mu` bounds its 2-norm. `dmax`: 2-norm of the error of the bond lengths after the step. `kap` bounds
 V'(x)/x, up to a factor 2. `dp`: 2-norm of the error of p'.
 The bound of one step is u E (A + B sqrt(n) + C sqrt(n) M). -/
 structure ChainNums (F : Type*) where
-  (N cells : ℕ) (h E Hb Qb Pb rho rootN R ys yc s0 s1 Sb lam W K L res0 res1 mu dmax kap dp A B C : F)
+  (N cells : ℕ) (h E Hb Qb Pb rho rootN R ys yc s0 s1 Sb lam W slope W2 K L res0 res1 mu dmax kap dp A B C : F)
 
 /-- (V(y) - V(x))/(y^2 - x^2). -/
 def famC {F : Type*} [Add F] [Mul F] (a₁ a₂ a₃ x y : F) : F :=
@@ -76,9 +77,17 @@ def Shared (c : ChainNums F) (a₁ a₂ a₃ em : F) : Prop :=
       ≤ famV a₁ a₂ a₃ (node c.Qb c.cells (k : F)) / c.lam + c.W) ∧
     c.lam / 2 + c.Hb / c.lam + 2 * c.W + em ≤ c.R
 
+/-- The slopes of D(r, .) at the two bonds of a particle have the sum 2 K at most: the bonds SHARE the energy `Hb`. Again one
+inequality in one variable, on the same cells. -/
+def Slopes (c : ChainNums F) (a₁ a₂ a₃ : F) : Prop :=
+  0 ≤ c.slope ∧ 1 ≤ c.cells ∧
+    (∀ k < c.cells, famK a₁ a₂ a₃ (node c.Qb c.cells ((k : F) + 1)) (node c.Qb c.cells ((k : F) + 1) + (c.Sb - c.Qb))
+      (node c.Qb c.cells ((k : F) + 1) + (c.Sb - c.Qb)) ≤ c.slope * famV a₁ a₂ a₃ (node c.Qb c.cells (k : F)) + c.W2) ∧
+    c.slope * c.Hb + 2 * c.W2 ≤ 2 * c.K
+
 /-- The iteration: `em` is the error of one iterate without the error of s. -/
 def Iteration (c : ChainNums F) (a₁ a₂ a₃ : F) (J : ℕ) (em : F) : Prop :=
-  1 ≤ J ∧ 0 ≤ em ∧ c.Shared a₁ a₂ a₃ em ∧ famK a₁ a₂ a₃ c.Qb c.Sb c.Sb ≤ c.K ∧ 2 * c.h ^ 2 * c.K ≤ c.L ∧
+  1 ≤ J ∧ 0 ≤ em ∧ c.Shared a₁ a₂ a₃ em ∧ c.Slopes a₁ a₂ a₃ ∧ 2 * c.h ^ 2 * c.K ≤ c.L ∧
     (1 - c.L) * (c.L ^ J * (c.h * famD a₁ a₂ a₃ c.Qb c.Sb)) + (1 + c.L) * (em + c.h * c.K * c.s0) ≤ c.res0 * (1 - c.L) ∧
     (1 + c.L) * (c.h * c.K * c.s1) ≤ c.res1 * (1 - c.L) ∧ c.rootN * (c.res0 + c.res1 * c.rootN) ≤ c.mu
 
@@ -95,19 +104,20 @@ def Conds (c : ChainNums F) (a₁ a₂ a₃ : F) (J : ℕ) (em : F) : Prop :=
   c.Signs a₁ a₂ a₃ ∧ c.Window a₁ a₂ a₃ ∧ c.Stretches ∧ c.Iteration a₁ a₂ a₃ J em ∧ c.Energy a₁ a₂ a₃
 
 instance (c : ChainNums F) (a₁ a₂ a₃ : F) (J : ℕ) (em : F) : Decidable (c.Conds a₁ a₂ a₃ J em) := by
-  unfold Conds Signs Window Stretches Iteration Shared Energy; infer_instance
+  unfold Conds Signs Window Stretches Iteration Shared Slopes Energy; infer_instance
 
 end conditions
 
 /-- The same numbers as real numbers. -/
 def real (c : ChainNums ℚ) : ChainNums ℝ :=
   { N := c.N, cells := c.cells, h := c.h, E := c.E, Hb := c.Hb, Qb := c.Qb, Pb := c.Pb, rho := c.rho, rootN := c.rootN, R := c.R
-    ys := c.ys, yc := c.yc, s0 := c.s0, s1 := c.s1, Sb := c.Sb, lam := c.lam, W := c.W, K := c.K, L := c.L
-    res0 := c.res0, res1 := c.res1, mu := c.mu, dmax := c.dmax, kap := c.kap, dp := c.dp, A := c.A, B := c.B, C := c.C }
+    ys := c.ys, yc := c.yc, s0 := c.s0, s1 := c.s1, Sb := c.Sb, lam := c.lam, W := c.W
+    slope := c.slope, W2 := c.W2, K := c.K, L := c.L, res0 := c.res0, res1 := c.res1, mu := c.mu
+    dmax := c.dmax, kap := c.kap, dp := c.dp, A := c.A, B := c.B, C := c.C }
 
 lemma conds_cast {c : ChainNums ℚ} {a₁ a₂ a₃ em : ℚ} {J : ℕ} (h : c.Conds a₁ a₂ a₃ J em) :
     c.real.Conds (a₁ : ℝ) a₂ a₃ J em := by
-  unfold Conds Signs Window Stretches Iteration Shared Energy at *
+  unfold Conds Signs Window Stretches Iteration Shared Slopes Energy at *
   simp only [← Rat.cast_le (K := ℝ), ← Rat.cast_lt (K := ℝ)] at h
   push_cast [cast_famV, cast_famD, cast_famK, cast_famC, cast_node] at h
   exact h
