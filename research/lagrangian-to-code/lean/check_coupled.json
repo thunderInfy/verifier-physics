@@ -1,0 +1,85 @@
+{
+ "sources": {
+  "lean/PhysVerify/Deriv.lean": "d29c54b5229bb10a0178152ff2532635ae129de0e222fe198c0db4e0fe472642",
+  "lean/PhysVerify/Expr.lean": "314070a64bff84ad36ea93955221121b42d8b55128f690beace3a5f28ee21614",
+  "lean/PhysVerify/Kernel.lean": "364ba379141fec8abb585a2a4d6aa691f91e6209ac0e218606fd83a49aef4f93",
+  "lean/PhysVerify/MidpointProgram.lean": "d9ab0fd250ae8b16339eed39c6594257a27a316dca197acc1ddce1cb389cb845",
+  "lean/PhysVerify/MidpointRounding.lean": "913d78aee29d540de249cc117a9637c615376cba580b3a0f704d985c50a5ba75",
+  "lean/PhysVerify/Rounded.lean": "a1c68fd2c80af87f51b4c07465745a76d88ef9837b24c8fc3ec82fd52617af3d",
+  "lean/PhysVerify/Update.lean": "d51eadf2367bec251308e93c5d4b1e85095d359e343e555c079acff4c15bcdf4",
+  "research/lagrangian-to-code/lean/StepBoundEval.lean": "358b0921794dbdeab11d418de32439f6d50580e681c5663f235d0dd95b7ca00d",
+  "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8",
+  "research/lagrangian-to-code/lean/CoupledExact.lean": "d7843849c59d5917dd0521d76f7139ac0a7d2d468f1a761f3456c18df5c39393"
+ },
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "headers": {
+  "StepBoundEval": "import PhysVerify.MidpointRounding\n",
+  "StepBoundIterate": "import StepBoundEval\n",
+  "CoupledExact": "import StepBoundIterate\nimport Mathlib.Data.Matrix.Mul\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.Analysis.Normed.Group.Constructions\nimport Mathlib.Data.Real.Sqrt\nimport Mathlib.Algebra.Order.Chebyshev\nimport Mathlib.Topology.MetricSpace.Contracting\n"
+ },
+ "runs": {
+  "StepBoundEval": {
+   "exit": 0,
+   "wall_s": 12.63,
+   "peak_kb": 3023472
+  },
+  "StepBoundIterate": {
+   "exit": 0,
+   "wall_s": 11.32,
+   "peak_kb": 3003176
+  },
+  "CoupledExact": {
+   "exit": 0,
+   "wall_s": 9.61,
+   "peak_kb": 3003592
+  }
+ },
+ "axioms": {
+  "chainH_step": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainH_conserved": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainH_step_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainG_sub": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainG_solution": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "springs3_contracts": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "springs3_step": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "wrong_transpose": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "wrong_transpose_identity": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ }
+}
