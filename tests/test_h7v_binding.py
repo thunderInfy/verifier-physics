@@ -53,6 +53,13 @@ def scratch(tmp_path, capsys, monkeypatch):
     return spec, report, setup, run
 
 
+def without_route(run):
+    """A run's result without our bound for one jump, and that bound's record."""
+    run = dict(run)
+    route = run.pop("route")
+    return run, route
+
+
 def undecided(result):
     h7v = row(result, "H7v")
     assert h7v["status"] == V.NOT_CERTIFIED and h7v["assurance"] == V.NONE
@@ -70,7 +77,10 @@ def test_only_changing_cached_bound_cannot_turn_equality_into_a_pass(scratch):
     h5["cfl_range"] = h5["cfl_range"].replace("<= 1", "<= 2")
     assert V.per_step_row(scheme(report), K.read_setup(setup), spec["system"]["pde"]["flux"])["status"] == V.CERTIFIED
     code, changed = run()
-    assert code == 0 and changed["run"] == honest["run"]
+    (rest, route), (honest_rest, honest_route) = without_route(changed["run"]), without_route(honest["run"])
+    assert code == 0 and rest == honest_rest
+    assert honest_route["verdict"] == "HOLDS" and route["verdict"] == "REFUSED"        # it needs the checked H5 bound
+    assert any("H5" in w and "bound" in w for w in route["reasons"])
     assert "bound" in undecided(changed)
     assert row(honest, "H6")["status"] == V.CERTIFIED
     assert row(changed, "H6")["status"] == V.NOT_CERTIFIED and "bound" in row(changed, "H6")["reason"]
@@ -146,8 +156,11 @@ def test_cannot_borrow_godunov_h5(scratch, slug):
     code, honest = run(slug)
     row(scheme(report, slug)).update(row(scheme(report)))
     again, changed = run(slug)
-    assert again == code and changed["run"] == honest["run"]
-    undecided(changed)
+    (rest, route), (honest_rest, honest_route) = without_route(changed["run"]), without_route(honest["run"])
+    assert again == code and rest == honest_rest
+    assert route["verdict"] == honest_route["verdict"] == "REFUSED"
+    why = undecided(changed)
+    assert any("H5" in w and w in why for w in route["reasons"])
 
 
 @pytest.mark.parametrize("expr,why", [("1/uR", "MALFORMED"), ("1/(uR^2+1)", "UNKNOWN"),
