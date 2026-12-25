@@ -70,9 +70,9 @@ A TEST of the N-step theorem, not a proof: 3000 steps from q = 0, p = 3/2 sqrt(E
 The largest |H_n - H_0| / (u E) was 68 for `q_E1`, 71 for `q_E1024`, 138 for `s_E1` and 46 for `s_E1024`. The bounds
 3000 c are 123750, 68063, 230063 and 64688.
 
-Lean time in the recorded run, on a machine shared with other jobs: 422 s in all, at most 3.7 GB. That is 49 s for Q (four
-windows), 14 s for S (two), 11 s for the wrong certificates, 88 s for the four general files, 252 s for QuarticStep.lean
-(slowed by reading Mathlib from a busy disk; 56 s in an earlier run) and 8 s to print the statements. The limits for Q and
+Lean time in the recorded run, on a machine shared with other jobs: 414 s in all, at most 3.7 GB. That is 49 s for Q (four
+windows), 14 s for S (two), 11 s for the wrong certificates, 88 s for the four general files and 252 s for QuarticStep.lean
+(slowed by reading Mathlib from a busy disk; 56 s in an earlier run). The limits for Q and
 for S were 5 minutes and 6 GB.
 
 ## The number of iterations
@@ -80,8 +80,9 @@ for S were 5 minutes and 6 GB.
 The theorems hold for any fixed number J of iterations, and J is one of the numbers that the script proposes. It is part of
 the program: there is no test of a residual in the loop. The rule: the smallest J >= 18 for which the residual that J
 iterations can leave, L^J (h/2) D, is at most 1/16 of the rounding part S0 of the error of the solve. More iterations
-then gain little: for q^2/32 + q^6, c is 1007.9 at 59 and 966.1 at 72 and at 96. If J would be above 96,
-the script refuses and says L, the J needed and the cap. Lean does not check the rule, only the bound that comes out: a bad J gives a worse c or no certificate.
+then gain little: for q^2/32 + q^6, c is 1007.9 at 59 and 966.1 at 72 and at 96. If J would be above
+96, the script refuses and says L, the J needed and the cap. Lean does not check the rule, only the bound that comes out:
+a bad J gives a worse c or no certificate.
 
 With h = 1/8 and E = 1:
 
