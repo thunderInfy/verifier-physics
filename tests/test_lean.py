@@ -1607,7 +1607,15 @@ def test_quartic_pipeline_trap_wrong_program_called_the_pinned_one_fails_in_lean
     from physverify import pipeline as pl
     pq, d = _quartic(program=(("q", "q"), ("p", "p")))
     monkeypatch.setattr(pq, "is_pinned", lambda K: True)
-    rs, _ = pq.run_chain(d)
+    seen = []
+
+    def check(items, preamble, **kw):
+        seen.append((preamble, [n for n, _, _ in items]))
+        return lean_backend.check_batch(items, preamble=preamble, **kw)
+    rs, _ = pq.run_chain(d, check=check)
+    (text, names), = seen
+    loaded = (pq.HERE / "lean/QuarticRounding.lean").read_text() in text
+    assert loaded and "link6" in names                      # Lean had the proof of the bound and was asked for link 6
     assert [r.verdict for r in rs[3:6]] == ["UNKNOWN"] * 3 and pl.PIN in rs[5].note
 
 

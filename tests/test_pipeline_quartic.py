@@ -139,6 +139,33 @@ def test_no_link_6_proof_is_attempted_for_another_program(program, no_c):
     assert pl.exit_code(rs) == 1 and "7.2e-9" not in worked
 
 
+@pytest.mark.parametrize("program", [None, (("p", "-p"),), (("q", "q"), ("p", "p")), pq.program("q", 18)],
+                         ids=["pinned", "flip", "do-nothing", "wrong-slope"])
+def test_the_rounding_proof_is_loaded_only_with_link_6(program, no_c, monkeypatch, tmp_path):
+    """Lean, the written file and the notes in the rows must all get the same text in front of the theorems."""
+    d = _derived() if program is None else replace(_derived(), program=program)
+    items = pq.lean_items(d)
+    step, rounding, links = ((pq.HERE / "lean" / f"{f}.lean").read_text() for f in ("QuarticStep", "QuarticRounding", "LinksQuartic"))
+    full, short = "\n".join((step, rounding, links)), "\n".join((step, links))
+    want = full if program is None else short
+    right = pq.preamble() == full and pq.preamble(items) == want
+    assert right
+
+    seen, judge = [], pl.judge
+    monkeypatch.setattr(pl, "judge", lambda *a: seen.append(a[4]) or judge(*a))
+
+    def check(items, preamble, **_):
+        seen.append(preamble)
+        return _answer(True)(items)
+    pq.run_chain(d, check=check, items=items)
+    same = [text == want for text in seen]
+    assert same == [True] * 7                               # Lean once, then the rows of links 1 to 6
+    pq.write(d, items, tmp_path)
+    chain = (tmp_path / "Chain.lean").read_text()
+    written = want in chain, rounding in chain
+    assert written == (True, program is None)
+
+
 @pytest.mark.parametrize("name, links", [
     (pl.PIN, {4, 5, 6}), (pq.ENERGY, {4, 5, 6}), ("link2_energy", {2}), ("link3", {3}), ("link4_defect", {4}), ("link4", {4}),
     ("link5", {5}), ("link5_energy", {5, 6}), ("link6", {6})])

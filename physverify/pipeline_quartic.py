@@ -242,12 +242,15 @@ def lean_items(d: Derived) -> list[Item]:
     return items
 
 
-def preamble() -> str:
-    return "\n".join((HERE / "lean" / f"{f}.lean").read_text() for f in ("QuarticStep", "QuarticRounding", "LinksQuartic"))
+def preamble(items: list[Item] | None = None) -> str:
+    """The Lean files in front of the theorems. QuarticRounding.lean is slow to compile and only link 6 uses it, so it is
+    left out for `items` without a theorem of link 6. No `items`: all three files."""
+    return "\n".join((HERE / "lean" / f"{f}.lean").read_text() for f in ("QuarticStep", "QuarticRounding", "LinksQuartic")
+                     if f != "QuarticRounding" or items is None or any(i.link == 6 for i in items))
 
 
 def write(d: Derived, items: list[Item], out: Path) -> list[Path]:
-    return pipeline.write(d, items, out, preamble())
+    return pipeline.write(d, items, out, preamble(items))
 
 
 # ---------------------------------------------------------------- the C test and one measured run
@@ -308,7 +311,7 @@ NEED = {1: ["link1_verified"], 2: ["link2_verified", "link2_energy"], 3: ["link3
 
 def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str]) -> list[Row]:
     fill = {"q": d.q, "eom": d.eom, "energy": d.energy, "hamiltonian": d.hamiltonian}
-    out, text = [], preamble()
+    out, text = [], preamble(items)
     for n in range(1, 7):
         mine = [i for i in items if i.link == n or i.name in NEED[n]]
         verdict, backed, note = pipeline.judge(items, mine, NEED[n], results, text)
@@ -331,9 +334,8 @@ def summary(rs: list[Row]) -> str:
 def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | None = None) -> tuple[list[Row], str]:
     """The rows, and the text of the measured run."""
     items = lean_items(d) if items is None else items
-    check = check or lean_backend.check_batch
-    results = check([(i.name, i.statement, i.proof) for i in items], preamble=preamble(), module=pipeline.MODULES,
-                    opens=pipeline.OPENS)
+    results = (check or lean_backend.check_batch)([(i.name, i.statement, i.proof) for i in items], opens=pipeline.OPENS,
+                                                  preamble=preamble(items), module=pipeline.MODULES)
     K = d.kernel()
     with tempfile.TemporaryDirectory() as tmp:
         c_result, drift = pipeline.c_test(K, kernel_c.emit(K), Path(tmp), C_STARTS), []
