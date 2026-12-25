@@ -1,0 +1,79 @@
+{
+ "sources": {
+  "research/lagrangian-to-code/lean/QuarticStep.lean": "b29645d3e706b676694841de51e013713dfe7887a7c5ef1f37a0d9e5ca6cd8d3",
+  "research/lagrangian-to-code/lean/QuarticUnique.lean": "1007500302739df1ee61c0859e7f8e3dcc26f283bc221a6e191b012183c05aa5",
+  "lean/PhysVerify/Expr.lean": "314070a64bff84ad36ea93955221121b42d8b55128f690beace3a5f28ee21614",
+  "lean/PhysVerify/Deriv.lean": "d29c54b5229bb10a0178152ff2532635ae129de0e222fe198c0db4e0fe472642",
+  "lean/PhysVerify/Update.lean": "d51eadf2367bec251308e93c5d4b1e85095d359e343e555c079acff4c15bcdf4",
+  "lean/PhysVerify/Kernel.lean": "364ba379141fec8abb585a2a4d6aa691f91e6209ac0e218606fd83a49aef4f93"
+ },
+ "check_py_sha256": "857bd3ae6a4a7b5930e7a50088fb45df1713d0e3719752d6fa26e296da1d15d2",
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "command": "lake env lean -j2 -DwarningAsError=true (QuarticStep.lean as a module, then QuarticUnique.lean)",
+ "runs": {
+  "QuarticStep": {
+   "exit": 0,
+   "wall_s": 40.2,
+   "peak_kb": 3052956
+  },
+  "QuarticUnique": {
+   "exit": 0,
+   "wall_s": 12.69,
+   "peak_kb": 2949484
+  }
+ },
+ "axioms": {
+  "quartic_existsUnique": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "quarticH_solution": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "quartic_solution_abs_le": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "quarticProg_18_near": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "quarticProg_18_near_sqrt": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "changed_statements": {
+  "8/7 replaced by 1/2 in the bound on q": {
+   "exit": 1,
+   "errors": [
+    [
+     "quarticProg_18_near",
+     "linarith failed to find a contradiction"
+    ]
+   ],
+   "meaning": "Lean rejected the unchanged proof. That does not show the statement false. By hand, not in Lean: the first of the two bounds is false whenever h > 0 and rho is not 0, because |rho| <= (9/8) |m - m*|, so |m - m*| >= (8/9) |rho|."
+  },
+  "H <= 2.02 dropped in statement 1": {
+   "exit": 1,
+   "errors": [
+    [
+     "quartic_existsUnique",
+     "Unknown identifier `hH'`"
+    ],
+    [
+     "quartic_existsUnique",
+     "Unknown identifier `hH'`"
+    ]
+   ],
+   "meaning": "Lean rejected the unchanged proof. That does not show the statement false. By hand, not in Lean: this statement is true. The derivative of D(q, y) in y is w^2/2 + lam ((q + y)^2 + 2 y^2)/4 >= 0, so m - g(m) increases with slope at least 1. Our proof needs the bound because it uses the contraction on the ball."
+  }
+ }
+}
