@@ -9,28 +9,31 @@
   "lean/PhysVerify/MidpointRounding.lean": "913d78aee29d540de249cc117a9637c615376cba580b3a0f704d985c50a5ba75",
   "lean/PhysVerify/Rounded.lean": "a1c68fd2c80af87f51b4c07465745a76d88ef9837b24c8fc3ec82fd52617af3d",
   "lean/PhysVerify/Update.lean": "d51eadf2367bec251308e93c5d4b1e85095d359e343e555c079acff4c15bcdf4",
+  "research/lagrangian-to-code/lean/CReader.lean": "1fb7b39d84f28cd18edb8f8d398fa8913a7037ba44918a4cc5e468191fea8203",
+  "research/lagrangian-to-code/lean/CReaderProof.lean": "9bf3ba08a67440105879173a9fe32708704d0133c185774f56760052033786bd",
   "research/lagrangian-to-code/lean/StepBoundEval.lean": "358b0921794dbdeab11d418de32439f6d50580e681c5663f235d0dd95b7ca00d",
   "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8",
   "research/lagrangian-to-code/lean/StepBoundFamily.lean": "6282bfb117838dcbbdd49a8758989498f99937336ad9811deb9798b0b4c0bf01",
   "research/lagrangian-to-code/lean/StepBoundRun.lean": "2e0a7f6f9298f1a87b62388e43c7bdf3f96098696892f56cc8a9be2f23430a93",
-  "research/lagrangian-to-code/lean/LinksFamily.lean": "cef9fc2fa16f1b2ec29d29399614344c41ca89f1db91f3cdf02b1a2fa57c84c7"
+  "research/lagrangian-to-code/lean/LinksFamily.lean": "404b0224efe6f713875b2ffedd4e14bc4257cd162a940d5f1ebcfecf6169f05e"
  },
- "check_py_sha256": "a42782ade0ee7f096a768f8abb776830d22d8a39482d59435fdd9380cc44789b",
+ "check_py_sha256": "0b4fdde01397f65afe05a24cbaf3f58ea85865881a5abc595549074fc3899cc8",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "potentials": {
   "sextic": {
-   "chain_sha256": "3a929026fc2541e98386f7a3f515f71067ad4caa75d1d0e9a5db4ebb4c7390b9",
-   "peak_kb": 3218252,
-   "links": [
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED"
-   ],
-   "wall_s": 160.5,
+   "chain_sha256": "6d0158cb7376164b2856e7b2544583db5e59285297c0cdab77f56c4185644cfc",
+   "peak_kb": 3675164,
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "VERIFIED"
+   },
+   "wall_s": 124.1,
    "rejected": [],
    "axioms": {
     "link1_verified_0": [
@@ -118,6 +121,16 @@
      "propext"
     ],
     "link6": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "reads_back": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "text_to_bound": [
      "Classical.choice",
      "Quot.sound",
      "propext"
@@ -125,17 +138,18 @@
    }
   },
   "sextic-other": {
-   "chain_sha256": "0a15e8306daac0010e5314100b71be0c994c4984042257e70bcf28788326dbb1",
-   "peak_kb": 3218252,
-   "links": [
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED"
-   ],
-   "wall_s": 156.6,
+   "chain_sha256": "a3415bd16a5672b48e800bd178763d79ecebd3eeb564f1f2a856d0916af6ed9f",
+   "peak_kb": 3695324,
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "VERIFIED"
+   },
+   "wall_s": 55.1,
    "rejected": [],
    "axioms": {
     "link1_verified_0": [
@@ -223,6 +237,16 @@
      "propext"
     ],
     "link6": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "reads_back": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "text_to_bound": [
      "Classical.choice",
      "Quot.sound",
      "propext"
@@ -235,72 +259,79 @@
    "must_not_be_verified": [
     4
    ],
-   "links": [
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "UNKNOWN",
-    "VERIFIED",
-    "VERIFIED"
-   ],
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "UNKNOWN",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "VERIFIED"
+   },
    "rejected": [
     "link4"
    ],
-   "wall_s": 432.6
+   "wall_s": 60.7
   },
   "the defect of the quartic": {
    "must_not_be_verified": [
     4
    ],
-   "links": [
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "UNKNOWN",
-    "VERIFIED",
-    "VERIFIED"
-   ],
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "UNKNOWN",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "VERIFIED"
+   },
    "rejected": [
     "link4"
    ],
-   "wall_s": 92.6
+   "wall_s": 63.0
   },
   "a wrong sign in D, in the program": {
    "must_not_be_verified": [
     4,
     5,
-    6
+    6,
+    "7a"
    ],
-   "links": [
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "UNKNOWN",
-    "UNKNOWN",
-    "UNKNOWN"
-   ],
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7a": "UNKNOWN"
+   },
    "rejected": [
     "generated_program_is_the_pinned_one",
     "link4",
     "link5",
-    "link6"
+    "link6",
+    "text_to_bound"
    ],
-   "wall_s": 78.9
+   "wall_s": 59.6
   },
   "a wrong sign in D, in the program and the certificate": {
    "must_not_be_verified": [
     4,
     5,
-    6
+    6,
+    "7a"
    ],
-   "links": [
-    "UNKNOWN",
-    "UNKNOWN",
-    "UNKNOWN",
-    "UNKNOWN",
-    "UNKNOWN",
-    "UNKNOWN"
-   ],
+   "links": {
+    "1": "UNKNOWN",
+    "2": "UNKNOWN",
+    "3": "UNKNOWN",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7a": "UNKNOWN"
+   },
    "rejected": [
     "link1_verified_0",
     "link2_verified_0",
@@ -319,119 +350,136 @@
     "link4",
     "energy_of_lagrangian",
     "link5",
-    "link6"
+    "link6",
+    "reads_back",
+    "text_to_bound"
    ],
-   "wall_s": 85.7
+   "wall_s": 52.6
   },
   "N + 1 steps": {
    "must_not_be_verified": [
     5,
-    6
+    6,
+    "7a"
    ],
-   "links": [
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "UNKNOWN",
-    "UNKNOWN",
-    "UNKNOWN"
-   ],
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7a": "UNKNOWN"
+   },
    "rejected": [
     "check_step",
     "link4",
     "link5",
-    "link6"
+    "link6",
+    "text_to_bound"
    ],
-   "wall_s": 60.4
+   "wall_s": 51.7
   },
   "a3 = 1/16 in the program": {
    "must_not_be_verified": [
     4,
     5,
-    6
+    6,
+    "7a"
    ],
-   "links": [
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "UNKNOWN",
-    "UNKNOWN",
-    "UNKNOWN"
-   ],
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7a": "UNKNOWN"
+   },
    "rejected": [
     "generated_program_is_the_pinned_one",
     "link4",
     "link5",
-    "link6"
+    "link6",
+    "text_to_bound"
    ],
-   "wall_s": 111.7
+   "wall_s": 50.2
   },
   "a3 = 1/16 in the program and the certificate": {
    "must_not_be_verified": [
     4,
     5,
-    6
+    6,
+    "7a"
    ],
-   "links": [
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "UNKNOWN",
-    "UNKNOWN",
-    "UNKNOWN"
-   ],
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7a": "UNKNOWN"
+   },
    "rejected": [
     "program_coefficients",
     "check_step",
     "link4",
     "link5",
-    "link6"
+    "link6",
+    "text_to_bound"
    ],
-   "wall_s": 81.2
+   "wall_s": 87.1
   },
   "1 iteration in the program": {
    "must_not_be_verified": [
     4,
     5,
-    6
+    6,
+    "7a"
    ],
-   "links": [
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "UNKNOWN",
-    "UNKNOWN",
-    "UNKNOWN"
-   ],
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7a": "UNKNOWN"
+   },
    "rejected": [
     "generated_program_is_the_pinned_one",
     "link4",
     "link5",
-    "link6"
+    "link6",
+    "text_to_bound"
    ],
-   "wall_s": 64.9
+   "wall_s": 52.4
   },
   "1 iteration in the program and the certificate": {
    "must_not_be_verified": [
     4,
     5,
-    6
+    6,
+    "7a"
    ],
-   "links": [
-    "VERIFIED",
-    "VERIFIED",
-    "VERIFIED",
-    "UNKNOWN",
-    "UNKNOWN",
-    "UNKNOWN"
-   ],
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7a": "UNKNOWN"
+   },
    "rejected": [
     "check_step",
     "link4",
     "link5",
-    "link6"
+    "link6",
+    "text_to_bound"
    ],
-   "wall_s": 77.3
+   "wall_s": 44.2
   }
  }
 }

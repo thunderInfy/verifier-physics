@@ -69,7 +69,7 @@ def _numeric(D: str, coefficients: tuple):
 
 
 def wrong(d: pf.Derived) -> dict:
-    """name -> (changed chain, a change of the module or None, the links that must not be VERIFIED). Where link 6 is one of them, 7a is too.."""
+    """name -> (changed chain, a change of the module or None, the links that must not be VERIFIED). Where link 6 is one of them, 7a is too."""
     D, coefficients = pf.numeric(d.values)
     flipped = D.replace("(q*q + y*y)", "(q*q - y*y)")
     other_D, other = pf.numeric(d.values | {"a3": Fraction(1, 16)})
