@@ -48,8 +48,9 @@ def Link4 (P : Prog) (Ld J defect : Expr) (h a1 a2 a3 B r : ℝ) : Prop :=
 
 /-- Link 5, in exact arithmetic: no step from an energy `J ≤ B` takes a junk value, and along every orbit of the program
 that starts with step size `h` and `J ≤ 2 E`, `J` has changed after `n ≤ N` steps by at most `n d`. Nothing is assumed
-about the later points. The bound `d` on one step is what rules out a wrong program: it is of the size of a rounding
-error, and a step with another D changes `J` by far more. -/
+about the later points. The bound `d` is what rules out a program that changes the energy, such as one with a wrong D.
+It does not rule out a program that does nothing or only flips the sign of p, since these keep `J`; link 4, about the same
+`P`, does. -/
 def Link5 (P : Prog) (J : Expr) (h E B d : ℝ) (N : ℕ) : Prop :=
   (∀ env : ℕ → ℝ, env 2 = h → J.eval env ≤ B → KernelOK P J env) ∧
   ∀ z : ℕ → ℕ → ℝ, (∀ k, z (k + 1) = exec P (z k)) → z 0 2 = h → J.eval (z 0) ≤ 2 * E →
@@ -59,8 +60,8 @@ def Link5 (P : Prog) (J : Expr) (h E B d : ℝ) (N : ℕ) : Prop :=
 `J ≤ 2 E`, every rounded run of `N` steps, `N ≤ Nmax`, has changed `J` after `n ≤ N` steps by at most `n d`, `J` evaluated
 exactly at the computed states, and every condition the run lists holds (no overflow, no zero divisor: `Check.Ok`). The
 start may be any real numbers, so binary64 numbers are included. And from every start there is an endless rounded run, so
-the first part is not empty. As in link 5, the size of `d` is what rules out a wrong program. This is about the energy
-only, not about the position along the orbit. -/
+the first part is not empty. As in link 5, `d` rules out a program that changes the energy, and link 4 one that keeps it
+but does not move as it should. This is about the energy only, not about the position along the orbit. -/
 def Link6 (P : Prog) (J : Expr) (h E d : ℝ) (Nmax : ℕ) : Prop :=
   (∀ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check) (N : ℕ), N ≤ Nmax → z 0 2 = h → J.eval (z 0) ≤ 2 * E →
     (∀ k < N, RExec P (z k) (z (k + 1)) (tr k)) →
