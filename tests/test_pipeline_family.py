@@ -106,7 +106,7 @@ def test_the_statements_round_up():
 
 @pytest.mark.parametrize("spec, count", [
     (SEXTIC, 18), (OTHER, 18), (spec_of("1/2", "7/32", "7/32"), 19), (spec_of("1/2", "1/4", "1/4"), 20), (STIFF, 35),
-    (STIFFER, 59)])
+    (STIFFER, 59), (spec_of("1/2", "2", "2"), 76)])
 def test_the_count_is_the_smallest_that_the_rule_allows(spec, count):
     """At least 18, and the residual after the iterations is at most 1/16 of the rounding part S0."""
     d = derived(spec)
@@ -188,7 +188,7 @@ def with_values(**change) -> dict:
     ({**SEXTIC, "eom": "q_ddot = -q"}, ""),
     ({**SEXTIC, "integrator": "midpoint"}, ""),
     ({k: v for k, v in SEXTIC.items() if k != "values"}, ""),
-    (spec_of("1/2", "2", "2"), "too many iterations: L = 0.627, so 76 are needed, and the cap is 72"),
+    (spec_of("1/2", "9/4", "9/4"), "too many iterations: L = 0.732, so 112 are needed, and the cap is 96"),
     (spec_of("1/2", "1", "1", E="2"), "no ball: the bound of |m| grows without limit"),
 ])
 def test_refused_with_the_reason(spec, why, tmp_path, capsys):

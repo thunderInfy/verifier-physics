@@ -74,6 +74,46 @@ Lean time in the recorded run, on a machine shared with other jobs: 246 s in all
 windows), 9 s for S (two), 7 s for the wrong certificates, 151 s for the four general files (8 s of it for the induction)
 and 56 s for QuarticStep.lean. The limits were 5 minutes and 6 GB.
 
+## The number of iterations
+
+The theorems hold for any fixed number J of iterations, and J is one of the numbers that the script proposes. It is part of
+the program: there is no test of a residual in the loop. The rule: the smallest J >= 18 for which the residual that J
+iterations can leave, L^J (h/2) D, is at most 1/16 of the rounding part S0 of the error of the solve. More iterations
+then gain little: for q^2/32 + q^6, c is 1007.9 at 59 and 966.1 at 72 and at 96. If J would be above 96, the script refuses and says L, the J needed and the cap. Lean does not check the
+rule, only the bound that comes out: a bad J gives a worse c or no certificate.
+
+With h = 1/8 and E = 1:
+
+| V | L | J | c | log2 N |
+|---|---|---|---|---|
+| S, q^2/2 + q^4/4 + q^6/8 | 0.103 | 18 | 76.7 | 37.7 |
+| q^2/2 + q^4 + q^6 | 0.353 | 35 | 344.1 | 35.6 |
+| q^2/32 + q^6 | 0.545 | 59 | 1007.9 | 34.0 |
+| q^2/2 + 2 q^4 + 2 q^6 | 0.627 | 76 | 1425.4 | 33.5 |
+| q^2/2 + (9/4) (q^4 + q^6) | 0.732 | 112 | refused | |
+
+The cap is the largest J that we measured, not a limit of the method. The limits for the whole Lean check were 5 minutes
+and 6 GB. Below, "whole" is the Lean file that the pipeline writes, links 1 to 7a. Each other column is one Lean file with
+that item alone, on compiled general files. Its time is the time above that of the same file with no theorem (3.6 to 6 s; a
+difference below 0 is written 0.0); its memory includes the 2.8 GB of the imports. One run each, on a virtual machine with
+4 processors and 15 GB, shared with other jobs, so differences of a second mean nothing.
+
+| V | J | c | whole | `check_step` | link 4 | link 5 | link 6 | 7a |
+|---|---|---|---|---|---|---|---|---|
+| S | 18 | 77 | 76 s, 3.6 GB | 0.2 s, 2.9 GB | 3.3 s, 2.9 GB | 0.8 s, 2.9 GB | 0.3 s, 2.9 GB | 4.8 s, 3.2 GB |
+| S | 36 | 77 | 157 s, 3.8 GB | 0.1 s, 2.9 GB | 3.6 s, 2.9 GB | 0.8 s, 2.9 GB | 0.5 s, 2.9 GB | 15.4 s, 3.6 GB |
+| S | 72 | 77 | 85 s, 4.7 GB | 0.2 s, 2.9 GB | 3.3 s, 2.9 GB | 0.8 s, 2.9 GB | 0.3 s, 2.9 GB | 26.7 s, 4.3 GB |
+| S | 96 | 77 | 96 s, 5.2 GB | 0.0 s, 2.8 GB | 2.7 s, 2.9 GB | 0.0 s, 2.9 GB | 0.0 s, 2.9 GB | 36.0 s, 4.8 GB |
+| q^2/32 + q^6 | 72 | 966 | 115 s, 4.4 GB | 0.0 s, 2.9 GB | 2.7 s, 2.9 GB | 0.0 s, 2.9 GB | 0.0 s, 2.9 GB | 34.4 s, 4.1 GB |
+| q^2/32 + q^6 | 96 | 966 | 146 s, 4.8 GB | 0.2 s, 2.9 GB | 3.3 s, 2.9 GB | 0.0 s, 2.9 GB | 0.0 s, 2.9 GB | 38.5 s, 4.5 GB |
+
+Only 7a, the reader of the C text, grows with J. `check_step` and links 4 to 6 do not: the certificate has L rounded to a
+short dyadic number, and one power of it is cheap. "Whole" also contains the general files; alone they took 81 s.
+The 157 s at J = 36 are not an effect of J: J = 72 and 96 took less. For q^2/32 + q^6 the script's numbers at J = 18 and
+36 are not a certificate: Lean rejects `check_step`.
+
+More iterations solve the step equation more closely. They say nothing about phase, position or symplecticity.
+
 ## What Lean checks, and what the script proposes
 
 - `StepBoundEval.lean`: the evaluator. It walks an expression with an interval and an error for each variable, on integers
@@ -88,8 +128,8 @@ and 56 s for QuarticStep.lean. The limits were 5 minutes and 6 GB.
 - `StepBoundWrong.lean`: generated. Lean refuses a ball, an error, a contraction factor, a c and an N that are wrong by
   one unit of their last place, one iteration instead of 18, the coefficient 1/6, and a D with one wrong sign.
   A start with p = 2 has H = 2E at E = 1; with p = 2 + 2^-51 it does not satisfy the hypothesis on the start.
-- `StepBoundGen.py` proposes all numbers and is not trusted. For V = q^2/32 + q^6 it refuses. The estimate gives L = 0.545,
-  so there is a contraction, but 18 iterations do not reach rounding level: the residual bound is 3.7e-5.
+- `StepBoundGen.py` proposes all numbers, J included, and is not trusted. `StepBoundWrong.lean` also has q^2/32 + q^6 with
+  18 iterations, which do not reach rounding level: Lean refuses it. With 59 there is a certificate.
 
 Axioms: at most propext, Classical.choice, Quot.sound. Run again:
 `uv run python research/lagrangian-to-code/lean/check_step_bound.py` (record: check_step_bound.json).
@@ -120,6 +160,6 @@ Static Analysis. SAFECOMP 2017. doi 10.1007/978-3-319-66266-4_14.
 - No proof that the C or the Python that runs refines the Lean program. That is tested only.
 - Nothing about symplecticity.
 - No statement on the phase, on the distance from the exact solution, or on the time to reach a state.
-- No other potential, window, step size or number of iterations. The family theorem covers degree 6 and a_i >= 0, but each
+- No other potential, window, step size or number of iterations than those of a certificate. The family theorem covers degree 6 and a_i >= 0, but each
   case needs its own certificate, and one may not exist.
 - The program is the Lean text under round-to-nearest binary64. A compiler that fuses or reorders operations is outside it.

@@ -20,7 +20,7 @@ from physverify.expr import E as Node, parse, to_lean, to_str  # noqa: E402
 
 INDEX = {"q": 0, "p": 1, "h": 2, "lam": 3, "w": 4, "m": 5, "y": 6}
 J = 18           # the smallest number of iterations that `propose` chooses
-MAX_J = 72       # the largest
+MAX_J = 96       # the largest: the largest count measured in STEP_BOUND.md, "The number of iterations"
 ONE = 1 << 80
 U = F(1, 2**53)
 

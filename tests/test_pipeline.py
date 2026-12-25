@@ -120,7 +120,8 @@ def test_7a_needs_both_theorems_and_7b_does_not_stand_in(name, monkeypatch):
         assert pl.exit_code(rs) == 1 and pl.summary(rs) == "The chain is NOT complete: link 7a is UNKNOWN."
 
 
-@pytest.mark.parametrize("system, file", [(pl, "oscillator"), (pq, "quartic"), (pf, "sextic"), (pf, "sextic-other")])
+@pytest.mark.parametrize("system, file", [(pl, "oscillator"), (pq, "quartic"), (pf, "sextic"), (pf, "sextic-other"),
+                                          (pf, "sextic-stiff"), (pf, "sextic-stiffer")])
 def test_the_items_of_7a_take_everything_from_link_6_and_the_kernel(system, file):
     d = system.derive(system.load(ROOT / f"research/lagrangian-to-code/{file}.json"))
     items, K = {i.name: i for i in system.lean_items(d)}, d.kernel()

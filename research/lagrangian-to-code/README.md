@@ -246,8 +246,15 @@ proof, as in the last row, does not show that the statement is false.
 
 [sextic.json](sextic.json) holds `L = q_dot^2/2 - a1*q^2 - a2*q^4 - a3*q^6`, the rule `energy-keeping` and the key
 `values`: a1 = 1/2, a2 = 1/4, a3 = 1/8, the step h = 1/8 and the energy scale E = 1. Other numbers need another file and no
-Lean or Python: [sextic-other.json](sextic-other.json) is a second one. A term may be left out. Python looks for a
+Lean or Python; there are three more examples below. A term may be left out. Python looks for a
 certificate for the program with these numbers in it, and Lean checks it. If there is none, the command refuses (exit 3).
+
+The program solves the implicit step with a fixed number of iterations; no loop stops on a residual. Python proposes the
+number, at least 18, with the other numbers of the certificate, and Lean checks the bound for the program with that number.
+The stiffer the potential, the more iterations. Above 96, the largest number we measured, the command refuses and says so
+([STEP_BOUND.md](STEP_BOUND.md#the-number-of-iterations)). More iterations solve the step equation more closely; they say
+nothing about phase, position or symplecticity.
+
 Shortened output for the sextic, run on 2026-12-25, exit 0, 52 s and 3.7 GB:
 
 ```
@@ -272,8 +279,9 @@ TEST, one run of the C program: h = 0.125, q = 1.19395, p = 0, H_0 = 1.583, 1000
 | 7a | the text of the C file reads back as the program | this text | proved, given our reader |
 | 7b | the compiled C agrees with the program bit for bit, and one long run stays below the bound | 4 starts, 1 run | tested |
 
-The definitions are at the top of [LinksFamily.lean](lean/LinksFamily.lean). `lean/check_family.py` runs both files, and nine
-changed chains that Lean must reject; its record is `lean/check_family.json`.
+The definitions are at the top of [LinksFamily.lean](lean/LinksFamily.lean). `lean/check_family.py` runs the four files, and
+eleven changed chains that Lean must reject. For q^2/32 + q^6 it also has Lean prove that `checkStep` is `false` with one
+iteration fewer, and with 18, for the certificate made for 59. Its record is `lean/check_family.json`.
 
 Not claimed: phase or position accuracy; that the step is symplectic; energies above 2E, more than N steps, or another h or
 other coefficients than those of the file; that the compiled code does what our reader says the C text means (only tested). The bound of link 6
