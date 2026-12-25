@@ -48,6 +48,8 @@ SPACE = "PhysVerify.LagrangianToCode.CReader"
 IMPORTED = tuple(pipeline.MODULES.split("\nimport "))
 CASES = {"Harmonic": (pipeline, "oscillator.json"), "Quartic": (pipeline_quartic, "quartic.json"),
          "Sextic": (pipeline_family, "sextic.json")}
+# where the program of link 6 is defined, if that is not the top level
+NAMESPACES = {"Quartic": " PhysVerify.LagrangianToCode.Quartic"}
 THEOREMS = ("reads_back", "text_to_bound")
 
 REFUSED, ANOTHER = "refused by the reader", "read as another program"
@@ -228,7 +230,8 @@ def mutant_file(case: str, d, text: str) -> str:
         says, by = ((f"{read} = none", "read_text") if expected == REFUSED else
                     (f"∃ P, {read} = some P ∧ P ≠ {prog}", "read_another"))
         out.append(f"theorem {name} : {says} := by\n  {by} {source}\n#print axioms {name}\n\n")
-    return f"import {case}\nopen {pipeline.OPENS}\nopen {SPACE} (readStep prelude of_lists another)\n\n" + "".join(out)
+    opens = f"open {pipeline.OPENS}{NAMESPACES.get(case, '')}\nopen {SPACE} (readStep prelude of_lists another)"
+    return f"import {case}\n{opens}\n\n" + "".join(out)
 
 
 def modules(derived: dict, folder: Path) -> dict[str, str]:
@@ -284,6 +287,26 @@ def hashes() -> dict:
 
 # ---------------------------------------------------------------- the run
 
+# The proofs that the pipeline writes serve every input, so on one input some `simp` arguments are not used. The style
+# linters are off for that reason. Every other warning is an error, `sorry` too.
+OPTIONS = ("-j2", "-DwarningAsError=true", "-Dlinter.all=false")
+
+
+def lean(folder: Path, module: str, text: str, env: dict) -> dict:
+    """Compile one module in `folder`."""
+    path, stats = folder / f"{module}.lean", folder / "stats"
+    path.write_text(text)
+    cmd = ["/usr/bin/time", "-f", "%e %M", "-o", str(stats), "lean", *OPTIONS, f"--root={folder}", str(path),
+           "-o", str(folder / f"{module}.olean")]
+    done = subprocess.run(cmd, cwd=LEAN, env=env, capture_output=True, text=True, timeout=cq.roe.LIMIT_S)
+    seconds, peak = stats.read_text().split("\n")[-2].split()
+    print(f"{module}: exit {done.returncode}, {seconds} s, {int(peak) / 1024 ** 2:.2f} GB peak", flush=True)
+    if int(peak) > cq.roe.LIMIT_KB:
+        raise SystemExit("over the memory limit")
+    return {"exit": done.returncode, "wall_s": float(seconds), "peak_kb": int(peak),
+            "output": (done.stdout + done.stderr).replace(f"{folder}/", "")}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--write", action="store_true", help="record the run in check_c_reader.json")
@@ -307,7 +330,7 @@ def main() -> int:
         for case, d in derived.items():
             for module, names in theorems(case, d).items():
                 more = f'#eval IO.FS.writeBinFile "{folder}/{case}.bytes" source.toUTF8\n' if module != case else ""
-                run = cq.lean(folder, module, files[module] + more, env)
+                run = lean(folder, module, files[module] + more, env)
                 found = dict(re.findall(r"'([\w.]+)' depends on axioms: \[(.*?)\]", run["output"], re.S))
                 found |= dict.fromkeys(re.findall(r"'([\w.]+)' does not depend on any axioms", run["output"]), "")
                 axioms[module] = {t: sorted(filter(None, re.split(r",\s*", ax))) for t, ax in found.items()}
@@ -333,7 +356,7 @@ def main() -> int:
             "modules": module_hashes(files),
             "toolchain": (LEAN / "lean-toolchain").read_text().strip(),
             "lake_manifest_sha256": sha256(LEAN / "lake-manifest.json"),
-            "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN", "runs": runs,
+            "command": f"lean {' '.join(OPTIONS)} --root=DIR SOURCE -o OLEAN", "runs": runs,
             "wall_s": round(sum(r["wall_s"] for r in runs.values()), 1),
             "peak_kb": max(r["peak_kb"] for r in runs.values()),
             "statements": {c: {t: item(c, d, t) for t in THEOREMS} for c, d in derived.items()},

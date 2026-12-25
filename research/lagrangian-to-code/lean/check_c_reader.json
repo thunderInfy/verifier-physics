@@ -9,14 +9,19 @@
   "lean/PhysVerify/MidpointRounding.lean": "913d78aee29d540de249cc117a9637c615376cba580b3a0f704d985c50a5ba75",
   "lean/PhysVerify/Rounded.lean": "a1c68fd2c80af87f51b4c07465745a76d88ef9837b24c8fc3ec82fd52617af3d",
   "lean/PhysVerify/Update.lean": "d51eadf2367bec251308e93c5d4b1e85095d359e343e555c079acff4c15bcdf4",
-  "research/lagrangian-to-code/lean/CReader.lean": "6a0b35dcc74003a37708d4719c14a3e80f3e5579b21ab3df026cf9efec6cf3fd",
-  "research/lagrangian-to-code/lean/CReaderProof.lean": "0bff445c8b53c560e5735896dc51b976f0b78be730cfd84323dd3e7e48fe6230",
+  "research/lagrangian-to-code/lean/CReader.lean": "1fb7b39d84f28cd18edb8f8d398fa8913a7037ba44918a4cc5e468191fea8203",
+  "research/lagrangian-to-code/lean/CReaderProof.lean": "9bf3ba08a67440105879173a9fe32708704d0133c185774f56760052033786bd",
   "research/lagrangian-to-code/lean/QuarticStep.lean": "b29645d3e706b676694841de51e013713dfe7887a7c5ef1f37a0d9e5ca6cd8d3",
   "research/lagrangian-to-code/lean/QuarticRounding.lean": "2178c54d752e3e0a697648a902677a69f972306faa1392533d97e3ed68ed6161",
   "research/lagrangian-to-code/lean/Links.lean": "717c9e5d372826fba3016348ccc585abf5969f8ded0fc2f228b26f2c9340b742",
-  "research/lagrangian-to-code/lean/LinksQuartic.lean": "724164d92018b5f6f531d4226f500512b1950e0e9deb40035d248ce6f49087c9"
+  "research/lagrangian-to-code/lean/LinksQuartic.lean": "724164d92018b5f6f531d4226f500512b1950e0e9deb40035d248ce6f49087c9",
+  "research/lagrangian-to-code/lean/StepBoundEval.lean": "358b0921794dbdeab11d418de32439f6d50580e681c5663f235d0dd95b7ca00d",
+  "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8",
+  "research/lagrangian-to-code/lean/StepBoundFamily.lean": "6282bfb117838dcbbdd49a8758989498f99937336ad9811deb9798b0b4c0bf01",
+  "research/lagrangian-to-code/lean/StepBoundRun.lean": "2e0a7f6f9298f1a87b62388e43c7bdf3f96098696892f56cc8a9be2f23430a93",
+  "research/lagrangian-to-code/lean/LinksFamily.lean": "404b0224efe6f713875b2ffedd4e14bc4257cd162a940d5f1ebcfecf6169f05e"
  },
- "check_py_sha256": "d0d70044b193240ca7299e8ff8f5ad2fcce71c484de00d6d35aa87a28497c03c",
+ "check_py_sha256": "d209724878ebb6e5e9db31b101b0b3c9cde6917fc47d2425d9e39ba285143720",
  "texts": {
   "Harmonic": {
    "characters": 800,
@@ -25,374 +30,426 @@
   "Quartic": {
    "characters": 3999,
    "sha256": "22316800aab368d444832638616f18256c461a847709dd7d0f9212ef324758ca"
+  },
+  "Sextic": {
+   "characters": 5520,
+   "sha256": "0870e7c680625672b5257c98a5076ff24c084322ac59a89afe6c928c2de9263a"
   }
  },
  "modules": {
-  "CReader": "be8b23892852aed45c8207e5027b080d05e2e4ef910b0bd01c03db73df4a4afc",
-  "CReaderProof": "cc93315b4f19b6f2d2df0b0ea7da970d5622151c99989b37e0e8c2623c3e81ba",
-  "QuarticStep": "fb1ebebbd347da77064df9acce275f20ba8b2823ef6ad523935019663bc582cd",
-  "QuarticRounding": "2a4b4a2762bac0d360bdfc62fd466097b95404f668d575dd8a5ccd703558cc09",
-  "Harmonic": "95a1d5cc33d855dacdbd554b1d27fccc1d1a5c745f6c8dcbb781f19a130b749e",
-  "HarmonicChanged": "f5e85cdc544a48d2aeefbd9ca0609c18cc3499cc8385ffa6fd5c808204091621",
-  "Quartic": "b175ccd172b00a249b1723844e6bac4f784b019312406282088426944ad75914",
-  "QuarticChanged": "0d108bb2aaf0f5dcc2a00694c985e74bbd8ad1134eb58afe78f35da0bf7ceeca"
+  "Harmonic": "5517142bba75e842b850a26d91f8eb7373005447ac8240a3b20eb0bdf6a16bbf",
+  "HarmonicChanged": "26173766c70b34c3d1bb154b7d9f2452c140f793f56904d02eb9ca8caffa22d3",
+  "Quartic": "00de9c78b7d5109bfda71c3a5a02e68f0a3c62f0049f6c123b6413ad8a362573",
+  "QuarticChanged": "71b25e375698c0272df2d131dc6fc531b54ae9b69b6af40975143befa3bde6b2",
+  "Sextic": "6d0158cb7376164b2856e7b2544583db5e59285297c0cdab77f56c4185644cfc",
+  "SexticChanged": "59220779d07294fbed8a7b2316cf548e6e71457b5847cb82d0febda4999af7f2"
  },
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
- "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN",
+ "command": "lean -j2 -DwarningAsError=true -Dlinter.all=false --root=DIR SOURCE -o OLEAN",
  "runs": {
-  "CReader": {
-   "exit": 0,
-   "wall_s": 8.74,
-   "peak_kb": 2920540
-  },
-  "CReaderProof": {
-   "exit": 0,
-   "wall_s": 7.98,
-   "peak_kb": 2927044
-  },
-  "QuarticStep": {
-   "exit": 0,
-   "wall_s": 61.08,
-   "peak_kb": 3862284
-  },
-  "QuarticRounding": {
-   "exit": 0,
-   "wall_s": 316.09,
-   "peak_kb": 4159064
-  },
   "Harmonic": {
    "exit": 0,
-   "wall_s": 13.13,
-   "peak_kb": 3027928
+   "wall_s": 14.21,
+   "peak_kb": 3139880
   },
   "HarmonicChanged": {
    "exit": 0,
-   "wall_s": 59.56,
-   "peak_kb": 4561604
+   "wall_s": 21.66,
+   "peak_kb": 3085092
   },
   "Quartic": {
    "exit": 0,
-   "wall_s": 34.09,
-   "peak_kb": 4084092
+   "wall_s": 139.61,
+   "peak_kb": 3854620
   },
   "QuarticChanged": {
    "exit": 0,
-   "wall_s": 57.95,
-   "peak_kb": 4489544
+   "wall_s": 26.45,
+   "peak_kb": 3484424
+  },
+  "Sextic": {
+   "exit": 0,
+   "wall_s": 49.97,
+   "peak_kb": 3737852
+  },
+  "SexticChanged": {
+   "exit": 0,
+   "wall_s": 114.31,
+   "peak_kb": 3548748
   }
  },
- "wall_s": 558.6,
- "peak_kb": 4561604,
+ "wall_s": 366.2,
+ "peak_kb": 3854620,
  "statements": {
   "Harmonic": {
-   "reads_back": "readStep 2 2 source = some (midpointProg)",
-   "text_to_bound": "(∃ P, readStep 2 2 source = some P) ∧ ∀ P, readStep 2 2 source = some P → Link6 P (.div (.add (.powi (.var 1) (2)) (.mul (.powi (.var 3) (2)) (.powi (.var 0) (2)))) (.lit (2 : ℚ)))"
+   "reads_back": "readStep 2 2 4 source = some midpointProg",
+   "text_to_bound": "(∃ P, readStep 2 2 4 source = some P) ∧ ∀ P, readStep 2 2 4 source = some P → Link6 P (.div (.add (.powi (.var 1) (2)) (.mul (.powi (.var 3) (2)) (.powi (.var 0) (2)))) (.lit (2 : ℚ)))"
   },
   "Quartic": {
-   "reads_back": "readStep 2 3 source = some (quarticProg 18)",
-   "text_to_bound": "(∃ P, readStep 2 3 source = some P) ∧ ∀ P, readStep 2 3 source = some P → Link6 P (.div (.add (.add (.mul (.lit (2 : ℚ)) (.powi (.var 1) (2))) (.mul (.mul (.lit (2 : ℚ)) (.powi (.var 4) (2))) (.powi (.var 0) (2)))) (.mul (.var 3) (.powi (.var 0) (4)))) (.lit (4 : ℚ)))"
+   "reads_back": "readStep 2 3 5 source = some (quarticProg 18)",
+   "text_to_bound": "(∃ P, readStep 2 3 5 source = some P) ∧ ∀ P, readStep 2 3 5 source = some P → Link6 P (.div (.add (.add (.mul (.lit (2 : ℚ)) (.powi (.var 1) (2))) (.mul (.mul (.lit (2 : ℚ)) (.powi (.var 4) (2))) (.powi (.var 0) (2)))) (.mul (.var 3) (.powi (.var 0) (4)))) (.lit (4 : ℚ)))"
+  },
+  "Sextic": {
+   "reads_back": "readStep 2 1 5 source = some cProgram",
+   "text_to_bound": "(∃ P, readStep 2 1 5 source = some P) ∧ ∀ P, readStep 2 1 5 source = some P → Link6 P energyH (1/8) 1 (1227/144115188075855872) 229400959014"
   }
  },
  "axioms": {
-  "PhysVerify.LagrangianToCode.CReader.Harmonic.reads_back": [
-   "Classical.choice",
-   "Quot.sound",
-   "propext"
-  ],
-  "PhysVerify.LagrangianToCode.CReader.Harmonic.text_to_bound": [
-   "Classical.choice",
-   "Quot.sound",
-   "propext"
-  ],
-  "PhysVerify.LagrangianToCode.CReader.Quartic.reads_back": [
-   "Classical.choice",
-   "Quot.sound",
-   "propext"
-  ],
-  "PhysVerify.LagrangianToCode.CReader.Quartic.text_to_bound": [
-   "Classical.choice",
-   "Quot.sound",
-   "propext"
-  ]
+  "Harmonic": {
+   "reads_back": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "text_to_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Quartic": {
+   "reads_back": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "text_to_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "Sextic": {
+   "reads_back": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "text_to_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  }
  },
- "axioms_of_the_changed_texts": [
+ "axioms_of_the_rest": [
   "Classical.choice",
   "Quot.sound",
   "propext"
  ],
- "changed_texts": {
+ "changed": {
   "((a * b) * c) regrouped to (a * (b * c))": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "parentheses dropped, a * b * c": {
-   "file": "Harmonic",
-   "result": "refused by the reader"
-  },
-  "(a + (b * c)) regrouped to ((a + b) * c)": {
-   "file": "Quartic",
-   "result": "read as another program"
-  },
-  "parentheses of a sum dropped": {
-   "file": "Quartic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "((a + b) + c) added at the end": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "a + b + c added at the end": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "two assignments swapped": {
-   "file": "Harmonic",
-   "result": "read as another program"
-  },
-  "final writes to z[0] and z[1] swapped": {
-   "file": "Quartic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "z[0] and z[1] exchanged": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "par[0] and par[1] exchanged": {
-   "file": "Harmonic",
-   "result": "read as another program"
-  },
-  "one iteration fewer": {
-   "file": "Quartic",
-   "result": "read as another program"
-  },
-  "one iteration more": {
-   "file": "Quartic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "an extra z[0] = z[0]": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "a statement missing": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "an assignment to par[0]": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "+= for =": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a loop": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
-  "a constant off by one in its last digit": {
-   "file": "Quartic",
-   "result": "read as another program"
-  },
   "the sign of a constant": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "- to +": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "a negation": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "* to /": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "an exponent": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "read as another program"
   },
   "a negative exponent": {
-   "file": "Harmonic",
-   "result": "refused by the reader"
-  },
-  "a literal 0.5": {
-   "file": "Quartic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a literal 1e-3": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a literal with the suffix f": {
-   "file": "Harmonic",
-   "result": "refused by the reader"
-  },
-  "a literal not in lowest terms": {
-   "file": "Quartic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a leading zero": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "-0.0": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a denominator 0": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a numerator 2^53": {
-   "file": "Harmonic",
-   "result": "refused by the reader"
-  },
-  "an integer division (1 / 2)": {
-   "file": "Quartic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "float for double in the declaration": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "float for double everywhere": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a cast": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a call to sin": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a call to sqrt": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "?:": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a #pragma before step": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a #pragma in step": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a #define": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "r = x * r in kp_ipow": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "r = r + x in kp_ipow": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a second function": {
-   "file": "Harmonic",
-   "result": "refused by the reader"
-  },
-  "a temporary read before it is assigned": {
-   "file": "Quartic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a temporary read in its own first assignment": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "an undeclared temporary": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a temporary declared twice": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a declared temporary never assigned": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a second declaration": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "z[2] with n = 2": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a write to z[2]": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "par[2] with m = 2": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a statement after the last brace": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "one more newline at the end": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "no newline at the end": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a second comment holding a statement": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a statement commented out": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "the header closed early": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "??/ at the end of a comment line": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a backslash at the end of a comment line": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a non-ASCII character in the comment": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a tab for the spaces of a line": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
   },
   "a carriage return at the end of a line": {
-   "file": "Harmonic",
+   "case": "Harmonic",
    "result": "refused by the reader"
+  },
+  "the first temporary on the last parameter": {
+   "case": "Harmonic",
+   "result": "refused by the reader"
+  },
+  "(a + (b * c)) regrouped to ((a + b) * c)": {
+   "case": "Quartic",
+   "result": "read as another program"
+  },
+  "parentheses of a sum dropped": {
+   "case": "Quartic",
+   "result": "refused by the reader"
+  },
+  "final writes to z[0] and z[1] swapped": {
+   "case": "Quartic",
+   "result": "read as another program"
+  },
+  "one iteration fewer": {
+   "case": "Quartic",
+   "result": "read as another program"
+  },
+  "one iteration more": {
+   "case": "Quartic",
+   "result": "read as another program"
+  },
+  "a constant off by one in its last digit": {
+   "case": "Quartic",
+   "result": "read as another program"
+  },
+  "a literal 0.5": {
+   "case": "Quartic",
+   "result": "refused by the reader"
+  },
+  "a literal not in lowest terms": {
+   "case": "Quartic",
+   "result": "refused by the reader"
+  },
+  "an integer division (1 / 2)": {
+   "case": "Quartic",
+   "result": "refused by the reader"
+  },
+  "a temporary read before it is assigned": {
+   "case": "Quartic",
+   "result": "refused by the reader"
+  },
+  "the first temporary on z[0]": {
+   "case": "Quartic",
+   "result": "refused by the reader"
+  },
+  "one more than the program's": {
+   "case": "Quartic",
+   "result": "read as another program"
+  },
+  "sextic: a constant off by one in its last digit": {
+   "case": "Sextic",
+   "result": "read as another program"
+  },
+  "sextic: final writes to z[0] and z[1] swapped": {
+   "case": "Sextic",
+   "result": "read as another program"
+  },
+  "sextic: one iteration fewer": {
+   "case": "Sextic",
+   "result": "read as another program"
+  },
+  "sextic: the first temporary on z[0]": {
+   "case": "Sextic",
+   "result": "refused by the reader"
+  },
+  "sextic: the first temporary on z[1]": {
+   "case": "Sextic",
+   "result": "refused by the reader"
+  },
+  "sextic: the first temporary on par[0]": {
+   "case": "Sextic",
+   "result": "refused by the reader"
+  },
+  "sextic: allowed, but the first free number and not the program's": {
+   "case": "Sextic",
+   "result": "read as another program"
+  },
+  "sextic: one more than the program's": {
+   "case": "Sextic",
+   "result": "read as another program"
   }
  },
  "c_test": {
-  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
-  "flags": [
-   "-O2",
-   "-std=c99",
-   "-ffp-contract=off"
-  ],
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 -O2 -std=c99 -ffp-contract=off",
   "results": {
    "Harmonic": "4 starts x 1000 steps, every bit equal to the Python doubles",
-   "Quartic": "4 starts x 1000 steps, every bit equal to the Python doubles"
+   "Quartic": "4 starts x 1000 steps, every bit equal to the Python doubles",
+   "Sextic": "4 starts x 1000 steps, every bit equal to the Python doubles"
   }
  }
 }

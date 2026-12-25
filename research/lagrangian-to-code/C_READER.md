@@ -132,18 +132,19 @@ stated there. It does not tell `0.0` from `-0.0` either.
 
 ## Cost
 
+One run of `check_c_reader.py`. Each of the three `Chain.lean` is a whole file of the pipeline, links 1 to 7a, with the
+reader and the lemma files in it.
+
 | Lean file | time | peak memory |
 |---|---|---|
-| `QuarticStep.lean`, exists already | 61 s | 3.7 GB |
-| `QuarticRounding.lean`, exists already | 316 s | 4.0 GB |
-| the reader | 9 s | 2.8 GB |
-| helpers of the proofs | 8 s | 2.8 GB |
-| harmonic: `reads_back`, link 6, `text_to_bound` | 13 s | 2.9 GB |
-| 55 changed texts, harmonic | 60 s | 4.4 GB |
-| quartic: `reads_back`, link 6, `text_to_bound` | 34 s | 3.9 GB |
-| 10 changed texts, quartic | 58 s | 4.3 GB |
+| harmonic, links 1 to 7a | 14 s | 3.0 GB |
+| harmonic, 55 changed texts and 1 changed `base` | 22 s | 2.9 GB |
+| quartic, links 1 to 7a | 140 s | 3.7 GB |
+| quartic, 10 changed texts and 2 changed `base` | 26 s | 3.3 GB |
+| sextic, links 1 to 7a | 50 s | 3.6 GB |
+| sextic, 3 changed texts and 5 changed `base` | 114 s | 3.4 GB |
 
-In all 9 minutes, one Lean process at a time, on a shared machine with 4 processors.
+In all 6 minutes, one Lean process at a time, on a shared machine with 4 processors.
 
 How the reader grows with the number of iterations, for the sextic: a Lean file with the text, without and with
 `reads_back`, one run each on the shared machine.
