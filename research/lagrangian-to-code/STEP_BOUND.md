@@ -1,0 +1,72 @@
+# A calculated rounding bound for one step of the energy-keeping method
+
+Research only; nothing here is in the pipeline. The bound for the quartic oscillator in ROUNDING.md is a hand proof. Here
+the same kind of bound, for one step, comes from a calculation that Lean checks. A second potential then needs generated
+data and no new hand proof.
+
+## What is proved
+
+One theorem (`step_sound`) for V = a1 q^2 + a2 q^4 + a3 q^6 with a_i >= 0. If two calculations on a certificate return
+`true`, then for every state with H <= 2E(1 + 2^-10) one binary64 step changes the exact energy H by at most c u E
+(u = 2^-53), and no operation overflows. The absence of overflow is a conclusion. Underflow is included (2^-1075 per
+operation). For the second potential, at E = 1:
+
+```lean
+theorem s_E1_step {env env' : ℕ → ℝ} {t : List Check} (hh : env 2 = 1 / 8)
+    (hH : sexticH (env 0) (env 1) ≤ 2 * (1) * (1 + 1 / 2 ^ 10))
+    (r : RExec (prog potS.D 18) env env' t) :
+    |sexticH (env' 0) (env' 1) - sexticH (env 0) (env 1)|
+      ≤ 1227 / 16 * u * (1) ∧ AllOk t
+```
+
+Programs, both with h = 1/8 and 18 iterations of the midpoint momentum:
+
+- **Q**: V = w^2 q^2/2 + lam q^4/4. This is the program `quarticProg 18` of QuarticStep.lean.
+- **S**: V = q^2/2 + q^4/4 + q^6/8. We wrote it for this test; it has no pinned kernel.
+
+H has the coefficients that the program really uses. A coefficient must be a double that its literal gives exactly. Others
+(1/6, 1/10) are refused, not rounded.
+
+## Numbers
+
+Targets are first-order estimates, fixed before the work. "Iterate" is the error of one rounded iterate in u sqrt(2E); "c"
+is the change of H in one step in u E; N is the largest number of steps with N c u E <= 2E 2^-10. Each pair is target,
+proved. The last column is a TEST, not a proof: the largest |change of H| / (u E), computed in exact fractions, over
+10,000 random starts with H <= 2E(1 + 2^-10).
+
+| case | window | L | | R/sqrt(2 Hmax) | | iterate | | c | | log2 N | | measured |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `q_E1` | w = lam = 1, E = 1 | 0.034 | 0.034 | 1.170 | 1.169 | 4.05 | 4.05 | 55.5 | 41.3 | 38.2 | 38.6 | 5.7 |
+| `q_E1024` | w = lam = 1, E = 2^-10 | 0.004 | 0.004 | 1.068 | 1.068 | 2.23 | 2.23 | 31.9 | 22.7 | 39.0 | 39.5 | 4.4 |
+| `qbox_E1` | w, lam in [1, 17/16], E = 1 | 0.037 | 0.037 | 1.184 | 1.183 | 4.26 | 4.26 | 58.8 | 44.0 | 38.1 | 38.5 | 5.7 |
+| `qbox_E1024` | w, lam in [1, 17/16], E = 2^-10 | 0.004 | 0.004 | 1.077 | 1.076 | 2.34 | 2.34 | 33.5 | 24.1 | 38.9 | 39.4 | 4.3 |
+| `s_E1` | E = 1 | 0.103 | 0.103 | 1.288 | 1.286 | 6.86 | 6.86 | 101.5 | 76.7 | 37.3 | 37.7 | 7.9 |
+| `s_E1024` | E = 2^-10 | 0.004 | 0.004 | 1.068 | 1.068 | 2.04 | 2.04 | 30.8 | 21.6 | 39.1 | 39.6 | 4.1 |
+
+Lean time in the recorded run: 12 s for Q (four windows), 6 s for S (two), 7 s for the wrong certificates, 53 s for the three
+general files; at most 3.7 GB. On a busy machine the same Q file took 154 s. The limits were 5 minutes and 6 GB.
+
+## What Lean checks, and what the script proposes
+
+- `StepBoundEval.lean`: the evaluator. It walks an expression with an interval and an error for each variable, on integers
+  in units of 2^-80, rounded outward. One common power of two avoids the gcds of `Rat` in the kernel. Its soundness is
+  proved against `REval` and `RExec`.
+- `StepBoundIterate.lean`, `StepBoundFamily.lean`: the ball, the contraction, the residual, and the energy identity, once
+  for the family.
+- `StepBoundQ.lean`, `StepBoundS.lean`: generated. Per program they hold the syntax tree of D with its value (`ring`), the
+  values of the coefficients and of H, the certificates, and the calculations (`decide +kernel`).
+- `StepBoundWrong.lean`: generated. Lean refuses a ball, an error, a contraction factor, a c and an N that are wrong by
+  one unit of their last place, one iteration instead of 18, the coefficient 1/6, and a D with one wrong sign.
+- `StepBoundGen.py` proposes all numbers and is not trusted. For V = q^2/32 + q^6 it refuses. The estimate gives L = 0.545,
+  so there is a contraction, but 18 iterations do not reach rounding level: the residual bound is 3.7e-5.
+
+Axioms: at most propext, Classical.choice, Quot.sound. Run again:
+`uv run python research/lagrangian-to-code/lean/check_step_bound.py` (record: check_step_bound.json).
+
+## What is not claimed
+
+- No theorem on N steps. The margin for N is proved as an inequality only; the induction is a later job.
+- No statement on the phase, on the distance from the exact solution, or on the time to reach a state.
+- No other potential, window, step size or number of iterations. The family theorem covers degree 6 and a_i >= 0, but each
+  case needs its own certificate, and one may not exist.
+- The program is the Lean text under round-to-nearest binary64. A compiler that fuses or reorders operations is outside it.
