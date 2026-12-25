@@ -1,0 +1,20 @@
+{
+  "name": "sextic oscillator, other coefficients",
+  "coordinates": ["q"],
+  "symbols": {
+    "q": {"dim": "L"},
+    "a1": {"dim": "T^-2"},
+    "a2": {"dim": "L^-2 T^-2"},
+    "a3": {"dim": "L^-4 T^-2"}
+  },
+  "lagrangian": "q_dot^2/2 - a1*q^2 - a2*q^4 - a3*q^6",
+  "domain": [],
+  "integrator": "energy-keeping",
+  "values": {
+    "a1": "3/8",
+    "a2": "5/32",
+    "a3": "3/64",
+    "h": "1/8",
+    "E": "3/2"
+  }
+}

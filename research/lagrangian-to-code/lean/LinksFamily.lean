@@ -18,8 +18,8 @@ open PhysVerify PhysVerify.Expr PhysVerify.MidpointRounding PhysVerify.Lagrangia
 /-- The variables of `L`: position 0 is q, 1 is v = dq/dt, 3, 4, 5 are a1, a2, a3. -/
 def lagEnv (q v a1 a2 a3 : ℝ) : ℕ → ℝ := fun j => [q, v, 0, a1, a2, a3].getD j 0
 
-/-- The variables of `Ld`: 0 is the old position q0, 1 the next position q1, 3 is h, and 4, 5, 6 are a1, a2, a3. -/
-def ldEnv (q0 q1 h a1 a2 a3 : ℝ) : ℕ → ℝ := fun j => [q0, q1, 0, h, a1, a2, a3].getD j 0
+/-- The variables of `Ld`: 0 is the old position q0, 1 the next position q1, 3, 4, 5 are a1, a2, a3, and 6 is h. -/
+def ldEnv (q0 q1 h a1 a2 a3 : ℝ) : ℕ → ℝ := fun j => [q0, q1, 0, a1, a2, a3, h].getD j 0
 
 /-- At the numbers a1, a2, a3 the Lagrangian is `v^2/2 - a1 q^2 - a2 q^4 - a3 q^6`. -/
 def IsLagrangian (L : Expr) (a1 a2 a3 : ℝ) : Prop :=

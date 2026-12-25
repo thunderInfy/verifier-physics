@@ -9,7 +9,8 @@ or REFUTED only when Lean accepted the theorem for it; a missing Lean gives UNKN
 
 Scope: L = q_dot^2/2 - w^2*q^2/2, one coordinate and one parameter (either sign of the potential is derived, only
 this one is stable for every step). The rule name `energy-keeping` hands over to `pipeline_quartic.py`, which takes the
-quartic oscillator. Everything else is refused.
+quartic oscillator, or, if the file has the key `values`, to `pipeline_family.py`, which takes
+V = a1 q^2 + a2 q^4 + a3 q^6 with the numbers of the file. Everything else is refused.
 
 Link 6 (rounding) holds on a stated range of h, w, energy and N, and only for the program that
 `lean/PhysVerify/MidpointRounding.lean` is about; for any other program no proof is attempted and it is UNKNOWN.
@@ -698,9 +699,13 @@ def write(d: Derived, items: list[Item], out: Path, definitions: str | None = No
 
 
 def system(file: Path):
-    """The module that handles this input: `pipeline_quartic` for the rule `energy-keeping`, else this one."""
+    """The module that handles this input. The rule `energy-keeping` goes to `pipeline_family` if the file has `values`,
+    else to `pipeline_quartic`; everything else is handled here."""
     spec = json.loads(file.read_text())
     if isinstance(spec, dict) and spec.get("integrator") == "energy-keeping":
+        if "values" in spec:
+            from . import pipeline_family
+            return pipeline_family
         from . import pipeline_quartic
         return pipeline_quartic
     return sys.modules[__name__]
