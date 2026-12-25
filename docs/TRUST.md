@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-116 files, 2,227 top-level functions and classes, 31,938 lines.
+117 files, 2,251 top-level functions and classes, 32,221 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1341 | 19,460 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1351 | 19,626 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,086 | 11 |
-| io | 135 | 1,717 | 147 |
+| io | 137 | 1,735 | 147 |
 | utils | 137 | 1,070 | 283 |
-| services | 510 | 0 | 6,985 |
-| cli | 62 | 221 (bench plumbing, run decisions and reporting) | 946 |
-| total | 2,227 | 23,554 | 8,384 |
+| services | 519 | 0 | 7,067 |
+| cli | 65 | 236 (bench plumbing, run decisions and reporting) | 948 |
+| total | 2,251 | 23,753 | 8,468 |
 
-So 74% of the package is trusted today, and kernel/ would hold 19,472 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 19,638 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -157,6 +157,9 @@ That bound is refused unless the supplied report has exactly one spec-level row 
 The command that goes from a Lagrangian to a C program (2026-12-25, `pipeline.py`) adds 386 trusted
 lines, the statements it asks Lean about, the rows it prints and the C test, and 138 untrusted ones, the derivation.
 The total is 23,554 of 31,938 (74%).
+
+The same command for the quartic oscillator (2026-12-25, `pipeline_quartic.py` and the parts of `pipeline.py` it shares) adds
+199 trusted lines and 84 untrusted ones. The total is 23,753 of 32,221 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
@@ -335,11 +338,16 @@ domain, io, utils, kernel, services, cli.
 | `parametric.py` | `sharp_statement`, `obligations`, `certify` | kernel | T | the Lean statement (for every c > c0, not monotone under the box of c; the spec's update and region through lean_cert's serializers) and the upgrade to "proven (Lean)" only if lean_backend.check_batch accepts every theorem; a wrong statement is "proven (Lean)" on another claim |
 | `parametric.py` | `sharp_proof` | services | U | planner: tactic text from the row's family; a wrong proof only makes Lean reject the theorem |
 | `parametric.py` | `main` | cli | U | prints schemes.render or the report as json |
-| `pipeline.py` | `is_pinned`, `Item`, `lean_items`, `preamble`, `Row`, `rows`, `_complete`, `exit_code`, `summary`, `run_chain`, `eps`, `energy`, `in_range`, `drifts`, `above_bound`, (module level) | kernel | T | the Lagrangian-to-code chain: writes the statement of each link (statements of derivation.py, conserved.py, variational.py and kernel.py, and the predicates of research/lagrangian-to-code/lean/Links.lean) and turns lean_backend.check_batch's answers into the rows; VERIFIED or REFUTED only for an accepted theorem, link 6 only for the program of lean/PhysVerify/MidpointRounding.lean, and only with all three of its theorems; `eps` and `in_range` repeat in Python the bound and the range of `Link6`, for the measured run and the note on the starts of link 7, and no VERIFIED reads them; a wrong statement or a wrong row text is VERIFIED on another claim. The module level also holds the proof texts, which Lean judges |
-| `pipeline.py` | `Refused`, `load`, `_base`, `lean_source`, `c_compile`, `c_states`, `doubles`, `c_test` | io | T | reads the input and refuses all but the oscillator's Lagrangian; prints the Lean file; compiles the C file and compares it with run_float bit for bit (TESTED, never VERIFIED) |
-| `pipeline.py` | `_mono`, `_pdiff`, `_coeff`, `_show`, `_show_linear`, `_over_denominator`, `Derived`, `_dim_text`, `derive`, `_rename`, `_point`, `link4_point`, `_starts`, `_lines`, `_reason` | services | U | derives the equation of motion, energy, discrete Lagrangian and program from L, and searches for refuting starts; every result is in a statement Lean decides; `_lines` and `_reason` only pick the text of a note |
-| `pipeline.py` | `table`, `worked_number`, `main` | cli | T | print the rows and one measured run beside the bound of link 6, and return the exit code |
+| `pipeline.py` | `is_pinned`, `Item`, `motion_items`, `lean_items`, `preamble`, `Row`, `judge`, `rows`, `_complete`, `exit_code`, `summary`, `run_chain`, `eps`, `energy`, `in_range`, `drifts`, `above_bound`, (module level) | kernel | T | the Lagrangian-to-code chain: writes the statement of each link (statements of derivation.py, conserved.py, variational.py and kernel.py, and the predicates of research/lagrangian-to-code/lean/Links.lean) and turns lean_backend.check_batch's answers into the rows; VERIFIED or REFUTED only for an accepted theorem, link 6 only for the program of lean/PhysVerify/MidpointRounding.lean, and only with all three of its theorems; `eps` and `in_range` repeat in Python the bound and the range of `Link6`, for the measured run and the note on the starts of link 7, and no VERIFIED reads them; a wrong statement or a wrong row text is VERIFIED on another claim. The module level also holds the proof texts, which Lean judges |
+| `pipeline.py` | `Refused`, `read`, `load`, `_base`, `lean_source`, `c_compile`, `c_states`, `doubles`, `c_test` | io | T | reads the input and refuses all but the oscillator's Lagrangian (the quartic one is read by pipeline_quartic.py:load); prints the Lean file; compiles the C file and compares it with run_float bit for bit (TESTED, never VERIFIED) |
+| `pipeline.py` | `_mono`, `_pdiff`, `_coeff`, `_show`, `_show_linear`, `_over_denominator`, `Derived`, `_dim_text`, `_motion`, `_midpoint`, `derive`, `_rename`, `_point`, `link4_point`, `_starts`, `_lines`, `_reason` | services | U | derives the equation of motion, energy, discrete Lagrangian and program from L, and searches for refuting starts; every result is in a statement Lean decides; `_lines` and `_reason` only pick the text of a note |
+| `pipeline.py` | `table`, `worked_number`, `system`, `main` | cli | T | pick the module for the input's rule, print the rows and one measured run beside the bound of link 6, and return the exit code |
 | `pipeline.py` | `write` | cli | U | writes the derived files; the verdicts use the same objects in memory |
+| `pipeline_quartic.py` | `is_pinned`, `lean_items`, `preamble`, `rows`, `summary`, `run_chain`, `energy`, `in_range`, (module level) | kernel | T | the same chain for the quartic oscillator and the rule `energy-keeping`: writes the statement of each link (with the predicates of research/lagrangian-to-code/lean/LinksQuartic.lean and QuarticStep.lean) and the text of the rows; the verdict comes from pipeline.py:judge; link 6 is always UNKNOWN; `energy` and `in_range` serve the measured run and the note on the starts of link 7, and no VERIFIED reads them; a wrong statement or a wrong row text is VERIFIED on another claim. The module level also holds the proof texts, which Lean judges |
+| `pipeline_quartic.py` | `load` | io | T | reads the input and refuses all but this Lagrangian and this rule |
+| `pipeline_quartic.py` | `Derived`, `_divide`, `_slope`, `_defect`, `program`, `derive`, `bad_points` | services | U | derives the slope D, the program and the defect of link 4 from L, and searches for refuting starts; every result is in a statement Lean decides |
+| `pipeline_quartic.py` | `worked_number` | cli | T | prints the one measured run |
+| `pipeline_quartic.py` | `write` | cli | U | writes the derived files; the verdicts use the same objects in memory |
 | `planner.py` | `plan`, (module level) | services | U | collects Candidates from tools; re-checked by judge.py:judge (statement from obligations.py:build, certificate through judge.py:_verify); a tool exception is swallowed (finds nothing) |
 | `reconstruction.py` | `parse_claim`, `parse_reconstruction` | io | T | read the claim (p, form, regime, eps) and the reconstruction; no read-back (reconstruction_lean.py:obligations calls the same two parsers) |
 | `reconstruction.py` | `padd`, `pscale`, `pmul`, `peval`, `sadd`, `smul`, `spow`, `sconst`, `sshift`, `first_nonzero`, `show` | utils | T | polynomial and truncated-series arithmetic in the jet; reconstruction.py:decide reads the verdict off first_nonzero of series built with them (show prints the assumption lines) |
@@ -1050,6 +1058,7 @@ proposals.
 | `judge.py` | `kernel/judge.py` |
 | `parametric.py` SPLIT | `kernel/parametric.py` (the check, the statement, certify), `services/parametric_planner.py` (`sharp_proof`), `cli/parametric.py` (`main`) |
 | `pipeline.py` SPLIT | `kernel/pipeline.py` (statements, rows, exit code), `io/lagrangian.py` (`load`, `c_test`), `services/lagrangian.py` (`derive`), `cli/pipeline.py` (`main`) |
+| `pipeline_quartic.py` SPLIT | `kernel/pipeline_quartic.py` (statements, rows), `io/lagrangian.py` (`load`), `services/lagrangian.py` (`derive`), `cli/pipeline.py` (`write`, `worked_number`) |
 | `planner.py` | `services/planner.py` |
 | `lean_backend.py` | `io/lean_backend.py` (`ROOT` is computed from `__file__`) |
 | `lean_terms.py` | `kernel/lean_terms.py` |
