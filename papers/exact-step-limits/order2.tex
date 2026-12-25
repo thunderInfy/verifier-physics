@@ -7,14 +7,18 @@ the correction by the ratio $r$ of neighbouring jumps. As before, $\lambda=\Delt
 one step: every new cell stays between the smallest and largest of its three old cells, and the total variation does not
 rise.
 
-\paragraph{The limit.} For each of the four limiters in PyClaw's Python table that we transcribed, with its entropy fix off
-or on, each property holds for all periodic data with $\lambda\max|u|\le C$ exactly when
+\paragraph{The limit.} Let $0\le\varphi\le2$, with $\varphi(r)=0$ for $r\le0$ and $\varphi(r)\le P\,r$ for $r>0$, where
+$0<P\le2$. Suppose also that $\varphi(r)/r$ comes arbitrarily close to $P$ at arbitrarily small $r>0$. Then for our step with
+this $\varphi$, with the entropy fix off or on, each property holds for all periodic data with $\lambda\max|u|\le C$ exactly
+when
 \begin{equation}\label{eq:order2}
-  C\;\le\;1-\frac P8 ,
+  C\;\le\;1-\frac P8 .
 \end{equation}
-where $P$ is the least number with $\varphi(r)\le P\,r$ for all $r>0$. Minmod has $P=1$ and limit $7/8$. Van Leer, MC and
-the table's second entry, which computes $\min(1,2r)$ for $r>0$, have $P=2$ and limit $3/4$. The same step with the textbook
-superbee formula also has limit $3/4$.
+This is about our formula for the step, not about any other code. The four limiters in PyClaw's Python table that we
+transcribed are instances. Minmod has $P=1$ and limit $7/8$. Van Leer, MC and the table's second entry, which computes
+$\min(1,2r)$ for $r>0$, have $P=2$ and limit $3/4$. So do the textbook superbee formula and Koren's limiter. For van Albada's
+limiter, $(r^2+r)/(1+r^2)$ for $r>0$, $\varphi(r)/r$ is largest away from $0$, and we know only by hand that
+$C\le1-(1+\sqrt2)/16\approx0.849$ is enough and that no $C>7/8$ is; the exact limit between the two is open.
 
 The reason is short. Let $\Delta$ be the jump at an interface, right value minus left, let $s$ be the mean of the two values,
 and let $c=\lambda|s|$. The correction to $\lambda$ times the flux there is
@@ -28,7 +32,7 @@ allows $\lambda\max|u|$ up to $1$, and the correction can use up $P/8$ of that. 
 with $B=1/\lambda-1$ and small $\varepsilon>0$, come as close to using up both amounts as we like, so the limit cannot be
 raised.
 
-Both directions are proved in Lean, in exact arithmetic. The bound holds for any number of cells, and six cells are enough
+Both directions of~\eqref{eq:order2} are proved in Lean, in exact arithmetic. The bound holds for any number of cells, and six cells are enough
 to break it above the limit. Three things are outside the proof. We transcribed the step from the Python source, and that the
 source means our Lean definition is tested (6312 cells in rational arithmetic, all equal), not proved. The proof says nothing
 about rounding. And we ran Lean on this proof ourselves and recorded the run. Our continuous integration only checks that the

@@ -78,6 +78,9 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Claim | How known | File |
 |---|---|---|
 | Range and total variation kept exactly when λ max\|u\| ≤ C with C ≤ 1 − P/8, four limiters, entropy fix off or on | Lean | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `pyclaw_range_iff`, `pyclaw_tv_iff` |
+| The same for our step with any φ of the class: 0 ≤ φ ≤ 2, φ = 0 for r ≤ 0, φ ≤ P r, 0 < P ≤ 2, φ(r)/r arbitrarily close to P near 0+ | Lean, for our formula and not for any other code | `research/milestone-order2/exact-limit-lean/ClassLimit.lean` `class_not_above`, `class_range_iff`, `class_tv_iff` |
+| Koren's limiter is in the class, with P = 2 | Lean | same file, `koren_inClass`, `koren_slopeNearZero` |
+| Van Albada's limiter: up to 1 − (1 + √2)/16 is enough, above 7/8 is not; the exact limit is open | by hand, from the two halves | `research/milestone-order2/EXACT_LIMIT.md` |
 | The correction term, the upwind side of r, and the size P c(1 − c)/2 against the upwind jump | Lean definitions; the size by hand in the paper | `lean/PhysVerify/BurgersOrder2.lean` `bCorr`, `bRatio`; `research/milestone-order2/EXACT_LIMIT.md` |
 | The same step with the textbook superbee formula: 3/4 | Lean, for a formula we wrote and not a transcription | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `superbee_range_iff`, `superbee_tv_iff`, `superbee_fix_range_iff`, `superbee_fix_tv_iff` |
 | Enough for any number of cells | Lean | `research/milestone-order2/exact-limit-lean/Enough.lean` `enough`, `enough_fix` |
