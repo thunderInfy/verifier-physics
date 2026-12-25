@@ -2,8 +2,8 @@
 
 **Update, 2026-12-25.** Three more papers by Murillo et al. are read (sections 9–11: one of 2007, two of 2009). None states our
 limit. The 2009 paper on solute transport (section 11) has a whole-cell reference step for positive depth, (49), which is earlier
-than (214) of 2016 and equal to it at a single draining supercritical face. One passage of the 2007 paper, (97)–(98), contradicts
-our limit under one of two readings (section 9).
+than (214) of 2016 and equal to it at a single draining supercritical face. The wording of one passage
+of the 2007 paper, (97)–(98), allows two readings; the literal one lists a second condition, and we claim no conflict (section 9).
 
 **Update, 2026-12-24.** A sixth source, Murillo and Navas-Montilla 2016 (section 7), does not state our limit but comes closest:
 its time-step restriction (214), minimised over wet data, gives our constant 0.885433. The minimisation is ours. A seventh,
@@ -35,7 +35,7 @@ sharp. The exact state limit, about 0.885433, is a limit we proved by hand on 18
 larger c has a failing case. The program did not find it: its number stays 0.8325. We claim no novelty for any of these.
 Update, 2026-12-25: the two Murillo papers of 2009 and the 2007 one are now read (sections 9–11). The prior-art question stays
 open: the rest of the 2012 paper (section 4) and the works listed at the ends of sections 9–11 are unread, above all the 2006
-inundation paper, and the 2007 passage (97)–(98) needs a decision.
+inundation paper. On the 2007 passage (97)–(98) we claim no conflict (section 9).
 
 ## 1. Einfeldt, Munz, Roe, Sjögreen 1991, "On Godunov-type methods near low densities", J. Comput. Phys. 92, 273–295
 
@@ -144,25 +144,30 @@ Read: pp. 1561–1566. The rest was only searched by keyword.
 > necessary for positive cell averages [Gallice 2003, pp. 695, 700]. We bound the new cell average directly, for
 > one step on wet shallow water data.
 >
-> Two papers come closest. Murillo and García-Navarro [2010, (76), (77), (83)] and Murillo and Navas-Montilla [2016, (214),
-> (224)] restrict the time step by the data at one face when the Roe middle depth is negative, the 2010 paper at subcritical
-> and the 2016 paper at supercritical faces. (The equation numbers of the 2016 paper are those of the author copy; we have not
-> seen the journal version.) Minimised over wet data, which is our calculation, (214) gives the same constant. Neither states
-> one CFL number for all wet data. For a negative middle depth at a subcritical face the 2016 paper asks for a smaller step but
-> gives no formula. A cell has two faces, and we saw no argument that the two face conditions together are enough. What we add
-> is one CFL number for all wet data, with a proof. We found no earlier statement of the constant as a CFL number in the
-> sources we read. Three papers likely to contain a time-step condition for this scheme (Murillo et al., one of 2007 and two of
-> 2009) we have not read.
+> Three papers come closest. Murillo, García-Navarro and Burguete [2009, J. Comput. Phys., (49)] define a reference step for a
+> whole cell: its depth divided by the sum of the contributions that drain it. (We drop an extra Δt in the printed
+> denominator, which we take to be a misprint.) Their scheme keeps a larger step and redistributes the fluxes instead of using
+> (49) as a limit. Used as a limit for plain Roe, (49) keeps the depth of the cell nonnegative for one step (one line, ours),
+> and minimised over wet data (also ours) it gives c_*. Murillo and García-Navarro [2010, (76), (77), (83)] and Murillo and
+> Navas-Montilla [2016, (214), (224)] restrict the time step by the data at one face when the Roe middle depth is negative,
+> the first at subcritical and the second at supercritical faces. (The 2016 equation numbers are those of the author copy; we
+> have not seen the journal version.) Minimised over wet data, again by us, (214) gives c_* too. For a negative middle depth
+> at a subcritical face the 2016 paper asks for a smaller step but gives no formula. None of the three states one CFL number
+> for all wet data. We add such a number, a proof, and that it is sharp.
+>
+> The Courant condition in Roe speeds, (101) in a 2007 paper of the group, does not by itself keep the depth positive on wet
+> data: for depths 1, 1, 1, velocities −1, 5/2, −1 and g = 1 it allows Δt/Δx = 4/7, and the middle depth becomes −1/2. The
+> step limits in their other 2009 paper are about friction. We found no earlier statement of c_* as a CFL number in the
+> sources we read. We have not read a 2006 paper of the group, a likely origin of (49).
 
 Note, 2026-12-23: the wording now quotes Bouchut. It used to say "in that framework", a qualifier the book does not give.
 Note, 2026-12-24: the sentences on the 2016 paper are added. (214) and (224) were checked on the pages of the author copy
 (section 7). The numbers are the author copy's; we have not seen the journal version. Whether the two face conditions together
 are enough is open: do not write that they are not.
-Later note, 2026-12-24: the second paragraph now follows "Two papers come closest" in `papers/exact-step-limits/roe.tex`. It adds
-the 2010 paper (section 8) and the three unread papers.
-Note, 2026-12-25: the three papers are read (sections 9–11). The wording above is kept because it still matches `roe.tex`, but its
-last sentence is out of date. So is "we saw no argument that the two face conditions together are enough" if read as a remark on
-all sources: (49) in section 11 sums over all draining faces of the cell, and that sum is enough for one step.
+Later note, 2026-12-24: the second paragraph now follows `papers/exact-step-limits/roe.tex`. It adds the 2010 paper (section 8).
+Note, 2026-12-25: the last two paragraphs follow `roe.tex` again, now that the three papers of sections 9–11 are read. The sentence
+"we saw no argument that the two face conditions together are enough" is gone: (49) in section 11 sums over all draining faces of
+the cell, and that sum is enough for one step.
 
 Do not write: "first" or "new"; that we refute the 1991 paper; that Roe's scheme is positivity preserving at CFL 0.8325
 (one step and wet pairs only); that 0.8325 is sharp, or that the program found the exact limit.
@@ -335,13 +340,13 @@ December 2008); [12] is again given as "56 (2008) 661–686". *Update 2026-12-25
 **What was read.** The published PDF, its whole text. Every formula and quote below was also checked on the page image. This is [11] of
 section 8. First-order Roe on triangles with bed slope and friction, then second order.
 
-**Result.** It states none of our four limits, and no CFL number for positive depth as such. One passage (p. 562) can be read as a
-claim that contradicts statement 1. We cannot tell from the text whether that reading is meant.
+**Result.** It states none of our four limits, and no CFL number for positive depth as such. The wording of one passage (p. 562)
+allows two readings. The literal one lists a second condition, and we claim no conflict with our results.
 
 | Our statement | In the paper |
 |---|---|
-| 1. one step from wet data, exact limit 0.885433 | not stated; **contradicted if (98) is read as a consequence of (97)**, see below |
-| 2. no CFL limit protects every whole run | not stated; the same reading would contradict it |
+| 1. one step from wet data, exact limit 0.885433 | not stated; on (97)–(98) see below |
+| 2. no CFL limit protects every whole run | not stated |
 | 3. two Harten-Hyman fixes, whole-run limits 2/3 and about 0.88856 | not stated; no entropy fix found |
 | 4. HLL with Einfeldt speeds, positive up to 1 | not treated |
 
@@ -355,6 +360,9 @@ the stability condition without source terms (CFL condition)".
 - For B: depth can leave the range (98) at an arbitrarily small step. Depths 1, 1, 1 with velocities −1/10, 1/10, 1/10 give
   1 − Δt/(10Δx) for small steps. For A: the paper then treats extra step limits only for source terms, and says (p. 587) that its restrictions "are
   reduced to the CFL condition in the homogeneous case". No proof is given for systems; the scalar argument is carried over.
+- *Decision, 2026-12-25:* taken literally, "and the following condition … applies" lists (98) as a second condition (reading B). We
+  do not say or hint that the paper is wrong. We state only a fact about the condition itself: the Courant condition in Roe speeds
+  does not by itself keep the depth positive on wet data.
 
 **The time-step rules** (θ = 1 − source/flux ratio; θ = 1 without source terms). Calculations: `roe_murillo2009_check.py`.
 - *Scalar equation, not depth:* −1 ≤ ν ≤ 0 (17) with monotonicity (18), p. 547; CFL ≤ 1 with (23), p. 548; for θ < 0 the step is multiplied by

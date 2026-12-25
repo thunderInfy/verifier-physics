@@ -32,12 +32,13 @@ one of 2007, are unread.
 [ROE_PRIOR_ART](../next-paper/derived-cfl/ROE_PRIOR_ART.md)). None states one of our
 limits. One of 2009 (J. Comput. Phys. 228) has a whole-cell reference step for
 positive depth, (49), that depends on the data; minimised over wet data (our
-calculation) it gives 0.885433. In the 2007 paper, p. 562, (97)–(98) can be read as
-saying that depth stays between neighbouring values up to Courant number 1 in Roe
-speeds. Under that reading it contradicts our sharp limits, wave CFL 0.4261 and
-state CFL 0.8854, and our exact example shows the claim fails on wet data. The text
-also allows a reading without conflict. The verdict stays provisional: a 2006
-paper by the same group (Int. J. Numer. Meth. Fluids 52, 1059–1092) is unread.
+calculation) it gives 0.885433. The wording of (97)–(98) in the 2007 paper, p. 562,
+allows two readings. The literal one lists (98), new values between neighbouring
+ones, as a second condition next to the Courant condition in Roe speeds, and we
+claim no conflict. That Courant condition does not by itself keep the depth
+positive on wet data (our exact example, section 9 there). The verdict stays
+provisional: a 2006 paper by the same group (Int. J. Numer. Meth. Fluids 52,
+1059–1092) is unread.
 
 Part of what we have is already known, or follows in a few lines:
 

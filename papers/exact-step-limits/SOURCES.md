@@ -105,11 +105,18 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Both numbers proved afterwards | Lean | `research/next-paper/roe-lean/Lower.lean` `lower`, `result` |
 | Einfeldt et al., Bouchut p. 24, Gallice pp. 695 and 700 | source | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` |
 | Pelanti et al., eq. (48) and Lemma 4.2 | source | `research/milestone-sw/ROE_PRIOR_WORK.md` |
+| Murillo, García-Navarro and Burguete 2009 (J. Comput. Phys.), (49): reference step for a whole cell; the scheme redistributes fluxes instead of using it as a limit | source, published version; the printed extra Δt dropped by us | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` section 11 |
+| Used as a limit for plain Roe, (49) keeps the depth of the cell from turning negative in one step | by hand, one line | same section |
+| Minimised over wet data, (49) gives the constant c_* | by hand, from the one-step theorem; exact check of a face close to the least value | same section; `research/next-paper/derived-cfl/roe_murillo2009_check.py`, `tests/test_roe_murillo2009.py` |
 | Murillo and Navas-Montilla 2016, (214) and (224): step restriction at one supercritical face; no formula at a subcritical one | source, author copy; the journal version is unseen | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` section 7 |
 | Minimised over wet data, (214) gives the same constant | by hand | same section |
 | Murillo and García-Navarro 2010, (76), (77) and (83): step restriction at one subcritical face | source, published version | same file, section 8 |
-| Neither paper states one CFL number for all wet data | source | same file, sections 7 and 8 |
-| No earlier statement of the constant as a CFL number found; three papers not read (one of 2007, two of 2009) | source, with the limits stated there | same file, sections 6 to 8 |
+| None of the three papers states one CFL number for all wet data | source | same file, sections 7, 8 and 11 |
+| The 2007 paper gives the Courant condition in Roe speeds, (101) | source, published version | same file, section 9 |
+| It allows Δt/Δx = 4/7 for depths 1, 1, 1 and velocities −1, 5/2, −1 with g = 1, both pairs wet, and the middle depth becomes −1/2 | exact check | `research/next-paper/derived-cfl/roe_murillo2009_check.py`; `tests/test_roe_murillo2009.py` `test_courant_condition_101_allows_a_negative_depth` |
+| The step limits of the other 2009 paper are about friction | source, published version | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` section 10 |
+| No earlier statement of the constant as a CFL number found; the three papers listed here before as not read (one of 2007, two of 2009) are read | source, with the limits stated there | same file, sections 6 to 11 |
+| A 2006 paper of the same group, a likely origin of (49), is not read | description; its data checked on Crossref | same file, end of section 9 |
 | A few lines from (48) give the limit 1/5 | by hand | `research/milestone-sw/ROE_PRIOR_WORK.md` |
 | Run, statements 1 and 2 (two cells) | Lean | `research/next-paper/roe-run-lean/Run.lean` `run_ends`, `no_cfl_limit_for_a_run` |
 | Run, statement 3 (longer rows) | Lean | `research/next-paper/roe-run-lean/LongRun.lean` `long_run_ends`, `no_cfl_limit_on_a_row` |

@@ -29,15 +29,22 @@ eq.~(48), and a positivity lemma (Lemma~4.2) for the case that all middle depths
 to $1/2$, where the \emph{wave CFL number} is $\lambda$ times the largest Roe wave speed at the interfaces. A few routine lines
 from (48) already give some positive limit on wet data, $1/5$ (by hand).
 
-Two papers come closest. Murillo and Garc{\'i}a-Navarro~\cite[(76), (77), (83)]{murillo2010} and Murillo and
-Navas-Montilla~\cite[(214), (224)]{murillonavas2016} restrict the time step by the data at one face when the Roe middle depth is
-negative, the first at subcritical and the second at supercritical faces. (The equation numbers of the second are those of the
-author copy; we have not seen the journal version.) Minimised over wet data, which is our calculation, (214) gives the same
-constant $c_*$. Neither states one CFL number for all wet data. For a negative middle depth at a subcritical face the 2016 paper
-asks for a smaller step but gives no formula. A cell has two faces, and we saw no argument that the two face conditions together
-are enough. What we add is one CFL number for all wet data, with a proof. We found no earlier statement of $c_*$ as a CFL number
-in the sources we read. Three papers likely to contain a time-step condition for this
-scheme~\cite{murillo2007,murillo2009timestep,murillo2009} we have not read.
+Three papers come closest. Murillo, Garc{\'i}a-Navarro and Burguete~\cite[(49)]{murillo2009} define, in 2009, a reference step
+for a whole cell: its depth divided by the sum of the contributions that drain it. (We drop an extra $\Delta t$ in the printed
+denominator, which we take to be a misprint.) Their scheme keeps a larger step and redistributes the fluxes instead of using
+(49) as a limit. Used as a limit for plain Roe, (49) keeps the depth of the cell nonnegative for one step (one line, ours),
+and minimised over wet data (also ours) it gives $c_*$. Murillo and Garc{\'i}a-Navarro~\cite[(76), (77), (83)]{murillo2010} in
+2010 and Murillo and Navas-Montilla~\cite[(214), (224)]{murillonavas2016} in 2016 restrict the time step by the data at one
+face when the Roe middle depth is negative, the first at subcritical and the second at supercritical faces. (The 2016 equation
+numbers are those of the author copy; we have not seen the journal version.) Minimised over wet data, again by us, (214) gives
+$c_*$ too. For a negative middle depth at a subcritical face the 2016 paper asks for a smaller step but gives no formula. None
+of the three states one CFL number for all wet data. We add such a number, a proof, and that it is sharp.
+
+The Courant condition in Roe speeds, (101) in a 2007 paper of the group~\cite{murillo2007}, does not by itself keep the depth
+positive on wet data: for depths $1,1,1$, velocities $-1,5/2,-1$ and $g=1$ it allows $\Delta t/\Delta x=4/7$, and the middle
+depth becomes $-1/2$. The step limits in their other 2009 paper~\cite{murillo2009timestep} are about friction. We found no
+earlier statement of $c_*$ as a CFL number in the sources we read. We have not read a 2006 paper of the
+group~\cite{murillo2006}, a likely origin of (49).
 
 \paragraph{A whole run.} The bound covers one step from wet data, and a step can return data that is no longer wet. After
 that it says nothing, and no CFL limit, however small, protects every run. Take $g=\Delta x=1$ and two cells with

@@ -62,6 +62,9 @@ equations. What we add is a Lean proof for shallow water. It holds for order 1, 
 arithmetic. In binary64 a depth can still round to zero: our example is one step on two periodic cells that PyClaw's
 kernel accepts. That our formulas match PyClaw's HLL solver is tested, not proved.
 
+*Note, 2026-12-25:* the sentences on the Murillo papers above are out of date. The three papers are read; the current text is
+in `papers/exact-step-limits/roe.tex`.
+
 ## Sources, one per claim (not for the paper text)
 
 | claim | status | source |
