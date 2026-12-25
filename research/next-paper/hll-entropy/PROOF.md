@@ -157,3 +157,5 @@ than needed in much of the data, and not enough for gamma >= 11.
 overstatement. It found no failing step and no counterexample. It asked for the signed differences in (1), the ordering
 condition when enlarging speeds, the definitions in the given half and the range of d for OWN; these are now in the text
 (the added text was not sent back for a second check).
+
+**Second reading.** A second reader on our side went through the hand proofs line by line and found no gap; they are not machine-checked.

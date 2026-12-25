@@ -16,7 +16,10 @@ over both sides), EINFELDT (own side combined with the Roe speed), PVRS (Toro's 
 - Closest assertion: Bouchut 2005, Sec. 3.7, gives the DAVIS speeds, eq. (3.25), as the best choice, without proof.
 - Closest theorem: Bouchut, Klingenberg and Waagan, Prop. 3.2 with the explicit speeds (3.13): positivity and entropy
   inequalities for all data, for an HLLC-type solver, so for HLL with the same speeds. DAVIS speeds can be smaller.
-- Three older sources (Einfeldt 1988 among them) were seen only through secondary notes, and Bouchut's 2004 book not at all.
+- Bouchut (2004), the book behind that assertion, read in part: p. 33 gets the DAVIS choice (2.113) from the subcharacteristic
+  condition (2.112) and gives no theorem for it. We found no proof in the parts we read; one may exist elsewhere, for
+  example in the works cited there. Prop. 2.21, p. 44, is the known positive result for HLLC, with its own speeds, not DAVIS.
+- Four older sources (Einfeldt 1988 among them) were seen only through secondary notes.
 
 ## B. Search and exact examples (`search_hll`, `search_large_gamma`, `exact_examples`: script and/or log)
 States are (rho, u, p). All values are rational except those marked, whose roots are enclosed.
@@ -45,6 +48,7 @@ near a threshold: it missed the weak EINFELDT violations at gamma 5.1 and 5.5 th
 - The half given to us was re-derived with no gap. No sharp condition as a separate bound on each speed exists, because
   the exact condition couples the two sides.
 - Codex (gpt-6.3-astra, medium effort) refereed the proofs: no failing step, some gaps in the write-up, since filled.
+- A second reader on our side went through the hand proofs line by line and found no gap. They are not machine-checked.
 
 ## D. Does it matter in a run? (`run_fv.py`)
 First-order finite volume, forward Euler, one jump, 200 cells, gamma 1.4, CFL 1, 0.9, 0.5 from the largest speed used.
@@ -69,8 +73,15 @@ Frame check (`run_fv_frames.py`), **added after seeing the result, not part of t
 in [-2.5, 2.5] to A, C, D, E leaves the four other estimates at q >= 1 - 1e-10. OWN gets worse: q = 0.988 (HLL) and 0.986
 (HLLC) on A at CFL 1, 0.923 on D.
 
-Limits: five data sets, one jump, one gamma, one grid. The middle state does violate the bound; the runs say only that
-the cell averages did not show it here.
+Wider one-step search (`one_step_search.py`), **added after seeing the result, not part of the rule**. NUMERICAL, HLL ONLY: one step
+from one jump, gamma 1.05 to 3, CFL 1, 0.9, 0.5, 24 million PVRS draws less 6,826,093 with `sR <= sL`. U* falls to 0.0011 of the
+bound at gamma 5/3, lower at gamma 3. No updated cell falls below it: the smallest s/bound - 1 is 0 (cells the step leaves
+alone), and +6.0e-7 over the cells it changes. Likely reason, NOT PROVED: the deepest cases have `sR - sL` near 0 (below 3e-5 of
+the largest speed), and the CFL number also counts each cell's own |u| + a, so U* gets a small weight in the cell. Milder
+cases reach 0.78 of that speed, so this does not explain them all.
+
+Limits of the runs in the table: five data sets, one jump, one gamma, one grid. The middle state does violate the bound;
+the runs say only that the cell averages did not show it here.
 
 ## Where the brief was inaccurate
 - "All gamma > 1" is false for DAVIS and for EINFELDT (part C).
@@ -80,3 +91,6 @@ the cell averages did not show it here.
 
 ## Running
 `uv run --with mpmath python <script>` from this folder; `run_fv_frames.py 0` and `1` are the two halves of that log.
+
+Reference: F. Bouchut, *Nonlinear Stability of Finite Volume Methods for Hyperbolic Conservation Laws and Well-Balanced
+Schemes for Sources*, Birkhäuser, 2004.
