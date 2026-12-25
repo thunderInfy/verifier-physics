@@ -2,19 +2,19 @@
 
     uv run python research/lagrangian-to-code/lean/check_c_reader.py [--write]
 
-For the harmonic oscillator and the quartic one:
+For the harmonic oscillator, the quartic one and a sextic one:
 
-1. Writes step.c with `kernel_c.emit`, reads its bytes back from the disk and puts them in a Lean file as `source`.
-2. Lean checks `reads_back` (the text reads back as the program) and `text_to_bound` (the statement of link 6, taken
-   from the pipeline, for the program that the text reads back as), and prints their axioms. Warnings are errors.
-3. Lean checks one theorem for each changed text in MUTANTS: the reader refuses it, or reads another program. These are
-   proofs that succeed, so a timeout or a syntax error cannot be mistaken for a rejection.
-4. Takes `source` out of the Lean file that was checked, with a decoder of our own and once more from Lean, and compares
-   it with the bytes of step.c. Only then compiles that step.c and compares it bit for bit with Python's doubles.
+1. Writes step.c and Chain.lean with the `write` of the pipeline. Everything about the unchanged text is the pipeline's:
+   the theorems `reads_back` and `text_to_bound`, the literal, the decoder and the comparison of bytes.
+2. Lean compiles that Chain.lean. The axioms are the ones it prints. Warnings are errors.
+3. Lean checks one theorem for each changed text in MUTANTS, and for each other number of the first temporary in BASES:
+   the reader refuses it, or reads another program. These are proofs that succeed, so a timeout or a syntax error cannot
+   be mistaken for a rejection.
+4. Takes `source` out of the Chain.lean that was checked, with the decoder and once more from Lean, and compares it with
+   the bytes of step.c. Only then compiles that text and compares it bit for bit with Python's doubles.
 
 Exit 0 only if all of that holds. `--write` records the run in check_c_reader.json, which tests/test_c_reader.py
-compares with the files, without Lean. One Lean process at a time; most of the time is the proof of link 6 itself
-(QuarticStep.lean and QuarticRounding.lean).
+compares with the files, without Lean. One Lean process at a time.
 """
 import argparse
 import hashlib
@@ -27,7 +27,8 @@ import sys
 import tempfile
 from pathlib import Path
 
-from physverify import kernel_c, lean_backend, pipeline, pipeline_quartic
+from physverify import pipeline, pipeline_family, pipeline_quartic
+from physverify.pipeline import literal
 
 HERE = Path(__file__).resolve().parent
 RECORD = HERE / "check_c_reader.json"
@@ -44,56 +45,12 @@ cq = _load("check_quartic_run", HERE / "check_quartic.py")
 ROOT, LEAN, sha256, refuse = cq.ROOT, cq.LEAN, cq.sha256, cq.refuse
 
 SPACE = "PhysVerify.LagrangianToCode.CReader"
-IMPORTED = ("PhysVerify.Kernel", *pipeline.MODULES.split("\nimport "))
-# case: (pipeline, spec, the program of link 6, theorems of the pipeline to take along, Lean file with `Link6`)
-CASES = {
-    "Harmonic": (pipeline, "oscillator.json", "midpointProg", ("link6_energy", "link6"), "Links"),
-    "Quartic": (pipeline_quartic, "quartic.json", "quarticProg 18", (pipeline_quartic.ENERGY, "link6"), "LinksQuartic"),
-}
-FILES = ("CReader", "CReaderProof", "QuarticStep", "QuarticRounding", "Links", "LinksQuartic")
-HEADERS = {
-    "CReader": "import PhysVerify.Kernel\nimport Mathlib.Data.Rat.Defs\n",
-    "CReaderProof": "import Lean\nimport CReader\n",
-    **cq.HEADERS,
-}
-DEPTH = "set_option maxRecDepth 1000000\n"          # for the long lists of characters
-SOURCE = "def source : String := "
+IMPORTED = tuple(pipeline.MODULES.split("\nimport "))
+CASES = {"Harmonic": (pipeline, "oscillator.json"), "Quartic": (pipeline_quartic, "quartic.json"),
+         "Sextic": (pipeline_family, "sextic.json")}
+THEOREMS = ("reads_back", "text_to_bound")
 
 REFUSED, ANOTHER = "refused by the reader", "read as another program"
-
-
-# ---------------------------------------------------------------- the text in the Lean file
-
-def literal(text: str) -> str:
-    """A Lean string literal: newlines and printable ASCII as they are, the rest as escapes."""
-    def one(c: str) -> str:
-        if c in '\\"':
-            return "\\" + c
-        return c if c == "\n" or " " <= c <= "~" else f"\\u{ord(c):04x}"
-    return '"' + "".join(map(one, text)) + '"'
-
-
-def decode(lean: str) -> str:
-    """The text of the one `source` in a Lean file. Written apart from `literal`; ValueError for what it does not know."""
-    if lean.count(SOURCE + '"') != 1:
-        raise ValueError("not exactly one source in the Lean file")
-    s, out = lean.split(SOURCE + '"')[1], []
-    k = 0
-    while s[k] != '"':
-        if s[k] != "\\":
-            out.append(s[k])
-            k += 1
-        elif s[k + 1] in '\\"':
-            out.append(s[k + 1])
-            k += 2
-        elif s[k + 1] == "u" and re.fullmatch("[0-9a-f]{4}", s[k + 2:k + 6]):
-            out.append(chr(int(s[k + 2:k + 6], 16)))
-            k += 6
-        else:
-            raise ValueError(f"escape {s[k:k + 2]!r}")
-    if s[k + 1] != "\n":
-        raise ValueError("more than a literal after source")
-    return "".join(out)
 
 
 # ---------------------------------------------------------------- the changed texts
@@ -206,107 +163,108 @@ MUTANTS = {
     "a non-ASCII character in the comment": ("Harmonic", edit(HEAD, HEAD[:-1] + " \u00e9\n"), REFUSED),
     "a tab for the spaces of a line": ("Harmonic", edit("    z[0] = t_qn;", "\tz[0] = t_qn;"), REFUSED),
     "a carriage return at the end of a line": ("Harmonic", edit("z[0] = t_qn;\n", "z[0] = t_qn;\r\n"), REFUSED),
+    # the sextic
+    "sextic: a constant off by one in its last digit": (
+        "Sextic", lambda t: edit("(1.0 / 2.0)", "(1.0 / 3.0)", t.count("(1.0 / 2.0)"), last=True)(t), ANOTHER),
+    "sextic: final writes to z[0] and z[1] swapped": ("Sextic", lines(lambda r: [*r[:-3], r[-2], r[-3], r[-1]]), ANOTHER),
+    "sextic: one iteration fewer": ("Sextic", lines(lambda r: [*r[:-5], *r[-3:]]), ANOTHER),
+}
+
+# name: (case, how far the number of the first temporary is moved from the program's, what the reader must do).
+BASES = {
+    "the first temporary on the last parameter": (
+        "Harmonic", lambda n, m, base: n + m - 1, REFUSED),
+    "the first temporary on z[0]": ("Quartic", lambda n, m, base: 0, REFUSED),
+    "sextic: the first temporary on z[0]": ("Sextic", lambda n, m, base: 0, REFUSED),
+    "sextic: the first temporary on z[1]": ("Sextic", lambda n, m, base: 1, REFUSED),
+    "sextic: the first temporary on par[0]": ("Sextic", lambda n, m, base: n + m - 1, REFUSED),
+    "one more than the program's": ("Quartic", lambda n, m, base: base + 1, ANOTHER),
+    "sextic: allowed, but the first free number and not the program's": (
+        "Sextic", lambda n, m, base: n + m, ANOTHER),
+    "sextic: one more than the program's": ("Sextic", lambda n, m, base: base + 1, ANOTHER),
 }
 
 
 # ---------------------------------------------------------------- the Lean files
 
 def derive(case: str):
-    module, spec = CASES[case][:2]
+    module, spec = CASES[case]
     return module.derive(module.load(str(HERE.parent / spec)))
 
 
-def sizes(K) -> str:
-    return f"{K.n} {len(K.params())}"
+def write(case: str, d, folder: Path) -> tuple[Path, Path]:
+    """(Chain.lean, step.c), as the command writes them."""
+    module = CASES[case][0]
+    module.write(d, module.lean_items(d), folder)
+    return folder / "Chain.lean", folder / "step.c"
 
 
-def theorem_file(case: str, d, text: str) -> str:
-    """The module with theorems A (`reads_back`) and B (`text_to_bound`) for this text."""
-    module, _, prog, names, links = CASES[case]
-    items = {i.name: i for i in module.lean_items(d)}
-    link6 = items["link6"].statement
-    start = f"Link6 ({prog}) " if " " in prog else f"Link6 {prog} "
-    if not link6.startswith(start):
-        raise SystemExit(f"NOT CHECKED: link 6 of {case} is not about {prog}")
-    read = f"readStep {sizes(d.kernel())} source"
-    more = "import QuarticRounding\n" if case == "Quartic" else ""
-    return (f"import {pipeline.MODULES}\nimport CReaderProof\n{more}{DEPTH}open {pipeline.OPENS}\n\n"
-            f"{(HERE / f'{links}.lean').read_text()}\nnamespace {SPACE}.{case}\n\n"
-            + "".join(lean_backend._theorem(n, items[n].statement, items[n].proof) + "\n" for n in names)
-            + f"{SOURCE}{literal(text)}\n\n"
-            f"theorem reads_back : {read} = some ({prog}) :=\n"
-            "  of_lists (text% source) (text% prelude) (by decide +kernel)\n\n"
-            f"theorem text_to_bound :\n    (∃ P, {read} = some P) ∧\n"
-            f"      ∀ P, {read} = some P → Link6 P {link6.removeprefix(start)} :=\n"
-            f"  compose (C := fun P => Link6 P {link6.removeprefix(start)}) reads_back link6\n\n"
-            f"end {SPACE}.{case}\n")
+def item(case: str, d, name: str) -> str:
+    """The statement of an item of the pipeline."""
+    return next(i.statement for i in CASES[case][0].lean_items(d) if i.name == name)
 
 
-def statement(lean: str, name: str) -> str:
-    """The statement of a theorem in a generated file, on one line."""
-    return " ".join(re.search(rf"^theorem {name} :(.*?) :=\n", lean, re.M | re.S)[1].split())
+def changed(case: str) -> dict[str, tuple[str, object, str]]:
+    """theorem: (what is changed, the change of the text or of the number, what the reader must do)."""
+    texts = {f"changed{k}": (name, *m[1:]) for k, (name, m) in enumerate(MUTANTS.items()) if m[0] == case}
+    return texts | {f"base{k}": (name, *m[1:]) for k, (name, m) in enumerate(BASES.items()) if m[0] == case}
 
 
-def mutant_file(case: str, K, text: str) -> str:
-    """The module with one theorem for each changed text of this case."""
-    prog, out = CASES[case][2], []
-    for k, (file, change, expected) in enumerate(MUTANTS.values()):
-        if file != case:
-            continue
-        changed = change(text)
-        if changed == text:
-            raise SystemExit("NOT CHECKED: a change that changes nothing")
-        read = f"readStep {sizes(K)} text{k}"
-        says, by = ((f"{read} = none", "of_lists") if expected == REFUSED else
-                    (f"∃ P, {read} = some P ∧ P ≠ {prog}", "another"))
-        out.append(f"def text{k} : String := {literal(changed)}\n\ntheorem changed{k} : {says} :=\n"
-                   f"  {by} (text% text{k}) (text% prelude) (by decide +kernel)\n\n")
-    of = "import QuarticStep\n" if case == "Quartic" else "import PhysVerify.MidpointProgram\n"
-    names = "open PhysVerify.LagrangianToCode.Quartic\n" if case == "Quartic" else ""
-    return (f"import CReaderProof\n{of}{DEPTH}{names}\nnamespace {SPACE}.{case}\n\n"
-            + "".join(out) + f"end {SPACE}.{case}\n")
+def mutant_file(case: str, d, text: str) -> str:
+    """A module on top of the case's Chain.lean, with one theorem for each change of this case."""
+    prog, sizes, out = pipeline.link6_parts(CASES[case][0].lean_items(d))[0], pipeline.reader_arguments(d.kernel()), []
+    for name, (what, change, expected) in changed(case).items():
+        if name.startswith("base"):
+            n, m, base = sizes
+            args, source, new = (n, m, change(n, m, base)), "source", None
+            same = args == sizes
+        else:
+            args, source, new = sizes, f"{name}_text", change(text)
+            same = new == text
+            out.append(f"def {source} : String := {literal(new)}\n\n")
+        if same:
+            raise SystemExit(f"NOT CHECKED: {what}: a change that changes nothing")
+        read = "readStep {} {} {} ".format(*args) + source
+        says, by = ((f"{read} = none", "read_text") if expected == REFUSED else
+                    (f"∃ P, {read} = some P ∧ P ≠ {prog}", "read_another"))
+        out.append(f"theorem {name} : {says} := by\n  {by} {source}\n#print axioms {name}\n\n")
+    return f"import {case}\nopen {pipeline.OPENS}\nopen {SPACE} (readStep prelude of_lists another)\n\n" + "".join(out)
 
 
-def modules(derived: dict, texts: dict) -> dict[str, str]:
-    """Every module that Lean compiles, in order."""
-    out = {m: head + (HERE / f"{m}.lean").read_text() for m, head in HEADERS.items()}
-    for case, d in derived.items():
-        out[case] = theorem_file(case, d, texts[case])
-        out[f"{case}Changed"] = mutant_file(case, d.kernel(), texts[case])
-    return out
-
-
-def theorems() -> dict[str, list[str]]:
-    """module: its theorems, with their full names."""
+def modules(derived: dict, folder: Path) -> dict[str, str]:
+    """Every module that Lean compiles, in order. Writes the files of the pipeline in a folder for each case."""
     out = {}
-    for case in CASES:
-        out[case] = [f"{SPACE}.{case}.{t}" for t in ("reads_back", "text_to_bound")]
-        out[f"{case}Changed"] = [f"{SPACE}.{case}.changed{k}" for k, m in enumerate(MUTANTS.values()) if m[0] == case]
+    for case, d in derived.items():
+        chain, step_c = write(case, d, folder / f"{case}.files")
+        out[case] = chain.read_bytes().decode()
+        out[f"{case}Changed"] = mutant_file(case, d, step_c.read_bytes().decode())
     return out
+
+
+def theorems(case: str, d) -> dict[str, list[str]]:
+    """module: its theorems."""
+    return {case: [i.name for i in CASES[case][0].lean_items(d)], f"{case}Changed": list(changed(case))}
 
 
 # ---------------------------------------------------------------- the bytes
 
-def same_bytes(lean_file: Path, step_c: Path) -> str:
-    """The text in the Lean file, if it is the bytes of step.c; otherwise the script ends with an error."""
+def compile_and_test(case: str, K, chain: Path, step_c: Path, checked: str) -> str:
+    """Compile the text that Lean read, if it is still step.c, and compare the runs with Python's doubles."""
     try:
-        text = decode(lean_file.read_bytes().decode())          # read_text would turn CR LF into LF
-    except (ValueError, IndexError) as ex:
-        raise SystemExit(f"NOT CHECKED: {lean_file.name}: {ex}") from None
-    if text.encode() != step_c.read_bytes():
-        raise SystemExit(f"NOT CHECKED: the text in {lean_file.name} is not the text of {step_c.name}")
-    return text
-
-
-def compile_and_test(case: str, K, lean_file: Path, step_c: Path) -> str:
-    """Compile the step.c that Lean read, and compare it with Python's doubles."""
-    text = same_bytes(lean_file, step_c)
-    with tempfile.TemporaryDirectory() as tmp:
-        verdict, message = pipeline.c_test(K, text, Path(tmp), CASES[case][0].C_STARTS)
-        if verdict != pipeline.TESTED:
-            raise SystemExit(f"NOT CHECKED: the C test of {case}: {verdict}: {message}")
-        same_bytes(lean_file, Path(tmp) / "step.c")             # the file that cc was given
+        text = pipeline.same_text(chain, step_c, checked)
+        module = CASES[case][0]
+        starts = module.starts(derive(case)) if module is pipeline_family else module.C_STARTS
+        with tempfile.TemporaryDirectory() as tmp:
+            verdict, message = pipeline.c_test(K, text, Path(tmp), starts)
+    except pipeline.NotTheText as why:
+        raise SystemExit(f"NOT CHECKED: {why}") from None
+    if verdict != pipeline.TESTED:
+        raise SystemExit(f"NOT CHECKED: the C test of {case}: {verdict}: {message}")
     return message
+
+
+def changes() -> dict:
+    return {what: {"case": c, "result": result} for c in CASES for what, _, result in changed(c).values()}
 
 
 def text_hashes(texts: dict) -> dict:
@@ -319,7 +277,9 @@ def module_hashes(files: dict) -> dict:
 
 def hashes() -> dict:
     paths = {*cq.closure(), *(LEAN / (m.replace(".", "/") + ".lean") for m in IMPORTED)}
-    return {str(p.relative_to(ROOT)): sha256(p) for p in (*sorted(paths), *(HERE / f"{f}.lean" for f in FILES))}
+    ours = (*pipeline.READER, HERE / "QuarticStep.lean", HERE / "QuarticRounding.lean", pipeline.LINKS_LEAN,
+            HERE / "LinksQuartic.lean", *(HERE / f"{m}.lean" for m in pipeline_family.FILES))
+    return {str(p.relative_to(ROOT)): sha256(p) for p in (*sorted(paths), *dict.fromkeys(ours))}
 
 
 # ---------------------------------------------------------------- the run
@@ -338,48 +298,36 @@ def main() -> int:
                 *map(str, sorted((LEAN / ".lake/packages").resolve().glob("*/.lake/build/lib/lean")))]
         env = os.environ | {"LEAN_PATH": os.pathsep.join(libs)}
 
-        derived, texts, step_c = {}, {}, {}
-        for case in CASES:
-            derived[case] = derive(case)
-            step_c[case] = folder / f"{case}-step.c"
-            step_c[case].write_bytes(kernel_c.emit(derived[case].kernel()).encode())
-            texts[case] = step_c[case].read_bytes().decode()
-        files, runs = modules(derived, texts), {}
+        derived = {case: derive(case) for case in CASES}
+        files, runs, axioms, tested = modules(derived, folder), {}, {}, {}
+        texts = {c: (folder / f"{c}.files/step.c").read_bytes().decode() for c in CASES}
         for name, text in [*((p, (ROOT / p).read_text()) for p in before), *files.items()]:
             if cq.FORBIDDEN.search(text):
                 return refuse(f"{name} has a forbidden word")
-        for module, text in files.items():
-            run = cq.lean(folder, module, text, env)
-            if run["exit"]:
-                return refuse(module, run["output"])
-            runs[module] = {k: run[k] for k in ("exit", "wall_s", "peak_kb")}
-
-        names = [t for ts in theorems().values() for t in ts]
-        ask = "".join(f"import {m}\n" for m in theorems())
-        ask += "".join(f"#check @{SPACE}.{c}.{t}\n" for c in CASES for t in ("reads_back", "text_to_bound"))
-        ask += "".join(f"#print axioms {t}\n" for t in names)
-        ask += "".join(f'#eval IO.FS.writeBinFile "{folder}/{c}.bytes" {SPACE}.{c}.source.toUTF8\n' for c in CASES)
-        shown = cq.lean(folder, "Shown", ask, env, False)
-        found = dict(re.findall(r"'([\w.]+)' depends on axioms: \[(.*?)\]", shown["output"], re.S))
-        axioms = {t: sorted(re.split(r",\s*", ax)) for t, ax in found.items()}
-        if shown["exit"] or list(axioms) != names or not all(set(ax) <= cq.AXIOMS for ax in axioms.values()):
-            return refuse("the theorems or their axioms are not the expected ones", shown["output"])
-        print(shown["output"].split(f"'{names[0]}' depends")[0])
-        for case in CASES:
-            print(f"{case}: axioms", {t: axioms[f'{SPACE}.{case}.{t}'] for t in ("reads_back", "text_to_bound")})
-        for name, (case, _, expected) in MUTANTS.items():
-            print(f"  {case}, {name}: {expected}")
-
-        tested = {}
-        for case in CASES:
-            if (folder / f"{case}.bytes").read_bytes() != step_c[case].read_bytes():
+        for case, d in derived.items():
+            for module, names in theorems(case, d).items():
+                more = f'#eval IO.FS.writeBinFile "{folder}/{case}.bytes" source.toUTF8\n' if module != case else ""
+                run = cq.lean(folder, module, files[module] + more, env)
+                found = dict(re.findall(r"'([\w.]+)' depends on axioms: \[(.*?)\]", run["output"], re.S))
+                found |= dict.fromkeys(re.findall(r"'([\w.]+)' does not depend on any axioms", run["output"]), "")
+                axioms[module] = {t: sorted(filter(None, re.split(r",\s*", ax))) for t, ax in found.items()}
+                if run["exit"] or set(found) != set(names):
+                    return refuse(module, run["output"])
+                if not all(set(ax) <= cq.AXIOMS for ax in axioms[module].values()):
+                    return refuse(f"{module}: other axioms", run["output"])
+                runs[module] = {k: run[k] for k in ("exit", "wall_s", "peak_kb")}
+            for name in THEOREMS:
+                print(f"{case}, {name}, axioms {axioms[case][name]}:\n  {item(case, d, name)}")
+            for what, _, expected in changed(case).values():
+                print(f"  {case}, {what}: {expected}")
+            chain, step_c = folder / f"{case}.files/Chain.lean", folder / f"{case}.files/step.c"
+            if (folder / f"{case}.bytes").read_bytes() != step_c.read_bytes():
                 return refuse(f"Lean's source of {case} is not step.c")
-            tested[case] = compile_and_test(case, derived[case].kernel(), folder / f"{case}.lean", step_c[case])
-            print(f"{case}: step.c is the text that Lean read ({len(texts[case])} characters); {tested[case]}")
+            tested[case] = compile_and_test(case, d.kernel(), chain, step_c, files[case])
+            print(f"{case}: step.c is the text that Lean read ({len(texts[case])} characters); {tested[case]}", flush=True)
     if before != hashes():
         return refuse("a source changed during the run")
     if a.write:
-        compiler = subprocess.run(["cc", "--version"], capture_output=True, text=True, check=True).stdout.split("\n")[0]
         RECORD.write_text(json.dumps({
             "sources": before, "check_py_sha256": sha256(Path(__file__)), "texts": text_hashes(texts),
             "modules": module_hashes(files),
@@ -388,11 +336,10 @@ def main() -> int:
             "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN", "runs": runs,
             "wall_s": round(sum(r["wall_s"] for r in runs.values()), 1),
             "peak_kb": max(r["peak_kb"] for r in runs.values()),
-            "statements": {c: {t: statement(files[c], t) for t in ("reads_back", "text_to_bound")} for c in CASES},
-            "axioms": {t: axioms[t] for c in CASES for t in theorems()[c]},
-            "axioms_of_the_changed_texts": sorted({x for ax in axioms.values() for x in ax}),
-            "changed_texts": {n: {"file": c, "result": e} for n, (c, _, e) in MUTANTS.items()},
-            "c_test": {"compiler": compiler, "flags": pipeline.CFLAGS, "results": tested},
+            "statements": {c: {t: item(c, d, t) for t in THEOREMS} for c, d in derived.items()},
+            "axioms": {c: {t: axioms[c][t] for t in THEOREMS} for c in CASES},
+            "axioms_of_the_rest": sorted({x for of in axioms.values() for ax in of.values() for x in ax}),
+            "changed": changes(), "c_test": {"compiler": pipeline.compiler(), "results": tested},
         }, indent=1, ensure_ascii=False) + "\n")
     return 0
 

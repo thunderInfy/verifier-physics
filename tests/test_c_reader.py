@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "research/lagrangian-to-code/lean"
 RECORD = json.loads((DIR / "check_c_reader.json").read_text())
 CC = shutil.which("cc")
-CASES = ("Harmonic", "Quartic")
+CASES = ("Harmonic", "Quartic", "Sextic")
 AGAIN = "run check_c_reader.py --write again"
 
 
@@ -44,12 +45,12 @@ def texts(derived):
 
 
 @pytest.fixture
-def pair(check, derived, texts, tmp_path):
-    """The harmonic Lean file and step.c, as the script writes them."""
-    lean_file, step_c = tmp_path / "Harmonic.lean", tmp_path / "Harmonic-step.c"
-    lean_file.write_text(check.theorem_file("Harmonic", derived["Harmonic"], texts["Harmonic"]), encoding="utf-8")
-    step_c.write_bytes(texts["Harmonic"].encode())
-    return lean_file, step_c
+def files(check, derived, tmp_path):
+    """case: (Chain.lean, step.c, the text of that Chain.lean), as the pipeline writes them."""
+    def written(case):
+        chain, step_c = check.write(case, derived[case], tmp_path / case)
+        return chain, step_c, chain.read_bytes().decode()
+    return written
 
 
 # ---------------------------------------------------------------- the record is about these files
@@ -61,85 +62,101 @@ def test_the_record_is_about_the_files_in_the_repository(check):
     assert RECORD["lake_manifest_sha256"] == check.sha256(ROOT / "lean/lake-manifest.json"), AGAIN
 
 
-def test_the_record_is_about_the_c_the_pipeline_prints_now(check, derived, texts):
+def test_the_record_is_about_the_c_the_pipeline_prints_now(check, derived, texts, tmp_path):
     assert RECORD["texts"] == check.text_hashes(texts), AGAIN
-    assert RECORD["modules"] == check.module_hashes(check.modules(derived, texts)), AGAIN
+    assert RECORD["modules"] == check.module_hashes(check.modules(derived, tmp_path)), AGAIN
 
 
-def test_the_composed_statement_is_link_6_of_the_pipeline(check, derived):
-    for case, prog, module in (("Harmonic", "midpointProg", check.pipeline),
-                               ("Quartic", "(quarticProg 18)", check.pipeline_quartic)):
-        link6 = next(i.statement for i in module.lean_items(derived[case]) if i.name == "link6")
-        says, K = RECORD["statements"][case], derived[case].kernel()
-        read = f"readStep {K.n} {len(K.params())} source"
-        inner = prog.strip("()")
-        assert says["reads_back"] == f"{read} = some ({inner})"
-        assert says["text_to_bound"] == (f"(∃ P, {read} = some P) ∧ ∀ P, {read} = some P → "
-                                         + link6.replace(f"Link6 {prog}", "Link6 P", 1))
+def test_the_statements_are_the_ones_of_the_pipeline_and_carry_link_6(check, derived):
+    """The program and the statement come from the item link6; the numbers from the program: h is 2 in the sextic one,
+    and 3 and 4 are not used there, so its temporaries start at 5."""
+    for case, prog, sizes in (("Harmonic", "midpointProg", "2 2 4"), ("Quartic", "(quarticProg 18)", "2 3 5"),
+                              ("Sextic", "cProgram", "2 1 5")):
+        link6, says = check.item(case, derived[case], "link6"), RECORD["statements"][case]
+        read = f"readStep {sizes} source"
+        assert link6.startswith(f"Link6 {prog} ")
+        assert says == {"reads_back": f"{read} = some {prog}",
+                        "text_to_bound": f"(∃ P, {read} = some P) ∧ ∀ P, {read} = some P → "
+                                         + link6.replace(f"Link6 {prog}", "Link6 P", 1)}
+        assert says == {t: check.item(case, derived[case], t) for t in check.THEOREMS}
 
 
-def test_only_the_three_axioms_and_no_failed_run():
-    assert set(RECORD["axioms"]) == {f"PhysVerify.LagrangianToCode.CReader.{c}.{t}"
-                                     for c in CASES for t in ("reads_back", "text_to_bound")}
+def test_only_the_three_axioms_and_no_failed_run(check):
+    assert {c: set(of) for c, of in RECORD["axioms"].items()} == {c: set(check.THEOREMS) for c in CASES}
     allowed = {"propext", "Classical.choice", "Quot.sound"}
-    assert all(set(ax) <= allowed for ax in RECORD["axioms"].values())
-    assert set(RECORD["axioms_of_the_changed_texts"]) <= allowed
+    assert all(set(ax) <= allowed for of in RECORD["axioms"].values() for ax in of.values())
+    assert set(RECORD["axioms_of_the_rest"]) <= allowed
+    assert set(RECORD["runs"]) == {m for c in CASES for m in (c, f"{c}Changed")}
     assert all(run["exit"] == 0 for run in RECORD["runs"].values())
 
 
-def test_every_changed_text_is_recorded(check):
-    assert RECORD["changed_texts"] == {n: {"file": c, "result": e} for n, (c, _, e) in check.MUTANTS.items()}
+def test_every_changed_text_and_number_is_recorded(check):
+    assert RECORD["changed"] == check.changes()
+    assert len(RECORD["changed"]) == len(check.MUTANTS) + len(check.BASES)
+
+
+@pytest.mark.parametrize("case", CASES)
+def test_every_change_is_one_theorem_about_the_changed_text(check, derived, texts, case):
+    """`readStep ... = none`, or a program that is not the one of link 6. No proof has to fail, so none can fail by
+    accident."""
+    lean = check.mutant_file(case, derived[case], texts[case])
+    prog = pipeline.link6_parts(check.CASES[case][0].lean_items(derived[case]))[0]
+    for name, (_, _, expected) in check.changed(case).items():
+        says = lean.split(f"theorem {name} : ")[1].split(" := by")[0]
+        assert says.endswith(" = none") if expected == check.REFUSED else says.endswith(f"= some P ∧ P ≠ {prog}")
 
 
 # ---------------------------------------------------------------- the bytes
 
-def test_the_lean_literal_gives_the_text_back(check, texts):
+def test_the_lean_literal_gives_the_text_back(texts):
     for text in (*texts.values(), 'a "quoted" \\n \\\\ ??/\n', "tab\t cr\r\n \u00e9"):
-        assert check.decode(f"{check.SOURCE}{check.literal(text)}\n") == text
+        assert pipeline.decode(f"{pipeline.SOURCE}{pipeline.literal(text)}\n") == text
 
 
 @pytest.mark.parametrize("lean", ['def source : String := "a\\nb"\n', 'def source : String := "a" ++ "b"\n',
                                   'def source : String := "a"\ndef source : String := "a"\n', "def source := 1\n"])
-def test_the_decoder_refuses_what_it_does_not_know(check, lean):
+def test_the_decoder_refuses_what_it_does_not_know(lean):
     with pytest.raises(ValueError):
-        check.decode(lean)
+        pipeline.decode(lean)
 
 
-def test_equal_bytes_pass(check, pair, texts):
-    assert check.same_bytes(*pair) == texts["Harmonic"]
+@pytest.mark.parametrize("case", CASES)
+def test_equal_bytes_pass(files, texts, case):
+    assert pipeline.same_text(*files(case)) == texts[case]
 
 
 # One character in either file: a digit, one in the comment, a newline more or less at the end, CR LF.
-CHANGES = {"digit": lambda t: t.replace("t_qn = (((((4.0", "t_qn = (((((5.0"),
-           "comment": lambda t: t.replace("harmonic oscillator:", "harmonic oscillator;"),
-           "newline added": lambda t: t.replace("    z[0] = t_qn;\n}\n", "    z[0] = t_qn;\n}\n\n"),
-           "newline removed": lambda t: t.replace("    z[0] = t_qn;\n}\n", "    z[0] = t_qn;\n}"),
-           "carriage return": lambda t: t.replace("z[0] = t_qn;\n", "z[0] = t_qn;\r\n")}
+END = re.compile(r"(;\n}\n)(\Z|\"\n)")           # the end of step.c, in the file or in the literal
+CHANGES = {"digit": lambda t: t.replace(" / 1.0)", " / 3.0)", 1),
+           "comment": lambda t: t.replace("one statement per", "one-statement per", 1),
+           "newline added": lambda t: END.sub(r"\1\n\2", t, count=1),
+           "newline removed": lambda t: END.sub(lambda m: m[1][:-1] + m[2], t, count=1),
+           "carriage return": lambda t: END.sub(lambda m: m[1][:-3] + "\r" + m[1][-3:] + m[2], t, count=1)}
 
 
 @pytest.mark.parametrize("change", CHANGES)
-@pytest.mark.parametrize("side", ["step.c", "lean"])
-def test_one_different_character_stops_before_the_compiler(check, derived, pair, monkeypatch, change, side):
+@pytest.mark.parametrize("side", ["step.c", "Chain.lean"])
+@pytest.mark.parametrize("case", CASES)
+def test_one_different_character_stops_before_the_compiler(check, derived, files, monkeypatch, change, side, case):
     monkeypatch.setattr(check.pipeline, "c_test", lambda *a: pytest.fail("the C was compiled"))
-    path = pair[side == "step.c"]
+    chain, step_c, checked = files(case)
+    path = step_c if side == "step.c" else chain
     old = path.read_bytes().decode()
-    new = CHANGES[change](old)
+    k = 0 if path == step_c else old.index(pipeline.SOURCE)
+    new = old[:k] + CHANGES[change](old[k:])
     assert abs(len(new) - len(old)) <= 1 and new != old
     path.write_bytes(new.encode())
     with pytest.raises(SystemExit) as stop:
-        check.compile_and_test("Harmonic", derived["Harmonic"].kernel(), *pair)
-    assert str(stop.value).startswith("NOT CHECKED: the text in Harmonic.lean is not the text of")   # exit code 1
+        check.compile_and_test(case, derived[case].kernel(), chain, step_c, checked)
+    assert str(stop.value) == "NOT CHECKED: the text in Chain.lean is not the text of step.c"        # exit code 1
 
 
 @pytest.mark.skipif(CC is None, reason="no C compiler (cc) on PATH")
 @pytest.mark.parametrize("case", CASES)
-def test_the_compiled_text_is_run_float_bit_for_bit(check, derived, texts, tmp_path, case):
-    lean_file, step_c = tmp_path / f"{case}.lean", tmp_path / "step.c"
-    lean_file.write_text(f"{check.SOURCE}{check.literal(texts[case])}\n")
-    step_c.write_bytes(texts[case].encode())
-    message = check.compile_and_test(case, derived[case].kernel(), lean_file, step_c)
+def test_the_compiled_text_is_run_float_bit_for_bit(check, derived, files, case):
+    message = check.compile_and_test(case, derived[case].kernel(), *files(case))
     assert message == RECORD["c_test"]["results"][case]
-    assert RECORD["c_test"]["flags"] == pipeline.CFLAGS
+    assert " ".join(pipeline.CFLAGS) in RECORD["c_test"]["compiler"]
 
 
 def test_the_note_gives_the_length_of_the_reader():

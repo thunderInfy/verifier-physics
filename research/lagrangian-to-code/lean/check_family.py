@@ -1,10 +1,11 @@
-"""Two potentials through links 1 to 6 in Lean, and changed chains that Lean must reject. Records the run.
+"""Two potentials through links 1 to 7a in Lean, and changed chains that Lean must reject. Records the run.
 
     uv run python research/lagrangian-to-code/lean/check_family.py [--write]
 
 The Lean files are those that `physverify.pipeline` writes for sextic.json and sextic-other.json. Each entry of WRONG
 changes one thing in the first of them, and names the links that must not be VERIFIED then. Lean rejects the proofs; it
-does not prove that the changed statements are false, so those links are UNKNOWN and not REFUTED.
+does not prove that the changed statements are false, so those links are UNKNOWN and not REFUTED. The changed texts of
+step.c, for link 7a, are in check_c_reader.py.
 
 Exit 0 only if every link is as expected and no theorem uses other axioms than the three of Mathlib. `--write` records
 the run in check_family.json, which tests/test_pipeline_family.py compares with the files, without Lean.
@@ -22,10 +23,11 @@ from fractions import Fraction
 from pathlib import Path
 from unittest import mock
 
-from physverify import lean_backend, pipeline, pipeline_family as pf
+from physverify import kernel_c, lean_backend, pipeline, pipeline_family as pf
 
 HERE = Path(__file__).resolve().parent
 RECORD = HERE / "check_family.json"
+LINKS = [1, 2, 3, 4, 5, 6, "7a"]
 POTENTIALS = ("sextic", "sextic-other")
 LIMIT_S, LIMIT_KB = 300, 6 * 1024 ** 2      # for one potential; fixed before the work
 
@@ -45,9 +47,14 @@ def derived(name: str) -> pf.Derived:
     return pf.derive(pf.load(HERE.parent / f"{name}.json"))
 
 
+def definitions(d: pf.Derived) -> str:
+    """What stands in front of the theorems, with the text of step.c."""
+    return pipeline.with_text(pf.preamble(d), kernel_c.emit(d.kernel()))
+
+
 def text(d: pf.Derived) -> str:
     """The Lean file of the command."""
-    return pipeline.lean_source(pf.lean_items(d), pf.preamble(d))
+    return pipeline.lean_source(pf.lean_items(d), definitions(d))
 
 
 # ---------------------------------------------------------------- what Lean must reject
@@ -62,12 +69,12 @@ def _numeric(D: str, coefficients: tuple):
 
 
 def wrong(d: pf.Derived) -> dict:
-    """name -> (changed chain, a change of the module or None, the links that must not be VERIFIED)."""
+    """name -> (changed chain, a change of the module or None, the links that must not be VERIFIED). Where link 6 is one of them, 7a is too.."""
     D, coefficients = pf.numeric(d.values)
     flipped = D.replace("(q*q + y*y)", "(q*q - y*y)")
     other_D, other = pf.numeric(d.values | {"a3": Fraction(1, 16)})
     one = mock.patch.object(pf, "ITERATIONS", 1)
-    return {
+    chains = {
         "defect 0": (replace(d, defect="0"), None, {4}),
         "the defect of the quartic": (replace(d, defect=d.defect.split(" + 5/2")[0]), None, {4}),
         "a wrong sign in D, in the program": (_program(d, flipped), None, {4, 5, 6}),
@@ -79,17 +86,18 @@ def wrong(d: pf.Derived) -> dict:
         "1 iteration in the program": (_program(d, D, 1), None, {4, 5, 6}),
         "1 iteration in the program and the certificate": (_program(d, D, 1), one, {4, 5, 6}),
     }
+    return {name: (c, patch, bad | ({"7a"} if 6 in bad else set())) for name, (c, patch, bad) in chains.items()}
 
 
 # ---------------------------------------------------------------- the runs
 
 def run(d: pf.Derived) -> dict:
-    """Links 1 to 6 as Lean answers them now. No C here."""
-    items, start = pf.lean_items(d), time.time()
-    results = lean_backend.check_batch([(i.name, i.statement, i.proof) for i in items], preamble=pf.preamble(d),
+    """Links 1 to 7a as Lean answers them now. No C compiler here."""
+    items, before, start = pf.lean_items(d), definitions(d), time.time()
+    results = lean_backend.check_batch([(i.name, i.statement, i.proof) for i in items], preamble=before,
                                        module=pipeline.MODULES, opens=pipeline.OPENS)
-    links = [r.verdict for r in pf.rows(d, items, results, (pipeline.NOT_TESTED, ""))[:6]]
-    return {"links": links, "wall_s": round(time.time() - start, 1),
+    rows = pf.rows(d, items, results, (pipeline.NOT_TESTED, ""), before)
+    return {"links": {str(r.link): r.verdict for r in rows if r.link in LINKS}, "wall_s": round(time.time() - start, 1),
             "rejected": [n for n, r in results.items() if not r.ok],
             "axioms": {n: sorted(r.axioms) for n, r in results.items() if r.ok}}
 
@@ -106,24 +114,24 @@ def right_chain(name: str) -> dict:
     out = run(d)
     peak = children_peak_kb()
     print(f"{name}: {out['links']}, {out['wall_s']} s, {peak / 1024 ** 2:.2f} GB peak so far", flush=True)
-    good = out["links"] == [pipeline.VERIFIED] * 6 and set().union(*out["axioms"].values()) <= base.AXIOMS
+    good = out["links"] == {str(n): pipeline.VERIFIED for n in LINKS} and set().union(*out["axioms"].values()) <= base.AXIOMS
     if not good or out["wall_s"] > LIMIT_S or peak > LIMIT_KB:
         raise SystemExit(f"{name}: not as expected; rejected: {out['rejected']}")
     return {"chain_sha256": hashlib.sha256(source.encode()).hexdigest(), "peak_kb": peak} | out
 
 
-def wrong_chain(name: str, d: pf.Derived, patch, bad: set[int]) -> dict:
+def wrong_chain(name: str, d: pf.Derived, patch, bad: set) -> dict:
     with patch or nullcontext():
         out = run(d)
-    unverified = {n for n, v in enumerate(out["links"], 1) if v != pipeline.VERIFIED}
-    print(f"{name}: not VERIFIED {sorted(unverified)}; rejected: {', '.join(out['rejected'])}", flush=True)
+    unverified = {n for n in LINKS if out["links"][str(n)] != pipeline.VERIFIED}
+    print(f"{name}: not VERIFIED {sorted(unverified, key=str)}; rejected: {', '.join(out['rejected'])}", flush=True)
     if not bad <= unverified:
-        raise SystemExit(f"{name}: Lean accepted link {sorted(bad - unverified)}")
-    return {"must_not_be_verified": sorted(bad), "links": out["links"], "rejected": out["rejected"], "wall_s": out["wall_s"]}
+        raise SystemExit(f"{name}: Lean accepted link {sorted(bad - unverified, key=str)}")
+    return {"must_not_be_verified": sorted(bad, key=str), "links": out["links"], "rejected": out["rejected"], "wall_s": out["wall_s"]}
 
 
 def sources() -> dict:
-    ours = [HERE / f"{m}.lean" for m in pf.FILES]
+    ours = [*pipeline.READER, *(HERE / f"{m}.lean" for m in pf.FILES)]
     return {str(p.relative_to(base.ROOT)): base.sha256(p) for p in (*base.closure(), *ours)}
 
 
