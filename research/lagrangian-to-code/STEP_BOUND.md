@@ -1,12 +1,12 @@
-# A calculated rounding bound for one step of the energy-keeping method
+# A calculated rounding bound for one step, and for N steps, of the energy-keeping method
 
 Research only; nothing here is in the pipeline. The bound for the quartic oscillator in ROUNDING.md is a hand proof. Here
-the same kind of bound, for one step, comes from a calculation that Lean checks. A second potential then needs generated
-data and no new hand proof.
+the same kind of bound comes from a calculation that Lean checks: for one step, and from it for N steps by induction. A
+second potential then needs generated data and no further hand proof.
 
 ## What is proved
 
-One theorem (`step_sound`) for V = a1 q^2 + a2 q^4 + a3 q^6 with a_i >= 0. If two calculations on a certificate return
+**One step** (`step_sound`), for V = a1 q^2 + a2 q^4 + a3 q^6 with a_i >= 0. If two calculations on a certificate return
 `true`, then for every state with H <= 2E(1 + 2^-10) one binary64 step changes the exact energy H by at most c u E
 (u = 2^-53), and no operation overflows. The absence of overflow is a conclusion. Underflow is included (2^-1075 per
 operation). For the second potential, at E = 1:
@@ -18,6 +18,25 @@ theorem s_E1_step {env env' : ℕ → ℝ} {t : List Check} (hh : env 2 = 1 / 8)
     |sexticH (env' 0) (env' 1) - sexticH (env 0) (env 1)|
       ≤ 1227 / 16 * u * (1) ∧ AllOk t
 ```
+
+**N steps** (`run_sound`), by induction, once for the family. If the start has H <= 2E and N is at most the N of the
+certificate, then after n <= N steps H has changed by at most n c u E, every state has H <= 2E(1 + 2^-10), and none of
+the N steps overflows. The start needs H <= 2E; the gap to 2E(1 + 2^-10) is what the N steps may use. At E = 1:
+
+```lean
+theorem s_E1_run {z : ℕ → ℕ → ℝ} {tr : ℕ → List Check} {N : ℕ} (hN : N ≤ 229400959014)
+    (hh : z 0 2 = 1 / 8) (hH : sexticH (z 0 0) (z 0 1) ≤ 2 * (1))
+    (r : ∀ n < N, RExec (prog potS.D 18) (z n) (z (n + 1)) (tr n)) :
+    (∀ n ≤ N, |sexticH (z n 0) (z n 1) - sexticH (z 0 0) (z 0 1)|
+        ≤ n * (1227 / 16 * u * (1)) ∧
+      sexticH (z n 0) (z n 1) ≤ 2 * (1) * (1 + 1 / 2 ^ 10) ∧
+      z n 2 = z 0 2 ∧ z n 3 = z 0 3 ∧ z n 4 = z 0 4) ∧
+    ∀ n < N, AllOk (tr n)
+```
+
+Relative to 2E, the change after N steps is at most 2^-10 (`s_E1_relative`). The theorem speaks of runs that exist: from
+every start there is one, of any length (`run_exists`), and `s_E1_exists` gives one from q = 0, p = 3/2, where
+0 < H <= 2E. All six cases below have these three theorems.
 
 Programs, both with h = 1/8 and 18 iterations of the midpoint momentum:
 
@@ -43,8 +62,16 @@ proved. The last column is a TEST, not a proof: the largest |change of H| / (u E
 | `s_E1` | E = 1 | 0.103 | 0.103 | 1.288 | 1.286 | 6.86 | 6.86 | 101.5 | 76.7 | 37.3 | 37.7 | 7.9 |
 | `s_E1024` | E = 2^-10 | 0.004 | 0.004 | 1.068 | 1.068 | 2.04 | 2.04 | 30.8 | 21.6 | 39.1 | 39.6 | 4.1 |
 
-Lean time in the recorded run: 12 s for Q (four windows), 6 s for S (two), 7 s for the wrong certificates, 53 s for the three
-general files; at most 3.7 GB. On a busy machine the same Q file took 154 s. The limits were 5 minutes and 6 GB.
+N as a power of two, rounded down: 2^38 steps for `q_E1`, `qbox_E1`, 2^39 for `q_E1024`, `qbox_E1024` and `s_E1024`, 2^37
+for `s_E1`.
+
+A TEST of the N-step theorem, not a proof: 3000 steps from q = 0, p = 3/2 sqrt(E), w = lam = 1, with H in exact fractions.
+The largest |H_n - H_0| / (u E) was 68 for `q_E1`, 71 for `q_E1024`, 138 for `s_E1` and 46 for `s_E1024`. The bounds
+3000 c are 123750, 68063, 230063 and 64688.
+
+Lean time in the recorded run, on a machine shared with other jobs: 246 s in all, at most 3.7 GB. That is 23 s for Q (four
+windows), 9 s for S (two), 7 s for the wrong certificates, 151 s for the four general files (8 s of it for the induction)
+and 56 s for QuarticStep.lean. The limits were 5 minutes and 6 GB.
 
 ## What Lean checks, and what the script proposes
 
@@ -53,19 +80,44 @@ general files; at most 3.7 GB. On a busy machine the same Q file took 154 s. The
   proved against `REval` and `RExec`.
 - `StepBoundIterate.lean`, `StepBoundFamily.lean`: the ball, the contraction, the residual, and the energy identity, once
   for the family.
+- `StepBoundRun.lean`: the induction and the existence of runs, once for the family. Besides `step_sound` and
+  `steps_margin` it needs H >= 0 in the window (`energy_nonneg`), which the same check gives.
 - `StepBoundQ.lean`, `StepBoundS.lean`: generated. Per program they hold the syntax tree of D with its value (`ring`), the
   values of the coefficients and of H, the certificates, and the calculations (`decide +kernel`).
 - `StepBoundWrong.lean`: generated. Lean refuses a ball, an error, a contraction factor, a c and an N that are wrong by
   one unit of their last place, one iteration instead of 18, the coefficient 1/6, and a D with one wrong sign.
+  A start with p = 2 has H = 2E at E = 1; with p = 2 + 2^-51 it does not satisfy the hypothesis on the start.
 - `StepBoundGen.py` proposes all numbers and is not trusted. For V = q^2/32 + q^6 it refuses. The estimate gives L = 0.545,
   so there is a contraction, but 18 iterations do not reach rounding level: the residual bound is 3.7e-5.
 
 Axioms: at most propext, Classical.choice, Quot.sound. Run again:
 `uv run python research/lagrangian-to-code/lean/check_step_bound.py` (record: check_step_bound.json).
 
+## Prior work
+
+- Mehta, Gode and Hsu [1] give a program logic for proving that an integrator is symplectic. Its programs are smooth maps
+  on real spaces. Its extension SymplErr bounds how far a program drifts from preserving a differential form when an
+  implicit solver is only approximate. We bound the change of the energy under rounding, and prove nothing about
+  symplecticity. (We read the opening pages of [1], not all 55.)
+- Tools that calculate rounding bounds with a machine-checked proof exist: VCFloat2 [2] in Coq, PRECiSA [3] with PVS
+  certificates. What we do differently is only this: the energy is the loop invariant, so one certified step on an energy
+  window gives N steps without N evaluations.
+- Kellison and Appel [4] prove that their C program refines its model; ours is only tested. They verify leapfrog for the
+  harmonic oscillator and bound the error of the state. We bound the energy. The two numbers measure different things.
+
+[1] V. Mehta, I. Gode, J. Hsu. A SymPL Program Logic for Geometric Numerical Integrators. Proc. ACM Program. Lang. 11
+(POPL), Article 5, 2027. doi 10.1145/3871707, arXiv:2612.02781.
+[2] A. W. Appel, A. E. Kellison. VCFloat2: Floating-Point Error Analysis in Coq. CPP 2024. doi 10.1145/3636501.3636953.
+[3] M. Moscato, L. Titolo, A. Dutle, C. A. Muñoz. Automatic Estimation of Verified Floating-Point Round-Off Errors via
+Static Analysis. SAFECOMP 2017. doi 10.1007/978-3-319-66266-4_14.
+[4] A. E. Kellison, A. W. Appel. Verified Numerical Methods for Ordinary Differential Equations. NSV 2022. doi
+10.1007/978-3-031-21222-2_9.
+
 ## What is not claimed
 
-- No theorem on N steps. The margin for N is proved as an inequality only; the induction is a later job.
+- Nothing beyond the N of a certificate, and nothing for a state outside its window.
+- No proof that the C or the Python that runs refines the Lean program. That is tested only.
+- Nothing about symplecticity.
 - No statement on the phase, on the distance from the exact solution, or on the time to reach a state.
 - No other potential, window, step size or number of iterations. The family theorem covers degree 6 and a_i >= 0, but each
   case needs its own certificate, and one may not exist.
