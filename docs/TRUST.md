@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-119 files, 2,300 top-level functions and classes, 32,754 lines.
+120 files, 2,328 top-level functions and classes, 33,117 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1376 | 19,950 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1389 | 20,111 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,086 | 11 |
-| io | 151 | 1,836 | 187 |
+| io | 159 | 1,936 | 187 |
 | utils | 137 | 1,070 | 283 |
-| services | 529 | 0 | 7,136 |
-| cli | 65 | 231 (bench plumbing, run decisions and reporting) | 952 |
-| total | 2,300 | 24,173 | 8,581 |
+| services | 534 | 0 | 7,210 |
+| cli | 67 | 231 (bench plumbing, run decisions and reporting) | 980 |
+| total | 2,328 | 24,434 | 8,683 |
 
-So 74% of the package is trusted today, and kernel/ would hold 19,962 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 20,123 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -170,6 +170,9 @@ The total is 24,173 of 32,714 (74%).
 
 The C printer with loops for the chain of n particles (2026-12-25, `chain_c.py`) adds 40 untrusted lines: Lean reads
 its text back. The total is 24,173 of 32,754 (74%).
+
+Links 1 to 6 for n particles between walls (2026-12-25, `pipeline_chain.py`) add 261 trusted lines and 102 untrusted ones.
+The total is 24,434 of 33,117 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
@@ -362,6 +365,10 @@ domain, io, utils, kernel, services, cli.
 | `pipeline_family.py` | `load`, `_terms`, `_numbers`, `_number` | io | T | reads the input and refuses all but these potentials, this rule and short dyadic values |
 | `pipeline_family.py` | `generator`, `decimal`, `slope`, `numeric`, `certificate`, `Derived`, `_symbolic_slope`, `_defect`, `derive`, `starts` | services | U | derives D, the program and the defect of link 4 from L and searches for the certificate (research/lagrangian-to-code/lean/StepBoundGen.py); every result is in a statement Lean decides |
 | `pipeline_family.py` | `write` | cli | U | writes the derived files; pipeline.py:run_files reads step.c and Chain.lean back from the disk, and `same_text` compares them |
+| `pipeline_chain.py` | `program`, `preamble`, `lean_items`, `_theorem`, `root_above`, `step_bounds`, `_up`, `_what`, `_trust`, `rows`, `exit_code`, `summary`, `run_chain`, (module level) | kernel | T | links 1 to 6 for n particles between two walls: writes the statement of each link (with the predicates of research/lagrangian-to-code/lean/LinksChain.lean, about the program `chainProg n sexticD 37` of ChainProgram.lean) and the text of the rows; the verdict comes from pipeline.py:judge, VERIFIED only if Lean accepts every theorem the link needs, among them that the Lagrangian of the file is the chain; `root_above`, `step_bounds` and `_up` print the proved bounds, rounded up; link 7 is always NOT DONE; a wrong statement or a wrong row text is VERIFIED on another claim. The module level also holds the proof texts, which Lean judges |
+| `pipeline_chain.py` | `load`, `_number`, `_potential`, `_masses`, `_springs`, `checker`, `lean_source`, `lean_check` | io | T | reads the input and refuses all but n equal particles joined by equal springs at the numbers of a certificate; prints the Lean file, compiles the Lean files it imports (check_links_chain.py) and runs it through lean_backend.check_batch |
+| `pipeline_chain.py` | `Derived`, `stretches`, `derive`, `lag_index`, `motion_proof` | services | U | writes the Lagrangian in n coordinates, derives the equations of motion, the energy and the discrete Lagrangian, and the proof text of link 1; every result is in a statement Lean decides |
+| `pipeline_chain.py` | `write`, `main` | cli | U | writes the derived files, prints the rows and returns the exit code |
 | `planner.py` | `plan`, (module level) | services | U | collects Candidates from tools; re-checked by judge.py:judge (statement from obligations.py:build, certificate through judge.py:_verify); a tool exception is swallowed (finds nothing) |
 | `reconstruction.py` | `parse_claim`, `parse_reconstruction` | io | T | read the claim (p, form, regime, eps) and the reconstruction; no read-back (reconstruction_lean.py:obligations calls the same two parsers) |
 | `reconstruction.py` | `padd`, `pscale`, `pmul`, `peval`, `sadd`, `smul`, `spow`, `sconst`, `sshift`, `first_nonzero`, `show` | utils | T | polynomial and truncated-series arithmetic in the jet; reconstruction.py:decide reads the verdict off first_nonzero of series built with them (show prints the assumption lines) |
@@ -1075,6 +1082,7 @@ proposals.
 | `pipeline.py` SPLIT | `kernel/pipeline.py` (statements, rows, exit code), `io/lagrangian.py` (`load`, `c_test`), `services/lagrangian.py` (`derive`), `cli/pipeline.py` (`main`) |
 | `pipeline_quartic.py` SPLIT | `kernel/pipeline_quartic.py` (statements, rows), `io/lagrangian.py` (`load`), `services/lagrangian.py` (`derive`), `cli/pipeline.py` (`write`) |
 | `pipeline_family.py` SPLIT | `kernel/pipeline_family.py` (statements, rows), `io/lagrangian.py` (`load`), `services/lagrangian.py` (`derive`), `cli/pipeline.py` (`write`) |
+| `pipeline_chain.py` SPLIT | `kernel/pipeline_chain.py` (statements, rows), `io/lagrangian.py` (`load`), `services/lagrangian.py` (`derive`), `cli/pipeline.py` (`write`, `main`) |
 | `planner.py` | `services/planner.py` |
 | `lean_backend.py` | `io/lean_backend.py` (`ROOT` is computed from `__file__`) |
 | `lean_terms.py` | `kernel/lean_terms.py` |

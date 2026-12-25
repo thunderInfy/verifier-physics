@@ -1,0 +1,336 @@
+{
+ "sources": {
+  "lean/PhysVerify/AllN.lean": "a43603860d2e9202c2c91b1e8c790f2e2900bec04d1ed23e18da2252c2676dba",
+  "lean/PhysVerify/BurgersOrder2.lean": "170291398f224a2cfabb68ba91cb65b9125d03b1b4f5ff7b3700741e744c07df",
+  "lean/PhysVerify/ClassKinds.lean": "f5f4812a0e46218d18b11c6af0d00f5ab39ba82d5c30719e78d320ad3a3bc295",
+  "lean/PhysVerify/Conserved.lean": "53d97e7a6363ed04f52361819a7985b7cadcb71d8b7112e76dbb37ce89afdbf7",
+  "lean/PhysVerify/Deriv.lean": "d29c54b5229bb10a0178152ff2532635ae129de0e222fe198c0db4e0fe472642",
+  "lean/PhysVerify/Discrete.lean": "b1a63782b191a86baf6f712128bcf5d0cacf2873c6d546ce235e2abe840b78d4",
+  "lean/PhysVerify/EulerLagrange.lean": "639583da7826148e70534517520338a20dff19da26d31d384cc754de88367764",
+  "lean/PhysVerify/Expr.lean": "314070a64bff84ad36ea93955221121b42d8b55128f690beace3a5f28ee21614",
+  "lean/PhysVerify/Harten.lean": "ecb9f27c2aeb1d0ae24f52c1d7de6c13ee2f1d72d0b537dd91e71712ec49ab4a",
+  "lean/PhysVerify/Interval.lean": "d7e3321830283f9e907dbb98e94022d8eb1829269d6397e2ffe847f1368f802b",
+  "lean/PhysVerify/Kernel.lean": "364ba379141fec8abb585a2a4d6aa691f91e6209ac0e218606fd83a49aef4f93",
+  "lean/PhysVerify/MidpointProgram.lean": "d9ab0fd250ae8b16339eed39c6594257a27a316dca197acc1ddce1cb389cb845",
+  "lean/PhysVerify/MidpointRounding.lean": "913d78aee29d540de249cc117a9637c615376cba580b3a0f704d985c50a5ba75",
+  "lean/PhysVerify/Orbit.lean": "0cd7ec0282d5ac12229b92ea369f80576f8db81f17f39027550ac73093b6e373",
+  "lean/PhysVerify/Recon.lean": "cd2106ba3648c4f1838f3aa09669716c84fd618a3a7e9cc6049dd3a9342da77f",
+  "lean/PhysVerify/Rounded.lean": "a1c68fd2c80af87f51b4c07465745a76d88ef9837b24c8fc3ec82fd52617af3d",
+  "lean/PhysVerify/SSP.lean": "c657eeead679a809bd6446d49300a6a95b602768ffeaa205fdb60ae680c48639",
+  "lean/PhysVerify/Scheme.lean": "6a750f373d26b038438e4a1ede8fc368fcc80db8c59b324f612a779f4b8742b3",
+  "lean/PhysVerify/ShallowWaterHLL.lean": "ff1fcfd98df4ade3f2b9af324e6149792e586eb90fd753a2c49ac10f55e2fd0c",
+  "lean/PhysVerify/Update.lean": "d51eadf2367bec251308e93c5d4b1e85095d359e343e555c079acff4c15bcdf4",
+  "lean/PhysVerify/UpdateOrder.lean": "b5b2102b023c2ade7efbe73968319cfc2648bb28934236d8d24163d8c26812ec",
+  "lean/PhysVerify/WellPosed.lean": "1504bd67933ab59c79bdc850e688f223dc4c57326f521ccbe1282c8284171d51",
+  "physverify/conserved.py": "9350925032f1ace40199a782198516a6d245b816ad84141d8ede81cf08eab233",
+  "physverify/derivation.py": "e24d75c354b9d6038a8fe55a3c64fca8c9b57f04e3521e439d1764270b4cd980",
+  "physverify/expr.py": "54952e96e7e09cfa26b6fea550403f76f05213ee47eb66b1e3a89e040a1b39e4",
+  "physverify/lean_backend.py": "f17b3d4a9624d69485022974e42a7896155651acff9616aa526951403ebdbb87",
+  "physverify/pipeline.py": "9788eca24369c80b8a4dfb780091006157d566d94793b9d403e0435cf49a4ef9",
+  "physverify/pipeline_chain.py": "6551de61d8d42034bcc657fc946b73f346a18fbd58eb06be477b6ecdf07eba12",
+  "physverify/variational.py": "63dda97f79ead9f9af5bf307e0cf85ed7df1f44905c501f34df9a637dda0a9b3",
+  "research/lagrangian-to-code/chain-sextic.json": "760046262596d9a7d630b9ed2be363794a5ef6587da36244323b61c57d785f3f",
+  "research/lagrangian-to-code/lean/ChainBound.lean": "dfcf7fa252c13be14d44747cdd38fa79ccb7930bfb6db83461deacf0397f04b3",
+  "research/lagrangian-to-code/lean/ChainBoundEnergy.lean": "10f2179d08b92e8d0bae11a8465814a25c37679634fe3fe72fb4dc4e6d9188d9",
+  "research/lagrangian-to-code/lean/ChainBoundExact.lean": "989608cdb642a876197250ac543c3e2669ecbad0650b879f7ab3dd6cd77e08e0",
+  "research/lagrangian-to-code/lean/ChainBoundIterate.lean": "f4c87c413378f8c1a7bdc64beb76980745270c75dadb1c39e0b0e94da2024ff3",
+  "research/lagrangian-to-code/lean/ChainBoundRound.lean": "053a69015ecbbc1d597666551b2fdb082d2301fe5325ebd9819924c3d3cfb7c9",
+  "research/lagrangian-to-code/lean/ChainBoundS.lean": "cbc7453750fb951f2480626d17fd16d4293b9fe04d851e354677369f405d9fcf",
+  "research/lagrangian-to-code/lean/ChainBoundSound.lean": "1033f77c287ef177dcf1a34e9a2fedf4a45a81c491046e6432fe1e57e9511237",
+  "research/lagrangian-to-code/lean/ChainProgram.lean": "1fa16ca7494c0c6c0f95a2a5528e8c986d60c30fa048497363cb70985fb2af9a",
+  "research/lagrangian-to-code/lean/CoupledExact.lean": "d7843849c59d5917dd0521d76f7139ac0a7d2d468f1a761f3456c18df5c39393",
+  "research/lagrangian-to-code/lean/LinksChain.lean": "1670b69e8b044bb4cbf2e7e90165b296364bf3a4099a75ffb9f685904a3ab927",
+  "research/lagrangian-to-code/lean/LinksChainExec.lean": "0d2de4d7417c0b78282570fc50e74b65ec6105f1e574ed9e38611b2062444ec7",
+  "research/lagrangian-to-code/lean/LinksChainS.lean": "87ea2d9e5669b221486b6adb3eee4538e94754f14f84fc75d4e4e62b68c9b701",
+  "research/lagrangian-to-code/lean/LinksChainStep.lean": "b9cfadc6002d2bcd4891512d0895056bc9255989d64ae5e86ca63e6372801ead",
+  "research/lagrangian-to-code/lean/StepBoundEval.lean": "358b0921794dbdeab11d418de32439f6d50580e681c5663f235d0dd95b7ca00d",
+  "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8"
+ },
+ "check_py_sha256": "5d5faee2c90fcb7396d7d0fb92bf64b9430251e02c5b9d3ca55ba0151b861f05",
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "headers": {
+  "StepBoundEval": "import PhysVerify.MidpointRounding\n",
+  "StepBoundIterate": "import StepBoundEval\n",
+  "ChainProgram": "import StepBoundIterate\n",
+  "CoupledExact": "import StepBoundIterate\nimport Mathlib.Data.Matrix.Mul\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.Analysis.Normed.Group.Constructions\nimport Mathlib.Data.Real.Sqrt\nimport Mathlib.Algebra.Order.Chebyshev\nimport Mathlib.Topology.MetricSpace.Contracting\n",
+  "ChainBoundExact": "import CoupledExact\nimport ChainProgram\nimport Mathlib.Algebra.BigOperators.Field\n",
+  "ChainBoundRound": "import ChainBoundExact\n",
+  "ChainBoundSound": "import ChainBoundRound\n",
+  "ChainBoundIterate": "import ChainBoundSound\n",
+  "ChainBoundEnergy": "import ChainBoundRound\n",
+  "ChainBound": "import ChainBoundIterate\nimport ChainBoundEnergy\n",
+  "ChainBoundS": "import ChainBound\n",
+  "LinksChain": "import ChainBound\nimport PhysVerify.Deriv\n",
+  "LinksChainExec": "import LinksChain\nimport PhysVerify.Discrete\n",
+  "LinksChainStep": "import LinksChainExec\n",
+  "LinksChainS": "import LinksChainStep\nimport ChainBoundS\n"
+ },
+ "runs": {
+  "StepBoundEval": {
+   "exit": 0,
+   "wall_s": 165.32,
+   "peak_kb": 2946344
+  },
+  "StepBoundIterate": {
+   "exit": 0,
+   "wall_s": 28.12,
+   "peak_kb": 2994400
+  },
+  "ChainProgram": {
+   "exit": 0,
+   "wall_s": 8.23,
+   "peak_kb": 3013488
+  },
+  "CoupledExact": {
+   "exit": 0,
+   "wall_s": 10.96,
+   "peak_kb": 2985940
+  },
+  "ChainBoundExact": {
+   "exit": 0,
+   "wall_s": 16.34,
+   "peak_kb": 2989720
+  },
+  "ChainBoundRound": {
+   "exit": 0,
+   "wall_s": 13.24,
+   "peak_kb": 2950392
+  },
+  "ChainBoundSound": {
+   "exit": 0,
+   "wall_s": 29.11,
+   "peak_kb": 3024544
+  },
+  "ChainBoundIterate": {
+   "exit": 0,
+   "wall_s": 16.58,
+   "peak_kb": 2980824
+  },
+  "ChainBoundEnergy": {
+   "exit": 0,
+   "wall_s": 41.48,
+   "peak_kb": 3017904
+  },
+  "ChainBound": {
+   "exit": 0,
+   "wall_s": 8.81,
+   "peak_kb": 2990056
+  },
+  "ChainBoundS": {
+   "exit": 0,
+   "wall_s": 22.3,
+   "peak_kb": 3058200
+  },
+  "LinksChain": {
+   "exit": 0,
+   "wall_s": 4.55,
+   "peak_kb": 2939136
+  },
+  "LinksChainExec": {
+   "exit": 0,
+   "wall_s": 15.01,
+   "peak_kb": 3027016
+  },
+  "LinksChainStep": {
+   "exit": 0,
+   "wall_s": 15.61,
+   "peak_kb": 3073924
+  },
+  "LinksChainS": {
+   "exit": 0,
+   "wall_s": 10.95,
+   "peak_kb": 3030200
+  }
+ },
+ "axioms": {
+  "exec_chainIter": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "exec_chainProg": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "execOK_chainProg": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "lag_chain": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "link3_chain": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "hamiltonian_chain": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "facts": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "link4_chain": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "link4_momentum": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "link4_one_rho": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "energy_exact": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "link5_chain": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "link6_chain": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "links_of_check": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "sexticLinks32": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "sexticLinks1024": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainS32_one_round_fewer": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "example": {
+  "file": "chain-sextic.json",
+  "verdicts": {
+   "1": "VERIFIED",
+   "2": "VERIFIED",
+   "3": "VERIFIED",
+   "4": "VERIFIED",
+   "5": "VERIFIED",
+   "6": "VERIFIED",
+   "7": "NOT DONE"
+  },
+  "report": [
+   "[1] VERIFIED: L gives the 3 equations of motion qi_ddot = V'(s_(i+1)) - V'(s_i), symbolic in a1, a2, a3.",
+   "      L = q1_dot^2/2 + q2_dot^2/2 + q3_dot^2/2 - (a1*q1^2 + a2*q1^4 + a3*q1^6 + a1*(q2 - q1)^2 + a2*(q2 - q1)^4 + a3*(q2 - q1)^6 + a1*(q3 - q2)^2 + a2*(q3 - q2)^4 + a3*(q3 - q2)^6 + a1*(-q3)^2 + a2*(-q3)^4 + a3*(-q3)^6)",
+   "      backed by: Lean theorem link1",
+   "      trusted:   Lean and Mathlib; the reading of L; that the Lean statement says this",
+   "[2] VERIFIED: along the motion the energy sum qi_dot^2/2 + sum V(s) never changes, and it is sum v_i dL/dv_i - L",
+   "      backed by: Lean theorems link2, energy_of_lagrangian",
+   "      trusted:   Lean and Mathlib; that the Lean statement says this",
+   "[3] VERIFIED: with the midpoint rule, an input and not derived from L, the discrete Lagrangian is h L((q0+q1)/2, (q1-q0)/h).",
+   "      L is the chain of 3 particles, 4 equal springs and two walls. Link 4 compares the program with it",
+   "      backed by: Lean theorems is_the_chain, link3",
+   "      trusted:   Lean and Mathlib; the definitions Link3, IsLagrangian and the generated expressions in Chain.lean",
+   "[4] VERIFIED: at a1 = 1/2, a2 = 1/4, a3 = 1/8: one step (q,p) -> (q',p') of chainProg 3 sexticD 37 in exact arithmetic satisfies, for each i,",
+   "        p_i  = -D1_i Ld(q,q') + defect_i - rho_i,   p'_i = D2_i Ld(q,q') - defect_i + rho_i,   |rho_i| <= 2.23e-16",
+   "      with the same defect_i and rho_i in both. The defect is written out in LinksChainStep.lean (`defect`).",
+   "      So the program solves the midpoint discrete Euler-Lagrange equations only up to the defect (and rho).",
+   "      Range: h = 1/8, H(q,p) <= 1 + 2^-10",
+   "      backed by: Lean theorems energy_of_lagrangian, is_the_chain, link3, slope_of_program, link4",
+   "      trusted:   Lean and Mathlib; the definitions Link4, IsLagrangian, IsHamiltonian, defect, chainProg and the generated expressions in Chain.lean",
+   "[5] VERIFIED: exact arithmetic, at a1 = 1/2, a2 = 1/4, a3 = 1/8: |H_k - H_0| <= k * 1.16e-15",
+   "      after k steps of the program, H the energy of L. This is not exact conservation: the iteration stops after",
+   "      37 rounds. Range: h = 1/8, H_0 <= 1, k <= 846,404,445,487",
+   "      backed by: Lean theorems energy_of_lagrangian, is_the_chain, link3, slope_of_program, link5",
+   "      trusted:   Lean and Mathlib; the definitions Link5, IsLagrangian, IsHamiltonian, chainProg and the generated expressions in Chain.lean",
+   "[6] VERIFIED: doubles, at a1 = 1/2, a2 = 1/4, a3 = 1/8: with every operation rounded to nearest, |H_k - H_0| <= k * 3.40e-14",
+   "      after k steps of the program, H evaluated exactly on the computed states; no operation overflows or divides",
+   "      by 0. The bound is absolute: for H_0 far below 1 it is weak. Range: h = 1/8, H_0 <= 1, k <= 14,397,878,437",
+   "      backed by: Lean theorems energy_of_lagrangian, is_the_chain, link3, slope_of_program, link6",
+   "      trusted:   Lean and Mathlib; the definitions Link6, IsLagrangian, IsHamiltonian, chainProg, RExec, IsNearest, Check and the generated expressions in Chain.lean. It says nothing about C: that is link 7",
+   "[7] NOT DONE: the C text",
+   "      backed by: nothing",
+   "      trusted:   nothing",
+   "      note:      not done for the chain yet",
+   "",
+   "Links 1 to 6 are proved for this n, at these coefficients and this h, for energies and steps up to the limits in the",
+   "rows. Link 7 is not done for the chain yet: nothing here is about C. Links 5 and 6 bound the energy only. The",
+   "program is not shown to be symplectic, and nothing is claimed about phase or position."
+  ]
+ },
+ "traps": {
+  "a1 of the spring between 1 and 2 is doubled": {
+   "verdicts": {
+    "1": "UNKNOWN",
+    "2": "UNKNOWN",
+    "3": "UNKNOWN",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7": "NOT DONE"
+   },
+   "lean_proves_not_the_chain": true
+  },
+  "the spring between 1 and 2 has q2 + q1": {
+   "verdicts": {
+    "1": "UNKNOWN",
+    "2": "UNKNOWN",
+    "3": "UNKNOWN",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7": "NOT DONE"
+   },
+   "lean_proves_not_the_chain": true
+  },
+  "a wall spring is missing": {
+   "verdicts": {
+    "1": "UNKNOWN",
+    "2": "UNKNOWN",
+    "3": "UNKNOWN",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7": "NOT DONE"
+   },
+   "lean_proves_not_the_chain": true
+  },
+  "a spring between 1 and 3 is added": {
+   "verdicts": {
+    "1": "UNKNOWN",
+    "2": "UNKNOWN",
+    "3": "UNKNOWN",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7": "NOT DONE"
+   },
+   "lean_proves_not_the_chain": true
+  },
+  "the certificate for n <= 32, used for springs with a2 doubled": {
+   "lean_proves_check_is_false": true
+  }
+ }
+}
