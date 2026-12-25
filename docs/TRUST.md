@@ -347,6 +347,10 @@ domain, io, utils, kernel, services, cli.
 | `pipeline_quartic.py` | `load` | io | T | reads the input and refuses all but this Lagrangian and this rule |
 | `pipeline_quartic.py` | `Derived`, `_divide`, `_slope`, `_defect`, `program`, `derive`, `bad_points` | services | U | derives the slope D, the program and the defect of link 4 from L, and searches for refuting starts; every result is in a statement Lean decides |
 | `pipeline_quartic.py` | `write` | cli | U | writes the derived files; the verdicts use the same objects in memory |
+| `pipeline_family.py` | `Bounds`, `bounds`, `_up`, `energy_limit`, `_lean_terms`, `rat`, `lean_items`, `preamble`, `FamilyKernel`, `energy`, `drifts`, `above_bound`, `measured`, `_what`, `_trust`, `rows`, `summary`, `run_chain`, (module level) | kernel | T | the same chain for V = a1 q^2 + a2 q^4 + a3 q^6 at the numbers of the file: writes the statement of each link (with the predicates of research/lagrangian-to-code/lean/LinksFamily.lean and the theorems of StepBoundRun.lean) and the text of the rows; the verdict comes from pipeline.py:judge; links 4 to 6 VERIFIED only if Lean accepts the certificate for the program the C printer gets; `drifts` and `above_bound` serve the measured run of link 7; a wrong statement or a wrong row text is VERIFIED on another claim. The module level also holds the proof texts, which Lean judges |
+| `pipeline_family.py` | `load`, `_terms`, `_numbers`, `_number` | io | T | reads the input and refuses all but these potentials, this rule and short dyadic values |
+| `pipeline_family.py` | `generator`, `decimal`, `slope`, `numeric`, `certificate`, `Derived`, `_symbolic_slope`, `_defect`, `derive`, `starts` | services | U | derives D, the program and the defect of link 4 from L and searches for the certificate (research/lagrangian-to-code/lean/StepBoundGen.py); every result is in a statement Lean decides |
+| `pipeline_family.py` | `write` | cli | U | writes the derived files; the verdicts use the same objects in memory |
 | `planner.py` | `plan`, (module level) | services | U | collects Candidates from tools; re-checked by judge.py:judge (statement from obligations.py:build, certificate through judge.py:_verify); a tool exception is swallowed (finds nothing) |
 | `reconstruction.py` | `parse_claim`, `parse_reconstruction` | io | T | read the claim (p, form, regime, eps) and the reconstruction; no read-back (reconstruction_lean.py:obligations calls the same two parsers) |
 | `reconstruction.py` | `padd`, `pscale`, `pmul`, `peval`, `sadd`, `smul`, `spow`, `sconst`, `sshift`, `first_nonzero`, `show` | utils | T | polynomial and truncated-series arithmetic in the jet; reconstruction.py:decide reads the verdict off first_nonzero of series built with them (show prints the assumption lines) |
@@ -1058,6 +1062,7 @@ proposals.
 | `parametric.py` SPLIT | `kernel/parametric.py` (the check, the statement, certify), `services/parametric_planner.py` (`sharp_proof`), `cli/parametric.py` (`main`) |
 | `pipeline.py` SPLIT | `kernel/pipeline.py` (statements, rows, exit code), `io/lagrangian.py` (`load`, `c_test`), `services/lagrangian.py` (`derive`), `cli/pipeline.py` (`main`) |
 | `pipeline_quartic.py` SPLIT | `kernel/pipeline_quartic.py` (statements, rows), `io/lagrangian.py` (`load`), `services/lagrangian.py` (`derive`), `cli/pipeline.py` (`write`) |
+| `pipeline_family.py` SPLIT | `kernel/pipeline_family.py` (statements, rows), `io/lagrangian.py` (`load`), `services/lagrangian.py` (`derive`), `cli/pipeline.py` (`write`) |
 | `planner.py` | `services/planner.py` |
 | `lean_backend.py` | `io/lean_backend.py` (`ROOT` is computed from `__file__`) |
 | `lean_terms.py` | `kernel/lean_terms.py` |

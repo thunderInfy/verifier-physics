@@ -1,7 +1,8 @@
 # From a Lagrangian to a C program
 
-Two systems, each with one integration rule: the harmonic oscillator with the midpoint rule, described first, and a
-[quartic oscillator](#second-system-the-quartic-oscillator) with an energy-keeping rule. You give the Lagrangian; the
+Three systems, each with one integration rule: the harmonic oscillator with the midpoint rule, described first, a
+[quartic oscillator](#second-system-the-quartic-oscillator) with an energy-keeping rule, and with the same rule
+[V = a1 q^2 + a2 q^4 + a3 q^6](#third-system-even-polynomial-potentials) at given numbers. You give the Lagrangian; the
 command derives the equation of motion, the energy, the discrete Lagrangian and the program, and asks Lean whether
 each step follows from the one before. The rule is an input: we chose it, and nothing derives it from L.
 The contract is [SPEC.md](SPEC.md).
@@ -215,13 +216,49 @@ The first two steps do keep H, so calling links 5 and 6 VERIFIED for them would 
 Links 5 and 6 are UNKNOWN for them because their theorems are about our program and no other proof is tried. A rejected
 proof, as in the last row, does not show that the statement is false.
 
+## Third system: even polynomial potentials
+
+    uv run python -m physverify.pipeline research/lagrangian-to-code/sextic.json --out DIR
+
+[sextic.json](sextic.json) holds `L = q_dot^2/2 - a1*q^2 - a2*q^4 - a3*q^6`, the rule `energy-keeping` and the key
+`values`: a1 = 1/2, a2 = 1/4, a3 = 1/8, the step h = 1/8 and the energy scale E = 1. Other numbers need another file and no
+Lean or Python: [sextic-other.json](sextic-other.json) is a second one. A term may be left out. Python looks for a
+certificate for the program with these numbers in it, and Lean checks it. If there is none, the command refuses (exit 3).
+Shortened output for the sextic, run on 2026-12-25, exit 0, 47 s and 3.1 GB:
+
+```
+[1] VERIFIED: L gives the equation of motion q_ddot = -2*a1*q - 4*a2*q^3 - 6*a3*q^5
+[2] VERIFIED: along the motion the energy (q_dot^2 + 2*a1*q^2 + 2*a2*q^4 + 2*a3*q^6)/2 never changes, and it is v dL/dv - L
+[5] VERIFIED: exact arithmetic, at a1 = 1/2, a2 = 1/4, a3 = 1/8: |H_n - H_0| <= n * 4.92e-18
+[6] VERIFIED: doubles, at a1 = 1/2, a2 = 1/4, a3 = 1/8: with every operation rounded to nearest, |H_n - H_0| <= n * 8.51e-15
+TEST, one run of the C program: h = 0.125, q = 1.19395, p = 0, H_0 = 1.583, 1000000 steps; largest |H - H_0|:
+      measured (one run, sampled):     6.64e-12
+      proved (every run in the range): 8.51e-09
+```
+
+| link | what is shown | for | how |
+|---|---|---|---|
+| 1, 2 | L gives the equation; the energy is constant along it and is v dL/dv - L | all a1, a2, a3 | proved |
+| 3 | the discrete Lagrangian is h L((q0+q1)/2, (q1-q0)/h) | all a1, a2, a3 | proved |
+| 4 | a step solves its discrete equations up to a stated defect and a rest of at most 9.55e-19 | this program, H <= 1025/512 | proved |
+| 5 | exact arithmetic: H changes by at most 4.92e-18 per step | this program, H_0 <= 2, n <= 229400959014 | proved |
+| 6 | doubles: no overflow, and H changes by at most 1227/16 u E = 8.51e-15 per step | the same | proved |
+| 7 | the C file agrees with the program bit for bit, and one long run stays below the bound | 4 starts, 1 run | tested |
+
+The definitions are at the top of [LinksFamily.lean](lean/LinksFamily.lean). `lean/check_family.py` runs both files, and nine
+changed chains that Lean must reject; its record is `lean/check_family.json`.
+
+Not claimed: phase or position accuracy; that the step is symplectic; energies above 2E, more than N steps, or another h or
+other coefficients than those of the file; that the C program refines the Lean program (only tested). The bound of link 6
+is absolute, c u E per step, so for H far below E it is weak relative to H.
+
 ## What is not claimed
 
 - That the computed `q` is close to the true solution. Link 5 is about the energy only: the midpoint rule keeps the
   energy and still gets the phase wrong.
 - Anything about doubles outside the range of link 6, or about an energy the program itself would print.
-- Any other system or rule. The two Lagrangians, each with its own rule, are the only ones handled; the quartic with
-  `midpoint` is refused.
+- Any other system or rule. The Lagrangians of the three sections, each with its own rule, are the only ones handled; the
+  quartic with `midpoint` is refused.
 - A proved C printer or compiler.
 - Novelty.
 

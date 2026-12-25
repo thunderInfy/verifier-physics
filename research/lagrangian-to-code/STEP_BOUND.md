@@ -1,8 +1,9 @@
 # A calculated rounding bound for one step, and for N steps, of the energy-keeping method
 
-Research only; nothing here is in the pipeline. The bound for the quartic oscillator in ROUNDING.md is a hand proof. Here
-the same kind of bound comes from a calculation that Lean checks: for one step, and from it for N steps by induction. A
-second potential then needs generated data and no further hand proof.
+The bound for the quartic oscillator in ROUNDING.md is a hand proof. Here the same kind of bound comes from a calculation
+that Lean checks: for one step, and from it for N steps by induction. A second potential then needs generated data and no
+further hand proof. The pipeline uses these theorems for an input file with `values`
+([README.md](README.md#third-system-even-polynomial-potentials)); its quartic oscillator still uses the hand proof.
 
 ## What is proved
 
