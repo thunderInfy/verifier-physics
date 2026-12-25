@@ -22,14 +22,21 @@
   "lean/PhysVerify/Update.lean": "d51eadf2367bec251308e93c5d4b1e85095d359e343e555c079acff4c15bcdf4",
   "lean/PhysVerify/UpdateOrder.lean": "b5b2102b023c2ade7efbe73968319cfc2648bb28934236d8d24163d8c26812ec",
   "lean/PhysVerify/WellPosed.lean": "1504bd67933ab59c79bdc850e688f223dc4c57326f521ccbe1282c8284171d51",
+  "physverify/chain_c.py": "aef06cbf5d2c2019df4569b8311b36b2464d306c38f2451583305b9a5a2c5b17",
   "physverify/conserved.py": "9350925032f1ace40199a782198516a6d245b816ad84141d8ede81cf08eab233",
   "physverify/derivation.py": "e24d75c354b9d6038a8fe55a3c64fca8c9b57f04e3521e439d1764270b4cd980",
   "physverify/expr.py": "54952e96e7e09cfa26b6fea550403f76f05213ee47eb66b1e3a89e040a1b39e4",
+  "physverify/kernel_c.py": "d3d10c95e0fd1146f590a351dab8aac6afb498a5295655fc992382f5d707d62b",
   "physverify/lean_backend.py": "f17b3d4a9624d69485022974e42a7896155651acff9616aa526951403ebdbb87",
   "physverify/pipeline.py": "9788eca24369c80b8a4dfb780091006157d566d94793b9d403e0435cf49a4ef9",
-  "physverify/pipeline_chain.py": "a19f4d3c95ae065d9ac50ba0d1487f79ba66f6c3fe43747757a62a76df041157",
+  "physverify/pipeline_chain.py": "5f8e7487605bdccdc571c73bbdaca29b5dc280a7c05ddb2ba26db172b7a5abc4",
   "physverify/variational.py": "63dda97f79ead9f9af5bf307e0cf85ed7df1f44905c501f34df9a637dda0a9b3",
   "research/lagrangian-to-code/chain-sextic.json": "760046262596d9a7d630b9ed2be363794a5ef6587da36244323b61c57d785f3f",
+  "research/lagrangian-to-code/lean/CLoopReader.lean": "348ce404670dfdb5769cf420a2cd483b6c8776e87aa0a8de44233bd4a74a3258",
+  "research/lagrangian-to-code/lean/CLoopReaderDefined.lean": "7dada231461e06359c3595a74496d9cdc6f1c66734ff84d5e28422d73604ef06",
+  "research/lagrangian-to-code/lean/CLoopReaderProof.lean": "7da7bc0314604ed9ae5803d8a0045bedacbdde056b12b85d0176ceb38207cdb4",
+  "research/lagrangian-to-code/lean/CReader.lean": "1fb7b39d84f28cd18edb8f8d398fa8913a7037ba44918a4cc5e468191fea8203",
+  "research/lagrangian-to-code/lean/CReaderProof.lean": "9bf3ba08a67440105879173a9fe32708704d0133c185774f56760052033786bd",
   "research/lagrangian-to-code/lean/ChainBound.lean": "48f8e1dc88c7b4f5f4cbfbea2f4dabeb709a6c63af23776c3318f45617a18b88",
   "research/lagrangian-to-code/lean/ChainBoundEnergy.lean": "481814ebcf491446f507bd84fbd8fb7546344fd0e5f81a15c4f5d7aebdaf0ad3",
   "research/lagrangian-to-code/lean/ChainBoundExact.lean": "989608cdb642a876197250ac543c3e2669ecbad0650b879f7ab3dd6cd77e08e0",
@@ -46,9 +53,10 @@
   "research/lagrangian-to-code/lean/LinksChainS.lean": "d794b4a94686326437c203b380b1d483d1924c73bbbea6c829fcba4a75c7363e",
   "research/lagrangian-to-code/lean/LinksChainStep.lean": "285f39f32c19f4c6edba28eeb89ae16b8a4cda066888a7faf5534c994414e1e9",
   "research/lagrangian-to-code/lean/StepBoundEval.lean": "358b0921794dbdeab11d418de32439f6d50580e681c5663f235d0dd95b7ca00d",
-  "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8"
+  "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8",
+  "research/lagrangian-to-code/lean/check_c_loop_reader.py": "ca98c74f35bece612e9b5fc92dcea3036f5755c04e7c7478392dacc479a5ff1c"
  },
- "check_py_sha256": "907d5d667ef5265fec57a2246ced3470528f9f5c108fec48a9552bd68f9ae425",
+ "check_py_sha256": "4bf2d9d01193dc4c299539550879e34164c6ca223582636e59d5c5a823138bb2",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "headers": {
@@ -65,6 +73,11 @@
   "ChainBound": "import ChainBoundIterate\nimport ChainBoundEnergy\n",
   "ChainBoundS": "import ChainBound\n",
   "ChainBoundS1": "import ChainBoundS\n",
+  "CReader": "import PhysVerify.MidpointRounding\n",
+  "CReaderProof": "import CReader\n",
+  "CLoopReader": "import CReader\n",
+  "CLoopReaderProof": "import CReaderProof\nimport CLoopReader\nimport ChainProgram\n",
+  "CLoopReaderDefined": "import CLoopReaderProof\n",
   "LinksChain": "import ChainBound\nimport PhysVerify.Deriv\n",
   "LinksChainExec": "import LinksChain\nimport PhysVerify.Discrete\n",
   "LinksChainStep": "import LinksChainExec\n",
@@ -73,88 +86,113 @@
  "runs": {
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 17.57,
-   "peak_kb": 3011260
+   "wall_s": 15.01,
+   "peak_kb": 3020256
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 15.31,
-   "peak_kb": 2987696
+   "wall_s": 14.33,
+   "peak_kb": 2999412
   },
   "ChainProgram": {
    "exit": 0,
-   "wall_s": 12.65,
-   "peak_kb": 3016388
+   "wall_s": 13.44,
+   "peak_kb": 3032860
   },
   "CoupledExact": {
    "exit": 0,
-   "wall_s": 13.06,
-   "peak_kb": 2986648
+   "wall_s": 13.43,
+   "peak_kb": 2998876
   },
   "ChainBoundExact": {
    "exit": 0,
-   "wall_s": 12.19,
-   "peak_kb": 2992488
+   "wall_s": 12.66,
+   "peak_kb": 3000456
   },
   "ChainBoundWindow": {
    "exit": 0,
-   "wall_s": 7.14,
-   "peak_kb": 2972580
+   "wall_s": 6.34,
+   "peak_kb": 2986208
   },
   "ChainBoundRound": {
    "exit": 0,
-   "wall_s": 9.96,
-   "peak_kb": 2960544
+   "wall_s": 7.19,
+   "peak_kb": 2974944
   },
   "ChainBoundSound": {
    "exit": 0,
-   "wall_s": 65.69,
-   "peak_kb": 3046072
+   "wall_s": 22.79,
+   "peak_kb": 3080248
   },
   "ChainBoundIterate": {
    "exit": 0,
-   "wall_s": 61.27,
-   "peak_kb": 2986856
+   "wall_s": 8.9,
+   "peak_kb": 3003164
   },
   "ChainBoundEnergy": {
    "exit": 0,
-   "wall_s": 33.35,
-   "peak_kb": 3011020
+   "wall_s": 38.39,
+   "peak_kb": 3019152
   },
   "ChainBound": {
    "exit": 0,
-   "wall_s": 11.06,
-   "peak_kb": 2980616
+   "wall_s": 9.88,
+   "peak_kb": 3001184
   },
   "ChainBoundS": {
    "exit": 0,
-   "wall_s": 30.38,
-   "peak_kb": 3219892
+   "wall_s": 37.65,
+   "peak_kb": 3202248
   },
   "ChainBoundS1": {
    "exit": 0,
-   "wall_s": 19.47,
-   "peak_kb": 3164520
+   "wall_s": 24.93,
+   "peak_kb": 3171784
+  },
+  "CReader": {
+   "exit": 0,
+   "wall_s": 6.46,
+   "peak_kb": 2941508
+  },
+  "CReaderProof": {
+   "exit": 0,
+   "wall_s": 7.0,
+   "peak_kb": 2953628
+  },
+  "CLoopReader": {
+   "exit": 0,
+   "wall_s": 7.45,
+   "peak_kb": 2959184
+  },
+  "CLoopReaderProof": {
+   "exit": 0,
+   "wall_s": 9.3,
+   "peak_kb": 2981364
+  },
+  "CLoopReaderDefined": {
+   "exit": 0,
+   "wall_s": 13.81,
+   "peak_kb": 3023348
   },
   "LinksChain": {
    "exit": 0,
-   "wall_s": 4.56,
-   "peak_kb": 2941720
+   "wall_s": 5.24,
+   "peak_kb": 2947940
   },
   "LinksChainExec": {
    "exit": 0,
-   "wall_s": 18.24,
-   "peak_kb": 3021980
+   "wall_s": 7.77,
+   "peak_kb": 3033512
   },
   "LinksChainStep": {
    "exit": 0,
-   "wall_s": 17.12,
-   "peak_kb": 3066812
+   "wall_s": 38.55,
+   "peak_kb": 3077656
   },
   "LinksChainS": {
    "exit": 0,
-   "wall_s": 19.96,
-   "peak_kb": 3219116
+   "wall_s": 32.21,
+   "peak_kb": 3226904
   }
  },
  "axioms": {
@@ -268,7 +306,8 @@
    "4": "VERIFIED",
    "5": "VERIFIED",
    "6": "VERIFIED",
-   "7": "NOT DONE"
+   "7a": "VERIFIED",
+   "7b": "TESTED"
   },
   "report": [
    "[1] VERIFIED: L gives the 3 equations of motion qi_ddot = V'(s_(i+1)) - V'(s_i), symbolic in a1, a2, a3.",
@@ -299,15 +338,76 @@
    "      by 0. The bound is absolute: for H_0 far below 1 it is weak. Range: h = 1/8, H_0 <= 1, k <= 34,176,184,128",
    "      backed by: Lean theorems energy_of_lagrangian, is_the_chain, link3, slope_of_program, link6",
    "      trusted:   Lean and Mathlib; the definitions Link6, IsLagrangian, IsHamiltonian, chainProg, RExec, IsNearest, Check and the generated expressions in Chain.lean. It says nothing about C: that is link 7",
-   "[7] NOT DONE: the C text",
-   "      backed by: nothing",
-   "      trusted:   nothing",
-   "      note:      not done for the chain yet",
+   "[7a] VERIFIED: the text of step.c reads back as the program of link 6 (chainProg 3 sexticD 20): theorem reads_back.",
+   "      Link 6 holds for the program that our reader reads: theorem text_to_bound. That program reads no variable",
+   "      before it has a value: theorem text_defined.",
+   "      NOT proved: that every index is inside its own array. The trusted reader `readLoops` checks that",
+   "      backed by: Lean theorems reads_back, text_to_bound, text_defined",
+   "      trusted:   Lean and Mathlib; our reader `readLoops` with its index check (CLoopReader.lean, CReader.lean): what this small",
+   "                 part of C means; REval and RExec (what a rounded run of a program is); the comparison of the bytes of",
+   "                 step.c with the text in Chain.lean, in Python",
+   "[7b] TESTED: the compiler and the hardware do what the reader says",
+   "      backed by: 4 starts x 1000 steps x 6 doubles, every bit equal to the Python doubles; cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 -O2 -std=c99 -ffp-contract=off",
+   "      trusted:   the compiler with these flags (no fused or reordered operations); the hardware (rounds to nearest, keeps",
+   "                 subnormal numbers); <math.h>; the caller main.c; a test is not a proof",
+   "      note:      the starts are inside the range of link 6. H_0 / H_max, from exact fractions: 0.999999, 0.999999, 0.5, 0.001",
    "",
    "Links 1 to 6 are proved for this n, at these coefficients and this h, for energies and steps up to the limits in the",
-   "rows. Link 7 is not done for the chain yet: nothing here is about C. Links 5 and 6 bound the energy only. The",
-   "program is not shown to be symplectic, and nothing is claimed about phase or position."
+   "rows. Link 7a is proved, given our reader of C: the bytes of step.c mean the program of link 6. Not covered: the C",
+   "compiler and the hardware are tested (7b), not proved. That each index is inside its array is checked by the trusted",
+   "reader, not proved. Links 5 and 6 bound the energy only: nothing is claimed about phase or position, and the program",
+   "is not shown to be symplectic. Numbers other than those of the certificates are refused."
   ]
+ },
+ "commands": {
+  "n = 3, H_max = 1": {
+   "exit": 0,
+   "wall_s": 24.76,
+   "peak_kb": 3180032,
+   "verdicts": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "VERIFIED",
+    "7b": "TESTED"
+   },
+   "tail": "t fractions: 0.999999, 0.999999, 0.5, 0.001\n\nLinks 1 to 6 are proved for this n, at these coefficients and this h, for energies and steps up to the limits in the\nrows. Link 7a is proved, given our reader of C: the bytes of step.c mean the program of link 6. Not covered: the C\ncompiler and the hardware are tested (7b), not proved. That each index is inside its array is checked by the trusted\nreader, not proved. Links 5 and 6 bound the energy only: nothing is claimed about phase or position, and the program\nis not shown to be symplectic. Numbers other than those of the certificates are refused.\n"
+  },
+  "n = 3, H_max = 2": {
+   "exit": 0,
+   "wall_s": 24.63,
+   "peak_kb": 3181504,
+   "verdicts": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "VERIFIED",
+    "7b": "TESTED"
+   },
+   "tail": "t fractions: 0.999999, 0.999999, 0.5, 0.001\n\nLinks 1 to 6 are proved for this n, at these coefficients and this h, for energies and steps up to the limits in the\nrows. Link 7a is proved, given our reader of C: the bytes of step.c mean the program of link 6. Not covered: the C\ncompiler and the hardware are tested (7b), not proved. That each index is inside its array is checked by the trusted\nreader, not proved. Links 5 and 6 bound the energy only: nothing is claimed about phase or position, and the program\nis not shown to be symplectic. Numbers other than those of the certificates are refused.\n"
+  },
+  "n = 32, H_max = 2": {
+   "exit": 0,
+   "wall_s": 1024.52,
+   "peak_kb": 6903732,
+   "verdicts": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "VERIFIED",
+    "7b": "TESTED"
+   },
+   "tail": "t fractions: 0.999999, 0.999999, 0.5, 0.001\n\nLinks 1 to 6 are proved for this n, at these coefficients and this h, for energies and steps up to the limits in the\nrows. Link 7a is proved, given our reader of C: the bytes of step.c mean the program of link 6. Not covered: the C\ncompiler and the hardware are tested (7b), not proved. That each index is inside its array is checked by the trusted\nreader, not proved. Links 5 and 6 bound the energy only: nothing is claimed about phase or position, and the program\nis not shown to be symplectic. Numbers other than those of the certificates are refused.\n"
+  }
  },
  "traps": {
   "a1 of the spring between 1 and 2 is doubled": {
@@ -318,8 +418,11 @@
     "4": "UNKNOWN",
     "5": "UNKNOWN",
     "6": "UNKNOWN",
-    "7": "NOT DONE"
+    "7a": "UNKNOWN",
+    "7b": "TESTED"
    },
+   "7a": "text_to_bound rests on link 6, which is UNKNOWN",
+   "7b": "4 starts x 1000 steps x 6 doubles, every bit equal to the Python doubles; cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 -O2 -std=c99 -ffp-contract=off",
    "lean_proves_not_the_chain": true
   },
   "the spring between 1 and 2 has q2 + q1": {
@@ -330,8 +433,11 @@
     "4": "UNKNOWN",
     "5": "UNKNOWN",
     "6": "UNKNOWN",
-    "7": "NOT DONE"
+    "7a": "UNKNOWN",
+    "7b": "TESTED"
    },
+   "7a": "text_to_bound rests on link 6, which is UNKNOWN",
+   "7b": "4 starts x 1000 steps x 6 doubles, every bit equal to the Python doubles; cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 -O2 -std=c99 -ffp-contract=off",
    "lean_proves_not_the_chain": true
   },
   "a wall spring is missing": {
@@ -342,8 +448,11 @@
     "4": "UNKNOWN",
     "5": "UNKNOWN",
     "6": "UNKNOWN",
-    "7": "NOT DONE"
+    "7a": "UNKNOWN",
+    "7b": "TESTED"
    },
+   "7a": "text_to_bound rests on link 6, which is UNKNOWN",
+   "7b": "4 starts x 1000 steps x 6 doubles, every bit equal to the Python doubles; cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 -O2 -std=c99 -ffp-contract=off",
    "lean_proves_not_the_chain": true
   },
   "a spring between 1 and 3 is added": {
@@ -354,9 +463,112 @@
     "4": "UNKNOWN",
     "5": "UNKNOWN",
     "6": "UNKNOWN",
-    "7": "NOT DONE"
+    "7a": "UNKNOWN",
+    "7b": "TESTED"
    },
+   "7a": "text_to_bound rests on link 6, which is UNKNOWN",
+   "7b": "4 starts x 1000 steps x 6 doubles, every bit equal to the Python doubles; cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 -O2 -std=c99 -ffp-contract=off",
    "lean_proves_not_the_chain": true
+  },
+  "one round fewer": {
+   "verdicts": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "UNKNOWN",
+    "7b": "TEST FAILED"
+   },
+   "7a": "reads_back: error: Tactic `decide` proved that the proposition LagrangianToCode.CLoopReader.parse 6 1 ['\\n', '#', 'i', 'n', 'c', 'l', 'u', 'd', 'e', ' ', '<', 'm', 'a', 't'",
+   "7b": "start 1, step 7: the C and the Python doubles differ",
+   "exit": 1,
+   "the_reader": "read as another program",
+   "lean_proves_it": true
+  },
+  "+ to - in t_y": {
+   "verdicts": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "UNKNOWN",
+    "7b": "TEST FAILED"
+   },
+   "7a": "reads_back: error: Tactic `decide` proved that the proposition LagrangianToCode.CLoopReader.parse 6 1 ['\\n', '#', 'i', 'n', 'c', 'l', 'u', 'd', 'e', ' ', '<', 'm', 'a', 't'",
+   "7b": "start 1, step 1: the C and the Python doubles differ",
+   "exit": 1,
+   "the_reader": "read as another program",
+   "lean_proves_it": true
+  },
+  "a constant of the slope: 1/9 for 1/8": {
+   "verdicts": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "UNKNOWN",
+    "7b": "TEST FAILED"
+   },
+   "7a": "reads_back: error: Tactic `decide` failed for proposition LagrangianToCode.CLoopReader.parse 6 1 ['\\n', '#', 'i', 'n', 'c', 'l', 'u', 'd', 'e', ' ', '<', 'm', 'a', 't', 'h'",
+   "7b": "start 1, step 1: the C and the Python doubles differ",
+   "exit": 1,
+   "the_reader": "read as another program",
+   "lean_proves_it": true
+  },
+  "an index outside its array: t_d[i + 2]": {
+   "verdicts": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "UNKNOWN",
+    "7b": "TEST FAILED"
+   },
+   "7a": "reads_back: error: Tactic `decide` proved that the proposition LagrangianToCode.CLoopReader.parse 6 1 ['\\n', '#', 'i', 'n', 'c', 'l', 'u', 'd', 'e', ' ', '<', 'm', 'a', 't'",
+   "7b": "start 1, step 1: the C and the Python doubles differ",
+   "exit": 1,
+   "the_reader": "refused by the reader",
+   "lean_proves_it": true
+  },
+  "the C for H_max = 1 (J = 20), with H_max = 2 (J = 35)": {
+   "verdicts": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "UNKNOWN",
+    "7b": "TEST FAILED"
+   },
+   "7a": "reads_back: error: Tactic `decide` proved that the proposition LagrangianToCode.CLoopReader.parse 6 1 ['\\n', '#', 'i', 'n', 'c', 'l', 'u', 'd', 'e', ' ', '<', 'm', 'a', 't'",
+   "7b": "start 1, step 10: the C and the Python doubles differ",
+   "exit": 1,
+   "the_reader": "read as another program",
+   "lean_proves_it": true
+  },
+  "step.c changed after Chain.lean was written: 1/9 for 1/8": {
+   "verdicts": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "UNKNOWN",
+    "7b": "NOT TESTED"
+   },
+   "7a": "the text in Chain.lean is not the text of step.c",
+   "7b": "the text in Chain.lean is not the text of step.c",
+   "exit": 1
   },
   "the certificate for n <= 32, used for springs with a2 doubled": {
    "lean_proves_check_is_false": true
