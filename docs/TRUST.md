@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-115 files, 2,185 top-level functions and classes, 31,412 lines.
+115 files, 2,185 top-level functions and classes, 31,414 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1326 | 19,176 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1326 | 19,178 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,086 | 11 |
 | io | 127 | 1,651 | 147 |
 | utils | 137 | 1,070 | 283 |
 | services | 495 | 0 | 6,855 |
 | cli | 58 | 183 (bench plumbing, run decisions and reporting) | 938 |
-| total | 2,185 | 23,166 | 8,246 |
+| total | 2,185 | 23,168 | 8,246 |
 
-So 74% of the package is trusted today, and kernel/ would hold 19,188 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 19,190 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -150,6 +150,9 @@ The total is 23,141 of 31,387 (74%).
 
 Our bound for one jump also decides fixed-step runs (2026-12-25; `_fixed_steps`, `_accepted_steps`, `with_jump_route`). That adds 25 trusted
 lines. The total is 23,166 of 31,412 (74%).
+
+That bound is refused unless the supplied report has exactly one spec-level row of each of H2, H3 and H4 with an accepted status
+(2026-12-25; `_premise`, `with_jump_route`). That adds two trusted lines. The total is 23,168 of 31,414 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
@@ -595,8 +598,8 @@ domain, io, utils, kernel, services, cli.
 | `spec/convergence.py` | `_spec_level` | io | T | Selects the report by spec hash or regenerates it with `--fresh`. Wrong retrieval can mislabel a run or block selection. The CLI assumes a readable report with the expected structure and a matching scheme. It needs no cached run rows. |
 | `spec/convergence.py` | (module level) | domain | T | The hypothesis definitions, `_SPEC_IDS`, status and assurance strings and argument references determine which claims get run decisions and what those decisions say. The count includes all module statements. |
 | `spec/convergence.py` | `_selected_row`, `_checked_h5`, `c_mono` | kernel | T | Select by spec slug, normalize with `schemes.exact_numbers`, validate named claims, exclude systems and class-only rows, check `undefined` and require guarded VERIFIED monotonicity. Read a positive `limits.fraction` of the spec's `monotone_cfl`. Require a single report matching slug and name and agreement on the verified CFL left side and exact bound. A wrong bound can change H6 and H7v. |
-| `spec/convergence.py` | `_guarded`, `_premise`, `_h2_issue`, `_checked_cfl` | kernel | T | Apply `schemes._run`, `_on_the_domain` and `_nonempty`. Require one spec row per checked premise with matching status. Share the H5 result and, only if it succeeds, check conservation for H6. A missed guard or mismatched premise can wrongly support the induction. |
-| `spec/convergence.py` | `required_for`, `_run_hypotheses`, `run_rows`, `with_per_step`, `with_jump_route`, `_row` | kernel | T | Bind the selected PDE, scheme, optional params and claimed bound. Keep only H1–H5 by ID, build H6–H11 from the current claims and link, apply the H6 guard and insert H7v after H7. `with_jump_route` asks H1–H5, H8 and H9 as for a fixed step and that the link found the flux to be Godunov's for Burgers, and for a variable step takes the route's summary only when `jump_route` holds too (for a fixed step the summary and exit stay the link's); for data of one sign it accepts efix=False if the flux with the fix is the spec's. Its exit is 0 only when the run reached the requested time, else 3. A wrong choice can misstate the claim, verdict or support, including an argument citation. |
+| `spec/convergence.py` | `_guarded`, `_premise`, `_h2_issue`, `_checked_cfl` | kernel | T | Apply `schemes._run`, `_on_the_domain` and `_nonempty`. Require one spec row per checked premise with matching status; for our bound for one jump, one spec row of each of H2, H3 and H4 with an accepted status. Share the H5 result and, only if it succeeds, check conservation for H6. A missed guard or mismatched premise can wrongly support the induction. |
+| `spec/convergence.py` | `required_for`, `_run_hypotheses`, `run_rows`, `with_per_step`, `with_jump_route`, `_row` | kernel | T | Bind the selected PDE, scheme, optional params and claimed bound. Keep only H1–H5 by ID, build H6–H11 from the current claims and link, apply the H6 guard and insert H7v after H7. `with_jump_route` asks H1–H5, H8 and H9 as for a fixed step (H2–H4 read from the supplied report by `_premise`) and that the link found the flux to be Godunov's for Burgers, and for a variable step takes the route's summary only when `jump_route` holds too (for a fixed step the summary and exit stay the link's); for data of one sign it accepts efix=False if the flux with the fix is the spec's. Its exit is 0 only when the run reached the requested time, else 3. A wrong choice can misstate the claim, verdict or support, including an argument citation. |
 | `spec/convergence.py` | `per_step_row`, `_per_step_row` | kernel | T | Direct `per_step_row` calls (also `with_per_step` without `checked_h5`) assume a configuration from `read_setup`, the corresponding PDE flux and a correct H5 for the scheme. Here `c_mono` reads the supplied status and bound without a spec recheck. Callers supplying a checked pair must establish it themselves. For each logged accepted step both local and initial-hull Courant numbers must be at most binary64 `cfl_max` and strictly below H5's bound. Missed outputs are flagged separately. H7v does not establish solver equivalence (H9). |
 | `spec/convergence.py` | `main` | cli | T | Validates the selected binding before report retrieval. Passes the current link and checked premises to the run decisions and uses the same H5 for H7v. Prints the selected bound or its absence and returns the link exit, or, for a variable step, the exit of our bound for one jump when it holds (0 if the run reached the requested time, else 3). Bypassing these checks can misstate H6, H7v or H9. |
 | `spec/convergence.py` | `_cell`, `render` | cli | T | The text CLI pairs each run hypothesis with its status and prints the link verdicts. A formatting error can attach PASS or REFUTED to the wrong claim. This classification does not validate cached content. |

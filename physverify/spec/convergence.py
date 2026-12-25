@@ -577,9 +577,9 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict, *, checked_cfl=None, the
         r = dict(r, link_lines=mine)
         bad = s["not met"].get(h)
         open_ = s["not decided"].get(h)
-        if h in MAX_PRINCIPLE:
+        if h in CONVERGENCE:
             # Keep incomplete cached premises displayable.
-            r = {"hypothesis": "Monotonicity" if h == "H5" else "Conservation form",
+            r = {"hypothesis": dict(H2="Conservation form", H3="Consistency", H4="Lipschitz flux", H5="Monotonicity")[h],
                  "status": NOT_CERTIFIED, "assurance": NONE, "reason": f"Incomplete {h} row", **r}
         if h not in _SPEC_IDS:
             if bad:
@@ -634,7 +634,9 @@ def _approx(x: Fraction) -> str:
     return f"{x.numerator}/{x.denominator} (≈ {float(x):.17g})" if x.denominator != 1 else str(x)
 
 
-def _premise(scheme: dict, hid: str, recheck: dict | None) -> tuple:
+def _premise(scheme: dict, hid: str, recheck: dict | None, accepted: tuple = ()) -> tuple:
+    """The one `hid` row of a supplied report, or why it cannot be used. With a recheck its status must agree; with
+    `accepted` its status must be one of these; with either it must be a spec-level row."""
     rows = [r for r in scheme["hypotheses"] if isinstance(r, dict) and r.get("id") == hid]
     if len(rows) != 1:
         return None, f"expected one {hid} row, found {len(rows)}"
@@ -644,8 +646,10 @@ def _premise(scheme: dict, hid: str, recheck: dict | None) -> tuple:
         expected = {C.VERIFIED: CERTIFIED, C.REFUTED: REFUTED}.get(status, NOT_CERTIFIED)
         if row.get("status") != expected:
             return None, f"reported {hid} status disagrees with the {FLUX_CHECKS[hid]} recheck ({status})"
-        if row.get("level") != "spec":
-            return None, f"expected a spec-level {hid} row"
+    if (recheck is not None or accepted) and row.get("level") != "spec":
+        return None, f"expected a spec-level {hid} row"
+    if accepted and row.get("status") not in accepted:
+        return None, f"{hid} is {row['status']}" if "status" in row else f"{hid} has no status"
     return row, None
 
 
@@ -784,7 +788,7 @@ def with_per_step(scheme: dict, config: dict, flux: str, *, checked_h5=None) -> 
     return dict(scheme, hypotheses=rows[:at] + [h7v] + rows[at:])
 
 
-def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple) -> dict:
+def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple, supplied: dict) -> dict:
     """The report of a run, with our bound for one jump in run["route"] (clawpack.jump_route, on the H7v row's step log)
     once H1-H5, H8 and H9 hold as for the fixed step and the link found the flux to be Godunov's for Burgers. Fixed step:
     nothing else changes, so the summary, verdict and exit code stay the cited theorem's. Variable step, which that
@@ -793,12 +797,13 @@ def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple) -> dict:
     reached T, and 3 (undecided, for the run as asked) when it is covered up to an earlier time. No hypothesis row
     changes: H6, H7, H10 and H11 are the fixed-step theorem's. dt_variable not read: unchanged. H9 with efix=False: the route
     takes the run for data of one sign, where it is the run with the fix (clawpack.same_run_without_fix), and only if
-    the flux with the fix is the spec's."""
+    the flux with the fix is the spec's. H2, H3 and H4 are read by H6's rule (_premise) from `supplied`, the spec-level
+    report behind `scheme`: run_rows sets every level to spec and fills in what a row lacks."""
     from ..solvers import clawpack as K
     known, variable, _ = K._variable(res["config"])
     if known != "ok":
         return scheme
-    status = {r["id"]: r for r in scheme["hypotheses"]}
+    h7v = next(r for r in scheme["hypotheses"] if r["id"] == "H7v")
     s, (h5, issue) = res["summary"], checked_cfl
     mine = {"H6": ["cfl_bound"], "H7": ["dt_variable=True"], "H10": ["data_class"], "H11": ["bc_certificate"]}  # the route's own
     with_fix = res.get("implied_flux_with_fix") == "PASS" and K.same_run_without_fix(res["config"])
@@ -806,12 +811,12 @@ def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple) -> dict:
         mine["H9"] = [x for x in s["not met"].get("H9", []) if x == "efix=False" or x.startswith("implied flux fails")]
     reasons = [f"{h} {word}: {', '.join(left)}" for word, lines in (("not met", s["not met"]), ("not decided", s["not decided"]))
                for h in lines for left in [[x for x in lines[h] if x not in mine.get(h, [])]] if left]
-    reasons += [f"{h} is {status[h]['status']}" for h, ok in (("H2", (CERTIFIED,)), ("H3", (CERTIFIED,)),
-                                                             ("H4", (CERTIFIED, ARGUED))) if status[h]["status"] not in ok]
-    reasons += [issue] if issue else [] if h5[0] is not None else ["no checked H5 bound"]
+    accepted = {"H2": (CERTIFIED,), "H3": (CERTIFIED,), "H4": (CERTIFIED, ARGUED)}
+    reasons += [why for h, ok in accepted.items() for why in [_premise(supplied, h, None, ok)[1]] if why]
+    reasons += [issue] * (issue not in reasons) if issue else [] if h5[0] is not None else ["no checked H5 bound"]
     if not with_fix and not any(ln["check"] == "implied flux" and ln["verdict"] == "PASS" for ln in res["flux"]):
         reasons.append("the flux is not shown to be Godunov's for Burgers")
-    route = K.jump_route(res["config"], status["H7v"].get("step_log"), status["H7v"].get("reason", ""))
+    route = K.jump_route(res["config"], h7v.get("step_log"), h7v.get("reason", ""))
     if reasons or route["verdict"] != "HOLDS":
         kept = {k: route[k] for k in ("by", "argued", "numbers") if k in route}
         return dict(scheme, run=dict(scheme["run"], route={**kept, "verdict": "REFUSED", "reasons": reasons + route["reasons"]}))
@@ -950,7 +955,7 @@ def main(argv=None) -> int:
         current = run_rows(rep["schemes"][0], res, K.HYPOTHESIS, checked_cfl=cfl,
                            theorem=spec_theorem(hashlib.sha256(data).hexdigest()))
         current = with_per_step(current, res["config"], spec["system"]["pde"]["flux"], checked_h5=cfl[0])
-        current = with_jump_route(current, res, cfl)
+        current = with_jump_route(current, res, cfl, rep["schemes"][0])
         rep = dict(rep, run={"setup": a.run, "required": required, **told}, schemes=[current])
         code = current["run"]["exit"]
     if a.json:

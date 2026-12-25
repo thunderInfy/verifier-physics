@@ -26,10 +26,10 @@ OUTSIDE = "a > 0 > b is outside our statement. This is a limit of our proof, not
 GODUNOV = {"check": "implied flux", "verdict": "PASS"}       # the link's line that the flux is Godunov's
 
 
-def report(path, *flags):
+def report(path, *flags, spec=ROOT / "specs/burgers.json"):
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        code = V.main([str(ROOT / "specs/burgers.json"), "--scheme", "godunov", "--run", str(path), *flags])
+        code = V.main([str(spec), "--scheme", "godunov", "--run", str(path), *flags])
     return code, buf.getvalue()
 
 
@@ -380,21 +380,73 @@ def test_a_jump_at_a_cell_centre_adds_the_gap(config):
 @pytest.mark.parametrize("row,status", [("H2", V.NOT_CERTIFIED), ("H3", V.NOT_CERTIFIED), ("H4", V.REFUTED)])
 def test_the_spec_rows_are_needed(config, row, status):
     """H2-H4 must hold as for the fixed step; H5 comes through the checked bound and its issue."""
-    rows = [{"id": h, "status": V.CERTIFIED} for h in ("H2", "H3", "H4", "H5")] + [
+    rows = [{"id": h, "level": "spec", "status": V.CERTIFIED} for h in ("H2", "H3", "H4", "H5")] + [
         {"id": "H7v", "status": V.CERTIFIED, "step_log": log((DX, 1))}]
     old = {"summary": "x", "verdict": "NOT COVERED", "exit": 1}
     res = {"config": config, "summary": {"not met": {"H7": ["dt_variable=True"]}, "not decided": {}}, "flux": [GODUNOV]}
     scheme = {"hypotheses": rows, "run": old}
     good = ((Fr(1), None), None)
-    assert V.with_jump_route(scheme, res, good)["run"]["verdict"] == "COVERED"
+    assert V.with_jump_route(scheme, res, good, scheme)["run"]["verdict"] == "COVERED"
     bad = dict(scheme, hypotheses=[dict(r, status=status) if r["id"] == row else r for r in rows])
-    out = V.with_jump_route(bad, res, good)["run"]
+    out = V.with_jump_route(bad, res, good, bad)["run"]
     assert out["route"]["reasons"] == [f"{row} is {status}"] and {k: out[k] for k in old} == old
-    out = V.with_jump_route(scheme, res, ((Fr(1), None), "the spec's bound is stale"))["run"]
+    out = V.with_jump_route(scheme, res, ((Fr(1), None), "the spec's bound is stale"), scheme)["run"]
     assert out["route"]["reasons"] == ["the spec's bound is stale"] and out["verdict"] == "NOT COVERED"
     for flux in ([], [dict(GODUNOV, verdict="REFUTED")], [dict(GODUNOV, verdict="UNRESOLVED")], [dict(GODUNOV, check="conservation")]):
-        out = V.with_jump_route(scheme, dict(res, flux=flux), good)["run"]
+        out = V.with_jump_route(scheme, dict(res, flux=flux), good, scheme)["run"]
         assert out["route"]["reasons"] == ["the flux is not shown to be Godunov's for Burgers"] and out["exit"] == 1
+
+
+DAMAGE = {"missing": "expected one {} row, found 0", "duplicated": "expected one {} row, found 2",
+          "duplicated, first one refuted": "expected one {} row, found 2", "no status": "{} has no status",
+          "wrong level": "expected a spec-level {} row"}
+
+
+@pytest.fixture
+def with_damage(tmp_path):
+    """The run-mode result of a setup, read from a copy of the committed report whose godunov row has one damaged row."""
+    def go(setup, hid, damage, *flags):
+        spec = tmp_path / "burgers.json"
+        spec.write_bytes((ROOT / "specs/burgers.json").read_bytes())
+        rep = json.loads((ROOT / "specs/generated/burgers/convergence_report.json").read_bytes())
+        rows = next(s for s in rep["schemes"] if s["slug"] == "godunov")["hypotheses"]
+        i, = [i for i, r in enumerate(rows) if r["id"] == hid]
+        if damage == "missing":
+            del rows[i]
+        elif damage == "duplicated":
+            rows.append(dict(rows[i]))
+        elif damage == "duplicated, first one refuted":
+            rows.insert(i, dict(rows[i], status=V.REFUTED))
+        elif damage == "no status":
+            del rows[i]["status"]
+        elif damage == "wrong level":
+            rows[i]["level"] = "run"
+        cached = tmp_path / "generated/burgers/convergence_report.json"
+        cached.parent.mkdir(parents=True, exist_ok=True)
+        cached.write_text(json.dumps(rep))
+        return report(FIX / setup, *flags, spec=spec)
+    return go
+
+
+@pytest.mark.parametrize("setup", ["setup_fixed_step.py", "setup_variable_step.py"], ids=["fixed", "variable"])
+@pytest.mark.parametrize("hid", ["H2", "H3", "H4"])
+@pytest.mark.parametrize("damage", DAMAGE)
+def test_a_damaged_premise_row_refuses_the_route(with_damage, setup, hid, damage):
+    """Run mode needs exactly one spec-level row of H2, H3 and H4 with an accepted status, for a fixed and a variable step.
+    The cited theorem's summary, verdict and exit code stay those of the undamaged report."""
+    code, out = with_damage(setup, hid, None, "--json")
+    whole = json.loads(out)["schemes"][0]["run"]
+    assert (code, whole["verdict"], whole["route"]["verdict"]) == (0, "COVERED", "HOLDS")
+    cited = whole.get("fixed_step", whole)
+    code, out = with_damage(setup, hid, damage, "--json")
+    r, why = json.loads(out)["schemes"][0]["run"], DAMAGE[damage].format(hid)
+    assert r["route"]["verdict"] == "REFUSED" and "text" not in r["route"]
+    assert r["route"]["reasons"].count(why) == 1 and all(hid in w for w in r["route"]["reasons"])
+    assert code == r["exit"] and all(r[k] == cited[k] for k in ("summary", "verdict", "exit"))
+    assert (r["verdict"] == "COVERED") == (setup == "setup_fixed_step.py")
+    assert not {"fixed_step", "covered_to", "reached_T"} & set(r)
+    text_code, text = with_damage(setup, hid, damage)
+    assert text_code == code and why in text
 
 
 # ------------------------------------------------------------------ the notebook's runs
