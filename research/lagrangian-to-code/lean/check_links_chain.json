@@ -54,7 +54,7 @@
   "research/lagrangian-to-code/lean/LinksChainStep.lean": "285f39f32c19f4c6edba28eeb89ae16b8a4cda066888a7faf5534c994414e1e9",
   "research/lagrangian-to-code/lean/StepBoundEval.lean": "358b0921794dbdeab11d418de32439f6d50580e681c5663f235d0dd95b7ca00d",
   "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8",
-  "research/lagrangian-to-code/lean/check_c_loop_reader.py": "ca98c74f35bece612e9b5fc92dcea3036f5755c04e7c7478392dacc479a5ff1c"
+  "research/lagrangian-to-code/lean/check_c_loop_reader.py": "efd8f0bf6ba39f72c316560eec31cb087a9a2b380a437683dae051acd57e112f"
  },
  "check_py_sha256": "4bf2d9d01193dc4c299539550879e34164c6ca223582636e59d5c5a823138bb2",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
@@ -86,113 +86,113 @@
  "runs": {
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 15.01,
-   "peak_kb": 3020256
+   "wall_s": 13.36,
+   "peak_kb": 3024196
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 14.33,
-   "peak_kb": 2999412
+   "wall_s": 12.23,
+   "peak_kb": 3002836
   },
   "ChainProgram": {
    "exit": 0,
-   "wall_s": 13.44,
-   "peak_kb": 3032860
+   "wall_s": 8.05,
+   "peak_kb": 3021004
   },
   "CoupledExact": {
    "exit": 0,
-   "wall_s": 13.43,
-   "peak_kb": 2998876
+   "wall_s": 9.54,
+   "peak_kb": 2994664
   },
   "ChainBoundExact": {
    "exit": 0,
-   "wall_s": 12.66,
-   "peak_kb": 3000456
+   "wall_s": 9.56,
+   "peak_kb": 3000136
   },
   "ChainBoundWindow": {
    "exit": 0,
-   "wall_s": 6.34,
-   "peak_kb": 2986208
+   "wall_s": 5.8,
+   "peak_kb": 2981884
   },
   "ChainBoundRound": {
    "exit": 0,
-   "wall_s": 7.19,
-   "peak_kb": 2974944
+   "wall_s": 6.62,
+   "peak_kb": 2974484
   },
   "ChainBoundSound": {
    "exit": 0,
-   "wall_s": 22.79,
-   "peak_kb": 3080248
+   "wall_s": 19.53,
+   "peak_kb": 3075916
   },
   "ChainBoundIterate": {
    "exit": 0,
-   "wall_s": 8.9,
-   "peak_kb": 3003164
+   "wall_s": 7.51,
+   "peak_kb": 3004592
   },
   "ChainBoundEnergy": {
    "exit": 0,
-   "wall_s": 38.39,
-   "peak_kb": 3019152
+   "wall_s": 25.92,
+   "peak_kb": 3027488
   },
   "ChainBound": {
    "exit": 0,
-   "wall_s": 9.88,
-   "peak_kb": 3001184
+   "wall_s": 8.14,
+   "peak_kb": 3000008
   },
   "ChainBoundS": {
    "exit": 0,
-   "wall_s": 37.65,
-   "peak_kb": 3202248
+   "wall_s": 21.33,
+   "peak_kb": 3211688
   },
   "ChainBoundS1": {
    "exit": 0,
-   "wall_s": 24.93,
-   "peak_kb": 3171784
+   "wall_s": 14.39,
+   "peak_kb": 3173232
   },
   "CReader": {
    "exit": 0,
-   "wall_s": 6.46,
-   "peak_kb": 2941508
+   "wall_s": 4.1,
+   "peak_kb": 2942144
   },
   "CReaderProof": {
    "exit": 0,
-   "wall_s": 7.0,
-   "peak_kb": 2953628
+   "wall_s": 4.31,
+   "peak_kb": 2954276
   },
   "CLoopReader": {
    "exit": 0,
-   "wall_s": 7.45,
-   "peak_kb": 2959184
+   "wall_s": 4.5,
+   "peak_kb": 2958908
   },
   "CLoopReaderProof": {
    "exit": 0,
-   "wall_s": 9.3,
-   "peak_kb": 2981364
+   "wall_s": 6.02,
+   "peak_kb": 2983644
   },
   "CLoopReaderDefined": {
    "exit": 0,
-   "wall_s": 13.81,
-   "peak_kb": 3023348
+   "wall_s": 8.34,
+   "peak_kb": 3029896
   },
   "LinksChain": {
    "exit": 0,
-   "wall_s": 5.24,
-   "peak_kb": 2947940
+   "wall_s": 3.8,
+   "peak_kb": 2947756
   },
   "LinksChainExec": {
    "exit": 0,
-   "wall_s": 7.77,
-   "peak_kb": 3033512
+   "wall_s": 6.76,
+   "peak_kb": 3033308
   },
   "LinksChainStep": {
    "exit": 0,
-   "wall_s": 38.55,
-   "peak_kb": 3077656
+   "wall_s": 12.48,
+   "peak_kb": 3086512
   },
   "LinksChainS": {
    "exit": 0,
-   "wall_s": 32.21,
-   "peak_kb": 3226904
+   "wall_s": 14.04,
+   "peak_kb": 3234196
   }
  },
  "axioms": {
@@ -362,8 +362,8 @@
  "commands": {
   "n = 3, H_max = 1": {
    "exit": 0,
-   "wall_s": 24.76,
-   "peak_kb": 3180032,
+   "wall_s": 22.06,
+   "peak_kb": 3179912,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -378,8 +378,8 @@
   },
   "n = 3, H_max = 2": {
    "exit": 0,
-   "wall_s": 24.63,
-   "peak_kb": 3181504,
+   "wall_s": 75.51,
+   "peak_kb": 3188904,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -394,8 +394,8 @@
   },
   "n = 32, H_max = 2": {
    "exit": 0,
-   "wall_s": 1024.52,
-   "peak_kb": 6903732,
+   "wall_s": 1011.94,
+   "peak_kb": 5202148,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",

@@ -91,13 +91,14 @@ which counts from 0). `link4_one_rho`: a program with the same positions and ano
 
   | n | `H_max` | wall time | peak memory | 7b: starts x steps x doubles | in the record |
   |---|---|---|---|---|---|
-  | 3 | 1 | 25 s | 3.2 GB | 4 x 1000 x 6 | yes |
-  | 3 | 2 | 25 s | 3.2 GB | 4 x 1000 x 6 | yes |
+  | 3 | 1 | 22 s | 3.2 GB | 4 x 1000 x 6 | yes |
+  | 3 | 2 | 76 s (25 s before) | 3.2 GB | 4 x 1000 x 6 | yes |
   | 8 | 2 | 61 s | 3.4 GB | 4 x 1000 x 16 | no |
   | 16 | 2 | 337 s | 4.2 GB | 4 x 500 x 32 | no |
-  | 32 | 2 | 1025 s | 6.9 GB | 4 x 250 x 64 | yes |
+  | 32 | 2 | 1012 s (1025 s before) | 5.2 GB (6.9 GB before) | 4 x 250 x 64 | yes |
 
-  The times are with the imported Lean files already compiled; the first run compiles them, 3 to 6 minutes more. The record is
+  "Before" is an earlier run of the same proofs. In the recorded run, tests ran on the same machine during the second and third row, so its
+  times and memory are less reliable; plan for 7 GB at n = 32. The times are with the imported Lean files already compiled; the first run compiles them, 3 to 6 minutes more. The record is
   `lean/check_links_chain.json`.
 - `lean/check_links_chain.py` also gives Lean four wrong Lagrangians for n = 3, with the program unchanged:
   a1 of one spring doubled, q2 + q1 in place of q2 - q1, a wall spring missing, and a spring between 1 and 3 added. Each time
