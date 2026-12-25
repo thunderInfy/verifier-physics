@@ -7,7 +7,6 @@ proof: the bound itself is proved in Lean. That Python rounds each operation to 
 test_midpoint_rounding.py."""
 from __future__ import annotations
 
-import dataclasses
 import json
 import random
 import re
@@ -31,26 +30,19 @@ CC = shutil.which("cc")
 START = {"q": 1.0, "p": 0.0, "h": 0.125, "lam": 1.0, "w": 1.0}      # H = 3/4
 
 
-ONCE = load_kernel({
-    "kind": "kernel", "name": "quartic oscillator", "state": ["q", "p"],
-    "symbols": {"q": {"dim": "L"}, "p": {"dim": "L T^-1"}, "h": {"dim": "T"}, "w": {"dim": "T^-1"},
-                "lam": {"dim": "L^-2 T^-2"}},
-    "program": [{"set": "m", "to": "p"},
-                {"set": "y", "to": "q + h*m"},
-                {"set": "m", "to": "p - (0.5*h)*((q + y)*(0.5*(w*w) + (0.25*lam)*(q*q + y*y)))"},
-                {"set": "q", "to": "q + h*m"}, {"set": "p", "to": "2*m - p"}],
-    "domain": ["w > 0"],
-    "claims": [{"claim": "update_conserves", "quantity": "p^2/2 + w^2*q^2/2 + lam*q^4/4"}]})
+# The pinned program; the claim is added only to give `energy` its quantity (the step does not conserve it exactly).
+SPEC = {**json.loads((DIR.parent / "quartic-energy-step.json").read_text()),
+        "claims": [{"claim": "update_conserves", "quantity": "p^2/2 + w^2*q^2/2 + lam*q^4/4"}]}
 
 
 def kernel(iterations: int):
-    """The iteration is repeated in the loaded program: `load_kernel` also composes the whole step symbolically, and
-    that expression grows like 3^iterations. The C file and `run_float` use only the program."""
-    first, y, m, *last = ONCE.program
-    return dataclasses.replace(ONCE, program=[first, *[y, m] * iterations, *last])
+    """The pinned program with another number of iterations. Never print a Kernel or name one in an assert: loading is
+    fast, but its composed step, written out as a tree (repr, a failed assert), fills the memory at 18 iterations."""
+    first, y, m, *_, q, p = SPEC["program"]
+    return load_kernel({**SPEC, "program": [first, *[y, m] * iterations, q, p]})
 
 
-K = kernel(18)
+K = load_kernel(SPEC)
 
 
 def random_start(rng) -> dict[str, float]:
@@ -106,8 +98,11 @@ def test_one_step_from_random_starts_is_below_the_bound():
 
 def test_one_iteration_breaks_the_bound():
     """The trap: the same program with one iteration instead of 18 leaves the bound in its first step."""
-    assert one_step(K, START) < eps(1)
-    assert one_step(kernel(1), START) > 10 ** 9 * eps(1)
+    same = kernel(18).program == K.program
+    assert same
+    ours, once = one_step(K, START), one_step(kernel(1), START)
+    assert ours < eps(1)
+    assert once > 10 ** 9 * eps(1)
 
 
 @pytest.mark.skipif(CC is None, reason="no C compiler (cc) on PATH")
