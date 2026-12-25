@@ -1,6 +1,6 @@
 """The program of the chain for every n: compile ChainProgram.lean, print the statements and the axioms, and test the program.
 
-    uv run python research/lagrangian-to-code/lean/check_chain_program.py [--write]
+    uv run python research/lagrangian-to-code/lean/check_chain_program.py [--write] [--prototype PATH]
 
 1. PROOFS. Like check_step_bound.py, whose functions it uses: `lake build` of the imported module, then StepBoundEval,
    StepBoundIterate and ChainProgram in a temporary directory, with the `import` lines of HEADERS in front and warnings as
@@ -12,7 +12,7 @@
    all y, s and D again from the partly updated m before each m_i. For n = 1 it is the same program.
 
 Exit 0 only if all of that holds. `--write` records the run in check_chain_program.json. The program coupled_chain.py is read
-from this directory's parent if it is there, and otherwise from the commit PROTOTYPE.
+from this directory's parent, or from PATH; the record has its sha256.
 """
 import argparse
 import importlib.util
@@ -36,7 +36,6 @@ HEADERS = {
     "StepBoundIterate": step.HEADERS["StepBoundIterate"],
     "ChainProgram": "import StepBoundIterate\n",
 }
-PROTOTYPE = "e7797514"
 J, COUNT = 2, 200
 CASES = [(slope, n) for slope in ("quartic", "sextic") for n in (1, 2, 3, 8)]
 
@@ -59,16 +58,6 @@ def printed (name : String) (prog : Prog) : IO Unit := do
 def hashes() -> dict:
     files = [*step.closure(), *(HERE / f"{m}.lean" for m in HEADERS)]
     return {str(p.relative_to(step.ROOT)): step.sha256(p) for p in files}
-
-
-def prototype(folder: Path) -> Path:
-    """coupled_chain.py, from the tree or from the commit."""
-    path = HERE.parent / "coupled_chain.py"
-    if not path.exists():
-        path = folder / "coupled_chain.py"
-        path.write_bytes(subprocess.run(["git", "show", f"{PROTOTYPE}:research/lagrangian-to-code/coupled_chain.py"],
-                                        cwd=step.ROOT, capture_output=True, check=True).stdout)
-    return path
 
 
 def one_by_one(lines: list[str], n: int) -> list[str]:
@@ -111,7 +100,10 @@ def compare(chain, printed: dict) -> list[dict]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--write", action="store_true", help="record the run in check_chain_program.json")
+    ap.add_argument("--prototype", type=Path, default=HERE.parent / "coupled_chain.py", help="where coupled_chain.py is")
     a = ap.parse_args()
+    if not a.prototype.is_file():
+        return step.refuse(f"no {a.prototype}: give the path of coupled_chain.py with --prototype")
     before = hashes()
     for path in before:
         if step.FORBIDDEN.search((step.ROOT / path).read_text()):
@@ -135,9 +127,7 @@ def main() -> int:
         shown = step.lean(folder, "Shown", top + "".join(f"#check @{t}\n#print axioms {t}\n" for t in names), env)
         evals = "".join(f'#eval printed "{s} {n}" (chainProg {n} {s}D {J})\n' for s, n in CASES)
         out = step.lean(folder, "Printed", top + PRINTER + evals, env)
-        source = prototype(folder)
-        source_sha256 = step.sha256(source)
-        chain = step.load("coupled_chain_for_test", source)
+    chain, chain_sha256 = step.load("coupled_chain_for_test", a.prototype), step.sha256(a.prototype)
     found = re.findall(rf"'{re.escape(step.SPACE)}\.([^']+)' (?:depends on axioms: \[(.*?)\]|does not depend)",
                        shown["output"], re.S)
     axioms = {t: sorted(re.split(r",\s*", ax)) if ax else [] for t, ax in found}
@@ -162,7 +152,7 @@ def main() -> int:
             "lake_manifest_sha256": step.sha256(step.LEAN / "lake-manifest.json"), "headers": HEADERS, "runs": runs,
             "axioms": axioms,
             "test": {"what": "a TEST in doubles, not a proof: the program that Lean prints against `step` of coupled_chain.py",
-                     "coupled_chain_sha256": source_sha256, "rows": rows}}, indent=1, ensure_ascii=False) + "\n")
+                     "coupled_chain_sha256": chain_sha256, "rows": rows}}, indent=1, ensure_ascii=False) + "\n")
     return 0
 
 

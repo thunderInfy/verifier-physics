@@ -11,7 +11,7 @@
   "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8",
   "research/lagrangian-to-code/lean/ChainProgram.lean": "1fa16ca7494c0c6c0f95a2a5528e8c986d60c30fa048497363cb70985fb2af9a"
  },
- "check_py_sha256": "0361787c0a801f7a463267c2a5c13703f8d5c3c397d6f96db2237cccec66fe53",
+ "check_py_sha256": "309a663e9375d21f7e24f40c3b7595dd1d2295360d3b3bc08feb4e6e442d302b",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "headers": {
@@ -22,18 +22,18 @@
  "runs": {
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 17.56,
-   "peak_kb": 3034460
+   "wall_s": 24.1,
+   "peak_kb": 3027700
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 20.11,
-   "peak_kb": 3012000
+   "wall_s": 31.46,
+   "peak_kb": 3012720
   },
   "ChainProgram": {
    "exit": 0,
-   "wall_s": 12.81,
-   "peak_kb": 3034624
+   "wall_s": 23.8,
+   "peak_kb": 3032688
   }
  },
  "axioms": {
