@@ -17,13 +17,13 @@
   "research/lagrangian-to-code/lean/StepBoundRun.lean": "2e0a7f6f9298f1a87b62388e43c7bdf3f96098696892f56cc8a9be2f23430a93",
   "research/lagrangian-to-code/lean/LinksFamily.lean": "404b0224efe6f713875b2ffedd4e14bc4257cd162a940d5f1ebcfecf6169f05e"
  },
- "check_py_sha256": "0b4fdde01397f65afe05a24cbaf3f58ea85865881a5abc595549074fc3899cc8",
+ "check_py_sha256": "f8a030e7802cac5da744165759267b3b9c67358480fef6552f5085e31ff43cbd",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "potentials": {
   "sextic": {
    "chain_sha256": "6d0158cb7376164b2856e7b2544583db5e59285297c0cdab77f56c4185644cfc",
-   "peak_kb": 3675164,
+   "peak_kb": 3642576,
    "links": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -33,7 +33,7 @@
     "6": "VERIFIED",
     "7a": "VERIFIED"
    },
-   "wall_s": 124.1,
+   "wall_s": 112.4,
    "rejected": [],
    "axioms": {
     "link1_verified_0": [
@@ -139,7 +139,7 @@
   },
   "sextic-other": {
    "chain_sha256": "a3415bd16a5672b48e800bd178763d79ecebd3eeb564f1f2a856d0916af6ed9f",
-   "peak_kb": 3695324,
+   "peak_kb": 3665356,
    "links": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -149,7 +149,239 @@
     "6": "VERIFIED",
     "7a": "VERIFIED"
    },
-   "wall_s": 55.1,
+   "wall_s": 115.8,
+   "rejected": [],
+   "axioms": {
+    "link1_verified_0": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "link2_verified_0": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "link2_energy": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "same_lagrangian": [
+     "Quot.sound",
+     "propext"
+    ],
+    "link3": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "generated_program_is_the_pinned_one": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lagrangian_at_values": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "program_coefficients": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "energy_is_famH": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "D_roundable": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "D_no_division": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "check_iterate": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "check_step": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "step_size_in_box": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "link4": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "energy_of_lagrangian": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "link5": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "link6": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "reads_back": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "text_to_bound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   }
+  },
+  "sextic-stiff": {
+   "chain_sha256": "b64b4b610a1ee12b1867d2d569c2cceca6c9b3af6dfb2555d74a28b3fed17fc2",
+   "peak_kb": 4032752,
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "VERIFIED"
+   },
+   "wall_s": 171.0,
+   "rejected": [],
+   "axioms": {
+    "link1_verified_0": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "link2_verified_0": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "link2_energy": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "same_lagrangian": [
+     "Quot.sound",
+     "propext"
+    ],
+    "link3": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "generated_program_is_the_pinned_one": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "lagrangian_at_values": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "program_coefficients": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "energy_is_famH": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "D_roundable": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "D_no_division": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "check_iterate": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "check_step": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "step_size_in_box": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "link4": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "energy_of_lagrangian": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "link5": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "link6": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "reads_back": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "text_to_bound": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   }
+  },
+  "sextic-stiffer": {
+   "chain_sha256": "86fb7ef94263553702dd9000dc78bdff562c4052f07a17f598c53bc7169c3db6",
+   "peak_kb": 4324024,
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "VERIFIED",
+    "5": "VERIFIED",
+    "6": "VERIFIED",
+    "7a": "VERIFIED"
+   },
+   "wall_s": 117.9,
    "rejected": [],
    "axioms": {
     "link1_verified_0": [
@@ -271,7 +503,7 @@
    "rejected": [
     "link4"
    ],
-   "wall_s": 60.7
+   "wall_s": 107.7
   },
   "the defect of the quartic": {
    "must_not_be_verified": [
@@ -289,7 +521,7 @@
    "rejected": [
     "link4"
    ],
-   "wall_s": 63.0
+   "wall_s": 109.8
   },
   "a wrong sign in D, in the program": {
    "must_not_be_verified": [
@@ -314,7 +546,7 @@
     "link6",
     "text_to_bound"
    ],
-   "wall_s": 59.6
+   "wall_s": 90.2
   },
   "a wrong sign in D, in the program and the certificate": {
    "must_not_be_verified": [
@@ -354,7 +586,7 @@
     "reads_back",
     "text_to_bound"
    ],
-   "wall_s": 52.6
+   "wall_s": 93.4
   },
   "N + 1 steps": {
    "must_not_be_verified": [
@@ -378,7 +610,7 @@
     "link6",
     "text_to_bound"
    ],
-   "wall_s": 51.7
+   "wall_s": 119.7
   },
   "a3 = 1/16 in the program": {
    "must_not_be_verified": [
@@ -403,7 +635,7 @@
     "link6",
     "text_to_bound"
    ],
-   "wall_s": 50.2
+   "wall_s": 91.4
   },
   "a3 = 1/16 in the program and the certificate": {
    "must_not_be_verified": [
@@ -429,7 +661,7 @@
     "link6",
     "text_to_bound"
    ],
-   "wall_s": 87.1
+   "wall_s": 93.5
   },
   "1 iteration in the program": {
    "must_not_be_verified": [
@@ -454,7 +686,7 @@
     "link6",
     "text_to_bound"
    ],
-   "wall_s": 52.4
+   "wall_s": 80.5
   },
   "1 iteration in the program and the certificate": {
    "must_not_be_verified": [
@@ -479,7 +711,71 @@
     "link6",
     "text_to_bound"
    ],
-   "wall_s": 44.2
+   "wall_s": 84.8
+  },
+  "one iteration fewer in the program": {
+   "must_not_be_verified": [
+    4,
+    5,
+    6,
+    "7a"
+   ],
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7a": "UNKNOWN"
+   },
+   "rejected": [
+    "generated_program_is_the_pinned_one",
+    "link4",
+    "link5",
+    "link6",
+    "text_to_bound"
+   ],
+   "wall_s": 112.2
+  },
+  "one iteration fewer in the program and the certificate": {
+   "must_not_be_verified": [
+    4,
+    5,
+    6,
+    "7a"
+   ],
+   "links": {
+    "1": "VERIFIED",
+    "2": "VERIFIED",
+    "3": "VERIFIED",
+    "4": "UNKNOWN",
+    "5": "UNKNOWN",
+    "6": "UNKNOWN",
+    "7a": "UNKNOWN"
+   },
+   "rejected": [
+    "check_step",
+    "link4",
+    "link5",
+    "link6",
+    "text_to_bound"
+   ],
+   "wall_s": 104.4
+  }
+ },
+ "too_few": {
+  "sextic-stiffer": {
+   "cert.checkStep pot 58 = false": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ],
+   "cert.checkStep pot 18 = false": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
   }
  }
 }
