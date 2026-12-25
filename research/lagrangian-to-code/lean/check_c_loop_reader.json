@@ -14,10 +14,11 @@
   "research/lagrangian-to-code/lean/ChainProgram.lean": "1fa16ca7494c0c6c0f95a2a5528e8c986d60c30fa048497363cb70985fb2af9a",
   "research/lagrangian-to-code/lean/CLoopReader.lean": "348ce404670dfdb5769cf420a2cd483b6c8776e87aa0a8de44233bd4a74a3258",
   "research/lagrangian-to-code/lean/CLoopReaderProof.lean": "7da7bc0314604ed9ae5803d8a0045bedacbdde056b12b85d0176ceb38207cdb4",
+  "research/lagrangian-to-code/lean/CLoopReaderDefined.lean": "7dada231461e06359c3595a74496d9cdc6f1c66734ff84d5e28422d73604ef06",
   "physverify/chain_c.py": "aef06cbf5d2c2019df4569b8311b36b2464d306c38f2451583305b9a5a2c5b17",
   "research/lagrangian-to-code/coupled_chain.py": "741eb16d20a38fd1b12a2593f6794ed8e5bb42b38b86071d96a2ed4a32557b9e"
  },
- "check_py_sha256": "988d7b93e16fd9374e80c0d2f9cfe690955fe3ce9e147428c35439049229535e",
+ "check_py_sha256": "ca98c74f35bece612e9b5fc92dcea3036f5755c04e7c7478392dacc479a5ff1c",
  "headers": {
   "CReader": "import PhysVerify.MidpointRounding\n",
   "CReaderProof": "import CReader\n",
@@ -25,98 +26,108 @@
   "StepBoundIterate": "import StepBoundEval\n",
   "ChainProgram": "import StepBoundIterate\n",
   "CLoopReader": "import CReader\n",
-  "CLoopReaderProof": "import CReaderProof\nimport CLoopReader\nimport ChainProgram\n"
+  "CLoopReaderProof": "import CReaderProof\nimport CLoopReader\nimport ChainProgram\n",
+  "CLoopReaderDefined": "import CLoopReaderProof\n"
  },
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "runs": {
   "CReader": {
    "exit": 0,
-   "wall_s": 3.94,
-   "peak_kb": 2936020
+   "wall_s": 4.25,
+   "peak_kb": 2935132
   },
   "CReaderProof": {
    "exit": 0,
-   "wall_s": 4.16,
-   "peak_kb": 2947624
+   "wall_s": 4.25,
+   "peak_kb": 2947412
   },
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 9.94,
-   "peak_kb": 3021988
+   "wall_s": 12.35,
+   "peak_kb": 3013908
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 9.6,
-   "peak_kb": 2992992
+   "wall_s": 10.13,
+   "peak_kb": 2993932
   },
   "ChainProgram": {
    "exit": 0,
-   "wall_s": 7.74,
-   "peak_kb": 3033124
+   "wall_s": 7.64,
+   "peak_kb": 3031384
   },
   "CLoopReader": {
    "exit": 0,
-   "wall_s": 4.94,
-   "peak_kb": 2952204
+   "wall_s": 4.69,
+   "peak_kb": 2952400
   },
   "CLoopReaderProof": {
    "exit": 0,
-   "wall_s": 5.93,
-   "peak_kb": 2974644
+   "wall_s": 5.95,
+   "peak_kb": 2978600
+  },
+  "CLoopReaderDefined": {
+   "exit": 0,
+   "wall_s": 10.92,
+   "peak_kb": 3010484
   },
   "Chain1x20sextic": {
    "exit": 0,
-   "wall_s": 4.66,
-   "peak_kb": 3020560
+   "wall_s": 212.59,
+   "peak_kb": 2908144
   },
   "Chain2x20sextic": {
    "exit": 0,
-   "wall_s": 4.7,
-   "peak_kb": 3036740
+   "wall_s": 17.23,
+   "peak_kb": 3019952
   },
   "Chain32x20sextic": {
    "exit": 0,
-   "wall_s": 4.69,
-   "peak_kb": 3035528
+   "wall_s": 4.91,
+   "peak_kb": 3036012
   },
   "Chain1024x20sextic": {
    "exit": 0,
-   "wall_s": 4.81,
-   "peak_kb": 3037652
+   "wall_s": 4.78,
+   "peak_kb": 3040140
   },
   "Chain32x35sextic": {
    "exit": 0,
-   "wall_s": 4.72,
-   "peak_kb": 3037960
+   "wall_s": 4.87,
+   "peak_kb": 3035852
   },
   "Chain32x20quartic": {
    "exit": 0,
-   "wall_s": 4.49,
-   "peak_kb": 3008580
+   "wall_s": 4.66,
+   "peak_kb": 3022884
   },
   "Changed0": {
    "exit": 0,
-   "wall_s": 41.9,
-   "peak_kb": 3572152
+   "wall_s": 47.02,
+   "peak_kb": 3558584
   },
   "Changed1": {
    "exit": 0,
-   "wall_s": 18.53,
-   "peak_kb": 3220404
+   "wall_s": 20.22,
+   "peak_kb": 3219344
   },
   "Changed2": {
    "exit": 0,
-   "wall_s": 20.35,
-   "peak_kb": 3121460
+   "wall_s": 22.4,
+   "peak_kb": 3121116
   },
   "Changed3": {
    "exit": 0,
-   "wall_s": 34.12,
-   "peak_kb": 3442000
+   "wall_s": 37.2,
+   "peak_kb": 3496488
   }
  },
- "unroll_chainTree": "@unroll_chainTree : ∀ {n : ℕ}, 1 ≤ n → ∀ (D : Expr) (J : ℕ), unroll (chainTree n D J) = chainProg n D J",
+ "general": [
+  "@unroll_chainTree : ∀ {n : ℕ}, 1 ≤ n → ∀ (D : Expr) (J : ℕ), unroll (chainTree n D J) = chainProg n D J",
+  "@readLoops_defined : ∀ {nz m : ℕ} {source : String} {P : Prog},",
+  "  readLoops nz m source = some P → Defined (fun x => x < nz + m) P"
+ ],
  "texts": {
   "Chain1x20sextic": {
    "characters": 1360,
@@ -187,6 +198,11 @@
  },
  "axioms": {
   "PhysVerify.LagrangianToCode.CLoopReader.unroll_chainTree": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "PhysVerify.LagrangianToCode.CLoopReader.readLoops_defined": [
    "Classical.choice",
    "Quot.sound",
    "propext"

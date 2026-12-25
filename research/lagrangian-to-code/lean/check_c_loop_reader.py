@@ -2,8 +2,8 @@
 
     uv run python research/lagrangian-to-code/lean/check_c_loop_reader.py [--write]
 
-1. Lean compiles CReader, CReaderProof, StepBoundEval, StepBoundIterate, ChainProgram, CLoopReader and CLoopReaderProof in a
-   temporary directory, with the import lines of HEADERS in front and warnings as errors.
+1. Lean compiles CReader, CReaderProof, StepBoundEval, StepBoundIterate, ChainProgram, CLoopReader, CLoopReaderProof and
+   CLoopReaderDefined in a temporary directory, with the import lines of HEADERS in front and warnings as errors.
 2. For each of the INSTANCES: writes the C of `physverify/chain_c.py`, reads the bytes back from the disk, and Lean checks
    `readLoops (2n) 1 source = some (chainProg n D J)`. The text in the Lean file is taken out again with the decoder of the
    pipeline, and once more from Lean, and both must be the bytes of the C file.
@@ -55,7 +55,9 @@ HEADERS = {
     **chain_program.HEADERS,
     "CLoopReader": "import CReader\n",
     "CLoopReaderProof": "import CReaderProof\nimport CLoopReader\nimport ChainProgram\n",
+    "CLoopReaderDefined": "import CLoopReaderProof\n",
 }
+GENERAL = ("unroll_chainTree", "readLoops_defined")
 INSTANCES = [(1, 20, "sextic"), (2, 20, "sextic"), (32, 20, "sextic"), (1024, 20, "sextic"), (32, 35, "sextic"),
              (32, 20, "quartic")]
 CHANGED = (32, 20, "sextic")
@@ -370,10 +372,11 @@ def main() -> int:
             done = checked(module, header + (HERE / f"{module}.lean").read_text())
             if done["exit"]:
                 return refuse(module, done["output"])
-        done = lean(folder, "Shown", f"{TOP}#check @unroll_chainTree\n#print axioms unroll_chainTree\n", env)
-        statement = done["output"].split("'PhysVerify")[0].strip()
-        axioms |= axioms_of(done, [f"{SPACE}.unroll_chainTree"])
-        print(statement)
+        ask = "".join(f"#check @{t}\n" for t in GENERAL) + "".join(f"#print axioms {t}\n" for t in GENERAL)
+        done = lean(folder, "Shown", TOP.replace("import CLoopReaderProof", "import CLoopReaderDefined") + ask, env)
+        statements = done["output"].split("'PhysVerify")[0].strip()
+        axioms |= axioms_of(done, [f"{SPACE}.{t}" for t in GENERAL])
+        print(statements)
         for case in INSTANCES:
             name, path = name_of(*case), folder / f"{name_of(*case)}.c"
             path.write_bytes(chain_c.chain(*case).encode())
@@ -385,7 +388,7 @@ def main() -> int:
                 return refuse(f"the text that Lean read for {name} is not the C file")
         for module, text in changed_files(texts[CHANGED]).items():
             axioms |= axioms_of(checked(module, text), re.findall(r"^theorem (\w+)", text, re.M))
-        if len(axioms) != 1 + len(INSTANCES) + len(MUTANTS):
+        if len(axioms) != len(GENERAL) + len(INSTANCES) + len(MUTANTS):
             return refuse("a theorem is missing")
         printed = [(n, 2, s) for n in (1, 2, 3) for s in ("sextic", "quartic")] + [CHANGED]
         evals = "".join(f'#eval printed "{program(*c)}" ({program(*c)})\n' for c in printed)
@@ -403,7 +406,7 @@ def main() -> int:
         RECORD.write_text(json.dumps({
             "sources": before, "check_py_sha256": sha256(Path(__file__)), "headers": HEADERS,
             "toolchain": (LEAN / "lean-toolchain").read_text().strip(),
-            "lake_manifest_sha256": sha256(LEAN / "lake-manifest.json"), "runs": runs, "unroll_chainTree": statement,
+            "lake_manifest_sha256": sha256(LEAN / "lake-manifest.json"), "runs": runs, "general": statements.splitlines(),
             "texts": digest({name_of(*c): t for c, t in texts.items()}),
             "modules": digest(modules(texts)),
             "axioms": axioms, "changed": results(), "test": {"what": "a TEST in doubles, not a proof", **tested},
