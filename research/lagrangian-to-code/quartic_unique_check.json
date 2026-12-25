@@ -1,29 +1,34 @@
 {
  "sources": {
   "research/lagrangian-to-code/lean/QuarticStep.lean": "b29645d3e706b676694841de51e013713dfe7887a7c5ef1f37a0d9e5ca6cd8d3",
-  "research/lagrangian-to-code/lean/QuarticUnique.lean": "1007500302739df1ee61c0859e7f8e3dcc26f283bc221a6e191b012183c05aa5",
+  "research/lagrangian-to-code/lean/QuarticUnique.lean": "fd55d9881ea8be0a80237851a499ee90adcda71d19bb3af85f85f09d39b69cd7",
   "lean/PhysVerify/Expr.lean": "314070a64bff84ad36ea93955221121b42d8b55128f690beace3a5f28ee21614",
   "lean/PhysVerify/Deriv.lean": "d29c54b5229bb10a0178152ff2532635ae129de0e222fe198c0db4e0fe472642",
   "lean/PhysVerify/Update.lean": "d51eadf2367bec251308e93c5d4b1e85095d359e343e555c079acff4c15bcdf4",
   "lean/PhysVerify/Kernel.lean": "364ba379141fec8abb585a2a4d6aa691f91e6209ac0e218606fd83a49aef4f93"
  },
- "check_py_sha256": "857bd3ae6a4a7b5930e7a50088fb45df1713d0e3719752d6fa26e296da1d15d2",
+ "check_py_sha256": "351bab8624f7522d11edfc8449986a705c5aab552589ffd2145a8fb7908cf369",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "command": "lake env lean -j2 -DwarningAsError=true (QuarticStep.lean as a module, then QuarticUnique.lean)",
  "runs": {
   "QuarticStep": {
    "exit": 0,
-   "wall_s": 40.2,
-   "peak_kb": 3052956
+   "wall_s": 25.66,
+   "peak_kb": 3068236
   },
   "QuarticUnique": {
    "exit": 0,
-   "wall_s": 12.69,
-   "peak_kb": 2949484
+   "wall_s": 7.04,
+   "peak_kb": 2959872
   }
  },
  "axioms": {
+  "quarticRho_expands": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "quartic_existsUnique": [
    "Classical.choice",
    "Quot.sound",
@@ -34,12 +39,7 @@
    "Quot.sound",
    "propext"
   ],
-  "quartic_solution_abs_le": [
-   "Classical.choice",
-   "Quot.sound",
-   "propext"
-  ],
-  "quarticProg_18_near": [
+  "quarticProg_near": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -51,29 +51,37 @@
   ]
  },
  "changed_statements": {
-  "8/7 replaced by 1/2 in the bound on q": {
+  "1 replaced by 1/2 in the bound on q": {
    "exit": 1,
    "errors": [
     [
-     "quarticProg_18_near",
+     "quarticProg_near",
      "linarith failed to find a contradiction"
     ]
    ],
-   "meaning": "Lean rejected the unchanged proof. That does not show the statement false. By hand, not in Lean: the first of the two bounds is false whenever h > 0 and rho is not 0, because |rho| <= (9/8) |m - m*|, so |m - m*| >= (8/9) |rho|."
+   "meaning": "Lean rejected the unchanged proof. That alone does not show the statement false. By hand, not in Lean: this statement is false. |rho| = (1 + h^2 K / 2) |m - m*|, so the bound with 1/2 fails whenever h and rho are not 0 and h^2 K < 2. Example: J = 0, h = w = q = 1, lam = p = 0 has rho = 1/2, m* = -2/5 and |q' - q*| = 2/5 > 1/4. Where h^2 K >= 2 the bound with 1/2 is true."
   },
-  "H <= 2.02 dropped in statement 1": {
+  "0 <= lam dropped in statement 2": {
    "exit": 1,
    "errors": [
     [
      "quartic_existsUnique",
-     "Unknown identifier `hH'`"
+     "Unknown identifier `hlam`"
     ],
     [
      "quartic_existsUnique",
-     "Unknown identifier `hH'`"
+     "Unknown identifier `hlam`"
+    ],
+    [
+     "quartic_existsUnique",
+     "Unknown identifier `hlam`"
+    ],
+    [
+     "quartic_existsUnique",
+     "unsolved goals"
     ]
    ],
-   "meaning": "Lean rejected the unchanged proof. That does not show the statement false. By hand, not in Lean: this statement is true. The derivative of D(q, y) in y is w^2/2 + lam ((q + y)^2 + 2 y^2)/4 >= 0, so m - g(m) increases with slope at least 1. Our proof needs the bound because it uses the contraction on the ball."
+   "meaning": "Lean rejected the unchanged proof. That alone does not show the statement false. By hand, not in Lean: this statement is false. h = 1, lam = -4, w = q = p = 0 gives m = m^3/2, with the three solutions 0, sqrt 2 and -sqrt 2."
   }
  }
 }

@@ -30,26 +30,26 @@ STEP, UNIQUE = HERE / "lean/QuarticStep.lean", HERE / "lean/QuarticUnique.lean"
 # the two texts, and the modules of ours that the import line reaches
 SOURCES = (STEP, UNIQUE, *(LEAN / f"PhysVerify/{m}.lean" for m in ("Expr", "Deriv", "Update", "Kernel")))
 NAMESPACE = "PhysVerify.LagrangianToCode.Quartic"
-THEOREMS = ("quartic_existsUnique", "quarticH_solution", "quartic_solution_abs_le", "quarticProg_18_near",
+THEOREMS = ("quarticRho_expands", "quartic_existsUnique", "quarticH_solution", "quarticProg_near",
             "quarticProg_18_near_sqrt")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 FORBIDDEN = re.compile(r"\b(sorry|admit|native_decide|ofReduceBool|trustCompiler|unsafe|implemented_by|extern"
                        r"|skipKernelTC)\b|^\s*axiom\b", re.M)
 LIMIT_KB, LIMIT_S = 8 * 1024 ** 2, 900
-REJECTED = "Lean rejected the unchanged proof. That does not show the statement false."
+REJECTED = "Lean rejected the unchanged proof. That alone does not show the statement false."
 
 # name: (old text, new text, how often the old text occurs, the theorem that must fail, what we know by hand)
 MUTANTS = {
-    "8/7 replaced by 1/2 in the bound on q": (
-        "8 / 7 * env 2 *", "1 / 2 * env 2 *", 2, "quarticProg_18_near",
-        "By hand, not in Lean: the first of the two bounds is false whenever h > 0 and rho is not 0, because "
-        "|rho| <= (9/8) |m - m*|, so |m - m*| >= (8/9) |rho|."),
-    "H <= 2.02 dropped in statement 1": (
-        "(hw' : w ≤ 2)\n    (hH' : quarticH lam w q p ≤ 2.02) :\n    ∃!", "(hw' : w ≤ 2) :\n    ∃!", 1,
-        "quartic_existsUnique",
-        "By hand, not in Lean: this statement is true. The derivative of D(q, y) in y is "
-        "w^2/2 + lam ((q + y)^2 + 2 y^2)/4 >= 0, so m - g(m) increases with slope at least 1. Our proof needs the bound "
-        "because it uses the contraction on the ball."),
+    "1 replaced by 1/2 in the bound on q": (
+        "≤ |env 2| *", "≤ 1 / 2 * |env 2| *", 1, "quarticProg_near",
+        "By hand, not in Lean: this statement is false. |rho| = (1 + h^2 K / 2) |m - m*|, so the bound with 1/2 fails "
+        "whenever h and rho are not 0 and h^2 K < 2. Example: J = 0, h = w = q = 1, lam = p = 0 has rho = 1/2, m* = -2/5 "
+        "and |q' - q*| = 2/5 > 1/4. Where h^2 K >= 2 the bound with 1/2 is true."),
+    "0 <= lam dropped in statement 2": (
+        "theorem quartic_existsUnique {h lam w q p : ℝ} (hlam : 0 ≤ lam) :",
+        "theorem quartic_existsUnique {h lam w q p : ℝ} :", 1, "quartic_existsUnique",
+        "By hand, not in Lean: this statement is false. h = 1, lam = -4, w = q = p = 0 gives m = m^3/2, with the three "
+        "solutions 0, sqrt 2 and -sqrt 2."),
 }
 
 

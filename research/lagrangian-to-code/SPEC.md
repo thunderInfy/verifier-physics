@@ -43,15 +43,15 @@ rounding half owns that file; the exact half imports or matches it, never a seco
 sign-flipped potential in L with the old H (2); a wrong equation of motion (1); the do-nothing program (4); explicit Euler (4 and 5);
 the two assignments swapped without the temporary (4).
 
-## Quartic oscillator: the step equation has exactly one real solution
-`H = p^2/2 + w^2 q^2/2 + lam q^4/4`. The program runs 18 iterations of `m = g(m)` from `m = p` (`lean/QuarticStep.lean`), then
-`q' = q + h m`, `p' = 2 m - p`. Range: `0 <= h <= 1/8`, `0 <= lam <= 4`, `0 <= w <= 2`, `H(q,p) <= 2.02`. Proved in
-`lean/QuarticUnique.lean`, with no other hypothesis:
-1. exactly one real `m*` solves `m = g(m)`, and nothing is assumed about where it lies;
-2. the step `q* = q + h m*`, `p* = 2 m* - p` has exactly the energy `H(q,p)`;
-3. the program's exact result has `|q' - q*| <= (8/7) h |rho|` and `|p' - p*| <= (16/7) |rho|`, with `rho = m - g(m)` after 18
-   iterations and `|rho| <= 2^-55 sqrt(2 H)`.
+## Quartic oscillator: the step equation has exactly one real solution, for every step size
+`H = p^2/2 + w^2 q^2/2 + lam q^4/4`, `rho(m) = m - g(m)`. The program runs `J` iterations of `m = g(m)` from `m = p`
+(`lean/QuarticStep.lean`), then `q' = q + h m`, `p' = 2 m - p`. Proved in `lean/QuarticUnique.lean`; 1 to 3 assume only `lam >= 0`:
+1. `|m - m'| <= |rho(m) - rho(m')|` for all real `m, m'`;
+2. exactly one real `m*` solves `m = g(m)`, and the step `q* = q + h m*`, `p* = 2 m* - p` has exactly the energy `H(q,p)`;
+3. for every `J`, `|q' - q*| <= |h| |rho|` and `|p' - p*| <= 2 |rho|`, with `rho` taken after the `J` iterations;
+4. for `J = 18`, `0 <= h <= 1/8`, `0 <= lam <= 4`, `0 <= w <= 2`, `H(q,p) <= 2.02`: 3 holds with `2^-55 sqrt(2 H)` for `|rho|`.
 
+The 18 iterations are not claimed to converge outside the range of 4; there, only the equation has one solution.
 This is about exact arithmetic. The step is not variational and not symplectic, and nothing is claimed about phase accuracy.
 Check: `quartic_unique_check.py` (record beside it). Test on random draws: `tests/test_quartic_unique.py`. Not yet in the pipeline.
 
