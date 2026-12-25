@@ -8,7 +8,8 @@ Lagrangian (untrusted). Lean checks them for this n, and applies the theorems of
 `chainProg n sexticD J` of ChainProgram.lean.
 
 Links 1 to 3 are symbolic in a1, a2, a3. Links 4 to 6 hold only at the numbers of the certificates in ChainBoundS.lean
-(H_max = 1) and ChainBoundS1.lean (H_max = 2), so every other set of numbers is refused.
+(H_max = 1) and ChainBoundS1.lean (H_max = 2), so every other set of numbers is refused. So is n above LARGEST: the proofs of
+links 1 to 3 are generated for each n, and Lean did not take larger ones in a practical time.
 
 Link 7 is about the C that `chain_c.py` writes for this n. 7a: Lean reads the bytes of step.c back as the program of link 6, so
 link 6 holds for what the reader reads. 7b: the same bytes are compiled and compared, bit for bit, with the program in Python
@@ -43,8 +44,10 @@ FORM = "a1*s^2 + a2*s^4 + a3*s^6"
 COEFFICIENTS = ("a1", "a2", "a3")
 KEYS = {"name", "integrator", "n", "potential", "values"}
 OPTIONAL = {"masses", "springs"}
-# The certificates are all for these numbers and for n up to one of SIZES.
+# The certificates are all for these numbers and for n up to one of SIZES. The proofs of links 1 to 3 are written for each n and
+# grow with it; LARGEST is the largest n for which Lean took them.
 SIZES = (32, 1024)
+LARGEST = 32
 VALUES = {"a1": Fraction(1, 2), "a2": Fraction(1, 4), "a3": Fraction(1, 8), "h": Fraction(1, 8)}
 
 
@@ -100,8 +103,9 @@ def load(spec: dict | str | Path) -> dict:
     values = {k: _number(k, values[k]) for k in (*VALUES, "H_max")}
     _masses(spec.get("masses"), n)
     _springs(spec.get("springs"), n, values)
-    if n > max(SIZES):
-        raise Refused(f"n = {n} is above the largest n of a certificate, {max(SIZES)}")
+    if n > LARGEST:
+        raise Refused(f"n = {n} is above {LARGEST}, the largest n for which Lean took the generated proofs of links 1 to 3. This "
+                      f"is a limit of those proofs, not of the certificates of links 4 to 6, which go up to {max(SIZES)}")
     wrong = [f"{k} = {values[k]} (the certificates have {VALUES[k]})" for k in VALUES if values[k] != VALUES[k]]
     if values["H_max"] not in WINDOWS:
         wrong.append(f"H_max = {values['H_max']} (the certificates have {' or '.join(map(str, WINDOWS))})")
@@ -316,7 +320,8 @@ def lean_items(d: Derived) -> list[Item]:
     velocities = [parse(f"{q}_dot") for q in d.coordinates]             # dH/dt = sum v_i EL_i
     items = [
         Item(1, "link1", VERIFIED, derivation.statement("verified", c1), motion_proof(c1)),
-        Item(2, "link2", VERIFIED, conserved.statement("verified", c2), conserved.PREFIX + TC.verified_tactic(c2, velocities)),
+        Item(2, "link2", VERIFIED, conserved.statement("verified", c2), conserved.PREFIX +
+             TC.verified_tactic(c2, velocities).replace("simp [", "simp (maxSteps := 10000000) [")),    # another limit on the search
     ]
 
     t = variational.lean_terms(variational.load_variational(files["3-discrete-lagrangian"]))

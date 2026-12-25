@@ -121,7 +121,8 @@ UNEQUAL = [*springs()[:-1], {"between": [3, 4], "a2": "1/8"}]
     (with_(springs=[*springs(), {"between": [4, 5]}]), "with ends from 0 to 4"),
     (with_(springs=[*springs()[:-1], {"between": [3, 4], "a4": "1"}]), "a spring must be like"),
     (with_(springs={}), "`springs` must be a list"),
-    (with_(n=1025), "n = 1025 is above the largest n of a certificate, 1024"),
+    (with_(n=33), "n = 33 is above 32, the largest n for which Lean took the generated proofs of links 1 to 3. This is a limit of "
+                  "those proofs, not of the certificates of links 4 to 6, which go up to 1024"),
     (with_(n=0), "n must be a whole number, at least 1"),
     (with_(n=True), "n must be a whole number, at least 1"),
     (with_(n=3.0), "n must be a whole number, at least 1"),
@@ -156,7 +157,7 @@ def test_masses_and_springs_that_say_what_is_meant_anyway():
 @pytest.mark.parametrize("n, theorem", [(1, "sexticLinks32"), (32, "sexticLinks32"), (33, "sexticLinks1024"), (1024, "sexticLinks1024")])
 def test_the_certificate_covers_n(n, theorem):
     for H_max, end in (("1", ""), ("2", "E1")):
-        spec = pc.load(values(H_max=H_max) | {"n": n})
+        spec = pc.load(values(H_max=H_max)) | {"n": n}
         assert pc._theorem(pc.Derived(**dict.fromkeys(pc.Derived.__dataclass_fields__) | {"spec": spec})) == theorem + end
 
 
@@ -217,7 +218,7 @@ def test_each_link_needs_all_its_theorems(name, links, tmp_path, monkeypatch, c_
 
 # --- link 7: the text ---
 
-@pytest.mark.parametrize("n, H_max, rounds", [(1, "1", 20), (3, "2", 35), (40, "1", 20)])
+@pytest.mark.parametrize("n, H_max, rounds", [(1, "1", 20), (3, "2", 35), (32, "1", 20)])
 def test_the_text_that_lean_reads_is_step_c(n, H_max, rounds, tmp_path):
     d = pc.derive(pc.load(values(H_max=H_max) | {"n": n}))
     items = pc.lean_items(d)
@@ -272,7 +273,7 @@ def test_no_c_compiler_is_not_a_pass(tmp_path, monkeypatch):
     assert [r.verdict for r in rs] == [*PROVED, pl.NOT_TESTED] and pc.exit_code(rs) == 1
 
 
-@pytest.mark.parametrize("n, H_max", [(1, "1"), (3, "2"), (64, "2")])
+@pytest.mark.parametrize("n, H_max", [(1, "1"), (3, "2"), (32, "2")])
 def test_the_starts_are_inside_the_range_and_some_are_near_its_end(n, H_max):
     a1, a2, a3 = (Fraction(EXAMPLE["values"][a]) for a in ("a1", "a2", "a3"))
     shares = []
