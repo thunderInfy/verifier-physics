@@ -1,0 +1,64 @@
+gamma 5.1   davis    box 1e1 all  float min +7.6e-05  50-digit: min margin/dist^4      0.1037 (margin     0.1037) at rhoR 1.361 pR 4.8156 w 0.41438 r 1.1317
+gamma 5.1   davis    box 1e1 open float min +7.6e-05  50-digit: min margin/dist^4      0.1037 (margin     0.1037) at rhoR 1.3609 pR 4.8138 w 0.41482 r 1.1316
+gamma 5.1   davis    box 1e6 all  float min +8.6e-04  50-digit: min margin/dist^4    0.059945 (margin    0.05995) at rhoR 1e+06 pR 376.32 w -2.2145 r 9.903e+05
+gamma 5.1   davis    box 1e6 open float min +8.6e-04  50-digit: min margin/dist^4    0.059945 (margin    0.05995) at rhoR 1e+06 pR 376.32 w -2.2145 r 9.903e+05
+gamma 5.1   einfeldt box 1e1 all  float min +5.5e-05  50-digit: min margin/dist^4    0.056085 (margin    0.05609) at rhoR 1.1808 pR 2.3345 w -1.2638 r 1.3258
+gamma 5.1   einfeldt box 1e1 open float min +5.5e-05  50-digit: min margin/dist^4    0.056085 (margin    0.05609) at rhoR 1.1809 pR 2.3351 w -1.2635 r 1.3258
+gamma 5.1   einfeldt box 1e6 all  float min +1.0e-03  50-digit: min margin/dist^4    0.056085 (margin    0.05609) at rhoR 1.1809 pR 2.3347 w -1.2637 r 1.3258
+gamma 5.1   einfeldt box 1e6 open float min +1.0e-03  50-digit: min margin/dist^4    0.056085 (margin    0.05609) at rhoR 1.1808 pR 2.3336 w -1.2642 r 1.3258
+gamma 5.5   davis    box 1e1 all  float min +1.0e-05  50-digit: min margin/dist^4     0.11149 (margin     0.1115) at rhoR 1.3389 pR 4.9779 w 0.41328 r 1.1237
+gamma 5.5   davis    box 1e1 open float min +1.0e-05  50-digit: min margin/dist^4     0.11149 (margin     0.1115) at rhoR 1.3389 pR 4.9781 w 0.41323 r 1.1237
+gamma 5.5   davis    box 1e6 all  float min +1.4e-03  50-digit: min margin/dist^4    0.066769 (margin    0.06677) at rhoR 1e+06 pR 387.25 w -2.2991 r 9.9016e+05
+gamma 5.5   davis    box 1e6 open float min +1.4e-03  50-digit: min margin/dist^4    0.066769 (margin    0.06677) at rhoR 1e+06 pR 387.25 w -2.2991 r 9.9016e+05
+gamma 5.5   einfeldt box 1e1 all  float min +9.1e-05  50-digit: min margin/dist^4    0.055577 (margin    0.05558) at rhoR 1.1558 pR 2.2173 w -1.3867 r 1.3237
+gamma 5.5   einfeldt box 1e1 open float min +9.1e-05  50-digit: min margin/dist^4    0.055577 (margin    0.05558) at rhoR 1.1557 pR 2.2167 w -1.387 r 1.3237
+gamma 5.5   einfeldt box 1e6 all  float min +6.2e-04  50-digit: min margin/dist^4    0.055577 (margin    0.05558) at rhoR 1.1557 pR 2.2167 w -1.387 r 1.3237
+gamma 5.5   einfeldt box 1e6 open float min +6.2e-04  50-digit: min margin/dist^4    0.055577 (margin    0.05558) at rhoR 1.1558 pR 2.2175 w -1.3866 r 1.3237
+gamma 6     davis    box 1e1 all  float min +3.5e-05  50-digit: min margin/dist^4     0.12057 (margin     0.1206) at rhoR 1.315 pR 5.1707 w 0.41035 r 1.1153
+gamma 6     davis    box 1e1 open float min +3.5e-05  50-digit: min margin/dist^4     0.12057 (margin     0.1206) at rhoR 1.315 pR 5.1704 w 0.41044 r 1.1152
+gamma 6     davis    box 1e6 all  float min +6.2e-04  50-digit: min margin/dist^4    0.075524 (margin    0.07552) at rhoR 1e+06 pR 400.9 w -2.4004 r 9.8999e+05
+gamma 6     davis    box 1e6 open float min +6.2e-04  50-digit: min margin/dist^4    0.075524 (margin    0.07552) at rhoR 1e+06 pR 400.92 w -2.4004 r 9.8999e+05
+gamma 6     einfeldt box 1e1 all  float min -5.2e-04  50-digit: min margin/dist^4     -1.7269 (margin -0.0008009) at rhoR 1 pR 1 w -0.35947 r 1.0729  VIOLATION
+gamma 6     einfeldt box 1e1 open float min -5.2e-04  50-digit: min margin/dist^4     -1.4111 (margin  -0.000948) at rhoR 1 pR 1 w -0.39435 r 1.0799  VIOLATION
+gamma 6     einfeldt box 1e6 all  float min +3.8e-04  50-digit: min margin/dist^4    0.052034 (margin    0.05203) at rhoR 1.1316 pR 2.0998 w -1.5288 r 1.3216
+gamma 6     einfeldt box 1e6 open float min +3.8e-04  50-digit: min margin/dist^4    0.052034 (margin    0.05203) at rhoR 1.1316 pR 2.0995 w -1.529 r 1.3216
+gamma 7     davis    box 1e1 all  float min +1.2e-04  50-digit: min margin/dist^4     0.13679 (margin     0.1368) at rhoR 1.2764 pR 5.5202 w 0.40229 r 1.1017
+gamma 7     davis    box 1e1 open float min +1.2e-04  50-digit: min margin/dist^4     0.13679 (margin     0.1368) at rhoR 1.2764 pR 5.5204 w 0.40224 r 1.1017
+gamma 7     davis    box 1e6 all  float min +2.8e-04  50-digit: min margin/dist^4    0.093733 (margin    0.09373) at rhoR 1e+06 pR 427.93 w -2.591 r 9.8966e+05
+gamma 7     davis    box 1e6 open float min +2.8e-04  50-digit: min margin/dist^4    0.093733 (margin    0.09373) at rhoR 1e+06 pR 427.92 w -2.591 r 9.8966e+05
+gamma 7     einfeldt box 1e1 all  float min -7.3e-03  50-digit: min margin/dist^4     -4.0818 (margin  -0.004282) at rhoR 1 pR 1 w -0.47615 r 1.0889  VIOLATION
+gamma 7     einfeldt box 1e1 open float min -7.3e-03  50-digit: min margin/dist^4     -3.8743 (margin  -0.004521) at rhoR 1 pR 1 w -0.489 r 1.0913  VIOLATION
+gamma 7     einfeldt box 1e6 all  float min +2.4e-04  50-digit: min margin/dist^4     -1.2791 (margin   -0.00981) at rhoR 1 pR 1 w -0.78296 r 1.1433  VIOLATION
+gamma 7     einfeldt box 1e6 open float min +2.4e-04  50-digit: min margin/dist^4     -1.4615 (margin  -0.009269) at rhoR 1 pR 1 w -0.74662 r 1.1371  VIOLATION
+gamma 8     davis    box 1e1 all  float min +1.0e-04  50-digit: min margin/dist^4      0.1508 (margin     0.1508) at rhoR 1.2465 pR 5.8272 w 0.39276 r 1.0911
+gamma 8     davis    box 1e1 open float min +1.0e-04  50-digit: min margin/dist^4      0.1508 (margin     0.1508) at rhoR 1.2465 pR 5.8284 w 0.39247 r 1.0912
+gamma 8     davis    box 1e6 all  float min +4.5e-04  50-digit: min margin/dist^4     0.11279 (margin     0.1128) at rhoR 1e+06 pR 454.24 w -2.7681 r 9.8934e+05
+gamma 8     davis    box 1e6 open float min +4.5e-04  50-digit: min margin/dist^4     0.11279 (margin     0.1128) at rhoR 1e+06 pR 454.24 w -2.7681 r 9.8934e+05
+gamma 8     einfeldt box 1e1 all  float min -2.8e-02  50-digit: min margin/dist^4     -10.495 (margin  -0.006816) at rhoR 1 pR 1 w -0.45153 r 1.0789  VIOLATION
+gamma 8     einfeldt box 1e1 open float min -2.8e-02  50-digit: min margin/dist^4     -11.278 (margin  -0.006208) at rhoR 1 pR 1 w -0.43323 r 1.0758  VIOLATION
+gamma 8     einfeldt box 1e6 all  float min +3.3e-04  50-digit: min margin/dist^4     -4.0153 (margin   -0.01789) at rhoR 1 pR 1 w -0.73072 r 1.1256  VIOLATION
+gamma 8     einfeldt box 1e6 open float min +3.3e-04  50-digit: min margin/dist^4     -5.5538 (margin   -0.01367) at rhoR 1 pR 1 w -0.62997 r 1.109  VIOLATION
+gamma 10    davis    box 1e1 all  float min +8.4e-05  50-digit: min margin/dist^4    0.070568 (margin    0.07057) at rhoR 1.0314 pR 1.3621 w -2.6954 r 1.3033
+gamma 10    davis    box 1e1 open float min +8.4e-05  50-digit: min margin/dist^4    0.070568 (margin    0.07057) at rhoR 1.0314 pR 1.362 w -2.6955 r 1.3034
+gamma 10    davis    box 1e6 all  float min +2.4e-03  50-digit: min margin/dist^4    0.070568 (margin    0.07057) at rhoR 1.0314 pR 1.3622 w -2.6953 r 1.3033
+gamma 10    davis    box 1e6 open float min +2.4e-03  50-digit: min margin/dist^4    0.070568 (margin    0.07057) at rhoR 1.0314 pR 1.3623 w -2.6952 r 1.3033
+gamma 10    einfeldt box 1e1 all  float min -1.0e-01  50-digit: min margin/dist^4     -37.088 (margin   -0.01125) at rhoR 1 pR 1 w -0.4173 r 1.0653  VIOLATION
+gamma 10    einfeldt box 1e1 open float min -1.0e-01  50-digit: min margin/dist^4     -48.515 (margin  -0.007494) at rhoR 1 pR 1 w -0.35254 r 1.0554  VIOLATION
+gamma 10    einfeldt box 1e6 all  float min -5.6e-02  50-digit: min margin/dist^4     -19.879 (margin   -0.02473) at rhoR 1 pR 1 w -0.59392 r 1.0921  VIOLATION
+gamma 10    einfeldt box 1e6 open float min -5.6e-02  50-digit: min margin/dist^4     -22.351 (margin   -0.02167) at rhoR 1 pR 1 w -0.55799 r 1.0867  VIOLATION
+gamma 11.5  davis    box 1e1 all  float min -1.0e-01  50-digit: min margin/dist^4     -3.1444 (margin  -0.007353) at rhoR 1 pR 1 w -0.74572 r 1.0991  VIOLATION
+gamma 11.5  davis    box 1e1 open float min -1.0e-01  50-digit: min margin/dist^4     -2.9329 (margin   -0.00811) at rhoR 1 pR 1 w -0.77764 r 1.1029  VIOLATION
+gamma 11.5  davis    box 1e6 all  float min -8.0e-02  50-digit: min margin/dist^4     -1.4767 (margin   -0.01856) at rhoR 1 pR 1 w -1.1355 r 1.1434  VIOLATION
+gamma 11.5  davis    box 1e6 open float min -8.0e-02  50-digit: min margin/dist^4     -1.3417 (margin   -0.02046) at rhoR 1 pR 1 w -1.1917 r 1.1494  VIOLATION
+gamma 11.5  einfeldt box 1e1 all  float min -1.7e-01  50-digit: min margin/dist^4     -77.091 (margin   -0.01345) at rhoR 1 pR 1 w -0.38978 r 1.057  VIOLATION
+gamma 11.5  einfeldt box 1e1 open float min -1.7e-01  50-digit: min margin/dist^4     -69.522 (margin   -0.01567) at rhoR 1 pR 1 w -0.4155 r 1.0607  VIOLATION
+gamma 11.5  einfeldt box 1e6 all  float min -1.4e-01  50-digit: min margin/dist^4     -42.883 (margin   -0.02959) at rhoR 1 pR 1 w -0.54963 r 1.0797  VIOLATION
+gamma 11.5  einfeldt box 1e6 open float min -1.4e-01  50-digit: min margin/dist^4     -137.56 (margin   -0.00513) at rhoR 1 pR 1 w -0.26501 r 1.0389  VIOLATION
+gamma 13    davis    box 1e1 all  float min -4.5e-01  50-digit: min margin/dist^4     -24.533 (margin  -0.009543) at rhoR 1 pR 1 w -0.50635 r 1.0656  VIOLATION
+gamma 13    davis    box 1e1 open float min -4.5e-01  50-digit: min margin/dist^4     -22.468 (margin   -0.01089) at rhoR 1 pR 1 w -0.53498 r 1.0691  VIOLATION
+gamma 13    davis    box 1e6 all  float min -4.4e-01  50-digit: min margin/dist^4     -11.623 (margin   -0.02614) at rhoR 1 pR 1 w -0.78519 r 1.0982  VIOLATION
+gamma 13    davis    box 1e6 open float min -4.4e-01  50-digit: min margin/dist^4     -12.695 (margin   -0.02351) at rhoR 1 pR 1 w -0.74798 r 1.094  VIOLATION
+gamma 13    einfeldt box 1e1 all  float min -2.5e-01  50-digit: min margin/dist^4     -315.21 (margin  -0.003703) at rhoR 1 pR 1 w -0.21109 r 1.0292  VIOLATION
+gamma 13    einfeldt box 1e1 open float min -2.5e-01  50-digit: min margin/dist^4     -160.99 (margin   -0.01244) at rhoR 1 pR 1 w -0.33804 r 1.0466  VIOLATION
+gamma 13    einfeldt box 1e6 all  float min -2.3e-01  50-digit: min margin/dist^4     -196.77 (margin  -0.008893) at rhoR 1 pR 1 w -0.29563 r 1.0408  VIOLATION
+gamma 13    einfeldt box 1e6 open float min -2.3e-01  50-digit: min margin/dist^4     -237.38 (margin  -0.006368) at rhoR 1 pR 1 w -0.25949 r 1.0358  VIOLATION

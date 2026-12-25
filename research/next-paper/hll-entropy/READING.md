@@ -45,7 +45,7 @@ Citations of Einfeldt 1988, Einfeldt et al. 1991, Batten et al. 1997 and of arXi
 2403.13420, 2102.03801 were followed forward once (OpenAlex, filtered on entropy terms). The
 relevant hits are in the table.
 
-Two facts used later: (i) enlarging either speed keeps the bound, because the new HLL state is a
+Two facts used later: (i) enlarging either speed keeps the bound, because the resulting HLL state is a
 convex combination of the old one with UL or UR; (ii) the HLL state is a convex combination of the
 two HLLC star states with the same outer speeds, so an HLLC proof gives an HLL proof, not conversely.
 

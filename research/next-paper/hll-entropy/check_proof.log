@@ -1,0 +1,31 @@
+1. exact, symmetric collision rho=1, a=1, u=+d/-d
+   DAVIS    gamma=12 d=1/10 rho*=12/11 p*=773/3300 s*/min(s)=0.989428 below (exact): True
+   DAVIS    gamma=11 d=1/10 rho*=12/11 p*=13/55 s*/min(s)=0.998388 below (exact): True
+   EINFELDT gamma=7 d=8/47 rho*=57/49 p*=6297/15463 s*/min(s)=0.988978 below (exact): True
+   EINFELDT gamma=9 d=3/8 rho*=13/10 p*=329/288 s*/min(s)=0.969518 below (exact): True
+2. random test of the identity and of the steps of Theorem 1 (smallest slack, should be >= -1e-9)
+   gamma  1.050 identity err 7e-16 7e-16; Pi<=max p +1.1e-03; t1<=t2 +5.5e-05; K +9.4e-09; side alone +3.1e-04; log ratio +1.6e-06; cases 85249/56073
+   gamma  1.400 identity err 4e-16 8e-16; Pi<=max p +1.4e-03; t1<=t2 +4.4e-04; K +1.3e-07; side alone +2.3e-03; log ratio +8.2e-06; cases 79703/52174
+   gamma  1.667 identity err 4e-16 7e-16; Pi<=max p +1.7e-03; t1<=t2 +7.0e-04; K +2.7e-07; side alone +3.5e-03; log ratio +2.1e-07; cases 77019/49526
+   gamma  3.000 identity err 3e-16 7e-16; Pi<=max p +3.0e-03; t1<=t2 +2.1e-03; K +1.6e-06; side alone +1.9e-02; log ratio +8.4e-06; cases 65836/41155
+   gamma  5.000 identity err 3e-16 8e-16; Pi<=max p +5.0e-03; t1<=t2 +4.3e-03; K +5.2e-06; side alone +5.6e-02; log ratio +6.4e-05; cases 57045/34370
+   gamma 11.500 identity err 3e-16 7e-16; Pi<=max p +1.2e-02; t1<=t2 +1.1e-02; K +3.1e-05; side alone +2.9e-01; log ratio +7.5e-06; cases 42850/24643
+   gamma 30.000 identity err 3e-16 7e-16; Pi<=max p +3.0e-02; t1<=t2 +3.0e-02; K +2.2e-04; side alone +9.0e-01; log ratio +9.7e-05; cases 29580/15249
+2b. Lemma 4 for colliding states and Lemma 5: smallest slack of the inequality that is used
+   gamma  1.050 Lemma 4 +2.1e-03 (101919 cases)  Lemma 5 +3.4e-04
+   gamma  1.400 Lemma 4 +2.5e-03 (97764 cases)  Lemma 5 +3.3e-03
+   gamma  1.667 Lemma 4 +2.8e-03 (95926 cases)  Lemma 5 +6.1e-03
+   gamma  3.000 Lemma 4 +4.2e-03 (87618 cases)  Lemma 5 +2.0e-02
+   gamma  5.000 Lemma 4 +6.3e-03 (80244 cases)
+   gamma 11.500 Lemma 4 +1.4e-02 (69452 cases)
+3. symmetric collision, z = rho/rho* in (0,1): smallest gamma with a negative margin
+   davis    gamma0 = 10.689249 at rho/rho* = 0.81592
+   einfeldt gamma0 = 5.0000045 at rho/rho* = 1.0
+4. colliding case, DAVIS: smallest margin (log ratio)/min(dist,1)^4 over 4e6 draws
+   gamma  1.050  Lemma 4 8.14e-06  Lemma 5 8.89e-04  open R1 5.03e-04  open R2 1.64e-02   (9 = empty)
+   gamma  1.400  Lemma 4 6.61e-05  Lemma 5 7.43e-03  open R1 7.35e-03  open R2 1.08e-01   (9 = empty)
+   gamma  1.667  Lemma 4 1.27e-04  Lemma 5 1.29e-02  open R1 1.29e-02  open R2 1.81e-01   (9 = empty)
+   gamma  3.000  Lemma 4 4.20e-04  Lemma 5 4.32e-02  open R1 4.33e-02  open R2 8.60e-02   (9 = empty)
+   gamma  5.000  Lemma 4 9.88e-04  Lemma 5 9.00e+00  open R1 1.01e-01  open R2 1.63e-01   (9 = empty)
+   gamma  8.000  Lemma 4 1.92e-03  Lemma 5 9.00e+00  open R1 2.04e-01  open R2 1.79e-01   (9 = empty)
+   gamma 10.000  Lemma 4 2.44e-03  Lemma 5 9.00e+00  open R1 2.30e-01  open R2 8.01e-02   (9 = empty)
