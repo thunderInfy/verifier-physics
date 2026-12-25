@@ -7,7 +7,7 @@ energy H = p^2/2 + w^2 q^2/2 + lam q^4/4 is evaluated exactly on the computed st
 How the proof goes. With u = 2^-53 and P = sqrt (2 H):
   one rounded iterate is g(m) + e with |e| <= 6.5 u P, and stays in the ball |m| <= 1.5 P       (`iter_step`)
   the residual after 18 of them is at most (8^-18 / 2 + 9/7 * 6.5 u) P, which moves H by 52 u H   (`iters`)
-  the last roundings of q and p move H by at most 6.1 u H                                         (`energy_perturb`)
+  the last roundings of q and p move H by at most 6.2 u H                                         (`energy_perturb`)
 so one step moves H by at most 60 u H (`step_energy`), and N steps by at most 64 N u H(z_0) = N 2^-47 H(z_0).
 Subnormal results are covered by the additive 2^-1075 of `IsNearest.abs_sub_le`.
 
@@ -432,5 +432,221 @@ theorem iter_step {env env' : ℕ → ℝ} {t : List Check} (V : Vals env h lam 
     by simpa using V.e4⟩
 
 end Rng
+
+/-! ### All iterates -/
+
+/-- `J` rounded iterations: the residual falls by 8 each time, down to the level `9/7 * 6.5 u P` that rounding leaves. -/
+lemma Rng.iters {h lam w q p P : ℝ} (R : Rng h lam w q p P) (J : ℕ) :
+    ∀ {env env' : ℕ → ℝ} {t : List Check} {ρ : ℝ}, Vals env h lam w q p → |env 5| ≤ 1.5 * P →
+      |quarticRho h lam w q p (env 5)| ≤ ρ → RExec (List.replicate J iterStep).flatten env env' t →
+      |env' 5| ≤ 1.5 * P ∧
+        |quarticRho h lam w q p (env' 5)| ≤ (1 / 8) ^ J * ρ + 9 / 7 * (1 - (1 / 8) ^ J) * (6.5 * P * u) ∧
+        (env 5 ∈ F64 ∨ 0 < J → env' 5 ∈ F64) ∧ Vals env' h lam w q p ∧ AllOk t := by
+  induction J with
+  | zero =>
+    rintro env env' t ρ V hm hr ⟨rfl, rfl⟩
+    exact ⟨hm, by simpa using hr, fun h => h.resolve_right (lt_irrefl 0), V, allOk_nil⟩
+  | succ J ih =>
+    intro env env' t ρ V hm hr H
+    rw [List.replicate_succ, List.flatten_cons] at H
+    obtain ⟨mid, ta, tb, H₁, H₂, rfl⟩ := rexec_append H
+    obtain ⟨e, b, f, V', o⟩ := R.iter_step V hm H₁
+    have hl := quarticG_lipschitz R.h0 R.h1 R.l0 R.l1 R.wpos R.w1 R.Ppos R.hP R.hH b hm
+    have hr' : |quarticRho h lam w q p (mid 5)| ≤ ρ / 8 + 9 / 8 * (6.5 * P * u) := by
+      unfold quarticRho at hr ⊢
+      have a₁ := abs_sub_le (mid 5) (quarticG h lam w q p (env 5)) (quarticG h lam w q p (mid 5))
+      have a₂ := abs_sub_le (mid 5) (quarticG h lam w q p (env 5)) (env 5)
+      rw [abs_sub_comm (quarticG h lam w q p (env 5)) (quarticG h lam w q p (mid 5))] at a₁
+      rw [abs_sub_comm (quarticG h lam w q p (env 5)) (env 5)] at a₂
+      linarith
+    obtain ⟨c₁, c₂, c₃, c₄, c₅⟩ := ih V' b hr' H₂
+    refine ⟨c₁, c₂.trans (le_of_eq ?_), fun _ => c₃ (Or.inl f), c₄, allOk_append o c₅⟩
+    ring
+
+/-! ### The last two roundings -/
+
+/-- Moving `y` by `d` and `p` by `e`, both of the size of a rounding error, moves the energy by this much. -/
+lemma energy_perturb {lam w y p P₁ d e A : ℝ} (l0 : 0 ≤ lam) (l1 : lam ≤ 4) (w0 : 1 / 4 ≤ w) (w1 : w ≤ 2)
+    (hP₁ : 0 ≤ P₁) (hH : P₁ ^ 2 = 2 * quarticH lam w y p) (h2 : P₁ ^ 2 ≤ 2 * 2.02) (A0 : 0 ≤ A) (A1 : A ≤ 1)
+    (hd : |d| ≤ (|y| + A) * u) (he : |e| ≤ (|p| + 1 / 10 ^ 12) * u) :
+    |quarticH lam w (y + d) (p + e) - quarticH lam w y p| ≤ (2 * P₁ ^ 2 + 5.39 * (A * P₁) + 1 / 10 ^ 9) * u := by
+  have hu := u_pos; have hu' := u_le
+  obtain ⟨hp, hwy, hy4⟩ := quartic_sizes l0 hP₁ hH
+  have hP2 : P₁ ≤ 2.01 := le_of_sq_le_sq (by norm_num at *; linarith) (by norm_num)
+  have hy3 : lam * |y| ^ 3 ≤ 3.382 * P₁ := by
+    obtain ⟨t, s, ht, hs, e₁, e₂, hts, hs'⟩ := quartic_roots l0 l1 hP₁ h2 hy4
+    rw [e₁, e₂]
+    calc t ^ 4 * |y| ^ 3 = t * (t * |y|) ^ 3 := by ring
+      _ ≤ t * (1.19 * s) ^ 3 := by gcongr
+      _ = 1.685159 * s ^ 2 * (t * s) := by ring
+      _ ≤ 1.685159 * s ^ 2 * 2.006 := by gcongr
+      _ ≤ 3.382 * s ^ 2 := by linarith [sq_nonneg s]
+  have hy1 : w ^ 2 * |y| ≤ 2 * P₁ := by
+    calc w ^ 2 * |y| = w * (w * |y|) := by ring
+      _ ≤ 2 * P₁ := by gcongr
+  have hy : |y| ≤ 8.1 := by
+    have := mul_le_mul_of_nonneg_right w0 (abs_nonneg y); linarith
+  have hsum : |p| ^ 2 + w ^ 2 * |y| ^ 2 + lam * |y| ^ 4 / 2 = P₁ ^ 2 := by
+    rw [hH, sq_abs, sq_abs, show |y| ^ 4 = (|y| ^ 2) ^ 2 by ring, sq_abs]; unfold quarticH; ring
+  have key : quarticH lam w (y + d) (p + e) - quarticH lam w y p = p * e + (w ^ 2 * y + lam * y ^ 3) * d
+      + (e ^ 2 / 2 + (w ^ 2 / 2 + lam / 4 * (6 * y ^ 2 + 4 * (y * d) + d ^ 2)) * d ^ 2) := by
+    unfold quarticH; ring
+  have b₁ : |p * e| ≤ |p| * ((|p| + 1 / 10 ^ 12) * u) := by rw [abs_mul]; gcongr
+  have b₂ : |(w ^ 2 * y + lam * y ^ 3) * d| ≤ (w ^ 2 * |y| + lam * |y| ^ 3) * ((|y| + A) * u) := by
+    rw [abs_mul]
+    have : |w ^ 2 * y + lam * y ^ 3| ≤ w ^ 2 * |y| + lam * |y| ^ 3 := by
+      refine (abs_add_le _ _).trans (le_of_eq ?_)
+      rw [abs_mul, abs_mul, abs_pow y, abs_of_nonneg l0, abs_of_nonneg (sq_nonneg w)]
+    gcongr
+  -- second order
+  have hd' : |d| ≤ 10 * u := hd.trans (mul_le_mul_of_nonneg_right (by linarith) hu.le)
+  have he' : |e| ≤ 3 * u := he.trans (mul_le_mul_of_nonneg_right (by linarith) hu.le)
+  have hd1 : |d| ≤ 1 := by linarith
+  have huu : u * u ≤ 1 / 10 ^ 15 * u := mul_le_mul_of_nonneg_right hu' hu.le
+  have hd2 : d ^ 2 ≤ 100 / 10 ^ 15 * u := by
+    have : |d| ^ 2 ≤ (10 * u) ^ 2 := by gcongr
+    rw [sq_abs] at this; linarith
+  have he2 : e ^ 2 ≤ 9 / 10 ^ 15 * u := by
+    have : |e| ^ 2 ≤ (3 * u) ^ 2 := by gcongr
+    rw [sq_abs] at this; linarith
+  have hK : |w ^ 2 / 2 + lam / 4 * (6 * y ^ 2 + 4 * (y * d) + d ^ 2)| ≤ 500 := by
+    have c₁ : |y| ^ 2 ≤ 8.1 ^ 2 := by gcongr
+    have c₂ : |y * d| ≤ 8.1 * 1 := by rw [abs_mul]; gcongr
+    have c₃ : |d| ^ 2 ≤ 1 ^ 2 := by gcongr
+    rw [sq_abs] at c₁ c₃
+    have c₄ : |6 * y ^ 2 + 4 * (y * d) + d ^ 2| ≤ 450 := by
+      have := abs_le.mp c₂
+      exact abs_le.mpr ⟨by linarith [sq_nonneg y, sq_nonneg d], by linarith⟩
+    have c₅ : w ^ 2 ≤ 2 ^ 2 := by gcongr
+    have c₆ : |lam / 4 * (6 * y ^ 2 + 4 * (y * d) + d ^ 2)| ≤ 1 * 450 := by
+      rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ lam / 4)]
+      exact mul_le_mul (by linarith) c₄ (abs_nonneg _) (by norm_num)
+    have c₇ := abs_add_le (w ^ 2 / 2) (lam / 4 * (6 * y ^ 2 + 4 * (y * d) + d ^ 2))
+    rw [abs_of_nonneg (by positivity : 0 ≤ w ^ 2 / 2)] at c₇
+    linarith
+  have b₃ : |e ^ 2 / 2 + (w ^ 2 / 2 + lam / 4 * (6 * y ^ 2 + 4 * (y * d) + d ^ 2)) * d ^ 2| ≤ 1 / 10 ^ 10 * u := by
+    refine (abs_add_le _ _).trans ?_
+    rw [abs_mul, abs_of_nonneg (sq_nonneg d), abs_of_nonneg (by positivity : 0 ≤ e ^ 2 / 2)]
+    have : |w ^ 2 / 2 + lam / 4 * (6 * y ^ 2 + 4 * (y * d) + d ^ 2)| * d ^ 2 ≤ 500 * (100 / 10 ^ 15 * u) :=
+      mul_le_mul hK hd2 (sq_nonneg d) (by norm_num)
+    linarith
+  have c : A * (w ^ 2 * |y| + lam * |y| ^ 3) ≤ A * (5.382 * P₁) := mul_le_mul_of_nonneg_left (by linarith) A0
+  have hAP : 0 ≤ A * P₁ := by positivity
+  rw [key]
+  calc _ ≤ |p| * ((|p| + 1 / 10 ^ 12) * u) + (w ^ 2 * |y| + lam * |y| ^ 3) * ((|y| + A) * u)
+        + 1 / 10 ^ 10 * u := (abs_add_three _ _ _).trans (by linarith)
+    _ = (|p| ^ 2 + w ^ 2 * |y| ^ 2 + lam * |y| ^ 4 + A * (w ^ 2 * |y| + lam * |y| ^ 3)
+        + 1 / 10 ^ 12 * |p| + 1 / 10 ^ 10) * u := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith) hu.le
+
+/-- `q := q + h*m ; p := 2*m - p`, rounded, against the same in real numbers. `2*m` is exact. -/
+lemma Rng.final_step {h lam w q p P m : ℝ} (R : Rng h lam w q p P) {env env' : ℕ → ℝ} {t : List Check}
+    (V : Vals env h lam w q p) (h5 : env 5 = m) (hm : |m| ≤ 1.5 * P) (hF : m ∈ F64)
+    (H : RExec finalStep env env' t) :
+    |env' 0 - (q + h * m)| ≤ (|q + h * m| + 0.188 * P) * u ∧
+      |env' 1 - (2 * m - p)| ≤ (|2 * m - p| + 1 / 10 ^ 12) * u ∧ AllOk t := by
+  obtain ⟨q', t₁, _, H₁, ⟨p', _, _, ⟨mm, _, _, _, ⟨_, _, _, _, L, ⟨rfl, rfl⟩, n₁, rfl⟩, ⟨rfl, rfl⟩, n₂, rfl⟩,
+    ⟨rfl, rfl⟩, rfl⟩, rfl⟩ := H
+  obtain ⟨e₁, o₁⟩ := R.eval_pos V h5 hm H₁
+  obtain ⟨rfl, l⟩ := eval_two L
+  have f₁ : Function.update env 0 q' 1 = p := by simpa using V.e1
+  have f₅ : Function.update env 0 q' 5 = m := by simpa using h5
+  have hP2 := R.P2
+  have hp := (quartic_sizes R.l0 R.Ppos R.hP).1
+  have h2m : |2 * m| ≤ 3 * P := by rw [abs_mul, abs_two]; linarith
+  rw [f₅] at n₁
+  obtain rfl := n₁.eq_of_mem (two_mul_mem_F64 hF)
+  rw [f₁] at n₂
+  obtain ⟨e₂, o₂⟩ := rd0 n₂ le_rfl ((abs_sub _ _).trans (by linarith))
+  refine ⟨by simpa using e₁, by simpa using e₂, ?_⟩
+  rw [f₁, f₅]
+  have o₃ : NoOverflow (2 * m) := noOverflow_of_le (by linarith)
+  exact allOk_append o₁ (allOk_append (allOk_append (allOk_append (allOk_append l allOk_nil)
+    (allOk_fits o₃)) allOk_nil |> fun k => allOk_append k (allOk_fits o₂)) allOk_nil)
+
+/-! ### One step -/
+
+/-- The energy of a state of the program: `H = p^2/2 + w^2 q^2/2 + lam q^4/4`, in real numbers. -/
+noncomputable def energy (z : ℕ → ℝ) : ℝ := quarticH (z 3) (z 4) (z 0) (z 1)
+
+/-- **One rounded step** changes the exactly evaluated energy by at most `60 u H`, and no operation overflows. -/
+theorem step_energy {env env' : ℕ → ℝ} {t : List Check} (hh : env 2 ∈ Set.Icc (0 : ℝ) (1 / 8))
+    (hlam : env 3 ∈ Set.Icc (0 : ℝ) 4) (hw : env 4 ∈ Set.Icc (1 / 4 : ℝ) 2)
+    (hlo : (2 : ℝ) ^ (-11 : ℤ) ≤ energy env) (hhi : energy env ≤ 2.01)
+    (H : RExec (quarticProg 18) env env' t) :
+    |energy env' - energy env| ≤ 60 * u * energy env ∧ AllOk t ∧
+      env' 2 = env 2 ∧ env' 3 = env 3 ∧ env' 4 = env 4 := by
+  have k₂ := H.of_not_mem (j := 2) (by simp [quarticProg, initStep, iterStep, finalStep])
+  have k₃ := H.of_not_mem (j := 3) (by simp [quarticProg, initStep, iterStep, finalStep])
+  have k₄ := H.of_not_mem (j := 4) (by simp [quarticProg, initStep, iterStep, finalStep])
+  suffices h : |energy env' - energy env| ≤ 60 * u * energy env ∧ AllOk t from ⟨h.1, h.2, k₂, k₃, k₄⟩
+  unfold energy at *
+  rw [k₃, k₄]
+  obtain ⟨h, hhe⟩ : ∃ h, env 2 = h := ⟨_, rfl⟩
+  obtain ⟨lam, hle⟩ : ∃ lam, env 3 = lam := ⟨_, rfl⟩
+  obtain ⟨w, hwe⟩ : ∃ w, env 4 = w := ⟨_, rfl⟩
+  obtain ⟨q, hqe⟩ : ∃ q, env 0 = q := ⟨_, rfl⟩
+  obtain ⟨p, hpe⟩ : ∃ p, env 1 = p := ⟨_, rfl⟩
+  rw [hhe] at hh; rw [hle] at hlam hlo hhi ⊢; rw [hwe] at hw hlo hhi ⊢; rw [hqe, hpe] at hlo hhi ⊢
+  have hu := u_pos; have hu' := u_le
+  have hlo' : 1 / 2048 ≤ quarticH lam w q p := le_trans (by norm_num [zpow_neg]) hlo
+  obtain ⟨P, hPe⟩ : ∃ P, P = √(2 * quarticH lam w q p) := ⟨_, rfl⟩
+  have hP : P ^ 2 = 2 * quarticH lam w q p := by rw [hPe]; exact Real.sq_sqrt (by linarith)
+  have R : Rng h lam w q p P := ⟨hh.1, hh.2, hlam.1, hlam.2, hw.1, hw.2,
+    by rw [hPe]; exact Real.le_sqrt_of_sq_le (by linarith), hP, by linarith⟩
+  have hP0 := R.P0; have hP2 := R.P2
+  unfold quarticProg at H
+  obtain ⟨e₂, t₁₂, t₃, H₁₂, H₃, rfl⟩ := rexec_append H
+  obtain ⟨e₁, t₁, t₂, ⟨_, _, _, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, rfl⟩, H₂, rfl⟩ := rexec_append H₁₂
+  have V₁ : Vals (Function.update env 5 (env 1)) h lam w q p :=
+    ⟨by simpa using hqe, by simpa using hpe, by simpa using hhe, by simpa using hle, by simpa using hwe⟩
+  have h5 : Function.update env 5 (env 1) 5 = p := by simpa using hpe
+  have hp := (quartic_sizes R.l0 R.Ppos R.hP).1
+  have hp' : |p| ≤ 1.5 * P := by linarith
+  have hr : |quarticRho h lam w q p p| ≤ P / 2 := by
+    have := quartic_force_le R.h0 R.h1 R.l0 R.l1 R.wpos R.w1 R.Ppos R.hP R.hH hp'
+    rw [show quarticRho h lam w q p p = h / 2 * quarticD lam w q (q + h * p) by
+      unfold quarticRho quarticG; ring]
+    linarith
+  obtain ⟨hm, hρ, hF, V₂, o₂⟩ := R.iters 18 (ρ := P / 2) V₁ (by rw [h5]; exact hp') (by rw [h5]; exact hr) H₂
+  replace hF := hF (Or.inr (by norm_num))
+  obtain ⟨m, hme⟩ : ∃ m, e₂ 5 = m := ⟨_, rfl⟩
+  rw [hme] at hm hρ hF
+  obtain ⟨dq, dp, o₃⟩ := R.final_step V₂ hme hm hF H₃
+  refine ⟨?_, allOk_append (allOk_append (allOk_append allOk_nil allOk_nil) o₂) o₃⟩
+  -- the residual
+  have hPu : 0 ≤ P * u := by positivity
+  have hρ' : |quarticRho h lam w q p m| ≤ 8.61 * P * u := by
+    have e18 : (1 / 8 : ℝ) ^ 18 = u / 2 := by norm_num [u, zpow_neg]
+    rw [e18] at hρ
+    have : 0 ≤ u * (P * u) := by positivity
+    linarith
+  have hid := quarticH_step h lam w q p m
+  have s₁ : |quarticH lam w (q + h * m) (2 * m - p) - quarticH lam w q p| ≤ 25.83 * (P ^ 2 * u) := by
+    rw [hid, abs_mul, abs_mul, abs_two]
+    calc 2 * |m| * |quarticRho h lam w q p m| ≤ 2 * (1.5 * P) * (8.61 * P * u) := by gcongr
+      _ = _ := by ring
+  -- the last two roundings
+  have hP2u : P ^ 2 * u ≤ P ^ 2 * (1 / 10 ^ 15) := mul_le_mul_of_nonneg_left hu' (sq_nonneg P)
+  have hPP : 1 / 1024 ≤ P ^ 2 := by linarith
+  have s₁' := abs_le.mp s₁
+  generalize q + h * m = y₀ at *
+  generalize 2 * m - p = p₀ at *
+  obtain ⟨P₁, hPe₁⟩ : ∃ P₁, P₁ = √(2 * quarticH lam w y₀ p₀) := ⟨_, rfl⟩
+  have hP₁ : P₁ ^ 2 = 2 * quarticH lam w y₀ p₀ := by rw [hPe₁]; exact Real.sq_sqrt (by linarith)
+  have hP₁0 : 0 ≤ P₁ := by rw [hPe₁]; exact Real.sqrt_nonneg _
+  have hP₁2 : P₁ ^ 2 ≤ 1.0001 * P ^ 2 := by linarith
+  have hP₁1 : P₁ ≤ 1.0001 * P := le_of_sq_le_sq (by nlinarith) (by linarith)
+  have s₂ := energy_perturb (d := env' 0 - y₀) (e := env' 1 - p₀) (A := 0.188 * P) R.l0 R.l1 R.w0 R.w1 hP₁0 hP₁
+    (by linarith) (by linarith) (by linarith) dq dp
+  rw [add_sub_cancel, add_sub_cancel] at s₂
+  have s₃ : (2 * P₁ ^ 2 + 5.39 * (0.188 * P * P₁) + 1 / 10 ^ 9) * u ≤ 3.1 * (P ^ 2 * u) := by
+    have : P * P₁ ≤ P * (1.0001 * P) := mul_le_mul_of_nonneg_left hP₁1 (by linarith)
+    calc _ ≤ (3.1 * P ^ 2) * u := mul_le_mul_of_nonneg_right (by linarith) hu.le
+      _ = _ := by ring
+  have s₄ := abs_sub_le (quarticH lam w (env' 0) (env' 1)) (quarticH lam w y₀ p₀) (quarticH lam w q p)
+  have s₅ : 0 ≤ P ^ 2 * u := by positivity
+  calc _ ≤ 30 * (P ^ 2 * u) := by linarith
+    _ = 60 * u * quarticH lam w q p := by rw [hP]; ring
 
 end PhysVerify.LagrangianToCode.QuarticRounding
