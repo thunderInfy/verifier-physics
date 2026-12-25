@@ -1,0 +1,13 @@
+{
+  "name": "chain of three particles, stiffer sextic springs",
+  "integrator": "energy-keeping chain",
+  "n": 3,
+  "potential": "a1*s^2 + a2*s^4 + a3*s^6",
+  "values": {
+    "a1": "1/2",
+    "a2": "1",
+    "a3": "1",
+    "h": "1/8",
+    "H_max": "1"
+  }
+}

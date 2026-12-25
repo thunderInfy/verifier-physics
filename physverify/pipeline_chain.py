@@ -4,15 +4,16 @@
 
 The input has n, the potential of one spring, the coefficients, the step size h and the largest start energy H_max. Python
 writes the Lagrangian in n coordinates, and derives from it the equations of motion, the energy and the midpoint discrete
-Lagrangian (untrusted). Lean checks them for this n, and applies the theorems of LinksChainS.lean to them. The program is
-`chainProg n sexticD J` of ChainProgram.lean.
+Lagrangian (untrusted). Lean checks them for this n, and applies the theorem of LinksChainStep.lean to them. The program is
+`chainProg n springD J` of ChainProgram.lean, where springD has the numbers of the input in it.
 
-Links 1 to 3 are symbolic in a1, a2, a3. Links 4 to 6 hold only at the numbers of the certificates in ChainBoundS.lean
-(H_max = 1) and ChainBoundS1.lean (H_max = 2), so every other set of numbers is refused. So is n above LARGEST: the proofs of
-links 1 to 3 are generated for each n, and Lean did not take larger ones in a practical time.
+Links 1 to 3 are symbolic in a1, a2, a3. Links 4 to 6 hold at the numbers of the input. They rest on a certificate, which
+ChainBoundGen.py searches for this input (untrusted) and Lean checks. The search also picks J, the number of rounds. If it
+finds nothing, the input is refused: our bound does not close there, which does not say that the scheme fails. n above LARGEST
+is refused too: the proofs of links 1 to 3 are generated for each n, and Lean did not take larger ones in a practical time.
 
-Link 7 is about the C that `chain_c.py` writes for this n. 7a: Lean reads the bytes of step.c back as the program of link 6, so
-link 6 holds for what the reader reads. 7b: the same bytes are compiled and compared, bit for bit, with the program in Python
+Link 7 is about the C that `chain_c.py` writes for this input. 7a: Lean reads the bytes of step.c back as the program of link 6,
+so link 6 holds for what the reader reads. 7b: the same bytes are compiled and compared, bit for bit, with the program in Python
 doubles; that is a test. The one-particle chain is in `pipeline.py`, which this module only imports.
 """
 from __future__ import annotations
@@ -44,31 +45,23 @@ FORM = "a1*s^2 + a2*s^4 + a3*s^6"
 COEFFICIENTS = ("a1", "a2", "a3")
 KEYS = {"name", "integrator", "n", "potential", "values"}
 OPTIONAL = {"masses", "springs"}
-# The certificates are all for these numbers and for n up to one of SIZES. The proofs of links 1 to 3 are written for each n and
-# grow with it; LARGEST is the largest n for which Lean took them.
-SIZES = (32, 1024)
-LARGEST = 32
-VALUES = {"a1": Fraction(1, 2), "a2": Fraction(1, 4), "a3": Fraction(1, 8), "h": Fraction(1, 8)}
+VALUES = (*COEFFICIENTS, "h", "H_max")
+LARGEST = 32               # the proofs of links 1 to 3 are written for each n and grow with it; Lean took them up to this n
+ROOM = 2 ** 10             # links 4 to 6 hold up to H_max (1 + 1/ROOM), so they allow a drift of H_max / ROOM
 
 
 @dataclass(frozen=True)
 class Window:
-    """The certificates for one H_max, with the numbers of their theorems in LinksChainS.lean."""
-    suffix: str                                   # of the names of the certificates and the theorems
-    rounds: int
-    top: str                                      # link 4: the largest energy before the step
-    bits: int                                     # link 4: |rho_i| <= 2^-bits
-    drift: int                                    # link 5: H changes by at most drift 2^-bits √n per step
+    """The numbers of links 4 to 6, all from the certificate, rounded up. `window` is the only place that makes one."""
+    rounds: int                                   # J, for the program, the C text and the test of the C
+    rho: Fraction                                 # link 4: |rho_i| <= rho
+    momentum: Fraction                            # at least Pb + √n rho
+    drift: Fraction                               # link 5: H changes by at most drift √n per step
     rounded: tuple[Fraction, Fraction, Fraction]  # link 6: by at most (A + B √n + C √n √(n+1)) 2^-53 per step
-    slack: int                                    # links 5 and 6: up to a sum of 2^-slack, and half of that
 
 
-WINDOWS = {
-    Fraction(1): Window("", 20, "(1 + 1 / 2 ^ 10)", 54, 3, (Fraction(65, 32), Fraction(745, 16), Fraction(425, 32)), 10),
-    Fraction(2): Window("E1", 35, "(2 * (1 + 1 / 2 ^ 10))", 52, 5, (Fraction(65, 16), Fraction(1841, 8), Fraction(941, 16)), 9),
-}
 # Three import lines, as in pipeline.py, whose `judge` counts the lines of the file. Conserved imports EulerLagrange.
-MODULES = "PhysVerify.Conserved\nimport LinksChainS\nimport CLoopReaderDefined"
+MODULES = "PhysVerify.Conserved\nimport LinksChainStep\nimport CLoopReaderDefined"
 OPENS = "PhysVerify PhysVerify.LagrangianToCode.StepBound PhysVerify.LagrangianToCode.StepBound.Links"
 
 
@@ -84,7 +77,7 @@ def checker():
 # ---------------------------------------------------------------- input
 
 def load(spec: dict | str | Path) -> dict:
-    """The input with `values` as Fractions. Refused if it is not a chain that a certificate covers."""
+    """The input with `values` as Fractions. Refused if it is not a chain that we handle. `derive` looks for the certificate."""
     if not isinstance(spec, dict):
         spec = json.loads(Path(spec).read_text())
     if not isinstance(spec, dict) or not KEYS <= set(spec) <= KEYS | OPTIONAL:
@@ -97,20 +90,15 @@ def load(spec: dict | str | Path) -> dict:
         raise Refused(f"n must be a whole number, at least 1; got {n!r}")
     _potential(spec["potential"])
     values = spec["values"]
-    if not isinstance(values, dict) or set(values) != {*VALUES, "H_max"}:
+    if not isinstance(values, dict) or set(values) != {*VALUES}:
         got = sorted(values) if isinstance(values, dict) else type(values).__name__
-        raise Refused(f"`values` must have exactly the keys {[*VALUES, 'H_max']}, got {got}")
-    values = {k: _number(k, values[k]) for k in (*VALUES, "H_max")}
+        raise Refused(f"`values` must have exactly the keys {[*VALUES]}, got {got}")
+    values = {k: _value(k, values[k]) for k in VALUES}
     _masses(spec.get("masses"), n)
     _springs(spec.get("springs"), n, values)
     if n > LARGEST:
         raise Refused(f"n = {n} is above {LARGEST}, the largest n for which Lean took the generated proofs of links 1 to 3. This "
-                      f"is a limit of those proofs, not of the certificates of links 4 to 6, which go up to {max(SIZES)}")
-    wrong = [f"{k} = {values[k]} (the certificates have {VALUES[k]})" for k in VALUES if values[k] != VALUES[k]]
-    if values["H_max"] not in WINDOWS:
-        wrong.append(f"H_max = {values['H_max']} (the certificates have {' or '.join(map(str, WINDOWS))})")
-    if wrong:
-        raise Refused("no certificate is for these numbers: " + ", ".join(wrong))
+                      "is a limit of those proofs, not of the bound in links 4 to 6")
     return {"name": spec["name"], "integrator": RULE, "n": n, "potential": spec["potential"], "values": values}
 
 
@@ -123,6 +111,18 @@ def _number(name: str, text) -> Fraction:
         raise Refused(f"{name} must be a rational number in quotes, like \"1/8\"; got {text!r}")
     if x < 0:
         raise Refused(f"{name} = {x} is negative")
+    return x
+
+
+def _value(name: str, text) -> Fraction:
+    x, bits, most = _number(name, text), pipeline_family.MAX_BITS, pipeline_family.MAX_NUMERATOR
+    if x == 0 and name == "a1":
+        raise Refused("a1 = 0: our bound needs a1 > 0, because it bounds each stretch by the energy through a1 s^2")
+    if x == 0 and name in ("h", "H_max"):
+        raise Refused(f"{name} = 0: it must be positive")
+    if 2 ** bits % x.denominator or x.numerator > most:
+        raise Refused(f"{name} = {x} is not a short dyadic rational (m/2^k, k <= {bits}, m <= {most}). A number that is not "
+                      "dyadic would be another number as a double in the C text")
     return x
 
 
@@ -187,7 +187,8 @@ class Derived:
     energy: str                 # in q, q_dot
     discrete_lagrangian: str    # in q1_0.., q1_1.., h
     hamiltonian: str            # in q1..qn, p1..pn
-    slope: str                  # the spring's D(q, y) of the program, with the numbers in it
+    slope: str                  # the spring's D(q, y) of the program, with the numbers in it and without the terms that are 0
+    cert: dict                  # the proposed certificate of links 4 to 6, and J
 
     @property
     def n(self) -> int:
@@ -218,7 +219,24 @@ def stretches(n: int) -> list[str]:
     return ["q1", *(f"(q{b + 1} - q{b})" for b in range(1, n)), f"(-q{n})"]
 
 
+def certificate(slope: str, v: dict[str, Fraction], n: int) -> dict:
+    """What ChainBoundGen.py proposes for N = n. Refused, with the reason, if it finds nothing. Lean checks the rest."""
+    gen, a = checker().bound.gen, tuple(v[k] for k in COEFFICIENTS)
+    limit = "This is a limit of our bound, not a failure of the scheme: we do not know how the scheme does here"
+    try:
+        cert = gen.propose((slope, a), v["H_max"] / 2, v["h"], n)
+    except gen.Refused as ex:
+        why = str(ex)
+        if why.startswith("no window"):
+            why = "no window: the search found no bound of |m|, up to 100, that one more round keeps"
+        raise Refused(f"no certificate for these numbers: {why}. {limit}") from ex
+    if gen.fam_v(a, cert["Qb"]) < cert["Hb"]:
+        raise Refused(f"no certificate for these numbers: a stretch may be above {cert['Qb']}, where the search ends. {limit}")
+    return cert
+
+
 def derive(spec: dict) -> Derived:
+    """Refused if the search finds no certificate."""
     n, s = spec["n"], stretches(spec["n"])
     qs = [f"q{i}" for i in range(1, n + 1)]
     V = " + ".join(f"a1*{x}^2 + a2*{x}^4 + a3*{x}^6" for x in s)
@@ -231,10 +249,11 @@ def derive(spec: dict) -> Derived:
             raise AssertionError(f"dL/d{q} is not {e}")
     middle = {q: parse(f"({q}_0 + {q}_1)/2") for q in qs} | {f"{q}_dot": parse(f"({q}_1 - {q}_0)/h") for q in qs}
     v = spec["values"]
+    slope = pipeline_family.slope({a: pipeline_family.decimal(v[a]) for a in COEFFICIENTS if v[a]})
     return Derived(spec, L, eom, " + ".join(f"{q}_dot^2/2" for q in qs) + f" + {V}",
                    f"h*({to_str(substitute(Le, middle))})",
                    " + ".join(f"p{i}^2/2" for i in range(1, n + 1)) + f" + {V}",
-                   pipeline_family.slope({a: pipeline_family.decimal(v[a]) for a in COEFFICIENTS}))
+                   slope, certificate(slope, v, n))
 
 
 # ---------------------------------------------------------------- Lean statements and proofs
@@ -265,24 +284,52 @@ noncomputable def coef : ℕ → ℝ := fun k => if k = 0 then {v['a1']} else if
 """
 
 
+def slope_definition(d: Derived) -> str:
+    return ("/-- The slope D(r, s) of a spring in the program, with the coefficients of the input. -/\n"
+            f"def springD : Expr := {to_lean(parse(d.slope), {'q': 0, 'y': 6})}\n")
+
+
+def spring_definitions(d: Derived) -> str:
+    """The slope D of the program, the springs that belong to it, and the certificate."""
+    v, c, rat = d.spec["values"], d.cert, checker().bound.gen.rat
+    numbers = ",\n    ".join(", ".join(f"{k} := {c[k] if k in ('N', 'cells') else rat(c[k])}" for k in row)
+                              for row in checker().bound.gen.ROWS)
+    return f"""{slope_definition(d)}def springs : Springs where
+  D := springD
+  a₁ := {v['a1']}
+  a₂ := {v['a2']}
+  a₃ := {v['a3']}
+  reads := by decide
+  hD := by intro r s; simp only [springD, Expr.eval, famD, springEnv]; push_cast; ring
+/-- The certificate for this input, from an untrusted search. -/
+def cert : ChainNums ℚ :=
+  {{ {numbers} }}
+"""
+
+
 def c_text(d: Derived) -> str:
-    return chain_c.chain(d.n, window(d).rounds, "sextic")
+    v, D = d.spec["values"], substitute(parse(d.slope), {"q": parse("r"), "y": parse("s")})
+    kind = "sextic" if v["a3"] else "quartic" if v["a2"] else "harmonic"
+    return chain_c.emit(d.n, window(d).rounds, D, f"{kind} chain")
 
 
 def definitions(d: Derived, text: str) -> str:
-    """What stands in front of the theorems: the preamble, and the text of step.c as `source`. The two limits are on the search
-    for the proofs, which grows with n; they do not change what the kernel accepts."""
-    return (f"{preamble(d)}\nset_option maxRecDepth 20000\nset_option maxHeartbeats 20000000\n"
+    """What stands in front of the theorems: the preamble, the springs with their certificate, and the text of step.c as
+    `source`. The two limits are on the search for the proofs, which grows with n; they do not change what the kernel accepts."""
+    return (f"{preamble(d)}{spring_definitions(d)}\nset_option maxRecDepth 20000\nset_option maxHeartbeats 20000000\n"
             "open PhysVerify.LagrangianToCode.CLoopReader (readLoops readLoops_defined Defined)\n"
             f"/-- The text of step.c, byte for byte. -/\n{pipeline.SOURCE}{pipeline.literal(text)}\n")
 
 
 def window(d: Derived) -> Window:
-    return WINDOWS[d.spec["values"]["H_max"]]
+    c, up = d.cert, pipeline_family._up
+    rho = up(c["L"] ** c["J"] * c["_first"])
+    momentum = up(c["Pb"] + root_above(d.n) * rho)
+    return Window(c["J"], rho, momentum, up(2 * momentum * rho), tuple(c[k] * c["E"] for k in "ABC"))
 
 
 def program(d: Derived) -> str:
-    return f"(chainProg {d.n} sexticD {window(d).rounds})"
+    return f"(chainProg {d.n} springD {window(d).rounds})"
 
 
 def motion_proof(c: derivation.Claim) -> str:
@@ -338,24 +385,67 @@ def lean_items(d: Derived) -> list[Item]:
         Item(3, "link3", VERIFIED,
              f"(Expr.dimOf {t['ctx']} {t['Ld']}).isSome = true ∧ ∀ (a : ℕ → ℝ) (h : ℝ), Link3 (LF a) (LdF a h) h",
              "refine ⟨by decide, fun a h q0 q1 => ?_⟩\nsimp [LF, LdF, lagAt, stepAt, Expr.eval]"),
-        Item(4, "slope_of_program", VERIFIED, f"{to_lean(parse(d.slope), {'q': 0, 'y': 6})} = sexticD", "rfl"),
+        Item(4, "spring_physOK", VERIFIED, "∀ env : ℕ → ℝ, springD.physOK env", "intro env\nsimp [springD, Expr.physOK]"),
+        Item(4, "spring_roundable", VERIFIED, "springD.Roundable",
+             "unfold springD\nrepeat' first | exact trivial | exact lit_roundable (by decide +kernel) | refine ⟨?_, ?_⟩"),
+        Item(4, "certificate", VERIFIED, f"cert.check springs {window(d).rounds} = true", "decide +kernel"),
     ]
-    c, h, root = [f"({v[a]})" for a in COEFFICIENTS], f"({v['h']})", f"√(({n} : ℕ) : ℝ)"
-    ld, P, E = f"(LdF coef {h})", program(d), f"({v['H_max'] / 2})"
-    w = window(d)
-    exact, (A, B, C) = f"({w.drift} / 2 ^ {w.bits} * {root})", w.rounded
-    rounded = f"(({A} + {B} * {root} + {C} * ({root} * √((({n} : ℕ) : ℝ) + 1))) * MidpointRounding.u)"
-    use = (f"have k := {_theorem(d)} (n := {n}) (by norm_num) (by norm_num) (LF coef) (LdF coef {h}) (HF coef)\n"
-           "  (by simpa [coef] using is_the_chain coef) (link3.2 coef _) (energy_of_lagrangian coef)\n")
-    items += [
-        Item(4, "link4", VERIFIED, f"Link4 {n} {P} {ld} (HF coef) (defect {n} {' '.join(c)} {h}) {h} {w.top} (1 / 2 ^ {w.bits})",
-             use + "exact k.1"),
-        Item(5, "link5", VERIFIED, f"∀ M : ℕ, M * {exact} ≤ 1 / 2 ^ {w.slack} → "
-             f"Link5 {n} {P} (HF coef) {h} {E} {w.top} {exact} M", use + "exact k.2.1"),
-        Item(6, "link6", VERIFIED, f"∀ M : ℕ, M * {rounded} ≤ 1 / 2 ^ {w.slack + 1} → Link6 {n} {P} (HF coef) {h} {E} {rounded} M",
-             use + "exact k.2.2"),
-    ]
+    links = link_statements(d)
+    items += [Item(4, "links_4_to_6", VERIFIED, " ∧\n  ".join(f"({s})" for s in links), links_proof(d))]
+    items += [Item(4 + i, f"link{4 + i}", VERIFIED, s, f"exact links_4_to_6.{p}") for i, (s, p) in enumerate(zip(links, ("1", "2.1", "2.2")))]
     return items + text_items(d, items[-1].statement)
+
+
+def _dyadic(x: Fraction) -> str:
+    k = x.denominator.bit_length() - 1
+    return f"({x.numerator} / 2 ^ {k})" if k else f"({x})"
+
+
+def link_statements(d: Derived) -> list[str]:
+    """Links 4, 5 and 6 at the numbers of the input."""
+    n, v, w, root = d.n, d.spec["values"], window(d), f"√(({d.n} : ℕ) : ℝ)"
+    a, h, H = " ".join(f"({v[k]})" for k in COEFFICIENTS), f"({v['h']})", f"({v['H_max']})"
+    P, E, top, (A, B, C) = program(d), f"({v['H_max'] / 2})", f"({H} * (1 + 1 / 2 ^ 10))", w.rounded
+    exact = f"({_dyadic(w.drift)} * {root})"
+    rounded = f"(({A} + {B} * {root} + {C} * ({root} * √((({n} : ℕ) : ℝ) + 1))) * MidpointRounding.u)"
+    return [f"Link4 {n} {P} (LdF coef {h}) (HF coef) (defect {n} {a} {h}) {h} {top} {_dyadic(w.rho)}",
+            f"∀ M : ℕ, M * {exact} ≤ {H} / 2 ^ 10 → Link5 {n} {P} (HF coef) {h} {E} {top} {exact} M",
+            f"∀ M : ℕ, M * {rounded} ≤ {E} / 2 ^ 10 → Link6 {n} {P} (HF coef) {h} {E} {rounded} M"]
+
+
+def links_proof(d: Derived) -> str:
+    """The theorem `links_of_check`, with r = rho, d = drift √n and e = the bound of link 6. Lean proves that they are large enough."""
+    n, v, w, J = d.n, d.spec["values"], window(d), window(d).rounds
+    (a1, a2, a3), h, H, E = [f"({v[k]})" for k in COEFFICIENTS], f"({v['h']})", f"({v['H_max']})", f"({v['H_max'] / 2})"
+    root, r, p, m = f"√(({n} : ℕ) : ℝ)", _dyadic(w.rho), _dyadic(w.momentum), _dyadic(w.drift)
+    return f"""have s0 := Real.sqrt_nonneg (({n} : ℕ) : ℝ)
+have r0 := (facts certificate).r0
+have s1 : {root} ≤ ({root_above(n)}) := (Real.sqrt_le_left (by norm_num)).mpr (by norm_num)
+have hr : resid springs cert {J} ≤ {r} := by norm_num [resid, famD, cert, springs]
+have t : {root} * resid springs cert {J} ≤ {root} * {r} := mul_le_mul_of_nonneg_left hr s0
+have t1 : {root} * {r} ≤ ({root_above(n)}) * {r} := mul_le_mul_of_nonneg_right s1 (by norm_num)
+have pb : (cert.Pb : ℝ) + ({root_above(n)}) * {r} ≤ {p} := by norm_num [cert]
+have a : (cert.Pb : ℝ) + {root} * resid springs cert {J} ≤ {p} := by linarith
+have hd : drift springs cert {J} {n} ≤ {m} * {root} := by
+  unfold drift
+  calc _ ≤ 2 * ({p} * ({root} * {r})) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul a t (mul_nonneg s0 r0) (by norm_num)) (by norm_num)
+    _ = (2 * {p} * {r}) * {root} := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right (by norm_num) s0
+have k := links_of_check (S := springs) spring_physOK spring_roundable certificate (n := {n}) (by norm_num)
+  (by norm_num [cert]) (a1 := {a1}) (a2 := {a2}) (a3 := {a3}) (h := {h}) (E := {E})
+  (by norm_num [springs]) (by norm_num [springs]) (by norm_num [springs]) (by norm_num) (by norm_num [cert])
+  (by norm_num [cert]) (by norm_num) hr hd rfl
+  (by simpa [coef] using is_the_chain coef) (link3.2 coef {h}) (energy_of_lagrangian coef)
+have e : cert.cn {n} * MidpointRounding.u * {E} = ({w.rounded[0]} + {w.rounded[1]} * {root} +
+    {w.rounded[2]} * ({root} * √((({n} : ℕ) : ℝ) + 1))) * MidpointRounding.u := by
+  simp only [ChainNums.cn, cert]
+  push_cast
+  ring
+have top : 2 * {E} * (1 + 1 / 2 ^ 10) = ({H} * (1 + 1 / 2 ^ 10) : ℝ) := by norm_num
+have room : 2 * {E} / 2 ^ 10 = ({H} / 2 ^ 10 : ℝ) := by norm_num
+rw [e, top, room] at k
+exact k"""
 
 
 def text_items(d: Derived, link6: str) -> list[Item]:
@@ -369,10 +459,6 @@ def text_items(d: Derived, link6: str) -> list[Item]:
              "refine ⟨⟨_, reads_back⟩, fun P h => ?_⟩\nobtain rfl := Option.some.inj (reads_back.symm.trans h)\nexact link6"),
         Item("7a", "text_defined", VERIFIED, f"∀ P, {read} P → Defined (· < {2 * d.n} + 1) P", "exact fun _ => readLoops_defined"),
     ]
-
-
-def _theorem(d: Derived) -> str:
-    return f"sexticLinks{min(N for N in SIZES if d.n <= N)}{window(d).suffix}"
 
 
 def lean_source(items: list[Item], before: str) -> str:
@@ -415,7 +501,9 @@ def starts(d: Derived) -> list[list[float]]:
     """Random directions, each scaled until H_0 is just below its share of H_max. `c_test` computes H_0 again, exactly."""
     v, rng, out = d.spec["values"], random.Random(d.n), []
     for share in SHARES:
-        z, low, high = [rng.gauss(0, 1) for _ in range(2 * d.n)], 0.0, 1024.0
+        z, low, high = [rng.gauss(0, 1) for _ in range(2 * d.n)], 0.0, 1.0
+        while energy(v, [high * x for x in z], float) <= share * v["H_max"]:
+            high *= 2
         for _ in range(60):
             middle = (low + high) / 2
             inside = energy(v, [middle * x for x in z], float) <= share * v["H_max"]
@@ -424,28 +512,69 @@ def starts(d: Derived) -> list[list[float]]:
     return out
 
 
+def _python(e, names: dict[str, str]) -> str:
+    """An expression as Python text, with a bracket around every operation."""
+    if e.kind in ("add", "sub", "mul"):
+        a, b = (_python(x, names) for x in e.args)
+        return f"({a} {dict(add='+', sub='-', mul='*')[e.kind]} {b})"
+    return names[e.name] if e.kind == "var" else f"({e.q.numerator} / {e.q.denominator})"
+
+
+def assignments(d: Derived) -> list[str]:
+    """`chainProg n springD J` of ChainProgram.lean as Python assignments, in its order, with its variable numbers: q_i = i,
+    p_i = n + i, h = 2n, then m, y, r, s and d. It is written from the Lean definition, not from the C printer."""
+    n, J, D = d.n, window(d).rounds, parse(d.slope)
+    v, h, m, y, r, s, slope = "v[{}]".format, 2 * d.n, 2 * d.n + 1, 3 * d.n + 1, 4 * d.n + 1, 5 * d.n + 2, 6 * d.n + 3
+
+    def stretch(to: int, x: int) -> list[str]:
+        ends = [v(x), *(f"({v(x + b)} - {v(x + b - 1)})" for b in range(1, n)), f"(-{v(x + n - 1)})"]
+        return [f"{v(to + b)} = {e}" for b, e in enumerate(ends)]
+    moved = [f"({v(i)} + ({v(h)} * {v(m + i)}))" for i in range(n)]
+    one = [*(f"{v(y + i)} = {e}" for i, e in enumerate(moved)), *stretch(s, y),
+           *(f"{v(slope + b)} = {_python(D, {'q': v(r + b), 'y': v(s + b)})}" for b in range(n + 1)),
+           *(f"{v(m + i)} = ({v(n + i)} - (((1 / 2) * {v(h)}) * ({v(slope + i)} - {v(slope + i + 1)})))" for i in range(n))]
+    return [*stretch(r, 0), *(f"{v(m + i)} = {v(n + i)}" for i in range(n)), *(J * one),
+            *(f"{v(i)} = {e}" for i, e in enumerate(moved)), *(f"{v(n + i)} = (((2 / 1) * {v(m + i)}) - {v(n + i)})" for i in range(n))]
+
+
+def c_bits(exe: Path, z: list[float], h: float, steps: int) -> list[list[str]]:
+    """The state after every step of the compiled C, as hex doubles."""
+    done = subprocess.run([exe, str(steps), "1", *(x.hex() for x in [*z, h])], capture_output=True, text=True, check=True, timeout=600)
+    return [[float.fromhex(x).hex() for x in line.split()] for line in done.stdout.splitlines()]
+
+
+def python_bits(lines: list[str], z: list[float], h: float, steps: int) -> list[list[str]]:
+    n, code, out = len(z) // 2, compile("\n".join(lines), "chainProg", "exec"), []
+    v = [float("nan")] * (7 * n + 4)
+    v[:2 * n + 1] = [*z, h]
+    for _ in range(steps):
+        exec(code, {"v": v})
+        out.append([x.hex() for x in v[:2 * n]])
+    return out
+
+
 def c_test(d: Derived, text: str, workdir: Path) -> tuple[str, str, str]:
     """(verdict, what backs it, note). Compile the text and compare every number after every step, bit for bit, with the
     assignment list of the program of link 6 in Python doubles. That list is written from ChainProgram.lean, not from the C."""
     if shutil.which("cc") is None:
         return NOT_TESTED, "no C compiler here", ""
-    reader = checker().reader
     try:
-        exe = reader.build(text, d.n, workdir, pipeline.CFLAGS)
+        exe = checker().reader.build(text, d.n, workdir, pipeline.CFLAGS)
     except subprocess.CalledProcessError as ex:
         return TEST_FAILED, "the C file does not compile: " + " ".join(ex.stderr.split())[:200], ""
     if (workdir / "step.c").read_bytes() != text.encode():
         raise NotTheText("the file given to the C compiler is not the text of step.c")
-    zs, steps, lines = starts(d), min(1000, max(10, 8000 // d.n)), reader.assignments(d.n, window(d).rounds, "sextic")
+    zs, steps, lines = starts(d), min(1000, max(10, 8000 // d.n)), assignments(d)
     H, H_max = [energy(d.spec["values"], z) for z in zs], d.spec["values"]["H_max"]
+    h = float(d.spec["values"]["h"])
     if max(H) > H_max:
         raise AssertionError("a start is outside the range of link 6")
     for i, z in enumerate(zs, 1):
         try:
-            got = reader.c_bits(exe, z, steps)
+            got = c_bits(exe, z, h, steps)
         except subprocess.CalledProcessError as ex:
             return TEST_FAILED, f"start {i}: the C program stopped with exit code {ex.returncode}", ""
-        want = reader.python_bits(lines, d.n, z, steps)
+        want = python_bits(lines, z, h, steps)
         if got != want:
             k = next((k for k, (a, b) in enumerate(zip(got, want), 1) if a != b), len(got) + 1)
             return TEST_FAILED, f"start {i}, step {k}: the C and the Python doubles differ", ""
@@ -455,7 +584,7 @@ def c_test(d: Derived, text: str, workdir: Path) -> tuple[str, str, str]:
 
 # ---------------------------------------------------------------- the report
 
-SIDE = ["energy_of_lagrangian", "is_the_chain", "link3", "slope_of_program"]
+SIDE = ["energy_of_lagrangian", "is_the_chain", "link3", "spring_physOK", "spring_roundable", "certificate", "links_4_to_6"]
 NEED = {1: ["link1"], 2: ["link2", "energy_of_lagrangian"], 3: ["is_the_chain", "link3"],
         4: [*SIDE, "link4"], 5: [*SIDE, "link5"], 6: [*SIDE, "link6"],
         "7a": ["reads_back", "text_to_bound", "text_defined"]}
@@ -475,7 +604,7 @@ WHAT = {
        "      {rounds} rounds. Range: h = {h}, H_0 <= {H}, k <= {exact_steps}",
     6: "doubles, at {values}: with every operation rounded to nearest, |H_k - H_0| <= k * {rounded}\n"
        "      after k steps of the program, H evaluated exactly on the computed states; no operation overflows or divides\n"
-       "      by 0. The bound is absolute: for H_0 far below 1 it is weak. Range: h = {h}, H_0 <= {H}, k <= {rounded_steps}",
+       "      by 0. The bound is absolute: for H_0 far below {H} it is weak. Range: h = {h}, H_0 <= {H}, k <= {rounded_steps}",
     "7a": "the text of step.c reads back as the program of link 6 ({program}): theorem reads_back.\n"
           "      Link 6 holds for the program that our reader reads: theorem text_to_bound. That program reads no variable\n"
           "      before it has a value: theorem text_defined.\n"
@@ -500,7 +629,7 @@ def root_above(n: int) -> Fraction:
 def step_bounds(n: int, w: Window) -> tuple[Fraction, Fraction]:
     """Rationals at least the bounds per step of links 5 and 6."""
     a, b, (A, B, C) = root_above(n), root_above(n + 1), w.rounded
-    return w.drift * a / 2 ** w.bits, (A + B * a + C * a * b) / 2 ** 53
+    return w.drift * a, (A + B * a + C * a * b) / 2 ** 53
 
 
 def _up(x: Fraction) -> str:
@@ -520,8 +649,8 @@ def _what(d: Derived, link: int | str) -> str:
     return WHAT[link].format(
         n=d.n, springs=d.n + 1, lagrangian=d.lagrangian if d.n <= 4 else f"(in {d.n} coordinates, see 1-equations-of-motion.json)",
         values=", ".join(f"{a} = {v[a]}" for a in COEFFICIENTS), h=v["h"], H=v["H_max"], rounds=w.rounds,
-        program=program(d)[1:-1], rho=_up(Fraction(1, 2 ** w.bits)), exact=_up(exact), rounded=_up(rounded),
-        exact_steps=f"{Fraction(1, 2 ** w.slack) // exact:,}", rounded_steps=f"{Fraction(1, 2 ** (w.slack + 1)) // rounded:,}")
+        program=program(d)[1:-1], rho=_up(w.rho), exact=_up(exact), rounded=_up(rounded),
+        exact_steps=f"{v['H_max'] / ROOM // exact:,}", rounded_steps=f"{v['H_max'] / 2 / ROOM // rounded:,}")
 
 
 def _trust(link: int | str) -> str:
@@ -555,7 +684,7 @@ def summary(rs: list[Row]) -> str:
             "rows. Link 7a is proved, given our reader of C: the bytes of step.c mean the program of link 6. Not covered: the C\n"
             "compiler and the hardware are tested (7b), not proved. That each index is inside its array is checked by the trusted\n"
             "reader, not proved. Links 5 and 6 bound the energy only: nothing is claimed about phase or position, and the program\n"
-            "is not shown to be symplectic. Numbers other than those of the certificates are refused.")
+            "is not shown to be symplectic. Other numbers need another certificate; where our search finds none, they are refused.")
 
 
 def write(d: Derived, items: list[Item], out: Path, text: str | None = None) -> list[Path]:
@@ -595,11 +724,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--compiled", type=Path, help="folder with the compiled Lean files from an earlier run (default: OUT/lean)")
     a = ap.parse_args(argv)
     try:
-        spec = load(a.file)
+        d = derive(load(a.file))
     except (Refused, ValueError, OSError) as ex:
         print(f"REFUSED: {ex}")
         return 3
-    d = derive(spec)
+    spec = d.spec
     written = write(d, lean_items(d), a.out)
     print(f'{spec["name"]}: n = {d.n}, V = {spec["potential"]}')
     print(f'input: the rule "{RULE}". It is chosen, not derived from L.')

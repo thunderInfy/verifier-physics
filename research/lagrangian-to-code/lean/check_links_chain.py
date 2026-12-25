@@ -5,12 +5,13 @@
 1. PROOFS. Like check_chain_bound.py, whose parts it uses: `lake build` of the imported modules, then the files of HEADERS in
    a temporary directory, with these `import` lines in front and warnings as errors. For the files of the C reader the style
    linters are off, as in check_c_loop_reader.py. Every theorem of the LinksChain files may have only the axioms propext, Classical.choice and Quot.sound.
-2. THE EXAMPLE. physverify/pipeline_chain.py on ../chain-sextic.json: links 1 to 6 and 7a must be VERIFIED and 7b TESTED.
-3. THE COMMAND, once for each (n, H_max) of RUNS, with its time and its peak memory. The same verdicts are needed.
-4. TRAPS. The same functions on Lagrangians with one error: links 3 to 6 and 7a must not be VERIFIED, and Lean must prove that
+2. THE COMMAND, physverify/pipeline_chain.py, once for each input of RUNS, with its time and its peak memory: links 1 to 6 and
+   7a must be VERIFIED and 7b TESTED. The largest n runs alone, everything else two at a time.
+3. TRAPS. The same functions on Lagrangians with one error: links 3 to 6 and 7a must not be VERIFIED, and Lean must prove that
    the wrong L is not the chain. The same on C texts with one error: links 1 to 6 stay VERIFIED, 7a must not be, and Lean must
    prove that the reader refuses the text or reads another program. A step.c that is changed after Chain.lean was written must
-   stop 7a and 7b. Lean must refuse the certificate for one round fewer and for stiffer springs.
+   stop 7a and 7b. The certificate of one input used for another, or with one number made smaller: links 4 to 6 and 7a must not
+   be VERIFIED, and Lean must prove that `check` is false.
 
 Exit 0 only if all of that holds. `--write` records the run in check_links_chain.json.
 """
@@ -24,6 +25,8 @@ import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ProcessPoolExecutor
+from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -36,7 +39,7 @@ reader = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reader)
 
 RECORD = HERE / "check_links_chain.json"
-EXAMPLE = HERE.parent / "chain-sextic.json"
+EXAMPLES = {k: HERE.parent / f"chain-{k}.json" for k in ("sextic", "stiff", "harmonic")}
 PACKAGE = ["PhysVerify.MidpointRounding", "PhysVerify.Deriv", "PhysVerify.Discrete", "PhysVerify.EulerLagrange",
            "PhysVerify.Conserved"]
 OURS = {
@@ -64,21 +67,28 @@ WRONG_C = [
     ("the C for H_max = 1 (J = 20), with H_max = 2 (J = 35)", "2", reader.edit("j < 35", "j < 20"), reader.ANOTHER),
 ]
 CHANGED_LATER = "step.c changed after Chain.lean was written: 1/9 for 1/8"
-RUNS = [(3, "1"), (3, "2"), (32, "2")]
-# The certificate for n <= 32, given springs with a2 doubled and the slope D that belongs to them
-STIFFER = """def stifferD : Expr :=
-  .mul (.add (.var 0) (.var 6)) (.add (.lit ((1 : ℚ) / 2)) (.add
-    (.mul (.lit ((1 : ℚ) / 2)) (.add (sqE (.var 0)) (sqE (.var 6))))
-    (.mul (.lit ((1 : ℚ) / 8)) (.add (.add (sqE (sqE (.var 0))) (.mul (sqE (.var 0)) (sqE (.var 6)))) (sqE (sqE (.var 6)))))))
-def stiffer : Springs where
-  D := stifferD
-  a₁ := 1 / 2
-  a₂ := 1 / 2
-  a₃ := 1 / 8
-  reads := by decide
-  hD := by intro r s; simp only [stifferD, sqE, Expr.eval, famD, springEnv]; push_cast; ring
-theorem certificate_for_other_springs : chainS32.check stiffer 20 = false := by decide +kernel
-"""
+# (example, what is changed in it); the last one is the largest and runs alone
+RUNS = [("sextic", {}), ("sextic", {"H_max": "2"}), ("stiff", {}), ("harmonic", {}), ("stiff", {"a2": "7/8", "a3": "11/8"}),
+        ("sextic", {"h": "1/16", "H_max": "2"}), ("sextic", {"a2": "0"}), ("harmonic", {"a1": "8", "h": "1/8"}), ("stiff", {"n": 32})]
+# The certificate of the stiff example, misused: (what, how the input or the certificate changes, the certificate that `check` refuses)
+MISUSED = [
+    ("the certificate of chain-sextic.json", lambda pc, d: (d, given(pc, "sextic").cert), "cert"),
+    ("h = 1/4 for 1/8", lambda pc, d: (changed(d, h=Fraction(1, 4)), d.cert), "{ cert with h := 1 / 4 }"),
+    ("H_max = 2 for 1", lambda pc, d: (changed(d, H_max=Fraction(2)), d.cert), "{ cert with E := 1 }"),
+    ("a third of the rounds", lambda pc, d: (d, d.cert | {"J": d.cert["J"] // 3}), "cert"),
+    ("n = 4 for N = 3", lambda pc, d: (given(pc, "stiff", n=4), d.cert), "{ cert with N := 4 }"),
+    ("K smaller by 1/1000", lambda pc, d: (d, less(d.cert, "K")), "cert"),
+    ("res0 smaller by 1/1000", lambda pc, d: (d, less(d.cert, "res0")), "cert"),
+    ("B smaller by 1/16", lambda pc, d: (d, d.cert | {"B": d.cert["B"] - Fraction(1, 16)}), "cert"),
+]
+
+
+def changed(d, **values):
+    return dataclasses.replace(d, spec=d.spec | {"values": d.spec["values"] | values})
+
+
+def less(cert: dict, name: str) -> dict:
+    return cert | {name: cert[name] * Fraction(999, 1000)}
 
 
 def environment(folder: Path) -> dict:
@@ -143,8 +153,14 @@ def not_the_program(pc, d, text: str, expected: str) -> str:
     read = f"readLoops {2 * d.n} 1 source"
     says, by = ((f"{read} = none", "loops_refused") if expected == reader.REFUSED else
                 (f"∃ P, {read} = some P ∧ P ≠ {pc.program(d)}", "loops_another"))
-    return (f"{reader.TOP}\n{pc.pipeline.SOURCE}{pc.pipeline.literal(text)}\n\n"
+    return (f"{reader.TOP}\n{pc.slope_definition(d)}{pc.pipeline.SOURCE}{pc.pipeline.literal(text)}\n\n"
             f"theorem not_the_program : {says} := by\n  {by} source\n\n#print axioms not_the_program\n")
+
+
+def refuses_the_certificate(pc, d, cert: str) -> str:
+    return (f"import {pc.MODULES}\nopen {pc.OPENS}\n\n{pc.spring_definitions(d)}\n"
+            f"theorem refused : ({cert} : ChainNums ℚ).check springs {pc.window(d).rounds} = false := by decide +kernel\n\n"
+            "#print axioms refused\n")
 
 
 def seven(rs: list) -> dict:
@@ -153,29 +169,92 @@ def seven(rs: list) -> dict:
     return {"verdicts": {str(r.link): r.verdict for r in rs}, "7a": a.note, "7b": b.backed}
 
 
-def with_h_max(H_max: str, n: int = 3) -> dict:
-    spec = json.loads(EXAMPLE.read_text())
-    return spec | {"n": n, "values": spec["values"] | {"H_max": H_max}}
+def with_(name: str, n: int = 3, **values: str) -> dict:
+    spec = json.loads(EXAMPLES[name].read_text())
+    return spec | {"n": n, "values": spec["values"] | values}
 
 
-def command(n: int, H_max: str, folder: Path) -> dict:
+def given(pc, name: str, n: int = 3, **values: str):
+    return pc.derive(pc.load(with_(name, n, **values)))
+
+
+def run_name(name: str, change: dict) -> str:
+    return ", ".join([f"chain-{name}.json", *(f"{k} = {x}" for k, x in change.items())])
+
+
+def command(name: str, change: dict, folder: Path) -> dict:
     """The command itself, in a process of its own."""
     with tempfile.TemporaryDirectory() as tmp:
         given, stats = Path(tmp) / "in.json", Path(tmp) / "stats"
-        given.write_text(json.dumps(with_h_max(H_max, n)))
+        given.write_text(json.dumps(with_(name, **change)))
         done = subprocess.run(["/usr/bin/time", "-f", "%e %M", "-o", str(stats), sys.executable, "-m", "physverify.pipeline_chain",
                                str(given), "--out", f"{tmp}/out", "--compiled", str(folder)],
                               cwd=step.ROOT, capture_output=True, text=True)
         seconds, peak = stats.read_text().split("\n")[-2].split()
     return {"exit": done.returncode, "wall_s": float(seconds), "peak_kb": int(peak),
-            "verdicts": dict(re.findall(r"^\[(\w+)\] ([A-Z ]+)", done.stdout, re.M)), "tail": (done.stdout + done.stderr)[-600:]}
+            "verdicts": dict(re.findall(r"^\[(\w+)\] ([A-Z ]+)", done.stdout, re.M)),
+            "rounds": int(re.search(r"^program: chainProg \d+ springD (\d+)", done.stdout, re.M)[1]),
+            "report": done.stdout.partition(f"in {tmp}/out\n\n")[2].rstrip("\n").split("\n"), "errors": done.stderr[-600:]}
+
+
+GOOD = {**dict.fromkeys(["1", "2", "3", "4", "5", "6", "7a"], "VERIFIED"), "7b": "TESTED"}
+
+
+def trap(kind: str, k: int, folder: Path) -> tuple[str, dict, str]:
+    """(what, the record, why this trap was not caught, or empty). In a process of its own: `lean_check` sets LEAN_PATH."""
+    pc, env, name = pipeline(), environment(folder), f"Trap{kind.replace(' ', '')}{k}"
+    own = folder / name                                    # `lean` writes its time to one file of its folder
+    own.mkdir()
+    if kind.startswith("L of "):
+        what, bad = wrong_lagrangians(given(pc, kind[5:]))[k]
+        what = f"chain-{kind[5:]}.json: {what}"
+        got = seven(pc.run_chain(bad, folder))
+        proof = step.lean(own, name, not_the_chain(pc, bad), env)
+        got["lean_proves_not_the_chain"] = not proof["exit"] and axioms_ok(proof["output"], "not_the_chain")
+        caught = pc.VERIFIED not in [got["verdicts"][x] for x in ("3", "4", "5", "6", "7a")] and got["lean_proves_not_the_chain"]
+    elif kind == "certificate":
+        what, misuse, refused = MISUSED[k]
+        what = f"the certificate of chain-stiff.json: {what}" if k else f"{what}, for chain-stiff.json"
+        bad, cert = misuse(pc, given(pc, "stiff"))
+        bad = dataclasses.replace(bad, cert=cert)
+        rs = pc.run_chain(bad, folder)
+        proof = step.lean(own, name, refuses_the_certificate(pc, bad, refused), env)
+        got = seven(rs) | {"4": rs[3].note, "exit": pc.exit_code(rs),
+                           "lean_proves_check_is_false": not proof["exit"] and axioms_ok(proof["output"], "refused")}
+        caught = (list(got["verdicts"].values())[:7] == [pc.VERIFIED] * 3 + [pc.UNKNOWN] * 4 and got["exit"]
+                  and got["lean_proves_check_is_false"])
+    elif kind == "C":
+        what, H_max, change, expected = WRONG_C[k]
+        bad = given(pc, "sextic", H_max=H_max)
+        text = change(pc.c_text(bad))
+        with tempfile.TemporaryDirectory() as out:
+            pc.write(bad, pc.lean_items(bad), Path(out), text)
+            rs = pc.run_chain(bad, folder, out=Path(out))
+        proof = reader.lean(own, name, not_the_program(pc, bad, text, expected), env)
+        got = seven(rs) | {"exit": pc.exit_code(rs), "the_reader": expected,
+                           "lean_proves_it": not proof["exit"] and axioms_ok(proof["output"], "not_the_program")}
+        caught = (got["verdicts"] == GOOD | {"7a": pc.UNKNOWN, "7b": got["verdicts"]["7b"]} and got["7a"].startswith("reads_back: ")
+                  and got["exit"] and got["lean_proves_it"])
+    else:
+        what, d, proof = CHANGED_LATER, given(pc, "sextic"), {"output": ""}
+        with tempfile.TemporaryDirectory() as out:
+            pc.write(d, pc.lean_items(d), Path(out))
+            (Path(out) / "step.c").write_text(reader.edit("(1.0 / 8.0)", "(1.0 / 9.0)")(pc.c_text(d)))
+            rs = pc.run_chain(d, folder, out=Path(out))
+        got = seven(rs) | {"exit": pc.exit_code(rs)}
+        caught = got["verdicts"] == GOOD | {"7a": pc.UNKNOWN, "7b": pc.NOT_TESTED} and got["exit"]
+    return what, got, "" if caught else f"not caught: {got} {proof['output'][:2000]}"
+
+
+TRAPS = [*((f"L of {name}", k) for name in ("sextic", "stiff") for k in range(len(WRONG))), *(("C", k) for k in range(len(WRONG_C))),
+         ("changed later", 0), *(("certificate", k) for k in range(len(MISUSED)))]
 
 
 def hashes() -> dict:
-    files = [*step.closure(), *(HERE / f"{m}.lean" for m in HEADERS), *(step.ROOT / "lean/PhysVerify").glob("*.lean"), EXAMPLE,
-             *(step.ROOT / "physverify" / f for f in ("pipeline_chain.py", "pipeline.py", "variational.py", "derivation.py",
+    files = [*step.closure(), *(HERE / f"{m}.lean" for m in HEADERS), *(step.ROOT / "lean/PhysVerify").glob("*.lean"), *EXAMPLES.values(),
+             *(step.ROOT / "physverify" / f for f in ("pipeline_chain.py", "pipeline_family.py", "pipeline.py", "variational.py", "derivation.py",
                                                       "conserved.py", "expr.py", "lean_backend.py", "chain_c.py", "kernel_c.py")),
-             HERE / "check_c_loop_reader.py"]
+             HERE / "check_c_loop_reader.py", HERE / "ChainBoundGen.py", HERE / "StepBoundGen.py"]
     return {str(p.relative_to(step.ROOT)): step.sha256(p) for p in sorted(set(files))}
 
 
@@ -197,7 +276,6 @@ def main() -> int:
         return step.refuse("lake build", built.stdout + built.stderr)
     names = [t for m in OURS for t in re.findall(r"^theorem ([^\s:({]+)", step.text_of(m), re.M)]
     runs: dict = {}
-    pc = pipeline()
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         failed = compile_into(folder, runs)
@@ -212,56 +290,25 @@ def main() -> int:
         if shown["exit"] or list(axioms) != names or not all(set(ax) <= step.AXIOMS for ax in axioms.values()):
             return step.refuse("the statements or the axioms are not the expected ones")
 
-        d = pc.derive(pc.load(EXAMPLE))
-        rs = pc.run_chain(d, folder)
-        report = pc.pipeline.table(rs) + "\n\n" + pc.summary(rs)
-        print(report, flush=True)
-        good = {**dict.fromkeys(["1", "2", "3", "4", "5", "6", "7a"], pc.VERIFIED), "7b": pc.TESTED}
-        if pc.exit_code(rs) or {str(r.link): r.verdict for r in rs} != good:
-            return step.refuse("EXAMPLE: not every link is VERIFIED or TESTED")
-        commands = {}
-        for n, H_max in RUNS:
-            commands[f"n = {n}, H_max = {H_max}"] = done = command(n, H_max, folder)
-            print("RUN", n, H_max, done, flush=True)
-            if done["exit"] or done["verdicts"] != good:
-                return step.refuse(f"RUN: n = {n}, H_max = {H_max}")
-
-        traps = {}
-        for k, (what, bad) in enumerate(wrong_lagrangians(d)):
-            got = seven(pc.run_chain(bad, folder))
-            verdicts = got["verdicts"]
-            proof = step.lean(folder, f"Trap{k}", not_the_chain(pc, bad), env)
-            traps[what] = got | {"lean_proves_not_the_chain": not proof["exit"] and axioms_ok(proof["output"], "not_the_chain")}
-            print("TRAP", what, traps[what], flush=True)
-            if pc.VERIFIED in [verdicts[x] for x in ("3", "4", "5", "6", "7a")] or not traps[what]["lean_proves_not_the_chain"]:
-                return step.refuse(f"TRAP: {what}", proof["output"])
-        for k, (what, H_max, change, expected) in enumerate(WRONG_C):
-            bad = pc.derive(pc.load(with_h_max(H_max)))
-            text = change(pc.c_text(bad))
-            with tempfile.TemporaryDirectory() as out:
-                pc.write(bad, pc.lean_items(bad), Path(out), text)
-                bad_rows = pc.run_chain(bad, folder, out=Path(out))
-            proof = reader.lean(folder, f"TrapC{k}", not_the_program(pc, bad, text, expected), env)
-            traps[what] = seven(bad_rows) | {"exit": pc.exit_code(bad_rows), "the_reader": expected,
-                                             "lean_proves_it": not proof["exit"] and axioms_ok(proof["output"], "not_the_program")}
-            print("TRAP", what, traps[what], flush=True)
-            verdicts = traps[what]["verdicts"]
-            if (verdicts != good | {"7a": pc.UNKNOWN, "7b": verdicts["7b"]} or not traps[what]["7a"].startswith("reads_back: ")
-                    or not traps[what]["exit"] or not traps[what]["lean_proves_it"]):
-                return step.refuse(f"TRAP: {what}", proof["output"])
-        with tempfile.TemporaryDirectory() as out:
-            pc.write(d, pc.lean_items(d), Path(out))
-            (Path(out) / "step.c").write_text(reader.edit("(1.0 / 8.0)", "(1.0 / 9.0)")(pc.c_text(d)))
-            bad_rows = pc.run_chain(d, folder, out=Path(out))
-        traps[CHANGED_LATER] = seven(bad_rows) | {"exit": pc.exit_code(bad_rows)}
-        print("TRAP", CHANGED_LATER, traps[CHANGED_LATER], flush=True)
-        if traps[CHANGED_LATER]["verdicts"] != good | {"7a": pc.UNKNOWN, "7b": pc.NOT_TESTED} or not traps[CHANGED_LATER]["exit"]:
-            return step.refuse(f"TRAP: {CHANGED_LATER}")
-        other = step.lean(folder, "Other", f"import ChainBoundS\nopen {step.SPACE} PhysVerify\n{STIFFER}\n"
-                          "#print axioms certificate_for_other_springs\n", env)
-        if other["exit"]:
-            return step.refuse("TRAP: the certificate is not refused for stiffer springs", other["output"])
-        traps["the certificate for n <= 32, used for springs with a2 doubled"] = {"lean_proves_check_is_false": True}
+        commands, traps = {}, {}
+        with ProcessPoolExecutor(2) as pool:
+            asked = [pool.submit(command, *run, folder) for run in RUNS[:-1]]
+            caught = [pool.submit(trap, *t, folder) for t in TRAPS]
+            for run, job in zip(RUNS, asked):
+                commands[run_name(*run)] = job.result()
+                print("RUN", run_name(*run), job.result(), flush=True)
+            for job in caught:
+                what, got, wrong = job.result()
+                traps[what] = got
+                print("TRAP", what, got, flush=True)
+                if wrong:
+                    pool.shutdown(cancel_futures=True)
+                    return step.refuse(f"TRAP: {what}", wrong)
+        commands[run_name(*RUNS[-1])] = command(*RUNS[-1], folder)
+        print("RUN", run_name(*RUNS[-1]), commands[run_name(*RUNS[-1])], flush=True)
+        for name, done in commands.items():
+            if done["exit"] or done["verdicts"] != GOOD:
+                return step.refuse(f"RUN: {name}")
     print(f"{len(axioms)} theorems, axioms: {sorted(set().union(*axioms.values()))}")
     if before != hashes():
         return step.refuse("a source changed during the run")
@@ -270,8 +317,7 @@ def main() -> int:
             "sources": before, "check_py_sha256": step.sha256(Path(__file__)),
             "toolchain": (step.LEAN / "lean-toolchain").read_text().strip(),
             "lake_manifest_sha256": step.sha256(step.LEAN / "lake-manifest.json"), "headers": HEADERS, "runs": runs,
-            "axioms": axioms, "example": {"file": EXAMPLE.name, "verdicts": {str(r.link): r.verdict for r in rs},
-                                          "report": report.split("\n")}, "commands": commands, "traps": traps}, indent=1, ensure_ascii=False) + "\n")
+            "axioms": axioms, "commands": commands, "traps": traps}, indent=1, ensure_ascii=False) + "\n")
     return 0
 
 
