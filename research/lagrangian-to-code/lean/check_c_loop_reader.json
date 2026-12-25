@@ -34,93 +34,93 @@
  "runs": {
   "CReader": {
    "exit": 0,
-   "wall_s": 4.25,
-   "peak_kb": 2935132
+   "wall_s": 4.35,
+   "peak_kb": 2933404
   },
   "CReaderProof": {
    "exit": 0,
-   "wall_s": 4.25,
-   "peak_kb": 2947412
+   "wall_s": 5.89,
+   "peak_kb": 2942612
   },
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 12.35,
-   "peak_kb": 3013908
+   "wall_s": 15.58,
+   "peak_kb": 3005156
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 10.13,
-   "peak_kb": 2993932
+   "wall_s": 15.29,
+   "peak_kb": 2992024
   },
   "ChainProgram": {
    "exit": 0,
-   "wall_s": 7.64,
-   "peak_kb": 3031384
+   "wall_s": 10.63,
+   "peak_kb": 3012544
   },
   "CLoopReader": {
    "exit": 0,
-   "wall_s": 4.69,
-   "peak_kb": 2952400
+   "wall_s": 5.68,
+   "peak_kb": 2953224
   },
   "CLoopReaderProof": {
    "exit": 0,
-   "wall_s": 5.95,
-   "peak_kb": 2978600
+   "wall_s": 8.15,
+   "peak_kb": 2960392
   },
   "CLoopReaderDefined": {
    "exit": 0,
-   "wall_s": 10.92,
-   "peak_kb": 3010484
+   "wall_s": 13.42,
+   "peak_kb": 3006104
   },
   "Chain1x20sextic": {
    "exit": 0,
-   "wall_s": 212.59,
-   "peak_kb": 2908144
+   "wall_s": 6.61,
+   "peak_kb": 3027824
   },
   "Chain2x20sextic": {
    "exit": 0,
-   "wall_s": 17.23,
-   "peak_kb": 3019952
+   "wall_s": 6.19,
+   "peak_kb": 3025484
   },
   "Chain32x20sextic": {
    "exit": 0,
-   "wall_s": 4.91,
-   "peak_kb": 3036012
+   "wall_s": 6.78,
+   "peak_kb": 3027104
   },
   "Chain1024x20sextic": {
    "exit": 0,
-   "wall_s": 4.78,
-   "peak_kb": 3040140
+   "wall_s": 7.82,
+   "peak_kb": 3027776
   },
   "Chain32x35sextic": {
    "exit": 0,
-   "wall_s": 4.87,
-   "peak_kb": 3035852
+   "wall_s": 5.8,
+   "peak_kb": 3026508
   },
   "Chain32x20quartic": {
    "exit": 0,
-   "wall_s": 4.66,
-   "peak_kb": 3022884
+   "wall_s": 5.53,
+   "peak_kb": 3020740
   },
   "Changed0": {
    "exit": 0,
-   "wall_s": 47.02,
-   "peak_kb": 3558584
+   "wall_s": 59.42,
+   "peak_kb": 3467040
   },
   "Changed1": {
    "exit": 0,
-   "wall_s": 20.22,
-   "peak_kb": 3219344
+   "wall_s": 24.72,
+   "peak_kb": 3215640
   },
   "Changed2": {
    "exit": 0,
-   "wall_s": 22.4,
-   "peak_kb": 3121116
+   "wall_s": 30.99,
+   "peak_kb": 3112668
   },
   "Changed3": {
    "exit": 0,
-   "wall_s": 37.2,
-   "peak_kb": 3496488
+   "wall_s": 40.77,
+   "peak_kb": 3470828
   }
  },
  "general": [

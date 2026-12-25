@@ -50,17 +50,17 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-118 files, 2,296 top-level functions and classes, 32,714 lines.
+119 files, 2,300 top-level functions and classes, 32,754 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
 | kernel | 1376 | 19,950 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,086 | 11 |
-| io | 147 | 1,836 | 147 |
+| io | 151 | 1,836 | 187 |
 | utils | 137 | 1,070 | 283 |
 | services | 529 | 0 | 7,136 |
 | cli | 65 | 231 (bench plumbing, run decisions and reporting) | 952 |
-| total | 2,296 | 24,173 | 8,541 |
+| total | 2,300 | 24,173 | 8,581 |
 
 So 74% of the package is trusted today, and kernel/ would hold 19,962 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
@@ -168,6 +168,9 @@ Link 7 of that command is now two rows, 7a (Lean reads the text of step.c back) 
 `text_items`, `link7`, `same_text`, `run_files` in `pipeline.py`). That adds 124 trusted lines and 2 untrusted ones.
 The total is 24,173 of 32,714 (74%).
 
+The C printer with loops for the chain of n particles (2026-12-25, `chain_c.py`) adds 40 untrusted lines: Lean reads
+its text back. The total is 24,173 of 32,754 (74%).
+
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
 With `--spec` it checks both manifest hashes and
@@ -274,6 +277,7 @@ domain, io, utils, kernel, services, cli.
 | `cellaverage.py` | `_refute_negative`, `_refute_outside` | kernel | T | construct the datum and pass lam0 on; both are re-checked by cellaverage.py:_witness. Kept T for the reason text they print with REFUTED (the weight named in it is not re-checked) and because decide returns their answer |
 | `cellaverage.py` | `check_claim`, `check` | kernel | T | reads the claim's lam range, calls parse_spec and decide, returns the verdict dict |
 | `cellaverage.py` | `main` | cli | U | bench table printer |
+| `chain_c.py` | `_for`, `_stretch`, `emit`, `chain`, (module level) | io | U | C printer with loops for the chain of n particles; no VERIFIED or REFUTED reads it (callers: research/lagrangian-to-code/lean/check_c_loop_reader.py and tests/test_c_loop_reader.py). For each text that script checks, Lean proves that it reads back as `chainProg n D J` (research/lagrangian-to-code/lean/CLoopReader.lean, which is trusted for that), so a wrong print is refused or is another program. A text printed and not given to Lean has no such check |
 | `claimkinds.py` | (module level) | domain | T | KINDS: the one reading (gloss, quantifier, Lean meaning theorem, params) of every claim name, printed in the README table and counted by the paper; the quantifier TEXT is parsed by schemes/narrowing.py:cfl_quantifier to choose NECESSARY/SUFFICIENT in bench scoring |
 | `claimkinds.py` | `require` | domain | U | import-time guard that a layer's names are registered; failing to raise changes no computed value |
 | `claimkinds.py` | `excludes` | domain | U | reads a kind's `excludes` (amendment (a) of 2026-12-02); no check reads it, only the scorer's spec validator (benchmark/run_later.py) |
