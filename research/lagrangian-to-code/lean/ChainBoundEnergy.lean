@@ -72,7 +72,7 @@ lemma windows {c : ChainNums ℝ} {a₁ a₂ a₃ : ℝ} (hs : c.Signs a₁ a₂
 
 /-- **The energy of one step.** `m` is any vector whose residual is at most `res0 + res1 sqrt(n + 1)` in the maximum
 norm; `q'` and `p'` are the exact new values with the errors of their rounding. -/
-theorem energy_sound {c : ChainNums ℝ} {a₁ a₂ a₃ em size : ℝ} {J : ℕ} (hc : c.Conds a₁ a₂ a₃ J em size) {n : ℕ}
+theorem energy_sound {c : ChainNums ℝ} {a₁ a₂ a₃ em : ℝ} {J : ℕ} (hc : c.Conds a₁ a₂ a₃ J em) {n : ℕ}
     (hN : n ≤ c.N) {h : ℝ} {q p m q' p' : Fin n → ℝ}
     (hH : chainH a₁ a₂ a₃ (chainB n) q p ≤ 2 * c.E * (1 + 1 / 2 ^ 10))
     (hm : ∀ i, |m i - chainG a₁ a₂ a₃ (chainB n) (chainB n)ᵀ h q p m i| ≤ c.res0 + c.res1 * √((n : ℝ) + 1))

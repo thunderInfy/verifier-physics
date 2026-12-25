@@ -14,7 +14,7 @@ lemma str_sub (n : ℕ) (x y : ℕ → ℝ) (b : ℕ) : str n x b - str n y b = 
 /-- **The contraction**, in the maximum norm, with the factor `L >= 2 h^2 K`. -/
 lemma Gs_sub {S : Springs} {c : ChainNums ℚ} (hs : c.real.Signs S.a₁ S.a₂ S.a₃)
     (hK : famK (S.a₁ : ℝ) S.a₂ S.a₃ c.Qb c.Sb c.Sb ≤ c.K) (hL : 2 * (c.h : ℝ) ^ 2 * c.K ≤ c.L)
-    (hSb : (c.Qb : ℝ) + 2 * (c.h * c.R) ≤ c.Sb) {n : ℕ} {M h δ : ℝ} {q p m m' : ℕ → ℝ} (st : Start c n M h q p)
+    (hSb : (c.Qb : ℝ) + 2 * (c.h * c.R) ≤ c.Sb) {n : ℕ} {M h δ : ℝ} {q p m m' : ℕ → ℝ} (st : Start S c n M h q p)
     (hm : ∀ i < n, |m i| ≤ c.R) (hm' : ∀ i < n, |m' i| ≤ c.R) (hd : ∀ i < n, |m i - m' i| ≤ δ) {i : ℕ} (hi : i < n) :
     |Gs S n h q p m i - Gs S n h q p m' i| ≤ c.L * δ := by
   obtain ⟨⟨a1, a2, a3⟩, ⟨ch0, -⟩, -, ⟨K0, -⟩, -⟩ := hs
@@ -47,20 +47,20 @@ lemma Round.mem {n : ℕ} {D : Expr} {h : ℝ} {q p r m m' : ℕ → ℝ} {v : R
 /-- **The residual after J rounds**, for every n. -/
 theorem iterates_sound {S : Springs} {c : ChainNums ℚ} {d b : Bd} {J : ℕ} (hd : evalB c.bond S.D = some d)
     (hb : evalB (c.particle d) midE = some b) (hs : c.real.Signs S.a₁ S.a₂ S.a₃) (hS : c.real.Stretches)
-    (hPR : (c.Pb : ℝ) ≤ c.R) (hI : c.real.Iteration S.a₁ S.a₂ S.a₃ J (val b.err) (val (b.size + b.err)))
+    (hPR : (c.Pb : ℝ) ≤ c.R) (hI : c.real.Iteration S.a₁ S.a₂ S.a₃ J (val b.err))
     {n : ℕ} {M h : ℝ} {q p r : ℕ → ℝ} {m : ℕ → ℕ → ℝ} {v : ℕ → RoundData} {tr : ℕ → List Check}
-    (st : Start c n M h q p) (hr : Stretch n q r tr) (h0 : ∀ i < n, m 0 i = p i)
+    (st : Start S c n M h q p) (hr : Stretch n q r tr) (h0 : ∀ i < n, m 0 i = p i)
     (rd : ∀ j < J, Round n S.D h q p r (m j) (m (j + 1)) (v j)) :
     (∀ i < n, |m J i| ≤ c.R ∧ m J i ∈ F64 ∧ |m J i - Gs S n h q p (m J) i| ≤ c.res0 + c.res1 * M) ∧
       (∀ j < J, (v j).Ok n) ∧ ∀ b ≤ n, AllOk (tr b) := by
-  obtain ⟨J1, em0, hsize, hK, hL, hr0, hr1, -⟩ := hI
+  obtain ⟨J1, em0, hW, hK, hL, hr0, hr1, -⟩ := hI
   have hSb : (c.Qb : ℝ) + 2 * (c.h * c.R) ≤ c.Sb := by
     obtain ⟨-, -, -, -, k5, -⟩ := hS
     obtain ⟨-, ⟨-, -, -, -, -, N0⟩, ⟨-, -, s00, s10⟩, -⟩ := hs
     simp only [ChainNums.real] at k5 s00 s10 N0
     linarith [mul_nonneg s10 N0]
   have G := @Gs_sub S c hs hK hL hSb n M h
-  have R := @round_sound S c d b hd hb hs hS hsize hK n M h q p r
+  have R := @round_sound S c d b hd hb hs hS hW hK n M h q p r
   obtain ⟨⟨a1, a2, a3⟩, ⟨ch0, -, Qb0, -⟩, ⟨-, -, s00, s10⟩, ⟨K0, L0, L1⟩, -⟩ := hs
   simp only [ChainNums.real] at a1 a2 a3 ch0 Qb0 s00 s10 K0 L0 L1 em0 hr0 hr1
   have M0 := st.M0

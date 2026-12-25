@@ -100,13 +100,14 @@ lemma chainG_Gs (S : Springs) (n : ℕ) (h : ℝ) (q p m : ℕ → ℝ) (i : Fin
   simp only [e, chainB_str n q]
   rw [chainB_transpose (fun b => famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (str n (fun i => q i + h * m i) b)) i]
 
-/-- What holds at the start of a step: the windows, and the sizes of the positions, which grow with n. `M` is
-sqrt(n + 1). -/
-structure Start (c : ChainNums ℚ) (n : ℕ) (M h : ℝ) (q p : ℕ → ℝ) : Prop where
+/-- What holds at the start of a step: the windows, the energy of a particle with its two bonds, and the sizes of the
+positions, which grow with n. `M` is sqrt(n + 1). -/
+structure Start (S : Springs) (c : ChainNums ℚ) (n : ℕ) (M h : ℝ) (q p : ℕ → ℝ) : Prop where
   n1 : 1 ≤ n
   M0 : 0 ≤ M
   MN : M ≤ c.rootN
   h : |h| ≤ c.h
+  e : ∀ i < n, p i ^ 2 / 2 + famV (S.a₁ : ℝ) S.a₂ S.a₃ (str n q i) + famV (S.a₁ : ℝ) S.a₂ S.a₃ (str n q (i + 1)) ≤ c.Hb
   p : ∀ i < n, |p i| ≤ c.Pb
   r : ∀ b ≤ n, |str n q b| ≤ c.Qb
   q : ∀ i < n, 1 / 2 ^ 53 * |q i| ≤ c.ys * M ∧ |q i| ≤ c.rho * c.rootN
@@ -129,16 +130,21 @@ lemma str_add (n : ℕ) (x y : ℕ → ℝ) (b : ℕ) : str n (fun i => x i + y 
   unfold str; split_ifs <;> ring
 
 /-- The bond lengths after a step with an iterate in the window. -/
-lemma Start.moved {c : ChainNums ℚ} {n : ℕ} {M h : ℝ} {q p m : ℕ → ℝ} (st : Start c n M h q p)
+lemma Start.moved_from {S : Springs} {c : ChainNums ℚ} {n : ℕ} {M h : ℝ} {q p m : ℕ → ℝ} (st : Start S c n M h q p)
     (hm : ∀ i < n, |m i| ≤ c.R) {b : ℕ} (hb : b ≤ n) :
-    |str n (fun i => q i + h * m i) b| ≤ c.Qb + 2 * (c.h * c.R) := by
+    |str n (fun i => q i + h * m i) b| ≤ |str n q b| + 2 * (c.h * c.R) := by
   have k : ∀ i < n, |h * m i| ≤ c.h * c.R := fun i hi => abs_mul_le st.h (hm i hi)
   rw [str_add n q (fun i => h * m i)]
-  exact abs_add_le' (st.r b hb) (str_abs ((abs_nonneg _).trans (k 0 st.n1)) k hb)
+  exact abs_add_le' le_rfl (str_abs ((abs_nonneg _).trans (k 0 st.n1)) k hb)
+
+lemma Start.moved {S : Springs} {c : ChainNums ℚ} {n : ℕ} {M h : ℝ} {q p m : ℕ → ℝ} (st : Start S c n M h q p)
+    (hm : ∀ i < n, |m i| ≤ c.R) {b : ℕ} (hb : b ≤ n) :
+    |str n (fun i => q i + h * m i) b| ≤ c.Qb + 2 * (c.h * c.R) :=
+  (st.moved_from hm hb).trans (by linarith [st.r b hb])
 
 /-- The error of a rounded place, `yc + ys sqrt(n + 1)`. -/
-lemma Start.place {c : ChainNums ℚ} {n : ℕ} {M h : ℝ} {q p : ℕ → ℝ} (st : Start c n M h q p) (hS : c.real.Stretches)
-    {i : ℕ} (hi : i < n) {m y : ℝ} {t : List Check} (hm : |m| ≤ c.R) (hy : REval (placeEnv (q i) h m) yE y t) :
+lemma Start.place {S : Springs} {c : ChainNums ℚ} {n : ℕ} {M h : ℝ} {q p : ℕ → ℝ} (st : Start S c n M h q p)
+    (hS : c.real.Stretches) {i : ℕ} (hi : i < n) {m y : ℝ} {t : List Check} (hm : |m| ≤ c.R) (hy : REval (placeEnv (q i) h m) yE y t) :
     |y - (q i + h * m)| ≤ c.yc + c.ys * M ∧ AllOk t := by
   obtain ⟨-, k1, -, -, -, big, -⟩ := hS
   obtain ⟨a, o⟩ := place_sound hy (st.q i hi).2 (abs_mul_le st.h hm) big
@@ -151,8 +157,8 @@ lemma Start.place {c : ChainNums ℚ} {n : ℕ} {M h : ℝ} {q p : ℕ → ℝ} 
 `em + h K (s0 + s1 sqrt(n + 1))` of the exact map, it stays in the window, and nothing overflows. -/
 theorem round_sound {S : Springs} {c : ChainNums ℚ} {d b : Bd} (hd : evalB c.bond S.D = some d)
     (hb : evalB (c.particle d) midE = some b) (hs : c.real.Signs S.a₁ S.a₂ S.a₃) (hS : c.real.Stretches)
-    (hsize : val (b.size + b.err) ≤ c.R) (hK : famK (S.a₁ : ℝ) S.a₂ S.a₃ c.Qb c.Sb c.Sb ≤ c.K)
-    {n : ℕ} {M h : ℝ} {q p r m m' : ℕ → ℝ} {v : RoundData} {tr : ℕ → List Check} (st : Start c n M h q p)
+    (hW : c.real.Shared S.a₁ S.a₂ S.a₃ (val b.err)) (hK : famK (S.a₁ : ℝ) S.a₂ S.a₃ c.Qb c.Sb c.Sb ≤ c.K)
+    {n : ℕ} {M h : ℝ} {q p r m m' : ℕ → ℝ} {v : RoundData} {tr : ℕ → List Check} (st : Start S c n M h q p)
     (hr : Stretch n q r tr) (hm : ∀ i < n, |m i| ≤ c.R) (rd : Round n S.D h q p r m m' v) :
     (∀ i < n, |m' i - Gs S n h q p m i| ≤ val b.err + c.h * c.K * (c.s0 + c.s1 * M)) ∧ (∀ i < n, |m' i| ≤ c.R) ∧
       v.Ok n ∧ ∀ b ≤ n, AllOk (tr b) := by
@@ -220,9 +226,20 @@ theorem round_sound {S : Springs} {c : ChainNums ℚ} {d b : Bd} (hd : evalB c.b
     have e2 := abs_mul_le h2 (abs_add_le' (dd (i + 1) hi) dl)
     refine le_trans (le_of_eq (congrArg abs ?_)) ((abs_add_le' e1 e2).trans (le_of_eq (by ring)))
     unfold Gs; ring
-  · have k := (part i hi).1
-    have := abs_add_le' (Bd.abs_le k.1 k.2.1) k.2.2
-    rw [add_sub_cancel, ← val_add] at this
-    exact this.trans hsize
+  · obtain ⟨l0, c1, cell, fit⟩ := hW
+    simp only [ChainNums.real] at l0 c1 cell fit
+    have one : ∀ b ≤ n, (c.h : ℝ) / 2 * |famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (v.s b)|
+        ≤ famV (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) / c.lam + c.W := fun b hb => by
+      refine bond_shared a1.le a2 a3 ch0 l0 c1 cell (st.r b hb) ?_
+      have := abs_add_le' (st.moved_from hm hb) (serr b hb)
+      rw [add_sub_cancel] at this
+      linarith
+    have share := particle_shared l0 (st.e i hi) (one i hi.le) (one (i + 1) hi)
+    have h2 : |h / 2| ≤ c.h / 2 := by rw [abs_div, abs_two]; linarith [st.h]
+    have force := abs_mul_le h2 (abs_sub (famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q i) (v.s i))
+      (famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q (i + 1)) (v.s (i + 1))))
+    have := abs_add_le' ((abs_sub (p i) _).trans (add_le_add_right force _)) (part i hi).1.2.2
+    rw [add_sub_cancel] at this
+    linarith
 
 end PhysVerify.LagrangianToCode.StepBound

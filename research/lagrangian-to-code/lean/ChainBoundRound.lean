@@ -27,11 +27,12 @@ structure Springs where
 `h` bounds |h|. `E`: the energy is at most 2 E (1 + 2^-10) before the step, and `Hb` before the last rounding.
 `Qb`, `Pb`, `R` bound one bond length, one momentum (also their 2-norm), one iterate. `rho`: the 2-norm of the bond
 lengths. `yc + ys M`: error of a position. `s0 + s1 M`: error of a bond length s, and `Sb` bounds |s|. `K`: slope of D in
-s. `L`: contraction. `res0 + res1 M`: residual of the last iterate, and `mu` bounds its 2-norm. `dmax`: 2-norm of the
-error of the bond lengths after the step. `kap` bounds V'(x)/x, up to a factor 2. `dp`: 2-norm of the error of p'.
+s. `L`: contraction. `lam`, `W`, `cells`: the window of an iterate, see `Shared`. `res0 + res1 M`: residual of the last
+iterate, and `mu` bounds its 2-norm. `dmax`: 2-norm of the error of the bond lengths after the step. `kap` bounds
+V'(x)/x, up to a factor 2. `dp`: 2-norm of the error of p'.
 The bound of one step is u E (A + B sqrt(n) + C sqrt(n) M). -/
 structure ChainNums (F : Type*) where
-  (N : ℕ) (h E Hb Qb Pb rho rootN R ys yc s0 s1 Sb K L res0 res1 mu dmax kap dp A B C : F)
+  (N cells : ℕ) (h E Hb Qb Pb rho rootN R ys yc s0 s1 Sb lam W K L res0 res1 mu dmax kap dp A B C : F)
 
 /-- (V(y) - V(x))/(y^2 - x^2). -/
 def famC {F : Type*} [Add F] [Mul F] (a₁ a₂ a₃ x y : F) : F :=
@@ -39,6 +40,9 @@ def famC {F : Type*} [Add F] [Mul F] (a₁ a₂ a₃ x y : F) : F :=
 
 lemma cast_famC (a₁ a₂ a₃ q y : ℚ) : ((famC a₁ a₂ a₃ q y : ℚ) : ℝ) = famC (a₁ : ℝ) a₂ a₃ q y := by
   unfold famC; push_cast; rfl
+
+lemma cast_node (Q t : ℚ) (cells : ℕ) : ((node Q cells t : ℚ) : ℝ) = node (Q : ℝ) cells t := by
+  unfold node; push_cast; rfl
 
 namespace ChainNums
 
@@ -64,9 +68,17 @@ def Stretches (c : ChainNums F) : Prop :=
     2 * (1 + 1 / 2 ^ 53) * c.ys ≤ c.s1 ∧ c.Qb + 2 * (c.h * c.R) + (c.s0 + c.s1 * c.rootN) ≤ c.Sb ∧
     c.rho * c.rootN + c.h * c.R + 1 ≤ 10 ^ 9 ∧ c.Sb ≤ 10 ^ 9 ∧ 3 * c.R ≤ 10 ^ 9
 
-/-- The iteration: `em` is the error of one iterate without the error of s, `size` bounds an iterate. -/
-def Iteration (c : ChainNums F) (a₁ a₂ a₃ : F) (J : ℕ) (em size : F) : Prop :=
-  1 ≤ J ∧ 0 ≤ em ∧ size ≤ c.R ∧ famK a₁ a₂ a₃ c.Qb c.Sb c.Sb ≤ c.K ∧ 2 * c.h ^ 2 * c.K ≤ c.L ∧
+/-- An iterate stays at most `R`: a particle and its two bonds SHARE the energy `Hb` (`particle_shared`). One inequality in one
+variable, for the length r of a bond, on `cells` cells of [0, Qb]. A computed s has |s| <= |r| + (Sb - Qb). -/
+def Shared (c : ChainNums F) (a₁ a₂ a₃ em : F) : Prop :=
+  0 < c.lam ∧ 1 ≤ c.cells ∧
+    (∀ k < c.cells, c.h / 2 * famD a₁ a₂ a₃ (node c.Qb c.cells ((k : F) + 1)) (node c.Qb c.cells ((k : F) + 1) + (c.Sb - c.Qb))
+      ≤ famV a₁ a₂ a₃ (node c.Qb c.cells (k : F)) / c.lam + c.W) ∧
+    c.lam / 2 + c.Hb / c.lam + 2 * c.W + em ≤ c.R
+
+/-- The iteration: `em` is the error of one iterate without the error of s. -/
+def Iteration (c : ChainNums F) (a₁ a₂ a₃ : F) (J : ℕ) (em : F) : Prop :=
+  1 ≤ J ∧ 0 ≤ em ∧ c.Shared a₁ a₂ a₃ em ∧ famK a₁ a₂ a₃ c.Qb c.Sb c.Sb ≤ c.K ∧ 2 * c.h ^ 2 * c.K ≤ c.L ∧
     (1 - c.L) * (c.L ^ J * (c.h * famD a₁ a₂ a₃ c.Qb c.Sb)) + (1 + c.L) * (em + c.h * c.K * c.s0) ≤ c.res0 * (1 - c.L) ∧
     (1 + c.L) * (c.h * c.K * c.s1) ≤ c.res1 * (1 - c.L) ∧ c.rootN * (c.res0 + c.res1 * c.rootN) ≤ c.mu
 
@@ -79,25 +91,25 @@ def Energy (c : ChainNums F) (a₁ a₂ a₃ : F) : Prop :=
     2 * (c.Pb + c.mu) * c.res0 + c.kap * (2 * c.rho + c.dmax) * (2 * c.yc) ≤ c.B * (1 / 2 ^ 53) * c.E ∧
     2 * (c.Pb + c.mu) * c.res1 + c.kap * (2 * c.rho + c.dmax) * (2 * c.ys) ≤ c.C * (1 / 2 ^ 53) * c.E
 
-def Conds (c : ChainNums F) (a₁ a₂ a₃ : F) (J : ℕ) (em size : F) : Prop :=
-  c.Signs a₁ a₂ a₃ ∧ c.Window a₁ a₂ a₃ ∧ c.Stretches ∧ c.Iteration a₁ a₂ a₃ J em size ∧ c.Energy a₁ a₂ a₃
+def Conds (c : ChainNums F) (a₁ a₂ a₃ : F) (J : ℕ) (em : F) : Prop :=
+  c.Signs a₁ a₂ a₃ ∧ c.Window a₁ a₂ a₃ ∧ c.Stretches ∧ c.Iteration a₁ a₂ a₃ J em ∧ c.Energy a₁ a₂ a₃
 
-instance (c : ChainNums F) (a₁ a₂ a₃ : F) (J : ℕ) (em size : F) : Decidable (c.Conds a₁ a₂ a₃ J em size) := by
-  unfold Conds Signs Window Stretches Iteration Energy; infer_instance
+instance (c : ChainNums F) (a₁ a₂ a₃ : F) (J : ℕ) (em : F) : Decidable (c.Conds a₁ a₂ a₃ J em) := by
+  unfold Conds Signs Window Stretches Iteration Shared Energy; infer_instance
 
 end conditions
 
 /-- The same numbers as real numbers. -/
 def real (c : ChainNums ℚ) : ChainNums ℝ :=
-  { N := c.N, h := c.h, E := c.E, Hb := c.Hb, Qb := c.Qb, Pb := c.Pb, rho := c.rho, rootN := c.rootN, R := c.R
-    ys := c.ys, yc := c.yc, s0 := c.s0, s1 := c.s1, Sb := c.Sb, K := c.K, L := c.L, res0 := c.res0, res1 := c.res1
-    mu := c.mu, dmax := c.dmax, kap := c.kap, dp := c.dp, A := c.A, B := c.B, C := c.C }
+  { N := c.N, cells := c.cells, h := c.h, E := c.E, Hb := c.Hb, Qb := c.Qb, Pb := c.Pb, rho := c.rho, rootN := c.rootN, R := c.R
+    ys := c.ys, yc := c.yc, s0 := c.s0, s1 := c.s1, Sb := c.Sb, lam := c.lam, W := c.W, K := c.K, L := c.L
+    res0 := c.res0, res1 := c.res1, mu := c.mu, dmax := c.dmax, kap := c.kap, dp := c.dp, A := c.A, B := c.B, C := c.C }
 
-lemma conds_cast {c : ChainNums ℚ} {a₁ a₂ a₃ em size : ℚ} {J : ℕ} (h : c.Conds a₁ a₂ a₃ J em size) :
-    c.real.Conds (a₁ : ℝ) a₂ a₃ J em size := by
-  unfold Conds Signs Window Stretches Iteration Energy at *
+lemma conds_cast {c : ChainNums ℚ} {a₁ a₂ a₃ em : ℚ} {J : ℕ} (h : c.Conds a₁ a₂ a₃ J em) :
+    c.real.Conds (a₁ : ℝ) a₂ a₃ J em := by
+  unfold Conds Signs Window Stretches Iteration Shared Energy at *
   simp only [← Rat.cast_le (K := ℝ), ← Rat.cast_lt (K := ℝ)] at h
-  push_cast [cast_famV, cast_famD, cast_famK, cast_famC] at h
+  push_cast [cast_famV, cast_famD, cast_famK, cast_famC, cast_node] at h
   exact h
 
 /-- What the evaluator is told about a bond: r with its error, and s as it was computed. -/
@@ -121,7 +133,7 @@ def check (S : Springs) (J : ℕ) (c : ChainNums ℚ) : Bool :=
   | some d =>
     match evalB (c.particle d) midE with
     | none => false
-    | some m => decide (c.Conds S.a₁ S.a₂ S.a₃ J (valQ m.err) (valQ (m.size + m.err)))
+    | some m => decide (c.Conds S.a₁ S.a₂ S.a₃ J (valQ m.err))
 
 /-- The bound of one step, in units of u E. -/
 noncomputable def cn (c : ChainNums ℚ) (n : ℕ) : ℝ := c.A + c.B * √n + c.C * (√n * √(n + 1))

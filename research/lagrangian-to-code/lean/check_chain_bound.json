@@ -12,16 +12,18 @@
   "research/lagrangian-to-code/lean/ChainProgram.lean": "1fa16ca7494c0c6c0f95a2a5528e8c986d60c30fa048497363cb70985fb2af9a",
   "research/lagrangian-to-code/lean/CoupledExact.lean": "d7843849c59d5917dd0521d76f7139ac0a7d2d468f1a761f3456c18df5c39393",
   "research/lagrangian-to-code/lean/ChainBoundExact.lean": "989608cdb642a876197250ac543c3e2669ecbad0650b879f7ab3dd6cd77e08e0",
-  "research/lagrangian-to-code/lean/ChainBoundRound.lean": "053a69015ecbbc1d597666551b2fdb082d2301fe5325ebd9819924c3d3cfb7c9",
-  "research/lagrangian-to-code/lean/ChainBoundSound.lean": "1033f77c287ef177dcf1a34e9a2fedf4a45a81c491046e6432fe1e57e9511237",
-  "research/lagrangian-to-code/lean/ChainBoundIterate.lean": "f4c87c413378f8c1a7bdc64beb76980745270c75dadb1c39e0b0e94da2024ff3",
-  "research/lagrangian-to-code/lean/ChainBoundEnergy.lean": "10f2179d08b92e8d0bae11a8465814a25c37679634fe3fe72fb4dc4e6d9188d9",
-  "research/lagrangian-to-code/lean/ChainBound.lean": "dfcf7fa252c13be14d44747cdd38fa79ccb7930bfb6db83461deacf0397f04b3",
-  "research/lagrangian-to-code/lean/ChainBoundS.lean": "cbc7453750fb951f2480626d17fd16d4293b9fe04d851e354677369f405d9fcf",
-  "research/lagrangian-to-code/lean/ChainBoundGen.py": "09f027124fe9d3608c78016b61d79340afb3da3d227d442eaa0a36619d6aaf95",
+  "research/lagrangian-to-code/lean/ChainBoundWindow.lean": "ef5d17d3bc472c1f0ce31ab65b4a924e54f25a33c438613a317ba57ae1d0340c",
+  "research/lagrangian-to-code/lean/ChainBoundRound.lean": "14dabb168de75a522359f88d8a722ab14e34e493177c7c16e95e7d1b7221ea94",
+  "research/lagrangian-to-code/lean/ChainBoundSound.lean": "72e2a555d31c07f68d29b7264682d4f08d3f2f754b50cf2fa65640d8ba863266",
+  "research/lagrangian-to-code/lean/ChainBoundIterate.lean": "6fc708c64ea54d18b7885890b74e346a44e753a31a1c09cf8a77a51e381b6048",
+  "research/lagrangian-to-code/lean/ChainBoundEnergy.lean": "481814ebcf491446f507bd84fbd8fb7546344fd0e5f81a15c4f5d7aebdaf0ad3",
+  "research/lagrangian-to-code/lean/ChainBound.lean": "48f8e1dc88c7b4f5f4cbfbea2f4dabeb709a6c63af23776c3318f45617a18b88",
+  "research/lagrangian-to-code/lean/ChainBoundS.lean": "add4b1fa89212061aa2aeeaf11e13146d938065f49550a59095f57a75fcd92d5",
+  "research/lagrangian-to-code/lean/ChainBoundS1.lean": "d332a83e3719f3cb7675b0256a764f99c9c5fee0e3289bdf3965c843ccbf2b3d",
+  "research/lagrangian-to-code/lean/ChainBoundGen.py": "27f4f9c22e968845657bec7304ae8966b34adf88b66bd5410e66cf29d4e72f08",
   "research/lagrangian-to-code/coupled_chain.json": "c3f18c941d247014954d42c5c0fcaf0c4cff20a5cae28748d70fdbd0c7794c8b"
  },
- "check_py_sha256": "9b9e5312370fd33d3e935488ec9effb6dcd716e48dd93abb681f266af8bcb274",
+ "check_py_sha256": "bbac087aff1be11a72c653f4dabc5a60b04d41c144e6137a1d321bf809db038c",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "headers": {
@@ -30,68 +32,80 @@
   "ChainProgram": "import StepBoundIterate\n",
   "CoupledExact": "import StepBoundIterate\nimport Mathlib.Data.Matrix.Mul\nimport Mathlib.LinearAlgebra.Matrix.Notation\nimport Mathlib.Analysis.Normed.Group.Constructions\nimport Mathlib.Data.Real.Sqrt\nimport Mathlib.Algebra.Order.Chebyshev\nimport Mathlib.Topology.MetricSpace.Contracting\n",
   "ChainBoundExact": "import CoupledExact\nimport ChainProgram\nimport Mathlib.Algebra.BigOperators.Field\n",
-  "ChainBoundRound": "import ChainBoundExact\n",
+  "ChainBoundWindow": "import ChainBoundExact\n",
+  "ChainBoundRound": "import ChainBoundWindow\n",
   "ChainBoundSound": "import ChainBoundRound\n",
   "ChainBoundIterate": "import ChainBoundSound\n",
   "ChainBoundEnergy": "import ChainBoundRound\n",
   "ChainBound": "import ChainBoundIterate\nimport ChainBoundEnergy\n",
-  "ChainBoundS": "import ChainBound\n"
+  "ChainBoundS": "import ChainBound\n",
+  "ChainBoundS1": "import ChainBoundS\n"
  },
  "runs": {
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 10.54,
-   "peak_kb": 3031284
+   "wall_s": 10.2,
+   "peak_kb": 3033220
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 11.66,
-   "peak_kb": 3008300
+   "wall_s": 9.8,
+   "peak_kb": 3012188
   },
   "ChainProgram": {
    "exit": 0,
-   "wall_s": 7.7,
-   "peak_kb": 3038396
+   "wall_s": 8.26,
+   "peak_kb": 3056068
   },
   "CoupledExact": {
    "exit": 0,
-   "wall_s": 8.7,
-   "peak_kb": 2999564
+   "wall_s": 7.69,
+   "peak_kb": 3006408
   },
   "ChainBoundExact": {
    "exit": 0,
-   "wall_s": 9.63,
-   "peak_kb": 3003552
+   "wall_s": 7.73,
+   "peak_kb": 3013196
+  },
+  "ChainBoundWindow": {
+   "exit": 0,
+   "wall_s": 4.93,
+   "peak_kb": 2990112
   },
   "ChainBoundRound": {
    "exit": 0,
-   "wall_s": 5.97,
-   "peak_kb": 2978012
+   "wall_s": 5.66,
+   "peak_kb": 2981604
   },
   "ChainBoundSound": {
    "exit": 0,
-   "wall_s": 14.57,
-   "peak_kb": 3045760
+   "wall_s": 15.34,
+   "peak_kb": 3067912
   },
   "ChainBoundIterate": {
    "exit": 0,
-   "wall_s": 7.56,
-   "peak_kb": 3005092
+   "wall_s": 6.89,
+   "peak_kb": 3012580
   },
   "ChainBoundEnergy": {
    "exit": 0,
-   "wall_s": 25.92,
-   "peak_kb": 3025120
+   "wall_s": 24.66,
+   "peak_kb": 3037392
   },
   "ChainBound": {
    "exit": 0,
-   "wall_s": 8.64,
-   "peak_kb": 3007488
+   "wall_s": 7.62,
+   "peak_kb": 3006000
   },
   "ChainBoundS": {
    "exit": 0,
-   "wall_s": 21.6,
-   "peak_kb": 3069468
+   "wall_s": 18.83,
+   "peak_kb": 3151876
+  },
+  "ChainBoundS1": {
+   "exit": 0,
+   "wall_s": 9.08,
+   "peak_kb": 3130800
   }
  },
  "axioms": {
@@ -106,6 +120,21 @@
    "propext"
   ],
   "chainB_position": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "bond_shared": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "slope_shared": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "particle_shared": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -189,34 +218,114 @@
    "Classical.choice",
    "Quot.sound",
    "propext"
+  ],
+  "chainS32E1_check": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainS32E1_step": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainS32E1_steps": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainS1024E1_check": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainS1024E1_step": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainS1024E1_steps": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainS32E1_third": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "chainS32E1_half": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
   ]
  },
  "measured": {
-  "what": "largest |change of H| in one step, TESTS in doubles (coupled_chain.json, sextic, H <= 1), against the proved bound",
+  "what": "largest |change of H| in one step, TESTS in doubles (coupled_chain.json, sextic, H = 1), against the proved bound",
   "rows": [
    {
+    "E": "1/2",
+    "J": 27,
     "n": 2,
     "measured_in_u": 3.975,
-    "bound_in_u": 239.4,
-    "ratio": 60.2
+    "bound_in_u": 134.0,
+    "ratio": 33.7
    },
    {
+    "E": "1/2",
+    "J": 27,
     "n": 3,
     "measured_in_u": 3.346,
-    "bound_in_u": 305.5,
-    "ratio": 91.3
+    "bound_in_u": 172.2,
+    "ratio": 51.5
    },
    {
+    "E": "1/2",
+    "J": 27,
     "n": 8,
     "measured_in_u": 4.537,
-    "bound_in_u": 575.0,
-    "ratio": 126.7
+    "bound_in_u": 331.6,
+    "ratio": 73.1
    },
    {
+    "E": "1/2",
+    "J": 27,
     "n": 32,
     "measured_in_u": 12.94,
-    "bound_in_u": 1572.9,
-    "ratio": 121.6
+    "bound_in_u": 945.5,
+    "ratio": 73.1
+   },
+   {
+    "E": "1",
+    "J": 60,
+    "n": 2,
+    "measured_in_u": 3.975,
+    "bound_in_u": 882.5,
+    "ratio": 222.0
+   },
+   {
+    "E": "1",
+    "J": 60,
+    "n": 3,
+    "measured_in_u": 3.346,
+    "bound_in_u": 1132.6,
+    "ratio": 338.5
+   },
+   {
+    "E": "1",
+    "J": 60,
+    "n": 8,
+    "measured_in_u": 4.537,
+    "bound_in_u": 2167.6,
+    "ratio": 477.8
+   },
+   {
+    "E": "1",
+    "J": 60,
+    "n": 32,
+    "measured_in_u": 12.94,
+    "bound_in_u": 6091.4,
+    "ratio": 470.7
    }
   ]
  }

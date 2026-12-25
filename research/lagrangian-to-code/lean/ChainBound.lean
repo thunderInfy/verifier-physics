@@ -45,7 +45,7 @@ lemma end_sound {p m y R : ℝ} {t : List Check} (hF : m ∈ F64) (hm : |m| ≤ 
 /-- What `check` has calculated when it returns `true`. -/
 lemma check_unfold {S : Springs} {J : ℕ} {c : ChainNums ℚ} (hc : c.check S J = true) :
     ∃ d b, evalB c.bond S.D = some d ∧ evalB (c.particle d) midE = some b ∧
-      c.real.Conds (S.a₁ : ℝ) S.a₂ S.a₃ J (val b.err) (val (b.size + b.err)) := by
+      c.real.Conds (S.a₁ : ℝ) S.a₂ S.a₃ J (val b.err) := by
   unfold ChainNums.check at hc
   split at hc
   · cases hc
@@ -54,32 +54,38 @@ lemma check_unfold {S : Springs} {J : ℕ} {c : ChainNums ℚ} (hc : c.check S J
     · cases hc
     · rename_i b hb
       have := ChainNums.conds_cast (of_decide_eq_true hc)
-      rw [cast_valQ, cast_valQ] at this
+      rw [cast_valQ] at this
       exact ⟨d, b, hd, hb, this⟩
 
 /-- The windows of the certificate hold at the start of the step. -/
-lemma start_of_energy {c : ChainNums ℚ} {a₁ a₂ a₃ em size : ℝ} {J : ℕ} (hc : c.real.Conds a₁ a₂ a₃ J em size) {n : ℕ}
+lemma start_of_energy {S : Springs} {c : ChainNums ℚ} {em : ℝ} {J : ℕ} (hc : c.real.Conds S.a₁ S.a₂ S.a₃ J em) {n : ℕ}
     (hn : 1 ≤ n) (hN : n ≤ c.N) {h : ℝ} (hh : |h| ≤ c.h) {q p : ℕ → ℝ}
-    (hH : chainH a₁ a₂ a₃ (chainB n) (fun i => q i) (fun i => p i) ≤ 2 * c.E * (1 + 1 / 2 ^ 10)) :
-    Start c n √((n : ℝ) + 1) h q p := by
+    (hH : chainH (S.a₁ : ℝ) S.a₂ S.a₃ (chainB n) (fun i => q i) (fun i => p i) ≤ 2 * c.E * (1 + 1 / 2 ^ 10)) :
+    Start S c n √((n : ℝ) + 1) h q p := by
   obtain ⟨hs, hw, hS, hI, -⟩ := hc
-  have W := @windows c.real a₁ a₂ a₃ hs hw n (fun i => q i) (fun i => p i)
-  obtain ⟨-, ⟨-, -, -, Pb0, rho0, N0⟩, ⟨ys0, -, -, -⟩, -, r00, r10⟩ := hs
+  have W := @windows c.real S.a₁ S.a₂ S.a₃ hs hw n (fun i => q i) (fun i => p i)
+  obtain ⟨⟨a1, a2, a3⟩, ⟨-, -, -, Pb0, rho0, N0⟩, ⟨ys0, -, -, -⟩, -, r00, r10⟩ := hs
   obtain ⟨w1, -, -, -, w5, -⟩ := hw
   obtain ⟨-, -, -, -, -, -, -, hmu⟩ := hI
   obtain ⟨k1, -⟩ := hS
   have mu0 : 0 ≤ c.real.mu := le_trans (by positivity) hmu
   have big : 0 ≤ (c.real.Pb + c.real.mu) * c.real.mu := by positivity
   have e : c.real.E = (c.E : ℝ) := rfl
-  obtain ⟨wp, wr, wb⟩ := W (by rw [← e] at hH; linarith)
+  have hHb : chainH (S.a₁ : ℝ) S.a₂ S.a₃ (chainB n) (fun i => q i) (fun i => p i) ≤ c.Hb := by
+    change _ ≤ c.real.Hb
+    rw [← e] at hH; linarith
+  obtain ⟨wp, wr, wb⟩ := W hHb
   have M0 : 0 ≤ √((n : ℝ) + 1) := Real.sqrt_nonneg _
   have M2 : √((n : ℝ) + 1) ^ 2 = n + 1 := Real.sq_sqrt (by positivity)
   have nN : (n : ℝ) + 1 ≤ c.real.rootN ^ 2 := by
     have a : (n : ℝ) ≤ c.N := by exact_mod_cast hN
     have b : (c.real.N : ℝ) = c.N := rfl
     rw [← b] at a; linarith
-  refine ⟨hn, M0, Real.sqrt_le_iff.2 ⟨N0, nN⟩, hh, fun i hi => (abs_le_nn (fun i : Fin n => p i) ⟨i, hi⟩).trans wp,
-    fun b hb => ?_, fun i hi => ?_⟩
+  refine ⟨hn, M0, Real.sqrt_le_iff.2 ⟨N0, nN⟩, hh, fun i hi => ?_,
+    fun i hi => (abs_le_nn (fun i : Fin n => p i) ⟨i, hi⟩).trans wp, fun b hb => ?_, fun i hi => ?_⟩
+  · have k := chainH_particle a1.le a2 a3 (fun i : Fin n => q i) (fun i : Fin n => p i) ⟨i, hi⟩
+    rw [chainB_str, chainB_str] at k
+    exact k.trans hHb
   · have := wb ⟨b, by omega⟩
     rwa [chainB_str] at this
   · have k := chainB_position q ⟨i, hi⟩

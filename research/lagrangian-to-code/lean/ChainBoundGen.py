@@ -22,6 +22,7 @@ TINY = F(1, 2**200)   # above 2^-1075, the error of a rounded value near zero
 SEXTIC = ("(q + y)*(0.5 + (0.25*(q*q + y*y) + 0.125*((q*q)*(q*q) + (q*q)*(y*y) + (y*y)*(y*y))))",
           (F(1, 2), F(1, 4), F(1, 8)))
 QUARTIC = ("(q + y)*(0.5 + 0.25*(q*q + y*y))", (F(1, 2), F(1, 4), F(0)))
+CELLS = 64                         # cells of the inequality for one bond
 MID = "p - (0.5*h)*(lam - w)"      # `midE` of ChainProgram.lean; lam and w stand for the two bond terms
 
 
@@ -32,6 +33,23 @@ def of(n: int) -> F:
 def fam_c(a, x, y):
     """D(x, y) = (x + y) * fam_c(x, y)."""
     return a[0] + a[1] * (x * x + y * y) + a[2] * (x**4 + x * x * y * y + y**4)
+
+
+def cells_of(a, qb: F, t: F, slope: bool = False) -> list[tuple[F, F]]:
+    """For each cell of the length |r| of a bond: D (or its slope in s) at the upper end, and V at the lower end."""
+    x = [qb * k / CELLS for k in range(CELLS + 1)]
+    return [(fam_k(a, x1, x1 + t) if slope else fam_d(a, x1, x1 + t), fam_v(a, x0)) for x0, x1 in zip(x, x[1:])]
+
+
+def window(a, h: F, hb: F, qb: F, t: F) -> tuple[F, F, F]:
+    """The least lam/2 + hb/lam + 2 W over the lam of a grid, with this lam and W. Lean checks the same inequality."""
+    cells = cells_of(a, qb, t)
+    options = []
+    for k in range(8, 65):
+        lam = F(k, 16)
+        w = grid(max(h / 2 * d - v / lam for d, v in cells), 14)
+        options.append((lam / 2 + hb / lam + 2 * w, lam, w))
+    return min(options)
 
 
 def propose(program: tuple, energy: F, h: F, n_max: int, count: int | None = None) -> dict:
@@ -59,17 +77,18 @@ def propose(program: tuple, energy: F, h: F, n_max: int, count: int | None = Non
         er = U * qb + TINY
         bond = ev(d, {"q": (-up(qb), up(qb), up(er)), "y": (-up(sb), up(sb), 0)})
         mid = ev(parse(MID), {"p": (-up(pb), up(pb), 0), "h": (-up(h), up(h), 0), "lam": bond, "w": bond})
-        return dict(yc=yc, ey=ey, s0=s0, s1=s1, es=es, sb=sb, em=of(mid[2]), need=of(max(-mid[0], mid[1]) + mid[2]),
-                    size_d=of(max(-bond[0], bond[1])), ed=of(bond[2]))
+        share = window(a, h, hb, qb, sb - qb)
+        return dict(yc=yc, ey=ey, s0=s0, s1=s1, es=es, sb=sb, em=of(mid[2]), need=share[0] + of(mid[2]), lam=share[1],
+                    W=share[2], size_d=of(max(-bond[0], bond[1])), ed=of(bond[2]))
 
-    unit = F(1, 2**14)
+    unit = F(1, 2**10)
     r = ceil(pb / unit) * unit
     while True:
         w = at(r)
         if w["need"] <= r:
             break
         r = ceil(w["need"] / unit) * unit
-        if r > 1000:
+        if r > 100:
             raise Refused("no window: the bound of |m| grows without limit")
     k = grid(fam_k(a, qb, w["sb"]), 14)
     contraction = grid(2 * h * h * k, 12)
@@ -99,9 +118,10 @@ def propose(program: tuple, energy: F, h: F, n_max: int, count: int | None = Non
     total = (pb * dp + dp * dp / 2, 2 * (pb + mu) * res0 + kap * (2 * rho + dmax) * 2 * w["yc"],
              2 * (pb + mu) * res1 + kap * (2 * rho + dmax) * 2 * ys)
     ca, cb, cc = (F(ceil(x / (U * energy) * 16), 16) for x in total)
-    return {"N": n_max, "h": h, "E": energy, "Hb": hb, "Qb": qb, "Pb": pb, "rho": rho, "rootN": root_n, "R": r, "ys": ys,
-            "yc": w["yc"], "s0": w["s0"], "s1": w["s1"], "Sb": w["sb"], "K": k, "L": contraction, "res0": res0,
-            "res1": res1, "mu": mu, "dmax": dmax, "kap": kap, "dp": dp, "A": ca, "B": cb, "C": cc, "J": j,
+    return {"N": n_max, "cells": CELLS, "h": h, "E": energy, "Hb": hb, "Qb": qb, "Pb": pb, "rho": rho, "rootN": root_n,
+            "R": r, "ys": ys, "yc": w["yc"], "s0": w["s0"], "s1": w["s1"], "Sb": w["sb"], "lam": w["lam"], "W": w["W"],
+            "K": k, "L": contraction, "res0": res0, "res1": res1, "mu": mu, "dmax": dmax, "kap": kap, "dp": dp,
+            "A": ca, "B": cb, "C": cc, "J": j,
             "_parts": parts, "_em": w["em"], "_first": first, "_ey": w["ey"], "_D": w["size_d"], "_ed": w["ed"]}
 
 
@@ -115,7 +135,7 @@ def describe(cert: dict) -> str:
     out = [f"N = {n}, E = {e}, h = {cert['h']}: J = {cert['J']}, L = {float(cert['L']):.4f}, K = {float(cert['K']):.3f}",
            f"  |r_b| <= {float(cert['Qb']):.4f}  |s_b| <= {float(cert['Sb']):.4f}  |p_i| <= {float(cert['Pb']):.4f}  "
            f"|m_i| <= {float(cert['R']):.4f}  |r|_2 <= {float(cert['rho']):.4f}  |D| <= {float(cert['_D']):.3f}  "
-           f"h Dmax = {float(cert['_first']):.4f}",
+           f"lam = {float(cert['lam'])}  W = {float(cert['W']):.4f}  h Dmax = {float(cert['_first']):.4f}",
            f"  errors in u, at N: y {float(cert['_ey'] / U):.3f}  s {float((cert['s0'] + cert['s1'] * cert['rootN']) / U):.3f}  "
            f"D {float(cert['_ed'] / U):.3f}  iterate without y {float(cert['_em'] / U):.3f}  "
            f"residual {float((cert['res0'] + cert['res1'] * cert['rootN']) / U):.3f}",
@@ -129,9 +149,13 @@ def describe(cert: dict) -> str:
 
 # --- the Lean file ---
 
-ROWS = (("N", "h", "E", "Hb"), ("Qb", "Pb", "rho", "rootN"), ("R", "Sb", "K", "L"), ("ys", "yc", "s0", "s1"),
-        ("res0", "res1", "mu"), ("dmax", "kap", "dp"), ("A", "B", "C"))
-INSTANCES = {32: "chainS32", 1024: "chainS1024"}      # N: name. Sextic, E = 1/2, h = 1/8.
+ROWS = (("N", "cells", "h", "E", "Hb"), ("Qb", "Pb", "rho", "rootN"), ("R", "Sb", "lam", "W"), ("K", "L"),
+        ("ys", "yc", "s0", "s1"), ("res0", "res1", "mu"), ("dmax", "kap", "dp"), ("A", "B", "C"))
+# File: (E, N: name). Sextic, h = 1/8.
+INSTANCES = {"ChainBoundS": (F(1, 2), {32: "chainS32", 1024: "chainS1024"}),
+             "ChainBoundS1": (F(1), {32: "chainS32E1", 1024: "chainS1024E1"})}
+# What the statements say of E: the bound of H before a step, the bound at the start, the drift allowed in k steps.
+WORDS = {F(1, 2): ("1 + 1 / 2 ^ 10", "1", "1 / 2 ^ 11", "1 / 2"), F(1): ("2 * (1 + 1 / 2 ^ 10)", "2", "1 / 2 ^ 10", "1")}
 
 TOP = """/-
 The chain with V = r^2/2 + r^4/4 + r^6/8, h = 1/8, H <= 1 (E = 1/2): the certificates for N = 32 and N = 1024, the bounds
@@ -171,6 +195,18 @@ theorem springsS_H (n : ℕ) (env : ℕ → ℝ) : springsS.H n env = sexticChai
 
 """
 
+TOP1 = """/-
+The chain of ChainBoundS.lean at twice the energy, H <= 2 (E = 1): the certificates for N = 32 and N = 1024, the bounds that
+follow, and certificates that the checker refuses.
+Written by ChainBoundGen.py; do not edit. The numbers are proposals: `decide +kernel` checks them.
+This file has no `import` lines: check_chain_bound.py puts them in front of it.
+-/
+namespace PhysVerify.LagrangianToCode.StepBound
+
+open PhysVerify PhysVerify.Expr PhysVerify.MidpointRounding Matrix
+
+"""
+
 CASE = """/-! #### At most {n} particles, J = {j} -/
 
 def {name} : ChainNums ℚ :=
@@ -181,17 +217,17 @@ theorem {name}_check : {name}.check springsS {j} = true := by decide +kernel
 /-- One rounded step. -/
 theorem {name}_step {{n : ℕ}} (hn : 1 ≤ n) (hN : n ≤ {n}) {{env env' : ℕ → ℝ}} {{t : List Check}}
     (run : RExec (chainProg n sexticD {j}) env env' t) (hh : env (2 * n) = 1 / 8)
-    (hH : sexticChainH n env ≤ 1 + 1 / 2 ^ 10) :
+    (hH : sexticChainH n env ≤ {cap}) :
     AllOk t ∧ |sexticChainH n env' - sexticChainH n env| ≤ ({a} + {b} * √n + {c} * (√n * √(n + 1))) * u := by
   have k := chain_step springsS {name}_check hn hN run (by rw [hh]; norm_num [{name}])
     (by rw [springsS_H]; norm_num [{name}]; linarith)
   rw [springsS_H, springsS_H] at k
-  exact ⟨k.1, k.2.1.trans (le_of_eq (by norm_num [ChainNums.cn, {name}]; ring))⟩
+  exact ⟨k.1, k.2.1.trans (le_of_eq (by norm_num [ChainNums.cn, {name}]{ring}))⟩
 
-/-- k rounded steps: from every start with H <= 1 there is a run, and this holds for every run. -/
+/-- k rounded steps: from every start with H <= {start} there is a run, and this holds for every run. -/
 theorem {name}_steps {{n : ℕ}} (hn : 1 ≤ n) (hN : n ≤ {n}) {{k : ℕ}}
-    (hk : k * (({a} + {b} * √n + {c} * (√n * √(n + 1))) * u) ≤ 1 / 2 ^ 11) (env : ℕ → ℝ) (hh : env (2 * n) = 1 / 8)
-    (hH : sexticChainH n env ≤ 1) :
+    (hk : k * (({a} + {b} * √n + {c} * (√n * √(n + 1))) * u) ≤ {slack}) (env : ℕ → ℝ) (hh : env (2 * n) = 1 / 8)
+    (hH : sexticChainH n env ≤ {start}) :
     (∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = env ∧
       ∀ j, RExec (chainProg n sexticD {j}) (z j) (z (j + 1)) (tr j)) ∧
     ∀ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = env →
@@ -201,8 +237,8 @@ theorem {name}_steps {{n : ℕ}} (hn : 1 ≤ n) (hN : n ≤ {n}) {{k : ℕ}}
   refine ⟨chain_run_exists sexticD_roundable n {j} env, ?_⟩
   rintro z tr rfl run
   have e : {name}.cn n * u * ({name}.E : ℝ) = ({a} + {b} * √n + {c} * (√n * √(n + 1))) * u := by
-    norm_num [ChainNums.cn, {name}]; ring
-  have e2 : ({name}.E : ℝ) = 1 / 2 := by norm_num [{name}]
+    norm_num [ChainNums.cn, {name}]{ring}
+  have e2 : ({name}.E : ℝ) = {energy} := by norm_num [{name}]
   have h := chain_steps springsS {name}_check hn hN (z := z) (tr := tr) (k := k)
     (by rw [← e, e2] at hk; linarith) run (by rw [hh]; norm_num [{name}]) (by rw [springsS_H, e2]; linarith)
   rw [e] at h
@@ -213,13 +249,15 @@ theorem {name}_steps {{n : ℕ}} (hn : 1 ≤ n) (hN : n ≤ {n}) {{k : ℕ}}
 LAST = """/-! #### Refused -/
 
 /-- The same numbers with a third of the iterations. -/
-theorem chainS32_third : chainS32.check springsS {third} = false := by decide +kernel
+theorem {name}_third : {name}.check springsS {third} = false := by decide +kernel
 
 /-- The same numbers with h = 1/2. -/
-theorem chainS32_half : ({{ chainS32 with h := 1 / 2 }} : ChainNums ℚ).check springsS {j} = false := by decide +kernel
+theorem {name}_half : ({{ {name} with h := 1 / 2 }} : ChainNums ℚ).check springsS {j} = false := by decide +kernel
 
-/-- The arithmetic of `half_refused`: with h = 1/2 and H >= 1 in the windows, 2 h^2 K < 1 is impossible. -/
-lemma half_window {{Q P R S K L W e : ℝ}} (Q0 : 0 ≤ Q) (P0 : 0 ≤ P) (e0 : 0 ≤ e) (w1 : 1 ≤ W)
+"""
+
+GENERAL = """/-- The arithmetic of `half_refused`: with h = 1/2 and H >= 1 in the windows, 2 h^2 K < 1 is impossible. -/
+lemma half_window {Q P R S K L W e : ℝ} (Q0 : 0 ≤ Q) (P0 : 0 ≤ P) (e0 : 0 ≤ e) (w1 : 1 ≤ W)
     (w2 : W < famV (1 / 2) (1 / 4) (1 / 8) Q) (w3 : 2 * W ≤ P ^ 2) (w4 : P ≤ R) (s : Q + 2 * (1 / 2 * R) + e ≤ S)
     (k : famK (1 / 2) (1 / 4) (1 / 8) Q S S ≤ K) (l : 2 * (1 / 2) ^ 2 * K ≤ L) : 1 ≤ L := by
   unfold famV at w2
@@ -242,45 +280,51 @@ lemma half_window {{Q P R S K L W e : ℝ}} (Q0 : 0 ≤ Q) (P0 : 0 ≤ P) (e0 : 
       + (S * S * (S * S) + S * S * (S * S) + S * S * (S * S) + S * S * (S * S) + S * S * (S * S)) := by positivity
   linarith
 
-/-- With h = 1/2 and E = 1/2 no numbers and no J help: the windows make 2 h^2 K at least 1. -/
-theorem half_refused (c : ChainNums ℚ) (J : ℕ) (hh : c.h = 1 / 2) (hE : c.E = 1 / 2) : c.check springsS J = false := by
+/-- With h = 1/2 and E at least 1/2 no numbers and no J help: the windows make 2 h^2 K at least 1. -/
+theorem half_refused (c : ChainNums ℚ) (J : ℕ) (hh : c.h = 1 / 2) (hE : 1 / 2 ≤ c.E) : c.check springsS J = false := by
   by_contra hc
   obtain ⟨d, b, -, -, C⟩ := check_unfold (Bool.eq_true_of_not_eq_false hc)
   obtain ⟨⟨-, ⟨-, -, Q0, P0, -, N0⟩, ⟨-, -, s0, s1⟩, ⟨-, -, L1⟩, r0, r1⟩, ⟨w1, w2, w3, -, -, w4⟩, ⟨-, -, -, -, sb, -⟩,
     ⟨-, -, -, k, l, -, -, mu⟩, -⟩ := C
   have h2 : c.real.h = 1 / 2 := by change (c.h : ℝ) = _; rw [hh]; norm_num
-  have E2 : c.real.E = 1 / 2 := by change (c.E : ℝ) = _; rw [hE]; norm_num
+  have E2 : 1 / 2 ≤ c.real.E := by
+    have : ((1 / 2 : ℚ) : ℝ) ≤ c.E := by exact_mod_cast hE
+    change _ ≤ (c.E : ℝ); norm_num at this ⊢; exact this
   have e1 : (springsS.a₁ : ℝ) = 1 / 2 := by norm_num [springsS]
   have e2 : (springsS.a₂ : ℝ) = 1 / 4 := by norm_num [springsS]
   have e3 : (springsS.a₃ : ℝ) = 1 / 8 := by norm_num [springsS]
   rw [e1, e2, e3] at w2 k
   rw [h2] at sb l
-  rw [E2] at w1
   have m0 := (mul_nonneg N0 (add_nonneg r0 (mul_nonneg r1 N0))).trans mu
   have m1 := mul_nonneg (add_nonneg P0 m0) m0
   exact absurd (half_window Q0 P0 (add_nonneg s0 (mul_nonneg s1 N0)) (by linarith) w2 w3 w4 sb k l) (not_le.2 L1)
-
-end PhysVerify.LagrangianToCode.StepBound
 """
+END = "end PhysVerify.LagrangianToCode.StepBound\n"
 
 
-def lean_file() -> str:
-    text = TOP
-    for n, name in INSTANCES.items():
-        cert = propose(SEXTIC, F(1, 2), F(1, 8), n)
-        fields = ",\n    ".join(", ".join(f"{k} := {cert[k] if k == 'N' else rat(cert[k])}" for k in row) for row in ROWS)
+def lean_file(module: str) -> str:
+    energy, instances = INSTANCES[module]
+    cap, start, slack, value = WORDS[energy]
+    half = module == "ChainBoundS"
+    text = TOP if half else TOP1
+    for n, name in instances.items():
+        cert = propose(SEXTIC, energy, F(1, 8), n)
+        fields = ",\n    ".join(", ".join(f"{k} := {cert[k] if k in ('N', 'cells') else rat(cert[k])}" for k in row)
+                                for row in ROWS)
         a, b, c = (rat(cert[k] * cert["E"]) for k in "ABC")
-        text += CASE.format(name=name, n=n, j=cert["J"], fields=fields, a=a, b=b, c=c)
+        text += CASE.format(name=name, n=n, j=cert["J"], fields=fields, a=a, b=b, c=c, cap=cap, start=start, slack=slack,
+                            energy=value, ring="" if energy == 1 else "; ring")
         if n == 32:
-            last = LAST.format(third=cert["J"] // 3, j=cert["J"])
-    return text + last
+            last = LAST.format(name=name, third=cert["J"] // 3, j=cert["J"])
+    return text + last + (GENERAL + "\n" if half else "") + END
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--write", action="store_true", help="write ChainBoundS.lean")
+    ap.add_argument("--write", action="store_true", help="write ChainBoundS.lean and ChainBoundS1.lean")
     if ap.parse_args().write:
-        (HERE / "ChainBoundS.lean").write_text(lean_file())
+        for module in INSTANCES:
+            (HERE / f"{module}.lean").write_text(lean_file(module))
     for energy in (F(1), F(3, 4), F(1, 2)):
         for n in (1, 32, 1024):
             try:
