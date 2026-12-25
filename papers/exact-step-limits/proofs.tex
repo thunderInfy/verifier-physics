@@ -2,7 +2,7 @@
 \label{sec:proofs}
 
 The proofs, programs and records are in the public repository \url{https://github.com/thunderInfy/verifier-physics}. The paths
-in Table~\ref{tab:proofs} are those of commit \texttt{ee11a44d}. The Lean version is 4.30.0-rc1.
+in Table~\ref{tab:proofs} are those of commit \texttt{b5fa56c7}. The Lean version is 4.30.0-rc1.
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -17,6 +17,8 @@ The program's answer is right (Section~\ref{sec:sharp}) & \path{next-paper/spec-
 Godunov, Lean rows of Table~\ref{tab:links} & \path{milestone-burgers/Godunov.lean} & \path{godunov_H2_to_H6}\\
 Error for one jump, variable steps & \path{milestone-burgers/ShockRate.lean} & \path{jump_rate}\\
 \addlinespace
+Any limiter of the class, $1-P/8$ & \path{milestone-order2/exact-limit-lean/ClassLimit.lean} & \path{class_range_iff},
+\path{class_tv_iff}\\
 PyClaw step, $1-P/8$ & \path{milestone-order2/exact-limit-lean/NotAbove.lean} & \path{pyclaw_range_iff},
 \path{pyclaw_tv_iff}\\
 Superbee formula, $3/4$ & same file & \path{superbee_range_iff}, \path{superbee_tv_iff}; with the fix
