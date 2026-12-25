@@ -53,6 +53,13 @@ def unsupported(result, premise):
     assert "argued_in" not in h6
 
 
+def without_route(scheme):
+    """The run's report without our bound for one jump, and that bound's record."""
+    run = dict(scheme["run"])
+    route = run.pop("route")
+    return dict(scheme, run=run), route
+
+
 @pytest.mark.parametrize("slug,premise", [("broken-roe-no-entropy-fix", "H5"), ("broken-nonconservative", "H2")])
 def test_borrowed_citation_and_positive_premise(scratch, slug, premise):
     cache, _, run = scratch
@@ -65,7 +72,10 @@ def test_borrowed_citation_and_positive_premise(scratch, slug, premise):
     forged = run(slug)
     unsupported(forged, premise)
     assert "REFUTED" in row(forged, "H6")["reason"]
-    assert forged["run"] == honest["run"]
+    (forged_rest, route), (honest_rest, honest_route) = without_route(forged), without_route(honest)
+    assert forged_rest["run"] == honest_rest["run"]
+    assert route["verdict"] == honest_route["verdict"] == "REFUSED"
+    assert any(f"reported {premise} status disagrees" in w for w in route["reasons"])
     if premise == "H2":
         assert row(forged, "H7v") == row(honest, "H7v")
     else:
@@ -174,7 +184,13 @@ def test_honest_runs_match_report_and_link_for_all_schemes(scratch):
         res = K.link(setup, V.required_for(spec, slug, S.numerics_config(spec)))
         direct = V.run_rows(scheme, res, K.HYPOTHESIS, theorem=theorem)
         expected = V.with_per_step(direct, res["config"], spec["system"]["pde"]["flux"])
-        assert actual == expected, slug
+        rest, route = without_route(actual)
+        assert rest == expected, slug
+        # Our bound for one jump is about Godunov's flux for Burgers. The link finds that flux only for the godunov row;
+        # for the other nine, godunov-max-form included, it does not show that the run's flux is the row's.
+        holds = slug == "godunov"
+        assert route["verdict"] == ("HOLDS" if holds else "REFUSED") and bool(route["reasons"]) != holds, slug
+        assert ("the flux is not shown to be Godunov's for Burgers" in route["reasons"]) != holds, slug
         h6 = row(actual, "H6")
         if slug == "godunov":
             assert h6["status"] == V.CERTIFIED and "argued_in" not in h6
