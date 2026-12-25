@@ -4,7 +4,7 @@ Note, 2026-12-22, corrected 2026-12-23; on 2026-12-25 the last argued steps went
 
 **Answer.** Yes, for all three data (2, 1), (1, 2), (−1, 2), with the entropy fix. On every grid the L1 window error is at most
 |a − b|·(√(M·T·Δx) + (3/2)Δx), up to the time the run reaches. The proof is direct. In real arithmetic it is
-one Lean theorem about PyClaw's step and Courant test as we transcribed them: `pyclaw_jump_bound` in `JumpRun.lean`. It asks for
+one Lean theorem about PyClaw's step and Courant number as we transcribed them: `pyclaw_jump_bound` in `JumpRun.lean`. It asks for
 steps with Δt ≥ 0 and a Courant number of at most 1, and nothing else of the step control. Every step with Δt ≥ 0 that PyClaw accepts with
 `cfl_max` ≤ 1 is one, so it covers accepted fixed steps too. This is what the code checks. A second, older proof goes through [OS] Theorem 3. It asks for more and gives no
 rate, and the code does not use it. The one case left out is a > 0 > b.
