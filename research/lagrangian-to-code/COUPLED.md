@@ -6,9 +6,9 @@ q' = q + h m, p' = 2m - p. Chain with fixed ends: n+1 bonds, r_b = q_b - q_(b-1)
 **Proved**, exact arithmetic, any finite n, any real B (`lean/CoupledExact.lean`): the change of H is sum_i 2 m_i (m_i - G_i(m)); it
 is 0 for a solved step; G contracts in the maximum norm with factor 2 h^2 K for a chain. **Proved**, binary64 rounding, every n up to
 the N of a certificate: the energy bound of one step and of k steps (`lean/ChainBound.lean`, section "What is proved" below).
-**Proved**, links 1 to 6 from the Lagrangian to `chainProg n D J`, for the sextic at h = 1/8, with J = 20 for H <= 1 and
-J = 35 for H <= 2. Links 4 to 6 are proved for every n <= 1024. Lean checks links 1 to 3 for one n at a time, and the command
-accepts n <= 32 ([CHAIN_LINKS.md](CHAIN_LINKS.md)). It also writes the C, with loops, and Lean reads it back as `chainProg n D J` (7a, given the reader in [C_LOOP_READER.md](C_LOOP_READER.md)).
+**Proved**, links 1 to 6 from the Lagrangian to `chainProg n D J`, for the n <= 32, the potential, h and H_max of an input file, if our
+search finds a certificate that Lean accepts ([CHAIN_LINKS.md](CHAIN_LINKS.md)). For the sextic at h = 1/8, with J = 20 for H <= 1
+and J = 35 for H <= 2, links 4 to 6 are proved for every n <= 1024. The command also writes the C, with loops, and Lean reads it back as `chainProg n D J` (7a, given the reader in [C_LOOP_READER.md](C_LOOP_READER.md)).
 **Tested**: that C, compiled, bit for bit (7b).
 **Tested**: `coupled_chain.py`. **Estimated**: the columns "lined up" and "paper" of the next table.
 
@@ -105,12 +105,12 @@ bound is that of a slightly different system, and positions need separate variab
 
 Status: links 1 to 7 are done, 7b as a test ([CHAIN_LINKS.md](CHAIN_LINKS.md) has the statements and the limits).
 
-- **1, 2**: done, `physverify/pipeline_chain.py`. The input is n and the potential of one spring; a list of springs may be given and
+- **1, 2**: done, `physverify/pipeline_chain.py`. The input is n, the potential of one spring with its numbers, h and H_max; a list of springs may be given and
   must be the chain. `pipeline.py` and `pipeline_family.py` still demand one coordinate.
 - **3 to 6**: done, `lean/LinksChain.lean` (statements) and `LinksChainExec.lean`, `LinksChainStep.lean`, `LinksChainS.lean` (proofs). `Link4`
   has partial derivatives, and a defect and a residual per particle. `Link5` and `Link6` keep the form of `LinksFamily.lean`.
 - **Rounding**: done for the chain, in `lean/ChainBound*.lean` and `lean/ChainBoundGen.py`. `StepBoundEval.lean` is used unchanged. Joined
-  to the Lagrangian by `links_of_check`.
+  to the Lagrangian by `links_of_check`. The command makes one certificate for the numbers of the file.
 - **7**: done, `physverify/pipeline_chain.py`, with the printer `physverify/chain_c.py` and the reader of
   [C_LOOP_READER.md](C_LOOP_READER.md). For one particle: C printer `physverify/kernel_c.py`; C reader `lean/CReader.lean`, `CReaderProof.lean`. `readStep` takes any number of variables but no
   loops. Unrolled, n = 3 is about 4 times today's text, near the 20,586 characters that took 24 s and 1.5 GB. n = 32 is about 35
