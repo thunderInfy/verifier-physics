@@ -1,0 +1,857 @@
+{
+ "sources": {
+  "lean/PhysVerify/Deriv.lean": "d29c54b5229bb10a0178152ff2532635ae129de0e222fe198c0db4e0fe472642",
+  "lean/PhysVerify/Expr.lean": "314070a64bff84ad36ea93955221121b42d8b55128f690beace3a5f28ee21614",
+  "lean/PhysVerify/Kernel.lean": "364ba379141fec8abb585a2a4d6aa691f91e6209ac0e218606fd83a49aef4f93",
+  "lean/PhysVerify/MidpointProgram.lean": "d9ab0fd250ae8b16339eed39c6594257a27a316dca197acc1ddce1cb389cb845",
+  "lean/PhysVerify/MidpointRounding.lean": "913d78aee29d540de249cc117a9637c615376cba580b3a0f704d985c50a5ba75",
+  "lean/PhysVerify/Rounded.lean": "a1c68fd2c80af87f51b4c07465745a76d88ef9837b24c8fc3ec82fd52617af3d",
+  "lean/PhysVerify/Update.lean": "d51eadf2367bec251308e93c5d4b1e85095d359e343e555c079acff4c15bcdf4",
+  "research/lagrangian-to-code/lean/CReader.lean": "1fb7b39d84f28cd18edb8f8d398fa8913a7037ba44918a4cc5e468191fea8203",
+  "research/lagrangian-to-code/lean/CReaderProof.lean": "9bf3ba08a67440105879173a9fe32708704d0133c185774f56760052033786bd",
+  "research/lagrangian-to-code/lean/StepBoundEval.lean": "358b0921794dbdeab11d418de32439f6d50580e681c5663f235d0dd95b7ca00d",
+  "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8",
+  "research/lagrangian-to-code/lean/ChainProgram.lean": "1fa16ca7494c0c6c0f95a2a5528e8c986d60c30fa048497363cb70985fb2af9a",
+  "research/lagrangian-to-code/lean/CLoopReader.lean": "348ce404670dfdb5769cf420a2cd483b6c8776e87aa0a8de44233bd4a74a3258",
+  "research/lagrangian-to-code/lean/CLoopReaderProof.lean": "7da7bc0314604ed9ae5803d8a0045bedacbdde056b12b85d0176ceb38207cdb4",
+  "physverify/chain_c.py": "aef06cbf5d2c2019df4569b8311b36b2464d306c38f2451583305b9a5a2c5b17",
+  "research/lagrangian-to-code/coupled_chain.py": "741eb16d20a38fd1b12a2593f6794ed8e5bb42b38b86071d96a2ed4a32557b9e"
+ },
+ "check_py_sha256": "988d7b93e16fd9374e80c0d2f9cfe690955fe3ce9e147428c35439049229535e",
+ "headers": {
+  "CReader": "import PhysVerify.MidpointRounding\n",
+  "CReaderProof": "import CReader\n",
+  "StepBoundEval": "import PhysVerify.MidpointRounding\n",
+  "StepBoundIterate": "import StepBoundEval\n",
+  "ChainProgram": "import StepBoundIterate\n",
+  "CLoopReader": "import CReader\n",
+  "CLoopReaderProof": "import CReaderProof\nimport CLoopReader\nimport ChainProgram\n"
+ },
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "runs": {
+  "CReader": {
+   "exit": 0,
+   "wall_s": 3.94,
+   "peak_kb": 2936020
+  },
+  "CReaderProof": {
+   "exit": 0,
+   "wall_s": 4.16,
+   "peak_kb": 2947624
+  },
+  "StepBoundEval": {
+   "exit": 0,
+   "wall_s": 9.94,
+   "peak_kb": 3021988
+  },
+  "StepBoundIterate": {
+   "exit": 0,
+   "wall_s": 9.6,
+   "peak_kb": 2992992
+  },
+  "ChainProgram": {
+   "exit": 0,
+   "wall_s": 7.74,
+   "peak_kb": 3033124
+  },
+  "CLoopReader": {
+   "exit": 0,
+   "wall_s": 4.94,
+   "peak_kb": 2952204
+  },
+  "CLoopReaderProof": {
+   "exit": 0,
+   "wall_s": 5.93,
+   "peak_kb": 2974644
+  },
+  "Chain1x20sextic": {
+   "exit": 0,
+   "wall_s": 4.66,
+   "peak_kb": 3020560
+  },
+  "Chain2x20sextic": {
+   "exit": 0,
+   "wall_s": 4.7,
+   "peak_kb": 3036740
+  },
+  "Chain32x20sextic": {
+   "exit": 0,
+   "wall_s": 4.69,
+   "peak_kb": 3035528
+  },
+  "Chain1024x20sextic": {
+   "exit": 0,
+   "wall_s": 4.81,
+   "peak_kb": 3037652
+  },
+  "Chain32x35sextic": {
+   "exit": 0,
+   "wall_s": 4.72,
+   "peak_kb": 3037960
+  },
+  "Chain32x20quartic": {
+   "exit": 0,
+   "wall_s": 4.49,
+   "peak_kb": 3008580
+  },
+  "Changed0": {
+   "exit": 0,
+   "wall_s": 41.9,
+   "peak_kb": 3572152
+  },
+  "Changed1": {
+   "exit": 0,
+   "wall_s": 18.53,
+   "peak_kb": 3220404
+  },
+  "Changed2": {
+   "exit": 0,
+   "wall_s": 20.35,
+   "peak_kb": 3121460
+  },
+  "Changed3": {
+   "exit": 0,
+   "wall_s": 34.12,
+   "peak_kb": 3442000
+  }
+ },
+ "unroll_chainTree": "@unroll_chainTree : ∀ {n : ℕ}, 1 ≤ n → ∀ (D : Expr) (J : ℕ), unroll (chainTree n D J) = chainProg n D J",
+ "texts": {
+  "Chain1x20sextic": {
+   "characters": 1360,
+   "sha256": "e1b0bfab82b7c0ad0213cdd7ae5a9184c7c1c2d55f50f2f15275d47a3a39bd5b"
+  },
+  "Chain2x20sextic": {
+   "characters": 1360,
+   "sha256": "5f4d1bf5d0ec62a7a92b8c687ae1db2521bf6adb149c09b1eda6a6bc28ad15a8"
+  },
+  "Chain32x20sextic": {
+   "characters": 1384,
+   "sha256": "ddfb083af44b780900782a05ff130edc22a59bc4e382109b7ae8accafbe48c5a"
+  },
+  "Chain1024x20sextic": {
+   "characters": 1432,
+   "sha256": "723b0a97eb555b23ba67fd04d155a39232891abede6f5db4ffb9ec4e5342fe47"
+  },
+  "Chain32x35sextic": {
+   "characters": 1384,
+   "sha256": "31b5b2d4bee3df0d8d6e5fc5a748be52880711964ffbf4183132f0f7c1035c06"
+  },
+  "Chain32x20quartic": {
+   "characters": 1237,
+   "sha256": "d4f1e9502e2fbe56435eab9e0b4f57d3ec9e51e5b061e5c661d03a0b90e85193"
+  }
+ },
+ "modules": {
+  "Chain1x20sextic": {
+   "characters": 1678,
+   "sha256": "c8c520472f99b7767ebf7198113dd02f946671fb7f7da4749550ca2efe92de65"
+  },
+  "Chain2x20sextic": {
+   "characters": 1678,
+   "sha256": "444ed1b32487f784a6002c0256c514e2ac674d8b240264b6f0fec27ae5f623a6"
+  },
+  "Chain32x20sextic": {
+   "characters": 1706,
+   "sha256": "7842c2dac3d5a122487d2057a7e0eec057a124441ecb3db8cd170448ae25a231"
+  },
+  "Chain1024x20sextic": {
+   "characters": 1762,
+   "sha256": "1b5c199effbc7d8c8acb6d7e27612d9ab89cb7d42c6835eb230cb99b74deda48"
+  },
+  "Chain32x35sextic": {
+   "characters": 1706,
+   "sha256": "0fc5395b1f56b5ab081d3dffeb951254f947c41cc0ac4a2f2fb01f923b980e92"
+  },
+  "Chain32x20quartic": {
+   "characters": 1562,
+   "sha256": "0299f7d1b493102664a69daa82dc8b22a0a12e5395f02d0873b8985b8c71033d"
+  },
+  "Changed0": {
+   "characters": 37427,
+   "sha256": "ed04c6ccc2a998f8a9930d0aee82a980290387414c82f3c63b63c9c2cde2d13d"
+  },
+  "Changed1": {
+   "characters": 37013,
+   "sha256": "55bedc5420489c584c55349e4adb7b790961bb6353cb9464e1407f7b87c7f98f"
+  },
+  "Changed2": {
+   "characters": 37426,
+   "sha256": "9a329e36476ce9783824a6fbec4530f3c01398a6183080bbfb048dc756b7b204"
+  },
+  "Changed3": {
+   "characters": 32929,
+   "sha256": "4de1ca8bf05ecdc8c2c8893f356c3a385ca51a9096d3084cbeba03aae1cb2282"
+  }
+ },
+ "axioms": {
+  "PhysVerify.LagrangianToCode.CLoopReader.unroll_chainTree": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Chain1x20sextic.reads_back": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Chain2x20sextic.reads_back": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Chain32x20sextic.reads_back": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Chain1024x20sextic.reads_back": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Chain32x35sextic.reads_back": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Chain32x20quartic.reads_back": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed0": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed1": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed2": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed3": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed4": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed5": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed6": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed7": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed8": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed9": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed10": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed11": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed12": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed13": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed14": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed15": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed16": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed17": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed18": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed19": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed20": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed21": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed22": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed23": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed24": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed25": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed26": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed27": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed28": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed29": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed30": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed31": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed32": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed33": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed34": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed35": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed36": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed37": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed38": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed39": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed40": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed41": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed42": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed43": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed44": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed45": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed46": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed47": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed48": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed49": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed50": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed51": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed52": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed53": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed54": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed55": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed56": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed57": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed58": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed59": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed60": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed61": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed62": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed63": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed64": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed65": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed66": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed67": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed68": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed69": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed70": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed71": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed72": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed73": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed74": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed75": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed76": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed77": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed78": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed79": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed80": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed81": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed82": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed83": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed84": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed85": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed86": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed87": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed88": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed89": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed90": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed91": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed92": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "changed": {
+  "t_r: bound 33 for 32": "read as another program",
+  "the start of t_m: bound 33 for 32": "refused by the reader",
+  "t_y: bound 33 for 32": "refused by the reader",
+  "t_s: bound 33 for 32": "refused by the reader",
+  "t_d: bound 34 for 33": "refused by the reader",
+  "t_m in a round: bound 33 for 32": "refused by the reader",
+  "the final z[i]: bound 33 for 32": "refused by the reader",
+  "the final z[i + 32]: bound 33 for 32": "refused by the reader",
+  "t_r: bound 31 for 32": "refused by the reader",
+  "the start of t_m: bound 31 for 32": "refused by the reader",
+  "t_y: bound 31 for 32": "refused by the reader",
+  "t_s: bound 31 for 32": "refused by the reader",
+  "t_d: bound 32 for 33": "refused by the reader",
+  "t_m in a round: bound 31 for 32": "read as another program",
+  "the final z[i]: bound 31 for 32": "read as another program",
+  "the final z[i + 32]: bound 31 for 32": "read as another program",
+  "t_r: started at 0": "refused by the reader",
+  "t_s: started at 0": "refused by the reader",
+  "t_s: started at 2": "refused by the reader",
+  "t_y: started at 1": "refused by the reader",
+  "the final z[i]: started at 1": "read as another program",
+  "the rounds: started at 1": "refused by the reader",
+  "one round more": "read as another program",
+  "one round fewer": "read as another program",
+  "J = 0": "refused by the reader",
+  "J = 2^31": "refused by the reader",
+  "<= in a loop over i": "refused by the reader",
+  "<= 31 in a loop over i, the same cells": "refused by the reader",
+  "<= in the rounds": "refused by the reader",
+  "i += 1": "refused by the reader",
+  "i += 2": "refused by the reader",
+  "a counter float i": "refused by the reader",
+  "a counter unsigned i": "refused by the reader",
+  "a counter float j": "refused by the reader",
+  "a counter unsigned j": "refused by the reader",
+  "a loop over k": "refused by the reader",
+  "a start above the bound": "refused by the reader",
+  "two statements in one loop body": "refused by the reader",
+  "two statements on the line of a loop": "refused by the reader",
+  "a loop in a loop": "refused by the reader",
+  "rounds in rounds": "refused by the reader",
+  "the rounds without a statement": "refused by the reader",
+  "a loop over i without its header": "refused by the reader",
+  "a break": "refused by the reader",
+  "a #pragma before a loop": "refused by the reader",
+  "t_d[i + 1] to t_d[i]": "read as another program",
+  "t_d[i + 1] to t_d[i + 2]": "refused by the reader",
+  "t_d[i + 1] to t_d[i+1]": "refused by the reader",
+  "t_d[i] to t_d[i + 0]": "refused by the reader",
+  "t_d[i] to t_d[i - 1]": "refused by the reader",
+  "j in an index": "refused by the reader",
+  "j in an index of a loop over i": "refused by the reader",
+  "i in an index outside a loop": "refused by the reader",
+  "i as a value": "refused by the reader",
+  "2 * i in an index": "refused by the reader",
+  "a loop that writes one cell 32 times": "refused by the reader",
+  "z[64] with 64 state variables": "refused by the reader",
+  "par[1] with one parameter": "refused by the reader",
+  "a write to par[0]": "refused by the reader",
+  "t_m declared with 31 cells for 32": "refused by the reader",
+  "t_y declared with 31 cells for 32": "refused by the reader",
+  "t_r declared with 32 cells for 33": "refused by the reader",
+  "t_s declared with 32 cells for 33": "refused by the reader",
+  "t_d declared with 32 cells for 33": "refused by the reader",
+  "t_m declared with 33 cells for 32": "refused by the reader",
+  "t_y declared with 33 cells for 32": "refused by the reader",
+  "t_r declared with 34 cells for 33": "refused by the reader",
+  "t_s declared with 34 cells for 33": "refused by the reader",
+  "t_d declared with 34 cells for 33": "refused by the reader",
+  "t_m and t_y exchanged in the declaration": "read as another program",
+  "t_r and t_s exchanged in the declaration": "read as another program",
+  "t_y declared twice": "refused by the reader",
+  "t_y not declared": "refused by the reader",
+  "an array that is not used": "refused by the reader",
+  "float arrays": "refused by the reader",
+  "static arrays": "refused by the reader",
+  "the loops of t_d and t_s exchanged": "refused by the reader",
+  "the loops of t_y and t_m in a round exchanged": "refused by the reader",
+  "the start of t_m missing": "refused by the reader",
+  "t_s[32] missing": "refused by the reader",
+  "t_s[0] missing": "refused by the reader",
+  "t_s[32] without its minus": "read as another program",
+  "t_r[32] without its minus": "read as another program",
+  "the final loops of z[i] and z[i + 32] exchanged": "read as another program",
+  "the final loop of z[i] missing": "read as another program",
+  "the final loop of z[i] twice": "read as another program",
+  "the final loop of z[i] inside the rounds": "read as another program",
+  "+ to - in t_y": "read as another program",
+  "a constant of the slope": "read as another program",
+  "1/2 in the slope as a quotient of 1 and 2": "read as another program",
+  "t_r and t_s exchanged in the slope": "read as another program",
+  "a statement after the last brace": "refused by the reader",
+  "the last brace missing": "refused by the reader"
+ },
+ "test": {
+  "what": "a TEST in doubles, not a proof",
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 -O2 -std=c99 -ffp-contract=off",
+  "sanitizers": "-g -O1 -std=c99 -ffp-contract=off -fsanitize=address,undefined -fno-sanitize-recover=all",
+  "same_bits": [
+   {
+    "case": "chainProg 1 sexticD 20",
+    "starts": 4,
+    "steps": 1000,
+    "doubles": 8000
+   },
+   {
+    "case": "chainProg 2 sexticD 20",
+    "starts": 4,
+    "steps": 1000,
+    "doubles": 16000
+   },
+   {
+    "case": "chainProg 3 sexticD 20",
+    "starts": 4,
+    "steps": 1000,
+    "doubles": 24000
+   },
+   {
+    "case": "chainProg 3 quarticD 20",
+    "starts": 4,
+    "steps": 1000,
+    "doubles": 24000
+   },
+   {
+    "case": "chainProg 32 sexticD 20",
+    "starts": 2,
+    "steps": 1000,
+    "doubles": 128000
+   },
+   {
+    "case": "chainProg 1024 sexticD 20",
+    "starts": 1,
+    "steps": 10,
+    "doubles": 20480
+   }
+  ],
+  "same_bits_sanitized": [
+   {
+    "case": "chainProg 1 sexticD 20",
+    "starts": 1,
+    "steps": 50,
+    "doubles": 100
+   },
+   {
+    "case": "chainProg 32 sexticD 20",
+    "starts": 1,
+    "steps": 50,
+    "doubles": 3200
+   },
+   {
+    "case": "chainProg 1024 sexticD 20",
+    "starts": 1,
+    "steps": 5,
+    "doubles": 10240
+   }
+  ],
+  "lean_prints_the_same_list": [
+   "chainProg 1 sexticD 2",
+   "chainProg 1 quarticD 2",
+   "chainProg 2 sexticD 2",
+   "chainProg 2 quarticD 2",
+   "chainProg 3 sexticD 2",
+   "chainProg 3 quarticD 2",
+   "chainProg 32 sexticD 20"
+  ]
+ }
+}
