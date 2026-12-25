@@ -8,7 +8,8 @@ writes them as claim files, and writes one Lean file with a statement per link. 
 or REFUTED only when Lean accepted the theorem for it; a missing Lean gives UNKNOWN.
 
 Scope: L = q_dot^2/2 - w^2*q^2/2, one coordinate and one parameter (either sign of the potential is derived, only
-this one is stable for every step). Everything else is refused.
+this one is stable for every step). The rule name `energy-keeping` hands over to `pipeline_quartic.py`, which takes the
+quartic oscillator. Everything else is refused.
 
 Link 6 (rounding) holds on a stated range of h, w, energy and N, and only for the program that
 `lean/PhysVerify/MidpointRounding.lean` is about; for any other program no proof is attempted and it is UNKNOWN.
@@ -32,7 +33,7 @@ from math import lcm
 from pathlib import Path
 
 from . import conserved, derivation, kernel_c, lean_backend, variational
-from .expr import diff, lit, parse, substitute, to_lean, to_str, var
+from .expr import E, diff, parse, substitute, to_lean, to_str, var
 from .kernel import Junk, Kernel, load_kernel, qvalue, run, run_float
 from .variational import NotPolynomial, Poly, p_add, p_const, p_mul, p_var, to_poly
 
@@ -54,12 +55,17 @@ class Refused(ValueError):
 
 # ---------------------------------------------------------------- input
 
-def load(spec: dict | str | Path) -> dict:
+def read(spec: dict | str | Path) -> dict:
     if not isinstance(spec, dict):
         spec = json.loads(Path(spec).read_text())
     if not isinstance(spec, dict) or set(spec) != KEYS:
         got = sorted(spec) if isinstance(spec, dict) else type(spec).__name__
         raise Refused(f"the input must have exactly the keys {sorted(KEYS)}, got {got}")
+    return spec
+
+
+def load(spec: dict | str | Path) -> dict:
+    spec = read(spec)
     if spec["integrator"] != "midpoint":
         raise Refused(f"integrator {spec['integrator']!r}: only 'midpoint' is handled")
     if len(spec["coordinates"]) != 1:
@@ -160,6 +166,10 @@ class Derived:
     def w(self) -> str:
         return next(s for s in self.spec["symbols"] if s != self.q)
 
+    @property
+    def program_text(self) -> str:
+        return "; ".join(f"{x} := {e}" for x, e in self.program)
+
     def claims(self) -> dict[str, dict]:
         """The derived claim files, in the formats the other commands read."""
         s, q = _base(self.spec), self.q
@@ -189,17 +199,27 @@ def _dim_text(d) -> str:
     return text
 
 
+def _motion(L: Poly, q: str) -> tuple[Poly, Poly]:
+    """(a, H) with q_ddot = a and H = v dL/dv - L. The mass is 1, so p = dL/dv = v."""
+    v = f"{q}_dot"
+    Lv = _pdiff(L, v)
+    return p_add(_pdiff(L, q), p_mul(_pdiff(Lv, q), p_var(v)), -1), p_add(p_mul(p_var(v), Lv), L, -1)
+
+
+def _midpoint(Le: E, q: str) -> str:
+    """The midpoint rule's discrete Lagrangian h L((q0+q1)/2, (q1-q0)/h)."""
+    q0, q1 = f"{q}_0", f"{q}_1"
+    return f"h*({to_str(substitute(Le, {q: parse(f'({q0} + {q1})/2'), f'{q}_dot': parse(f'({q1} - {q0})/h')}))})"
+
+
 def derive(spec: dict) -> Derived:
     q, = spec["coordinates"]
     w = next(s for s in spec["symbols"] if s != q)
     v, q0, q1 = f"{q}_dot", f"{q}_0", f"{q}_1"
     order = ["h", w, q, v, "p", q0, q1]
     Le = parse(spec["lagrangian"])
-    L = to_poly(Le, {})
-    Lv = _pdiff(L, v)                                                   # = v: the mass is 1, so p = v
-    eom = p_add(_pdiff(L, q), p_mul(_pdiff(Lv, q), p_var(v)), -1)
-    H = p_add(p_mul(p_var(v), Lv), L, -1)
-    Ld = f"h*({to_str(substitute(Le, {q: parse(f'({q0} + {q1})/2'), v: parse(f'({q1} - {q0})/h')}))})"
+    eom, H = _motion(to_poly(Le, {}), q)
+    Ld = _midpoint(Le, q)
     # p = -D1 Ld(q, q') is linear in q'; p' = D2 Ld(q, q')
     ends = to_poly(parse(Ld), {q0: p_var(q)})
     clear = p_mul(p_const(4), p_var("h"))
@@ -341,12 +361,11 @@ def is_pinned(K: Kernel) -> bool:
     return K.lean_prog() == load_kernel(PINNED).lean_prog()
 
 
-def lean_items(d: Derived) -> list[Item]:
+def motion_items(files: dict[str, dict], energy_proof: str) -> tuple[list[Item], str]:
+    """Links 1 and 2, and L as a Lean term."""
     from .tools import conserved as TC
     from .tools import eulerlagrange as TE
-    from .tools import kernel as TK
-    files, items = d.claims(), []
-
+    items = []
     c1 = derivation.load_claim(files["1-equation-of-motion"])
     for i, (kind, proof) in enumerate(TE.propose(c1)):
         if kind == "verified":
@@ -358,7 +377,14 @@ def lean_items(d: Derived) -> list[Item]:
     for i, (kind, proof) in enumerate(TC.propose(c2)):
         proof = conserved.PREFIX + proof if kind == "verified" else proof
         items.append(Item(2, f"link2_{kind}_{i}", kind.upper(), conserved.statement(kind, c2), proof))
-    items.append(Item(2, "link2_energy", VERIFIED, f"IsEnergy {L} {to_lean(c2.quantity, idx)}", ENERGY_PROOF))
+    items.append(Item(2, "link2_energy", VERIFIED, f"IsEnergy {L} {to_lean(c2.quantity, idx)}", energy_proof))
+    return items, L
+
+
+def lean_items(d: Derived) -> list[Item]:
+    from .tools import kernel as TK
+    files = d.claims()
+    items, L = motion_items(files, ENERGY_PROOF)
 
     I = variational.load_variational(files["3-discrete-lagrangian"])
     t = variational.lean_terms(I)
@@ -405,9 +431,9 @@ def preamble() -> str:
     return LINKS_LEAN.read_text()
 
 
-def lean_source(items: list[Item]) -> str:
+def lean_source(items: list[Item], definitions: str | None = None) -> str:
     """The Lean file, character for character what `lean_backend.check_batch` runs."""
-    return (f"import {MODULES}\nopen {OPENS}\n\n{preamble()}\n"
+    return (f"import {MODULES}\nopen {OPENS}\n\n{definitions or preamble()}\n"
             + "".join(lean_backend._theorem(i.name, i.statement, i.proof) + "\n" for i in items))
 
 
@@ -464,7 +490,7 @@ C_STARTS = [("1", "0", "1/10", "1"), ("1/2", "-3/4", "1/16", "3/2"), ("-7/3", "1
 C_STEPS = 1000
 
 
-def c_test(K: Kernel, source: str, workdir: Path) -> tuple[str, str]:
+def c_test(K: Kernel, source: str, workdir: Path, starts: list = C_STARTS) -> tuple[str, str]:
     """Compile the C file and compare every step, bit for bit, with the same double operations in Python."""
     if shutil.which("cc") is None:
         return NOT_TESTED, "no C compiler here"
@@ -472,14 +498,14 @@ def c_test(K: Kernel, source: str, workdir: Path) -> tuple[str, str]:
         exe = c_compile(K, source, workdir)
     except subprocess.CalledProcessError as ex:
         return TEST_FAILED, "the C file does not compile: " + " ".join(ex.stderr.split())[:200]
-    for start in C_STARTS:
+    for start in starts:
         env = doubles(K, start)
         for k, state in enumerate(c_states(K, exe, env, C_STEPS), 1):
             env = run_float(K.program, env)
             c, py = ([e[s].hex() for s in K.state] for e in (state, env))
             if c != py:
                 return TEST_FAILED, f"start {start}, step {k}: C {c}, Python {py}"
-    return TESTED, f"{len(C_STARTS)} starts x {C_STEPS} steps, every bit equal to the Python doubles"
+    return TESTED, f"{len(starts)} starts x {C_STEPS} steps, every bit equal to the Python doubles"
 
 
 # ---------------------------------------------------------------- link 6 beside one run
@@ -501,7 +527,8 @@ def in_range(K: Kernel, env: dict[str, float]) -> bool:
             and Fraction(1, 2 ** 20) <= energy(K, env) <= 2 ** 20)
 
 
-def drifts(K: Kernel, exe: Path, env: dict[str, float], steps: int, every: int) -> list[tuple[int, Fraction | float]]:
+def drifts(K: Kernel, exe: Path, env: dict[str, float], steps: int, every: int,
+           energy: Callable = energy) -> list[tuple[int, Fraction | float]]:
     """(k, |H - H0| / H0 after k steps of the C program) for every `every`-th k; infinite if a state is not finite."""
     h0, out = energy(K, env), []
     for i, state in enumerate(c_states(K, exe, env, steps, every), 1):
@@ -571,35 +598,43 @@ TRUST = {
 }
 
 
+NEED = {1: ["link1_verified"], 2: ["link2_verified"], 3: ["link3"], 4: ["link4"], 5: ["link5"],
+        6: [PIN, "link6_energy", "link6"]}
+
+
+def judge(items: list[Item], mine: list[Item], need: list[str], results: dict,
+          definitions: str | None = None) -> tuple[str, str, str]:
+    """(verdict, what backs it, note) of the row that rests on the items `mine`, from Lean's answers."""
+    no = [i for i in mine if i.verdict == REFUTED and results[i.name].ok]
+    yes = [i for i in mine if i.verdict == VERIFIED]
+    if no:
+        return REFUTED, f"Lean theorem {no[0].name}", ""
+    if yes and len(yes) == len(mine) and _complete(need, yes) and all(results[i.name].ok for i in yes):
+        return VERIFIED, "Lean theorem" + ("s " if len(yes) > 1 else " ") + ", ".join(i.name for i in yes), ""
+    failed = [i for i in mine if not results[i.name].ok]
+    note = (f"{failed[0].name}: {_reason(results[failed[0].name].log, _lines(items, failed[0], definitions))}" if failed
+            else "no proof was attempted: the program is not the pinned one")
+    return UNKNOWN, "nothing", note
+
+
 def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str]) -> list[Row]:
     fill = {"q": d.q, "w": d.w, "eom": d.eom, "energy": d.energy, "hamiltonian": d.hamiltonian}
     out = []
     for n in range(1, 7):
         mine = [i for i in items if i.link == n or (n == 6 and i.name == PIN)]
-        no = [i for i in mine if i.verdict == REFUTED and results[i.name].ok]
-        yes = [i for i in mine if i.verdict == VERIFIED]
-        what, note = WHAT[n].format(**fill), ""
-        if no:
-            verdict, backed = REFUTED, f"Lean theorem {no[0].name}"
-        elif yes and len(yes) == len(mine) and _complete(n, yes) and all(results[i.name].ok for i in yes):
-            verdict, backed = VERIFIED, "Lean theorem" + ("s " if len(yes) > 1 else " ") + ", ".join(i.name for i in yes)
-        else:
-            verdict, backed = UNKNOWN, "nothing"
-            failed = [i for i in mine if not results[i.name].ok]
-            note = (f"{failed[0].name}: {_reason(results[failed[0].name].log, _lines(items, failed[0]))}" if failed
-                    else "no proof was attempted: the program is not the pinned one")
-        out.append(Row(n, what, verdict, backed, TRUST[n], note))
+        verdict, backed, note = judge(items, mine, NEED[n], results)
+        out.append(Row(n, WHAT[n].format(**fill), verdict, backed, TRUST[n], note))
     K = d.kernel()
     where = [f"{n} {'inside' if in_range(K, doubles(K, s)) else 'outside'}" for n, s in enumerate(C_STARTS, 1)]
     out.append(Row(7, WHAT[7], *c_result, TRUST[7], "starts and the range of link 6: " + ", ".join(where)))
     return out
 
 
-def _lines(items: list[Item], item: Item) -> range:
+def _lines(items: list[Item], item: Item, definitions: str | None = None) -> range:
     """The lines of the Lean file that hold this item."""
     k = items.index(item)
-    first = lean_source(items[:k]).count("\n") + 1
-    return range(first, lean_source(items[:k + 1]).count("\n") + 1)
+    first = lean_source(items[:k], definitions).count("\n") + 1
+    return range(first, lean_source(items[:k + 1], definitions).count("\n") + 1)
 
 
 def _reason(log: str, lines: range = range(0)) -> str:
@@ -609,10 +644,8 @@ def _reason(log: str, lines: range = range(0)) -> str:
     return text[max(text.find("error"), 0):].replace(str(ROOT) + "/", "")[:160]
 
 
-def _complete(link: int, yes: list[Item]) -> bool:
+def _complete(need: list[str], yes: list[Item]) -> bool:
     """The theorems that carry the row's claim are among the accepted ones, not only its side conditions."""
-    need = {1: ["link1_verified"], 2: ["link2_verified"], 3: ["link3"], 4: ["link4"], 5: ["link5"],
-            6: [PIN, "link6_energy", "link6"]}[link]
     return all(any(re.fullmatch(rf"{n}(_\d+)?", i.name) for i in yes) for n in need)
 
 
@@ -654,14 +687,23 @@ def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | Non
     return rs, worked_number(drift, rs[5].verdict)
 
 
-def write(d: Derived, items: list[Item], out: Path) -> list[Path]:
+def write(d: Derived, items: list[Item], out: Path, definitions: str | None = None) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     files = {f"{k}.json": json.dumps(v, indent=2) + "\n" for k, v in d.claims().items()}
     files["step.c"] = kernel_c.emit(d.kernel())
-    files["Chain.lean"] = lean_source(items)
+    files["Chain.lean"] = lean_source(items, definitions)
     for name, text in files.items():
         (out / name).write_text(text)
     return [out / name for name in files]
+
+
+def system(file: Path):
+    """The module that handles this input: `pipeline_quartic` for the rule `energy-keeping`, else this one."""
+    spec = json.loads(file.read_text())
+    if isinstance(spec, dict) and spec.get("integrator") == "energy-keeping":
+        from . import pipeline_quartic
+        return pipeline_quartic
+    return sys.modules[__name__]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -670,20 +712,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     try:
-        spec = load(a.file)
+        chain = system(a.file)
+        spec = chain.load(a.file)
     except (Refused, ValueError, OSError) as ex:
         print(f"REFUSED: {ex}")
         return 3
-    d = derive(spec)
-    items = lean_items(d)
-    written = write(d, items, a.out)
+    d = chain.derive(spec)
+    items = chain.lean_items(d)
+    written = chain.write(d, items, a.out)
     print(f"{spec['name']}: L = {spec['lagrangian']}")
     print(f'input: the rule "{spec["integrator"]}". It is chosen, not derived from L.')
-    print("derived program: " + "; ".join(f"{x} := {e}" for x, e in d.program))
+    print("derived program: " + d.program_text)
     print(f"wrote {', '.join(p.name for p in written)} in {a.out}\n")
-    rs, worked = run_chain(d, items=items)
+    rs, worked = chain.run_chain(d, items=items)
     print(table(rs) + "\n\n" + worked)
-    print("\n" + summary(rs))
+    print("\n" + chain.summary(rs))
     return exit_code(rs)
 
 
