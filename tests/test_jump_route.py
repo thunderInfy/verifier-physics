@@ -449,6 +449,18 @@ def test_a_damaged_premise_row_refuses_the_route(with_damage, setup, hid, damage
     assert text_code == code and why in text
 
 
+@pytest.mark.parametrize("setup", ["setup_fixed_step.py", "setup_variable_step.py"], ids=["fixed", "variable"])
+@pytest.mark.parametrize("hid", ["H1", "H2", "H3", "H4", "H5"])
+def test_a_spec_row_without_a_status_is_printed_as_not_certified(with_damage, setup, hid):
+    """The text output shows the row with NOT_CERTIFIED for the missing status, and ends with the exit code of --json."""
+    text_code, text = with_damage(setup, hid, "no status")
+    line, = [ln for ln in text.splitlines() if ln.startswith(f"| {hid} ")]
+    assert f"| {V.NOT_CERTIFIED} |" in line
+    code, out = with_damage(setup, hid, "no status", "--json")
+    row, = [h for h in json.loads(out)["schemes"][0]["hypotheses"] if h["id"] == hid]
+    assert (row["status"], row["level"], code) == (V.NOT_CERTIFIED, "spec", text_code)
+
+
 # ------------------------------------------------------------------ the notebook's runs
 
 def book(a, b, *more, n="200", efix="True"):

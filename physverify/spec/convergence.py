@@ -577,9 +577,9 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict, *, checked_cfl=None, the
         r = dict(r, link_lines=mine)
         bad = s["not met"].get(h)
         open_ = s["not decided"].get(h)
-        if h in CONVERGENCE:
+        if h in _SPEC_IDS:
             # Keep incomplete cached premises displayable.
-            r = {"hypothesis": dict(H2="Conservation form", H3="Consistency", H4="Lipschitz flux", H5="Monotonicity")[h],
+            r = {"hypothesis": dict(H1="Scalar law", H2="Conservation form", H3="Consistency", H4="Lipschitz flux", H5="Monotonicity")[h],
                  "status": NOT_CERTIFIED, "assurance": NONE, "reason": f"Incomplete {h} row", **r}
         if h not in _SPEC_IDS:
             if bad:
