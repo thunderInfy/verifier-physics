@@ -11,7 +11,8 @@ The reader is `lean/CLoopReader.lean`, 220 lines with its comments (147 without 
 characters, numbers, literals, operators and the fixed first part of `lean/CReader.lean`, so those are trusted too. Both are
 our definition of what a small subset of C means. We did not derive it from the C standard.
 
-This is not yet wired into the reports of `physverify.pipeline`.
+`physverify/pipeline_chain.py` uses this reader: it writes `step.c`, and Lean reads those bytes in the file that also has the
+theorem of link 6 ([CHAIN_LINKS.md](CHAIN_LINKS.md)). The files and the record below are those of `check_c_loop_reader.py`.
 
 ## What is proved
 
