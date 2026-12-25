@@ -32,8 +32,9 @@ def Link3 (L Ld : Expr) : Prop :=
 
 /-- Link 4: from every start with step size `h` and energy `J ≤ B` the program takes no junk value, and its result
 `(q', p')` satisfies `p = -D1 Ld(q, q') + defect - rho` and `p' = D2 Ld(q, q') - defect + rho` with one number `rho`,
-`|rho| ≤ r`. `D1` and `D2` are Mathlib's `deriv`, and `Ld` is differentiable there. The bound on `rho` is what rules out a
-wrong program: without it the first equation only defines `rho`. -/
+`|rho| ≤ r`. `D1` and `D2` are Mathlib's `deriv`, and `Ld` is differentiable there. The bound on `rho` rules out a program
+that misses these equations with this defect. The defect is part of the statement and has to be read; a wrong D could
+hide in it, and link 5 rules that out. -/
 def Link4 (P : Prog) (Ld J defect : Expr) (h a1 a2 a3 B r : ℝ) : Prop :=
   ∀ env : ℕ → ℝ, env 2 = h → J.eval env ≤ B → ExecOK P env ∧ ∀ q' p' : ℝ,
     exec P env 0 = q' → exec P env 1 = p' →
