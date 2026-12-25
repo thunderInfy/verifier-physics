@@ -55,7 +55,9 @@ For the sextic, h = 1/8, and n <= 32 or n <= 1024:
     H <= 2 (E = 1),   J = 35:  |H' - H| <= (65/16 + 1841/8 sqrt(n) + 941/16 sqrt(n (n + 1))) u     3217 u at n = 32
 
 At H <= 1 this is 7.5 times the paper estimate of the table above (92.6 u) and 25 to 54 times the largest change found by measuring.
-The measured starts have H = 1, so the second bound covers them too, at 119 to 254 times. Nothing was measured near H = 2, or at these J.
+The measured starts have H = 1, so the second bound covers them too, at 119 to 254 times.
+Measured near H = 2 with J = 35 at n = 32 (`CHAIN_DRIFT.md`): at most 8.7 u in one step. Over 2^20 steps the change grows about like j,
+not sqrt(j), to at most 28,369 u; its sign seems to depend on J being even or odd. A measurement over some starts is not a bound.
 The proof lets one particle and its two bonds share H, but takes sqrt(n) times the maximum for every 2-norm; the paper estimate does not.
 
 An earlier version of this note aimed at H <= 2 with J = 18 and 350 u at n = 32. H <= 2 is now proved, with J = 35 and 3217 u. **The 350 u and
