@@ -1,7 +1,7 @@
 /-!
-# Links 3, 4 and 5 of the chain from a Lagrangian to a program (one coordinate, one parameter)
+# Links 3 to 6 of the chain from a Lagrangian to a program (one coordinate, one parameter)
 
-This text is trusted for its definitions (`Link3`, `Link4`, `Link5`: what the statements say). Its theorems are
+This text is trusted for its definitions (`Link3`, `Link4`, `Link5`, `Link6`: what the statements say). Its theorems are
 checked by Lean. `physverify/pipeline.py` puts it at the top of the Lean file it writes, below the imports.
 
 Layouts: `L` reads `q` 0, `q_dot` 1, `q_ddot` 2, `w` 3. `Ld` reads `q0` 0, `q1` 1, `q2` 2, `h` 3, `w` 4.
@@ -39,6 +39,19 @@ def Link5 (P : Prog) (J : Expr) : Prop :=
   (∀ env : ℕ → ℝ, 0 < env 2 → 0 < env 3 → KernelOK P J env) ∧
   ∀ z : ℕ → ℕ → ℝ, (∀ k, z (k + 1) = exec P (z k)) → 0 < z 0 2 → 0 < z 0 3 →
     ∀ N : ℕ, J.eval (z N) = J.eval (z 0)
+
+/-- Link 6: `P` with every operation rounded to a nearest binary64 number (`RExec`). For `h` and `w` binary64
+numbers in `[2^-10, 1]` and `[1/4, 4]`, `J` in `[2^-20, 2^20]` at the start and `N ≤ 2^45`, every rounded run of `N`
+steps changes `J`, evaluated exactly, by at most `N 2^-47` times its first value, and every condition the run
+lists holds (no overflow, no zero divisor: `Check.Ok`). And from every start there is a rounded run. -/
+def Link6 (P : Prog) (J : Expr) : Prop :=
+  (∀ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check) (N : ℕ), z 0 2 ∈ F64 → z 0 3 ∈ F64 →
+    z 0 2 ∈ Set.Icc ((2 : ℝ) ^ (-10 : ℤ)) 1 → z 0 3 ∈ Set.Icc (1 / 4 : ℝ) 4 →
+    J.eval (z 0) ∈ Set.Icc ((2 : ℝ) ^ (-20 : ℤ)) (2 ^ 20) →
+    (∀ k < N, RExec P (z k) (z (k + 1)) (tr k)) → N ≤ 2 ^ 45 →
+    |J.eval (z N) - J.eval (z 0)| ≤ N * (2 : ℝ) ^ (-47 : ℤ) * J.eval (z 0) ∧ ∀ k < N, ∀ c ∈ tr k, c.Ok) ∧
+  ∀ env : ℕ → ℝ, ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = env ∧
+    ∀ k, RExec P (z k) (z (k + 1)) (tr k)
 
 /-- `H(q, v)` is the energy of `L`: `H = v dL/dv - L`, with Mathlib's `deriv`. -/
 def IsEnergy (L H : Expr) : Prop :=

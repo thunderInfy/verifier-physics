@@ -9,7 +9,6 @@ import math
 import random
 import re
 import shutil
-import subprocess
 from fractions import Fraction
 from pathlib import Path
 
@@ -17,21 +16,13 @@ import pytest
 
 from physverify.kernel import load_kernel, run_float
 from physverify.kernel_c import emit
+from physverify.pipeline import c_compile, c_states, drifts, eps
 
 ROOT = Path(__file__).resolve().parents[1]
 K = load_kernel(ROOT / "benchmark/kernels/oscillator-implicit-midpoint.json")
 CC = shutil.which("cc")
 # the run with the largest steady drift we saw
 WORST = {"q": 1.0, "p": 0.0, "h": 0.5243195694118027, "w": 3.890329528554307}
-
-
-def eps(n: int) -> Fraction:
-    """`driftBound n` of the Lean file."""
-    return Fraction(n, 2 ** 47)
-
-
-def energy(q: float, p: float, w: float) -> Fraction:
-    return (Fraction(p) ** 2 + Fraction(w) ** 2 * Fraction(q) ** 2) / 2
 
 
 def test_lean_literal_is_the_json_program():
@@ -44,6 +35,7 @@ def test_lean_literal_is_the_json_program():
 def test_eps_is_the_lean_bound():
     text = (ROOT / "lean/PhysVerify/MidpointRounding.lean").read_text()
     assert "def driftBound (N : ℕ) : ℝ := N * (2 : ℝ) ^ (-47 : ℤ)" in text
+    assert Fraction(71, 10 ** 10) < eps(10 ** 6) <= Fraction(72, 10 ** 10)      # the pipeline prints 7.2e-9
     assert eps(10 ** 6) <= Fraction(1, 10 ** 8)
 
 
@@ -102,47 +94,22 @@ def test_run_float_rounds_to_nearest_at_subnormals():
     assert any(0 < abs(got) < tiny and exact != Fraction(got) for exact, got in log)
 
 
-def _c_states(tmp_path, env, steps, every):
-    """The compiled C's (q, p) after every `every`-th step."""
-    (tmp_path / "kernel.h").write_text(emit(K))
-    (tmp_path / "main.c").write_text("""#include <stdio.h>
-#include <stdlib.h>
-#include "kernel.h"
-int main(int argc, char **argv) {
-    long steps = atol(argv[1]), every = atol(argv[2]);
-    double z[2] = {strtod(argv[3], 0), strtod(argv[4], 0)}, par[2] = {strtod(argv[5], 0), strtod(argv[6], 0)};
-    for (long k = 1; k <= steps; k++) { step(z, par); if (k % every == 0) printf("%a %a\\n", z[0], z[1]); }
-    return 0;
-}
-""")
-    assert (K.state, K.params()) == (["q", "p"], ["h", "w"])
-    exe = tmp_path / "k"
-    subprocess.run([CC, "-O2", "-std=c99", "-ffp-contract=off", "-o", str(exe), str(tmp_path / "main.c"), "-lm"],
-                   check=True, capture_output=True)
-    out = subprocess.run([str(exe), str(steps), str(every), *(env[s].hex() for s in ("q", "p", "h", "w"))],
-                         check=True, capture_output=True, text=True).stdout
-    return [tuple(float.fromhex(x) for x in ln.split()) for ln in out.splitlines()]
-
-
 @pytest.mark.skipif(CC is None, reason="no C compiler (cc) on PATH")
 def test_compiled_c_is_run_float_bit_for_bit(tmp_path):
-    rows, cur = _c_states(tmp_path, WORST, 5000, 1), dict(WORST)
+    rows, cur = c_states(K, c_compile(K, emit(K), tmp_path), WORST, 5000), dict(WORST)
     assert len(rows) == 5000
-    for q, p in rows:
+    for z in rows:
         cur = run_float(K.program, cur)
-        assert (q.hex(), p.hex()) == (cur["q"].hex(), cur["p"].hex())
+        assert (z["q"].hex(), z["p"].hex()) == (cur["q"].hex(), cur["p"].hex())
 
 
 @pytest.mark.skipif(CC is None, reason="no C compiler (cc) on PATH")
 def test_observed_drift_is_below_the_proved_bound(tmp_path):
     """A million steps of the worst run we know, energies evaluated exactly. A test of one run, not evidence of
     the proof."""
-    every = 1000
-    rows = _c_states(tmp_path, WORST, 10 ** 6, every)
-    assert len(rows) == 1000
-    h0 = energy(WORST["q"], WORST["p"], WORST["w"])
-    drift = [abs(energy(q, p, WORST["w"]) - h0) / h0 for q, p in rows]
-    for i, d in enumerate(drift, 1):
-        assert d <= eps(i * every)
+    drift = drifts(K, c_compile(K, emit(K), tmp_path), WORST, 10 ** 6, 1000)
+    assert [k for k, _ in drift] == list(range(1000, 10 ** 6 + 1, 1000))
+    for k, d in drift:
+        assert d <= eps(k)
     # the drift is real and steady, about 4.3e-10 after 10^6 steps: the bound is not beaten by a trivial zero
-    assert Fraction(4, 10 ** 10) < drift[-1] < Fraction(5, 10 ** 10)
+    assert Fraction(4, 10 ** 10) < drift[-1][1] < Fraction(5, 10 ** 10)

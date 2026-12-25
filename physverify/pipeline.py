@@ -10,13 +10,15 @@ or REFUTED only when Lean accepted the theorem for it; a missing Lean gives UNKN
 Scope: L = q_dot^2/2 - w^2*q^2/2, one coordinate and one parameter (either sign of the potential is derived, only
 this one is stable for every step). Everything else is refused.
 
-Link 6 (rounding) is an open slot: its row is `NOT PROVED YET`, and while it is, the command exits non-zero.
+Link 6 (rounding) holds on a stated range of h, w, energy and N, and only for the program that
+`lean/PhysVerify/MidpointRounding.lean` is about; for any other program no proof is attempted and it is UNKNOWN.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import re
 import shutil
@@ -37,11 +39,11 @@ from .variational import NotPolynomial, Poly, p_add, p_const, p_mul, p_var, to_p
 ROOT = Path(__file__).resolve().parent.parent
 LINKS_LEAN = ROOT / "research/lagrangian-to-code/lean/Links.lean"
 PINNED = ROOT / "benchmark/kernels/oscillator-implicit-midpoint.json"
-MODULES = "PhysVerify.EulerLagrange\nimport PhysVerify.Conserved\nimport PhysVerify.MidpointProgram"
+MODULES = "PhysVerify.EulerLagrange\nimport PhysVerify.Conserved\nimport PhysVerify.MidpointRounding"
 OPENS = "PhysVerify"
 KEYS = {"name", "coordinates", "symbols", "lagrangian", "domain", "integrator"}
 VERIFIED, REFUTED, UNKNOWN = "VERIFIED", "REFUTED", "UNKNOWN"
-OPEN_SLOT = "NOT PROVED YET"
+PIN = "generated_program_is_the_pinned_one"      # a side condition of links 4 and 6
 TESTED, NOT_TESTED, TEST_FAILED = "TESTED", "NOT TESTED", "TEST FAILED"
 CFLAGS = ["-O2", "-std=c99", "-ffp-contract=off"]
 
@@ -290,6 +292,11 @@ LINK5_PROOF = """exact link5_of_kernelVerified (by decide) (by decide)
   (fun env hh hw => by simpa [Expr.eval] using And.intro hw hh) link5_step.2.2"""
 
 
+LINK6_PROOF = """refine ⟨fun z tr N hhF hwF hh hw hH hrun hN => ?_, midpoint_run_exists⟩
+simp only [link6_energy] at hH ⊢
+exact midpoint_energy_drift z tr N hhF hwF hh hw hH hrun hN"""
+
+
 def _point(K: Kernel, env: dict) -> str:
     from .tools.eulerlagrange import _env_lean
     return _env_lean(K, env)
@@ -364,7 +371,7 @@ def lean_items(d: Derived) -> list[Item]:
     J = to_lean(claim.quantity, K.index())
     P = "midpointProg" if pinned else prog
     if pinned:
-        items.append(Item(4, "generated_program_is_the_pinned_one", VERIFIED, f"{prog} = midpointProg", "rfl"))
+        items.append(Item(4, PIN, VERIFIED, f"{prog} = midpointProg", "rfl"))
     bad = link4_point(d, K)
     simp = f"simp [{RUN}, {EVAL}, ldEnv] <;> norm_num"
     if bad is not None:
@@ -386,6 +393,11 @@ def lean_items(d: Derived) -> list[Item]:
                           K.verified_prefix(point) + TK.kernel_verified_tactic(K, claim)))
         items.append(Item(5, "link5", VERIFIED, f"Link5 {P} {J}", LINK5_PROOF))
         items.append(Item(5, "link5_energy", VERIFIED, f"IsHamiltonian {L} {J}", HAMILTONIAN_PROOF))
+
+    if pinned:                          # with PIN: the rounding theorem is about midpointProg and oscEnergy only
+        items.append(Item(6, "link6_energy", VERIFIED, f"∀ env : ℕ → ℝ, ({J} : Expr).eval env = oscEnergy env",
+                          "intro env\nsimp [Expr.eval, oscEnergy, zpow_ofNat]\ntry ring"))
+        items.append(Item(6, "link6", VERIFIED, f"Link6 midpointProg {J}", LINK6_PROOF))
     return items
 
 
@@ -401,25 +413,50 @@ def lean_source(items: list[Item]) -> str:
 
 # ---------------------------------------------------------------- the C file and its test
 
-def c_driver(n_state: int, n_par: int) -> str:
-    return f"""#include <stdio.h>
+C_MAIN = """#include <stdio.h>
 #include <stdlib.h>
 #include "step.c"
 
-int main(int argc, char **argv) {{
-    double z[{n_state}], par[{n_par}];
-    int a = 1;
-    if (argc != {n_state + n_par + 2}) return 2;
-    for (int i = 0; i < {n_state}; i++) z[i] = strtod(argv[a++], 0);
-    for (int i = 0; i < {n_par}; i++) par[i] = strtod(argv[a++], 0);
-    for (int k = atoi(argv[a]); k > 0; k--) {{
+int main(int argc, char **argv) {
+    double z[STATE], par[PARAMS];
+    int a = 3;
+    if (argc != STATE + PARAMS + 3) return 2;
+    long steps = atol(argv[1]), every = atol(argv[2]);
+    for (int i = 0; i < STATE; i++) z[i] = strtod(argv[a++], 0);
+    for (int i = 0; i < PARAMS; i++) par[i] = strtod(argv[a++], 0);
+    for (long k = 1; k <= steps; k++) {
         step(z, par);
-        for (int i = 0; i < {n_state}; i++) printf("%a ", z[i]);
+        if (k % every) continue;
+        for (int i = 0; i < STATE; i++) printf("%a ", z[i]);
         printf("\\n");
-    }}
+    }
     return 0;
-}}
+}
 """
+
+
+def c_compile(K: Kernel, source: str, workdir: Path) -> Path:
+    """The program that runs `step` in a loop. CalledProcessError if it does not compile."""
+    (workdir / "step.c").write_text(source)
+    (workdir / "main.c").write_text(C_MAIN.replace("STATE", str(K.n)).replace("PARAMS", str(len(K.params()))))
+    exe = workdir / "main"
+    subprocess.run(["cc", *CFLAGS, "-o", str(exe), str(workdir / "main.c"), "-lm"],
+                   capture_output=True, text=True, check=True)
+    return exe
+
+
+def c_states(K: Kernel, exe: Path, env: dict[str, float], steps: int, every: int = 1) -> list[dict[str, float]]:
+    """The compiled C's state after every `every`-th step."""
+    args = [env[s].hex() for s in [*K.state, *K.params()]]
+    out = subprocess.run([str(exe), str(steps), str(every), *args], capture_output=True, text=True, check=True).stdout
+    states = [dict(zip(K.state, map(float.fromhex, line.split()), strict=True)) for line in out.splitlines()]
+    if len(states) != steps // every:
+        raise AssertionError(f"{len(states)} states printed, not {steps // every}")
+    return states
+
+
+def doubles(K: Kernel, start: tuple[str, ...]) -> dict[str, float]:
+    return {s: float(Fraction(x)) for s, x in zip([*K.state, *K.params()], start, strict=True)}
 
 
 C_STARTS = [("1", "0", "1/10", "1"), ("1/2", "-3/4", "1/16", "3/2"), ("-7/3", "11/7", "5/3", "9/4"),
@@ -429,27 +466,71 @@ C_STEPS = 1000
 
 def c_test(K: Kernel, source: str, workdir: Path) -> tuple[str, str]:
     """Compile the C file and compare every step, bit for bit, with the same double operations in Python."""
-    cc = shutil.which("cc")
-    if cc is None:
+    if shutil.which("cc") is None:
         return NOT_TESTED, "no C compiler here"
-    (workdir / "step.c").write_text(source)
-    (workdir / "main.c").write_text(c_driver(K.n, len(K.params())))
-    exe = workdir / "main"
-    r = subprocess.run([cc, *CFLAGS, "-o", str(exe), str(workdir / "main.c"), "-lm"], capture_output=True, text=True)
-    if r.returncode:
-        return TEST_FAILED, "the C file does not compile: " + " ".join(r.stderr.split())[:200]
+    try:
+        exe = c_compile(K, source, workdir)
+    except subprocess.CalledProcessError as ex:
+        return TEST_FAILED, "the C file does not compile: " + " ".join(ex.stderr.split())[:200]
     for start in C_STARTS:
-        env = dict(zip([*K.state, *K.params()], (float(Fraction(x)) for x in start)))
-        args = [v.hex() for v in env.values()]
-        out = subprocess.run([str(exe), *args, str(C_STEPS)], capture_output=True, text=True, check=True).stdout
-        rows = [[float.fromhex(x).hex() for x in line.split()] for line in out.splitlines()]
-        if len(rows) != C_STEPS:
-            return TEST_FAILED, f"{len(rows)} steps printed, not {C_STEPS}"
-        for k, row in enumerate(rows):
+        env = doubles(K, start)
+        for k, state in enumerate(c_states(K, exe, env, C_STEPS), 1):
             env = run_float(K.program, env)
-            if row != [env[s].hex() for s in K.state]:
-                return TEST_FAILED, f"start {start}, step {k + 1}: C {row}, Python {[env[s].hex() for s in K.state]}"
+            c, py = ([e[s].hex() for s in K.state] for e in (state, env))
+            if c != py:
+                return TEST_FAILED, f"start {start}, step {k}: C {c}, Python {py}"
     return TESTED, f"{len(C_STARTS)} starts x {C_STEPS} steps, every bit equal to the Python doubles"
+
+
+# ---------------------------------------------------------------- link 6 beside one run
+
+def eps(n: int) -> Fraction:
+    """The bound of link 6 on the relative energy error after n steps (`Link6`, `driftBound` in Lean)."""
+    return Fraction(n, 2 ** 47)
+
+
+def energy(K: Kernel, env: dict[str, float]) -> Fraction:
+    """The program's energy at these doubles, evaluated exactly."""
+    return qvalue(K.claims[0].quantity, {s: Fraction(x) for s, x in env.items()})
+
+
+def in_range(K: Kernel, env: dict[str, float]) -> bool:
+    """The hypotheses of link 6 on the start (h and w are doubles already)."""
+    h, w = (Fraction(env[s]) for s in K.params())
+    return (Fraction(1, 2 ** 10) <= h <= 1 and Fraction(1, 4) <= w <= 4
+            and Fraction(1, 2 ** 20) <= energy(K, env) <= 2 ** 20)
+
+
+def drifts(K: Kernel, exe: Path, env: dict[str, float], steps: int, every: int) -> list[tuple[int, Fraction | float]]:
+    """(k, |H - H0| / H0 after k steps of the C program) for every `every`-th k; infinite if a state is not finite."""
+    h0, out = energy(K, env), []
+    for i, state in enumerate(c_states(K, exe, env, steps, every), 1):
+        finite = all(math.isfinite(x) for x in state.values())
+        out.append((i * every, abs(energy(K, {**env, **state}) - h0) / h0 if finite else math.inf))
+    return out
+
+
+RUN_START = ("1", "0", "1/10", "1")
+RUN_STEPS, RUN_EVERY = 10 ** 6, 5000
+
+
+def above_bound(drift: list[tuple[int, Fraction | float]]) -> str:
+    """Where a measured drift is above the bound of link 6, else empty."""
+    return next((f"measured energy drift {float(x):.2e} after {k} steps is above eps = {float(eps(k)):.2e}"
+                 for k, x in drift if x > eps(k)), "")
+
+
+def worked_number(drift: list[tuple[int, Fraction | float]], link6: str) -> str:
+    """One measured run beside the bound. The bound is called proved only if link 6 is VERIFIED."""
+    out = "one run of the C program: h = 0.1, w = 1, q = 1, p = 0, 10^6 steps; largest |H - H0| / H0:\n"
+    if drift:
+        out += (f"      measured (one run, sampled):     {float(max(x for _, x in drift)):.2e}"
+                f"   (exact energy at every {RUN_EVERY}th step and at the end)\n")
+    else:
+        out += "      NOT MEASURED (no C compiler, link 7 failed, or the program is not the pinned one)\n"
+    if link6 == VERIFIED:
+        return out + "      proved (every run in the range): 7.2e-9    (eps(10^6) = 10^6 * 2^-47, rounded up)"
+    return out + f"      no bound is proved here: link 6 is {link6}"
 
 
 # ---------------------------------------------------------------- the rows
@@ -469,10 +550,13 @@ LEAN = "Lean and Mathlib"
 WHAT = {
     1: "L gives the equation of motion {q}_ddot = {eom}",
     2: "along the motion the energy {energy} never changes, and it is v dL/dv - L",
-    3: "the discrete Lagrangian is h L((q0+q1)/2, (q1-q0)/h)",
+    3: "with the midpoint rule, an input and not derived from L, the discrete Lagrangian is h L((q0+q1)/2, (q1-q0)/h)",
     4: "one program step holds iff p = -D1 Ld(q,q') and p' = D2 Ld(q,q'), for h > 0, {w} > 0",
     5: "exact arithmetic: {hamiltonian} is the same after N program steps, every N, h > 0, {w} > 0",
-    6: "doubles: the energy error after N steps is at most eps(N) times the energy",
+    6: "doubles: with every operation rounded to nearest, |H_N - H_0| <= eps(N) H_0 after N program steps, where\n"
+       "      H = {hamiltonian} is evaluated exactly, eps(N) = N * 2^-47, eps(10^6) = 7.2e-9 (rounded up);\n"
+       "      no operation overflows or divides by 0. Range: h and {w} doubles, h in [2^-10, 1], {w} in [1/4, 4],\n"
+       "      H_0 in [2^-20, 2^20], N <= 2^45",
     7: "the C file does what the program does",
 }
 TRUST = {
@@ -481,16 +565,17 @@ TRUST = {
     3: f"{LEAN}; the definition Link3 in Links.lean",
     4: f"{LEAN}; the definition Link4 in Links.lean",
     5: f"{LEAN}; the definition Link5 in Links.lean",
-    6: "nothing is claimed",
-    7: "the C printer, the compiler and the hardware; a test is not a proof",
+    6: f"{LEAN}; the definitions Link6, RExec, IsNearest, Check. It says nothing about C: that is link 7",
+    7: "the C printer, the compiler (no fused or reordered operations), the hardware (rounds to nearest, keeps\n"
+       "                 subnormal numbers); a test is not a proof",
 }
 
 
 def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str]) -> list[Row]:
     fill = {"q": d.q, "w": d.w, "eom": d.eom, "energy": d.energy, "hamiltonian": d.hamiltonian}
     out = []
-    for n in range(1, 6):
-        mine = [i for i in items if i.link == n]
+    for n in range(1, 7):
+        mine = [i for i in items if i.link == n or (n == 6 and i.name == PIN)]
         no = [i for i in mine if i.verdict == REFUTED and results[i.name].ok]
         yes = [i for i in mine if i.verdict == VERIFIED]
         what, note = WHAT[n].format(**fill), ""
@@ -504,8 +589,9 @@ def rows(d: Derived, items: list[Item], results: dict, c_result: tuple[str, str]
             note = (f"{failed[0].name}: {_reason(results[failed[0].name].log, _lines(items, failed[0]))}" if failed
                     else "no proof was attempted: the program is not the pinned one")
         out.append(Row(n, what, verdict, backed, TRUST[n], note))
-    out.append(Row(6, WHAT[6], OPEN_SLOT, "nothing", TRUST[6], "open slot for the rounding half"))
-    out.append(Row(7, WHAT[7], c_result[0], c_result[1], TRUST[7]))
+    K = d.kernel()
+    where = [f"{n} {'inside' if in_range(K, doubles(K, s)) else 'outside'}" for n, s in enumerate(C_STARTS, 1)]
+    out.append(Row(7, WHAT[7], *c_result, TRUST[7], "starts and the range of link 6: " + ", ".join(where)))
     return out
 
 
@@ -524,9 +610,10 @@ def _reason(log: str, lines: range = range(0)) -> str:
 
 
 def _complete(link: int, yes: list[Item]) -> bool:
-    """The theorem that carries the row's claim is among the accepted ones, not only its side conditions."""
-    need = {1: "link1_verified", 2: "link2_verified", 3: "link3", 4: "link4", 5: "link5"}[link]
-    return any(i.name == need or i.name.startswith(need + "_") for i in yes)
+    """The theorems that carry the row's claim are among the accepted ones, not only its side conditions."""
+    need = {1: ["link1_verified"], 2: ["link2_verified"], 3: ["link3"], 4: ["link4"], 5: ["link5"],
+            6: [PIN, "link6_energy", "link6"]}[link]
+    return all(any(re.fullmatch(rf"{n}(_\d+)?", i.name) for i in yes) for n in need)
 
 
 def exit_code(rs: list[Row]) -> int:
@@ -547,18 +634,24 @@ def table(rs: list[Row]) -> str:
 def summary(rs: list[Row]) -> str:
     left = [f"link {r.link} is {r.verdict}" for r in rs if r.verdict not in (VERIFIED, TESTED)]
     if exit_code(rs) == 0:
-        return "Links 1 to 6 are proved. Link 7 is tested, not proved."
+        return "Links 1 to 6 are proved, link 6 on the range it states. Link 7 is tested, not proved."
     return "The chain is NOT complete: " + "; ".join(left) + "."
 
 
-def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | None = None) -> list[Row]:
+def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | None = None) -> tuple[list[Row], str]:
+    """The rows, and the text of the worked number."""
     items = lean_items(d) if items is None else items
     check = check or lean_backend.check_batch
     results = check([(i.name, i.statement, i.proof) for i in items], preamble=preamble(), module=MODULES, opens=OPENS)
     K = d.kernel()
     with tempfile.TemporaryDirectory() as tmp:
-        c_result = c_test(K, kernel_c.emit(K), Path(tmp))
-    return rows(d, items, results, c_result)
+        c_result, drift = c_test(K, kernel_c.emit(K), Path(tmp)), []
+        if c_result[0] == TESTED and is_pinned(K):
+            drift = drifts(K, Path(tmp) / "main", doubles(K, RUN_START), RUN_STEPS, RUN_EVERY)
+    if above := above_bound(drift):
+        c_result = TEST_FAILED, above
+    rs = rows(d, items, results, c_result)
+    return rs, worked_number(drift, rs[5].verdict)
 
 
 def write(d: Derived, items: list[Item], out: Path) -> list[Path]:
@@ -584,11 +677,12 @@ def main(argv: list[str] | None = None) -> int:
     d = derive(spec)
     items = lean_items(d)
     written = write(d, items, a.out)
-    print(f"{spec['name']}: L = {spec['lagrangian']}, rule: {spec['integrator']}")
+    print(f"{spec['name']}: L = {spec['lagrangian']}")
+    print(f'input: the rule "{spec["integrator"]}". It is chosen, not derived from L.')
     print("derived program: " + "; ".join(f"{x} := {e}" for x, e in d.program))
     print(f"wrote {', '.join(p.name for p in written)} in {a.out}\n")
-    rs = run_chain(d, items=items)
-    print(table(rs))
+    rs, worked = run_chain(d, items=items)
+    print(table(rs) + "\n\n" + worked)
     print("\n" + summary(rs))
     return exit_code(rs)
 
