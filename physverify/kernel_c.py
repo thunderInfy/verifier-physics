@@ -1,6 +1,7 @@
 """C emission for straight-line kernels (`physverify/kernel.py`). TRUSTED printer: nothing
 proves that the C it writes means `exec`; `tests/test_kernel.py` checks it empirically
 (compiled C against the exact rational evaluator, and bit for bit against `kernel.run_float`).
+For the files of `pipeline.py` it is not trusted: Lean reads each text back (link 7a).
 
 One C statement per assignment, in program order, so C's sequential assignment is the
 program's. Layout: `z[k]` is the k-th state variable (read and written in place), `par[i]` the

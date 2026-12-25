@@ -1,29 +1,37 @@
 # From the text of the C file to the program (link 7a)
 
 Links 1 to 6 are theorems about a Lean program, a list of assignments (`Prog`). Link 7 says that the C file does what
-that program does. It was only tested, because the printer `physverify/kernel_c.py` was trusted. It now has two parts:
+that program does. It has two parts, and every run of `physverify.pipeline` prints a row for each:
 
-- **7a, the text reads back as the program: PROVED, given our reader.** The reader is `lean/CReader.lean`, 188 lines with
-  its comments. For these two files the printer is no longer trusted. The reader is.
+- **7a, the text reads back as the program: PROVED, given our reader.** The reader is `lean/CReader.lean`, 191 lines with
+  its comments. The printer `physverify/kernel_c.py` is not trusted. The reader is.
 - **7b, the compiler and the hardware do what the reader says: TESTED.** No theorem here covers it.
+
+If 7a cannot be shown (the reader refuses the text, Lean is missing, a timeout, no theorem for link 6), its row is UNKNOWN
+with the reason, whatever 7b says.
 
 The reader is our definition of what this small subset of C means. We did not derive it from the C standard.
 
 ## What is proved
 
 `source` is the whole text of the generated file: 800 characters for the harmonic oscillator (`oscillator.json`), 3999
-for the quartic one (`quartic.json`).
+for the quartic one (`quartic.json`), 5520 for the sextic (`sextic.json`). `physverify/pipeline.py:text_items` writes both
+theorems for every input. It takes the numbers from the kernel object and the statement from the item of link 6.
 
 ```lean
-theorem reads_back : readStep 2 2 source = some (midpointProg)          -- CReader.Harmonic
-theorem reads_back : readStep 2 3 source = some (quarticProg 18)        -- CReader.Quartic
+theorem reads_back : readStep 2 2 4 source = some midpointProg            -- oscillator.json
+theorem reads_back : readStep 2 3 5 source = some (quarticProg 18)        -- quartic.json
+theorem reads_back : readStep 2 1 5 source = some cProgram                -- sextic.json
 
-theorem text_to_bound :                                                 -- the harmonic one: 2 2 and its energy
-    (∃ P, readStep 2 3 source = some P) ∧
-    ∀ P, readStep 2 3 source = some P → Link6 P (/- the energy, as an expression -/)
+theorem text_to_bound :                                                   -- sextic.json
+    (∃ P, readStep 2 1 5 source = some P) ∧
+    ∀ P, readStep 2 1 5 source = some P →
+      Link6 P energyH (1/8) 1 (1227/144115188075855872) 229400959014
 ```
 
-`Link6 P H` is the statement of link 6, unchanged: the energy bound for every rounded run of `P`, and from every start a
+The arguments are `n`, `m` and `base`: how many state variables, how many parameters, and the number of the first temporary.
+
+`Link6 P ...` is the statement of link 6, unchanged: the energy bound for every rounded run of `P`, and from every start a
 rounded run exists. The second half matters, since a bound on "every run" says nothing if there is none.
 
 The proofs use `propext`, `Classical.choice` and `Quot.sound`, nothing else. Lean's kernel evaluates the reader on the
@@ -36,8 +44,9 @@ One comment, the fixed prelude, one line of declarations, assignments, a closing
 
 - **Characters.** Only printable ASCII and newline, no backslash and no `??`, also inside the comment. A backslash at the
   end of a line, or the trigraph `??/`, joins the next line to a comment.
-- **Variables.** `z[k]` is variable `k`, `par[i]` is `n + i`, and temporaries follow in the order of their first
-  assignment. Indices out of range are refused.
+- **Variables.** `z[k]` is variable `k`, `par[i]` is `n + i`, and temporaries are `base`, `base + 1`, … in the order of
+  their first assignment. Indices out of range are refused, and so is a `base` below `n + m`, where a temporary would be a
+  state variable or a parameter. The sextic has `n + m = 3` and `base = 5`: its program does not use 3 and 4.
 - **Temporaries.** Declared once, in the order of first assignment, all assigned, names of at most 63 characters (what
   C99 promises to tell apart). Reading one before it is assigned is refused: in C its value is indeterminate, while the
   Lean environment gives it a value.
@@ -62,17 +71,20 @@ This table is an argument, not a theorem. The prelude is compared character for 
 
 ## The bytes
 
-The script writes `step.c`, reads it back from disk, and puts those bytes in the Lean file. Lean writes the bytes of its
-own `source` to a file, and they are compared with `step.c`. Before calling `cc`, the script reads the literal out of the
-Lean file with a separate decoder and compares it with the `step.c` it is about to compile. One different character in
-either file, in the comment or a newline at the end included, stops it with a nonzero exit.
+The pipeline writes `step.c`, reads it back from disk, and puts those bytes in `Chain.lean`, the file that Lean checks.
+Before calling `cc`, it reads the literal out of `Chain.lean` with a separate decoder and compares it with the `step.c` on
+disk, and `Chain.lean` with what Lean checked. `cc` gets the decoded text. These are the files that you get with `--out`. One
+different byte in either file, in the comment or a newline at the end included: no 7a, no 7b, and a nonzero exit.
+
+`check_c_reader.py` uses the same functions. In addition, Lean writes the bytes of its own `source` to a file there, and they
+are compared with `step.c`.
 
 ## What must fail
 
-65 changed texts, each made from one of the two real files. Each has its own Lean theorem that succeeds, so a timeout or a
-syntax error cannot pass for a rejection. The full list is in `lean/check_c_reader.json`.
+68 changed texts, each made from one of the three real files. Each has its own Lean theorem that succeeds (`none`, or
+some other program), so a timeout or a syntax error cannot pass for a rejection. The full list is in `lean/check_c_reader.json`.
 
-| Refused by the reader (48) | Read as another program, so the theorem is false (17) |
+| Refused by the reader (48) | Read as another program, so the theorem is false (20) |
 |---|---|
 | parentheses dropped | `(a * b) * c` or `a + (b * c)` regrouped |
 | `0.5`, `1e-3`, `1.0f`, `(1 / 2)`, `(2.0 / 4.0)`, `-0.0`, `2^53`, a leading zero, a denominator 0 | a constant off by one in its last digit, its sign, `*` to `/`, `-` to `+`, an exponent, a negation |
@@ -86,11 +98,22 @@ syntax error cannot pass for a rejection. The full list is in `lean/check_c_read
 Some programs in the right column compute the same numbers, such as the one with `z[0] = z[0]`. They are rejected because
 they are not the same program, which is what the theorem is about.
 
+The three changes of the sextic text are a constant, two swapped statements and one iteration fewer. Eight more theorems
+keep the real text and change `base`:
+
+| `base` | what the reader does |
+|---|---|
+| 0, on `z[0]` (quartic, sextic); 1, on `z[1]` (sextic); `n + m - 1`, on the last parameter (harmonic, sextic) | refuses: 5 theorems |
+| `n + m = 3` for the sextic; one more than the program's (quartic, sextic) | reads another program: 3 theorems |
+
+`tests/test_c_reader.py` and `tests/test_pipeline.py` change one byte in `step.c` or in the Lean file and check that the
+comparison stops.
+
 ## What is tested
 
 The same bytes, compiled with gcc 13.3.0 and `-O2 -std=c99 -ffp-contract=off`, agree bit for bit with
-`kernel.run_float` for 1000 steps from
-each of 4 starts, for both files.
+`kernel.run_float` for 1000 steps from each of 4 starts, for each of the files. Each run of the pipeline repeats this test
+for its input and names the compiler in row 7b.
 
 ## What is trusted
 
@@ -99,7 +122,7 @@ each of 4 starts, for both files.
   or reordered, and no `-ffast-math`.
 - The hardware and its mode: round to nearest, subnormal numbers kept.
 - **The caller.** The reader does not see `main.c`, which includes `step.c`. The caller must pass two arrays that do not
-  overlap (`restrict`), with at least `n` and `m` doubles, in this order: `q, p`, and `h, w` or `h, lam, w`.
+  overlap (`restrict`), with at least `n` and `m` doubles, in this order: `q, p`, and `h, w` or `h, lam, w` or `h`.
   Ours does.
 - `<math.h>`, which is included but not used by these files: that it does not redefine a name they use.
 - Lean's kernel with the three axioms above, and the script that compares the bytes.
@@ -121,6 +144,17 @@ stated there. It does not tell `0.0` from `-0.0` either.
 | 10 changed texts, quartic | 58 s | 4.3 GB |
 
 In all 9 minutes, one Lean process at a time, on a shared machine with 4 processors.
+
+How the reader grows with the number of iterations, for the sextic: a Lean file with the text, without and with
+`reads_back`, one run each on the shared machine.
+
+| iterations | characters | statements | without | with |
+|---|---|---|---|---|
+| 18 | 5520 | 39 | 8.5 s, 2.90 GB | 11.1 s, 3.25 GB |
+| 36 | 10542 | 75 | 5.4 s, 2.91 GB | 18.4 s, 3.57 GB |
+| 72 | 20586 | 147 | 7.3 s, 2.93 GB | 30.9 s, 4.40 GB |
+
+So the theorem costs about 3, 13 and 24 s and 0.35, 0.66 and 1.5 GB. The time without it varies by 3 s, which is noise.
 
 The kernel is slow at `String.toList` on a long literal (over 10 s for 800 characters). So a small tactic in
 `CReaderProof.lean` writes out the list of characters, the kernel checks that the literal is that list, and the reader

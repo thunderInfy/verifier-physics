@@ -38,7 +38,7 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_anuga_ct_r7.py:247` | `test_mutation_demo_committed_matches` | expected | gcc (present in CI, so it runs there). |
 | `test_anuga_ct_r7_phase_a.py:171` | `test_phase_a_fresh_run_against_shipped_wheel` | expected | The anuga scratch venv and source, gcc and gcov (scratch not in CI). |
 | `test_anuga_ct_r7_phase_b.py:139` | `test_fresh_run_equals_report` | expected | The anuga scratch venv `/tmp/w0708/r7_anuga` (not in CI). |
-| `test_c_reader.py:134` | `test_the_compiled_text_is_run_float_bit_for_bit` | expected | A C compiler `cc` (present in CI, so it runs there). |
+| `test_c_reader.py:154` | `test_the_compiled_text_is_run_float_bit_for_bit` | expected | A C compiler `cc` (present in CI, so it runs there). |
 | `test_commits_on_history.py:184` | `test_a_missing_commit_fails_unless_listed` | other | Shallow clone only: there a missing object may be an unfetched old commit, so the check proves nothing. Never fires in CI. |
 | `test_commits_on_history.py:214` | `test_newly_scanned_types_are_judged_on_prose_only` | other | Shallow clone only, same reason. Never fires in CI. |
 | `test_convexity_assumption.py:79` | `test_a_non_convex_flux_is_not_verified_to_select_the_entropy_solution` | other | Strict xfail: pins a known open fault (docs/FAULTS.md, 2026-11-30: the entropy-solution claim checks no convexity of the flux; the fix waits for the next real Lean measurement). Strict, so it turns into a failure the day the fault is fixed and the mark must be removed. |
@@ -110,9 +110,9 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_paper_numbers.py:1855` | `test_every_commit_the_paper_names_is_an_ancestor_of_head` | other | Shallow clone only. Never fires in CI. |
 | `test_paper_numbers.py:3151` | `test_outside_set_two_was_scored_at_a_pin_with_a_kind_added_after_its_freeze` | other | Shallow clone only. Until 2026-12-11 it also skipped when commit 63337e1 was missing; that case now fails (`assert_on_history`). |
 | `test_paper_numbers.py:3780` | `test_the_timeline_is_the_record` | other | Shallow clone only. Never fires in CI. |
-| `test_pipeline.py:141` | `test_the_chain_is_complete_when_every_theorem_is_accepted_and_the_c_test_passes` | expected | A C compiler `cc` (present in CI, so it runs there). |
-| `test_pipeline.py:172` | `test_c_matches_the_python_doubles_bit_for_bit` | expected | A C compiler `cc` (present in CI, so it runs there). |
-| `test_pipeline_quartic.py:206` | `test_c_matches_the_python_doubles_bit_for_bit` | expected | A C compiler `cc` (present in CI, so it runs there). |
+| `test_pipeline.py:222` | `test_the_chain_is_complete_when_every_theorem_is_accepted_and_the_c_test_passes` | expected | A C compiler `cc` (present in CI, so it runs there). |
+| `test_pipeline.py:255` | `test_c_matches_the_python_doubles_bit_for_bit` | expected | A C compiler `cc` (present in CI, so it runs there). |
+| `test_pipeline_quartic.py:208` | `test_c_matches_the_python_doubles_bit_for_bit` | expected | A C compiler `cc` (present in CI, so it runs there). |
 | `test_population_r4.py:153` | `julia` | expected | The pinned Julia binary (not in CI). |
 | `test_prereg_layout.py:125` | `_require_history` | other | Shallow clone only (the add-once history of `benchmark/prereg/`). Never fires in CI. |
 | `test_probe_g1_member_r7.py:231` | `fake_run` | expected | The probe's Julia (not in CI). |
