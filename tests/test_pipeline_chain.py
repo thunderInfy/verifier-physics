@@ -109,10 +109,10 @@ UNEQUAL = [*springs()[:-1], {"between": [3, 4], "a2": "1/8"}]
     (with_(n=0), "n must be a whole number, at least 1"),
     (with_(n=True), "n must be a whole number, at least 1"),
     (with_(n=3.0), "n must be a whole number, at least 1"),
-    (values(a2="1/2"), "no certificate in ChainBoundS.lean is for these numbers: a2 = 1/2 (the certificates have 1/4)"),
+    (values(a2="1/2"), "no certificate is for these numbers: a2 = 1/2 (the certificates have 1/4)"),
     (values(h="1/16"), "h = 1/16 (the certificates have 1/8)"),
-    (values(H_max="2"), "H_max = 2 (the certificates have 1)"),
-    (values(H_max="1/2"), "H_max = 1/2 (the certificates have 1)"),
+    (values(H_max="3"), "H_max = 3 (the certificates have 1 or 2)"),
+    (values(H_max="1/2"), "H_max = 1/2 (the certificates have 1 or 2)"),
     (values(a1=0.5), "must be a rational number in quotes"),
     (values(a1="nan"), "must be a rational number in quotes"),
     (values(a4="1"), "must have exactly the keys"),
@@ -139,16 +139,22 @@ def test_masses_and_springs_that_say_what_is_meant_anyway():
 
 @pytest.mark.parametrize("n, theorem", [(1, "sexticLinks32"), (32, "sexticLinks32"), (33, "sexticLinks1024"), (1024, "sexticLinks1024")])
 def test_the_certificate_covers_n(n, theorem):
-    assert pc._theorem(pc.load(with_(n=n))["n"]) == theorem
+    for H_max, end in (("1", ""), ("2", "E1")):
+        spec = pc.load(values(H_max=H_max) | {"n": n})
+        assert pc._theorem(pc.Derived(**dict.fromkeys(pc.Derived.__dataclass_fields__) | {"spec": spec})) == theorem + end
 
 
 def test_the_numbers_are_those_of_the_lean_files():
-    text = (DIR / "lean/ChainBoundS.lean").read_text()
+    text, links = (DIR / "lean/ChainBoundS.lean").read_text(), (DIR / "lean/LinksChainS.lean").read_text()
     for a, name in zip(pc.COEFFICIENTS, ("a₁", "a₂", "a₃"), strict=True):
         assert f"  {name} := {pc.VALUES[a].numerator} / {pc.VALUES[a].denominator}\n" in text
-    for N, theorem in pc.THEOREMS.items():
-        assert f"theorem chainS{N}_check : chainS{N}.check springsS {pc.ROUNDS} = true" in text
-        assert re.search(rf"theorem {theorem} .*n ≤ {N}\)", (DIR / "lean/LinksChainS.lean").read_text())
+    text += (DIR / "lean/ChainBoundS1.lean").read_text()
+    for N in pc.SIZES:
+        for H_max, w in pc.WINDOWS.items():
+            c = f"chainS{N}{w.suffix}"
+            assert f"theorem {c}_check : {c}.check springsS {w.rounds} = true" in text
+            assert re.search(rf"def {c} : .*\n(  .*\n)*?.*\bE := {H_max / 2}\b".replace("/", " ?/ ?"), text), c
+            assert re.search(rf"theorem sexticLinks{N}{w.suffix} .*n ≤ {N}\)", links)
 
 
 # --- rows ---
@@ -183,23 +189,33 @@ def test_each_link_needs_all_its_theorems(name, links, tmp_path, monkeypatch):
 def test_the_statements_name_the_program_and_the_lagrangian_of_the_file():
     s = {i.name: i.statement for i in pc.lean_items(derived(5))}
     assert s["is_the_chain"] == "∀ a : ℕ → ℝ, IsLagrangian 5 (LF a) (a 0) (a 1) (a 2)"
-    assert s["link4"] == ("Link4 5 (chainProg 5 sexticD 37) (LdF coef (1/8)) (HF coef) (defect 5 (1/2) (1/4) (1/8) (1/8)) (1/8) "
-                          "(1 + 1 / 2 ^ 10) (1 / 2 ^ 52)")
+    assert s["link4"] == ("Link4 5 (chainProg 5 sexticD 20) (LdF coef (1/8)) (HF coef) (defect 5 (1/2) (1/4) (1/8) (1/8)) (1/8) "
+                          "(1 + 1 / 2 ^ 10) (1 / 2 ^ 54)")
     for link in ("link5", "link6"):
-        assert "(chainProg 5 sexticD 37) (HF coef) (1/8) (1/2) " in s[link]
+        assert "(chainProg 5 sexticD 20) (HF coef) (1/8) (1/2) " in s[link]
+    s = {i.name: i.statement for i in pc.lean_items(pc.derive(pc.load(values(H_max="2"))))}
+    assert s["link4"].endswith(" (1/8) (2 * (1 + 1 / 2 ^ 10)) (1 / 2 ^ 52)")
+    for link in ("link4", "link5", "link6"):
+        assert "(chainProg 3 sexticD 35) " in s[link]
+        assert link == "link4" or "(HF coef) (1/8) (1) " in s[link]
 
 
+@pytest.mark.parametrize("H_max, drift, abc, top", [
+    ("1", 3 / 2 ** 54, (65 / 32, 745 / 16, 425 / 32), Fraction(1, 2 ** 11)),
+    ("2", 5 / 2 ** 52, (65 / 16, 1841 / 8, 941 / 16), Fraction(1, 2 ** 10))])
 @pytest.mark.parametrize("n", [1, 3, 32, 1024])
-def test_the_bounds_in_the_rows_are_not_below_the_proved_ones(n):
-    exact, rounded = pc.step_bounds(n)
+def test_the_bounds_in_the_rows_are_not_below_the_proved_ones(n, H_max, drift, abc, top):
+    w = pc.WINDOWS[Fraction(H_max)]
+    exact, rounded = pc.step_bounds(n, w)
     root = pc.root_above(n)
     assert root ** 2 >= n and (root - Fraction(1, 10 ** 8)) ** 2 < n
-    assert float(exact) == pytest.approx(3 / 2 ** 52 * n ** 0.5) and Fraction(pc._up(exact)) >= exact
-    by_hand = (65 / 32 + 1927 / 16 * n ** 0.5 + 219 / 8 * (n * (n + 1)) ** 0.5) / 2 ** 53
+    assert float(exact) == pytest.approx(drift * n ** 0.5) and Fraction(pc._up(exact)) >= exact
+    by_hand = (abc[0] + abc[1] * n ** 0.5 + abc[2] * (n * (n + 1)) ** 0.5) / 2 ** 53
     assert float(rounded) == pytest.approx(by_hand) and Fraction(pc._up(rounded)) >= rounded
-    what = pc._what(pc.derive(pc.load(with_(n=n))) if n < 9 else derived(3), 6)
+    small = n if n < 9 else 3
+    what = pc._what(pc.derive(pc.load(values(H_max=H_max) | {"n": small})), 6)
     steps = int(re.search(r"k <= ([\d,]+)", what)[1].replace(",", ""))
-    assert steps * pc.step_bounds(n if n < 9 else 3)[1] <= Fraction(1, 2 ** 11)
+    assert steps * pc.step_bounds(small, w)[1] <= top
 
 
 # --- the record of the Lean runs ---
@@ -225,7 +241,8 @@ def test_the_record_belongs_to_the_files():
 def test_lean_accepted_the_proofs_and_the_example():
     assert all(set(a) <= STANDARD for a in RECORD["axioms"].values())
     assert {"link3_chain", "link4_chain", "link4_one_rho", "link5_chain", "link6_chain", "hamiltonian_chain", "links_of_check",
-            "exec_chainProg", "sexticLinks32", "sexticLinks1024", "chainS32_one_round_fewer"} <= set(RECORD["axioms"])
+            "exec_chainProg", "sexticLinks32", "sexticLinks1024", "sexticLinks32E1", "sexticLinks1024E1",
+            "chainS32_one_round_fewer", "chainS32E1_one_round_fewer"} <= set(RECORD["axioms"])
     assert all(r["exit"] == 0 for r in RECORD["runs"].values()) and set(RECORD["runs"]) == set(RECORD["headers"])
     assert RECORD["example"]["verdicts"] == dict.fromkeys("123456", pl.VERIFIED) | {"7": pc.NOT_DONE}
     rs = pc.run_chain(derived(), DIR, answer())
@@ -243,8 +260,11 @@ def test_lean_rejected_every_wrong_lagrangian():
 
 
 def test_one_round_fewer_and_two_values_of_rho_are_refused_in_lean():
-    """The statements that Lean proved: J = 36 is refused, and Link 4 forces one defect and one rho for both halves."""
-    assert "theorem chainS32_one_round_fewer : chainS32.check springsS 36 = false" in (DIR / "lean/LinksChainS.lean").read_text()
+    """The statements that Lean proved: J - 1 rounds are refused, and Link 4 forces one defect and one rho for both halves."""
+    links = (DIR / "lean/LinksChainS.lean").read_text()
+    for w in pc.WINDOWS.values():
+        c = f"chainS32{w.suffix}"
+        assert f"theorem {c}_one_round_fewer : {c}.check springsS {w.rounds - 1} = false" in links
     text = (DIR / "lean/LinksChainStep.lean").read_text()
     assert re.search(r"theorem link4_one_rho[^\n]*(\n +[^\n]*)*¬", text)
     assert "sorry" not in text and "native_decide" not in text

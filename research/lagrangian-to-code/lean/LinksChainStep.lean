@@ -195,37 +195,29 @@ lemma energy_unique {n : ℕ} {L J : (ℕ → ℝ) → (ℕ → ℝ) → ℝ} {a
 noncomputable def resid (S : Springs) (c : ChainNums ℚ) (J : ℕ) : ℝ :=
   (c.L : ℝ) ^ J * (c.h * famD (S.a₁ : ℝ) S.a₂ S.a₃ c.Qb c.Sb)
 
-/-- The exact map keeps the window, from the same two interval evaluations as the rounded one. -/
-lemma Gs_window {S : Springs} {c : ChainNums ℚ} {d b : Bd} (hd : evalB c.bond S.D = some d)
-    (hb : evalB (c.particle d) midE = some b) (e0 : 0 ≤ val b.err) (hsize : val (b.size + b.err) ≤ c.R)
-    (hSb : (c.Qb : ℝ) + 2 * (c.h * c.R) ≤ c.Sb) {n : ℕ} {M h : ℝ} {q p m : ℕ → ℝ} (st : Start c n M h q p)
+/-- The exact map keeps the window: a particle and its two springs share the energy. -/
+lemma Gs_window {S : Springs} {c : ChainNums ℚ} {em : ℝ} (hs : c.real.Signs S.a₁ S.a₂ S.a₃)
+    (hW : c.real.Shared S.a₁ S.a₂ S.a₃ em) (e0 : 0 ≤ em) (hSb : (c.Qb : ℝ) + 2 * (c.h * c.R) ≤ c.Sb)
+    {n : ℕ} {M h : ℝ} {q p m : ℕ → ℝ} (st : Start S c n M h q p)
     (hm : ∀ i < n, |m i| ≤ c.R) {i : ℕ} (hi : i < n) : |Gs S n h q p m i| ≤ c.R := by
-  have bond : ∀ b ≤ n, val d.lo ≤ famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (str n (fun i => q i + h * m i) b) ∧
-      famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (str n (fun i => q i + h * m i) b) ≤ val d.hi := fun b hb => by
-    rw [← S.hD]
-    refine evalB_range (B := c.bond) (fun i z hz => ?_) S.D hd
-    match i, hz with
-    | 0, hz =>
-      cases Option.some.inj hz
-      have k := (st.r b hb).trans (le_val_up c.Qb)
-      exact ⟨by rw [val_neg]; exact (abs_le.mp k).1, (abs_le.mp k).2⟩
-    | 6, hz =>
-      cases Option.some.inj hz
-      have k := sym_holds ((st.moved hm hb).trans hSb)
-      exact ⟨k.1, k.2.1⟩
-  have part := evalB_range (B := c.particle d) (env := midEnv (p i) h
-      (famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q i) (str n (fun i => q i + h * m i) i))
-      (famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q (i + 1)) (str n (fun i => q i + h * m i) (i + 1)))) (fun j z hz => by
-    match j, hz with
-    | 1, hz => cases Option.some.inj hz; exact ⟨(sym_holds (st.p i hi)).1, (sym_holds (st.p i hi)).2.1⟩
-    | 2, hz => cases Option.some.inj hz; exact ⟨(sym_holds st.h).1, (sym_holds st.h).2.1⟩
-    | 7, hz => cases Option.some.inj hz; exact bond i hi.le
-    | 8, hz => cases Option.some.inj hz; exact bond (i + 1) hi) midE hb
-  have k := Bd.abs_le part.1 part.2
-  rw [val_add] at hsize
-  refine le_trans (le_of_eq (congrArg abs ?_)) (k.trans (by linarith))
-  simp only [midE, mE, Expr.eval, midEnv, Gs]
-  push_cast; ring
+  obtain ⟨⟨a1, a2, a3⟩, ⟨ch0, -⟩, -⟩ := hs
+  obtain ⟨l0, c1, cell, fit⟩ := hW
+  simp only [ChainNums.real] at a1 a2 a3 ch0 l0 c1 cell fit
+  have one : ∀ b ≤ n, (c.h : ℝ) / 2 * |famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) (str n (fun i => q i + h * m i) b)|
+      ≤ famV (S.a₁ : ℝ) S.a₂ S.a₃ (str n q b) / c.lam + c.W := fun b hb =>
+    bond_shared a1.le a2 a3 ch0 l0 c1 cell (st.r b hb) ((st.moved_from hm hb).trans (by linarith))
+  have share := particle_shared l0 (st.e i hi) (one i hi.le) (one (i + 1) hi)
+  have h2 : |h / 2| ≤ c.h / 2 := by rw [abs_div, abs_two]; linarith [st.h]
+  have ch2 : (0 : ℝ) ≤ c.h / 2 := by linarith
+  have force : |h / 2 * (famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q i) (str n (fun i => q i + h * m i) i)
+      - famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q (i + 1)) (str n (fun i => q i + h * m i) (i + 1)))|
+      ≤ c.h / 2 * |famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q i) (str n (fun i => q i + h * m i) i)|
+        + c.h / 2 * |famD (S.a₁ : ℝ) S.a₂ S.a₃ (str n q (i + 1)) (str n (fun i => q i + h * m i) (i + 1))| := by
+    rw [abs_mul, ← mul_add]
+    exact mul_le_mul h2 (abs_sub _ _) (abs_nonneg _) ch2
+  have k := (abs_sub (p i) _).trans (add_le_add_right force _)
+  unfold Gs
+  linarith
 
 /-- What a certificate that is accepted says, in the form used below. -/
 structure Facts (S : Springs) (c : ChainNums ℚ) (J : ℕ) : Prop where
@@ -236,18 +228,18 @@ structure Facts (S : Springs) (c : ChainNums ℚ) (J : ℕ) : Prop where
   momentum : 2 * (2 * (c.E : ℝ) * (1 + 1 / 2 ^ 10)) ≤ (c.Pb : ℝ) ^ 2
   pos : (0 : ℝ) ≤ S.a₁ ∧ (0 : ℝ) ≤ S.a₂ ∧ (0 : ℝ) ≤ S.a₃
   start : ∀ {n : ℕ}, 1 ≤ n → n ≤ c.N → ∀ {h : ℝ} {q p : ℕ → ℝ}, |h| ≤ c.h →
-    energy n S.a₁ S.a₂ S.a₃ q p ≤ 2 * c.E * (1 + 1 / 2 ^ 10) → Start c n √((n : ℝ) + 1) h q p
-  residual : ∀ {n : ℕ} {M h : ℝ} {q p : ℕ → ℝ}, Start c n M h q p → ∀ i < n,
+    energy n S.a₁ S.a₂ S.a₃ q p ≤ 2 * c.E * (1 + 1 / 2 ^ 10) → Start S c n √((n : ℝ) + 1) h q p
+  residual : ∀ {n : ℕ} {M h : ℝ} {q p : ℕ → ℝ}, Start S c n M h q p → ∀ i < n,
     |iterate S n h q p J i| ≤ c.R ∧ |iterate S n h q p J i - Gs S n h q p (iterate S n h q p J) i| ≤ resid S c J
 
 /-- **The residual in exact arithmetic**: after J rounds at most `L^J h D(Qb, Sb)`, in the maximum norm, for every n. -/
 theorem facts {S : Springs} {c : ChainNums ℚ} {J : ℕ} (hc : c.check S J = true) : Facts S c J := by
   obtain ⟨d, b, hd, hb, C⟩ := check_unfold hc
   have hst : ∀ {n : ℕ}, 1 ≤ n → n ≤ c.N → ∀ {h : ℝ} {q p : ℕ → ℝ}, |h| ≤ c.h →
-      energy n S.a₁ S.a₂ S.a₃ q p ≤ 2 * c.E * (1 + 1 / 2 ^ 10) → Start c n √((n : ℝ) + 1) h q p :=
+      energy n S.a₁ S.a₂ S.a₃ q p ≤ 2 * c.E * (1 + 1 / 2 ^ 10) → Start S c n √((n : ℝ) + 1) h q p :=
     fun {n} hn hN {h q p} hh hH => start_of_energy C hn hN hh hH
   obtain ⟨hs, hW, hS, hI, -⟩ := C
-  obtain ⟨-, em0, hsize, hK, hL, -, -, hmu⟩ := hI
+  obtain ⟨-, em0, hShared, hK, hL, -, -, hmu⟩ := hI
   obtain ⟨w1, -, w3, -, -, hPR⟩ := hW
   have hSb : (c.Qb : ℝ) + 2 * (c.h * c.R) ≤ c.Sb := by
     obtain ⟨-, -, -, -, k5, -⟩ := hS
@@ -255,6 +247,8 @@ theorem facts {S : Springs} {c : ChainNums ℚ} {J : ℕ} (hc : c.check S J = tr
     simp only [ChainNums.real] at k5 s00 s10 N0
     linarith [mul_nonneg s10 N0]
   have G := @Gs_sub S c hs hK hL hSb
+  have hs' := hs
+  have em0' := em0
   obtain ⟨⟨a1, a2, a3⟩, ⟨ch0, cE0, Qb0, Pb0, -, N0⟩, -, ⟨-, L0, -⟩, r00, r10⟩ := hs
   have mu0 := (mul_nonneg N0 (add_nonneg r00 (mul_nonneg r10 N0))).trans hmu
   simp only [ChainNums.real] at a1 a2 a3 ch0 cE0 Qb0 Pb0 L0 mu0 w1 w3 hPR em0
@@ -265,7 +259,7 @@ theorem facts {S : Springs} {c : ChainNums ℚ} {J : ℕ} (hc : c.check S J = tr
     unfold famD; positivity
   refine ⟨cE0, R0, Pb0, mul_nonneg (pow_nonneg L0 J) A0, by linarith [mul_nonneg (add_nonneg Pb0 mu0) mu0],
     ⟨a1.le, a2, a3⟩, hst, fun {n M h q p} st => ?_⟩
-  have W := fun m hm i hi => @Gs_window S c d b hd hb em0 hsize hSb n M h q p m st hm i hi
+  have W := fun m hm i hi => @Gs_window S c _ hs' hShared em0' hSb n M h q p m st hm i hi
   have main : ∀ j, (∀ i < n, |iterate S n h q p j i| ≤ c.R) ∧
       ∀ i < n, |iterate S n h q p j i - Gs S n h q p (iterate S n h q p j) i| ≤ resid S c j := by
     intro j

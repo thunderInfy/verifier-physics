@@ -7,9 +7,9 @@ writes the Lagrangian in n coordinates, and derives from it the equations of mot
 Lagrangian (untrusted). Lean checks them for this n, and applies the theorems of LinksChainS.lean to them. The program is
 `chainProg n sexticD J` of ChainProgram.lean.
 
-Links 1 to 3 are symbolic in a1, a2, a3. Links 4 to 6 hold only at the numbers of the certificates in ChainBoundS.lean, so
-every other set of numbers is refused. Link 7, the C text, is not done here. The one-particle chain is in `pipeline.py`,
-which this module only imports.
+Links 1 to 3 are symbolic in a1, a2, a3. Links 4 to 6 hold only at the numbers of the certificates in ChainBoundS.lean
+(H_max = 1) and ChainBoundS1.lean (H_max = 2), so every other set of numbers is refused. Link 7, the C text,
+is not done here. The one-particle chain is in `pipeline.py`, which this module only imports.
 """
 from __future__ import annotations
 
@@ -37,10 +37,27 @@ FORM = "a1*s^2 + a2*s^4 + a3*s^6"
 COEFFICIENTS = ("a1", "a2", "a3")
 KEYS = {"name", "integrator", "n", "potential", "values"}
 OPTIONAL = {"masses", "springs"}
-# The certificates of ChainBoundS.lean: largest n -> theorem of LinksChainS.lean. All are for these numbers and rounds.
-THEOREMS = {32: "sexticLinks32", 1024: "sexticLinks1024"}
-VALUES = {"a1": Fraction(1, 2), "a2": Fraction(1, 4), "a3": Fraction(1, 8), "h": Fraction(1, 8), "H_max": Fraction(1)}
-ROUNDS = 37
+# The certificates are all for these numbers and for n up to one of SIZES.
+SIZES = (32, 1024)
+VALUES = {"a1": Fraction(1, 2), "a2": Fraction(1, 4), "a3": Fraction(1, 8), "h": Fraction(1, 8)}
+
+
+@dataclass(frozen=True)
+class Window:
+    """The certificates for one H_max, with the numbers of their theorems in LinksChainS.lean."""
+    suffix: str                                   # of the names of the certificates and the theorems
+    rounds: int
+    top: str                                      # link 4: the largest energy before the step
+    bits: int                                     # link 4: |rho_i| <= 2^-bits
+    drift: int                                    # link 5: H changes by at most drift 2^-bits √n per step
+    rounded: tuple[Fraction, Fraction, Fraction]  # link 6: by at most (A + B √n + C √n √(n+1)) 2^-53 per step
+    slack: int                                    # links 5 and 6: up to a sum of 2^-slack, and half of that
+
+
+WINDOWS = {
+    Fraction(1): Window("", 20, "(1 + 1 / 2 ^ 10)", 54, 3, (Fraction(65, 32), Fraction(745, 16), Fraction(425, 32)), 10),
+    Fraction(2): Window("E1", 35, "(2 * (1 + 1 / 2 ^ 10))", 52, 5, (Fraction(65, 16), Fraction(1841, 8), Fraction(941, 16)), 9),
+}
 NOT_DONE = "NOT DONE"
 MODULES = "PhysVerify.EulerLagrange\nimport PhysVerify.Conserved\nimport LinksChainS"
 OPENS = "PhysVerify PhysVerify.LagrangianToCode.StepBound PhysVerify.LagrangianToCode.StepBound.Links"
@@ -71,17 +88,19 @@ def load(spec: dict | str | Path) -> dict:
         raise Refused(f"n must be a whole number, at least 1; got {n!r}")
     _potential(spec["potential"])
     values = spec["values"]
-    if not isinstance(values, dict) or set(values) != set(VALUES):
+    if not isinstance(values, dict) or set(values) != {*VALUES, "H_max"}:
         got = sorted(values) if isinstance(values, dict) else type(values).__name__
-        raise Refused(f"`values` must have exactly the keys {list(VALUES)}, got {got}")
-    values = {k: _number(k, values[k]) for k in VALUES}
+        raise Refused(f"`values` must have exactly the keys {[*VALUES, 'H_max']}, got {got}")
+    values = {k: _number(k, values[k]) for k in (*VALUES, "H_max")}
     _masses(spec.get("masses"), n)
     _springs(spec.get("springs"), n, values)
-    if n > max(THEOREMS):
-        raise Refused(f"n = {n} is above the largest n of a certificate, {max(THEOREMS)}")
+    if n > max(SIZES):
+        raise Refused(f"n = {n} is above the largest n of a certificate, {max(SIZES)}")
     wrong = [f"{k} = {values[k]} (the certificates have {VALUES[k]})" for k in VALUES if values[k] != VALUES[k]]
+    if values["H_max"] not in WINDOWS:
+        wrong.append(f"H_max = {values['H_max']} (the certificates have {' or '.join(map(str, WINDOWS))})")
     if wrong:
-        raise Refused("no certificate in ChainBoundS.lean is for these numbers: " + ", ".join(wrong))
+        raise Refused("no certificate is for these numbers: " + ", ".join(wrong))
     return {"name": spec["name"], "integrator": RULE, "n": n, "potential": spec["potential"], "values": values}
 
 
@@ -236,8 +255,12 @@ noncomputable def coef : ℕ → ℝ := fun k => if k = 0 then {v['a1']} else if
 """
 
 
+def window(d: Derived) -> Window:
+    return WINDOWS[d.spec["values"]["H_max"]]
+
+
 def program(d: Derived) -> str:
-    return f"(chainProg {d.n} sexticD {ROUNDS})"
+    return f"(chainProg {d.n} sexticD {window(d).rounds})"
 
 
 def motion_proof(c: derivation.Claim) -> str:
@@ -296,22 +319,23 @@ def lean_items(d: Derived) -> list[Item]:
     ]
     c, h, root = [f"({v[a]})" for a in COEFFICIENTS], f"({v['h']})", f"√(({n} : ℕ) : ℝ)"
     ld, P, E = f"(LdF coef {h})", program(d), f"({v['H_max'] / 2})"
-    exact = f"(3 / 2 ^ 52 * {root})"
-    rounded = f"((65 / 32 + 1927 / 16 * {root} + 219 / 8 * ({root} * √((({n} : ℕ) : ℝ) + 1))) * MidpointRounding.u)"
-    use = (f"have k := {_theorem(n)} (n := {n}) (by norm_num) (by norm_num) (LF coef) (LdF coef {h}) (HF coef)\n"
+    w = window(d)
+    exact, (A, B, C) = f"({w.drift} / 2 ^ {w.bits} * {root})", w.rounded
+    rounded = f"(({A} + {B} * {root} + {C} * ({root} * √((({n} : ℕ) : ℝ) + 1))) * MidpointRounding.u)"
+    use = (f"have k := {_theorem(d)} (n := {n}) (by norm_num) (by norm_num) (LF coef) (LdF coef {h}) (HF coef)\n"
            "  (by simpa [coef] using is_the_chain coef) (link3.2 coef _) (energy_of_lagrangian coef)\n")
     return items + [
-        Item(4, "link4", VERIFIED, f"Link4 {n} {P} {ld} (HF coef) (defect {n} {' '.join(c)} {h}) {h} (1 + 1 / 2 ^ 10) (1 / 2 ^ 52)",
+        Item(4, "link4", VERIFIED, f"Link4 {n} {P} {ld} (HF coef) (defect {n} {' '.join(c)} {h}) {h} {w.top} (1 / 2 ^ {w.bits})",
              use + "exact k.1"),
-        Item(5, "link5", VERIFIED, f"∀ M : ℕ, M * {exact} ≤ 1 / 2 ^ 10 → "
-             f"Link5 {n} {P} (HF coef) {h} {E} (1 + 1 / 2 ^ 10) {exact} M", use + "exact k.2.1"),
-        Item(6, "link6", VERIFIED, f"∀ M : ℕ, M * {rounded} ≤ 1 / 2 ^ 11 → Link6 {n} {P} (HF coef) {h} {E} {rounded} M",
+        Item(5, "link5", VERIFIED, f"∀ M : ℕ, M * {exact} ≤ 1 / 2 ^ {w.slack} → "
+             f"Link5 {n} {P} (HF coef) {h} {E} {w.top} {exact} M", use + "exact k.2.1"),
+        Item(6, "link6", VERIFIED, f"∀ M : ℕ, M * {rounded} ≤ 1 / 2 ^ {w.slack + 1} → Link6 {n} {P} (HF coef) {h} {E} {rounded} M",
              use + "exact k.2.2"),
     ]
 
 
-def _theorem(n: int) -> str:
-    return THEOREMS[min(N for N in THEOREMS if n <= N)]
+def _theorem(d: Derived) -> str:
+    return f"sexticLinks{min(N for N in SIZES if d.n <= N)}{window(d).suffix}"
 
 
 def lean_source(d: Derived, items: list[Item]) -> str:
@@ -352,7 +376,7 @@ WHAT = {
        "        p_i  = -D1_i Ld(q,q') + defect_i - rho_i,   p'_i = D2_i Ld(q,q') - defect_i + rho_i,   |rho_i| <= {rho}\n"
        "      with the same defect_i and rho_i in both. The defect is written out in LinksChainStep.lean (`defect`).\n"
        "      So the program solves the midpoint discrete Euler-Lagrange equations only up to the defect (and rho).\n"
-       "      Range: h = {h}, H(q,p) <= 1 + 2^-10",
+       "      Range: h = {h}, H(q,p) <= {H} (1 + 2^-10)",
     5: "exact arithmetic, at {values}: |H_k - H_0| <= k * {exact}\n"
        "      after k steps of the program, H the energy of L. This is not exact conservation: the iteration stops after\n"
        "      {rounds} rounds. Range: h = {h}, H_0 <= {H}, k <= {exact_steps}",
@@ -371,10 +395,10 @@ def root_above(n: int) -> Fraction:
     return Fraction(isqrt(n * 10 ** 18) + 1, 10 ** 9)
 
 
-def step_bounds(n: int) -> tuple[Fraction, Fraction]:
+def step_bounds(n: int, w: Window) -> tuple[Fraction, Fraction]:
     """Rationals at least the bounds per step of links 5 and 6."""
-    a, b = root_above(n), root_above(n + 1)
-    return 3 * a / 2 ** 52, (Fraction(65, 32) + Fraction(1927, 16) * a + Fraction(219, 8) * a * b) / 2 ** 53
+    a, b, (A, B, C) = root_above(n), root_above(n + 1), w.rounded
+    return w.drift * a / 2 ** w.bits, (A + B * a + C * a * b) / 2 ** 53
 
 
 def _up(x: Fraction) -> str:
@@ -389,12 +413,13 @@ def _up(x: Fraction) -> str:
 
 
 def _what(d: Derived, link: int) -> str:
-    v, (exact, rounded) = d.spec["values"], step_bounds(d.n)
+    v, w = d.spec["values"], window(d)
+    exact, rounded = step_bounds(d.n, w)
     return WHAT[link].format(
         n=d.n, springs=d.n + 1, lagrangian=d.lagrangian if d.n <= 4 else f"(in {d.n} coordinates, see 1-equations-of-motion.json)",
-        values=", ".join(f"{a} = {v[a]}" for a in COEFFICIENTS), h=v["h"], H=v["H_max"], rounds=ROUNDS,
-        program=program(d)[1:-1], rho=_up(Fraction(1, 2 ** 52)), exact=_up(exact), rounded=_up(rounded),
-        exact_steps=f"{Fraction(1, 2 ** 10) // exact:,}", rounded_steps=f"{Fraction(1, 2 ** 11) // rounded:,}")
+        values=", ".join(f"{a} = {v[a]}" for a in COEFFICIENTS), h=v["h"], H=v["H_max"], rounds=w.rounds,
+        program=program(d)[1:-1], rho=_up(Fraction(1, 2 ** w.bits)), exact=_up(exact), rounded=_up(rounded),
+        exact_steps=f"{Fraction(1, 2 ** w.slack) // exact:,}", rounded_steps=f"{Fraction(1, 2 ** (w.slack + 1)) // rounded:,}")
 
 
 def _trust(link: int) -> str:

@@ -5,8 +5,10 @@ q' = q + h m, p' = 2m - p. Chain with fixed ends: n+1 bonds, r_b = q_b - q_(b-1)
 
 **Proved**, exact arithmetic, any finite n, any real B (`lean/CoupledExact.lean`): the change of H is sum_i 2 m_i (m_i - G_i(m)); it
 is 0 for a solved step; G contracts in the maximum norm with factor 2 h^2 K for a chain. **Proved**, binary64 rounding, every n up to
-the N of a certificate: the energy bound of one step and of k steps (`lean/ChainBound.lean`, section "What is proved" below). **Proved**, links 1 to 6 from the Lagrangian to `chainProg n D 37`, for the
-sextic at h = 1/8, H <= 1 and n <= 1024; Lean checks links 1 to 3 for one n at a time ([CHAIN_LINKS.md](CHAIN_LINKS.md)). Link 7 is not done.
+the N of a certificate: the energy bound of one step and of k steps (`lean/ChainBound.lean`, section "What is proved" below).
+**Proved**, links 1 to 6 from the Lagrangian to `chainProg n D J`, for the sextic at h = 1/8 and n <= 1024, with J = 20 for H <= 1 and
+J = 35 for H <= 2; Lean checks links 1 to 3 for one n at a time ([CHAIN_LINKS.md](CHAIN_LINKS.md)). Link 7 is not in that
+command; the C with loops is in [C_LOOP_READER.md](C_LOOP_READER.md).
 **Tested**: `coupled_chain.py`. **Estimated**: the columns "lined up" and "paper" of the next table.
 
 ## How the rounding error grows with n
@@ -98,7 +100,7 @@ bound is that of a slightly different system, and positions need separate variab
 
 ## What changes in links 1 to 7
 
-Status: links 1 to 6 are done, link 7 is not ([CHAIN_LINKS.md](CHAIN_LINKS.md) has the statements and the limits).
+Status: links 1 to 6 are done, link 7 is not joined to them ([CHAIN_LINKS.md](CHAIN_LINKS.md) has the statements and the limits).
 
 - **1, 2**: done, `physverify/pipeline_chain.py`. The input is n and the potential of one spring; a list of springs may be given and
   must be the chain. `pipeline.py` and `pipeline_family.py` still demand one coordinate.
@@ -106,7 +108,8 @@ Status: links 1 to 6 are done, link 7 is not ([CHAIN_LINKS.md](CHAIN_LINKS.md) h
   has partial derivatives, and a defect and a residual per particle. `Link5` and `Link6` keep the form of `LinksFamily.lean`.
 - **Rounding**: done for the chain, in `lean/ChainBound*.lean` and `lean/ChainBoundGen.py`. `StepBoundEval.lean` is used unchanged. Joined
   to the Lagrangian by `links_of_check`.
-- **7**: not done. C printer `physverify/kernel_c.py`; C reader `lean/CReader.lean`, `CReaderProof.lean`. `readStep` takes any number of variables but no
+- **7**: not joined to the command. For one file at a time, [C_LOOP_READER.md](C_LOOP_READER.md) reads C with loops back as
+  `chainProg n D J`. For one particle: C printer `physverify/kernel_c.py`; C reader `lean/CReader.lean`, `CReaderProof.lean`. `readStep` takes any number of variables but no
   loops. Unrolled, n = 3 is about 4 times today's text, near the 20,586 characters that took 24 s and 1.5 GB. n = 32 is about 35
   times (estimate: many minutes, over 10 GB), so it needs loops in the reader, which is trusted.
 - **Tests**: `test_pipeline_chain.py`; for link 7 also `test_pipeline_family.py`, `test_step_bound.py`, `test_c_reader.py`.

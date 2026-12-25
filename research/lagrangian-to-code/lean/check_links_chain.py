@@ -37,7 +37,7 @@ OURS = {
     "LinksChain": "import ChainBound\nimport PhysVerify.Deriv\n",
     "LinksChainExec": "import LinksChain\nimport PhysVerify.Discrete\n",
     "LinksChainStep": "import LinksChainExec\n",
-    "LinksChainS": "import LinksChainStep\nimport ChainBoundS\n",
+    "LinksChainS": "import LinksChainStep\nimport ChainBoundS1\n",
 }
 HEADERS = bound.HEADERS | OURS
 SPACE = f"{step.SPACE}.Links"
@@ -60,7 +60,7 @@ def stiffer : Springs where
   a₃ := 1 / 8
   reads := by decide
   hD := by intro r s; simp only [stifferD, sqE, Expr.eval, famD, springEnv]; push_cast; ring
-theorem certificate_for_other_springs : chainS32.check stiffer 37 = false := by decide +kernel
+theorem certificate_for_other_springs : chainS32.check stiffer 20 = false := by decide +kernel
 """
 
 
