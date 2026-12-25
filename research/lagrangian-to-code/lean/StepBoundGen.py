@@ -6,12 +6,12 @@ Nothing here is trusted. The script repeats the integer arithmetic of `evalB` (S
 pass; Lean then computes and compares again. A mistake here gives a file that does not compile, or a worse bound.
 
 `propose` refuses (`Refused`) with the reason: a coefficient that is not a double, a D that is not the difference
-quotient of the potential, no ball, no contraction, or 18 iterations that do not reach rounding level.
+quotient of the potential, no ball, no contraction, or more iterations needed than `MAX_J`.
 """
 import argparse
 import sys
 from fractions import Fraction as F
-from math import ceil, floor, frexp, isqrt, log2, sqrt
+from math import ceil, floor, frexp, isqrt, log, log1p, log2, sqrt
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -19,7 +19,8 @@ sys.path.insert(0, str(HERE.parents[2]))
 from physverify.expr import E as Node, parse, to_lean, to_str  # noqa: E402
 
 INDEX = {"q": 0, "p": 1, "h": 2, "lam": 3, "w": 4, "m": 5, "y": 6}
-J = 18
+J = 18           # the smallest number of iterations that `propose` chooses
+MAX_J = 72       # the largest
 ONE = 1 << 80
 U = F(1, 2**53)
 
@@ -148,8 +149,23 @@ def root_up(x: F) -> F:
     return F(isqrt(x.numerator * 2**80 // x.denominator) + 1, 2**40)
 
 
-def propose(program: tuple, energy: F, box: dict, refuse: bool = True) -> dict:
-    """The numbers of a certificate. `refuse=False` gives them also if 18 iterations are not enough (a wrong certificate)."""
+def smallest_count(contraction: F, first: F, goal: F) -> int:
+    """The smallest j >= J with contraction^j * first <= goal. The logarithm is a guess, the comparisons are exact.
+    Above 10000 the guess is the answer: it is far above the cap, and the exact powers would be too long."""
+    per_step = log(contraction) if 2 * contraction < 1 else log1p(float(contraction - 1))  # not 0, however near 1 it is
+    j = max(J, ceil(log(goal / first) / per_step))
+    if j > 10000:
+        return j
+    while contraction**j * first > goal:
+        j += 1
+    while j > J and contraction**(j - 1) * first <= goal:
+        j -= 1
+    return j
+
+
+def propose(program: tuple, energy: F, box: dict, count: int | None = None) -> dict:
+    """The numbers of a certificate, with the number J of iterations: the smallest from 18 on that leaves a residual of at
+    most 1/16 of the rounding part S0. A given `count` is taken as it is, also if it is not enough (a wrong certificate)."""
     d, coefs = parse(program[0]), [parse(c) for c in program[1]]
     for e in (d, *coefs):
         check_text(e)
@@ -191,17 +207,17 @@ def propose(program: tuple, energy: F, box: dict, refuse: bool = True) -> dict:
     if contraction >= 1:
         raise Refused(f"no contraction: L = {float(contraction):.3f}")
     s0 = grid((1 + contraction) * eta / (1 - contraction))
-    start = contraction**J * h / 2 * fam_d(hi, qb, qb + h * r)
-    if refuse and start > s0:
-        raise Refused(f"{J} iterations do not reach rounding level: L = {float(contraction):.3f}, the residual after them can "
-                      f"be {float(start):.1e}, against {float(s0):.1e} from rounding")
-    rho = grid(start + s0)
+    first = h / 2 * fam_d(hi, qb, qb + h * r)
+    j = count or smallest_count(contraction, first, s0 / 16)
+    if count is None and j > MAX_J:
+        raise Refused(f"too many iterations: L = {float(contraction):.3f}, so {j} are needed, and the cap is {MAX_J}")
+    rho = grid(contraction**j * first + s0)
     dq, dp = grid(F(y[2], ONE)), grid(pb * U + F(1, ONE))
     parts = 2 * r * rho, dq * fam_d(hi, qb, qb + dq), dp * (pb + dp / 2)
     c = F(ceil(sum(parts) / (U * energy) * 16), 16)
     return {"h": box["h"], "lam": box.get("lam"), "w": box.get("w"), "E": energy, "Hb": hb, "Qb": qb, "Pb": pb, "R": r,
             "eta": eta, "L": contraction, "S0": s0, "rho": rho, "dq": dq, "dp": dp, "c": c,
-            "N": floor(F(1, 2**9) / (c * U))}
+            "J": j, "N": floor(F(1, 2**9) / (c * U))}
 
 
 def in_units(cert: dict) -> dict:
@@ -463,7 +479,7 @@ theorem s_E1_one : s_E1.checkStep potS 1 = false := by decide +kernel
 /-! V = q^2/32 + q^6. There is a ball and L < 1, but 18 iterations do not reach rounding level. -/
 
 """
-    text += lean_pot("potStiff", STIFF) + "\n" + lean_cert("stiff_E1", propose(STIFF, F(1), ONLY_H, refuse=False))
+    text += lean_pot("potStiff", STIFF) + "\n" + lean_cert("stiff_E1", propose(STIFF, F(1), ONLY_H, count=J))
     text += """
 theorem stiff_E1_step : stiff_E1.checkStep potStiff 18 = false := by decide +kernel
 
@@ -514,14 +530,11 @@ def main() -> None:
     if ap.parse_args().write:
         for name, text in FILES.items():
             (HERE / f"{name}.lean").write_text(text())
-    for name, case in CASES.items():
-        n = in_units(propose(*case))
-        print(f"{name:11} L {n['L']:.4f}  R/sqrt(2 Hmax) {n['R']:.3f}  iterate {n['iterate']:.2f} u sqrt(2E)  "
-              f"c {n['c']} (iteration {n['c_iteration']:.1f})  log2 N {n['log2N']:.1f}")
-    try:
-        propose(STIFF, F(1), ONLY_H)
-    except Refused as why:
-        print(f"q^2/32 + q^6: refused, {why}")
+    for name, case in (CASES | {"stiff": (STIFF, F(1), ONLY_H)}).items():
+        cert = propose(*case)
+        n = in_units(cert)
+        print(f"{name:11} J {cert['J']}  L {n['L']:.4f}  R/sqrt(2 Hmax) {n['R']:.3f}  "
+              f"iterate {n['iterate']:.2f} u sqrt(2E)  c {n['c']} (iteration {n['c_iteration']:.1f})  log2 N {n['log2N']:.1f}")
 
 
 if __name__ == "__main__":

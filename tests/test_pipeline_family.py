@@ -20,7 +20,8 @@ from physverify.kernel import qvalue
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "research/lagrangian-to-code"
 RECORD = json.loads((DIR / "lean/check_family.json").read_text())
-SEXTIC, OTHER = (json.loads((DIR / f"{n}.json").read_text()) for n in ("sextic", "sextic-other"))
+FILES = {n: json.loads((DIR / f"{n}.json").read_text()) for n in ("sextic", "sextic-other", "sextic-stiff", "sextic-stiffer")}
+SEXTIC, OTHER, STIFF, STIFFER = FILES.values()
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -101,6 +102,46 @@ def test_the_statements_round_up():
     assert b.step == c["c"] * Fraction(1, 2 ** 53) * d.values["E"]
 
 
+# --- the number of iterations ---
+
+@pytest.mark.parametrize("spec, count", [
+    (SEXTIC, 18), (OTHER, 18), (spec_of("1/2", "7/32", "7/32"), 19), (spec_of("1/2", "1/4", "1/4"), 20), (STIFF, 35),
+    (STIFFER, 59)])
+def test_the_count_is_the_smallest_that_the_rule_allows(spec, count):
+    """At least 18, and the residual after the iterations is at most 1/16 of the rounding part S0."""
+    d = derived(spec)
+    c, h = d.cert, d.values["h"]
+    first = h / 2 * pf.generator().fam_d([d.values[a] for a in pf.POWERS], c["Qb"], c["Qb"] + h * c["R"])
+    assert c["J"] == count and c["L"] ** count * first <= c["S0"] / 16
+    assert count == 18 or c["L"] ** (count - 1) * first > c["S0"] / 16
+
+
+def test_program_statements_and_row_have_the_one_count():
+    d = derived(STIFFER)
+    assert d.program == pq.program(pf.numeric(d.values)[0], 59) and "; 59 times: (" in d.program_text
+    items = {i.name: i.statement for i in pf.lean_items(d)}
+    assert items[pl.PIN] == "cProgram = prog pot.D 59" and items["check_step"] == "cert.checkStep pot 59 = true"
+    row = pf._what(d, 5)
+    assert "stops after 59 iterations" in row and "the untrusted proposer chose" in row
+
+
+def test_the_cap(monkeypatch):
+    """One below the count needed refuses, the count itself does not."""
+    gen = pf.generator()
+    monkeypatch.setattr(gen, "MAX_J", 58)
+    with pytest.raises(pl.Refused, match="L = 0.545, so 59 are needed, and the cap is 58"):
+        derived(STIFFER)
+    monkeypatch.setattr(gen, "MAX_J", 59)
+    assert derived(STIFFER).cert["J"] == 59
+
+
+@pytest.mark.parametrize("below_one, least", [(1, 10 ** 24), (2 ** 20, 10 ** 18), (2 ** 60, 10 ** 6)])
+def test_a_contraction_near_one_is_counted_at_once(below_one, least):
+    """The powers of such an L are not computed exactly: the count is far above the cap."""
+    count = pf.generator().smallest_count(1 - Fraction(below_one, 2 ** 80), Fraction(1), Fraction(1, 2 ** 53))
+    assert count > least
+
+
 # --- dispatch and refusals ---
 
 def test_the_file_decides_the_module(tmp_path):
@@ -147,8 +188,8 @@ def with_values(**change) -> dict:
     ({**SEXTIC, "eom": "q_ddot = -q"}, ""),
     ({**SEXTIC, "integrator": "midpoint"}, ""),
     ({k: v for k, v in SEXTIC.items() if k != "values"}, ""),
-    (spec_of("1/32", None, "1"), "18 iterations do not reach rounding level"),
-    (spec_of("1/2", "1", "1"), "18 iterations do not reach rounding level"),
+    (spec_of("1/2", "2", "2"), "too many iterations: L = 0.627, so 76 are needed, and the cap is 72"),
+    (spec_of("1/2", "1", "1", E="2"), "no ball: the bound of |m| grows without limit"),
 ])
 def test_refused_with_the_reason(spec, why, tmp_path, capsys):
     assert why in refusal(spec, tmp_path, capsys)
@@ -196,7 +237,7 @@ def test_a_measured_drift_above_the_bound_fails_link_7b(no_c, monkeypatch):
 
 # --- C: a TEST ---
 
-@pytest.mark.parametrize("spec", [SEXTIC, OTHER])
+@pytest.mark.parametrize("spec", FILES.values(), ids=FILES)
 def test_c_and_one_run(spec, tmp_path, monkeypatch):
     monkeypatch.setattr(pf, "RUN_STEPS", 20000)
     d = derived(spec)
@@ -228,32 +269,41 @@ def test_the_record_belongs_to_the_files():
               "out = [c.sources(), c.base.sha256(Path(c.__file__)), c.base.sha256(c.base.LEAN / 'lake-manifest.json'),"
               " (c.base.LEAN / 'lean-toolchain').read_text().strip(),"
               " {n: hashlib.sha256(c.text(c.derived(n)).encode()).hexdigest() for n in c.POTENTIALS},"
-              " {n: sorted(w[2], key=str) for n, w in c.wrong(c.derived('sextic')).items()}]")
+              " {n: sorted(w[2], key=str) for n, w in c.wrong(c.derived('sextic'), c.derived(c.STIFFEST)).items()},"
+              " {n: [s for _, s, _ in c.too_few(c.derived(n))] for n in [c.STIFFEST]}]")
     assert now == [RECORD["sources"], RECORD["check_py_sha256"], RECORD["lake_manifest_sha256"], RECORD["toolchain"],
                    {n: r["chain_sha256"] for n, r in RECORD["potentials"].items()},
-                   {n: w["must_not_be_verified"] for n, w in RECORD["wrong"].items()}]
+                   {n: w["must_not_be_verified"] for n, w in RECORD["wrong"].items()},
+                   {n: list(few) for n, few in RECORD["too_few"].items()}]
 
 
-def test_lean_accepted_both_potentials():
-    assert set(RECORD["potentials"]) == {"sextic", "sextic-other"}
+def test_lean_accepted_all_potentials():
+    assert set(RECORD["potentials"]) == set(FILES)
     for name, r in RECORD["potentials"].items():
         assert r["links"] == dict.fromkeys([*"123456", "7a"], pl.VERIFIED) and not r["rejected"]
         assert set().union(*r["axioms"].values()) <= STANDARD
-        assert set(r["axioms"]) == {i.name for i in pf.lean_items(derived(SEXTIC if name == "sextic" else OTHER))}
+        assert set(r["axioms"]) == {i.name for i in pf.lean_items(derived(FILES[name]))}
         assert r["wall_s"] < 300 and r["peak_kb"] < 6 * 1024 ** 2
 
 
 def test_lean_rejected_every_wrong_chain():
-    assert len(RECORD["wrong"]) == 9
+    assert len(RECORD["wrong"]) == 11
     for name, w in RECORD["wrong"].items():
         assert w["must_not_be_verified"] and w["rejected"], name
         assert all(w["links"][str(n)] == pl.UNKNOWN for n in w["must_not_be_verified"]), name
 
 
+def test_lean_proved_that_fewer_iterations_fail():
+    """The same certificate, and so the same rho and c, with 58 iterations and with 18."""
+    few = RECORD["too_few"]["sextic-stiffer"]
+    assert set(few) == {"cert.checkStep pot 58 = false", "cert.checkStep pot 18 = false"}
+    assert all(set(axioms) <= STANDARD for axioms in few.values())
+
+
 def test_nothing_is_written_for_one_potential():
-    """The two Lean files differ only in the generated part, and the program names neither potential."""
-    general = [pf.preamble(derived(s)).split("/-! ### Generated from the input file -/")[0] for s in (SEXTIC, OTHER)]
-    assert general[0] == general[1]
+    """The Lean files differ only in the generated part, and the program names no potential."""
+    general = [pf.preamble(derived(s)).split("/-! ### Generated from the input file -/")[0] for s in FILES.values()]
+    assert len(set(general)) == 1
     assert "sextic" not in Path(pf.__file__).read_text()
 
 

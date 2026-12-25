@@ -29,7 +29,6 @@ from .variational import NotPolynomial, Poly, p_add, p_const, p_mul, p_var, to_p
 
 HERE = pipeline.ROOT / "research/lagrangian-to-code/lean"
 FILES = ("StepBoundEval", "StepBoundIterate", "StepBoundFamily", "StepBoundRun", "LinksFamily")
-ITERATIONS = pipeline_quartic.ITERATIONS
 POWERS = {"a1": 2, "a2": 4, "a3": 6}
 SYMBOLS = {"q": {"dim": "L"}, "a1": {"dim": "T^-2"}, "a2": {"dim": "L^-2 T^-2"}, "a3": {"dim": "L^-4 T^-2"}}
 FORM = "q_dot^2/2 - a1*q^2 - a2*q^4 - a3*q^6"
@@ -204,10 +203,10 @@ def derive(spec: dict) -> Derived:
     order = ["h", "a1", "a2", "a3", "q", "q_dot", "p"]
     eom, H = pipeline._motion(L, "q")
     Ld, D = pipeline._midpoint(Le, "q"), _symbolic_slope(L, _terms(spec["lagrangian"]))
-    energy_text = pipeline._over_denominator(H, order)
+    energy_text, cert = pipeline._over_denominator(H, order), certificate(values)
     here = to_poly(parse(energy_text), {"q_dot": p_var("p")} | {a: p_const(values[a]) for a in POWERS})
-    return Derived(spec, pipeline._show(eom, order), energy_text, Ld, pipeline_quartic.program(numeric(values)[0]),
-                   pipeline._over_denominator(here, ["p", "q"]), _defect(Ld, D), certificate(values))
+    return Derived(spec, pipeline._show(eom, order), energy_text, Ld, pipeline_quartic.program(numeric(values)[0], cert["J"]),
+                   pipeline._over_denominator(here, ["p", "q"]), _defect(Ld, D), cert)
 
 
 # ---------------------------------------------------------------- the numbers in the statements
@@ -224,7 +223,7 @@ class Bounds:
 def bounds(d: Derived) -> Bounds:
     gen, c, h = generator(), d.cert, d.values["h"]
     D = gen.fam_d([d.values[a] for a in POWERS], c["Qb"], c["Qb"] + h * c["R"])
-    rho = _up(c["L"] ** ITERATIONS * h / 2 * D)
+    rho = _up(c["L"] ** c["J"] * h / 2 * D)
     return Bounds(rho, _up(2 * c["R"] * rho), c["c"] * gen.U * d.values["E"], c["N"])
 
 
@@ -308,7 +307,7 @@ def lean_items(d: Derived) -> list[Item]:
               Item(3, "link3", VERIFIED, f"(Expr.dimOf {t['ctx']} {t['discreteLagrangian']}).isSome = true ∧ "
                    "Link3 lagrangian discreteLagrangian", LINK3_PROOF)]
     side = [
-        (PIN, f"cProgram = prog pot.D {ITERATIONS}", "rfl"),
+        (PIN, f"cProgram = prog pot.D {d.cert['J']}", "rfl"),
         (VALUES, f"IsLagrangian lagrangian {at}",
          "intro q v\nsimp [lagrangian, Expr.eval, lagEnv, zpow_ofNat]\ntry ring"),
         (COEFS, f"HasCoefs pot {at}", "intro env\nrefine ⟨?_, ?_, ?_⟩ <;> norm_num [pot, Expr.eval]"),
@@ -318,7 +317,7 @@ def lean_items(d: Derived) -> list[Item]:
          "repeat' first | exact trivial | exact roundable_lit (by decide +kernel) | refine ⟨?_, ?_⟩"),
         ("D_no_division", "∀ env : ℕ → ℝ, pot.D.physOK env", "intro env\nsimp [pot, Expr.physOK]"),
         ("check_iterate", "cert.checkIter pot = true", "decide +kernel"),
-        ("check_step", f"cert.checkStep pot {ITERATIONS} = true", "decide +kernel"),
+        ("check_step", f"cert.checkStep pot {d.cert['J']} = true", "decide +kernel"),
         ("step_size_in_box", f"∀ env : ℕ → ℝ, env 2 = {h} → cert.InBox env", BOX_PROOF)]
     items += [Item(4, name, VERIFIED, statement, proof) for name, statement, proof in side]
     items += [
@@ -426,7 +425,8 @@ WHAT = {
        "      Range: h = {h}, H(q,p) <= {limit}",
     5: "exact arithmetic, at {values}: |H_n - H_0| <= n * {exact_step}\n"
        "      after n program steps, H = {hamiltonian}, which is the energy of L at these values.\n"
-       "      This is not exact conservation: the solver stops after 18 iterations. Range: h = {h}, H_0 <= {start}, n <= {N}",
+       "      This is not exact conservation: the solver stops after {J} iterations, a number that\n"
+       "      the untrusted proposer chose and Lean checked with the bound. Range: h = {h}, H_0 <= {start}, n <= {N}",
     6: "doubles, at {values}: with every operation rounded to nearest, |H_n - H_0| <= n * {step}\n"
        "      after n program steps, H = {hamiltonian} evaluated exactly on the computed states; no operation\n"
        "      overflows or divides by 0. The bound is absolute, {c} u E per step with u = 2^-53 and E = {E}: for H_0 far\n"
@@ -443,7 +443,7 @@ def _what(d: Derived, n: int) -> str:
     fill = {"q": d.q, "eom": d.eom, "energy": d.energy, "hamiltonian": d.hamiltonian, "defect": d.defect,
             "values": ", ".join(f"{a} = {v[a]}" for a in POWERS), "h": v["h"], "E": v["E"], "start": 2 * v["E"],
             "limit": energy_limit(d), "rho": f"{float(b.rho):.3g}", "exact_step": f"{float(b.exact_step):.3g}",
-            "step": f"{float(b.step):.3g}", "c": d.cert["c"], "N": b.N}
+            "step": f"{float(b.step):.3g}", "c": d.cert["c"], "J": d.cert["J"], "N": b.N}
     return (WHAT.get(n) or pipeline.WHAT[n]).format(**fill)
 
 

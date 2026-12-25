@@ -1,0 +1,18 @@
+{
+  "name": "sextic oscillator without the term q^4, stiffer",
+  "coordinates": ["q"],
+  "symbols": {
+    "q": {"dim": "L"},
+    "a1": {"dim": "T^-2"},
+    "a3": {"dim": "L^-4 T^-2"}
+  },
+  "lagrangian": "q_dot^2/2 - a1*q^2 - a3*q^6",
+  "domain": [],
+  "integrator": "energy-keeping",
+  "values": {
+    "a1": "1/32",
+    "a3": "1",
+    "h": "1/8",
+    "E": "1"
+  }
+}

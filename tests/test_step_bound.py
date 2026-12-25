@@ -107,7 +107,6 @@ def test_n_steps_of_every_certificate(certs):
     ("(S[0].replace('0.125', '0.1'), ('0.5', '0.25', '0.1'))", "the coefficient 1/10 is not a double"),
     ("(S[0].replace('0.5 +', '0.5 -'), S[1])", "D is not the difference quotient"),
     ("(S[0].replace('0.25*(q*q + y*y)', '0.25*(q*q - y*y)'), S[1])", "D is not the difference quotient"),
-    ("STIFF", "18 iterations do not reach rounding level"),
     ("('(q + y)*200', ('200', '0', '0'))", "no ball"),
     ("('(q + y)*(0.5 + (-0.25)*(q*q + y*y))', ('0.5', '-0.25', '0'))", "can be negative"),
     ("('(q + y)/2', ('0.5', '0', '0'))", "not supported"),
