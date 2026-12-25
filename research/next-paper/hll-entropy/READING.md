@@ -6,7 +6,7 @@ DAVIS speeds, `sL = min(uL-aL, uR-aR)`, `sR = max(uL+aL, uR+aR)`?
 **STOP RULE 1 did not fire.** We found no proof for DAVIS or for a condition that implies it, and no
 sharp condition. One paper states it without proof (Bouchut 2005). One recent paper says the
 analogous Lax-Friedrichs choice is not covered by its theory (arXiv 2611.41072, Remark 3.3).
-This is a statement about what we read, not about everything in print. Three sources
+This is a statement about what we read, not about everything in print. Four sources
 could only be seen through secondary notes; they are marked.
 
 How read: **full** = the relevant sections read completely; **part** = theorem statements and their
@@ -14,7 +14,8 @@ hypotheses only; **secondary** = the original was not freely available, so we re
 
 | Source | Read | Statement, with speed hypothesis | Settles it? |
 |---|---|---|---|
-| Bouchut 2005, ESAIM Proc. 15, doi 10.1051/proc:2005020 | part (Sec. 3) | Sec. 3.7: "One can prove entropy inequalities and invariant domains properties if c1 ≤ λj(U) ≤ c2"; the best choice is then given as (3.25), the inf and sup over U = Ul, Ur. **That is DAVIS.** No proof there; the range of U is not specified. It refers to his 2004 book, which we could not read | Asserts it, does not prove it |
+| Bouchut 2005, ESAIM Proc. 15, doi 10.1051/proc:2005020 | part (Sec. 3) | Sec. 3.7: "One can prove entropy inequalities and invariant domains properties if c1 ≤ λj(U) ≤ c2"; the best choice is then given as (3.25), the inf and sup over U = Ul, Ur. **That is DAVIS.** No proof there; the range of U is not specified. It refers to the 2004 book (next row) | Asserts it, does not prove it |
+| Bouchut 2004, book (reference below) | part (pp. 30-38 and 41-45 in the text layer; the rest only by keyword; page images not checked) | HLL, p. 33: (2.113), the inf and sup of the eigenvalues over Ul, Ur, is a "local optimization" of the subcharacteristic condition (2.112). **That is DAVIS.** Invariant domains and entropy are "analyzed similarly as for the Lax–Friedrichs flux", with no theorem; for that flux, p. 31 leaves the details to other papers (the book's refs. 17, 35, 36) under extra convexity assumptions, and p. 32 calls the same kind of choice for Rusanov "of course not fully justified". HLLC, Prop. 2.21, p. 44: the Suliciu/HLLC solver with the explicit relaxation speeds (2.145)-(2.146) satisfies "the maximum principle on the specific entropy", in our terms the minimum principle on s, if (2.160) holds and (2.142)-(2.144) hold at fixed entropy; gamma law `α = (γ+1)/2` | No proof for DAVIS found in the parts we read; one may exist elsewhere, for example in the works cited there. Prop. 2.21 is the known positive result for HLLC, but its speeds are not the DAVIS speeds |
 | Bouchut, Klingenberg, Waagan, relaxation solver for ideal MHD, part II | part (Secs. 2-3) | Prop. 2.1 and 3.2: the 3-wave (HLLC-type) solver is positive and satisfies the entropy inequalities for **all** data with the explicit speeds (3.13): `cl = ρl a0l + α ρl((ul-ur)+ + (πr-πl)+/(ρl aql+ρr aqr))`, mirror for `cr`, `a0l >= aql` as fixed by the proposition; ideal gas `α = (γ+1)/2` | Closest proved cheap choice. The HLL state with the same outer speeds is a convex combination of the two star states, so it gets the bound too. DAVIS speeds can be smaller, so it does not imply DAVIS |
 | Tadmor 1986, Appl. Numer. Math. 2 | full (Sec. 4) | (4.4) for Godunov, by averaging exact Riemann solutions; (4.5)-(4.8) for Lax-Friedrichs with Δt/Δx "sufficiently small" | No: no explicit speed |
 | Harten, Lax, van Leer 1983, SIAM Rev. 25 | secondary | Thm 3.1: Jensen on the average of the exact solution; the speeds must bound the signal speeds | No |
@@ -44,6 +45,10 @@ hypotheses only; **secondary** = the original was not freely available, so we re
 Citations of Einfeldt 1988, Einfeldt et al. 1991, Batten et al. 1997 and of arXiv 2111.04722,
 2403.13420, 2102.03801 were followed forward once (OpenAlex, filtered on entropy terms). The
 relevant hits are in the table.
+
+Reference for the book: F. Bouchut, *Nonlinear Stability of Finite Volume Methods for Hyperbolic Conservation Laws and
+Well-Balanced Schemes for Sources*, Birkhäuser, 2004. Its s has the same sign as ours (`T ds = de + p d(1/ρ)`, (1.12)), and
+(2.165)-(2.166) bound it from below, so "maximum principle" there means the minimum principle here.
 
 Two facts used later: (i) enlarging either speed keeps the bound, because the resulting HLL state is a
 convex combination of the old one with UL or UR; (ii) the HLL state is a convex combination of the
