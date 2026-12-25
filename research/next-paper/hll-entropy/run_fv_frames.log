@@ -1,0 +1,41 @@
+ok = q >= 1 - 1e-10 in all 21 frames
+A HLL  DAVIS     CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+A HLL  EINFELDT  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+A HLL  OWN       CFL 1.0: step 1 ok, later 0.988250 (c=0.5) | CFL 0.9: step 1 ok, later 0.989804 (c=0.5) | CFL 0.5: step 1 ok, later 0.995409 (c=0.75)
+A HLL  PVRS      CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+A HLL  PVRS+MIN  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+A HLLC DAVIS     CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+A HLLC EINFELDT  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+A HLLC OWN       CFL 1.0: step 1 ok, later 0.986149 (c=0.75) | CFL 0.9: step 1 ok, later 0.987618 (c=0.75) | CFL 0.5: step 1 ok, later 0.992787 (c=0.75)
+A HLLC PVRS      CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+A HLLC PVRS+MIN  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+C HLL  DAVIS     CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+C HLL  EINFELDT  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+C HLL  OWN       CFL 1.0: step 1 ok, later 0.918245 (c=0.0) | CFL 0.9: step 1 ok, later 0.928252 (c=0.0) | CFL 0.5: step 1 ok, later 0.956769 (c=0.0)
+C HLL  PVRS      CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+C HLL  PVRS+MIN  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+C HLLC DAVIS     CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+C HLLC EINFELDT  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+C HLLC OWN       CFL 1.0: step 1 ok, later 0.918245 (c=0.0) | CFL 0.9: step 1 ok, later 0.928252 (c=0.0) | CFL 0.5: step 1 ok, later 0.956769 (c=0.0)
+C HLLC PVRS      CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+C HLLC PVRS+MIN  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+D HLL  DAVIS     CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+D HLL  EINFELDT  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+D HLL  OWN       CFL 1.0: step 1 0.976619 (c=-1.25), later 0.923298 (c=-1.25) | CFL 0.9: step 1 0.983903 (c=-1.25), later 0.931129 (c=-1.25) | CFL 0.5: step 1 ok, later 0.960719 (c=-1.25)
+D HLL  PVRS      CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+D HLL  PVRS+MIN  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+D HLLC DAVIS     CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+D HLLC EINFELDT  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+D HLLC OWN       CFL 1.0: step 1 0.976619 (c=-1.25), later 0.923298 (c=-1.25) | CFL 0.9: step 1 0.983903 (c=-1.25), later 0.931129 (c=-1.25) | CFL 0.5: step 1 ok, later 0.960719 (c=-1.25)
+D HLLC PVRS      CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+D HLLC PVRS+MIN  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+E HLL  DAVIS     CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+E HLL  EINFELDT  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+E HLL  OWN       CFL 1.0: step 1 ok, later 0.943124 (c=0.25) | CFL 0.9: step 1 ok, later 0.945166 (c=0.0) | CFL 0.5: step 1 ok, later 0.968269 (c=0.0)
+E HLL  PVRS      CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+E HLL  PVRS+MIN  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+E HLLC DAVIS     CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+E HLLC EINFELDT  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+E HLLC OWN       CFL 1.0: step 1 ok, later 0.943124 (c=0.25) | CFL 0.9: step 1 ok, later 0.945166 (c=0.0) | CFL 0.5: step 1 ok, later 0.968269 (c=0.0)
+E HLLC PVRS      CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
+E HLLC PVRS+MIN  CFL 1.0: step 1 ok, later ok | CFL 0.9: step 1 ok, later ok | CFL 0.5: step 1 ok, later ok
