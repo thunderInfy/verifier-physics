@@ -23,6 +23,7 @@ uv run pytest -q tests/ --ignore=tests/test_lean.py                             
 | `uv run python -m physverify <theory.json> <evidence.json>...` | a theory against data ([docs/theories.md](docs/theories.md)) |
 | `uv run python -m physverify.claims claims/` | derivations and conserved quantities; needs Lean ([docs/derivations.md](docs/derivations.md)) |
 | `uv run python -m physverify.variational benchmark/variational/ benchmark/kernels/` | integrators, update maps, kernels; conservation claims need Lean ([docs/variational.md](docs/variational.md)) |
+| `uv run python -m physverify.pipeline research/lagrangian-to-code/oscillator.json --out DIR` | from the oscillator's Lagrangian to a C program, one row per link; needs Lean; exits 1 while the rounding link is open ([README](research/lagrangian-to-code/README.md)) |
 | `uv run python -m physverify.schemes <spec.json>... [--lean]` | discrete schemes ([docs/schemes.md](docs/schemes.md)) |
 | `uv run python -m physverify.reconstruction` | WENO, ENO, cell-average and limiter claims ([docs/reconstruction.md](docs/reconstruction.md)) |
 
@@ -245,6 +246,7 @@ The function-level account is [docs/TRUST.md](docs/TRUST.md): 23,168 of 31,414 c
 | [docs/theories.md](docs/theories.md) | theories against data: checks, outcomes, statistics, the interval arithmetic and its known fault, data sources |
 | [docs/derivations.md](docs/derivations.md) | Euler–Lagrange and conserved-quantity claims: Lean statements, meaning theorems, benchmark, measured run |
 | [docs/variational.md](docs/variational.md) | discrete Lagrangians, explicit update maps, straight-line kernels and their C path |
+| [research/lagrangian-to-code/](research/lagrangian-to-code/README.md) | one Lagrangian to one C program: what is proved, tested and trusted at each link |
 | [docs/schemes.md](docs/schemes.md) | scheme checks, the check-to-claim table, denominators, float studies, entropy, order and stability, shock speed, stated identities |
 | [docs/spec-format.md](docs/spec-format.md) | the fields of a scheme spec, the expression language, the keys under `claims`, what makes a spec invalid |
 | [docs/limiters.md](docs/limiters.md) | five-point stencils: sign cells, TVD both ways, truncation per branch, global order by norm |
