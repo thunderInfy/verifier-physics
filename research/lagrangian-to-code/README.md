@@ -26,7 +26,7 @@ With this rule any other Lagrangian, except this one with the potential's sign f
 
 Links 4 and 5 hold for all `h > 0` and `w > 0`; link 6 only on its range. There `eps(10^6)` is 7.2e-9, rounded up.
 The energy in link 6 is evaluated exactly on the computed `q` and `p`. How the bound is proved is in
-[ROUNDING.md](ROUNDING.md).
+[ROUNDING.md](ROUNDING.md). Its second part proves the same kind of bound for a nonlinear oscillator.
 
 ## Output
 

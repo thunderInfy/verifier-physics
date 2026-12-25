@@ -649,4 +649,95 @@ theorem step_energy {env env' : ℕ → ℝ} {t : List Check} (hh : env 2 ∈ Se
   calc _ ≤ 30 * (P ^ 2 * u) := by linarith
     _ = 60 * u * quarticH lam w q p := by rw [hP]; ring
 
+/-! ### Any number of steps -/
+
+/-- **Energy drift of the binary64 program.** Let `z 0, z 1, ...` be states of the program, each a rounded run from the
+one before, with `h ∈ [0, 1/8]`, `lam ∈ [0, 4]`, `w ∈ [1/4, 2]` and `H(z 0) ∈ [2^-10, 2]`. Then for every `N ≤ 2^37`
+the exactly evaluated energy has moved by at most `N * 2^-47 * H(z 0)`, and no operation of the `N` steps overflows. -/
+theorem quartic_energy_drift (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check) (N : ℕ)
+    (hh : z 0 2 ∈ Set.Icc (0 : ℝ) (1 / 8)) (hlam : z 0 3 ∈ Set.Icc (0 : ℝ) 4)
+    (hw : z 0 4 ∈ Set.Icc (1 / 4 : ℝ) 2) (hH : energy (z 0) ∈ Set.Icc ((2 : ℝ) ^ (-10 : ℤ)) 2)
+    (hrun : ∀ k < N, RExec (quarticProg 18) (z k) (z (k + 1)) (tr k)) (hN : N ≤ 2 ^ 37) :
+    |energy (z N) - energy (z 0)| ≤ driftBound N * energy (z 0) ∧ ∀ k < N, ∀ c ∈ tr k, c.Ok := by
+  suffices h : (z N 2 = z 0 2 ∧ z N 3 = z 0 3 ∧ z N 4 = z 0 4) ∧
+      |energy (z N) - energy (z 0)| ≤ driftBound N * energy (z 0) ∧ ∀ k < N, ∀ c ∈ tr k, c.Ok from h.2
+  obtain ⟨hHlo, hHhi⟩ := hH
+  have hH0 : 0 < energy (z 0) := lt_of_lt_of_le (by positivity) hHlo
+  induction N with
+  | zero => simp [driftBound]
+  | succ N ih =>
+    obtain ⟨⟨k₂, k₃, k₄⟩, hd, hok⟩ := ih (fun k hk => hrun k (by omega)) (by omega)
+    have hu := u_pos
+    -- the drift so far is at most H₀/1000
+    have hsmall : driftBound N ≤ 1 / 1000 := by
+      have h' : (N : ℝ) ≤ 2 ^ 37 := by exact_mod_cast (by omega : N ≤ 2 ^ 37)
+      calc driftBound N ≤ 2 ^ 37 * (2 : ℝ) ^ (-47 : ℤ) := by unfold driftBound; gcongr
+        _ ≤ 1 / 1000 := by norm_num [zpow_neg]
+    have hq : driftBound N * energy (z 0) ≤ 1 / 1000 * energy (z 0) := mul_le_mul_of_nonneg_right hsmall hH0.le
+    obtain ⟨hl, hr⟩ := abs_le.mp (hd.trans hq)
+    have hlo : (2 : ℝ) ^ (-11 : ℤ) ≤ energy (z N) := by
+      have : (2 : ℝ) ^ (-10 : ℤ) = 2 * 2 ^ (-11 : ℤ) := by norm_num [zpow_neg]
+      have : (0 : ℝ) < 2 ^ (-11 : ℤ) := by positivity
+      linarith
+    obtain ⟨hs, ho, j₂, j₃, j₄⟩ := step_energy (by rw [k₂]; exact hh) (by rw [k₃]; exact hlam)
+      (by rw [k₄]; exact hw) hlo (by linarith) (hrun N (by omega))
+    refine ⟨⟨j₂.trans k₂, j₃.trans k₃, j₄.trans k₄⟩, ?_, ?_⟩
+    · have h1 : 60 * u * energy (z N) ≤ 64 * u * energy (z 0) := by
+        have : 60 * u * energy (z N) ≤ 60 * u * (1.001 * energy (z 0)) :=
+          mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+        have : 0 < u * energy (z 0) := by positivity
+        linarith
+      have h2 := abs_sub_le (energy (z (N + 1))) (energy (z N)) (energy (z 0))
+      rw [driftBound_eq] at hd ⊢
+      push_cast
+      calc _ ≤ 64 * u * energy (z 0) + 64 * N * u * energy (z 0) := by linarith
+        _ = _ := by ring
+    · intro k hk
+      rcases Nat.lt_succ_iff_lt_or_eq.mp hk with h | rfl
+      · exact hok k h
+      · exact ho
+
+/-- **A million steps**: under the same hypotheses the energy stays within `1e-8 H(z 0)` of its initial value for every
+`N ≤ 10^6`. -/
+theorem quartic_energy_drift_million (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check) (N : ℕ)
+    (hh : z 0 2 ∈ Set.Icc (0 : ℝ) (1 / 8)) (hlam : z 0 3 ∈ Set.Icc (0 : ℝ) 4)
+    (hw : z 0 4 ∈ Set.Icc (1 / 4 : ℝ) 2) (hH : energy (z 0) ∈ Set.Icc ((2 : ℝ) ^ (-10 : ℤ)) 2)
+    (hrun : ∀ k < N, RExec (quarticProg 18) (z k) (z (k + 1)) (tr k)) (hN : N ≤ 10 ^ 6) :
+    |energy (z N) - energy (z 0)| ≤ 1 / 10 ^ 8 * energy (z 0) ∧ ∀ k < N, ∀ c ∈ tr k, c.Ok := by
+  obtain ⟨h, hok⟩ := quartic_energy_drift z tr N hh hlam hw hH hrun (hN.trans (by norm_num))
+  refine ⟨h.trans (mul_le_mul_of_nonneg_right ?_ (le_trans (by positivity) hH.1)), hok⟩
+  refine le_trans ?_ driftBound_million
+  unfold driftBound
+  have : (N : ℝ) ≤ ((10 ^ 6 : ℕ) : ℝ) := by exact_mod_cast hN
+  gcongr
+
+/-- **Runs exist**: from every environment there is an endless rounded run of the program, so the theorems above are
+about something. -/
+theorem quartic_run_exists (env : ℕ → ℝ) :
+    ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check), z 0 = env ∧
+      ∀ k, RExec (quarticProg 18) (z k) (z (k + 1)) (tr k) := by
+  have i₁ : (1 : ℝ) ∈ F64 := by simpa using intCast_mem_F64 (m := 1) (by norm_num)
+  have i₂ : (2 : ℝ) ∈ F64 := by simpa using intCast_mem_F64 (m := 2) (by norm_num)
+  have i₄ : (4 : ℝ) ∈ F64 := by simpa using intCast_mem_F64 (m := 4) (by norm_num)
+  have l₂ : ((((1 : ℚ) / 2).num : ℝ) ∈ F64) ∧ ((((1 : ℚ) / 2).den : ℝ) ∈ F64) :=
+    ⟨by norm_num; exact i₁, by norm_num; exact i₂⟩
+  have l₄ : ((((1 : ℚ) / 4).num : ℝ) ∈ F64) ∧ ((((1 : ℚ) / 4).den : ℝ) ∈ F64) :=
+    ⟨by norm_num; exact i₁, by norm_num; exact i₄⟩
+  have l₁ : (((2 : ℚ).num : ℝ) ∈ F64) ∧ (((2 : ℚ).den : ℝ) ∈ F64) := ⟨by simpa using i₂, by simpa using i₁⟩
+  refine RExec.exists_run (quarticProg 18) (fun s hs => ?_) env
+  have hs' : s ∈ initStep ∨ s ∈ iterStep ∨ s ∈ finalStep := by
+    simp only [quarticProg, List.mem_append, List.mem_flatten, List.mem_replicate] at hs
+    rcases hs with (hs | ⟨l, ⟨-, rfl⟩, hs⟩) | hs
+    · exact Or.inl hs
+    · exact Or.inr (Or.inl hs)
+    · exact Or.inr (Or.inr hs)
+  simp only [initStep, iterStep, finalStep, List.mem_cons, List.not_mem_nil, or_false] at hs'
+  rcases hs' with rfl | (rfl | rfl) | (rfl | rfl)
+  · trivial
+  · exact ⟨trivial, trivial, trivial⟩
+  · exact ⟨trivial, ⟨l₂, trivial⟩, ⟨trivial, trivial⟩, ⟨l₂, trivial, trivial⟩, ⟨l₄, trivial⟩,
+      ⟨trivial, trivial⟩, trivial, trivial⟩
+  · exact ⟨trivial, trivial, trivial⟩
+  · exact ⟨⟨l₁, trivial⟩, trivial⟩
+
 end PhysVerify.LagrangianToCode.QuarticRounding
