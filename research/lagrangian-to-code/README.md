@@ -279,6 +279,17 @@ TEST, one run of the C program: h = 0.125, q = 1.19395, p = 0, H_0 = 1.583, 1000
 | 7a | the text of the C file reads back as the program | this text | proved, given our reader |
 | 7b | the compiled C agrees with the program bit for bit, and one long run stays below the bound | 4 starts, 1 run | tested |
 
+The four files, all with h = 1/8, each run once with the command on 2026-12-25. In each run links 1 to 7a were VERIFIED and
+7b TESTED. "Bound" and "measured" are for 1000000 steps, "measured" from one run of the C program (a test). The times are from a
+machine shared with other jobs.
+
+| file | V | E | iterations | c (u E per step) | N | bound | measured | time, memory |
+|---|---|---|---|---|---|---|---|---|
+| [sextic](sextic.json) | q^2/2 + q^4/4 + q^6/8 | 1 | 18 | 1227/16 | 229400959014 | 8.51e-09 | 6.64e-12 | 151 s, 3.5 GB |
+| [sextic-other](sextic-other.json) | 3q^2/8 + 5q^4/32 + 3q^6/64 | 3/2 | 18 | 623/8 | 225902870554 | 1.30e-08 | 8.24e-12 | 137 s, 3.5 GB |
+| [sextic-stiff](sextic-stiff.json) | q^2/2 + q^4 + q^6 | 1 | 35 | 5505/16 | 51130785960 | 3.82e-08 | 9.83e-12 | 117 s, 3.8 GB |
+| [sextic-stiffer](sextic-stiffer.json) | q^2/32 + q^6 | 1 | 59 | 16127/16 | 17453647715 | 1.12e-07 | 1.65e-11 | 99 s, 4.1 GB |
+
 The definitions are at the top of [LinksFamily.lean](lean/LinksFamily.lean). `lean/check_family.py` runs the four files, and
 eleven changed chains that Lean must reject. For q^2/32 + q^6 it also has Lean prove that `checkStep` is `false` with one
 iteration fewer, and with 18, for the certificate made for 59. Its record is `lean/check_family.json`.
