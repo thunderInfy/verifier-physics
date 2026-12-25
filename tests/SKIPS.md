@@ -119,6 +119,7 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_paper_numbers.py:3780` | `test_the_timeline_is_the_record` | other | Shallow clone only. Never fires in CI. |
 | `test_pipeline.py:222` | `test_the_chain_is_complete_when_every_theorem_is_accepted_and_the_c_test_passes` | expected | A C compiler `cc` (present in CI, so it runs there). |
 | `test_pipeline.py:255` | `test_c_matches_the_python_doubles_bit_for_bit` | expected | A C compiler `cc` (present in CI, so it runs there). |
+| `test_pipeline_chain.py:27` | `needs_cc` | expected | A C compiler `cc` (present in CI, so it runs there). |
 | `test_pipeline_quartic.py:208` | `test_c_matches_the_python_doubles_bit_for_bit` | expected | A C compiler `cc` (present in CI, so it runs there). |
 | `test_population_r4.py:153` | `julia` | expected | The pinned Julia binary (not in CI). |
 | `test_prereg_layout.py:125` | `_require_history` | other | Shallow clone only (the add-once history of `benchmark/prereg/`). Never fires in CI. |

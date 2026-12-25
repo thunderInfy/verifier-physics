@@ -1,4 +1,4 @@
-"""Links 1 to 6 for n particles between two walls, joined by equal springs V(s) = a1 s^2 + a2 s^4 + a3 s^6.
+"""Links 1 to 7 for n particles between two walls, joined by equal springs V(s) = a1 s^2 + a2 s^4 + a3 s^6.
 
     uv run python -m physverify.pipeline_chain research/lagrangian-to-code/chain-sextic.json --out DIR
 
@@ -8,8 +8,11 @@ Lagrangian (untrusted). Lean checks them for this n, and applies the theorems of
 `chainProg n sexticD J` of ChainProgram.lean.
 
 Links 1 to 3 are symbolic in a1, a2, a3. Links 4 to 6 hold only at the numbers of the certificates in ChainBoundS.lean
-(H_max = 1) and ChainBoundS1.lean (H_max = 2), so every other set of numbers is refused. Link 7, the C text,
-is not done here. The one-particle chain is in `pipeline.py`, which this module only imports.
+(H_max = 1) and ChainBoundS1.lean (H_max = 2), so every other set of numbers is refused.
+
+Link 7 is about the C that `chain_c.py` writes for this n. 7a: Lean reads the bytes of step.c back as the program of link 6, so
+link 6 holds for what the reader reads. 7b: the same bytes are compiled and compared, bit for bit, with the program in Python
+doubles; that is a test. The one-particle chain is in `pipeline.py`, which this module only imports.
 """
 from __future__ import annotations
 
@@ -17,8 +20,11 @@ import argparse
 import importlib.util
 import json
 import os
-import re
+import random
+import shutil
+import subprocess
 import sys
+import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass
 from fractions import Fraction
@@ -26,9 +32,9 @@ from functools import cache
 from math import isqrt
 from pathlib import Path
 
-from . import conserved, derivation, lean_backend, pipeline, pipeline_family, variational
+from . import chain_c, conserved, derivation, lean_backend, pipeline, pipeline_family, variational
 from .expr import diff, parse, substitute, to_lean, to_str
-from .pipeline import EVAL, LEAN, VERIFIED, Item, Refused, Row
+from .pipeline import EVAL, LEAN, NOT_TESTED, TEST_FAILED, TESTED, UNKNOWN, VERIFIED, Item, NotTheText, Refused, Row, exit_code
 from .variational import NotPolynomial, p_add, to_poly
 
 HERE = pipeline.ROOT / "research/lagrangian-to-code/lean"
@@ -58,8 +64,8 @@ WINDOWS = {
     Fraction(1): Window("", 20, "(1 + 1 / 2 ^ 10)", 54, 3, (Fraction(65, 32), Fraction(745, 16), Fraction(425, 32)), 10),
     Fraction(2): Window("E1", 35, "(2 * (1 + 1 / 2 ^ 10))", 52, 5, (Fraction(65, 16), Fraction(1841, 8), Fraction(941, 16)), 9),
 }
-NOT_DONE = "NOT DONE"
-MODULES = "PhysVerify.EulerLagrange\nimport PhysVerify.Conserved\nimport LinksChainS"
+# Three import lines, as in pipeline.py, whose `judge` counts the lines of the file. Conserved imports EulerLagrange.
+MODULES = "PhysVerify.Conserved\nimport LinksChainS\nimport CLoopReaderDefined"
 OPENS = "PhysVerify PhysVerify.LagrangianToCode.StepBound PhysVerify.LagrangianToCode.StepBound.Links"
 
 
@@ -255,6 +261,18 @@ noncomputable def coef : ℕ → ℝ := fun k => if k = 0 then {v['a1']} else if
 """
 
 
+def c_text(d: Derived) -> str:
+    return chain_c.chain(d.n, window(d).rounds, "sextic")
+
+
+def definitions(d: Derived, text: str) -> str:
+    """What stands in front of the theorems: the preamble, and the text of step.c as `source`. The two limits are on the search
+    for the proofs, which grows with n; they do not change what the kernel accepts."""
+    return (f"{preamble(d)}\nset_option maxRecDepth 20000\nset_option maxHeartbeats 20000000\n"
+            "open PhysVerify.LagrangianToCode.CLoopReader (readLoops readLoops_defined Defined)\n"
+            f"/-- The text of step.c, byte for byte. -/\n{pipeline.SOURCE}{pipeline.literal(text)}\n")
+
+
 def window(d: Derived) -> Window:
     return WINDOWS[d.spec["values"]["H_max"]]
 
@@ -324,7 +342,7 @@ def lean_items(d: Derived) -> list[Item]:
     rounded = f"(({A} + {B} * {root} + {C} * ({root} * √((({n} : ℕ) : ℝ) + 1))) * MidpointRounding.u)"
     use = (f"have k := {_theorem(d)} (n := {n}) (by norm_num) (by norm_num) (LF coef) (LdF coef {h}) (HF coef)\n"
            "  (by simpa [coef] using is_the_chain coef) (link3.2 coef _) (energy_of_lagrangian coef)\n")
-    return items + [
+    items += [
         Item(4, "link4", VERIFIED, f"Link4 {n} {P} {ld} (HF coef) (defect {n} {' '.join(c)} {h}) {h} {w.top} (1 / 2 ^ {w.bits})",
              use + "exact k.1"),
         Item(5, "link5", VERIFIED, f"∀ M : ℕ, M * {exact} ≤ 1 / 2 ^ {w.slack} → "
@@ -332,19 +350,33 @@ def lean_items(d: Derived) -> list[Item]:
         Item(6, "link6", VERIFIED, f"∀ M : ℕ, M * {rounded} ≤ 1 / 2 ^ {w.slack + 1} → Link6 {n} {P} (HF coef) {h} {E} {rounded} M",
              use + "exact k.2.2"),
     ]
+    return items + text_items(d, items[-1].statement)
+
+
+def text_items(d: Derived, link6: str) -> list[Item]:
+    """Link 7a. `link6`: the statement of link 6, which is said again of every program that the text reads back as."""
+    if link6.count(program(d)) != 1:
+        raise AssertionError("the program is not once in the statement of link 6")
+    read = f"readLoops {2 * d.n} 1 source = some"
+    return [
+        Item("7a", "reads_back", VERIFIED, f"{read} {program(d)}", "read_chain source"),
+        Item("7a", "text_to_bound", VERIFIED, f"(∃ P, {read} P) ∧ ∀ P, {read} P → {link6.replace(program(d), 'P')}",
+             "refine ⟨⟨_, reads_back⟩, fun P h => ?_⟩\nobtain rfl := Option.some.inj (reads_back.symm.trans h)\nexact link6"),
+        Item("7a", "text_defined", VERIFIED, f"∀ P, {read} P → Defined (· < {2 * d.n} + 1) P", "exact fun _ => readLoops_defined"),
+    ]
 
 
 def _theorem(d: Derived) -> str:
     return f"sexticLinks{min(N for N in SIZES if d.n <= N)}{window(d).suffix}"
 
 
-def lean_source(d: Derived, items: list[Item]) -> str:
-    """The Lean file, character for character what `lean_backend.check_batch` runs."""
-    return (f"import {MODULES}\nopen {OPENS}\n\n{preamble(d)}\n"
+def lean_source(items: list[Item], before: str) -> str:
+    """The Lean file, character for character what `lean_backend.check_batch` runs. `before`: the definitions."""
+    return (f"import {MODULES}\nopen {OPENS}\n\n{before}\n"
             + "".join(lean_backend._theorem(i.name, i.statement, i.proof) + "\n" for i in items))
 
 
-def lean_check(d: Derived, items: list[Item], folder: Path) -> dict:
+def lean_check(items: list[Item], before: str, folder: Path) -> dict:
     """Lean's answer to each item. The chain's Lean files are compiled into `folder` first, unless they are there already."""
     failed = checker().compile_into(folder)
     if failed:
@@ -352,7 +384,7 @@ def lean_check(d: Derived, items: list[Item], folder: Path) -> dict:
     old = os.environ.get("LEAN_PATH")
     os.environ["LEAN_PATH"] = str(folder.resolve())            # `lake env` puts its own paths after these
     try:
-        return lean_backend.check_batch([(i.name, i.statement, i.proof) for i in items], preamble=preamble(d),
+        return lean_backend.check_batch([(i.name, i.statement, i.proof) for i in items], preamble=before,
                                         module=MODULES, opens=OPENS)
     finally:
         if old is None:
@@ -361,11 +393,67 @@ def lean_check(d: Derived, items: list[Item], folder: Path) -> dict:
             os.environ["LEAN_PATH"] = old
 
 
+# ---------------------------------------------------------------- link 7b: the test of the C
+
+def energy(v: dict[str, Fraction], z: list[float], number: type = Fraction) -> Fraction | float:
+    """H at z = (q, p); exact in Fractions."""
+    n = len(z) // 2
+    q = [number(0), *map(number, z[:n]), number(0)]
+    s2 = [(b - a) ** 2 for a, b in zip(q, q[1:])]
+    return sum(number(p) ** 2 for p in z[n:]) / 2 + sum(v["a1"] * x + v["a2"] * x ** 2 + v["a3"] * x ** 3 for x in s2)
+
+
+SHARES = (1 - 2 ** -20, 1 - 2 ** -20, 1 / 2, 1 / 1000)      # H_0 / H_max of the starts of the test
+
+
+def starts(d: Derived) -> list[list[float]]:
+    """Random directions, each scaled until H_0 is just below its share of H_max. `c_test` computes H_0 again, exactly."""
+    v, rng, out = d.spec["values"], random.Random(d.n), []
+    for share in SHARES:
+        z, low, high = [rng.gauss(0, 1) for _ in range(2 * d.n)], 0.0, 1024.0
+        for _ in range(60):
+            middle = (low + high) / 2
+            inside = energy(v, [middle * x for x in z], float) <= share * v["H_max"]
+            low, high = (middle, high) if inside else (low, middle)
+        out.append([low * x for x in z])
+    return out
+
+
+def c_test(d: Derived, text: str, workdir: Path) -> tuple[str, str, str]:
+    """(verdict, what backs it, note). Compile the text and compare every number after every step, bit for bit, with the
+    assignment list of the program of link 6 in Python doubles. That list is written from ChainProgram.lean, not from the C."""
+    if shutil.which("cc") is None:
+        return NOT_TESTED, "no C compiler here", ""
+    reader = checker().reader
+    try:
+        exe = reader.build(text, d.n, workdir, pipeline.CFLAGS)
+    except subprocess.CalledProcessError as ex:
+        return TEST_FAILED, "the C file does not compile: " + " ".join(ex.stderr.split())[:200], ""
+    if (workdir / "step.c").read_bytes() != text.encode():
+        raise NotTheText("the file given to the C compiler is not the text of step.c")
+    zs, steps, lines = starts(d), min(1000, max(10, 8000 // d.n)), reader.assignments(d.n, window(d).rounds, "sextic")
+    H, H_max = [energy(d.spec["values"], z) for z in zs], d.spec["values"]["H_max"]
+    if max(H) > H_max:
+        raise AssertionError("a start is outside the range of link 6")
+    for i, z in enumerate(zs, 1):
+        try:
+            got = reader.c_bits(exe, z, steps)
+        except subprocess.CalledProcessError as ex:
+            return TEST_FAILED, f"start {i}: the C program stopped with exit code {ex.returncode}", ""
+        want = reader.python_bits(lines, d.n, z, steps)
+        if got != want:
+            k = next((k for k, (a, b) in enumerate(zip(got, want), 1) if a != b), len(got) + 1)
+            return TEST_FAILED, f"start {i}, step {k}: the C and the Python doubles differ", ""
+    return (TESTED, f"{len(zs)} starts x {steps} steps x {2 * d.n} doubles, every bit equal to the Python doubles; {pipeline.compiler()}",
+            f"the starts are inside the range of link 6. H_0 / H_max, from exact fractions: {', '.join(f'{float(x / H_max):.7g}' for x in H)}")
+
+
 # ---------------------------------------------------------------- the report
 
 SIDE = ["energy_of_lagrangian", "is_the_chain", "link3", "slope_of_program"]
 NEED = {1: ["link1"], 2: ["link2", "energy_of_lagrangian"], 3: ["is_the_chain", "link3"],
-        4: [*SIDE, "link4"], 5: [*SIDE, "link5"], 6: [*SIDE, "link6"]}
+        4: [*SIDE, "link4"], 5: [*SIDE, "link5"], 6: [*SIDE, "link6"],
+        "7a": ["reads_back", "text_to_bound", "text_defined"]}
 WHAT = {
     1: "L gives the {n} equations of motion qi_ddot = V'(s_(i+1)) - V'(s_i), symbolic in a1, a2, a3.\n"
        "      L = {lagrangian}",
@@ -383,11 +471,20 @@ WHAT = {
     6: "doubles, at {values}: with every operation rounded to nearest, |H_k - H_0| <= k * {rounded}\n"
        "      after k steps of the program, H evaluated exactly on the computed states; no operation overflows or divides\n"
        "      by 0. The bound is absolute: for H_0 far below 1 it is weak. Range: h = {h}, H_0 <= {H}, k <= {rounded_steps}",
+    "7a": "the text of step.c reads back as the program of link 6 ({program}): theorem reads_back.\n"
+          "      Link 6 holds for the program that our reader reads: theorem text_to_bound. That program reads no variable\n"
+          "      before it has a value: theorem text_defined.\n"
+          "      NOT proved: that every index is inside its own array. The trusted reader `readLoops` checks that",
+    "7b": pipeline.WHAT["7b"],
 }
 DEFINITIONS = {3: "Link3, IsLagrangian", 4: "Link4, IsLagrangian, IsHamiltonian, defect, chainProg",
                5: "Link5, IsLagrangian, IsHamiltonian, chainProg",
                6: "Link6, IsLagrangian, IsHamiltonian, chainProg, RExec, IsNearest, Check"}
-SEVENTH = Row(7, "the C text", NOT_DONE, "nothing", "nothing", "not done for the chain yet")
+TRUST = pipeline.TRUST | {
+    "7a": f"{LEAN}; our reader `readLoops` with its index check (CLoopReader.lean, CReader.lean): what this small\n"
+          "                 part of C means; REval and RExec (what a rounded run of a program is); the comparison of the bytes of\n"
+          "                 step.c with the text in Chain.lean, in Python",
+}
 
 
 def root_above(n: int) -> Fraction:
@@ -412,7 +509,7 @@ def _up(x: Fraction) -> str:
     return text
 
 
-def _what(d: Derived, link: int) -> str:
+def _what(d: Derived, link: int | str) -> str:
     v, w = d.spec["values"], window(d)
     exact, rounded = step_bounds(d.n, w)
     return WHAT[link].format(
@@ -422,50 +519,68 @@ def _what(d: Derived, link: int) -> str:
         exact_steps=f"{Fraction(1, 2 ** w.slack) // exact:,}", rounded_steps=f"{Fraction(1, 2 ** (w.slack + 1)) // rounded:,}")
 
 
-def _trust(link: int) -> str:
+def _trust(link: int | str) -> str:
     if link in DEFINITIONS:
         return (f"{LEAN}; the definitions {DEFINITIONS[link]} and the generated expressions in Chain.lean"
                 + (". It says nothing about C: that is link 7" if link == 6 else ""))
-    return pipeline.TRUST[link]
+    return TRUST[link]
 
 
-def rows(d: Derived, items: list[Item], results: dict) -> list[Row]:
+def rows(d: Derived, items: list[Item], results: dict, before: str, c_result: tuple[str, str, str], mismatch: str = "") -> list[Row]:
+    """`before`: the definitions that Lean checked. `mismatch`: why the files are not about one text, else empty."""
     out = []
-    for link in range(1, 7):
+    for link in (*range(1, 7), "7a"):
         mine = [i for i in items if i.name in NEED[link] or (i.link == link and i.name not in SIDE)]
-        verdict, backed, note = pipeline.judge(items, mine, NEED[link], results, preamble(d))
+        verdict, backed, note = pipeline.judge(items, mine, NEED[link], results, before)
+        if link == "7a" and (mismatch or out[5].verdict != VERIFIED and not note.startswith("reads_back")):
+            verdict, backed = UNKNOWN, "nothing"
+            note = mismatch or f"text_to_bound rests on link 6, which is {out[5].verdict}"
         out.append(Row(link, _what(d, link), verdict, backed, _trust(link), note))
-    return [*out, SEVENTH]
-
-
-def exit_code(rs: list[Row]) -> int:
-    """0 only if links 1 to 6 are all VERIFIED. Link 7 does not count: the report says that it is not done."""
-    v = {r.link: r.verdict for r in rs}
-    return 0 if all(v.get(k) == VERIFIED for k in range(1, 7)) else 1
+    tested, backed, note = c_result
+    if tested == TESTED and out[6].verdict != VERIFIED:
+        note += ".\n                 Tested against the program of link 6 only: 7a does not show that the reader reads that program"
+    return [*out, Row("7b", _what(d, "7b"), tested, backed, _trust("7b"), note)]
 
 
 def summary(rs: list[Row]) -> str:
     if exit_code(rs):
-        left = [f"link {r.link} is {r.verdict}" for r in rs if r.verdict != VERIFIED]
+        left = [f"link {r.link} is {r.verdict}" for r in rs if r.verdict not in (VERIFIED, TESTED)]
         return "The chain of links is NOT complete: " + "; ".join(left) + "."
     return ("Links 1 to 6 are proved for this n, at these coefficients and this h, for energies and steps up to the limits in the\n"
-            "rows. Link 7 is not done for the chain yet: nothing here is about C. Links 5 and 6 bound the energy only. The\n"
-            "program is not shown to be symplectic, and nothing is claimed about phase or position.")
+            "rows. Link 7a is proved, given our reader of C: the bytes of step.c mean the program of link 6. Not covered: the C\n"
+            "compiler and the hardware are tested (7b), not proved. That each index is inside its array is checked by the trusted\n"
+            "reader, not proved. Links 5 and 6 bound the energy only: nothing is claimed about phase or position, and the program\n"
+            "is not shown to be symplectic. Numbers other than those of the certificates are refused.")
 
 
-def write(d: Derived, items: list[Item], out: Path) -> list[Path]:
+def write(d: Derived, items: list[Item], out: Path, text: str | None = None) -> list[Path]:
+    """The claim files, step.c, and Chain.lean with the bytes of step.c as they are on the disk. `text`: a wrong C, for the traps."""
     out.mkdir(parents=True, exist_ok=True)
-    texts = {f"{k}.json": json.dumps(c, indent=2) + "\n" for k, c in d.claims().items()}
-    texts["Chain.lean"] = lean_source(d, items)
-    for name, text in texts.items():
-        (out / name).write_text(text)
-    return [out / name for name in texts]
+    claims = {out / f"{k}.json": json.dumps(c, indent=2) + "\n" for k, c in d.claims().items()}
+    for path, claim in claims.items():
+        path.write_text(claim)
+    step_c, chain = out / "step.c", out / "Chain.lean"
+    step_c.write_bytes((c_text(d) if text is None else text).encode())
+    chain.write_bytes(lean_source(items, definitions(d, step_c.read_bytes().decode())).encode())
+    return [*claims, step_c, chain]
 
 
-def run_chain(d: Derived, folder: Path, check: Callable | None = None) -> list[Row]:
-    """`folder`: for the compiled Lean files. `check`: stands in for Lean in the tests."""
+def run_chain(d: Derived, folder: Path, check: Callable | None = None, out: Path | None = None) -> list[Row]:
+    """Lean on the step.c in `out`, then the C compiler on the same bytes. `folder`: for the compiled Lean files. `check`: stands
+    in for Lean in the tests. `out`: a folder that `write` has filled; without it, the files go to a temporary one."""
     items = lean_items(d)
-    return rows(d, items, (check or lean_check)(d, items, folder))
+
+    def go(files: Path) -> list[Row]:
+        step_c = files / "step.c"
+        before = definitions(d, step_c.read_bytes().decode(errors="replace"))
+        results = (check or lean_check)(items, before, folder)
+        try:
+            text = pipeline.same_text(files / "Chain.lean", step_c, lean_source(items, before))
+            with tempfile.TemporaryDirectory() as tmp:
+                return rows(d, items, results, before, c_test(d, text, Path(tmp)))
+        except NotTheText as why:
+            return rows(d, items, results, before, (NOT_TESTED, str(why), ""), str(why))
+    return pipeline.in_folder(go, lambda files: write(d, items, files), out)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -485,8 +600,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f'input: the rule "{RULE}". It is chosen, not derived from L.')
     print(f"program: {program(d)[1:-1]} (ChainProgram.lean)")
     print(f"wrote {', '.join(p.name for p in written)} in {a.out}\n", flush=True)
-    rs = run_chain(d, a.compiled or a.out / "lean")
-    print(re.sub(r"(?m)^\[7\] ", "\n[7] ", pipeline.table(rs)))
+    rs = run_chain(d, a.compiled or a.out / "lean", out=a.out)
+    print(pipeline.table(rs))
     print("\n" + summary(rs))
     return exit_code(rs)
 

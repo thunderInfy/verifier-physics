@@ -1,11 +1,12 @@
-"""Links 1 to 6 for n particles between walls (`physverify/pipeline_chain.py`), without Lean.
+"""Links 1 to 7 for n particles between walls (`physverify/pipeline_chain.py`), without Lean.
 
-The Lean runs, of the example and of the wrong chains, are in the record of
+The Lean runs, of the example, of the wrong chains and of the wrong C texts, are in the record of
 research/lagrangian-to-code/lean/check_links_chain.py. The tests here compare that record with the files, and check the
 derivation, the refusals and the rows."""
 import copy
 import json
 import re
+import shutil
 import subprocess
 import sys
 from fractions import Fraction
@@ -13,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from physverify import lean_backend, pipeline as pl, pipeline_chain as pc
+from physverify import chain_c, lean_backend, pipeline as pl, pipeline_chain as pc
 from physverify.expr import diff, parse
 from physverify.kernel import qvalue
 
@@ -22,6 +23,8 @@ DIR = ROOT / "research/lagrangian-to-code"
 RECORD = json.loads((DIR / "lean/check_links_chain.json").read_text())
 EXAMPLE = json.loads((DIR / "chain-sextic.json").read_text())
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
+PROVED = [pl.VERIFIED] * 7
+needs_cc = pytest.mark.skipif(shutil.which("cc") is None, reason="no C compiler (cc) on PATH")
 
 
 def with_(**change) -> dict:
@@ -42,10 +45,23 @@ def derived(n=3) -> pc.Derived:
 
 def answer(but=(), ok=True):
     """A stand-in for Lean: `ok` for every theorem, the opposite for those in `but`."""
-    def check(d, items, folder):
+    def check(items, before, folder):
         good = {i.name: ok != (i.name in but) for i in items}
         return {n: lean_backend.LeanResult(g, set(), "" if g else "error: stand-in") for n, g in good.items()}
     return check
+
+
+def reads_only(d):
+    """A stand-in for Lean that accepts everything, but `reads_back` only if `source` is the C for `d`."""
+    def check(items, before, folder):
+        return answer(() if pl.literal(pc.c_text(d)) in before else ["reads_back"])(items, before, folder)
+    return check
+
+
+@pytest.fixture
+def c_passes(monkeypatch):
+    """The C is not compiled: its test passes."""
+    monkeypatch.setattr(pc, "c_test", lambda *_: (pl.TESTED, "stand-in", "the starts"))
 
 
 # --- derivation ---
@@ -159,31 +175,112 @@ def test_the_numbers_are_those_of_the_lean_files():
 
 # --- rows ---
 
-def test_the_report_when_lean_accepts_everything(tmp_path):
+def test_the_report_when_lean_accepts_everything(tmp_path, c_passes):
     rs = pc.run_chain(derived(), tmp_path, answer())
-    assert [r.link for r in rs] == [1, 2, 3, 4, 5, 6, 7]
-    assert [r.verdict for r in rs] == [pl.VERIFIED] * 6 + [pc.NOT_DONE] and pc.exit_code(rs) == 0
-    table, summary = pl.table(rs), pc.summary(rs)
-    assert "not done for the chain yet" in table.split("[7]")[1] and "Link 7 is not done for the chain yet" in summary
-    assert "nothing is claimed about phase" in summary and "not shown to be symplectic" in summary
+    assert [r.link for r in rs] == [1, 2, 3, 4, 5, 6, "7a", "7b"]
+    assert [r.verdict for r in rs] == [*PROVED, pl.TESTED] and pc.exit_code(rs) == 0
+    row, summary = pl.table(rs).split("[7a]")[1].split("[7b]")[0], " ".join(pc.summary(rs).split())
+    assert "NOT proved: that every index is inside its own array. The trusted reader `readLoops` checks that" in row
+    assert "readLoops" in rs[6].trusted and "chainProg 3 sexticD 20" in rs[6].what
+    for said in ("compiler and the hardware are tested (7b), not proved", "inside its array is checked by the trusted reader, not proved",
+                 "nothing is claimed about phase or position", "not shown to be symplectic", "Numbers other than those of the certificates"):
+        assert said in summary
 
 
-def test_without_lean_nothing_is_verified(tmp_path):
+def test_without_lean_nothing_is_verified(tmp_path, c_passes):
     rs = pc.run_chain(derived(), tmp_path, answer(ok=False))
-    assert [r.verdict for r in rs] == [pl.UNKNOWN] * 6 + [pc.NOT_DONE] and pc.exit_code(rs) == 1
-    assert "NOT complete" in pc.summary(rs)
+    assert [r.verdict for r in rs] == [pl.UNKNOWN] * 7 + [pl.TESTED] and pc.exit_code(rs) == 1
+    assert "NOT complete" in pc.summary(rs) and "7a does not show that the reader reads that program" in rs[7].note
+
+
+def test_a_lean_timeout_verifies_nothing(tmp_path, c_passes, monkeypatch):
+    monkeypatch.setattr(pc.checker(), "compile_into", lambda folder: "")
+    monkeypatch.setattr(lean_backend, "_run", lambda src, timeout: (False, "timeout"))      # what it returns when time is up
+    rs = pc.run_chain(derived(), tmp_path)
+    assert [r.verdict for r in rs[:7]] == [pl.UNKNOWN] * 7 and pc.exit_code(rs) == 1 and "timeout" in rs[0].note
 
 
 @pytest.mark.parametrize("name, links", [
-    ("link1", {1}), ("link2", {2}), ("energy_of_lagrangian", {2, 4, 5, 6}), ("is_the_chain", {3, 4, 5, 6}),
-    ("link3", {3, 4, 5, 6}), ("slope_of_program", {4, 5, 6}), ("link4", {4}), ("link5", {5}), ("link6", {6})])
-def test_each_link_needs_all_its_theorems(name, links, tmp_path, monkeypatch):
+    ("link1", {1}), ("link2", {2}), ("energy_of_lagrangian", {2, 4, 5, 6, "7a"}), ("is_the_chain", {3, 4, 5, 6, "7a"}),
+    ("link3", {3, 4, 5, 6, "7a"}), ("slope_of_program", {4, 5, 6, "7a"}), ("link4", {4}), ("link5", {5}), ("link6", {6, "7a"}),
+    ("reads_back", {"7a"}), ("text_to_bound", {"7a"}), ("text_defined", {"7a"})])
+def test_each_link_needs_all_its_theorems(name, links, tmp_path, monkeypatch, c_passes):
     d, items = derived(), pc.lean_items(derived())
     assert name in [i.name for i in items]
     refused = pc.run_chain(d, tmp_path, answer([name]))
     monkeypatch.setattr(pc, "lean_items", lambda _: [i for i in items if i.name != name])
     for rs in (refused, pc.run_chain(d, tmp_path, answer())):
-        assert {r.link for r in rs[:6] if r.verdict != pl.VERIFIED} == links and pc.exit_code(rs) == 1
+        assert {r.link for r in rs[:7] if r.verdict != pl.VERIFIED} == links and pc.exit_code(rs) == 1
+        if 6 in links:
+            assert rs[6].note == "text_to_bound rests on link 6, which is UNKNOWN"
+
+
+# --- link 7: the text ---
+
+@pytest.mark.parametrize("n, H_max, rounds", [(1, "1", 20), (3, "2", 35), (40, "1", 20)])
+def test_the_text_that_lean_reads_is_step_c(n, H_max, rounds, tmp_path):
+    d = pc.derive(pc.load(values(H_max=H_max) | {"n": n}))
+    items = pc.lean_items(d)
+    names = [p.name for p in pc.write(d, items, tmp_path)]
+    assert names[-2:] == ["step.c", "Chain.lean"]
+    text, chain = (tmp_path / "step.c").read_bytes().decode(), (tmp_path / "Chain.lean").read_text()
+    assert text == chain_c.chain(n, rounds, "sextic") and chain.count(pl.SOURCE + pl.literal(text)) == 1
+    s = {i.name: i for i in items}
+    link6, read, P = s["link6"].statement, f"readLoops {2 * n} 1 source = some", f"(chainProg {n} sexticD {rounds})"
+    assert s["reads_back"].statement == f"{read} {P}"
+    before, after = s["text_to_bound"].statement.split(f"∀ P, {read} P → ")
+    assert before == f"(∃ P, {read} P) ∧ " and after.replace(f"Link6 {n} P ", f"Link6 {n} {P} ") == link6 and P not in after
+    assert s["text_defined"].statement == f"∀ P, {read} P → Defined (· < {2 * n} + 1) P"
+    assert chain.index("theorem link6") < chain.index("theorem reads_back") < chain.index("theorem text_to_bound")
+
+
+def test_a_step_c_that_is_changed_later_stops_7a_and_7b(tmp_path):
+    d = derived()
+    pc.write(d, pc.lean_items(d), tmp_path)
+    c = tmp_path / "step.c"
+    c.write_text(c.read_text().replace("(1.0 / 8.0)", "(1.0 / 9.0)"))
+    rs = pc.run_chain(d, tmp_path, answer(), out=tmp_path)                  # even if Lean accepts all it is asked
+    assert [r.verdict for r in rs] == [*PROVED[:6], pl.UNKNOWN, pl.NOT_TESTED] and pc.exit_code(rs) == 1
+    assert rs[6].note == rs[7].backed and "step.c" in rs[6].note
+
+
+@needs_cc
+@pytest.mark.parametrize("k", range(5))
+def test_a_wrong_text_in_both_files_fails_7a_and_7b(k, tmp_path):
+    what, H_max, change, _ = pc.checker().WRONG_C[k]
+    d = pc.derive(pc.load(values(H_max=H_max)))
+    pc.write(d, pc.lean_items(d), tmp_path, change(pc.c_text(d)))
+    rs = pc.run_chain(d, tmp_path, reads_only(d), out=tmp_path)
+    assert [r.verdict for r in rs] == [*PROVED[:6], pl.UNKNOWN, pl.TEST_FAILED], what
+    assert rs[6].note.startswith("reads_back: ") and "the C and the Python doubles differ" in rs[7].backed and pc.exit_code(rs) == 1
+
+
+@needs_cc
+def test_the_c_test_says_what_it_did(tmp_path):
+    d = pc.derive(pc.load(values(H_max="2")))
+    assert pc.c_test(d, pc.c_text(d), tmp_path)[1].startswith("4 starts x 1000 steps x 6 doubles, every bit equal to the Python doubles; ")
+    body = "    double t_m"
+    for bad, why in ((body, "does not compile"), ("    __builtin_trap();\n" + body, "start 1: the C program stopped")):
+        text = pc.c_text(d).replace(body, "    oops" if bad == body else bad)
+        verdict, backed, _ = pc.c_test(d, text, tmp_path)
+        assert verdict == pl.TEST_FAILED and why in backed
+
+
+def test_no_c_compiler_is_not_a_pass(tmp_path, monkeypatch):
+    monkeypatch.setattr(pc.shutil, "which", lambda _: None)
+    rs = pc.run_chain(derived(), tmp_path, answer())
+    assert [r.verdict for r in rs] == [*PROVED, pl.NOT_TESTED] and pc.exit_code(rs) == 1
+
+
+@pytest.mark.parametrize("n, H_max", [(1, "1"), (3, "2"), (64, "2")])
+def test_the_starts_are_inside_the_range_and_some_are_near_its_end(n, H_max):
+    a1, a2, a3 = (Fraction(EXAMPLE["values"][a]) for a in ("a1", "a2", "a3"))
+    shares = []
+    for z in pc.starts(pc.derive(pc.load(values(H_max=H_max) | {"n": n}))):
+        q, p = [0, *map(Fraction, z[:n]), 0], [Fraction(x) for x in z[n:]]
+        s = [y - x for x, y in zip(q, q[1:], strict=False)]
+        shares.append((sum(x * x for x in p) / 2 + sum(a1 * x ** 2 + a2 * x ** 4 + a3 * x ** 6 for x in s)) / int(H_max))
+    assert all(0 < x <= 1 for x in shares) and sum(x > 1 - Fraction(1, 10 ** 5) for x in shares) == 2 and min(shares) < Fraction(1, 500)
 
 
 def test_the_statements_name_the_program_and_the_lagrangian_of_the_file():
@@ -232,7 +329,8 @@ def ask(body: str):
 def test_the_record_belongs_to_the_files():
     now = ask("from pathlib import Path\ns = c.step\nimport re\n"
               "out = [c.hashes(), s.sha256(Path(c.__file__)), s.sha256(s.LEAN / 'lake-manifest.json'),"
-              " (s.LEAN / 'lean-toolchain').read_text().strip(), c.HEADERS, [w[0] for w in c.WRONG],"
+              " (s.LEAN / 'lean-toolchain').read_text().strip(), c.HEADERS,"
+              " [*(w[0] for w in [*c.WRONG, *c.WRONG_C]), c.CHANGED_LATER],"
               " [t for m in c.OURS for t in re.findall(r'^theorem ([^\\s:({]+)', s.text_of(m), re.M)]]")
     assert now[:5] == [RECORD[k] for k in ("sources", "check_py_sha256", "lake_manifest_sha256", "toolchain", "headers")]
     assert now[5] == list(RECORD["traps"])[:-1] and now[6] == list(RECORD["axioms"])
@@ -244,19 +342,34 @@ def test_lean_accepted_the_proofs_and_the_example():
             "exec_chainProg", "sexticLinks32", "sexticLinks1024", "sexticLinks32E1", "sexticLinks1024E1",
             "chainS32_one_round_fewer", "chainS32E1_one_round_fewer"} <= set(RECORD["axioms"])
     assert all(r["exit"] == 0 for r in RECORD["runs"].values()) and set(RECORD["runs"]) == set(RECORD["headers"])
-    assert RECORD["example"]["verdicts"] == dict.fromkeys("123456", pl.VERIFIED) | {"7": pc.NOT_DONE}
+    good = {**dict.fromkeys(["1", "2", "3", "4", "5", "6", "7a"], pl.VERIFIED), "7b": pl.TESTED}
+    assert RECORD["example"]["verdicts"] == good
+    assert list(RECORD["commands"]) == [f"n = {n}, H_max = {H}" for n, H in pc.checker().RUNS]
+    assert all(r["exit"] == 0 and r["verdicts"] == good for r in RECORD["commands"].values())
+
+
+@needs_cc
+def test_the_report_in_the_record_is_the_report_of_today():
+    """Up to the version of the C compiler."""
+    def no_version(report: str) -> str:
+        return re.sub(r"(equal to the Python doubles; ).*", r"\1cc", report)
     rs = pc.run_chain(derived(), DIR, answer())
-    assert "\n".join(RECORD["example"]["report"]) == pl.table(rs) + "\n\n" + pc.summary(rs)
+    assert no_version("\n".join(RECORD["example"]["report"])) == no_version(pl.table(rs) + "\n\n" + pc.summary(rs))
 
 
-def test_lean_rejected_every_wrong_lagrangian():
-    wrong = {k: v for k, v in RECORD["traps"].items() if "verdicts" in v}
-    assert len(wrong) == 4
-    for what, r in wrong.items():
-        assert r["lean_proves_not_the_chain"] is True, what
-        assert [r["verdicts"][k] for k in "3456"] == [pl.UNKNOWN] * 4, what
-    (other,) = [v for k, v in RECORD["traps"].items() if k not in wrong]
-    assert other == {"lean_proves_check_is_false": True}
+def test_lean_rejected_every_wrong_lagrangian_and_every_wrong_text():
+    traps, c = RECORD["traps"], pc.checker()
+    for what, *_ in c.WRONG:
+        assert traps[what]["lean_proves_not_the_chain"] is True, what
+        assert [traps[what]["verdicts"][k] for k in ("3", "4", "5", "6", "7a")] == [pl.UNKNOWN] * 5, what
+        assert traps[what]["7a"] == "text_to_bound rests on link 6, which is UNKNOWN"
+    for what, _, _, expected in c.WRONG_C:
+        r = traps[what]
+        assert list(r["verdicts"].values()) == [*PROVED[:6], pl.UNKNOWN, pl.TEST_FAILED] and r["exit"] == 1, what
+        assert r["7a"].startswith("reads_back: ") and r["the_reader"] == expected and r["lean_proves_it"] is True, what
+    r = traps[c.CHANGED_LATER]
+    assert list(r["verdicts"].values()) == [*PROVED[:6], pl.UNKNOWN, pl.NOT_TESTED] and r["exit"] == 1 and r["7a"] == r["7b"]
+    assert list(traps.values())[-1] == {"lean_proves_check_is_false": True}
 
 
 def test_one_round_fewer_and_two_values_of_rho_are_refused_in_lean():
