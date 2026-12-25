@@ -58,8 +58,8 @@ HEADERS = {
     "CLoopReaderDefined": "import CLoopReaderProof\n",
 }
 GENERAL = ("unroll_chainTree", "readLoops_defined")
-INSTANCES = [(1, 20, "sextic"), (2, 20, "sextic"), (32, 20, "sextic"), (1024, 20, "sextic"), (32, 35, "sextic"),
-             (32, 20, "quartic")]
+INSTANCES = [(1, 20, "sextic"), (2, 20, "sextic"), (3, 20, "sextic"), (32, 20, "sextic"), (1024, 20, "sextic"),
+             (32, 35, "sextic"), (32, 20, "quartic")]
 CHANGED = (32, 20, "sextic")
 PER_FILE = 24
 
@@ -268,7 +268,8 @@ def assignments(n: int, J: int, slope: str) -> list[str]:
 SANITIZE = ["-g", "-O1", "-std=c99", "-ffp-contract=off", "-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
 # (n, J, slope), starts, steps
 RUNS = [((1, 20, "sextic"), 4, 1000), ((2, 20, "sextic"), 4, 1000), ((3, 20, "sextic"), 4, 1000), ((3, 20, "quartic"), 4, 1000),
-        ((32, 20, "sextic"), 2, 1000), ((1024, 20, "sextic"), 1, 10)]
+        ((32, 20, "sextic"), 2, 1000), ((32, 35, "sextic"), 2, 1000), ((32, 20, "quartic"), 2, 1000),
+        ((1024, 20, "sextic"), 1, 10)]
 SANITIZED = [((1, 20, "sextic"), 1, 50), ((32, 20, "sextic"), 1, 50), ((1024, 20, "sextic"), 1, 5)]
 H_STEP = 0.125
 

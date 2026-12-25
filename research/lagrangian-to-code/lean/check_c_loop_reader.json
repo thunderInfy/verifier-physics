@@ -18,7 +18,7 @@
   "physverify/chain_c.py": "aef06cbf5d2c2019df4569b8311b36b2464d306c38f2451583305b9a5a2c5b17",
   "research/lagrangian-to-code/coupled_chain.py": "741eb16d20a38fd1b12a2593f6794ed8e5bb42b38b86071d96a2ed4a32557b9e"
  },
- "check_py_sha256": "ca98c74f35bece612e9b5fc92dcea3036f5755c04e7c7478392dacc479a5ff1c",
+ "check_py_sha256": "efd8f0bf6ba39f72c316560eec31cb087a9a2b380a437683dae051acd57e112f",
  "headers": {
   "CReader": "import PhysVerify.MidpointRounding\n",
   "CReaderProof": "import CReader\n",
@@ -34,93 +34,98 @@
  "runs": {
   "CReader": {
    "exit": 0,
-   "wall_s": 4.35,
-   "peak_kb": 2933404
+   "wall_s": 6.3,
+   "peak_kb": 2941172
   },
   "CReaderProof": {
    "exit": 0,
-   "wall_s": 5.89,
-   "peak_kb": 2942612
+   "wall_s": 8.21,
+   "peak_kb": 2949504
   },
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 15.58,
-   "peak_kb": 3005156
+   "wall_s": 17.84,
+   "peak_kb": 3012340
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 15.29,
-   "peak_kb": 2992024
+   "wall_s": 17.52,
+   "peak_kb": 3000264
   },
   "ChainProgram": {
    "exit": 0,
-   "wall_s": 10.63,
-   "peak_kb": 3012544
+   "wall_s": 12.21,
+   "peak_kb": 3019240
   },
   "CLoopReader": {
    "exit": 0,
-   "wall_s": 5.68,
-   "peak_kb": 2953224
+   "wall_s": 6.66,
+   "peak_kb": 2960416
   },
   "CLoopReaderProof": {
    "exit": 0,
-   "wall_s": 8.15,
-   "peak_kb": 2960392
+   "wall_s": 8.01,
+   "peak_kb": 2984020
   },
   "CLoopReaderDefined": {
    "exit": 0,
-   "wall_s": 13.42,
-   "peak_kb": 3006104
+   "wall_s": 13.11,
+   "peak_kb": 3021344
   },
   "Chain1x20sextic": {
    "exit": 0,
-   "wall_s": 6.61,
-   "peak_kb": 3027824
+   "wall_s": 10.38,
+   "peak_kb": 3037080
   },
   "Chain2x20sextic": {
    "exit": 0,
-   "wall_s": 6.19,
-   "peak_kb": 3025484
+   "wall_s": 8.83,
+   "peak_kb": 3038212
+  },
+  "Chain3x20sextic": {
+   "exit": 0,
+   "wall_s": 8.87,
+   "peak_kb": 3037400
   },
   "Chain32x20sextic": {
    "exit": 0,
-   "wall_s": 6.78,
-   "peak_kb": 3027104
+   "wall_s": 9.71,
+   "peak_kb": 3023936
   },
   "Chain1024x20sextic": {
    "exit": 0,
-   "wall_s": 7.82,
-   "peak_kb": 3027776
+   "wall_s": 9.16,
+   "peak_kb": 3027588
   },
   "Chain32x35sextic": {
    "exit": 0,
-   "wall_s": 5.8,
-   "peak_kb": 3026508
+   "wall_s": 7.69,
+   "peak_kb": 3038340
   },
   "Chain32x20quartic": {
    "exit": 0,
-   "wall_s": 5.53,
-   "peak_kb": 3020740
+   "wall_s": 7.94,
+   "peak_kb": 3026028
   },
   "Changed0": {
    "exit": 0,
-   "wall_s": 59.42,
-   "peak_kb": 3467040
+   "wall_s": 70.49,
+   "peak_kb": 3488664
   },
   "Changed1": {
    "exit": 0,
-   "wall_s": 24.72,
-   "peak_kb": 3215640
+   "wall_s": 31.53,
+   "peak_kb": 3223724
   },
   "Changed2": {
    "exit": 0,
-   "wall_s": 30.99,
-   "peak_kb": 3112668
+   "wall_s": 34.15,
+   "peak_kb": 3108364
   },
   "Changed3": {
    "exit": 0,
-   "wall_s": 40.77,
-   "peak_kb": 3470828
+   "wall_s": 72.75,
+   "peak_kb": 3512220
   }
  },
  "general": [
@@ -136,6 +141,10 @@
   "Chain2x20sextic": {
    "characters": 1360,
    "sha256": "5f4d1bf5d0ec62a7a92b8c687ae1db2521bf6adb149c09b1eda6a6bc28ad15a8"
+  },
+  "Chain3x20sextic": {
+   "characters": 1360,
+   "sha256": "8a391e23d57bd6a6104604c480871d90fe341a8f7372ad34bf7bd132fbed40a2"
   },
   "Chain32x20sextic": {
    "characters": 1384,
@@ -162,6 +171,10 @@
   "Chain2x20sextic": {
    "characters": 1678,
    "sha256": "444ed1b32487f784a6002c0256c514e2ac674d8b240264b6f0fec27ae5f623a6"
+  },
+  "Chain3x20sextic": {
+   "characters": 1678,
+   "sha256": "fb5b1874d02f5b02d53318bc6c64e3fdda8e1ebbf05ca088f987d95361cdb00d"
   },
   "Chain32x20sextic": {
    "characters": 1706,
@@ -213,6 +226,11 @@
    "propext"
   ],
   "Chain2x20sextic.reads_back": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Chain3x20sextic.reads_back": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -829,6 +847,18 @@
    },
    {
     "case": "chainProg 32 sexticD 20",
+    "starts": 2,
+    "steps": 1000,
+    "doubles": 128000
+   },
+   {
+    "case": "chainProg 32 sexticD 35",
+    "starts": 2,
+    "steps": 1000,
+    "doubles": 128000
+   },
+   {
+    "case": "chainProg 32 quarticD 20",
     "starts": 2,
     "steps": 1000,
     "doubles": 128000

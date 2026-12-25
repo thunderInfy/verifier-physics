@@ -104,8 +104,7 @@ They are not the same program, which is what the theorem is about. The other 14 
 
 Texts from the same printer, compiled with `cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0` and
 `-O2 -std=c99 -ffp-contract=off`, give the bits of the assignment list of `chainProg` run in Python doubles, for every value
-after every step. The two files for `n = 3` are only tested; Lean has not read them. The files for `n = 32` with `J = 35` and
-with the quartic slope are read by Lean and not tested.
+after every step. Lean reads each of these files too, except `chainProg 3 quarticD 20`, which is only tested.
 
 | Program | Starts | Steps each | Doubles compared |
 |---|---|---|---|
@@ -114,6 +113,8 @@ with the quartic slope are read by Lean and not tested.
 | `chainProg 3 sexticD 20` | 4 | 1000 | 24000 |
 | `chainProg 3 quarticD 20` | 4 | 1000 | 24000 |
 | `chainProg 32 sexticD 20` | 2 | 1000 | 128000 |
+| `chainProg 32 sexticD 35` | 2 | 1000 | 128000 |
+| `chainProg 32 quarticD 20` | 2 | 1000 | 128000 |
 | `chainProg 1024 sexticD 20` | 1 | 10 | 20480 |
 
 `check_c_loop_reader.py` writes that list from the definition of `chainProg`, not from the C, and Lean's own print of
@@ -140,28 +141,30 @@ start of Lean and its imports.
 
 | Lean run | Time | Peak memory |
 |---|---|---|
-| `CReader.lean` | 4.3 s | 2.80 GB |
-| `CReaderProof.lean` | 5.9 s | 2.81 GB |
-| `StepBoundEval.lean` | 15.6 s | 2.87 GB |
-| `StepBoundIterate.lean` | 15.3 s | 2.85 GB |
-| `ChainProgram.lean` | 10.6 s | 2.87 GB |
-| `CLoopReader.lean` | 5.7 s | 2.82 GB |
-| `CLoopReaderProof.lean` | 8.2 s | 2.82 GB |
-| `CLoopReaderDefined.lean` | 13.4 s | 2.87 GB |
-| the file for `n = 1`, `J = 20`, sextic | 6.6 s | 2.89 GB |
-| the file for `n = 2`, `J = 20`, sextic | 6.2 s | 2.89 GB |
-| the file for `n = 32`, `J = 20`, sextic | 6.8 s | 2.89 GB |
-| the file for `n = 1024`, `J = 20`, sextic | 7.8 s | 2.89 GB |
-| the file for `n = 32`, `J = 35`, sextic | 5.8 s | 2.89 GB |
-| the file for `n = 32`, `J = 20`, quartic | 5.5 s | 2.88 GB |
-| changed texts 1 to 24 | 59.4 s | 3.31 GB |
-| changed texts 25 to 48 | 24.7 s | 3.07 GB |
-| changed texts 49 to 72 | 31.0 s | 2.97 GB |
-| changed texts 73 to 93 | 40.8 s | 3.31 GB |
+| `CReader.lean` | 6.3 s | 2.80 GB |
+| `CReaderProof.lean` | 8.2 s | 2.81 GB |
+| `StepBoundEval.lean` | 17.8 s | 2.87 GB |
+| `StepBoundIterate.lean` | 17.5 s | 2.86 GB |
+| `ChainProgram.lean` | 12.2 s | 2.88 GB |
+| `CLoopReader.lean` | 6.7 s | 2.82 GB |
+| `CLoopReaderProof.lean` | 8.0 s | 2.85 GB |
+| `CLoopReaderDefined.lean` | 13.1 s | 2.88 GB |
+| the file for `n = 1`, `J = 20`, sextic | 10.4 s | 2.90 GB |
+| the file for `n = 2`, `J = 20`, sextic | 8.8 s | 2.90 GB |
+| the file for `n = 3`, `J = 20`, sextic | 8.9 s | 2.90 GB |
+| the file for `n = 32`, `J = 20`, sextic | 9.7 s | 2.88 GB |
+| the file for `n = 1024`, `J = 20`, sextic | 9.2 s | 2.89 GB |
+| the file for `n = 32`, `J = 35`, sextic | 7.7 s | 2.90 GB |
+| the file for `n = 32`, `J = 20`, quartic | 7.9 s | 2.89 GB |
+| changed texts 1 to 24 | 70.5 s | 3.33 GB |
+| changed texts 25 to 48 | 31.5 s | 3.07 GB |
+| changed texts 49 to 72 | 34.1 s | 2.96 GB |
+| changed texts 73 to 93 | 72.8 s | 3.35 GB |
 
-The machine was shared, so the times move from run to run. In an earlier run each of the six files took 4.5 to 4.8 s. In
-another, `n = 1` took 213 s and `n = 2` took 17 s while other jobs were running, and the other four 4.7 to 4.9 s. We see no
-dependence on `n` or `J`, and the peak memory is the same for all six.
+The machine was shared, so the times move from run to run. Other jobs were running during this
+one. In an earlier run, without the file for `n = 3`, each of the other six took 4.5 to 4.8 s. In another, `n = 1` took 213 s and
+`n = 2` took 17 s while other jobs were running, and the other four 4.7 to 4.9 s. We see no dependence on `n` or `J`, and the peak
+memory is about the same for all seven.
 
 Run it with `uv run python research/lagrangian-to-code/lean/check_c_loop_reader.py`. The tests without Lean are in
 `tests/test_c_loop_reader.py`.
