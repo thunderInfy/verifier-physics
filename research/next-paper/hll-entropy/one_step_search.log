@@ -1,0 +1,31 @@
+seed 1, 2000000 draws per line
+U*/bound: smallest s(U*)/bound. below: draws with s(U*)/bound < 1 - 1e-9. width: (sR - sL)/S, at the smallest
+U*/bound and the largest among the draws below. cells: smallest s/bound - 1 over both updated cells (negative =
+below the bound), over all of them and over those the step changes. nan: no draw below.
+gamma speeds CFL left out     U*/bound   below  width at width max  cells, all     changed
+1.05  DAVIS    1        0     1.000072       0       nan       nan  +0.000e+00  +8.797e-08
+1.05  DAVIS  0.9        0     1.000261       0       nan       nan  +0.000e+00  +2.551e-07
+1.05  DAVIS  0.5        0     1.000755       0       nan       nan  +0.000e+00  +3.250e-07
+1.05  PVRS     1   680571    0.6497745     724   3.5e-06      0.27  +0.000e+00  +1.521e-06
+1.05  PVRS   0.9   679943    0.7056984     708   2.6e-05      0.24  +0.000e+00  +1.134e-06
+1.05  PVRS   0.5   679925    0.7481465     758     2e-05      0.29  +0.000e+00  +6.570e-07
+1.4   DAVIS    1        0     1.000899       0       nan       nan  +0.000e+00  +5.232e-07
+1.4   DAVIS  0.9        0     1.000566       0       nan       nan  +0.000e+00  +4.645e-06
+1.4   DAVIS  0.5        0     1.000308       0       nan       nan  +0.000e+00  +3.137e-06
+1.4   PVRS     1   618658   0.02985182    8021   6.4e-07      0.48  +0.000e+00  +1.159e-06
+1.4   PVRS   0.9   616911   0.02090892    8031   2.9e-06      0.43  +0.000e+00  +4.336e-06
+1.4   PVRS   0.5   618887   0.01494578    7911   1.2e-07      0.34  +0.000e+00  +7.452e-07
+5/3   DAVIS    1        0     1.001744       0       nan       nan  +0.000e+00  +2.612e-07
+5/3   DAVIS  0.9        0     1.001793       0       nan       nan  +0.000e+00  +1.576e-06
+5/3   DAVIS  0.5        0     1.000619       0       nan       nan  +0.000e+00  +7.022e-06
+5/3   PVRS     1   575714  0.004899679   16281   3.4e-06      0.39  +0.000e+00  +8.567e-06
+5/3   PVRS   0.9   575075  0.001212409   16360   1.6e-06      0.48  +0.000e+00  +9.178e-06
+5/3   PVRS   0.5   575355  0.001091805   16097   6.3e-07      0.48  +0.000e+00  +1.117e-06
+3     DAVIS    1        0     1.004023       0       nan       nan  +0.000e+00  +2.612e-05
+3     DAVIS  0.9        0     1.002433       0       nan       nan  +0.000e+00  +2.980e-06
+3     DAVIS  0.5        0     1.001807       0       nan       nan  +0.000e+00  +6.247e-06
+3     PVRS     1   402684 3.649889e-10   69436   1.8e-06      0.78  +0.000e+00  +2.809e-06
+3     PVRS   0.9   400874 4.936039e-10   69394   5.6e-07      0.72  +0.000e+00  +6.025e-07
+3     PVRS   0.5   401496 2.099374e-11   69635   1.1e-06      0.68  +0.000e+00  +1.447e-05
+DAVIS: 24000000 draws, 0 left out (sR <= sL), 24000000 used, 0 with U* below; updated cells: smallest s/bound - 1 +0.000e+00, changed cells only +8.797e-08
+PVRS: 24000000 draws, 6826093 left out (sR <= sL), 17173907 used, 283356 with U* below; updated cells: smallest s/bound - 1 +0.000e+00, changed cells only +6.025e-07
