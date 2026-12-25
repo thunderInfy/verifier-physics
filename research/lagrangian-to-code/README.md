@@ -1,15 +1,16 @@
 # From a Lagrangian to a C program
 
-One system, the harmonic oscillator, and one integration rule, the midpoint rule. You give the Lagrangian; the
+Two systems, each with one integration rule: the harmonic oscillator with the midpoint rule, described first, and a
+[quartic oscillator](#second-system-the-quartic-oscillator) with an energy-keeping rule. You give the Lagrangian; the
 command derives the equation of motion, the energy, the discrete Lagrangian and the program, and asks Lean whether
-each step follows from the one before. The midpoint rule is an input: we chose it, and nothing derives it from L.
+each step follows from the one before. The rule is an input: we chose it, and nothing derives it from L.
 The contract is [SPEC.md](SPEC.md).
 
     uv run python -m physverify.pipeline research/lagrangian-to-code/oscillator.json --out DIR
 
 The input ([oscillator.json](oscillator.json)) holds the coordinate, the symbols with their dimensions,
 `L = q_dot^2/2 - w^2*q^2/2`, the domain `w > 0` and the rule name `midpoint`. It has no equation, energy or program.
-Any other Lagrangian, except this one with the potential's sign flipped, is refused.
+With this rule any other Lagrangian, except this one with the potential's sign flipped, is refused.
 
 ## The chain
 
@@ -114,12 +115,98 @@ Each test in `tests/test_lean.py` breaks one thing and checks what Lean says.
 With the flipped sign, links 4, 5 and 6 are not VERIFIED either: that program divides by `4 - h^2*w^2`, which is 0 at
 `h*w = 2`.
 
+## Second system: the quartic oscillator
+
+    uv run python -m physverify.pipeline research/lagrangian-to-code/quartic.json --out DIR
+
+The input ([quartic.json](quartic.json)) holds `L = q_dot^2/2 - w^2*q^2/2 - lam*q^4/4` and the rule name
+`energy-keeping`. With `V = w^2 q^2/2 + lam q^4/4` and `D(q,y) = (V(y) - V(q))/(y - q)`, the rule solves
+`m = p - (h/2) D(q, q + h m)` by 18 fixed iterations from `m = p`, then sets `q' = q + h m` and `p' = 2m - p`. We chose
+the rule; the command derives D from L by exact polynomial division.
+
+The step is not variational and not symplectic, and keeping H says nothing about phase accuracy.
+
+This is the output, run on 2026-12-25. It exits with 1, because link 6 is open.
+
+```
+quartic oscillator: L = q_dot^2/2 - w^2*q^2/2 - lam*q^4/4
+input: the rule "energy-keeping". It is chosen, not derived from L.
+derived program: m := p; 18 times: (y := q + h*m; m := p - (0.5*h)*((q + y)*(0.5*(w*w) + (0.25*lam)*(q*q + y*y)))); q := q + h*m; p := 2*m - p
+wrote 1-equation-of-motion.json, 2-energy.json, 3-discrete-lagrangian.json, 4-program.json, step.c, Chain.lean in /tmp/w2732/quartic2
+
+[1] VERIFIED: L gives the equation of motion q_ddot = -w^2*q - lam*q^3
+      backed by: Lean theorem link1_verified_0
+      trusted:   Lean and Mathlib; the reading of L; that the Lean statement says this
+[2] VERIFIED: along the motion the energy (2*q_dot^2 + 2*w^2*q^2 + lam*q^4)/4 never changes, and it is v dL/dv - L
+      backed by: Lean theorems link2_verified_0, link2_energy
+      trusted:   Lean and Mathlib; that the Lean statement says this
+[3] VERIFIED: the midpoint discrete Lagrangian is h L((q0+q1)/2, (q1-q0)/h). It is what link 4 compares the program with;
+      the program does not come from it
+      backed by: Lean theorem link3
+      trusted:   Lean and Mathlib; the definition Link3 in LinksQuartic.lean
+[4] VERIFIED: one program step (q,p) -> (q',p') in exact arithmetic, with m = (q'-q)/h, s = (q+q')/2 and
+      rho = m - p + (h/2) D(q,q'), where D(q,y) = (V(y) - V(q))/(y - q) = (q+y)(w^2/2 + lam(q^2+y^2)/4):
+        p  = -D1 Ld(q,q') + h^3 lam s m^2/8 - rho
+        p' =  D2 Ld(q,q') - h^3 lam s m^2/8 + rho
+        |rho| <= 2^-55 sqrt(2 H(q,p))
+      The defect h^3 lam s m^2/8 is not zero in general: the program solves the midpoint discrete Euler-Lagrange
+      equations only up to it (and rho). With lam = 0 it vanishes. Range: 0 < h <= 1/8, 0 <= lam <= 4, 0 <= w <= 2,
+      H(q,p) <= 2.02
+      backed by: Lean theorems generated_program_is_the_pinned_one, energy_is_quarticH, link4_defect, link4
+      trusted:   Lean and Mathlib; the definitions Link4, StepRange, IsDefect in LinksQuartic.lean and quarticD in QuarticStep.lean
+[5] VERIFIED: exact arithmetic: |H_N - H_0| <= N 2^-52 H_0 after N program steps, H = (2*p^2 + 2*w^2*q^2 + lam*q^4)/4.
+      This is not exact conservation: the solver stops after 18 iterations. Range: 0 < h <= 1/8, 0 <= lam <= 4,
+      0 <= w <= 2, H_0 <= 2, N <= 2^45
+      backed by: Lean theorems generated_program_is_the_pinned_one, energy_is_quarticH, link5, link5_energy
+      trusted:   Lean and Mathlib; the definitions Link5, StepRange, IsHamiltonian in LinksQuartic.lean
+[6] UNKNOWN: doubles: a bound on the energy error with every operation rounded to nearest
+      backed by: nothing
+      trusted:   nothing is claimed
+      note:      the rounding proof for this program is not connected yet
+[7] TESTED: the C file does what the program does
+      backed by: 4 starts x 1000 steps, every bit equal to the Python doubles
+      trusted:   the C printer, the compiler (no fused or reordered operations), the hardware (rounds to nearest, keeps
+                 subnormal numbers); a test is not a proof
+      note:      all 4 starts are inside h in [2^-10, 1/8], w in [1/4, 2], lam in [1/4, 4], H_0 in [2^-10, 2]
+
+one run of the C program: h = 0.1, w = 1, lam = 1, q = 1, p = 0, 10^6 steps; largest |H - H0| / H0:
+      measured (one run, sampled):     7.49e-13   (exact energy at every 5000th step and at the end)
+      no bound on the rounding error is proved here: link 6 is UNKNOWN
+
+The chain is NOT complete: link 6 is UNKNOWN. Link 6: the rounding proof for this program is not connected yet.
+```
+
+- Proved in Lean: links 1 to 5, in exact arithmetic, on the ranges in the rows. Link 4 compares the program with the
+  midpoint discrete Lagrangian, which the program does not come from: it solves those equations only up to the defect
+  `h^3 lam s m^2/8` and the residual `rho`. The bound on `rho` carries the content. Without it the first two lines also
+  hold for the step `(q,p) -> (q,-p)`, which keeps H exactly. Link 5 bounds the change of H; it does not say H is
+  conserved, because the solver stops after 18 iterations.
+- Tested: link 7, on four starts near different corners of its range. The measured run is one run, not a bound.
+- Open: link 6. Nothing is proved about rounding for this program.
+
+The definitions to read are `Link3`, `Link4`, `Link5`, `StepRange`, `IsDefect`, `IsEnergy` and `IsHamiltonian` in
+[lean/LinksQuartic.lean](lean/LinksQuartic.lean), and `quarticProg` and `quarticD` in
+[lean/QuarticStep.lean](lean/QuarticStep.lean). Lean checks that the derived program is `quarticProg 18`. The constants
+0.5 and 0.25 are the literals 1/2 and 1/4 in Lean and `(1.0 / 2.0)` and `(1.0 / 4.0)` in the C file, which are exactly
+those doubles.
+
+| broken on purpose | what Lean says |
+|---|---|
+| the step `(q,p) -> (q,-p)` | link 4 REFUTED, link 5 UNKNOWN |
+| a program that does nothing | link 4 REFUTED, link 5 UNKNOWN |
+| 1 iteration instead of 18 | links 4 and 5 REFUTED |
+| the defect term left out of link 4 | link 4 REFUTED |
+| the sign of `lam` flipped in L, old energy kept | link 2 REFUTED; links 4 and 5 not VERIFIED |
+
+The first two steps do keep H. Link 5 is UNKNOWN for them because we attempt its proof only for the pinned program.
+
 ## What is not claimed
 
 - That the computed `q` is close to the true solution. Link 5 is about the energy only: the midpoint rule keeps the
   energy and still gets the phase wrong.
 - Anything about doubles outside the range of link 6, or about an energy the program itself would print.
-- Any other system or rule. Nonlinear systems are refused.
+- Any other system or rule. The two Lagrangians, each with its own rule, are the only ones handled; the quartic with
+  `midpoint` is refused.
 - A proved C printer or compiler.
 - Novelty.
 
