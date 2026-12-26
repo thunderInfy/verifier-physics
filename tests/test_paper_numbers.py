@@ -428,10 +428,15 @@ def test_lean_stores_are_named_explicitly():
     the energy of the Rusanov step for the 1D Maxwell equations, changed the Lean project, so no carry was possible):
     lean_measured_key_fd2d95c7d908.json, in one link at the same key. The theorem files and the registry's meaning
     theorems are those of the run at e8192c5, on the same machine; the citations gain four Maxwell theorems.
+    After that, still on 2026-12-26, the store on main is carried from a real run at d4c8840 (lean/PhysVerify/BurgersRange.lean,
+    the range theorem for SSP-RK2 and the step limits, and comments in SSP.lean changed the Lean project, so no carry was
+    possible): lean_measured_key_aa0afd137c95.json, in one link at the same key. The theorem files and the
+    registry's meaning theorems are those of the run at 37bbfc1, on the same machine type; the citations gain four range
+    theorems.
     The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_fd2d95c7d908.json"
-    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_37bbfc1.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_aa0afd137c95.json"
+    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_d4c8840.json"
     run3, cur8 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("1fdf6d7", "key_e2316d916ce1"))
     c13 = cur8["carried"]
     assert (c13["from"], c13["measured_store"], c13["theorems_rerun"], len(c13["chain"])) == (
@@ -563,7 +568,8 @@ def test_lean_stores_are_named_explicitly():
     assert {t["status"] for t in new.values()} == {"accepted"}
     assert cur21["registry"] == run7["registry"] and cur21["theorems"] == run7["theorems"]
     assert len(cur21["theorems"]) == c26["theorems_carried"] == 688
-    run8, cur22 = (json.loads(p.read_text()) for p in (pn.MAIN_MEASURED_STORE, pn.MAIN_STORE))
+    run8, cur22 = (json.loads(p.read_text()) for p in (
+        PAPER / "lean_measured_37bbfc1.json", PAPER / "lean_measured_key_fd2d95c7d908.json"))
     c27 = cur22["carried"]
     assert (c27["from"], c27["measured_store"], c27["theorems_rerun"], len(c27["chain"])) == (
         "lean_measured_37bbfc1.json", "lean_measured_37bbfc1.json", 0, 1)
@@ -579,6 +585,22 @@ def test_lean_stores_are_named_explicitly():
     assert {t["status"] for t in new.values()} == {"accepted"}
     assert cur22["registry"] == run8["registry"] and cur22["theorems"] == run8["theorems"]
     assert len(cur22["theorems"]) == c27["theorems_carried"] == 688
+    run9, cur23 = (json.loads(p.read_text()) for p in (pn.MAIN_MEASURED_STORE, pn.MAIN_STORE))
+    c28 = cur23["carried"]
+    assert (c28["from"], c28["measured_store"], c28["theorems_rerun"], len(c28["chain"])) == (
+        "lean_measured_d4c8840.json", "lean_measured_d4c8840.json", 0, 1)
+    assert c28["from_key"] == run9["key"] == cur23["key"] != cur22["key"] and "carried" not in run9
+    assert (c28["claims_changed"], c28["checks_changed"], c28["theorems_dropped"]) == ([], [], 0)
+    assert set(run9["theorems"]) == set(cur22["theorems"])
+    assert {t["status"] for t in run9["theorems"].values()} == {"accepted"}
+    assert run9["registry"]["theorems"] == cur22["registry"]["theorems"]
+    new, old = run9["registry"]["citations"], cur22["registry"]["citations"]
+    assert {k: new[k] for k in old} == old
+    assert {new[k]["theorem"] for k in set(new) - set(old)} == {
+        f"BurgersRange.{n}" for n in ("rk2_range", "rk2_range_written", "rk2_step_limit", "rk3_step_limit")}
+    assert {t["status"] for t in new.values()} == {"accepted"}
+    assert cur23["registry"] == run9["registry"] and cur23["theorems"] == run9["theorems"]
+    assert len(cur23["theorems"]) == c28["theorems_carried"] == 688
     run2, cur2 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("61e36eb", "key_9df7d9435cbd"))
     c7 = cur2["carried"]
     assert (c7["from"], c7["measured_store"], c7["theorems_rerun"], len(c7["chain"])) == (
@@ -1178,7 +1200,7 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     """What "the stored Lean answers belong to this code" means, in a form that a rebase of the branch cannot
     break: the key of paper_numbers.MAIN_STORE equals the Lean key computed from HEAD (the git tree ids of
     measure_lean.KEY_PATHS, the toolchain, the Mathlib rev), and the file is named after that key, not after a
-    commit. It is a carried store: no theorem re-run, its records those of the run at 37bbfc1, whose store is the
+    commit. It is a carried store: no theorem re-run, its records those of the run at d4c8840, whose store is the
     one paper_numbers.MAIN_MEASURED_STORE names. Nothing the paper prints is the commit the store was carried at: lean_current
     gives no commit for it, and neither numbers.tex nor main.tex contains that id. (That the theorem files HEAD
     writes are the ones that run compiled is what `measure_lean.py carry` checked when it wrote the file; it is
@@ -1189,7 +1211,7 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     assert pn.MAIN_STORE == ml.carried_path(store["key"]) and pn.MAIN_STORE.name.startswith("lean_measured_key_")
     assert ml.structure_problems(store, pn.MAIN_STORE.name) == []
     c = store["carried"]
-    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "37bbfc1")
+    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "d4c8840")
     out = _out("lean_current")
     assert "main: commit" not in out and "main: file commit" not in out
     assert (out["main: store"], out["main: key digest"]) == (pn.MAIN_STORE.name, ml.key_digest(ml.lean_key()))
@@ -1572,9 +1594,9 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_fd2d95c7d908.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_aa0afd137c95.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
-    assert (out["main: measured commit"], out["main: carried from"]) == ("37bbfc1", "37bbfc1")
+    assert (out["main: measured commit"], out["main: carried from"]) == ("d4c8840", "d4c8840")
     assert out["main: theorems re-run since the measured commit"] == "0"
     assert (out["fixed: measured commit"], out["fixed: carried from"]) == ("fee9d14", "not carried")
     # the run of 2026-12-26 was made on a smaller machine than the earlier ones, and the paper says so
@@ -2124,7 +2146,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["74", "25\\,337", "34\\,223"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["74", "25\\,366", "34\\,266"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]
@@ -2184,7 +2206,7 @@ def test_trust_section_says_which_searches_are_replayed_today():
 # and then the commit is on main). Which case holds is asked of git (paper_numbers.on_history) where it matters.
 OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down",
                # its twin on main is computed (paper_numbers.measured_twin), so a rebase edits nothing here
-               "37bbfc1": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
+               "d4c8840": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
                           "off main if the merge's rebase gave it a new id; its twin on main is "
                           "paper_numbers.measured_twin()"}
 
