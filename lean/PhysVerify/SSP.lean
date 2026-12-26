@@ -32,6 +32,7 @@ linearly ordered field `𝕜` (`ℚ` and `ℝ` both work), and `F` is any map, n
   by any stage (total variation, a norm, a convex entropy).
 * `ssp_nonneg`, `ssp_bounds`: positivity and the global maximum principle on `ι → 𝕜`.
 * `ssp_tvd`: TVD on the periodic grid, for `Harten.TV`, which is convex (`TV_convexOn`).
+* `ssprk22_admissible`, `ssprk22_ratio`: the two-stage second-order method, `c = 1`.
 * `ssprk33_ratio`, `ssprk33_tvd`: the three-stage third-order method of the SSP literature,
   `c = 1`, as an instance.
 -/
@@ -227,6 +228,27 @@ theorem ssp_tvd {F : (ZMod N → 𝕜) → (ZMod N → 𝕜)} {τ : 𝕜} (hτ :
     (hdtc : dt ≤ c * τ) {u : ℕ → ZMod N → 𝕜} (hu : m.Stages F dt u) :
     ∀ i ≤ m.s, Harten.TV (u i) ≤ Harten.TV (u 0) :=
   ssp_convexOn_le TV_convexOn hτ hFE hm hc hdt hdtc hu
+
+/-- The two-stage second-order SSP method in Shu-Osher form:
+`u1 = u0 + Δt F(u0)`, `u2 = 1/2 u0 + 1/2 (u1 + Δt F(u1))`. -/
+def ssprk22 : ShuOsher 𝕜 where
+  s := 2
+  α := fun i k => match i, k with
+    | 1, 0 => 1 | 2, 0 => 1 / 2 | 2, 1 => 1 / 2 | _, _ => 0
+  β := fun i k => match i, k with
+    | 1, 0 => 1 | 2, 1 => 1 / 2 | _, _ => 0
+
+theorem ssprk22_admissible : (ssprk22 : ShuOsher 𝕜).Admissible := by
+  refine ⟨fun i k hki hi => ?_, fun i hi0 hi => ?_⟩
+  · simp only [ssprk22] at hi ⊢
+    interval_cases i <;> interval_cases k <;> norm_num
+  · simp only [ssprk22] at hi ⊢
+    interval_cases i <;> norm_num [sum_range_succ]
+
+theorem ssprk22_ratio : (ssprk22 : ShuOsher 𝕜).Ratio 1 := by
+  intro i k hki hi
+  simp only [ssprk22] at hi ⊢
+  interval_cases i <;> interval_cases k <;> norm_num
 
 /-- The three-stage third-order SSP method in Shu-Osher form:
 `u1 = u0 + Δt F(u0)`, `u2 = 3/4 u0 + 1/4 (u1 + Δt F(u1))`, `u3 = 1/3 u0 + 2/3 (u2 + Δt F(u2))`. -/

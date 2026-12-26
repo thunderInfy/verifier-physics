@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.IntervalCases
@@ -9,7 +10,7 @@ import Mathlib.Tactic.Ring
 import PhysVerify.SSP
 
 /-!
-# Burgers, half-minmod faces, Rusanov flux: one Euler stage keeps the range iff `lam * M <= 2/3`
+# Burgers, half-minmod faces, Rusanov flux: the largest step limit that keeps the range is `lam * M <= 2/3`
 
 The scheme and the proof are in research/burgers-muscl-range/RESULT.md. `flux` is the one of
 research/muscl-hancock/lean/RusanovLimit.lean; the faces are not: here there is no half step in time.
@@ -20,7 +21,15 @@ compares these definitions with the checker's step there.
 * `stage_iff`: the five-cell range is kept for all data of size at most `M` iff `lam * M <= 2/3`.
 * `euler_range_iff`: on a periodic grid of at least five cells, one Euler stage keeps `[lo, hi]` (`lo < hi`) for all data in it
   iff `lam * max |lo| |hi| <= 2/3`. The direction `euler_range` needs neither five cells nor `lo < hi`.
-* `rk3_range`: on a periodic grid, every stage of SSP-RK3 keeps `[lo, hi]` if `lam * max |lo| |hi| <= 2/3`. Only this direction.
+* `rk3_range`: on a periodic grid, every stage of SSP-RK3 keeps `[lo, hi]` if `lam * max |lo| |hi| <= 2/3`.
+* `rk2_range`: the same for SSP-RK2.
+* `rk2_fails`: on five or more cells, SSP-RK2 leaves the range for every `2/3 < nu < 1`, `nu = lam * M`.
+* `rk3_fails`, `rk3_fails_param`: on seven or more cells, SSP-RK3 leaves the range for every `2/3 < nu <= 2/3 + 1/384`.
+* `euler_step_limit`, `rk2_step_limit`, `rk3_step_limit`: `2/3` is the largest step LIMIT that keeps the final value in
+  `[lo, hi]` for all data in it, on every interval `lo < hi`.
+
+Not proved: that SSP-RK3 fails for every single `nu` between `2/3 + 1/384` and 1, and anything about SSP-RK3 above `2/3` on five
+or six cells. The failures are about the final value; nothing is said about which inner stage leaves the range.
 -/
 
 namespace BurgersRange
@@ -570,5 +579,825 @@ theorem rk3_range_written {lam lo hi : K} (hl : 0 ≤ lam) (h : lam * max |lo| |
   exact fun j => ⟨k 1 (by norm_num) j, k 2 (by norm_num) j, k 3 le_rfl j⟩
 
 end Grid
+
+/-! ## Statement 4: the final value of SSP-RK2 and SSP-RK3 above `2/3`
+
+Everything below is about the value after the whole step. The data are one dip of two cells in the constant 1. On a
+periodic grid they step down and also step back up; the lemmas `step_flat` and `step_flat_le` say that the rise does not
+reach the cell looked at. The hand proofs are in research/burgers-muscl-range/. -/
+
+theorem minmod_down {p q : K} (hp : 0 ≤ p) (h : p ≤ q) : minmod (-p) (-q) = -p := by
+  rcases hp.eq_or_lt with h0 | h0
+  · rw [← h0]; exact (minmod_opposite (by simp)).trans (by simp)
+  · rw [minmod_neg, minmod, if_neg (not_le.2 (mul_pos h0 (h0.trans_le h))), if_pos h0, min_eq_left h]
+
+theorem flux_down {a b : K} (hb : 0 ≤ b) (h : b ≤ a) : flux a b = a ^ 2 / 2 + (a - b) ^ 2 / 4 := by
+  rw [flux, abs_of_nonneg (hb.trans h), abs_of_nonneg hb, max_eq_left h]; ring
+
+theorem flux_one_one : flux (1 : K) 1 = 1 / 2 := by
+  rw [flux_down zero_le_one le_rfl]; ring
+
+theorem rightFace_flat (a : K) : rightFace a 1 1 = 1 := by
+  rw [rightFace, minmod_opposite (by simp)]; ring
+
+theorem rightFace_flat' (b : K) : rightFace 1 1 b = 1 := by
+  rw [rightFace, minmod_opposite (by simp)]; ring
+
+theorem leftFace_flat (a : K) : leftFace a 1 1 = 1 := by
+  rw [leftFace, minmod_opposite (by simp)]; ring
+
+theorem leftFace_flat' (b : K) : leftFace 1 1 b = 1 := by
+  rw [leftFace, minmod_opposite (by simp)]; ring
+
+/-- Three equal cells: the middle one does not change, whatever the outer two are. -/
+theorem step_flat (lam a b : K) : step lam a 1 1 1 b = 1 := by
+  rw [step, rightFace_flat, rightFace_flat, leftFace_flat', leftFace_flat]; ring
+
+/-- The flux into the constant 1 is at most `1/2` when the left value is at most 1. -/
+theorem flux_into_one {x : K} (hx : x ≤ 1) : flux x 1 ≤ 1 / 2 := by
+  have h2 := mul_le_mul_of_nonneg_right ((neg_le_abs x).trans (le_max_left |x| |1|)) (sub_nonneg.2 hx)
+  have h4 : flux x 1 = (x ^ 2 + 1) / 4 - max |x| |1| * (1 - x) / 2 := by unfold flux; ring
+  rw [h4]
+  generalize max |x| |1| = m at h2 ⊢
+  clear h4
+  linarith [sq_nonneg (x - 1)]
+
+/-- The first cell after a rise to 1 does not go above 1, for any `lam >= 0`. -/
+theorem step_flat_le {lam b : K} (a : K) (hl : 0 ≤ lam) (hb : b ≤ 1) : step lam a b 1 1 1 ≤ 1 := by
+  rw [step, rightFace_flat, leftFace_flat, leftFace_flat, flux_one_one]
+  have hx := (minmod_right (b - a) (sub_nonneg.2 hb)).2
+  have hx1 : rightFace a b 1 ≤ 1 := by unfold rightFace; linarith
+  have hF := flux_into_one hx1
+  have := mul_nonneg hl (sub_nonneg.2 hF)
+  linarith
+
+/-- The last cell before a fall from 1 to `1-e`; `-s` is the slope of the cell `1-e`. -/
+theorem step_before {lam e s c : K} (a : K) (hs : minmod (1 - e - 1) (c - (1 - e)) = -s) (h0 : 0 ≤ e - s / 2)
+    (h1 : e - s / 2 ≤ 1) : step lam a 1 1 (1 - e) c = 1 - lam * (e - s / 2) ^ 2 / 4 := by
+  have hb : leftFace 1 (1 - e) c = 1 - (e - s / 2) := by rw [leftFace, hs]; ring
+  rw [step, rightFace_flat, rightFace_flat', leftFace_flat', hb, flux_one_one, flux_down (by linarith) (by linarith)]
+  ring
+
+/-- The cell `1-d` between `1` and `1-y`, `2d <= y`; `-s` is the slope of the cell `1-y`. This is the line that goes above 1. -/
+theorem step_after {lam a d y s c : K} (ha : a ≤ 1) (hd : 0 ≤ d) (hdy : 2 * d ≤ y) (hy : y ≤ 1)
+    (hs : minmod (1 - y - (1 - d)) (c - (1 - y)) = -s) (h0 : 0 ≤ s) (h1 : s ≤ y - d) :
+    step lam a 1 (1 - d) (1 - y) c
+      = 1 + d * (3 / 2 * lam - 1) - lam * (17 / 16 * d ^ 2 + (y - s / 2 - 3 / 2 * d) ^ 2 / 4) := by
+  have sP : minmod (1 - d - 1) (1 - y - (1 - d)) = -d := by
+    have e1 : 1 - d - 1 = -d := by ring
+    have e2 : 1 - y - (1 - d) = -(y - d) := by ring
+    rw [e1, e2, minmod_down hd (by linarith)]
+  have sQ : minmod (1 - a) (1 - d - 1) = 0 :=
+    minmod_opposite (mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith))
+  have f1 : rightFace 1 (1 - d) (1 - y) = 1 - 3 / 2 * d := by rw [rightFace, sP]; ring
+  have f2 : leftFace (1 - d) (1 - y) c = 1 - y + s / 2 := by rw [leftFace, hs]; ring
+  have f3 : rightFace a 1 (1 - d) = 1 := by rw [rightFace, sQ]; ring
+  have f4 : leftFace 1 (1 - d) (1 - y) = 1 - d / 2 := by rw [leftFace, sP]; ring
+  rw [step, f1, f2, f3, f4, flux_down (by linarith) (by linarith), flux_down (by linarith) (by linarith)]
+  ring
+
+/-- The two slopes at the dip `1, 1-e, 1-(e+s), >= 1-(e+s)`. -/
+theorem dip_slopes {e s c : K} (hs : 0 ≤ s) (hse : s ≤ e) (hc : 1 - (e + s) ≤ c) :
+    minmod (1 - e - 1) (1 - (e + s) - (1 - e)) = -s ∧ minmod (1 - (e + s) - (1 - e)) (c - (1 - (e + s))) = 0 := by
+  constructor
+  · have e1 : 1 - e - 1 = -e := by ring
+    have e2 : 1 - (e + s) - (1 - e) = -s := by ring
+    rw [e1, e2, minmod_comm, minmod_down hs hse]
+  · exact minmod_opposite (mul_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith))
+
+/-- The first cell of the dip. -/
+theorem step_dip_first {lam e s c : K} (hs : 0 ≤ s) (hse : s ≤ e) (hz : e + s ≤ 1) (hc : 1 - (e + s) ≤ c) :
+    step lam 1 1 (1 - e) (1 - (e + s)) c
+      = 1 - (e - lam * (e + s / 2) + lam * ((e + s / 2) ^ 2 / 2 + s ^ 2 / 16 - (e - s / 2) ^ 2 / 4)) := by
+  obtain ⟨s1, s2⟩ := dip_slopes hs hse hc
+  have f1 : rightFace 1 (1 - e) (1 - (e + s)) = 1 - e - s / 2 := by rw [rightFace, s1]; ring
+  have f2 : leftFace (1 - e) (1 - (e + s)) c = 1 - (e + s) := by rw [leftFace, s2]; ring
+  have f3 : leftFace 1 (1 - e) (1 - (e + s)) = 1 - e + s / 2 := by rw [leftFace, s1]; ring
+  rw [step, f1, f2, f3, rightFace_flat', flux_down (by linarith) (by linarith), flux_down (by linarith) (by linarith)]
+  ring
+
+/-- The second cell of the dip, next to the rise back to 1. The flux through the rise is `F(1-z, 1) = 1/2 - z + z^2/4`. -/
+theorem step_dip_second {lam e s : K} (hs : 0 ≤ s) (hse : s ≤ e) (hz : e + s ≤ 1) :
+    step lam 1 (1 - e) (1 - (e + s)) 1 1
+      = 1 - (e + s - lam * (s / 2) + lam * ((e + s) ^ 2 / 4 - (e + s / 2) ^ 2 / 2 - s ^ 2 / 16)) := by
+  obtain ⟨s1, s2⟩ := dip_slopes (c := 1) hs hse (by linarith)
+  have f1 : rightFace (1 - e) (1 - (e + s)) 1 = 1 - (e + s) := by rw [rightFace, s2]; ring
+  have f3 : rightFace 1 (1 - e) (1 - (e + s)) = 1 - e - s / 2 := by rw [rightFace, s1]; ring
+  have f4 : leftFace (1 - e) (1 - (e + s)) 1 = 1 - (e + s) := by rw [leftFace, s2]; ring
+  have hF : flux (1 - (e + s)) 1 = 1 / 2 - (e + s) + (e + s) ^ 2 / 4 := by
+    rw [flux, abs_one, abs_of_nonneg (by linarith), max_eq_right (by linarith)]; ring
+  rw [step, f1, f3, f4, leftFace_flat, hF, flux_down (by linarith) (by linarith)]
+  ring
+
+section Final
+variable {N : ℕ}
+
+/-- The new value of SSP-RK2 (`ssprk22`), from two Euler stages. -/
+def rk2Final (lam : K) (v : ZMod N → K) : ZMod N → K := fun j => 1 / 2 * v j + 1 / 2 * euler lam (euler lam v) j
+
+/-- The new value of SSP-RK3 (`ssprk33`), from three Euler stages. -/
+def rk3Final (lam : K) (v : ZMod N → K) : ZMod N → K := fun j =>
+  1 / 3 * v j + 2 / 3 * euler lam (fun k => 3 / 4 * v k + 1 / 4 * euler lam (euler lam v) k) j
+
+omit [IsStrictOrderedRing K] in
+/-- `rk2Final` is the last of the written stages. -/
+theorem rk2Final_eq {lam : K} {v w1 w2 : ZMod N → K} (h1 : ∀ j, w1 j = euler lam v j)
+    (h2 : ∀ j, w2 j = 1 / 2 * v j + 1 / 2 * euler lam w1 j) : w2 = rk2Final lam v := by
+  obtain rfl : w1 = euler lam v := funext h1
+  exact funext h2
+
+omit [IsStrictOrderedRing K] in
+/-- `rk3Final` is the last of the written stages. -/
+theorem rk3Final_eq {lam : K} {v w1 w2 w3 : ZMod N → K} (h1 : ∀ j, w1 j = euler lam v j)
+    (h2 : ∀ j, w2 j = 3 / 4 * v j + 1 / 4 * euler lam w1 j)
+    (h3 : ∀ j, w3 j = 1 / 3 * v j + 2 / 3 * euler lam w2 j) : w3 = rk3Final lam v := by
+  obtain rfl : w1 = euler lam v := funext h1
+  obtain rfl : w2 = fun k => 3 / 4 * v k + 1 / 4 * euler lam (euler lam v) k := funext h2
+  exact funext h3
+
+/-! ### Up to `2/3` the range is kept -/
+
+/-- Every stage of SSP-RK2 (`ssprk22` of PhysVerify/SSP.lean; stage 2 is the new time level) keeps `[lo, hi]` when
+`dt/dx * max |lo| |hi| <= 2/3`. -/
+theorem rk2_range {dx dt lo hi : K} (hdx : 0 < dx) (hdt : 0 ≤ dt) (h : dt / dx * max |lo| |hi| ≤ 2 / 3)
+    {u : ℕ → ZMod N → K} (hu : (PhysVerify.SSP.ssprk22 : PhysVerify.SSP.ShuOsher K).Stages (rhs dx) dt u)
+    (h0 : ∀ j, lo ≤ u 0 j ∧ u 0 j ≤ hi) : ∀ i ≤ 2, ∀ j, lo ≤ u i j ∧ u i j ≤ hi := by
+  refine PhysVerify.SSP.ssp_bounds (τ := dt) (c := 1) hdt lo hi (fun v hv t ht0 ht j => ?_)
+    PhysVerify.SSP.ssprk22_admissible PhysVerify.SSP.ssprk22_ratio hdt (by rw [one_mul]) hu h0
+  rw [euler_eq]
+  refine euler_range (div_nonneg ht0 hdx.le) (le_trans ?_ h) hv j
+  exact mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right ht hdx.le) ((abs_nonneg lo).trans (le_max_left _ _))
+
+/-- The same with the two stages written out, `lam = dt/dx`. -/
+theorem rk2_range_written {lam lo hi : K} (hl : 0 ≤ lam) (h : lam * max |lo| |hi| ≤ 2 / 3) {v w1 w2 : ZMod N → K}
+    (hv : ∀ j, lo ≤ v j ∧ v j ≤ hi) (h1 : ∀ j, w1 j = euler lam v j)
+    (h2 : ∀ j, w2 j = 1 / 2 * v j + 1 / 2 * euler lam w1 j) :
+    ∀ j, (lo ≤ w1 j ∧ w1 j ≤ hi) ∧ (lo ≤ w2 j ∧ w2 j ≤ hi) := by
+  let u : ℕ → ZMod N → K := fun i => match i with
+    | 0 => v | 1 => w1 | _ => w2
+  have hE : ∀ (w : ZMod N → K) j, euler lam w j = w j + lam * rhs 1 w j := fun w j => by rw [euler_eq, div_one]
+  have hu : (PhysVerify.SSP.ssprk22 : PhysVerify.SSP.ShuOsher K).Stages (rhs 1) lam u := by
+    intro i hi0 hi
+    change i ≤ 2 at hi
+    interval_cases i <;> funext j
+    · simp [u, PhysVerify.SSP.ssprk22, Finset.sum_range_succ, h1, h2, hE]
+    · simp [u, PhysVerify.SSP.ssprk22, Finset.sum_range_succ, h1, h2, hE]
+      ring
+  have k := rk2_range (u := u) one_pos hl (by rwa [div_one]) hu hv
+  exact fun j => ⟨k 1 (by norm_num) j, k 2 le_rfl j⟩
+
+/-! ### The data -/
+
+/-- The constant 1 with a dip of two cells: `1-e` in cell 0 and `1-z` in cell 1. -/
+def dip (e z : K) : ZMod N → K := fun j => if j = 0 then 1 - e else if j = 1 then 1 - z else 1
+
+theorem dip_bounds {e z : K} (he : 0 ≤ e) (hz : e ≤ z) (j : ZMod N) : 1 - z ≤ dip e z j ∧ dip e z j ≤ 1 := by
+  unfold dip
+  split_ifs <;> constructor <;> linarith
+
+theorem average_le {t : K} (h : t ≤ 1) : 3 / 4 * 1 + 1 / 4 * t ≤ 1 := by linarith
+
+theorem cell_ne_zero {i : ℤ} (h0 : i ≠ 0) (h : |i| < N) : ((i : ℤ) : ZMod N) ≠ 0 := fun hi =>
+  h0 (Int.eq_zero_of_abs_lt_dvd ((ZMod.intCast_zmod_eq_zero_iff_dvd i N).1 hi) h)
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- Away from cells 0 and 1 the data are 1. -/
+theorem dip_one {i : ℤ} (e z : K) (h0 : i ≠ 0) (h1 : i ≠ 1) (h : |i| < N) (h' : |i - 1| < N) :
+    dip e z ((i : ℤ) : ZMod N) = 1 := by
+  have a := cell_ne_zero h0 h
+  have b : ((i : ℤ) : ZMod N) ≠ 1 := fun hi => cell_ne_zero (sub_ne_zero.2 h1) h' (by push_cast; rw [hi, sub_self])
+  rw [dip, if_neg a, if_neg b]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem dip_zero (e z : K) : dip e z ((0 : ℤ) : ZMod N) = 1 - e := by simp [dip]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+theorem dip_first (hN : 5 ≤ N) (e z : K) : dip e z ((1 : ℤ) : ZMod N) = 1 - z := by
+  have := cell_ne_zero (N := N) (i := 1) one_ne_zero (by rw [abs_one]; exact_mod_cast (by omega : 1 < N))
+  rw [dip, if_neg this, if_pos (by simp)]
+
+omit [IsStrictOrderedRing K] in
+theorem euler_at (lam : K) (v : ZMod N → K) (i : ℤ) : euler lam v ((i : ℤ) : ZMod N) = step lam (v ((i - 2 : ℤ) : ZMod N))
+    (v ((i - 1 : ℤ) : ZMod N)) (v (i : ZMod N)) (v ((i + 1 : ℤ) : ZMod N)) (v ((i + 2 : ℤ) : ZMod N)) := by
+  simp [euler]
+
+/-! ### SSP-RK2 -/
+
+/-- The final value of the last cell before the dip, on five or more cells. `d` and `y` are what stage 1 takes from the
+cells `-1` and `0`. -/
+theorem rk2_dip {nu e s d y : K} (hN : 5 ≤ N) (hnu : 0 ≤ nu) (hs : 0 ≤ s) (hse : s ≤ e) (hz : e + s ≤ 1)
+    (hd : d = nu * (e - s / 2) ^ 2 / 4)
+    (hy : y = e - nu * (e + s / 2) + nu * ((e + s / 2) ^ 2 / 2 + s ^ 2 / 16 - (e - s / 2) ^ 2 / 4))
+    (hdy : 2 * d ≤ y) (hy1 : y ≤ 1) (hpos : nu * (17 / 16 * d ^ 2 + y ^ 2 / 4) < d * (3 / 2 * nu - 1)) :
+    1 < rk2Final nu (dip e (e + s) : ZMod N → K) ((-1 : ℤ) : ZMod N) := by
+  have hN' : (5 : ℤ) ≤ N := by exact_mod_cast hN
+  have hd0 : 0 ≤ d := by rw [hd]; positivity
+  have v0 : dip e (e + s) ((0 : ℤ) : ZMod N) = 1 - e := dip_zero _ _
+  have v1 : dip e (e + s) ((1 : ℤ) : ZMod N) = 1 - (e + s) := dip_first hN _ _
+  have v2 : dip e (e + s) ((2 : ℤ) : ZMod N) = 1 := dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  have m1 : dip e (e + s) ((-1 : ℤ) : ZMod N) = 1 := dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  have m2 : dip e (e + s) ((-2 : ℤ) : ZMod N) = 1 := dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  have m3 : dip e (e + s) ((-3 : ℤ) : ZMod N) = 1 := dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  have hle : ∀ j : ZMod N, dip e (e + s) j ≤ 1 := fun j => (dip_bounds (hs.trans hse) (by linarith) j).2
+  generalize dip e (e + s) = v at *
+  -- stage 1
+  have a3 : euler nu v ((-3 : ℤ) : ZMod N) ≤ 1 := by
+    have h : euler nu v ((-3 : ℤ) : ZMod N) = step nu (v ((-5 : ℤ) : ZMod N)) (v ((-4 : ℤ) : ZMod N)) (v ((-3 : ℤ) : ZMod N))
+      (v ((-2 : ℤ) : ZMod N)) (v ((-1 : ℤ) : ZMod N)) := euler_at nu v (-3)
+    rw [h, m1, m2, m3]
+    exact step_flat_le _ hnu (hle _)
+  have a2 : euler nu v ((-2 : ℤ) : ZMod N) = 1 := by
+    have h : euler nu v ((-2 : ℤ) : ZMod N) = step nu (v ((-4 : ℤ) : ZMod N)) (v ((-3 : ℤ) : ZMod N)) (v ((-2 : ℤ) : ZMod N))
+      (v ((-1 : ℤ) : ZMod N)) (v ((0 : ℤ) : ZMod N)) := euler_at nu v (-2)
+    rw [h, m1, m2, m3]
+    exact step_flat _ _ _
+  have a1 : euler nu v ((-1 : ℤ) : ZMod N) = 1 - d := by
+    have h : euler nu v ((-1 : ℤ) : ZMod N) = step nu (v ((-3 : ℤ) : ZMod N)) (v ((-2 : ℤ) : ZMod N)) (v ((-1 : ℤ) : ZMod N))
+      (v ((0 : ℤ) : ZMod N)) (v ((1 : ℤ) : ZMod N)) := euler_at nu v (-1)
+    rw [h, m1, m2, v0, v1, step_before _ (dip_slopes hs hse le_rfl).1 (by linarith) (by linarith), hd]
+  have a0 : euler nu v ((0 : ℤ) : ZMod N) = 1 - y := by
+    have h : euler nu v ((0 : ℤ) : ZMod N) = step nu (v ((-2 : ℤ) : ZMod N)) (v ((-1 : ℤ) : ZMod N)) (v ((0 : ℤ) : ZMod N))
+      (v ((1 : ℤ) : ZMod N)) (v ((2 : ℤ) : ZMod N)) := euler_at nu v 0
+    rw [h, m1, m2, v0, v1, v2, step_dip_first hs hse hz (by linarith), hy]
+  -- stage 2
+  have h : euler nu (euler nu v) ((-1 : ℤ) : ZMod N) = step nu (euler nu v ((-3 : ℤ) : ZMod N)) (euler nu v ((-2 : ℤ) : ZMod N))
+    (euler nu v ((-1 : ℤ) : ZMod N)) (euler nu v ((0 : ℤ) : ZMod N)) (euler nu v ((1 : ℤ) : ZMod N)) := euler_at nu _ (-1)
+  have hsl := minmod_left_nonpos (euler nu v ((1 : ℤ) : ZMod N) - (1 - y)) (by linarith : 1 - y - (1 - d) ≤ 0)
+  obtain ⟨r, hr⟩ : ∃ r, r = -minmod (1 - y - (1 - d)) (euler nu v ((1 : ℤ) : ZMod N) - (1 - y)) := ⟨_, rfl⟩
+  have hr' : minmod (1 - y - (1 - d)) (euler nu v ((1 : ℤ) : ZMod N) - (1 - y)) = -r := by rw [hr, neg_neg]
+  rw [a2, a1, a0, step_after a3 hd0 hdy hy1 hr' (by linarith) (by linarith)] at h
+  have g0 : 0 ≤ y - r / 2 - 3 / 2 * d := by linarith
+  have g1 : (y - r / 2 - 3 / 2 * d) ^ 2 ≤ y ^ 2 := pow_le_pow_left₀ g0 (by linarith) 2
+  have g2 := mul_le_mul_of_nonneg_left g1 hnu
+  rw [rk2Final, m1, h]
+  linarith
+
+/-- The numbers of SSP-RK2 for `2/3 < nu <= 4/5`. -/
+theorem rk2_numbers {nu e : K} (he : 0 < e) (he1 : e ≤ 1 / 10) (hnu : 3 * nu = 2 + 4 * e) :
+    ∃ s d y, 0 ≤ s ∧ s ≤ e ∧ d = nu * (e - s / 2) ^ 2 / 4 ∧
+      y = e - nu * (e + s / 2) + nu * ((e + s / 2) ^ 2 / 2 + s ^ 2 / 16 - (e - s / 2) ^ 2 / 4) ∧
+      2 * d ≤ y ∧ y ≤ 1 ∧ nu * (17 / 16 * d ^ 2 + y ^ 2 / 4) < d * (3 / 2 * nu - 1) := by
+  have n1 : 2 / 3 < nu := by linarith
+  have n2 : nu ≤ 4 / 5 := by linarith
+  have n0 : 0 < nu := by linarith
+  -- `k` solves `nu * (2 - k) = 1`
+  obtain ⟨k, hk⟩ : ∃ k, k = 2 - 1 / nu := ⟨_, rfl⟩
+  have hk' : nu * (2 - k) = 1 := by rw [hk]; field_simp; ring
+  have k1 : 1 / 2 < k := by
+    by_contra h
+    linarith [mul_le_mul_of_nonneg_left (not_lt.1 h) n0.le]
+  have k2 : k ≤ 3 / 4 := by
+    by_contra h
+    linarith [mul_lt_mul_of_pos_left (not_le.1 h) n0]
+  have k3 : (1 / 2) ^ 2 ≤ k ^ 2 := pow_le_pow_left₀ (by norm_num) k1.le 2
+  have k4 : k ^ 2 ≤ (3 / 4) ^ 2 := pow_le_pow_left₀ (by linarith) k2 2
+  have k5 := mul_nonneg (sub_nonneg.2 k1.le) (sub_nonneg.2 k2)
+  obtain ⟨X, hX⟩ : ∃ X, X = nu * e ^ 2 := ⟨_, rfl⟩
+  have X0 : 0 < X := by rw [hX]; positivity
+  have X1 : X ≤ 4 / 5 * e ^ 2 := by rw [hX]; exact mul_le_mul_of_nonneg_right n2 (by positivity)
+  have e2 : e ^ 2 ≤ 1 / 10 * e := by rw [sq]; exact mul_le_mul_of_nonneg_right he1 he.le
+  obtain ⟨d, hdX⟩ : ∃ d, d = X * (k ^ 2 / 4) := ⟨_, rfl⟩
+  obtain ⟨y, hyX⟩ : ∃ y, y = X * (9 / 4 - 5 / 2 * k + k ^ 2 / 2) := ⟨_, rfl⟩
+  have d1 : X * (1 / 16) ≤ d := by rw [hdX]; exact mul_le_mul_of_nonneg_left (by linarith) X0.le
+  have d2 : d ≤ X * (9 / 64) := by rw [hdX]; exact mul_le_mul_of_nonneg_left (by linarith) X0.le
+  have y1 : y ≤ X * (9 / 8) := by rw [hyX]; exact mul_le_mul_of_nonneg_left (by linarith) X0.le
+  have hdy : 2 * d ≤ y := by
+    have := mul_nonneg X0.le (by linarith : 0 ≤ 9 / 4 - 5 / 2 * k)
+    rw [hdX, hyX]; linarith
+  have d0 : 0 ≤ d := le_trans (by linarith) d1
+  refine ⟨2 * (1 - k) * e, d, y, mul_nonneg (by linarith) he.le, ?_, by rw [hdX, hX]; ring, ?_, hdy, by linarith, ?_⟩
+  · linarith [mul_nonneg (sub_nonneg.2 k1.le) he.le]
+  · rw [hyX, hX]; linear_combination e * hk'
+  · have p1 : d ^ 2 ≤ (X * (9 / 64)) ^ 2 := pow_le_pow_left₀ d0 d2 2
+    have p2 : y ^ 2 ≤ (X * (9 / 8)) ^ 2 := pow_le_pow_left₀ (by linarith) y1 2
+    have p3 : 17 / 16 * d ^ 2 + y ^ 2 / 4 ≤ 7 / 20 * X ^ 2 := by linarith [sq_nonneg X]
+    have p4 : nu * (17 / 16 * d ^ 2 + y ^ 2 / 4) ≤ 4 / 5 * (7 / 20 * X ^ 2) :=
+      mul_le_mul n2 p3 (by positivity) (by norm_num)
+    have p5 : d * (3 / 2 * nu - 1) = d * (2 * e) := by linear_combination d / 2 * hnu
+    have p6 : X * (1 / 16) * (2 * e) ≤ d * (2 * e) := mul_le_mul_of_nonneg_right d1 (by linarith)
+    have p7 : X ^ 2 ≤ X * (4 / 50 * e) := by rw [sq]; exact mul_le_mul_of_nonneg_left (by linarith) X0.le
+    have p8 := mul_pos X0 he
+    rw [p5]
+    linarith
+
+/-- SSP-RK2 for `2/3 < nu <= 4/5`: with `nu = 2/3 + 4e/3` the data reach down to `1-2e` at most. -/
+theorem rk2_fails_near {nu e : K} (hN : 5 ≤ N) (he : 0 < e) (he1 : e ≤ 1 / 10) (hnu : 3 * nu = 2 + 4 * e) :
+    ∃ v : ZMod N → K, (∀ j, 1 - 2 * e ≤ v j ∧ v j ≤ 1) ∧ (∃ j, v j = 1) ∧ ∃ j, 1 < rk2Final nu v j := by
+  have hN' : (5 : ℤ) ≤ N := by exact_mod_cast hN
+  obtain ⟨s, d, y, s0, s1, hd, hy, hdy, hy1, hpos⟩ := rk2_numbers he he1 hnu
+  refine ⟨dip e (e + s), fun j => ?_, ⟨((-1 : ℤ) : ZMod N), ?_⟩, ((-1 : ℤ) : ZMod N), ?_⟩
+  · have := dip_bounds he.le (by linarith : e ≤ e + s) j
+    exact ⟨by linarith [this.1], this.2⟩
+  · exact dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  · exact rk2_dip hN (by linarith) s0 s1 (by linarith) hd hy hdy hy1 hpos
+
+/-- SSP-RK2 leaves the range for every `2/3 < nu < 1`: data in `[0, 1]` whose largest value is 1, and a final value above 1. -/
+theorem rk2_fails {nu : K} (hN : 5 ≤ N) (h : 2 / 3 < nu) (h1 : nu < 1) :
+    ∃ v : ZMod N → K, (∀ j, 0 ≤ v j ∧ v j ≤ 1) ∧ (∃ j, v j = 1) ∧ ∃ j, 1 < rk2Final nu v j := by
+  have hN' : (5 : ℤ) ≤ N := by exact_mod_cast hN
+  rcases le_total nu (4 / 5) with hc | hc
+  · obtain ⟨v, hv, h2, h3⟩ := rk2_fails_near (nu := nu) (e := (3 * nu - 2) / 4) hN (by linarith) (by linarith) (by ring)
+    exact ⟨v, fun j => ⟨by linarith [(hv j).1], (hv j).2⟩, h2, h3⟩
+  · -- `s = 0`, `e = 2r`, `r = 1 - nu`
+    obtain ⟨r, hr⟩ : ∃ r, r = 1 - nu := ⟨_, rfl⟩
+    have r0 : 0 < r := by linarith
+    have r1 : r ≤ 1 / 5 := by linarith
+    have hn : nu = 1 - r := by linarith
+    have R0 : 0 < r ^ 2 := by positivity
+    have R1 : r ^ 2 ≤ 1 / 25 := (pow_le_pow_left₀ r0.le r1 2).trans (by norm_num)
+    have R2 := mul_nonneg (by linarith : 0 ≤ 1 - nu) R0.le
+    refine ⟨dip (2 * r) (2 * r + 0), fun j => ?_, ⟨((-1 : ℤ) : ZMod N), ?_⟩, ((-1 : ℤ) : ZMod N), ?_⟩
+    · have := dip_bounds (by linarith : 0 ≤ 2 * r) (by linarith : 2 * r ≤ 2 * r + 0) j
+      exact ⟨by linarith [this.1], this.2⟩
+    · exact dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+    · refine rk2_dip (d := nu * r ^ 2) (y := (2 + nu) * r ^ 2) hN (by linarith) le_rfl (by linarith) (by linarith)
+        (by ring) (by rw [hn]; ring) (by linarith) (by linarith) ?_
+      have q1 : 17 / 16 * (nu * r ^ 2) ^ 2 + ((2 + nu) * r ^ 2) ^ 2 / 4 ≤ r ^ 2 * (1 / 25 * (17 / 16 + 9 / 4)) := by
+        have q2 : nu ^ 2 ≤ 1 := pow_le_one₀ (by linarith) h1.le
+        have q3 : (2 + nu) ^ 2 ≤ 9 := (pow_le_pow_left₀ (by linarith) (by linarith : 2 + nu ≤ 3) 2).trans (by norm_num)
+        have q4 : r ^ 2 * r ^ 2 ≤ r ^ 2 * (1 / 25) := mul_le_mul_of_nonneg_left R1 R0.le
+        have q5 : 17 / 16 * nu ^ 2 + (2 + nu) ^ 2 / 4 ≤ 17 / 16 + 9 / 4 := by linarith
+        have q6 := mul_le_mul q4 q5 (by positivity) (by positivity)
+        linarith
+      have q7 := mul_le_mul_of_nonneg_left q1 (by linarith : 0 ≤ nu)
+      have q8 : r ^ 2 * (1 / 25 * (17 / 16 + 9 / 4)) < r ^ 2 * (3 / 2 * nu - 1) :=
+        mul_lt_mul_of_pos_left (by linarith) R0
+      have q9 := mul_lt_mul_of_pos_left q8 (by linarith : 0 < nu)
+      linarith
+
+/-! ### SSP-RK3 -/
+
+/-- The final value of the cell two before the dip, on seven or more cells. `d`, `y`, `w` are what stage 1 takes from the
+cells `-1`, `0`, `1`; `D`, `Y` are what the second stage has lost in the cells `-2`, `-1`. -/
+theorem rk3_dip {nu e s d y w D Y : K} (hN : 7 ≤ N) (hnu : 0 ≤ nu) (hs : 0 ≤ s) (hse : s ≤ e) (hz : e + s ≤ 1)
+    (hd : d = nu * (e - s / 2) ^ 2 / 4)
+    (hy : y = e - nu * (e + s / 2) + nu * ((e + s / 2) ^ 2 / 2 + s ^ 2 / 16 - (e - s / 2) ^ 2 / 4))
+    (hw : w = e + s - nu * (s / 2) + nu * ((e + s) ^ 2 / 4 - (e + s / 2) ^ 2 / 2 - s ^ 2 / 16))
+    (hdy : 2 * d ≤ y) (hy1 : y ≤ 1) (hyw : 2 * y - d ≤ w)
+    (hD : D = nu * d ^ 2 / 64)
+    (hY : 4 * Y = nu * (17 / 16 * d ^ 2 + (y / 2 - d) ^ 2 / 4) - d * (3 / 2 * nu - 1))
+    (hDY : 2 * D ≤ Y) (hY1 : Y ≤ 1) (hpos : nu * (17 / 16 * D ^ 2 + Y ^ 2 / 4) < D * (3 / 2 * nu - 1)) :
+    1 < rk3Final nu (dip e (e + s) : ZMod N → K) ((-2 : ℤ) : ZMod N) := by
+  have hN' : (7 : ℤ) ≤ N := by exact_mod_cast hN
+  have hd0 : 0 ≤ d := by rw [hd]; positivity
+  have hD0 : 0 ≤ D := by rw [hD]; positivity
+  have v0 : dip e (e + s) ((0 : ℤ) : ZMod N) = 1 - e := dip_zero _ _
+  have v1 : dip e (e + s) ((1 : ℤ) : ZMod N) = 1 - (e + s) := dip_first (by omega) _ _
+  have v2 : dip e (e + s) ((2 : ℤ) : ZMod N) = 1 := dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  have v3 : dip e (e + s) ((3 : ℤ) : ZMod N) = 1 := dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  have m1 : dip e (e + s) ((-1 : ℤ) : ZMod N) = 1 := dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  have m2 : dip e (e + s) ((-2 : ℤ) : ZMod N) = 1 := dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  have m3 : dip e (e + s) ((-3 : ℤ) : ZMod N) = 1 := dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  have m4 : dip e (e + s) ((-4 : ℤ) : ZMod N) = 1 := dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  have m5 : dip e (e + s) ((-5 : ℤ) : ZMod N) = 1 := dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  have hle : ∀ j : ZMod N, dip e (e + s) j ≤ 1 := fun j => (dip_bounds (hs.trans hse) (by linarith) j).2
+  generalize dip e (e + s) = v at *
+  -- stage 1
+  have a5 : euler nu v ((-5 : ℤ) : ZMod N) ≤ 1 := by
+    have h : euler nu v ((-5 : ℤ) : ZMod N) = step nu (v ((-7 : ℤ) : ZMod N)) (v ((-6 : ℤ) : ZMod N)) (v ((-5 : ℤ) : ZMod N))
+      (v ((-4 : ℤ) : ZMod N)) (v ((-3 : ℤ) : ZMod N)) := euler_at nu v (-5)
+    rw [h, m3, m4, m5]
+    exact step_flat_le _ hnu (hle _)
+  have a4 : euler nu v ((-4 : ℤ) : ZMod N) = 1 := by
+    have h : euler nu v ((-4 : ℤ) : ZMod N) = step nu (v ((-6 : ℤ) : ZMod N)) (v ((-5 : ℤ) : ZMod N)) (v ((-4 : ℤ) : ZMod N))
+      (v ((-3 : ℤ) : ZMod N)) (v ((-2 : ℤ) : ZMod N)) := euler_at nu v (-4)
+    rw [h, m3, m4, m5]
+    exact step_flat _ _ _
+  have a3 : euler nu v ((-3 : ℤ) : ZMod N) = 1 := by
+    have h : euler nu v ((-3 : ℤ) : ZMod N) = step nu (v ((-5 : ℤ) : ZMod N)) (v ((-4 : ℤ) : ZMod N)) (v ((-3 : ℤ) : ZMod N))
+      (v ((-2 : ℤ) : ZMod N)) (v ((-1 : ℤ) : ZMod N)) := euler_at nu v (-3)
+    rw [h, m2, m3, m4]
+    exact step_flat _ _ _
+  have a2 : euler nu v ((-2 : ℤ) : ZMod N) = 1 := by
+    have h : euler nu v ((-2 : ℤ) : ZMod N) = step nu (v ((-4 : ℤ) : ZMod N)) (v ((-3 : ℤ) : ZMod N)) (v ((-2 : ℤ) : ZMod N))
+      (v ((-1 : ℤ) : ZMod N)) (v ((0 : ℤ) : ZMod N)) := euler_at nu v (-2)
+    rw [h, m1, m2, m3]
+    exact step_flat _ _ _
+  have a1 : euler nu v ((-1 : ℤ) : ZMod N) = 1 - d := by
+    have h : euler nu v ((-1 : ℤ) : ZMod N) = step nu (v ((-3 : ℤ) : ZMod N)) (v ((-2 : ℤ) : ZMod N)) (v ((-1 : ℤ) : ZMod N))
+      (v ((0 : ℤ) : ZMod N)) (v ((1 : ℤ) : ZMod N)) := euler_at nu v (-1)
+    rw [h, m1, m2, v0, v1, step_before _ (dip_slopes hs hse le_rfl).1 (by linarith) (by linarith), hd]
+  have a0 : euler nu v ((0 : ℤ) : ZMod N) = 1 - y := by
+    have h : euler nu v ((0 : ℤ) : ZMod N) = step nu (v ((-2 : ℤ) : ZMod N)) (v ((-1 : ℤ) : ZMod N)) (v ((0 : ℤ) : ZMod N))
+      (v ((1 : ℤ) : ZMod N)) (v ((2 : ℤ) : ZMod N)) := euler_at nu v 0
+    rw [h, m1, m2, v0, v1, v2, step_dip_first hs hse hz (by linarith), hy]
+  have b1 : euler nu v ((1 : ℤ) : ZMod N) = 1 - w := by
+    have h : euler nu v ((1 : ℤ) : ZMod N) = step nu (v ((-1 : ℤ) : ZMod N)) (v ((0 : ℤ) : ZMod N)) (v ((1 : ℤ) : ZMod N))
+      (v ((2 : ℤ) : ZMod N)) (v ((3 : ℤ) : ZMod N)) := euler_at nu v 1
+    rw [h, m1, v0, v1, v2, v3, step_dip_second hs hse hz, hw]
+  -- stage 2
+  have sd : minmod (1 - d - 1) (1 - y - (1 - d)) = -d := by
+    have e1 : 1 - d - 1 = -d := by ring
+    have e2 : 1 - y - (1 - d) = -(y - d) := by ring
+    rw [e1, e2, minmod_down hd0 (by linarith)]
+  have sy : minmod (1 - y - (1 - d)) (1 - w - (1 - y)) = -(y - d) := by
+    have e1 : 1 - y - (1 - d) = -(y - d) := by ring
+    have e2 : 1 - w - (1 - y) = -(w - y) := by ring
+    rw [e1, e2, minmod_down (by linarith) (by linarith)]
+  obtain ⟨W, hW⟩ : ∃ W : ZMod N → K, W = fun k => 3 / 4 * v k + 1 / 4 * euler nu (euler nu v) k := ⟨_, rfl⟩
+  have c4 : W ((-4 : ℤ) : ZMod N) ≤ 1 := by
+    have h : euler nu (euler nu v) ((-4 : ℤ) : ZMod N) = step nu (euler nu v ((-6 : ℤ) : ZMod N)) (euler nu v ((-5 : ℤ) : ZMod N))
+      (euler nu v ((-4 : ℤ) : ZMod N)) (euler nu v ((-3 : ℤ) : ZMod N)) (euler nu v ((-2 : ℤ) : ZMod N)) := euler_at nu _ (-4)
+    have h' := step_flat_le (euler nu v ((-6 : ℤ) : ZMod N)) hnu a5
+    rw [a2, a3, a4] at h
+    rw [← h] at h'
+    rw [hW]
+    show 3 / 4 * v ((-4 : ℤ) : ZMod N) + 1 / 4 * euler nu (euler nu v) ((-4 : ℤ) : ZMod N) ≤ 1
+    rw [m4]
+    exact average_le h'
+  have c3 : W ((-3 : ℤ) : ZMod N) = 1 := by
+    have h : euler nu (euler nu v) ((-3 : ℤ) : ZMod N) = step nu (euler nu v ((-5 : ℤ) : ZMod N)) (euler nu v ((-4 : ℤ) : ZMod N))
+      (euler nu v ((-3 : ℤ) : ZMod N)) (euler nu v ((-2 : ℤ) : ZMod N)) (euler nu v ((-1 : ℤ) : ZMod N)) := euler_at nu _ (-3)
+    rw [a2, a3, a4, step_flat] at h
+    rw [hW]
+    show 3 / 4 * v ((-3 : ℤ) : ZMod N) + 1 / 4 * euler nu (euler nu v) ((-3 : ℤ) : ZMod N) = 1
+    rw [h, m3]; ring
+  have c2 : W ((-2 : ℤ) : ZMod N) = 1 - D := by
+    have h : euler nu (euler nu v) ((-2 : ℤ) : ZMod N) = step nu (euler nu v ((-4 : ℤ) : ZMod N)) (euler nu v ((-3 : ℤ) : ZMod N))
+      (euler nu v ((-2 : ℤ) : ZMod N)) (euler nu v ((-1 : ℤ) : ZMod N)) (euler nu v ((0 : ℤ) : ZMod N)) := euler_at nu _ (-2)
+    rw [a2, a3, a1, a0, step_before _ sd (by linarith) (by linarith)] at h
+    rw [hW]
+    show 3 / 4 * v ((-2 : ℤ) : ZMod N) + 1 / 4 * euler nu (euler nu v) ((-2 : ℤ) : ZMod N) = 1 - D
+    rw [h, m2, hD]; ring
+  have c1 : W ((-1 : ℤ) : ZMod N) = 1 - Y := by
+    have h : euler nu (euler nu v) ((-1 : ℤ) : ZMod N) = step nu (euler nu v ((-3 : ℤ) : ZMod N)) (euler nu v ((-2 : ℤ) : ZMod N))
+      (euler nu v ((-1 : ℤ) : ZMod N)) (euler nu v ((0 : ℤ) : ZMod N)) (euler nu v ((1 : ℤ) : ZMod N)) := euler_at nu _ (-1)
+    rw [a2, a3, a1, a0, b1, step_after le_rfl hd0 hdy hy1 sy (by linarith) le_rfl] at h
+    rw [hW]
+    show 3 / 4 * v ((-1 : ℤ) : ZMod N) + 1 / 4 * euler nu (euler nu v) ((-1 : ℤ) : ZMod N) = 1 - Y
+    rw [h, m1]
+    linear_combination hY / 4
+  -- stage 3; nothing is needed about the cell 0 of `W`
+  have h : euler nu W ((-2 : ℤ) : ZMod N) = step nu (W ((-4 : ℤ) : ZMod N)) (W ((-3 : ℤ) : ZMod N)) (W ((-2 : ℤ) : ZMod N))
+    (W ((-1 : ℤ) : ZMod N)) (W ((0 : ℤ) : ZMod N)) := euler_at nu _ (-2)
+  have hsl := minmod_left_nonpos (W ((0 : ℤ) : ZMod N) - (1 - Y)) (by linarith : 1 - Y - (1 - D) ≤ 0)
+  obtain ⟨r, hr⟩ : ∃ r, r = -minmod (1 - Y - (1 - D)) (W ((0 : ℤ) : ZMod N) - (1 - Y)) := ⟨_, rfl⟩
+  have hr' : minmod (1 - Y - (1 - D)) (W ((0 : ℤ) : ZMod N) - (1 - Y)) = -r := by rw [hr, neg_neg]
+  rw [c3, c2, c1, step_after c4 hD0 hDY hY1 hr' (by linarith) (by linarith)] at h
+  have g0 : 0 ≤ Y - r / 2 - 3 / 2 * D := by linarith
+  have g1 : (Y - r / 2 - 3 / 2 * D) ^ 2 ≤ Y ^ 2 := pow_le_pow_left₀ g0 (by linarith) 2
+  have g2 := mul_le_mul_of_nonneg_left g1 hnu
+  have hf : rk3Final nu v ((-2 : ℤ) : ZMod N) = 1 / 3 * v ((-2 : ℤ) : ZMod N) + 2 / 3 * euler nu W ((-2 : ℤ) : ZMod N) := by
+    rw [hW]; rfl
+  rw [hf, m2, h]
+  linarith
+
+/-- `k` solves `nu * (2 - k) = 1 - 2q`. -/
+theorem rk3_slope {nu q : K} (hq : 0 < q) (hq1 : q ≤ 1 / 16) (n1 : 2 / 3 < nu) (n2 : nu ≤ 171 / 255) :
+    ∃ k, nu * (2 - k) = 1 - 2 * q ∧ 1 / 2 < k ∧ k ≤ 7 / 10 := by
+  have n0 : 0 < nu := by linarith
+  have hk' : nu * (2 - (2 - (1 - 2 * q) / nu)) = 1 - 2 * q := by field_simp; ring
+  generalize 2 - (1 - 2 * q) / nu = k at hk'
+  refine ⟨k, hk', ?_, ?_⟩
+  · by_contra h
+    linarith [mul_le_mul_of_nonneg_left (not_lt.1 h) n0.le]
+  · by_contra h
+    linarith [mul_lt_mul_of_pos_left (not_le.1 h) n0]
+
+/-- What stage 1 takes from the cell before the rise is at least `e`. -/
+theorem rk3_second_cell {nu e s : K} (n0 : 0 < nu) (n2 : nu ≤ 171 / 255) (he : 0 < e) (he1 : e ≤ 1 / 16) (s0 : 0 ≤ s)
+    (s1 : s ≤ e) (s2 : 3 / 5 * e ≤ s) :
+    e ≤ e + s - nu * (s / 2) + nu * ((e + s) ^ 2 / 4 - (e + s / 2) ^ 2 / 2 - s ^ 2 / 16) := by
+  have a1 : nu * (s / 2) ≤ 171 / 255 * (e / 2) := mul_le_mul n2 (by linarith) (by linarith) (by norm_num)
+  have a2 : (e + s / 2) ^ 2 / 2 + s ^ 2 / 16 ≤ 19 / 16 * e ^ 2 := by
+    have b1 : s ^ 2 ≤ e ^ 2 := pow_le_pow_left₀ s0 s1 2
+    have b2 := mul_le_mul_of_nonneg_left s1 he.le
+    linarith
+  have a3 := mul_le_mul n2 a2 (by positivity) (by norm_num)
+  have a4 := mul_nonneg n0.le (by positivity : 0 ≤ (e + s) ^ 2 / 4)
+  have a5 : e ^ 2 ≤ 1 / 16 * e := by rw [sq]; exact mul_le_mul_of_nonneg_right he1 he.le
+  linarith
+
+/-- The numbers of the first stage of SSP-RK3 just above `2/3`. -/
+theorem rk3_numbers_first {nu q e : K} (hq : 0 < q) (hq1 : q ≤ 1 / 16) (n1 : 2 / 3 < nu) (n2 : nu ≤ 171 / 255) (he : 0 < e)
+    (heq : e ≤ q) :
+    ∃ s d y w, 0 ≤ s ∧ s ≤ e ∧ d = nu * (e - s / 2) ^ 2 / 4 ∧
+      y = e - nu * (e + s / 2) + nu * ((e + s / 2) ^ 2 / 2 + s ^ 2 / 16 - (e - s / 2) ^ 2 / 4) ∧
+      w = e + s - nu * (s / 2) + nu * ((e + s) ^ 2 / 4 - (e + s / 2) ^ 2 / 2 - s ^ 2 / 16) ∧
+      2 * d ≤ y ∧ y ≤ 1 ∧ 2 * y - d ≤ w ∧
+      1 / 24 * e ^ 2 ≤ d ∧ d ≤ nu * e ^ 2 * (49 / 400) ∧ q * e ≤ y / 2 - d ∧ y / 2 - d ≤ 27 / 20 * (q * e) := by
+  have n0 : 0 < nu := by linarith
+  obtain ⟨k, hk', k1, k2⟩ := rk3_slope hq hq1 n1 n2
+  have k3 : (1 / 2) ^ 2 ≤ k ^ 2 := pow_le_pow_left₀ (by norm_num) k1.le 2
+  have k4 : k ^ 2 ≤ (7 / 10) ^ 2 := pow_le_pow_left₀ (by linarith) k2 2
+  obtain ⟨s, hs⟩ : ∃ s, s = 2 * (1 - k) * e := ⟨_, rfl⟩
+  have s0 : 0 ≤ s := by rw [hs]; exact mul_nonneg (by linarith) he.le
+  have s1 : s ≤ e := by rw [hs]; linarith [mul_nonneg (sub_nonneg.2 k1.le) he.le]
+  have s2 : 3 / 5 * e ≤ s := by rw [hs]; linarith [mul_nonneg (sub_nonneg.2 k2) he.le]
+  have E0 : 0 < e ^ 2 := by positivity
+  have E1 : e ^ 2 ≤ q * e := by rw [sq]; exact mul_le_mul_of_nonneg_right heq he.le
+  have qe : q * e ≤ 1 / 16 * e := mul_le_mul_of_nonneg_right hq1 he.le
+  have qe0 : 0 < q * e := mul_pos hq he
+  have hnE : nu * e ^ 2 ≤ 171 / 255 * e ^ 2 := mul_le_mul_of_nonneg_right n2 E0.le
+  have hnE' : 2 / 3 * e ^ 2 ≤ nu * e ^ 2 := mul_le_mul_of_nonneg_right n1.le E0.le
+  have hnE0 : 0 < nu * e ^ 2 := mul_pos n0 E0
+  obtain ⟨d, hd⟩ : ∃ d, d = nu * e ^ 2 * (k ^ 2 / 4) := ⟨_, rfl⟩
+  obtain ⟨y, hy⟩ : ∃ y, y = 2 * (q * e) + nu * e ^ 2 * (9 / 4 - 5 / 2 * k + k ^ 2 / 2) := ⟨_, rfl⟩
+  have hg : y / 2 - d = q * e + nu * e ^ 2 * (9 / 8 - 5 / 4 * k) := by rw [hy, hd]; ring
+  have d1 : 1 / 24 * e ^ 2 ≤ d := by
+    have := mul_le_mul_of_nonneg_left (by linarith : (1 : K) / 16 ≤ k ^ 2 / 4) hnE0.le
+    rw [hd]; linarith
+  have d2 : d ≤ nu * e ^ 2 * (49 / 400) := by rw [hd]; exact mul_le_mul_of_nonneg_left (by linarith) hnE0.le
+  have g1 : q * e ≤ y / 2 - d := by
+    rw [hg]; linarith [mul_nonneg hnE0.le (by linarith : 0 ≤ 9 / 8 - 5 / 4 * k)]
+  have g2 : y / 2 - d ≤ 27 / 20 * (q * e) := by
+    have := mul_le_mul_of_nonneg_left (by linarith : 9 / 8 - 5 / 4 * k ≤ (1 : K) / 2) hnE0.le
+    rw [hg]; linarith
+  have y1 : y ≤ 3 * (q * e) := by linarith
+  refine ⟨s, d, y, _, s0, s1, by rw [hd, hs]; ring, by rw [hy, hs]; linear_combination e * hk', rfl, by linarith, by linarith,
+    ?_, d1, d2, g1, g2⟩
+  exact le_trans (by linarith) (rk3_second_cell n0 n2 he (heq.trans hq1) s0 s1 s2)
+
+/-- Sizes of `d` and `g` against `E = e^2` and `Z = q^2 e^2`. -/
+theorem rk3_squares {nu q e E d g : K} (n2 : nu ≤ 171 / 255) (hE : E = e ^ 2) (E0 : 0 < E) (E2 : E ≤ q ^ 2)
+    (qe0 : 0 < q * e) (d1 : 1 / 24 * E ≤ d) (d2 : d ≤ nu * E * (49 / 400)) (g1 : q * e ≤ g) (g2 : g ≤ 27 / 20 * (q * e)) :
+    (1 / 24 * E) ^ 2 ≤ d ^ 2 ∧ d ^ 2 ≤ 7 / 1000 * (q ^ 2 * E) ∧ q ^ 2 * E ≤ g ^ 2 ∧ g ^ 2 ≤ (27 / 20) ^ 2 * (q ^ 2 * E) := by
+  have hnE : nu * E ≤ 171 / 255 * E := mul_le_mul_of_nonneg_right n2 E0.le
+  have d3 : d ≤ 83 / 1000 * E := by linarith
+  have d0 : 0 < d := lt_of_lt_of_le (by linarith) d1
+  have hZ' : q ^ 2 * E = (q * e) ^ 2 := by rw [hE]; ring
+  have EZ : E ^ 2 ≤ q ^ 2 * E := by rw [sq]; exact mul_le_mul_of_nonneg_right E2 E0.le
+  refine ⟨pow_le_pow_left₀ (by linarith) d1 2, ?_, ?_, ?_⟩
+  · have := pow_le_pow_left₀ d0.le d3 2
+    linarith [sq_nonneg E]
+  · rw [hZ']; exact pow_le_pow_left₀ qe0.le g1 2
+  · rw [hZ', ← mul_pow]; exact pow_le_pow_left₀ (qe0.le.trans g1) g2 2
+
+/-- What stage 2 has lost in the last two cells before the dip: `2D <= Y <= 0.08 Z`. -/
+theorem rk3_second_loss {nu Q E Z d g D Y : K} (n0 : 0 < nu) (n2 : nu ≤ 171 / 255) (hZ : Z = Q * E) (Z0 : 0 < Z)
+    (d0 : 0 ≤ d) (h1 : 0 ≤ 3 / 2 * nu - 1) (h2 : 3 / 2 * nu - 1 ≤ 3 / 2 * Q) (d2 : d ≤ nu * E * (49 / 400))
+    (E0 : 0 < E) (dd2 : d ^ 2 ≤ 7 / 1000 * Z) (gg1 : Z ≤ g ^ 2) (gg2 : g ^ 2 ≤ (27 / 20) ^ 2 * Z)
+    (hD : D = nu * d ^ 2 / 64) (hY : 4 * Y = nu * (17 / 16 * d ^ 2 + g ^ 2 / 4) - d * (3 / 2 * nu - 1)) :
+    2 * D ≤ Y ∧ Y ≤ 2 / 25 * Z := by
+  have dq0 : 0 ≤ d * (3 / 2 * nu - 1) := mul_nonneg d0 h1
+  have dq1 : d * (3 / 2 * nu - 1) ≤ nu * (147 / 800 * Z) := by
+    have := mul_le_mul d2 h2 h1 (by positivity)
+    rw [hZ]; linarith
+  have nZ := mul_pos n0 Z0
+  have b3 := mul_le_mul_of_nonneg_left dd2 n0.le
+  constructor
+  · have b2 := mul_le_mul_of_nonneg_left (by linarith [sq_nonneg d] : 1 / 4 * Z ≤ 17 / 16 * d ^ 2 + g ^ 2 / 4) n0.le
+    rw [hD]; linarith
+  · have := mul_le_mul n2 (by linarith : 17 / 16 * d ^ 2 + g ^ 2 / 4 ≤ 47 / 100 * Z) (by positivity) (by norm_num)
+    linarith
+
+/-- The gain of the third stage beats its losses; everything is compared with `nu * (Z * E)`. -/
+theorem rk3_third_gain {nu Q E Z d D Y : K} (n0 : 0 < nu) (n2 : nu ≤ 171 / 255) (Q0 : 0 < Q) (Q1 : Q ≤ 1 / 256)
+    (h1 : Q ≤ 3 / 2 * nu - 1) (E0 : 0 < E) (hZ : Z = Q * E) (Z0 : 0 < Z) (dd1 : (1 / 24 * E) ^ 2 ≤ d ^ 2)
+    (dd2 : d ^ 2 ≤ 7 / 1000 * Z) (hD : D = nu * d ^ 2 / 64) (Y0 : 0 ≤ Y) (Y1 : Y ≤ 2 / 25 * Z) :
+    nu * (17 / 16 * D ^ 2 + Y ^ 2 / 4) < D * (3 / 2 * nu - 1) := by
+  have D0 : 0 ≤ D := by rw [hD]; positivity
+  have Z1 : Z ≤ 1 / 256 * E := by rw [hZ]; exact mul_le_mul_of_nonneg_right Q1 E0.le
+  have c1 : D * Q ≤ D * (3 / 2 * nu - 1) := mul_le_mul_of_nonneg_left h1 D0
+  have ZE : 0 < Z * E := mul_pos Z0 E0
+  have ZZ : Z * Z ≤ Z * (1 / 256 * E) := mul_le_mul_of_nonneg_left Z1 Z0.le
+  have c2 : nu * (Z * E / 36864) ≤ D * Q := by
+    have := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right dd1 Q0.le) n0.le
+    rw [hD, hZ]; linarith
+  have c3 : Y ^ 2 ≤ (2 / 25 * Z) ^ 2 := pow_le_pow_left₀ Y0 Y1 2
+  have c4 : D ≤ 1 / 12500 * Z := by
+    have := mul_le_mul n2 dd2 (by positivity) (by norm_num)
+    rw [hD]; linarith
+  have c5 : D ^ 2 ≤ (1 / 12500 * Z) ^ 2 := pow_le_pow_left₀ D0 c4 2
+  have c6 : 17 / 16 * D ^ 2 + Y ^ 2 / 4 < Z * E / 36864 := by
+    clear c1 c2 dd1 dd2 h1
+    linarith
+  exact ((mul_lt_mul_of_pos_left c6 n0).trans_le c2).trans_le c1
+
+/-- The numbers of the second and third stage of SSP-RK3 just above `2/3`; `g = y/2 - d`. -/
+theorem rk3_numbers_second {nu q e d g D Y : K} (hq : 0 < q) (hq1 : q ≤ 1 / 16) (n1 : 2 / 3 < nu) (n2 : nu ≤ 171 / 255)
+    (h1 : q ^ 2 ≤ 3 / 2 * nu - 1) (h2 : 3 / 2 * nu - 1 ≤ 3 / 2 * q ^ 2) (he : 0 < e) (heq : e ≤ q)
+    (d1 : 1 / 24 * e ^ 2 ≤ d) (d2 : d ≤ nu * e ^ 2 * (49 / 400)) (g1 : q * e ≤ g) (g2 : g ≤ 27 / 20 * (q * e))
+    (hD : D = nu * d ^ 2 / 64) (hY : 4 * Y = nu * (17 / 16 * d ^ 2 + g ^ 2 / 4) - d * (3 / 2 * nu - 1)) :
+    2 * D ≤ Y ∧ Y ≤ 1 ∧ nu * (17 / 16 * D ^ 2 + Y ^ 2 / 4) < D * (3 / 2 * nu - 1) := by
+  have n0 : 0 < nu := by linarith
+  have Q0 : 0 < q ^ 2 := by positivity
+  have Q1 : q ^ 2 ≤ 1 / 256 := (pow_le_pow_left₀ hq.le hq1 2).trans (by norm_num)
+  have E2 : e ^ 2 ≤ q ^ 2 := pow_le_pow_left₀ he.le heq 2
+  have E0 : 0 < e ^ 2 := by positivity
+  have Z0 : 0 < q ^ 2 * e ^ 2 := mul_pos Q0 E0
+  have d0 : 0 ≤ d := le_trans (by positivity) d1
+  have D0 : 0 ≤ D := by rw [hD]; positivity
+  obtain ⟨dd1, dd2, gg1, gg2⟩ := rk3_squares n2 rfl E0 E2 (mul_pos hq he) d1 d2 g1 g2
+  obtain ⟨y1, y2⟩ := rk3_second_loss n0 n2 rfl Z0 d0 (by linarith) h2 d2 E0 dd2 gg1 gg2 hD hY
+  have Z1 : q ^ 2 * e ^ 2 ≤ 1 / 256 * (1 / 256) := mul_le_mul Q1 (E2.trans Q1) E0.le (by norm_num)
+  exact ⟨y1, by linarith, rk3_third_gain n0 n2 Q0 Q1 h1 E0 rfl Z0 dd1 dd2 hD (by linarith) y2⟩
+
+/-- SSP-RK3 just above `2/3`, with `q` near the root of `3 nu / 2 - 1`: `q^2 <= 3 nu / 2 - 1 <= 3/2 q^2`. Every size
+`0 < e <= q` of the dip works, and the data reach down to `1-2e` at most. -/
+theorem rk3_fails_near {nu q e : K} (hN : 7 ≤ N) (hq : 0 < q) (hq1 : q ≤ 1 / 16) (h1 : q ^ 2 ≤ 3 / 2 * nu - 1)
+    (h2 : 3 / 2 * nu - 1 ≤ 3 / 2 * q ^ 2) (he : 0 < e) (heq : e ≤ q) :
+    ∃ v : ZMod N → K, (∀ j, 1 - 2 * e ≤ v j ∧ v j ≤ 1) ∧ (∃ j, v j = 1) ∧ ∃ j, 1 < rk3Final nu v j := by
+  have hN' : (7 : ℤ) ≤ N := by exact_mod_cast hN
+  have Q0 : 0 < q ^ 2 := by positivity
+  have Q1 : q ^ 2 ≤ 1 / 256 := (pow_le_pow_left₀ hq.le hq1 2).trans (by norm_num)
+  have n1 : 2 / 3 < nu := by linarith
+  have n2 : nu ≤ 171 / 255 := by linarith
+  obtain ⟨s, d, y, w, s0, s1, hd, hy, hw, hdy, hy1, hyw, d1, d2, g1, g2⟩ := rk3_numbers_first hq hq1 n1 n2 he heq
+  obtain ⟨Y, hY⟩ : ∃ Y, 4 * Y = nu * (17 / 16 * d ^ 2 + (y / 2 - d) ^ 2 / 4) - d * (3 / 2 * nu - 1) :=
+    ⟨(nu * (17 / 16 * d ^ 2 + (y / 2 - d) ^ 2 / 4) - d * (3 / 2 * nu - 1)) / 4, by ring⟩
+  obtain ⟨hDY, hY1, hpos⟩ := rk3_numbers_second hq hq1 n1 n2 h1 h2 he heq d1 d2 g1 g2 rfl hY
+  refine ⟨dip e (e + s), fun j => ?_, ⟨((-2 : ℤ) : ZMod N), ?_⟩, ((-2 : ℤ) : ZMod N), ?_⟩
+  · have := dip_bounds he.le (by linarith : e ≤ e + s) j
+    exact ⟨by linarith [this.1], this.2⟩
+  · exact dip_one _ _ (by norm_num) (by norm_num) (by norm_num; omega) (by norm_num; omega)
+  · exact rk3_dip hN (by linarith) s0 s1 (by linarith) hd hy hw hdy hy1 hyw rfl hY hDY hY1 hpos
+
+/-- SSP-RK3 leaves the range at `nu = 2(1+q^2)/3` for every `0 < q <= 1/16`, over any ordered field. Every `0 < e <= q`
+works, with data in `[1-2e, 1]`. -/
+theorem rk3_fails_param {q e : K} (hN : 7 ≤ N) (hq : 0 < q) (hq1 : q ≤ 1 / 16) (he : 0 < e) (heq : e ≤ q) :
+    ∃ v : ZMod N → K, (∀ j, 1 - 2 * e ≤ v j ∧ v j ≤ 1) ∧ (∃ j, v j = 1) ∧ ∃ j, 1 < rk3Final (2 * (1 + q ^ 2) / 3) v j :=
+  rk3_fails_near hN hq hq1 (by linarith) (by linarith [sq_nonneg q]) he heq
+
+/-- In an Archimedean field a positive `x` has `q` with `q^2 <= x <= 3/2 q^2`: no root is needed. -/
+theorem near_root [Archimedean K] {x : K} (hx : 0 < x) : ∃ q : K, 0 < q ∧ q ^ 2 ≤ x ∧ x ≤ 3 / 2 * q ^ 2 := by
+  -- `n^2 x >= 25`, and `m` is the last whole number with `m^2 <= n^2 x`, so `m >= 5`
+  obtain ⟨n, hn⟩ := exists_nat_gt (25 / x)
+  have n0 : 0 < (n : K) := lt_trans (by positivity) hn
+  have n1 : (1 : K) ≤ n := by exact_mod_cast Nat.pos_of_ne_zero (by rintro rfl; simp at n0)
+  have hnx : 25 ≤ (n : K) ^ 2 * x := by
+    have a1 : 25 < n * x := (div_lt_iff₀ hx).1 hn
+    nlinarith [mul_le_mul_of_nonneg_right n1 (by linarith : 0 ≤ (n : K) * x)]
+  have hex : ∃ m : ℕ, (n : K) ^ 2 * x < ((m : K) + 1) ^ 2 := by
+    obtain ⟨m, hm⟩ := exists_nat_gt ((n : K) ^ 2 * x)
+    exact ⟨m, by nlinarith [(Nat.cast_nonneg m : (0 : K) ≤ m)]⟩
+  classical
+  obtain ⟨m, hm, hmin⟩ : ∃ m : ℕ, (n : K) ^ 2 * x < ((m : K) + 1) ^ 2 ∧
+      ∀ i < m, ¬(n : K) ^ 2 * x < ((i : K) + 1) ^ 2 := ⟨Nat.find hex, Nat.find_spec hex, fun i hi => Nat.find_min hex hi⟩
+  have m5 : 5 ≤ m := by
+    by_contra h
+    have : (m : K) ≤ 4 := by exact_mod_cast (by omega : m ≤ 4)
+    nlinarith [(Nat.cast_nonneg m : (0 : K) ≤ m)]
+  have m5' : (5 : K) ≤ m := by exact_mod_cast m5
+  have hm' : (m : K) ^ 2 ≤ (n : K) ^ 2 * x := by
+    have := not_lt.1 (hmin (m - 1) (by omega))
+    rwa [Nat.cast_sub (by omega), Nat.cast_one, sub_add_cancel] at this
+  have N0 : 0 < (n : K) ^ 2 := by positivity
+  refine ⟨m / n, by positivity, ?_, ?_⟩
+  · rw [div_pow, div_le_iff₀ N0]; linarith
+  · rw [div_pow, ← mul_div_assoc, le_div_iff₀ N0]
+    nlinarith
+
+/-- SSP-RK3 leaves the range for every `2/3 < nu <= 2/3 + 1/384`, over any Archimedean ordered field (the rationals and the
+reals among them): data in `[0, 1]` whose largest value is 1, and a final value above 1. Between `2/3 + 1/384` and 1
+nothing is said. -/
+theorem rk3_fails [Archimedean K] {nu : K} (hN : 7 ≤ N) (h : 2 / 3 < nu) (h1 : nu ≤ 2 / 3 + 1 / 384) :
+    ∃ v : ZMod N → K, (∀ j, 0 ≤ v j ∧ v j ≤ 1) ∧ (∃ j, v j = 1) ∧ ∃ j, 1 < rk3Final nu v j := by
+  obtain ⟨q, q0, q1, q2⟩ := near_root (by linarith : 0 < 3 / 2 * nu - 1)
+  have q3 : q ≤ 1 / 16 := by
+    by_contra hc
+    nlinarith [not_le.1 hc]
+  obtain ⟨v, hv, h2, h3⟩ := rk3_fails_near hN q0 q3 q1 q2 q0 le_rfl
+  exact ⟨v, fun j => ⟨by linarith [(hv j).1], (hv j).2⟩, h2, h3⟩
+
+/-! ### The step limit -/
+
+theorem minmod_scale {M : K} (hM : 0 < M) (p q : K) : minmod (M * p) (M * q) = M * minmod p q := by
+  have h1 : M * p * (M * q) ≤ 0 ↔ p * q ≤ 0 := by
+    have : M * p * (M * q) = M ^ 2 * (p * q) := by ring
+    rw [this]
+    refine ⟨fun h => ?_, mul_nonpos_of_nonneg_of_nonpos (by positivity)⟩
+    by_contra hc
+    exact absurd (mul_pos (pow_pos hM 2) (not_le.1 hc)) (not_lt.2 h)
+  have h2 : 0 < M * p ↔ 0 < p := mul_pos_iff_of_pos_left hM
+  unfold minmod
+  simp only [h1, h2]
+  split_ifs
+  · rw [mul_zero]
+  · exact (mul_min_of_nonneg _ _ hM.le).symm
+  · exact (mul_max_of_nonneg _ _ hM.le).symm
+
+theorem flux_scale {M : K} (hM : 0 < M) (a b : K) : flux (M * a) (M * b) = M ^ 2 * flux a b := by
+  rw [flux, flux, abs_mul, abs_mul, abs_of_pos hM, ← mul_max_of_nonneg _ _ hM.le]; ring
+
+theorem rightFace_scale {M : K} (hM : 0 < M) (a b c : K) : rightFace (M * a) (M * b) (M * c) = M * rightFace a b c := by
+  rw [rightFace, rightFace, ← mul_sub, ← mul_sub, minmod_scale hM]; ring
+
+theorem leftFace_scale {M : K} (hM : 0 < M) (a b c : K) : leftFace (M * a) (M * b) (M * c) = M * leftFace a b c := by
+  rw [leftFace, leftFace, ← mul_sub, ← mul_sub, minmod_scale hM]; ring
+
+/-- Data `M` times as large behave like the old data at `M` times the step. -/
+theorem euler_scale {M : K} (hM : 0 < M) (lam : K) (v : ZMod N → K) :
+    euler lam (fun j => M * v j) = fun j => M * euler (lam * M) v j := by
+  funext j
+  simp only [euler, step, rightFace_scale hM, leftFace_scale hM, flux_scale hM]
+  ring
+
+theorem rk2Final_scale {M : K} (hM : 0 < M) (lam : K) (v : ZMod N → K) (j : ZMod N) :
+    rk2Final lam (fun j => M * v j) j = M * rk2Final (lam * M) v j := by
+  simp only [rk2Final, euler_scale hM]; ring
+
+theorem rk3Final_scale {M : K} (hM : 0 < M) (lam : K) (v : ZMod N → K) (j : ZMod N) :
+    rk3Final lam (fun j => M * v j) j = M * rk3Final (lam * M) v j := by
+  have h : (fun k => 3 / 4 * (M * v k) + 1 / 4 * (M * euler (lam * M) (euler (lam * M) v) k))
+      = fun k => M * (3 / 4 * v k + 1 / 4 * euler (lam * M) (euler (lam * M) v) k) := by funext k; ring
+  simp only [rk3Final, euler_scale hM, h]; ring
+
+theorem rk2Final_mirror (lam : K) (v : ZMod N → K) (j : ZMod N) :
+    rk2Final lam (fun k => -v (-k)) j = -rk2Final lam v (-j) := by
+  have h : ∀ w : ZMod N → K, euler lam (fun k => -w (-k)) = fun k => -euler lam w (-k) := fun w =>
+    funext (euler_mirror lam w)
+  simp only [rk2Final, h]; ring
+
+theorem rk3Final_mirror (lam : K) (v : ZMod N → K) (j : ZMod N) :
+    rk3Final lam (fun k => -v (-k)) j = -rk3Final lam v (-j) := by
+  have h : ∀ w : ZMod N → K, euler lam (fun k => -w (-k)) = fun k => -euler lam w (-k) := fun w =>
+    funext (euler_mirror lam w)
+  have h' : ∀ w : ZMod N → K, (∀ i, w i = 3 / 4 * v i + 1 / 4 * euler lam (euler lam v) i) →
+      (fun k => 3 / 4 * -v (-k) + 1 / 4 * euler lam (euler lam (fun k => -v (-k))) k) = fun k => -w (-k) := by
+    intro w hw
+    funext k; rw [h, h, hw]; ring
+  obtain ⟨w, hw⟩ : ∃ w : ZMod N → K, w = fun i => 3 / 4 * v i + 1 / 4 * euler lam (euler lam v) i := ⟨_, rfl⟩
+  rw [rk3Final, h' w (fun i => by rw [hw]), h, rk3Final, ← hw]; ring
+
+/-- From failing data near 1 to every interval: `T` scales and mirrors like the Euler stage, and for every `c > 2/3` and
+every `r > 0` some `nu <= c` has data in `[1-r, 1]` with a value above 1. -/
+theorem limit_of_failure {T : K → (ZMod N → K) → ZMod N → K} {lo hi c : K} (hlt : lo < hi)
+    (scale : ∀ M : K, 0 < M → ∀ lam v j, T lam (fun i => M * v i) j = M * T (lam * M) v j)
+    (mirror : ∀ lam v j, T lam (fun k => -v (-k)) j = -T lam v (-j))
+    (fails : 2 / 3 < c → ∀ r : K, 0 < r → ∃ nu, 0 ≤ nu ∧ nu ≤ c ∧ ∃ v : ZMod N → K, (∀ j, 1 - r ≤ v j ∧ v j ≤ 1) ∧
+      ∃ j, 1 < T nu v j)
+    (hs : ∀ lam, 0 ≤ lam → lam * max |lo| |hi| ≤ c → ∀ v : ZMod N → K, (∀ j, lo ≤ v j ∧ v j ≤ hi) →
+      ∀ j, lo ≤ T lam v j ∧ T lam v j ≤ hi) : c ≤ 2 / 3 := by
+  by_contra hc
+  rw [not_le] at hc
+  -- data in `[M - (hi-lo), M]` with a value above `M`, for `M = max |lo| |hi|`
+  have get : ∀ M : K, 0 < M → ∃ lam, 0 ≤ lam ∧ lam * M ≤ c ∧ ∃ v : ZMod N → K, (∀ j, M - (hi - lo) ≤ v j ∧ v j ≤ M) ∧
+      ∃ j, M < T lam v j := by
+    intro M hM
+    obtain ⟨nu, n0, n1, v, hv, j, hj⟩ := fails hc ((hi - lo) / M) (div_pos (sub_pos.2 hlt) hM)
+    have e1 : nu / M * M = nu := div_mul_cancel₀ _ hM.ne'
+    refine ⟨nu / M, div_nonneg n0 hM.le, by rw [e1]; exact n1, fun i => M * v i, fun i => ⟨?_, ?_⟩, j, ?_⟩
+    · have a := mul_le_mul_of_nonneg_left (hv i).1 hM.le
+      rw [mul_sub, mul_one, mul_div_cancel₀ _ hM.ne'] at a
+      exact a
+    · have a := mul_le_mul_of_nonneg_left (hv i).2 hM.le
+      rwa [mul_one] at a
+    · rw [scale M hM, e1]
+      have a := mul_lt_mul_of_pos_left hj hM
+      rwa [mul_one] at a
+  rcases le_total (-lo) hi with h | h
+  · have h1 : |lo| ≤ hi := abs_le.2 ⟨by linarith, hlt.le⟩
+    obtain ⟨lam, l0, l1, v, hv, j, hj⟩ := get hi (by linarith)
+    have := hs lam l0 (by rwa [abs_of_nonneg ((abs_nonneg lo).trans h1), max_eq_right h1]) v
+      (fun i => ⟨by linarith [(hv i).1], (hv i).2⟩) j
+    exact absurd this.2 (not_le.2 hj)
+  · have h1 : |hi| ≤ -lo := abs_le.2 ⟨by linarith, h⟩
+    have h2 : |lo| = -lo := abs_of_nonpos (by linarith [(abs_nonneg hi).trans h1])
+    obtain ⟨lam, l0, l1, v, hv, j, hj⟩ := get (-lo) (by linarith)
+    have := hs lam l0 (by rwa [h2, max_eq_left h1]) (fun k => -v (-k))
+      (fun i => ⟨by linarith [(hv (-i)).2], by linarith [(hv (-i)).1]⟩) (-j)
+    rw [mirror, neg_neg] at this
+    linarith [this.1]
+
+/-- Forward Euler, at least five cells: the largest step limit is `2/3`, on every interval `lo < hi`. -/
+theorem euler_step_limit {lo hi c : K} (hN : 5 ≤ N) (hlt : lo < hi) (hc : 0 < c) :
+    (∀ lam, 0 ≤ lam → lam * max |lo| |hi| ≤ c → ∀ v : ZMod N → K, (∀ j, lo ≤ v j ∧ v j ≤ hi) →
+      ∀ j, lo ≤ euler lam v j ∧ euler lam v j ≤ hi) ↔ c ≤ 2 / 3 := by
+  refine ⟨fun hs => ?_, fun h lam hl hM v hv j => euler_range hl (hM.trans h) hv j⟩
+  have hM : 0 < max |lo| |hi| := by
+    rcases eq_or_ne lo 0 with h0 | h0
+    · exact lt_max_of_lt_right (abs_pos.2 (by rw [← h0]; exact hlt.ne'))
+    · exact lt_max_of_lt_left (abs_pos.2 h0)
+  have e1 : c / max |lo| |hi| * max |lo| |hi| = c := div_mul_cancel₀ _ hM.ne'
+  have hl := div_nonneg hc.le hM.le
+  have := (euler_range_iff hN hlt hl).1 (hs _ hl e1.le)
+  rwa [e1] at this
+
+/-- The final value of SSP-RK2, at least five cells: the largest step limit is `2/3`, on every interval `lo < hi`. -/
+theorem rk2_step_limit {lo hi c : K} (hN : 5 ≤ N) (hlt : lo < hi) (_hc : 0 < c) :
+    (∀ lam, 0 ≤ lam → lam * max |lo| |hi| ≤ c → ∀ v : ZMod N → K, (∀ j, lo ≤ v j ∧ v j ≤ hi) →
+      ∀ j, lo ≤ rk2Final lam v j ∧ rk2Final lam v j ≤ hi) ↔ c ≤ 2 / 3 := by
+  refine ⟨limit_of_failure hlt (fun M hM => rk2Final_scale hM) rk2Final_mirror (fun h r hr => ?_), fun h lam hl hM v hv j =>
+    (rk2_range_written hl (hM.trans h) hv (fun _ => rfl) (fun _ => rfl) j).2⟩
+  obtain ⟨e, he⟩ : ∃ e, e = min ((3 * c - 2) / 4) (min (1 / 10) (r / 2)) := ⟨_, rfl⟩
+  have e0 : 0 < e := by rw [he]; exact lt_min (by linarith) (lt_min (by norm_num) (by linarith))
+  have e1 : e ≤ (3 * c - 2) / 4 := he.le.trans (min_le_left _ _)
+  have e2 : e ≤ 1 / 10 := he.le.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have e3 : e ≤ r / 2 := he.le.trans ((min_le_right _ _).trans (min_le_right _ _))
+  obtain ⟨v, hv, -, hj⟩ := rk2_fails_near (N := N) (nu := (2 + 4 * e) / 3) hN e0 e2 (by ring)
+  exact ⟨(2 + 4 * e) / 3, by linarith, by linarith, v, fun j => ⟨by linarith [(hv j).1], (hv j).2⟩, hj⟩
+
+/-- The final value of SSP-RK3, at least seven cells: the largest step limit is `2/3`, on every interval `lo < hi`.
+
+This is about a limit: above `2/3` some step within the limit fails for some data. It does not say that every single
+`nu = lam * M` in `(2/3, 1)` fails. That is proved for `nu <= 2/3 + 1/384` (`rk3_fails`) and tested, not proved, above. Grids
+of five and six cells are not covered. -/
+theorem rk3_step_limit {lo hi c : K} (hN : 7 ≤ N) (hlt : lo < hi) (_hc : 0 < c) :
+    (∀ lam, 0 ≤ lam → lam * max |lo| |hi| ≤ c → ∀ v : ZMod N → K, (∀ j, lo ≤ v j ∧ v j ≤ hi) →
+      ∀ j, lo ≤ rk3Final lam v j ∧ rk3Final lam v j ≤ hi) ↔ c ≤ 2 / 3 := by
+  refine ⟨limit_of_failure hlt (fun M hM => rk3Final_scale hM) rk3Final_mirror (fun h r hr => ?_), fun h lam hl hM v hv j =>
+    (rk3_range_written hl (hM.trans h) hv (fun _ => rfl) (fun _ => rfl) (fun _ => rfl) j).2.2⟩
+  obtain ⟨q, hq⟩ : ∃ q, q = min (1 / 16) (3 / 2 * c - 1) := ⟨_, rfl⟩
+  have q0 : 0 < q := by rw [hq]; exact lt_min (by norm_num) (by linarith)
+  have q1 : q ≤ 1 / 16 := hq.le.trans (min_le_left _ _)
+  have q2 : q ≤ 3 / 2 * c - 1 := hq.le.trans (min_le_right _ _)
+  have q3 : q ^ 2 ≤ q := by nlinarith
+  obtain ⟨v, hv, -, hj⟩ := rk3_fails_param (N := N) (q := q) (e := min q (r / 2)) hN q0 q1 (lt_min q0 (by linarith))
+    (min_le_left _ _)
+  have e3 := min_le_right q (r / 2)
+  exact ⟨2 * (1 + q ^ 2) / 3, by positivity, by linarith, v, fun j => ⟨by linarith [(hv j).1], (hv j).2⟩, hj⟩
+
+end Final
 
 end BurgersRange
