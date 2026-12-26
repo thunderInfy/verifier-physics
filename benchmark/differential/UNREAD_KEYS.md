@@ -5,7 +5,7 @@ Scanned: the JSON and JSON-lines files tracked by git, outside the paths of the 
 opened) and the fixtures under `tests/`, as in `fix1/partial_domain.py`. No check was run, so this says nothing
 about the verdicts of these specs.
 
-- 292 specs with a `pde` and a `scheme`, and 70 specs with class claims only that lack one of the two.
+- 296 specs with a `pde` and a `scheme`, and 70 specs with class claims only that lack one of the two.
 - 6 of them get the warning: 4 for a key or a param of the problem, 2 only for a key that carries a note.
 
 | Place | Specs with an unread key there |

@@ -2418,9 +2418,16 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   section 1 that an unknown key is ignored without a message. On main `python -m physverify` now prints a warning
   that names such keys (`physverify/spec_keys.py`); sections 1 and 4 say so, marked main only. The main-only table
   of section 3.2 gains `claims.courant_speed`, a key main has read since the Courant number of a nonlinear flux was
-  added (`docs/limiters.md`). No check and no verdict changes, and lines 1 to 343 keep their numbers.
+  added (`docs/limiters.md`), and `claims.ssp.state_range` with `claims.ssp.cells`, the keys of the line above:
+  `state_range` is read whenever it is there, `cells` only beside it. No check and no verdict changes, and lines 1
+  to 343 keep their numbers.
   From sha256 `c4f4a0d1ed525097daceaf68328d4257a7a575d693a5aadebee6417706dfe503` to
-  `docs/spec-format.md` (sha256 `a8156748e6c1078fc113f9f8513410930189177ec1d3571572b1c5df3a5b4c29`). The writer brief,
+  `docs/spec-format.md` (sha256 `25f069675e94521e0b4758c28fb634fd3944daafab1f8ff8a673123a6869f850`). The writer brief,
   spec keys, historical readings and scores are unchanged.
+  Correction, 2026-12-26, to the line above on data in an interval, which says that no spec of any set has the key
+  `claims.ssp.state_range`. What was checked: no tracked JSON or JSON-lines file outside the paths of the later sets
+  and their readings has it, except the four specs of `specs/burgers-range/` added with it. The later sets were not
+  opened to check. They are read by their pinned checkers, which do not change, so their readings and verdicts do not
+  change either.
 
 <!-- later-readings-followup:end -->

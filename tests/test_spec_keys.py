@@ -186,6 +186,17 @@ EXAMPLES = ("identity/broken-entropy-balance-zero-flux-printed", "identity/ampli
 SAMPLE = {**{n: json.loads(scheme_file(n).read_text()) for n in EXAMPLES}, **BY_HAND,
           **{f"document, block {i}": json.loads(b) for i, (b, _) in enumerate(blocks(TEXT, "json spec"))}}
 
+RANGE = {p.stem: json.loads(p.read_text()) for p in sorted((ROOT / "specs/burgers-range").glob("*.json"))}
+EULER = RANGE["burgers-range-euler"]
+
+
+def with_ssp(spec, **more):
+    return {**spec, "claims": {**spec["claims"], "ssp": {**spec["claims"]["ssp"], **more}}}
+
+
+SAMPLE |= {**RANGE, "a range, 8 cells": with_ssp(EULER, cells=8),
+           "a range, another property": with_ssp(EULER, property="tvd", cells=8)}
+
 UNSEEN = {"name"}                      # only the commands read it, for the title of the report
 
 
@@ -235,7 +246,8 @@ def put(spec, path, value):
 
 CASES = [(UPWIND, "pde.source", "-u"), (UPWIND, "pde.bogus", 1), (UPWIND, "source", "-u"), (UPWIND, "pde.state", ["u"]),
          (UPWIND, "scheme.limiter", "minmod"), (UPWIND, "scheme.update", "u0"), (SSP, "claims.ssp.note", "x"),
-         (UPWIND, "claims.ssp.state_rnage", ["0", "1"]), (UPWIND, "claims.order", {"combined": 1}),
+         (SSP, "claims.ssp.state_rnage", ["0", "1"]),
+         (EULER, "claims.ssp.state_rnage", ["0", "1"]), (SSP, "claims.ssp.cells", 8), (UPWIND, "claims.order", {"combined": 1}),
          (UPWIND, "claims.tvd_monotone_class", MONOTONE), (SYSTEM, "claims.positive_cfl", ["0", "1"]),
          (BY_HAND["classes, a value"], "pde", {"flux": "u"}), (UPWIND, "params.b", "2")]
 
@@ -249,8 +261,6 @@ def run_tool(tmp_path, capsys, spec, *args):
 
 @pytest.mark.parametrize("spec, path, value", CASES, ids=[c[1] for c in CASES])
 def test_an_added_key_is_named_and_the_report_is_the_one_without_it(spec, path, value):
-    if path == "claims.ssp.state_rnage":
-        spec = SSP
     spec = {"named_claims": ["consistent", "conservative", "monotone_under_cfl"], **spec}
     more, name = put(spec, path, value), path.removeprefix("params.")
     kind = "unused_params" if path.startswith("params.") else "unread_keys"
@@ -264,6 +274,18 @@ def test_a_misspelt_key_is_named_and_the_verdict_is_that_of_the_absent_key():
     wrong = scalar(UPWIND, "positive_under_cfl", positve_cfl=["0", "1"])
     assert K.unread(wrong) == {"unread_keys": ["claims.positve_cfl"]}
     assert [check(s)["claims"][0]["verdict"] for s in (spec, wrong)] == ["VERIFIED", "UNKNOWN"]
+
+
+def test_a_state_range_is_read_with_every_property_and_cells_only_beside_it():
+    assert len(RANGE) >= 4 and all(K.unread(s) == {} for s in RANGE.values())
+    ssp = lambda spec: [r for r in check(exact_numbers(spec))["checks"] if r["check"].startswith("ssp")]
+    tvd = with_ssp(EULER, property="tvd")
+    assert K.unread(with_ssp(tvd, cells=8)) == {}
+    assert {r["status"] for r in ssp(tvd)} == {"UNKNOWN"} and all("claims.ssp.state_range" in r["detail"] for r in ssp(tvd))
+    assert ssp(with_ssp(EULER, cells=8)) != ssp(EULER)                 # beside the range the number of cells is in the claim
+    bare = with_ssp(EULER, cells=8)
+    del bare["claims"]["ssp"]["state_range"]
+    assert K.unread(bare) == {"unread_keys": ["claims.ssp.cells"]}
 
 
 def test_keys_inside_lists_and_objects_that_are_no_table():

@@ -13,7 +13,9 @@ reads of the running checks. It depends on the spec:
   - when every named claim is about a class (schemes.CLASS_ONLY), nothing but the blocks of the named claims is read;
   - a block of a class claim is read only if the claim is named. Every other block of a scalar spec is read when it is
     there, named or not (it gives a raw row), except `order`, `order_l1`, `order_linf`, which need `test`, and
-    `courant_speed`, which needs a TVD range or claim.
+    `courant_speed`, which needs a TVD range or claim;
+  - `ssp.state_range` is read whenever it is there (schemes/state_range.py:declared): it replaces the checks of `ssp`,
+    also with a property other than "max_principle", where they answer UNKNOWN. `ssp.cells` is read only beside it.
 
 Not in it: a key that is allowed but without effect because of another key's value (`stated_identity.eta` in a form that
 has no eta, `ssp_coefficient.value` beside `other`, a problem's `mean`). "No check reads it" is about the checks: the
@@ -49,7 +51,7 @@ SCALAR = keys(
     riemann=keys("cfl x0 lams", cases=[keys("uL uR T name lams")]),
     stated_identity=keys("form eta q entropy_flux dissipation Q g let domain lhs target",
                          branches=[keys("when target")]),
-    ssp=keys("property cfl", method=METHOD))
+    ssp=keys("property cfl state_range cells", method=METHOD))
 SYSTEM = {"riemann": keys("g cfl x0 lams", cases=[keys("hL uL hR uR T name lams")])}
 CLASSES = {                                              # block under `claims` -> its keys
     "ssp_class": METHODS, "ssp_class_preserves_exists": METHODS,
@@ -87,6 +89,8 @@ def table(spec: dict) -> dict:
             del blocks[k]
     if "tvd_cfl" not in claims and not {"tvd_under_cfl", "local_max_principle_under_cfl"} & set(names):
         del blocks["courant_speed"]
+    if "state_range" not in block(claims, "ssp"):
+        blocks["ssp"] = {k: v for k, v in blocks["ssp"].items() if k != "cells"}
     return {**top, "test": TEST, "claims": blocks}
 
 

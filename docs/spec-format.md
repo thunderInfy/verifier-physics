@@ -428,8 +428,8 @@ conditions. `stable_for_small_cfl` has no key: it is about dt > 0 and 0 < abs(nu
 The other checks run when their key is present or their claim is named, so a named claim without its key gets a
 `NOT_APPLICABLE` row and is `UNKNOWN`; with neither there is no row.
 
-Main only, the form `flux_equality` reads three more keys of `stated_identity`, and the TVD checks read
-`claims.courant_speed`. They are kept out of the table above, which lists the keys the pinned checker reads:
+Main only, the form `flux_equality` reads three more keys of `stated_identity`, the TVD checks read
+`claims.courant_speed`, and the SSP checks read `claims.ssp.state_range` and `claims.ssp.cells`. They are kept out of the table above, which lists the keys the pinned checker reads:
 
 <!-- main-only-keys:begin -->
 | Key | Type | Meaning, default |
@@ -438,6 +438,8 @@ Main only, the form `flux_equality` reads three more keys of `stated_identity`, 
 | `claims.stated_identity.target` | expression as `lhs`, or `"godunov"` | the right side. `"godunov"`: the exact Godunov flux of `pde.flux`, generated as five branches, for a quadratic flux a*u^2 + b*u + c with rational a != 0 written without a denominator or sqrt only (any other flux: `UNKNOWN`). Exactly one of `target` and `branches` (both or neither: `UNKNOWN`) |
 | `claims.stated_identity.branches` | non-empty list of objects | instead of `target`: each `{"when": [conditions], "target": expression}`, conditions as in `domain`. LHS equals the target of each branch on the states of the domain where its conditions hold; a state of the domain that no branch covers (and where LHS has a value) makes the row `MALFORMED`, a gap, not a counterexample |
 | `claims.courant_speed` | expression in `uL`, `uR` only | a scalar spec, for a flux that is not linear: `tvd_cfl` then bounds lam times the largest abs(s(u_j, u_j+1)) of this speed s over the interfaces, instead of a*lam. Read only with `tvd_cfl` or a named claim that needs it. Absent: `tvd_cfl` needs a linear flux |
+| `claims.ssp.state_range` | `[lo, hi]`, two numbers | a scalar spec: the SSP claim is then about data with every value in [lo, hi], and says that the new values are in [lo, hi], for every lam >= 0 with lam*max(abs(lo), abs(hi)) <= `cfl`. Read whenever it is there, in place of the checks of `ssp` without it. Needs the property `"max_principle"` and the flux u^2/2 (else `UNKNOWN`); lo > hi is `MALFORMED`. Absent: the claim is about all data |
+| `claims.ssp.cells` | integer >= 1 | read only with `claims.ssp.state_range`: the claim is about the periodic grid of that many cells. Absent: every periodic grid |
 <!-- main-only-keys:end -->
 
 ### 3.3 The keys of each claim kind
