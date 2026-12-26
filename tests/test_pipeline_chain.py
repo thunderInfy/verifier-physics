@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from physverify import chain_c, lean_backend, pipeline as pl, pipeline_chain as pc
+from physverify import chain_c, lean_backend, limits, pipeline as pl, pipeline_chain as pc, schemes
 from physverify.expr import diff, parse
 from physverify.kernel import qvalue
 
@@ -110,6 +110,58 @@ def test_lagrangian_equations_and_discrete_lagrangian_by_hand(n):
     step = a | {"h": h} | {f"{x}_0": y for x, y in zip(names, q, strict=True)} | {f"{x}_1": y for x, y in zip(names, q1, strict=True)}
     middle, speed = [(x + y) / 2 for x, y in zip(q, q1, strict=True)], [(y - x) / h for x, y in zip(q, q1, strict=True)]
     assert qvalue(parse(d.discrete_lagrangian), step) == h * (sum(x * x for x in speed) / 2 - V(middle))
+
+
+# --- the recursion limit ---
+
+@pytest.fixture
+def limit_1000():
+    """Python's default limit, whatever an earlier test left. Yields a function that sets it again."""
+    before = sys.getrecursionlimit()
+    sys.setrecursionlimit(1000)
+    yield lambda: sys.setrecursionlimit(1000)
+    sys.setrecursionlimit(before)
+
+
+def test_the_recursion_limit_is_as_before_after_each_deep_function(limit_1000):
+    d = derived()
+    assert sys.getrecursionlimit() == 1000
+    for function in (pc.preamble, pc.lean_items):
+        function(d)
+        assert sys.getrecursionlimit() == 1000
+    sys.setrecursionlimit(9000)                        # a limit that is high enough stays
+    derived()
+    assert sys.getrecursionlimit() == 9000
+
+
+def test_the_recursion_limit_is_as_before_after_a_derive_that_raises(limit_1000):
+    spec = pc.load(numbers("1/2", "1", "1", "1/8", "2"))
+    with pytest.raises(pl.Refused, match="no window"):
+        pc.derive(spec)
+    assert sys.getrecursionlimit() == 1000
+
+
+def test_a_sum_that_is_too_deep_is_still_refused_after_a_derive(limit_1000):
+    """physverify/schemes refuses it by the recursion limit, so a limit that stays high would let it through."""
+    derived()
+    spec = schemes.load(ROOT / "specs/shallow-water/broken-shallow-water-roe-order1.json")
+    spec["scheme"]["numerical_flux"][1] += " + " + "+".join(["hL"] * 3000)
+    with pytest.raises(limits.OutsideBounds, match="recursion"):
+        schemes.check(spec)
+
+
+def test_the_largest_n_works_from_the_default_limit(limit_1000, tmp_path, c_passes):
+    spec = pc.load(with_(n=pc.LARGEST))
+    d = pc.derive(spec)
+    for function, given in ((pc.derive, spec), (pc.preamble, d), (pc.lean_items, d)):
+        limit_1000()
+        function(given)
+        limit_1000()
+        with pytest.raises(RecursionError):            # each of the three needs the higher limit
+            function.__wrapped__(given)
+    limit_1000()
+    pc.write(d, pc.lean_items(d), tmp_path)
+    assert pc.exit_code(pc.run_chain(d, tmp_path, answer(), out=tmp_path)) == 0
 
 
 # --- refusals ---
@@ -447,6 +499,27 @@ def test_a_new_import_in_a_header_or_in_the_written_file_is_hashed(monkeypatch):
         assert {new, ROOT / "lean/PhysVerify/SSP.lean"} <= set(c.library())
     monkeypatch.setattr(pc, "MODULES", pc.MODULES + "\nimport PhysVerify.BurgersRange")
     assert new in c.library()
+
+
+@pytest.mark.parametrize("name, stale", [("Conserved", True), ("Deriv", True), ("Discrete", True), ("EulerLagrange", True),
+                                         ("MidpointRounding", True), ("BurgersRange", False)])
+def test_a_reused_folder_is_compiled_again_when_a_library_file_changes(name, stale, tmp_path, monkeypatch):
+    """`compile_into` with a stand-in for Lean that writes an empty .olean."""
+    c, compiled, real = pc.checker(), [], Path.read_bytes
+
+    def lean(folder, module, text, env):
+        (folder / f"{module}.olean").touch()
+        compiled.append(module)
+        return {"exit": 0, "wall_s": 0, "peak_kb": 0, "output": ""}
+    monkeypatch.setattr(c.step, "lean", lean)
+    monkeypatch.setattr(c.reader, "lean", lean)
+    monkeypatch.setattr(Path, "is_dir", lambda _: True)                    # lean/.lake is not there without Lean
+    assert c.compile_into(tmp_path) == "" and compiled == list(c.HEADERS)
+    assert c.compile_into(tmp_path) == "" and compiled == list(c.HEADERS)  # nothing changed: nothing is compiled
+    changed = ROOT / f"lean/PhysVerify/{name}.lean"
+    assert changed.exists()
+    monkeypatch.setattr(Path, "read_bytes", lambda p: real(p) + b"-- changed" * (p == changed))
+    assert c.compile_into(tmp_path) == "" and compiled == list(c.HEADERS) * (1 + stale)
 
 
 def test_lean_accepted_the_proofs_and_the_examples():

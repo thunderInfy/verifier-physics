@@ -111,13 +111,14 @@ def environment(folder: Path) -> dict:
 
 def compile_into(folder: Path, runs: dict | None = None) -> str:
     """Compile the files of HEADERS into `folder`; empty if all is well, else the first error. A file is left out if `folder`
-    has it compiled from the same text and the same files before it: so do not give a folder that others can write to."""
+    has it compiled from the same text, the same files before it and the same files of `library`: so do not give a folder that
+    others can write to."""
     if not (step.LEAN / ".lake/packages/mathlib").is_dir():
         return "Mathlib not built: run `lake exe cache get && lake build PhysVerify` in lean/"
     folder = folder.resolve()
     folder.mkdir(parents=True, exist_ok=True)
     env = environment(folder)
-    chain = hashlib.sha256(b"".join(p.read_bytes() for p in step.closure()))
+    chain = hashlib.sha256(b"".join(p.read_bytes() for p in sorted({*step.closure(), *library()})))
     for module, header in HEADERS.items():
         text = header + step.text_of(module)
         chain.update(text.encode())

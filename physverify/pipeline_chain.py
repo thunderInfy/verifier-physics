@@ -32,7 +32,7 @@ import tempfile
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from fractions import Fraction
-from functools import cache
+from functools import cache, wraps
 from math import isqrt
 from pathlib import Path
 
@@ -259,10 +259,24 @@ def check_motion(L: E, qs: list[str], eom: tuple[str, ...]) -> None:
             raise AssertionError(f"dL/d{q} is not {e}")
 
 
+def deep(function: Callable) -> Callable:
+    """For a function of an input or of a `Derived`: its sums are nested about 3n deep, so it gets a higher recursion limit, and the
+    old limit is back when it ends, also by an error. Other code of the package refuses a sum that is too deep by that limit."""
+    @wraps(function)
+    def run(given):
+        before, n = sys.getrecursionlimit(), given["n"] if isinstance(given, dict) else given.n
+        sys.setrecursionlimit(max(before, 2000 + 40 * n))
+        try:
+            return function(given)
+        finally:
+            sys.setrecursionlimit(before)
+    return run
+
+
+@deep
 def derive(spec: dict) -> Derived:
     """Refused if the search finds no certificate."""
     n, s = spec["n"], stretches(spec["n"])
-    sys.setrecursionlimit(max(sys.getrecursionlimit(), 2000 + 40 * n))  # the sums are nested about 3n deep
     qs = [f"q{i}" for i in range(1, n + 1)]
     V = " + ".join(f"a1*{x}^2 + a2*{x}^4 + a3*{x}^6" for x in s)
     force = [f"2*a1*{x} + 4*a2*{x}^3 + 6*a3*{x}^5" for x in s]          # V' of each spring
@@ -288,6 +302,7 @@ def lag_index(d: Derived, second: str) -> dict[str, int]:
             | {a: 3 * n + i for i, a in enumerate(COEFFICIENTS)})
 
 
+@deep
 def preamble(d: Derived) -> str:
     """The texts of L, H and Ld as functions of vectors, in the layouts that links 1 to 3 use."""
     n, v = d.n, d.spec["values"]
@@ -355,6 +370,7 @@ def program(d: Derived) -> str:
     return f"(chainProg {d.n} springD {window(d).rounds})"
 
 
+@deep
 def lean_items(d: Derived) -> list[Item]:
     """Links 1 to 3 come from the theorems of LinksChainGeneral.lean, which hold for every n >= 1. What is left for this file is
     that its printed expressions are the ones of those theorems; the kernel computes that (`same`)."""
