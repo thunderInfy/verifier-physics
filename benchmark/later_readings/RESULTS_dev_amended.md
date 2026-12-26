@@ -86,8 +86,8 @@ The special-case column before -> after (e), per pipeline (the recorded pages' s
 | `benchmark/later_readings/verdicts_dev_v4_r1.json` | `c39cbf40c5907a201be0f507508b2995f977196362a94d97a706d3b3a41adac0` |
 | `benchmark/later_readings/verdicts_dev_v4_r2.json` | `01874c8fb4ee2b1468361ecacfe3a2e35e938454d7168a0906b8784d215ba2de` |
 | `benchmark/outside_v4/items.jsonl` | `e09abaa11040790acd7d8678ff837d5d57badfcc22045ce684db0e2cda34d897` |
-| `physverify/claimkinds.py` | `45a271947866ebc3f275c2376211538a12c245e93a8b7331b20e615707071c61` |
-| `benchmark/reading_layer_b.py` | `43b5c4b70211fe63035100dadbd6b7f46f42a65bd5b41069c7f5388f9b3913b3` |
+| `physverify/claimkinds.py` | `36494a9196a5098fd940f896016f99ae7f734fac34bd758545d5080928a5d212` |
+| `benchmark/reading_layer_b.py` | `7d46d622b6a6cecb8449b571d9124ed0e6f769d31a21940ae74fdf626e99e63e` |
 | `benchmark/later_readings/specs_dev_v3_r1.json` | `97945e9b13da37e0785adf7cce5e9a6eb1bcc06eb14a6969f8a21eb8a65ab47f` |
 | `benchmark/later_readings/specs_dev_v3_r2.json` | `3b33ac7be455ed8198963893f541ea15c19eb49e343070aa4d3e6a2da3e8105e` |
 | `benchmark/later_readings/readings_v3_r1.json` | `7da35f8874030af6b70a188c8bd61588487e6c80b847e1ec65aab3446d416957` |

@@ -32,7 +32,7 @@ reasons, and the instance is at most a sub-check.
 ## 2. Layer-B table
 
 The table in force is `ROWS` in `benchmark/reading_layer_b.py`, checked against `physverify/claimkinds.py` at sha256
-`45a271947866ebc3f275c2376211538a12c245e93a8b7331b20e615707071c61`. This copy is for reading;
+`36494a9196a5098fd940f896016f99ae7f734fac34bd758545d5080928a5d212`. This copy is for reading;
 `tests/test_reading_layer_b.py` checks that it lists the same rows. First match wins. Since amendment (c) of
 2026-12-02 (section 11 of `benchmark/READING_POLICY_PREREG.md`), B01 does not route a claim whose item's source
 sentence matches the pattern of that line (a second, backward or downwind, operator for negative coefficients:

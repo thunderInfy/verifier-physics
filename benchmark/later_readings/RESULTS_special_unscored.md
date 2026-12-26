@@ -94,8 +94,8 @@ Per run, reader and field with a decided verdict on its special case. The label 
 |---|---|
 | `benchmark/run_later.py` | `b9d8441632d0f60ca88547f95cb7b0e2b6a9004bf764da8b10c511157bb8c402` |
 | `tools/d_rule_cost.py` | `03c9b41816c975a0a2bb664ecd1a1db024d6dbade2441ef08268df3b9a48a757` |
-| `physverify/claimkinds.py` | `45a271947866ebc3f275c2376211538a12c245e93a8b7331b20e615707071c61` |
-| `benchmark/reading_layer_b.py` | `43b5c4b70211fe63035100dadbd6b7f46f42a65bd5b41069c7f5388f9b3913b3` |
+| `physverify/claimkinds.py` | `36494a9196a5098fd940f896016f99ae7f734fac34bd758545d5080928a5d212` |
+| `benchmark/reading_layer_b.py` | `7d46d622b6a6cecb8449b571d9124ed0e6f769d31a21940ae74fdf626e99e63e` |
 | `benchmark/later_readings/special_unscored.py` | `d466ef9526b52ebd5d29c585a50eb2a5d07c3906af899c8a7ba509d129a66c0c` |
 | `benchmark/later_readings/V4_PIN.md` | `b1ad97603a6cf52c507867b967ee961d2125ee127651f60a34a717ea976704a8` |
 | `benchmark/later_readings/verdicts_v4_r1.json` | `77657f492a85134740573336cd340d4281c604cd23addfd2527dea15483b2f1c` |
