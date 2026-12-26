@@ -50,7 +50,7 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-122 files, 2,387 top-level functions and classes, 33,781 lines.
+123 files, 2,394 top-level functions and classes, 33,877 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
@@ -58,9 +58,9 @@ row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (s
 | domain | 42 | 1,086 | 11 |
 | io | 165 | 1,997 | 187 |
 | utils | 138 | 1,070 | 286 |
-| services | 541 | 0 | 7,286 |
+| services | 548 | 0 | 7,382 |
 | cli | 67 | 231 (bench plumbing, run decisions and reporting) | 982 |
-| total | 2,387 | 25,017 | 8,764 |
+| total | 2,394 | 25,017 | 8,860 |
 
 So 74% of the package is trusted today, and kernel/ would hold 20,645 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
@@ -191,6 +191,9 @@ The total is 24,834 of 33,577 (74%).
 SSP claims about data in an interval (2026-12-26, `schemes/state_range.py`) adds 183 trusted lines and 21 untrusted ones.
 The total is 25,017 of 33,781 (74%).
 
+The warning about spec keys that no check reads (2026-12-26, `spec_keys.py`) adds 96 untrusted lines. The total is
+25,017 of 33,877 (74%).
+
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
 With `--spec` it checks both manifest hashes and
@@ -285,6 +288,7 @@ domain, io, utils, kernel, services, cli.
 | `__init__.py` | (module level) | services | U | empty package file |
 | `all_n.py` | `invariant`, `_number`, `_strings`, `refusals`, `_fixed_method`, `_leaves`, `_row`, `_global_violation`, `judge`, `check`, (module level) | kernel | T | the all-n layer (docs/ALL_N_LAYER.md): the refusal rule read from the spec and the map from the one-step verdict to the all-n verdict; a wrong refusal rule or map gives a wrong all-n verdict. The induction it cites is lean/PhysVerify/AllN.lean (core Lean, no axioms); the one-step verdict is schemes.check's |
 | `all_n.py` | `main` | cli | U | prints the verdicts as JSON |
+| `spec_keys.py` | `keys`, `block`, `table`, `split`, `strings`, `unread`, `show`, (module level) | services | U | the warning that names the keys of a scheme spec no check reads and the params no expression uses; it is printed beside the report by `tools/sharp_bound.py` and enters no check and no verdict. A wrong table gives a wrong or a missing warning; tests/test_spec_keys.py compares it with docs/spec-format.md and with the reads of the checks |
 | `cellaverage.py` | `_fadd`, `_fscale`, `linear_form`, `functional`, `_combine`, `parse_spec` | io | T | spec reading: the update and the hypotheses as vectors on the polynomial coefficients (incl. the cell-average functional). No read-back; the REFUTED replay (cellaverage.py:_evaluate) uses the same parsed object, so a misreading gives a consistent verdict about another claim |
 | `cellaverage.py` | `solve`, `_dot` | utils | T | exact linear solve with polynomial right side; cellaverage.py:decide takes the weights mu_i and the 'inside the span' answer from it for VERIFIED (also limiter.py:positive_weights) |
 | `cellaverage.py` | `rank_independent` | utils | U | no caller in physverify/ or tests/ |
