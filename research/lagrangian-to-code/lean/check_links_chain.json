@@ -17,7 +17,7 @@
   "physverify/kernel_c.py": "d3d10c95e0fd1146f590a351dab8aac6afb498a5295655fc992382f5d707d62b",
   "physverify/lean_backend.py": "f17b3d4a9624d69485022974e42a7896155651acff9616aa526951403ebdbb87",
   "physverify/pipeline.py": "9788eca24369c80b8a4dfb780091006157d566d94793b9d403e0435cf49a4ef9",
-  "physverify/pipeline_chain.py": "cc84e51bd31aded2d8c6b59b0db3f8a73be91c2ea51475741cbfaa01e79028c1",
+  "physverify/pipeline_chain.py": "f53e7e296e742097bcd9f298063380c4b00e5b9fca82c5b4380f0945a9906ddc",
   "physverify/pipeline_family.py": "f286dc73000f531b6c63fe6d1e396e92513169bce8add0d7527dfd0b843d7168",
   "physverify/variational.py": "63dda97f79ead9f9af5bf307e0cf85ed7df1f44905c501f34df9a637dda0a9b3",
   "research/lagrangian-to-code/chain-harmonic.json": "588fffb800c6055bc9d4300561f46c7c8e1b1a4b2de56e0650fa5ff9fbc8dd77",
@@ -50,7 +50,7 @@
   "research/lagrangian-to-code/lean/StepBoundIterate.lean": "82331a3a4283ea59b82549cb46e76bbe8679cd7f304ba28d7cc454f83cb530e8",
   "research/lagrangian-to-code/lean/check_c_loop_reader.py": "efd8f0bf6ba39f72c316560eec31cb087a9a2b380a437683dae051acd57e112f"
  },
- "check_py_sha256": "f1d1f7db9005a344f4e2ca80fee83db70f01ae10c85bfe3dbb06f5c7fdc91df6",
+ "check_py_sha256": "e96e5ae4d9808fc36ccbd362459a7157b2dc5b6407eac96e4cf079f6a253126e",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "headers": {
@@ -81,118 +81,118 @@
  "runs": {
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 23.46,
-   "peak_kb": 3094996
+   "wall_s": 10.34,
+   "peak_kb": 3024988
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 10.03,
-   "peak_kb": 3072592
+   "wall_s": 9.97,
+   "peak_kb": 3000752
   },
   "ChainProgram": {
    "exit": 0,
-   "wall_s": 7.5,
-   "peak_kb": 3095508
+   "wall_s": 7.61,
+   "peak_kb": 3037704
   },
   "CoupledExact": {
    "exit": 0,
-   "wall_s": 8.23,
-   "peak_kb": 3060904
+   "wall_s": 7.93,
+   "peak_kb": 2994112
   },
   "ChainBoundExact": {
    "exit": 0,
-   "wall_s": 7.74,
-   "peak_kb": 3039824
+   "wall_s": 7.96,
+   "peak_kb": 3000472
   },
   "ChainBoundWindow": {
    "exit": 0,
-   "wall_s": 4.82,
-   "peak_kb": 3048220
+   "wall_s": 4.93,
+   "peak_kb": 2982416
   },
   "ChainBoundRound": {
    "exit": 0,
-   "wall_s": 5.75,
-   "peak_kb": 3035688
+   "wall_s": 6.02,
+   "peak_kb": 2974900
   },
   "ChainBoundSound": {
    "exit": 0,
-   "wall_s": 18.29,
-   "peak_kb": 3101732
+   "wall_s": 19.1,
+   "peak_kb": 3063852
   },
   "ChainBoundIterate": {
    "exit": 0,
-   "wall_s": 7.11,
-   "peak_kb": 3047316
+   "wall_s": 7.07,
+   "peak_kb": 3003120
   },
   "ChainBoundEnergy": {
    "exit": 0,
-   "wall_s": 25.01,
-   "peak_kb": 3074372
+   "wall_s": 25.67,
+   "peak_kb": 3027224
   },
   "ChainBound": {
    "exit": 0,
-   "wall_s": 7.48,
-   "peak_kb": 3051576
+   "wall_s": 8.0,
+   "peak_kb": 3000748
   },
   "ChainBoundS": {
    "exit": 0,
-   "wall_s": 17.51,
-   "peak_kb": 3257560
+   "wall_s": 17.69,
+   "peak_kb": 3208188
   },
   "ChainBoundS1": {
    "exit": 0,
-   "wall_s": 11.77,
-   "peak_kb": 3223324
+   "wall_s": 11.74,
+   "peak_kb": 3172164
   },
   "CReader": {
    "exit": 0,
-   "wall_s": 3.96,
-   "peak_kb": 2989544
+   "wall_s": 3.92,
+   "peak_kb": 2940752
   },
   "CReaderProof": {
    "exit": 0,
-   "wall_s": 4.09,
-   "peak_kb": 2998640
+   "wall_s": 4.25,
+   "peak_kb": 2952736
   },
   "CLoopReader": {
    "exit": 0,
-   "wall_s": 4.41,
-   "peak_kb": 3005980
+   "wall_s": 4.43,
+   "peak_kb": 2959256
   },
   "CLoopReaderProof": {
    "exit": 0,
-   "wall_s": 5.64,
-   "peak_kb": 3024900
+   "wall_s": 5.61,
+   "peak_kb": 2982004
   },
   "CLoopReaderDefined": {
    "exit": 0,
-   "wall_s": 7.83,
-   "peak_kb": 3075520
+   "wall_s": 7.97,
+   "peak_kb": 3027832
   },
   "LinksChain": {
    "exit": 0,
-   "wall_s": 3.65,
-   "peak_kb": 2996516
+   "wall_s": 3.72,
+   "peak_kb": 2946476
   },
   "LinksChainExec": {
    "exit": 0,
-   "wall_s": 6.62,
-   "peak_kb": 3084756
+   "wall_s": 6.22,
+   "peak_kb": 3033196
   },
   "LinksChainStep": {
    "exit": 0,
-   "wall_s": 10.41,
-   "peak_kb": 3133716
+   "wall_s": 10.27,
+   "peak_kb": 3085816
   },
   "LinksChainS": {
    "exit": 0,
-   "wall_s": 12.37,
-   "peak_kb": 3284428
+   "wall_s": 12.0,
+   "peak_kb": 3235644
   },
   "LinksChainGeneral": {
    "exit": 0,
-   "wall_s": 11.57,
-   "peak_kb": 3163884
+   "wall_s": 12.56,
+   "peak_kb": 3114872
   }
  },
  "axioms": {
@@ -381,8 +381,8 @@
  "commands": {
   "chain-sextic.json": {
    "exit": 0,
-   "wall_s": 23.48,
-   "peak_kb": 3243280,
+   "wall_s": 37.58,
+   "peak_kb": 3151724,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -447,8 +447,8 @@
   },
   "chain-sextic.json, H_max = 2": {
    "exit": 0,
-   "wall_s": 23.18,
-   "peak_kb": 3237192,
+   "wall_s": 37.54,
+   "peak_kb": 3168680,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -513,8 +513,8 @@
   },
   "chain-stiff.json": {
    "exit": 0,
-   "wall_s": 16.81,
-   "peak_kb": 3227432,
+   "wall_s": 17.53,
+   "peak_kb": 3209816,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -579,8 +579,8 @@
   },
   "chain-harmonic.json": {
    "exit": 0,
-   "wall_s": 14.42,
-   "peak_kb": 3241428,
+   "wall_s": 15.33,
+   "peak_kb": 3221328,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -645,8 +645,8 @@
   },
   "chain-stiff.json, a2 = 7/8, a3 = 11/8": {
    "exit": 0,
-   "wall_s": 17.43,
-   "peak_kb": 3266104,
+   "wall_s": 22.57,
+   "peak_kb": 3161764,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -711,8 +711,8 @@
   },
   "chain-sextic.json, h = 1/16, H_max = 2": {
    "exit": 0,
-   "wall_s": 15.59,
-   "peak_kb": 3241272,
+   "wall_s": 18.29,
+   "peak_kb": 3162576,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -777,8 +777,8 @@
   },
   "chain-sextic.json, a2 = 0": {
    "exit": 0,
-   "wall_s": 15.58,
-   "peak_kb": 3254340,
+   "wall_s": 15.55,
+   "peak_kb": 3203800,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -843,8 +843,8 @@
   },
   "chain-harmonic.json, a1 = 8, h = 1/8": {
    "exit": 0,
-   "wall_s": 14.54,
-   "peak_kb": 3212232,
+   "wall_s": 14.78,
+   "peak_kb": 3190144,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -909,8 +909,8 @@
   },
   "chain-stiff.json, n = 32": {
    "exit": 0,
-   "wall_s": 35.47,
-   "peak_kb": 3370908,
+   "wall_s": 32.24,
+   "peak_kb": 3329580,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -975,8 +975,8 @@
   },
   "chain-stiff.json, n = 128": {
    "exit": 0,
-   "wall_s": 277.83,
-   "peak_kb": 3807864,
+   "wall_s": 247.24,
+   "peak_kb": 3690960,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
