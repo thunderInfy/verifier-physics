@@ -16,7 +16,7 @@ import pytest
 from conftest import STD_AXIOMS, accepted, fake_lean_store
 
 from physverify import schemes
-from physverify.schemes import courant, euler_positivity, lean_cite, state_range, sw_lean
+from physverify.schemes import courant, euler_positivity, lean_cite, maxwell_energy, state_range, sw_lean
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "specs" / "wave-propagation"
@@ -209,6 +209,7 @@ def test_released_citations_and_exact_verdicts(ml):
     expected.update({n: f"BurgersRange.{n}" for n in
                      ("euler_range", "euler_range_iff", "rk3_range", "rk3_range_written")})
     expected.update({n: f"EulerPositivity.{n}" for n in ("positive_iff_real", "sufficient")})
+    expected.update({n: f"MaxwellEnergy.{n}" for n in ("energy_iff", "nonincreasing", "ssp_rk2", "ssp_rk3")})
     assert set(lean_cite.cited_names()) == set(expected)
     assert ml.citation_theorems() == expected
     store = lean_cite._store_path()
@@ -226,7 +227,11 @@ def test_released_citations_and_exact_verdicts(ml):
                                (ROOT / "specs/burgers-range/burgers-range-euler.json", "ssp_preserves", "ssp"),
                                (ROOT / "specs/burgers-range/burgers-range-ssprk33.json", "ssp_preserves", "ssp"),
                                (ROOT / "specs/euler-positivity/euler-rusanov-cfl-1.json",
-                                "positive_density_pressure_under_cfl", "euler_positivity")):
+                                "positive_density_pressure_under_cfl", "euler_positivity"),
+                               (ROOT / "specs/maxwell-energy/maxwell-rusanov-cfl-1.json",
+                                "em_energy_nonincreasing_under_cfl", "maxwell_energy"),
+                               (ROOT / "specs/maxwell-energy/maxwell-rusanov-ssprk33-cfl-1.json",
+                                "em_energy_nonincreasing_under_cfl", "maxwell_energy")):
         result = schemes.check(schemes.load(path))
         [c] = [c for c in result["claims"] if c["claim"] == claim]
         [row] = [r for r in result["checks"] if r["check"] == check]
@@ -248,7 +253,8 @@ def test_the_meaning_part_of_the_registry_is_byte_identical(ml):
 def test_every_citing_module_is_listed_and_cites_only_its_cited_names():
     """A module of physverify/ that calls lean_cite is in lean_cite.CITING and exports CITED (so the registry
     prints its names); courant.py's hook passes its theorem and SUPPORT, sw_lean.py's its CITED,
-    state_range.py's the theorems of the method (and the iff for forward Euler), euler_positivity.py's its CITED, and none keeps a text search of its own."""
+    state_range.py's the theorems of the method (and the iff for forward Euler), euler_positivity.py's its CITED,
+    maxwell_energy.py's the theorems of the stepper, and none keeps a text search of its own."""
     users = sorted(".".join(p.relative_to(ROOT).with_suffix("").parts) for p in (ROOT / "physverify").rglob("*.py")
                    if p.name != "lean_cite.py" and "lean_cite" in p.read_text())
     assert users == sorted(lean_cite.CITING)
@@ -256,8 +262,9 @@ def test_every_citing_module_is_listed_and_cites_only_its_cited_names():
     assert sw_lean.CITED == (sw_lean.THEOREM, *sw_lean.SUPPORT)
     assert set(state_range.CITED) == {t for ts in state_range.THEOREMS.values() for t in ts} | {state_range.SHARP}
     assert set(lean_cite.cited_names()) == (set(courant.CITED) | set(sw_lean.CITED) | set(state_range.CITED)
-                                             | set(euler_positivity.CITED))
+                                             | set(euler_positivity.CITED) | set(maxwell_energy.CITED))
     for mod, arg in ((courant, "(name, *SUPPORT)"), (sw_lean, "CITED"), (euler_positivity, "CITED"),
+                     (maxwell_energy, "THEOREMS[stepper]"),
                      (state_range, "names if method != 'forward_euler' else (*names, SHARP)")):
         calls = [n for n in ast.walk(ast.parse(Path(mod.__file__).read_text()))
                  if isinstance(n, ast.Call) and getattr(n.func, "attr", None) == "kernel_checked"]
@@ -284,6 +291,7 @@ def test_a_lean_edit_cannot_leave_cited_rows_verified_on_a_stale_store(ml):
     assert "lean" in ml.KEY_PATHS
     assert courant.LEAN_FILE.is_relative_to(ROOT / "lean") and sw_lean.LEAN_FILE.is_relative_to(ROOT / "lean")
     assert euler_positivity.LEAN_FILE.is_relative_to(ROOT / "lean")
+    assert maxwell_energy.LEAN_FILE.is_relative_to(ROOT / "lean")
     tests = ast.parse((ROOT / "tests" / "test_paper_numbers.py").read_text())
     fn = next(n for n in tests.body if isinstance(n, ast.FunctionDef)
               and n.name == "test_the_store_on_main_is_carried_to_the_code_at_hand")

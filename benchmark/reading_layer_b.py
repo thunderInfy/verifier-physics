@@ -79,7 +79,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CLAIMKINDS = ROOT / "physverify" / "claimkinds.py"
 # sha256 of physverify/claimkinds.py when ROWS was last checked against it
-CLAIMKINDS_SHA256 = "45a271947866ebc3f275c2376211538a12c245e93a8b7331b20e615707071c61"
+CLAIMKINDS_SHA256 = "36494a9196a5098fd940f896016f99ae7f734fac34bd758545d5080928a5d212"
 # A pin written before the registry last moved keeps the registry its checker commit carries, recorded here per
 # pin (checker commit -> sha256 of physverify/claimkinds.py there); the runner checks a pin against this record
 # (benchmark/run_later.py, at_pin), and every other pin against CLAIMKINDS_SHA256. Recorded on 2026-12-01 when the
@@ -94,6 +94,8 @@ CLAIMKINDS_SHA256 = "45a271947866ebc3f275c2376211538a12c245e93a8b7331b20e6157070
 # carries the registry of amendment (a), so no entry is added.
 # 2026-12-26, the hash moved with positive_density_pressure_under_cfl (no row names that kind); no pin's checker
 # carries the registry of the line of 2026-12-11, so no entry is added.
+# 2026-12-26, the hash moved with em_energy_nonincreasing_under_cfl (no row names that kind); no pin's checker
+# carries the registry of the line before it, so no entry is added.
 CLAIMKINDS_SHA256_AT_PIN = {
     "dbcf669ff824acfeb90a216455cb9177e3748dd7": "4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090",
     "49ecde2ca192d7496d1b46e32b5c3015eda6ca0b": "1fa4b8ce89d5923326f7d277f426f80cde979fa4140917ce647e3bb68bcc1c9e",

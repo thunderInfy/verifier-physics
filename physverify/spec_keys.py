@@ -12,7 +12,8 @@ check that returns early leaves good keys unread), and tests/test_spec_keys.py h
 reads of the running checks. It depends on the spec:
 
   - scalar or system (`pde.flux` is a list). For a system only `claims.riemann` is read under `claims`, and `test` is not.
-    With `claims.positivity` or its claim named, that block and `claims.ssp.method` are read too (the stepper);
+    With `claims.positivity` or its claim named, that block and `claims.ssp.method` are read too (the stepper); the same
+    for `claims.em_energy` and its claim;
   - `scheme.update` is read only without a `scheme.numerical_flux` (schemes/step_keys.py);
   - when every named claim is about a class (schemes.CLASS_ONLY), nothing but the blocks of the named claims is read;
   - a block of a class claim is read only if the claim is named. Every other block of a scalar spec is read when it is
@@ -50,7 +51,8 @@ SCALAR = keys(
                          branches=[keys("when target")]),
     ssp=keys("property cfl state_range cells", method=METHOD))
 SYSTEM = {"riemann": keys("g cfl x0 lams", cases=[keys("hL uL hR uR T name lams")]),
-          "positivity": keys("cfl", method=METHOD), "ssp": keys("", method=METHOD)}
+          "positivity": keys("cfl", method=METHOD), "em_energy": keys("cfl", method=METHOD), "ssp": keys("", method=METHOD)}
+STEP_CLAIMS = {"positivity": "positive_density_pressure_under_cfl", "em_energy": "em_energy_nonincreasing_under_cfl"}
 CLASSES = {                                              # block under `claims` -> its keys
     "ssp_class": METHODS, "ssp_class_preserves_exists": METHODS,
     "ssp_coefficient": keys("relation value", method=METHOD, other=METHOD),
@@ -73,8 +75,8 @@ def table(spec: dict) -> dict:
     top = {**TOP, **step(spec)}
     if system:
         del top["test"]
-        positivity = "positivity" in claims or "positive_density_pressure_under_cfl" in names
-        return {**top, "claims": SYSTEM if positivity else {"riemann": SYSTEM["riemann"]}}
+        used = [b for b, claim in STEP_CLAIMS.items() if b in claims or claim in names]
+        return {**top, "claims": {b: SYSTEM[b] for b in ("riemann", *used, *["ssp"] * bool(used))}}
     blocks = {**SCALAR, **classes}
     if "test" not in spec:
         for k in ("order_l1", "order_linf", *["order"] * ("converges_order_p" not in names)):

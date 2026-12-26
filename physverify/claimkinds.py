@@ -166,6 +166,13 @@ KINDS: dict[str, dict] = {
                       "forward-Euler step",
         "layers": ["schemes"], "meaning": None,
         "params": {"c": {"schemes": "claims.positivity.cfl"}}},
+    "em_energy_nonincreasing_under_cfl": {
+        "gloss": "one time step does not increase the discrete electromagnetic energy under the claimed CFL number (1D "
+                 "vacuum Maxwell)",
+        "quantifier": "for every periodic grid, all data and every lam = dt/dx > 0 with v*lam <= c (v the speed of light): "
+                      "H^{n+1} <= H^n after one time step, with H = sum_i (E_i^2 + v^2*B_i^2)/2",
+        "layers": ["schemes"], "meaning": None,
+        "params": {"c": {"schemes": "claims.em_energy.cfl"}}},
     "converges_to_riemann_solution": {
         "gloss": "the scheme converges in L1 to the exact (entropy) Riemann solution",
         "quantifier": "on the spec's Riemann data: ||u_dx - u_exact||_L1 -> 0 as dx -> 0 at fixed dt/dx",

@@ -1100,4 +1100,7 @@ def check_all(spec: dict, riemann_grids=None, run=None) -> list[dict]:
     from . import euler_positivity as euler
     if euler.CLAIM in spec.get("named_claims", []) or euler.KEY in spec.get("claims", {}):
         out += run(euler.euler_positivity, spec)
+    from . import maxwell_energy as maxwell
+    if maxwell.CLAIM in spec.get("named_claims", []) or maxwell.KEY in spec.get("claims", {}):
+        out += run(maxwell.maxwell_energy, spec)
     return out

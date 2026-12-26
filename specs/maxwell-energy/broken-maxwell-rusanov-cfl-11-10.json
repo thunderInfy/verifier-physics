@@ -1,0 +1,30 @@
+{
+ "name": "broken-maxwell-rusanov-cfl-11-10",
+ "pde": {
+  "state": [
+   "E",
+   "B"
+  ],
+  "flux": [
+   "c^2*B",
+   "E"
+  ]
+ },
+ "params": {
+  "c": "2"
+ },
+ "scheme": {
+  "numerical_flux": [
+   "(c^2*BL + c^2*BR)/2 - (c/2)*(ER - EL)",
+   "(EL + ER)/2 - (c/2)*(BR - BL)"
+  ]
+ },
+ "named_claims": [
+  "em_energy_nonincreasing_under_cfl"
+ ],
+ "claims": {
+  "em_energy": {
+   "cfl": "11/10"
+  }
+ }
+}

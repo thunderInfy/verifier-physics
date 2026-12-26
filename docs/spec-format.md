@@ -120,7 +120,7 @@ A spec is a system exactly when `pde.flux` is a list.
   [systems.md](systems.md) describes the checks of a system.
 
 The checks of a system are `hyperbolicity`, `consistency`, `conservation`, the Riemann studies when
-`claims.riemann` is present, `depth_positivity_exact` when `positive_depth_under_cfl` is named and, main only, `euler_positivity` (3.2). The Riemann
+`claims.riemann` is present, `depth_positivity_exact` when `positive_depth_under_cfl` is named and, main only, `euler_positivity` and `maxwell_energy` (3.2). The Riemann
 studies and the depth check are for shallow water only: state `["h", "m"]`, flux `["m", "m^2/h + g*h^2/2"]`,
 parameter `g`.
 
@@ -429,8 +429,8 @@ The other checks run when their key is present or their claim is named, so a nam
 `NOT_APPLICABLE` row and is `UNKNOWN`; with neither there is no row.
 
 Main only, the form `flux_equality` reads three more keys of `stated_identity`, the TVD checks read
-`claims.courant_speed`, the SSP checks read `claims.ssp.state_range` and `claims.ssp.cells`, and the check of the 1D Euler
-equations reads `claims.positivity`. They are kept out of the table above, which lists the keys the pinned checker reads:
+`claims.courant_speed`, the SSP checks read `claims.ssp.state_range` and `claims.ssp.cells`, the check of the 1D Euler
+equations reads `claims.positivity`, and the check of the 1D Maxwell equations reads `claims.em_energy`. They are kept out of the table above, which lists the keys the pinned checker reads:
 
 <!-- main-only-keys:begin -->
 | Key | Type | Meaning, default |
@@ -442,7 +442,9 @@ equations reads `claims.positivity`. They are kept out of the table above, which
 | `claims.ssp.state_range` | `[lo, hi]`, two numbers | a scalar spec: the SSP claim is then about data with every value in [lo, hi], and says that the new values are in [lo, hi], for every lam >= 0 with lam*max(abs(lo), abs(hi)) <= `cfl`. Read whenever it is there, in place of the checks of `ssp` without it. Needs the property `"max_principle"` and the flux u^2/2 (else `UNKNOWN`); lo > hi is `MALFORMED`. Absent: the claim is about all data |
 | `claims.ssp.cells` | integer >= 1 | read only with `claims.ssp.state_range`: the claim is about the periodic grid of that many cells. Absent: every periodic grid |
 | `claims.positivity.cfl` | number C | a system, the 1D Euler equations with state `["rho", "m", "E"]` and a number gamma > 1 in `params`: one forward Euler step keeps density and pressure positive for all data with rho > 0, p > 0 and lam*(abs(u) + sqrt(gamma*p/rho)) <= C in every cell, on every periodic grid; see [schemes.md](schemes.md) (not part of the writer's files). C <= 0 is `MALFORMED`. Any other key of the block but `method` makes the row `UNKNOWN` |
-| `claims.positivity.method` | method (1.3) | the time stepper. Absent: forward Euler. Any other method, here or in `ssp.method` (read for a system only beside this claim), makes the row `UNKNOWN` |
+| `claims.positivity.method` | method (1.3) | the time stepper. Absent: forward Euler. Any other method, here or in `ssp.method` (read for a system only beside this claim or the next one), makes the row `UNKNOWN` |
+| `claims.em_energy.cfl` | number C | a system, the 1D vacuum Maxwell equations with state `["E", "B"]` in this order, flux `["c^2*B", "E"]` and a number c > 0 in `params`: one time step does not increase H = sum_i (E_i^2 + c^2*B_i^2)/2, for all data and every lam > 0 with c*lam <= C, on every periodic grid; see [schemes.md](schemes.md) (not part of the writer's files). The claim fixes H; for another state or flux the row is `UNKNOWN`. C <= 0 is `MALFORMED`. Any other key of the block but `method` makes the row `UNKNOWN` |
+| `claims.em_energy.method` | method (1.3) | the time stepper: forward Euler, SSP-RK2 or SSP-RK3 (any other: `UNKNOWN`). It can be stated here or in `ssp.method`; stated in one place it counts for the whole claim, and two different ones make the row `UNKNOWN`. Stated in neither: forward Euler |
 <!-- main-only-keys:end -->
 
 ### 3.3 The keys of each claim kind
@@ -471,6 +473,7 @@ sufficient rows that can verify the claim.
 | `converges_order_p_l1`, `converges_order_p_linf` | `order_l1.combined`, `order_linf.combined`, with `test` | `{"order_l1": {"combined": 2}}` |
 | `hyperbolic` | none (`pde.state`, `pde.parameters`, `pde.domain`) | `{}` |
 | `positive_density_pressure_under_cfl` | main only (added after dbcf669), the number C of the block positivity; also reads the time stepper there or in the block ssp (3.2), and gamma in `params` | `{"positivity": {"cfl": "1"}}` |
+| `em_energy_nonincreasing_under_cfl` | main only (added after dbcf669), the number C of the block em_energy; also reads the time stepper there or in the block ssp (3.2), and c in `params` | `{"em_energy": {"cfl": "1"}}` |
 | `positive_depth_under_cfl` | `riemann.cfl`; a `riemann` block also needs `g` and `cases` | `{"riemann": {"g": "1", "cfl": "1", "cases": [{"hL": "2", "uL": "0", "hR": "1", "uR": "0", "T": "1/5"}]}}` |
 | `converges_to_riemann_solution` | none; also reads the whole `riemann` block (study) | `{"riemann": {"g": "1", "cfl": "9/10", "cases": [{"hL": "2", "uL": "0", "hR": "1", "uR": "0", "T": "1/5"}]}}` |
 | `stated_identity` | `stated_identity.form` and the expressions its form requires | `{"stated_identity": {"form": "amplification", "g": "1 - nu*(1 - z^-1)"}}` |
@@ -610,6 +613,7 @@ points (`um2`..`up2`, a flux in `uLL`..`uRR`) unless a row says otherwise. Form:
 | `hyperbolicity` | `hyperbolic` E | a system of two components | reads the PDE only |
 | `depth_positivity_exact`, `depth_positivity` | `positive_depth_under_cfl` E; N (float) | shallow water | three points |
 | `euler_positivity` | `positive_density_pressure_under_cfl` E; main only | 1D Euler equations, ideal gas | verified for the Rusanov flux with face speed max(abs(uL) + cL, abs(uR) + cR) only; refuted for any two-point flux that a replay breaks |
+| `maxwell_energy` | `em_energy_nonincreasing_under_cfl` E; main only | 1D vacuum Maxwell equations | verified for the Rusanov flux with viscosity speed c only, with forward Euler, SSP-RK2 or SSP-RK3; refuted, for forward Euler only, for any numerical flux that a replay breaks |
 | `riemann_l1` | `converges_to_riemann_solution` N | shallow water; main only, also a scalar spec with Burgers' flux u^2/2 (any other flux: `UNKNOWN`) | shallow water: three points; main only, scalar: any form, up to five points; float |
 | `ssp_class`, `ssp_coefficient`, `monotone_class`, `limiter_class` | `ssp_class_preserves`, `ssp_coefficient`, `tvd_monotone_class`, `tvd_limiter_class`, each E | none | no scheme is read (1.4) |
 
@@ -760,6 +764,7 @@ Does not raise:
 | c < 0 in `monotone_cfl` or `entropy_stability.cfl`; `ssp.cfl` < 0; `nu_max` <= 0 | `MALFORMED` for the first two, "ill-posed: empty set of states", with the bound as the witness (at the pin: no message, and upwind with `monotone_cfl` `"-1"` read `VERIFIED`). c = 0 leaves one point and is not refused. `UNKNOWN` for the others ("negative CFL bound", "nu_max must be > 0") |
 | half an entropy pair: `entropy_stability` with `eta` and no `q`, or with `q` and no `eta` | the `entropy_stability` row `MALFORMED`, "ill-posed: claims.entropy_stability gives eta without q: ...", naming the missing key (the witness: the missing key and the one given); Tadmor's check does not run, and a claim that reads the row is `MALFORMED`. At the pin: `eta` without `q` raised `KeyError: 'q'`, and `q` without `eta` was passed over (the default pair when the flux is u^2/2, else `UNKNOWN`) |
 | main only, C <= 0 in `claims.positivity.cfl` | the `euler_positivity` row and its claim `MALFORMED`: the sound speed is positive, so no state meets the condition |
+| main only, C <= 0 in `claims.em_energy.cfl` | the `maxwell_energy` row and its claim `MALFORMED`: c*lam is positive, so no dt/dx meets the condition |
 | `monotone_cfl` that is no number | the `monotonicity` row `UNKNOWN`, "claims.monotone_cfl = '...' is no number", and the claim `UNKNOWN` (at the pin: `ValueError: Invalid literal for Fraction: '...'`) |
 | main only, a key under `pde` or `scheme` that no check reads, `scheme.update` beside a `numerical_flux` included | every named claim about the pde and the scheme `UNKNOWN`, "no check reads pde.source: ...", then the verdict for the step as read; the check rows are those of the spec without the key. `MALFORMED` stays, and a class claim keeps its verdict |
 | a stencil name inside a numerical flux; an unknown top-level field | nothing: the name is one more symbol, the field is ignored (main only: the warning of section 1 names the field) |
