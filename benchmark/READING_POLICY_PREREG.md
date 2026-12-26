@@ -2420,7 +2420,7 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   of section 3.2 gains `claims.courant_speed`, a key main has read since the Courant number of a nonlinear flux was
   added (`docs/limiters.md`). No check and no verdict changes, and lines 1 to 343 keep their numbers.
   From sha256 `c4f4a0d1ed525097daceaf68328d4257a7a575d693a5aadebee6417706dfe503` to
-  `docs/spec-format.md` (sha256 `1cf74d3e1765d5e6e223180bd6dc0784895c387d8035b5550986c73d4396985c`). The writer brief,
+  `docs/spec-format.md` (sha256 `a8156748e6c1078fc113f9f8513410930189177ec1d3571572b1c5df3a5b4c29`). The writer brief,
   spec keys, historical readings and scores are unchanged.
 
 <!-- later-readings-followup:end -->

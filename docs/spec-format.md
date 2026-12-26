@@ -437,7 +437,7 @@ Main only, the form `flux_equality` reads three more keys of `stated_identity`, 
 | `claims.stated_identity.lhs` | expression in `uL`, `uR`, `lam` and the params | the left side; default `scheme.numerical_flux` (with neither, the row is `UNKNOWN`) |
 | `claims.stated_identity.target` | expression as `lhs`, or `"godunov"` | the right side. `"godunov"`: the exact Godunov flux of `pde.flux`, generated as five branches, for a quadratic flux a*u^2 + b*u + c with rational a != 0 written without a denominator or sqrt only (any other flux: `UNKNOWN`). Exactly one of `target` and `branches` (both or neither: `UNKNOWN`) |
 | `claims.stated_identity.branches` | non-empty list of objects | instead of `target`: each `{"when": [conditions], "target": expression}`, conditions as in `domain`. LHS equals the target of each branch on the states of the domain where its conditions hold; a state of the domain that no branch covers (and where LHS has a value) makes the row `MALFORMED`, a gap, not a counterexample |
-| `claims.courant_speed` | expression in `uL`, `uR` only | a scalar spec, for a flux that is not linear: `tvd_cfl` then bounds lam times the largest abs(s(u_j, u_j+1)) of this speed s over the interfaces, instead of a*lam ([limiters.md](limiters.md)). Read only with `tvd_cfl` or a named claim that needs it. Absent: `tvd_cfl` needs a linear flux |
+| `claims.courant_speed` | expression in `uL`, `uR` only | a scalar spec, for a flux that is not linear: `tvd_cfl` then bounds lam times the largest abs(s(u_j, u_j+1)) of this speed s over the interfaces, instead of a*lam. Read only with `tvd_cfl` or a named claim that needs it. Absent: `tvd_cfl` needs a linear flux |
 <!-- main-only-keys:end -->
 
 ### 3.3 The keys of each claim kind
