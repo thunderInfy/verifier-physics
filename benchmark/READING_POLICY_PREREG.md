@@ -2414,5 +2414,13 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   verdict changes. `physverify/all_n.py` changes from sha256
   `8d9d58aa3c9e8083b3a28c6c47e39f5fc993cb4eb0680ac12bf03a8a20b68f91` to
   `bf9989689adc0aa94c395d30447a874a8557f914b1aff51158c728591afd8d10`. The documents given to spec writers do not change.
+- 2026-12-26, after the line above, a change of bookkeeping only. **Unread keys.** `docs/spec-format.md` said in
+  section 1 that an unknown key is ignored without a message. On main `python -m physverify` now prints a warning
+  that names such keys (`physverify/spec_keys.py`); sections 1 and 4 say so, marked main only. The main-only table
+  of section 3.2 gains `claims.courant_speed`, a key main has read since the Courant number of a nonlinear flux was
+  added (`docs/limiters.md`). No check and no verdict changes, and lines 1 to 343 keep their numbers.
+  From sha256 `c4f4a0d1ed525097daceaf68328d4257a7a575d693a5aadebee6417706dfe503` to
+  `docs/spec-format.md` (sha256 `1cf74d3e1765d5e6e223180bd6dc0784895c387d8035b5550986c73d4396985c`). The writer brief,
+  spec keys, historical readings and scores are unchanged.
 
 <!-- later-readings-followup:end -->

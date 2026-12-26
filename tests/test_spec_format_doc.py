@@ -147,7 +147,7 @@ MAIN_ONLY = "main only: "
 
 
 def main_only_keys(text: str) -> set[str]:
-    """The keys of the table `main-only-keys` (the amendment of 2026-12-16, the form flux_equality): read on main,
+    """The keys of the table `main-only-keys` (the form flux_equality and `courant_speed`): read on main,
     by neither the pin nor the checker of the v4 pin. They are kept out of `claims-keys`, from which
     benchmark/later_readings/spec_keys.json (the keys the pinned checker reads) is generated."""
     return set(re.findall(r"`(claims\.[A-Za-z_0-9.]+)`", region(text, "main-only-keys")))
@@ -319,7 +319,7 @@ def test_documented_keys_and_fields_are_read_by_the_code():
     assert unread_keys(TEXT, ROOT / "physverify/schemes", main=True) == []
     # the main-only keys are there, and none of them is in the table the key file of the pinned checker comes from
     assert main_only_keys(TEXT) == {"claims.stated_identity.lhs", "claims.stated_identity.target",
-                                    "claims.stated_identity.branches"}
+                                    "claims.stated_identity.branches", "claims.courant_speed"}
     assert not main_only_keys(TEXT) & claims_keys(TEXT)
 
 

@@ -34,8 +34,8 @@ expression parser. A block whose comment starts with "main only:" is run on the 
 | `test` | object | no | the smooth test problem of the order studies (1.5) | `order/*`, `order_l1/*`, `order_linf/*`, `lax_richtmyer_scope` |
 <!-- top-level:end -->
 
-No other top-level field is read. An unknown field, and an unknown key under `claims`, is ignored without a
-message: a misspelt key is an absent key.
+No other top-level field is read. An unknown key, here or in any block, is ignored: a misspelt key is an absent key.
+Main only: `python -m physverify SPEC.json` prints a warning that names the ignored keys; it changes no verdict.
 
 With `named_claims` empty the report has raw check rows and no claim verdicts.
 
@@ -428,8 +428,8 @@ conditions. `stable_for_small_cfl` has no key: it is about dt > 0 and 0 < abs(nu
 The other checks run when their key is present or their claim is named, so a named claim without its key gets a
 `NOT_APPLICABLE` row and is `UNKNOWN`; with neither there is no row.
 
-Main only, the form `flux_equality` reads three more keys of `stated_identity`. They are kept out of the table
-above, which lists the keys the pinned checker reads:
+Main only, the form `flux_equality` reads three more keys of `stated_identity`, and the TVD checks read
+`claims.courant_speed`. They are kept out of the table above, which lists the keys the pinned checker reads:
 
 <!-- main-only-keys:begin -->
 | Key | Type | Meaning, default |
@@ -437,6 +437,7 @@ above, which lists the keys the pinned checker reads:
 | `claims.stated_identity.lhs` | expression in `uL`, `uR`, `lam` and the params | the left side; default `scheme.numerical_flux` (with neither, the row is `UNKNOWN`) |
 | `claims.stated_identity.target` | expression as `lhs`, or `"godunov"` | the right side. `"godunov"`: the exact Godunov flux of `pde.flux`, generated as five branches, for a quadratic flux a*u^2 + b*u + c with rational a != 0 written without a denominator or sqrt only (any other flux: `UNKNOWN`). Exactly one of `target` and `branches` (both or neither: `UNKNOWN`) |
 | `claims.stated_identity.branches` | non-empty list of objects | instead of `target`: each `{"when": [conditions], "target": expression}`, conditions as in `domain`. LHS equals the target of each branch on the states of the domain where its conditions hold; a state of the domain that no branch covers (and where LHS has a value) makes the row `MALFORMED`, a gap, not a counterexample |
+| `claims.courant_speed` | expression in `uL`, `uR` only | a scalar spec, for a flux that is not linear: `tvd_cfl` then bounds lam times the largest abs(s(u_j, u_j+1)) of this speed s over the interfaces, instead of a*lam ([limiters.md](limiters.md)). Read only with `tvd_cfl` or a named claim that needs it. Absent: `tvd_cfl` needs a linear flux |
 <!-- main-only-keys:end -->
 
 ### 3.3 The keys of each claim kind
@@ -742,7 +743,7 @@ Does not raise:
 | a value in `params` that is no number; an expression that divides by something identically zero | the spec is not judged: one row `defined`, `MALFORMED` ("ill-posed: ...", naming the field), and every named claim `MALFORMED` (at the pin: `UNKNOWN` and `UNKNOWN`) |
 | an expression outside the exact fragment (2.2) | the exact rows that meet it are `UNKNOWN`, with the reason |
 | a denominator that involves a state variable | every claim about all states is `MALFORMED` when the denominator is exactly 0 at a rational state (the witness: that state); `UNKNOWN` when no such state is found (`uR^2 + 1`): a check that reads the denominator says "division by a sum is outside the polynomial fragment" ("division by a square root" for one), and a check that would be `VERIFIED` without reading it (hyperbolicity, with the sum in the numerical flux; consistency and conservation, with it in a stated identity) says that the claim as stated is not decided and what holds where the denominator is non-zero (at the pin: `UNKNOWN` in both cases). Main only, in a `flux_equality` block: the claim is about the states of its domain where every denominator it writes is non-zero, so a denominator that is 0 somewhere is decided there (the third block of `flux_equality` in 3.3); a domain with no such state makes the `stated_identity` row `MALFORMED`, "ill-posed: empty domain", naming the denominator |
-| a named claim without its key under `claims`; a misspelt key | the check is `NOT_APPLICABLE`, the claim `UNKNOWN` |
+| a named claim without its key under `claims`; a misspelt key | the check is `NOT_APPLICABLE`, the claim `UNKNOWN` (main only: the warning of section 1 names the misspelt key) |
 | an unknown `form`, `method`, `property`, family or `relation`; a class condition or piece that does not parse; `stages` or `c` missing | an `UNKNOWN` row with the reason |
 | main only, in a `flux_equality` block: both or neither of `target` and `branches`; `branches` empty, or a branch that is not `{"when": [...], "target": ...}`; a condition of a branch that is no string or has no `>`; an expression that is no string; a `let` named like a variable or a param; no `lhs` and no `scheme.numerical_flux`; the target `"godunov"` for a flux that is not quadratic; a condition that is not affine | the `stated_identity` row `UNKNOWN` with the reason, the claim `UNKNOWN` |
 | main only, `branches` of `flux_equality` that leave a state of the domain uncovered | the `stated_identity` row `MALFORMED`, "ill-posed: the branches do not cover the stated domain", with the state and the value of LHS there as the witness (`gap`); the claim `MALFORMED`, never `REFUTED` |
@@ -752,7 +753,7 @@ Does not raise:
 | c < 0 in `monotone_cfl` or `entropy_stability.cfl`; `ssp.cfl` < 0; `nu_max` <= 0 | `MALFORMED` for the first two, "ill-posed: empty set of states", with the bound as the witness (at the pin: no message, and upwind with `monotone_cfl` `"-1"` read `VERIFIED`). c = 0 leaves one point and is not refused. `UNKNOWN` for the others ("negative CFL bound", "nu_max must be > 0") |
 | half an entropy pair: `entropy_stability` with `eta` and no `q`, or with `q` and no `eta` | the `entropy_stability` row `MALFORMED`, "ill-posed: claims.entropy_stability gives eta without q: ...", naming the missing key (the witness: the missing key and the one given); Tadmor's check does not run, and a claim that reads the row is `MALFORMED`. At the pin: `eta` without `q` raised `KeyError: 'q'`, and `q` without `eta` was passed over (the default pair when the flux is u^2/2, else `UNKNOWN`) |
 | `monotone_cfl` that is no number | the `monotonicity` row `UNKNOWN`, "claims.monotone_cfl = '...' is no number", and the claim `UNKNOWN` (at the pin: `ValueError: Invalid literal for Fraction: '...'`) |
-| a stencil name inside a numerical flux; an unknown top-level field | nothing: the name is one more symbol, the field is ignored |
+| a stencil name inside a numerical flux; an unknown top-level field | nothing: the name is one more symbol, the field is ignored (main only: the warning of section 1 names the field) |
 
 ```json spec
 {"name": "ill-posed: lo > hi in positive_cfl, and a negative monotone_cfl", "pde": {"flux": "a*u"}, "params": {"a": "1"},
