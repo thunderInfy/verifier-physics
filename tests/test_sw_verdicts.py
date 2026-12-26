@@ -23,7 +23,7 @@ import pytest
 from conftest import STD_AXIOMS, accepted, fake_lean_store
 from physverify import limits, schemes
 from physverify.expr import E, parse
-from physverify.schemes import checks, replay, sw_lean, systems
+from physverify.schemes import checks, lean_cite, replay, sw_lean, systems
 
 ROOT = Path(__file__).resolve().parents[1]
 SPECS = {"roe": ROOT / "specs/shallow-water/broken-shallow-water-roe-order1.json",
@@ -236,7 +236,8 @@ def test_smaller_cfl_public_claim(solver, want, bound, r):
     for lam in ("2/5", "37/100"):
         assert f"dt/dx = {lam}: observed CFL number above {bound} at N = [10, 20]" in empirical["detail"]
     assert exact["status"] == direct["status"] == want
-    assert exact["guarantee"] == checks.EXACT and exact["witness"] == direct["witness"]
+    label = lean_cite.CITED_EXACT if want == "VERIFIED" else checks.EXACT     # the HLL row rests on a cited Lean theorem
+    assert exact["guarantee"] == label and exact["witness"] == direct["witness"]
     [claim] = report["claims"]
     assert claim["claim"] == "positive_depth_under_cfl"
     assert (claim["verdict"], claim["guarantee"], claim["decided_by"]) == (want, "exact", ["depth_positivity_exact"])

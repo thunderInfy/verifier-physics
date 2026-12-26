@@ -296,14 +296,11 @@ def test_rk_is_refuted_at_every_number_above_two_thirds(method, interval, accept
 
 
 @pytest.mark.parametrize("interval", INTERVALS)
-@pytest.mark.parametrize("n", [5, 6, 7, 8, 12])
-@pytest.mark.parametrize("method", ["ssprk22", "ssprk33"])
+@pytest.mark.parametrize("method,n", [(m, n) for m in ("ssprk22", "ssprk33") for n in (5, 6, 7, 8, 12) if n >= NEEDS[m]])
 def test_the_family_alone_leaves_every_interval(method, n, interval):
     """The data of the proofs on n cells, with the Lean step: where the theorems say so it always leaves the interval."""
     lo, hi = map(Fr, interval)
     M = max(abs(lo), abs(hi))
-    if n < NEEDS[method]:
-        return
     family = R.rk2_family if method == "ssprk22" else R.rk3_family
     for cfl in (TWO_THIRDS + Fr(1, 10 ** 9), TWO_THIRDS + Fr(1, 1000), Fr(3, 4), Fr(9, 10), Fr(2)):
         [(u, lam)] = family(lo, hi, cfl, n)
