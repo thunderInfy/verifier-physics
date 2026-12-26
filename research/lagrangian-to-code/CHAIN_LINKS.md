@@ -201,9 +201,10 @@ place, unequal springs, unequal masses or masses other than 1, a negative coeffi
 refused inputs above.
 
 **Why n stops at 128.** It is the largest n that we ran with every link in its status. No theorem stops there: links 1 to 3 are proved for
-every n, and the certificates of links 4 to 6 go up to 1024. Time and memory do not stop it there either: the whole
-command took 137 s and 3.3 GB at n = 64, and 239 s and 264 s (two runs) and 3.6 GB at n = 128. We stopped at 128 because we
-have no complete run at n = 256, so whether it works, and what it costs, is not shown. What grows now is reading the printed
+every n, and the certificates of links 4 to 6 go up to 1024. At 128 the time and memory are still small: the whole
+command took 137 s and 3.3 GB at n = 64, and 239 s and 264 s (two runs) and 3.6 GB at n = 128. We have no
+complete run at n = 256: we stopped one after 17 minutes, before Lean was done, while tests ran on the same machine. So whether n = 256
+works, and what it costs, is not shown. What grows now is reading the printed
 statements, not proving them: for link 1 alone at n = 64 (76 s, measured with the style checks still on), 33 s went to type classes
 (mostly the unit vectors of the variables), 21 s to the style checks, 16 s to the rest of elaboration, and 3 s to the kernel.
 
