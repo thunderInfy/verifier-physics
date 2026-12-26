@@ -139,7 +139,7 @@ reason.\repro{tests/test_paper_numbers.py::test_lean_status_vocabulary}
 the runs.
 
 \begin{table}[ht]\small
-\caption{The Lean runs this paper mentions. All ran on one machine (\rv{lean.main.machine}). Every Lean number and
+\caption{The Lean runs this paper mentions. The first three ran on one machine, \rv{lean.run.host}, the fourth on another, \rv{lean.main.machine}. Every Lean number and
 label in the paper's tables is from the first row; the fourth set's pin reads the third. The last row is not a
 run: its file holds the records of the fourth row for the code at hand, whose theorem texts are
 identical.}\label{tab:leanruns}
@@ -289,7 +289,7 @@ head of a work branch that was rebased onto main before its merge, so that commi
 its id (it does when main has not moved past the branch's base). It is carried to main without re-running: the build checks that the store on main
 has the key (the git tree ids of the paths the theorem files depend on, the Lean toolchain and the Mathlib
 revision) of the commit the PDF was built from and holds the run's theorems, each with the same text hash and
-status. Theorem texts are identical.\repro{tests/test_paper_numbers.py::test_the_measured_lean_run_has_a_twin_on_main} All five rows are of one machine (\rn{lean.main.machine}). The store for current main is the fifth row. It is
+status. Theorem texts are identical.\repro{tests/test_paper_numbers.py::test_the_measured_lean_run_has_a_twin_on_main} The runs of the first three rows are of one machine, \rn{lean.run.host}; the run of the fourth row is of another, \rn{lean.main.machine}. The store for current main is the fifth row. It is
 carried to the code at hand and named after no commit: its key is the git tree ids of the paths the theorem files
 depend on, as they are at the commit being
 read.\repro{tests/test_paper_numbers.py::test_the_store_on_main_is_carried_to_the_code_at_hand} Where a later section speaks of ``the run measured on main'', it
