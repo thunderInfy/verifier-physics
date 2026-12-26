@@ -158,16 +158,16 @@ which counts from 0). `link4_one_rho`: a program with the same positions and ano
 
   | n | a1, a2, a3 | h | H_max | J | wall time | peak memory | 7b: starts x steps x doubles |
   |---|---|---|---|---|---|---|---|
-  | 3 | 1/2, 1/4, 1/8 | 1/8 | 1 | 20 | 31 s | 3.1 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 1/4, 1/8 | 1/8 | 2 | 35 | 32 s | 3.1 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 1, 1 | 1/8 | 1 | 60 | 23 s | 3.1 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 0, 0 | 1/4 | 2 | 18 | 18 s | 3.0 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 7/8, 11/8 | 1/8 | 1 | 96 | 22 s | 3.1 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 1/4, 1/8 | 1/16 | 2 | 18 | 19 s | 3.1 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 0, 1/8 | 1/8 | 1 | 19 | 20 s | 3.1 GB | 4 x 1000 x 6 |
-  | 3 | 8, 0, 0 | 1/8 | 2 | 27 | 19 s | 3.0 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 1/4, 1/8 | 1/8 | 1 | 20 | 23 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 1/4, 1/8 | 1/8 | 2 | 35 | 23 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 1, 1 | 1/8 | 1 | 60 | 17 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 0, 0 | 1/4 | 2 | 18 | 14 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 7/8, 11/8 | 1/8 | 1 | 96 | 17 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 1/4, 1/8 | 1/16 | 2 | 18 | 16 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 0, 1/8 | 1/8 | 1 | 19 | 16 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 8, 0, 0 | 1/8 | 2 | 27 | 15 s | 3.1 GB | 4 x 1000 x 6 |
   | 32 | 1/2, 1, 1 | 1/8 | 1 | 60 | 35 s | 3.2 GB | 4 x 250 x 64 |
-  | 128 | 1/2, 1, 1 | 1/8 | 1 | 60 | 264 s | 3.6 GB | 4 x 62 x 256 |
+  | 128 | 1/2, 1, 1 | 1/8 | 1 | 60 | 278 s | 3.6 GB | 4 x 62 x 256 |
 
   The runs at n = 3 went two at a time, those at n = 32 and n = 128 one after the other. Other jobs ran on the machine, so the
   times are rough. They are with the imported Lean files already compiled; the first run compiles them, 3 to 6 minutes more. At n = 3
@@ -202,7 +202,7 @@ refused inputs above.
 
 **Why n stops at 128.** It is the largest n that we ran with every link in its status. No theorem stops there: links 1 to 3 are proved for
 every n, and the certificates of links 4 to 6 go up to 1024. At 128 the time and memory are still small: the whole
-command took 137 s and 3.3 GB at n = 64, and 239 s and 264 s (two runs) and 3.6 GB at n = 128. We have no
+command took 137 s and 3.3 GB at n = 64, and 239 s, 264 s and 278 s (three runs) and 3.6 GB at n = 128. We have no
 complete run at n = 256: we stopped one after 17 minutes, before Lean was done, while tests ran on the same machine. So whether n = 256
 works, and what it costs, is not shown. What grows now is reading the printed
 statements, not proving them: for link 1 alone at n = 64 (76 s, measured with the style checks still on), 33 s went to type classes
