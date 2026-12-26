@@ -424,10 +424,14 @@ def test_lean_stores_are_named_explicitly():
     carry was possible): lean_measured_key_ace812d0dd0d.json, in one link at the same key. The theorem files and the
     registry's meaning theorems are those of the run at 738d619, on the same machine; the citations gain two Euler
     theorems.
+    Later still on 2026-12-26 the store on main is carried from a real run at 37bbfc1 (lean/PhysVerify/MaxwellEnergy.lean,
+    the energy of the Rusanov step for the 1D Maxwell equations, changed the Lean project, so no carry was possible):
+    lean_measured_key_fd2d95c7d908.json, in one link at the same key. The theorem files and the registry's meaning
+    theorems are those of the run at e8192c5, on the same machine; the citations gain four Maxwell theorems.
     The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_ace812d0dd0d.json"
-    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_e8192c5.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_fd2d95c7d908.json"
+    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_37bbfc1.json"
     run3, cur8 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("1fdf6d7", "key_e2316d916ce1"))
     c13 = cur8["carried"]
     assert (c13["from"], c13["measured_store"], c13["theorems_rerun"], len(c13["chain"])) == (
@@ -542,7 +546,8 @@ def test_lean_stores_are_named_explicitly():
     assert {t["status"] for t in new.values()} == {"accepted"}
     assert cur20["registry"] == run6["registry"] and cur20["theorems"] == run6["theorems"]
     assert len(cur20["theorems"]) == c25["theorems_carried"] == 688
-    run7, cur21 = (json.loads(p.read_text()) for p in (pn.MAIN_MEASURED_STORE, pn.MAIN_STORE))
+    run7, cur21 = (json.loads(p.read_text()) for p in (
+        PAPER / "lean_measured_e8192c5.json", PAPER / "lean_measured_key_ace812d0dd0d.json"))
     c26 = cur21["carried"]
     assert (c26["from"], c26["measured_store"], c26["theorems_rerun"], len(c26["chain"])) == (
         "lean_measured_e8192c5.json", "lean_measured_e8192c5.json", 0, 1)
@@ -558,6 +563,22 @@ def test_lean_stores_are_named_explicitly():
     assert {t["status"] for t in new.values()} == {"accepted"}
     assert cur21["registry"] == run7["registry"] and cur21["theorems"] == run7["theorems"]
     assert len(cur21["theorems"]) == c26["theorems_carried"] == 688
+    run8, cur22 = (json.loads(p.read_text()) for p in (pn.MAIN_MEASURED_STORE, pn.MAIN_STORE))
+    c27 = cur22["carried"]
+    assert (c27["from"], c27["measured_store"], c27["theorems_rerun"], len(c27["chain"])) == (
+        "lean_measured_37bbfc1.json", "lean_measured_37bbfc1.json", 0, 1)
+    assert c27["from_key"] == run8["key"] == cur22["key"] != cur21["key"] and "carried" not in run8
+    assert (c27["claims_changed"], c27["checks_changed"], c27["theorems_dropped"]) == ([], [], 0)
+    assert set(run8["theorems"]) == set(cur21["theorems"])
+    assert {t["status"] for t in run8["theorems"].values()} == {"accepted"}
+    assert run8["registry"]["theorems"] == cur21["registry"]["theorems"]
+    new, old = run8["registry"]["citations"], cur21["registry"]["citations"]
+    assert {k: new[k] for k in old} == old
+    assert {new[k]["theorem"] for k in set(new) - set(old)} == {
+        f"MaxwellEnergy.{n}" for n in ("energy_iff", "nonincreasing", "ssp_rk2", "ssp_rk3")}
+    assert {t["status"] for t in new.values()} == {"accepted"}
+    assert cur22["registry"] == run8["registry"] and cur22["theorems"] == run8["theorems"]
+    assert len(cur22["theorems"]) == c27["theorems_carried"] == 688
     run2, cur2 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("61e36eb", "key_9df7d9435cbd"))
     c7 = cur2["carried"]
     assert (c7["from"], c7["measured_store"], c7["theorems_rerun"], len(c7["chain"])) == (
@@ -1157,7 +1178,7 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     """What "the stored Lean answers belong to this code" means, in a form that a rebase of the branch cannot
     break: the key of paper_numbers.MAIN_STORE equals the Lean key computed from HEAD (the git tree ids of
     measure_lean.KEY_PATHS, the toolchain, the Mathlib rev), and the file is named after that key, not after a
-    commit. It is a carried store: no theorem re-run, its records those of the run at e8192c5, whose store is the
+    commit. It is a carried store: no theorem re-run, its records those of the run at 37bbfc1, whose store is the
     one paper_numbers.MAIN_MEASURED_STORE names. Nothing the paper prints is the commit the store was carried at: lean_current
     gives no commit for it, and neither numbers.tex nor main.tex contains that id. (That the theorem files HEAD
     writes are the ones that run compiled is what `measure_lean.py carry` checked when it wrote the file; it is
@@ -1168,7 +1189,7 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     assert pn.MAIN_STORE == ml.carried_path(store["key"]) and pn.MAIN_STORE.name.startswith("lean_measured_key_")
     assert ml.structure_problems(store, pn.MAIN_STORE.name) == []
     c = store["carried"]
-    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "e8192c5")
+    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "37bbfc1")
     out = _out("lean_current")
     assert "main: commit" not in out and "main: file commit" not in out
     assert (out["main: store"], out["main: key digest"]) == (pn.MAIN_STORE.name, ml.key_digest(ml.lean_key()))
@@ -1551,9 +1572,9 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_ace812d0dd0d.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_fd2d95c7d908.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
-    assert (out["main: measured commit"], out["main: carried from"]) == ("e8192c5", "e8192c5")
+    assert (out["main: measured commit"], out["main: carried from"]) == ("37bbfc1", "37bbfc1")
     assert out["main: theorems re-run since the measured commit"] == "0"
     assert (out["fixed: measured commit"], out["fixed: carried from"]) == ("fee9d14", "not carried")
     # the run of 2026-12-26 was made on a smaller machine than the earlier ones, and the paper says so
@@ -2103,7 +2124,7 @@ def test_trust_size_keys_are_the_total_row_of_trust_md():
     assert row in text.split("\n## Size\n")[1].split("\n## ")[0]
     assert int(out["lines trusted"]) + int(out["lines untrusted"]) == int(out["lines"]) == int(out["lines the document states"])
     assert out["trusted percent"] == out["percent the document states"]
-    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["74", "25\\,196", "34\\,077"]
+    assert [pn._value(f"trust.size.{k}", out) for k in ("percent", "trusted", "lines")] == ["74", "25\\,337", "34\\,223"]
     body = " ".join(_tex_sources()["main.tex"].split())
     assert ("\\rn{trust.size.percent}\\% of the package (\\rn{trust.size.trusted} of \\rn{trust.size.lines} lines) is "
             "trusted by the count in \\code{docs/TRUST.md}.") in body[:body.index("\\appendix")]
@@ -2163,7 +2184,7 @@ def test_trust_section_says_which_searches_are_replayed_today():
 # and then the commit is on main). Which case holds is asked of git (paper_numbers.on_history) where it matters.
 OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down",
                # its twin on main is computed (paper_numbers.measured_twin), so a rebase edits nothing here
-               "e8192c5": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
+               "37bbfc1": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
                           "off main if the merge's rebase gave it a new id; its twin on main is "
                           "paper_numbers.measured_twin()"}
 
@@ -2690,13 +2711,13 @@ def test_claim_families_and_unstatable_sentences_are_the_records():
     ours = [n for n, k in KINDS.items() if set(k["layers"]) & set(pn.CHECKER_LAYERS)]
     listed = [n for _, names in pn.CLAIM_FAMILIES for n in names]
     # 41 until 2026-12-02; then the two incremental-form kinds and the four of the all-n layer; 47 until
-    # 2026-12-26, then the Euler positivity kind, in a row of its own
-    assert sorted(listed) == sorted(ours) and len(set(listed)) == len(listed) == 48
-    assert (t["kinds of the scheme checker and its reconstruction layer"], t["kinds of the other parts of the verifier"]) == ("48", "11")
-    assert len(KINDS) == 48 + 11 and t["listed once each and no other"] == "True"
+    # 2026-12-26, then the Euler positivity kind and the Maxwell energy kind, each in a row of its own
+    assert sorted(listed) == sorted(ours) and len(set(listed)) == len(listed) == 49
+    assert (t["kinds of the scheme checker and its reconstruction layer"], t["kinds of the other parts of the verifier"]) == ("49", "11")
+    assert len(KINDS) == 49 + 11 and t["listed once each and no other"] == "True"
     text = (PAPER / "claim_families_table.tex").read_text()
     rows = [line for line in text.splitlines() if line.endswith("\\\\")]
-    assert len(rows) == len(pn.CLAIM_FAMILIES) == 12
+    assert len(rows) == len(pn.CLAIM_FAMILIES) == 13
     for n in listed:
         assert "\\code{" + n.replace("_", "\\_\\allowbreak{}") + "}" in text, n
     git = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "physverify/claimkinds.py"], cwd=ROOT)
