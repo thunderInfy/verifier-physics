@@ -47,6 +47,7 @@ OURS = {
     "LinksChainExec": "import LinksChain\nimport PhysVerify.Discrete\n",
     "LinksChainStep": "import LinksChainExec\n",
     "LinksChainS": "import LinksChainStep\nimport ChainBoundS1\n",
+    "LinksChainGeneral": "import LinksChainStep\nimport PhysVerify.Conserved\n",
 }
 HEADERS = bound.HEADERS | reader.HEADERS | OURS
 SPACE = f"{step.SPACE}.Links"
@@ -56,6 +57,13 @@ WRONG = [
     ("the spring between 1 and 2 has q2 + q1", "a1*(q2 - q1)^2", "a1*(q2 + q1)^2"),
     ("a wall spring is missing", "a1*q1^2 + a2*q1^4 + a3*q1^6 + ", ""),
     ("a spring between 1 and 3 is added", " - (", " - (a1*(q3 - q1)^2 + "),
+]
+# the right L of chain-stiff.json with one error in what is derived from it: (what, the change, the links that must fail)
+WRONG_DERIVED = [
+    ("the equation of motion of particle 2 has q2 + q1 in one term",
+     lambda d: dataclasses.replace(d, eom=(d.eom[0], once(d.eom[1], "(2*a1*(q2 - q1)", "(2*a1*(q2 + q1)"), *d.eom[2:])), {"1"}),
+    ("the energy has 2*a1 for a1 at the spring between 1 and 2",
+     lambda d: dataclasses.replace(d, energy=once(d.energy, "a1*(q2 - q1)^2", "2*a1*(q2 - q1)^2")), {"2"}),
 ]
 # one error each in the C for n = 3: (what, H_max of the input, the change, what the reader must do)
 OUTSIDE = "an index outside its array: t_d[i + 2]"
@@ -130,22 +138,27 @@ def pipeline():
     return pipeline_chain
 
 
+def once(text: str, old: str, new: str) -> str:
+    if text.count(old) != 1:
+        raise AssertionError(f"{old!r} is not once in the text")
+    return text.replace(old, new)
+
+
 def wrong_lagrangians(d) -> list[tuple[str, object]]:
     out = []
     for what, old, new in WRONG:
-        if d.lagrangian.count(old) != 1:
-            raise AssertionError(f"{old!r} is not once in L")
-        out.append((what, dataclasses.replace(d, lagrangian=d.lagrangian.replace(old, new))))
+        out.append((what, dataclasses.replace(d, lagrangian=once(d.lagrangian, old, new))))
     return out
 
 
 def not_the_chain(pc, d) -> str:
-    """A Lean file: this L is not the chain, seen at q = (1, 2, 0), v = 0 with a1 = 1, a2 = a3 = 0."""
-    return (f"import {pc.MODULES}\nopen {pc.OPENS}\n\n{pc.preamble(d)}\n"
-            f"theorem not_the_chain : ¬ ∀ a : ℕ → ℝ, IsLagrangian {d.n} (LF a) (a 0) (a 1) (a 2) := by\n"
-            "  intro k\n"
-            "  have e := k (fun i => if i = 0 then 1 else 0) (fun i => if i = 0 then 1 else if i = 1 then 2 else 0) (fun _ => 0)\n"
-            "  norm_num [LF, lagAt, Expr.eval, Finset.sum_range_succ, str] at e\n\n#print axioms not_the_chain\n")
+    """A Lean file: this L is not the chain. The kernel evaluates it and the chain at one point, in fractions: q = (1, 2, 0, ...),
+    v = 0, a1 = 1, a2 = a3 = 0."""
+    return (f"import {pc.MODULES}\nopen {pc.OPENS}\n\n{pc.preamble(d)}\nset_option maxRecDepth 100000\n"
+            f"theorem not_the_chain : ¬ ∀ a : ℕ → ℝ, IsLagrangian {d.n} (LF a) (a 0) (a 1) (a 2) :=\n"
+            f"  General.not_lagrangian (n := {d.n}) (by norm_num) (fun i => if i = 0 then 1 else 0)\n"
+            "    (fun i => if i = 0 then 1 else if i = 1 then 2 else 0) (fun _ => 0) (by decide +kernel)\n\n"
+            "#print axioms not_the_chain\n")
 
 
 def not_the_program(pc, d, text: str, expected: str) -> str:
@@ -206,12 +219,20 @@ def trap(kind: str, k: int, folder: Path) -> tuple[str, dict, str]:
     own = folder / name                                    # `lean` writes its time to one file of its folder
     own.mkdir()
     if kind.startswith("L of "):
-        what, bad = wrong_lagrangians(given(pc, kind[5:]))[k]
-        what = f"chain-{kind[5:]}.json: {what}"
-        got = seven(pc.run_chain(bad, folder))
+        example, _, n = kind[5:].partition(" at ")
+        what, bad = wrong_lagrangians(given(pc, example, int(n or 3)))[k]
+        what = f"chain-{example}.json{n and f', n = {n}'}: {what}"
+        rs = pc.run_chain(bad, folder)
+        got = seven(rs) | {"exit": pc.exit_code(rs)}
         proof = step.lean(own, name, not_the_chain(pc, bad), env)
         got["lean_proves_not_the_chain"] = not proof["exit"] and axioms_ok(proof["output"], "not_the_chain")
-        caught = pc.VERIFIED not in [got["verdicts"][x] for x in ("3", "4", "5", "6", "7a")] and got["lean_proves_not_the_chain"]
+        caught = list(got["verdicts"].values())[:7] == [pc.UNKNOWN] * 7 and got["exit"] and got["lean_proves_not_the_chain"]
+    elif kind == "derived":
+        what, change, fails = WRONG_DERIVED[k]
+        what, proof = f"chain-stiff.json: {what}", {"output": ""}
+        rs = pc.run_chain(change(given(pc, "stiff")), folder)
+        got = seven(rs) | {"exit": pc.exit_code(rs)}
+        caught = got["verdicts"] == GOOD | dict.fromkeys(fails, pc.UNKNOWN) and got["exit"]
     elif kind == "certificate":
         what, misuse, refused = MISUSED[k]
         what = f"the certificate of chain-stiff.json: {what}" if k else f"{what}, for chain-stiff.json"
@@ -247,7 +268,8 @@ def trap(kind: str, k: int, folder: Path) -> tuple[str, dict, str]:
 
 
 TRAPS = [*((f"L of {name}", k) for name in ("sextic", "stiff") for k in range(len(WRONG))), *(("C", k) for k in range(len(WRONG_C))),
-         ("changed later", 0), *(("certificate", k) for k in range(len(MISUSED)))]
+         ("changed later", 0), *(("certificate", k) for k in range(len(MISUSED))), *(("derived", k) for k in range(len(WRONG_DERIVED))),
+         (f"L of stiff at {RUNS[-1][1]['n']}", 0)]
 
 
 def hashes() -> dict:
@@ -274,7 +296,7 @@ def main() -> int:
     built = subprocess.run(["lake", "build", *PACKAGE, *bound.COUPLED, bound.FIELD], cwd=step.LEAN, capture_output=True, text=True)
     if built.returncode:
         return step.refuse("lake build", built.stdout + built.stderr)
-    names = [t for m in OURS for t in re.findall(r"^theorem ([^\s:({]+)", step.text_of(m), re.M)]
+    names = [("General." if m == "LinksChainGeneral" else "") + t for m in OURS for t in re.findall(r"^theorem ([^\s:({]+)", step.text_of(m), re.M)]
     runs: dict = {}
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
@@ -282,7 +304,7 @@ def main() -> int:
         if failed:
             return step.refuse("PROOFS", failed)
         env = environment(folder)
-        shown = step.lean(folder, "Shown", f"import LinksChainS\nopen {step.SPACE} {SPACE} PhysVerify\n"
+        shown = step.lean(folder, "Shown", f"import LinksChainS\nimport LinksChainGeneral\nopen {step.SPACE} {SPACE} PhysVerify\n"
                           + "".join(f"#check @{t}\n#print axioms {t}\n" for t in names), env)
         found = re.findall(rf"'{re.escape(SPACE)}\.([^']+)' (?:depends on axioms: \[(.*?)\]|does not depend)", shown["output"], re.S)
         axioms = {t: sorted(re.split(r",\s*", ax)) if ax else [] for t, ax in found}
@@ -293,7 +315,7 @@ def main() -> int:
         commands, traps = {}, {}
         with ProcessPoolExecutor(2) as pool:
             asked = [pool.submit(command, *run, folder) for run in RUNS[:-1]]
-            caught = [pool.submit(trap, *t, folder) for t in TRAPS]
+            caught = [pool.submit(trap, *t, folder) for t in TRAPS[:-1]]
             for run, job in zip(RUNS, asked):
                 commands[run_name(*run)] = job.result()
                 print("RUN", run_name(*run), job.result(), flush=True)
@@ -304,6 +326,11 @@ def main() -> int:
                 if wrong:
                     pool.shutdown(cancel_futures=True)
                     return step.refuse(f"TRAP: {what}", wrong)
+        what, got, wrong = trap(*TRAPS[-1], folder)
+        traps[what] = got
+        print("TRAP", what, got, flush=True)
+        if wrong:
+            return step.refuse(f"TRAP: {what}", wrong)
         commands[run_name(*RUNS[-1])] = command(*RUNS[-1], folder)
         print("RUN", run_name(*RUNS[-1]), commands[run_name(*RUNS[-1])], flush=True)
         for name, done in commands.items():

@@ -4,13 +4,15 @@
 
 The input has n, the potential of one spring, the coefficients, the step size h and the largest start energy H_max. Python
 writes the Lagrangian in n coordinates, and derives from it the equations of motion, the energy and the midpoint discrete
-Lagrangian (untrusted). Lean checks them for this n, and applies the theorem of LinksChainStep.lean to them. The program is
-`chainProg n springD J` of ChainProgram.lean, where springD has the numbers of the input in it.
+Lagrangian (untrusted). LinksChainGeneral.lean defines these expressions in Lean for every n >= 1 and proves links 1 to 3 about
+them. A run has the printed expressions in its statements: Lean compares them with the defined ones for this n, and applies the
+general theorems and the theorem of LinksChainStep.lean. The program is `chainProg n springD J` of ChainProgram.lean, where
+springD has the numbers of the input in it.
 
 Links 1 to 3 are symbolic in a1, a2, a3. Links 4 to 6 hold at the numbers of the input. They rest on a certificate, which
 ChainBoundGen.py searches for this input (untrusted) and Lean checks. The search also picks J, the number of rounds. If it
 finds nothing, the input is refused: our bound does not close there, which does not say that the scheme fails. n above LARGEST
-is refused too: the proofs of links 1 to 3 are generated for each n, and Lean did not take larger ones in a practical time.
+is refused too: it is the largest n that we ran with Lean, and a run checks one n.
 
 Link 7 is about the C that `chain_c.py` writes for this input. 7a: Lean reads the bytes of step.c back as the program of link 6,
 so link 6 holds for what the reader reads. 7b: the same bytes are compiled and compared, bit for bit, with the program in Python
@@ -27,7 +29,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import cache
@@ -35,8 +37,8 @@ from math import isqrt
 from pathlib import Path
 
 from . import chain_c, conserved, derivation, lean_backend, pipeline, pipeline_family, variational
-from .expr import diff, parse, substitute, to_lean, to_str
-from .pipeline import EVAL, LEAN, NOT_TESTED, TEST_FAILED, TESTED, UNKNOWN, VERIFIED, Item, NotTheText, Refused, Row, exit_code
+from .expr import E, diff, parse, substitute, to_lean, to_str, variables
+from .pipeline import LEAN, NOT_TESTED, TEST_FAILED, TESTED, UNKNOWN, VERIFIED, Item, NotTheText, Refused, Row, exit_code
 from .variational import NotPolynomial, p_add, to_poly
 
 HERE = pipeline.ROOT / "research/lagrangian-to-code/lean"
@@ -46,7 +48,7 @@ COEFFICIENTS = ("a1", "a2", "a3")
 KEYS = {"name", "integrator", "n", "potential", "values"}
 OPTIONAL = {"masses", "springs"}
 VALUES = (*COEFFICIENTS, "h", "H_max")
-LARGEST = 32               # the proofs of links 1 to 3 are written for each n and grow with it; Lean took them up to this n
+LARGEST = 32               # the largest n that was run with Lean, all links; CHAIN_LINKS.md has the times
 ROOM = 2 ** 10             # links 4 to 6 hold up to H_max (1 + 1/ROOM), so they allow a drift of H_max / ROOM
 
 
@@ -61,7 +63,7 @@ class Window:
 
 
 # Three import lines, as in pipeline.py, whose `judge` counts the lines of the file. Conserved imports EulerLagrange.
-MODULES = "PhysVerify.Conserved\nimport LinksChainStep\nimport CLoopReaderDefined"
+MODULES = "PhysVerify.Conserved\nimport LinksChainGeneral\nimport CLoopReaderDefined"
 OPENS = "PhysVerify PhysVerify.LagrangianToCode.StepBound PhysVerify.LagrangianToCode.StepBound.Links"
 
 
@@ -97,8 +99,8 @@ def load(spec: dict | str | Path) -> dict:
     _masses(spec.get("masses"), n)
     _springs(spec.get("springs"), n, values)
     if n > LARGEST:
-        raise Refused(f"n = {n} is above {LARGEST}, the largest n for which Lean took the generated proofs of links 1 to 3. This "
-                      "is a limit of those proofs, not of the bound in links 4 to 6")
+        raise Refused(f"n = {n} is above {LARGEST}, the largest n that was run with Lean. This is a limit of what we ran, not of the "
+                      "theorems for links 1 to 3 or of the bound in links 4 to 6")
     return {"name": spec["name"], "integrator": RULE, "n": n, "potential": spec["potential"], "values": values}
 
 
@@ -235,18 +237,39 @@ def certificate(slope: str, v: dict[str, Fraction], n: int) -> dict:
     return cert
 
 
+def summands(e: E, sign: int = 1) -> Iterator[tuple[int, E]]:
+    """The terms of a sum, each with its sign."""
+    while e.kind in ("add", "sub"):
+        yield from summands(e.args[1], sign if e.kind == "add" else -sign)
+        e = e.args[0]
+    yield sign, e
+
+
+def check_motion(L: E, qs: list[str], eom: tuple[str, ...]) -> None:
+    """Each equation is dL/dq (the mass is 1), as polynomials. A term of L without q has derivative 0, so it is not looked at."""
+    terms = {q: [] for q in qs}
+    for sign, t in summands(L):
+        for q in variables(t) & terms.keys():
+            terms[q].append((sign, t))
+    for q, e in zip(qs, eom, strict=True):
+        rest = to_poly(parse(f"-({e})"), {})
+        for sign, t in terms[q]:
+            rest = p_add(rest, to_poly(diff(t, q), {}), sign)
+        if rest:
+            raise AssertionError(f"dL/d{q} is not {e}")
+
+
 def derive(spec: dict) -> Derived:
     """Refused if the search finds no certificate."""
     n, s = spec["n"], stretches(spec["n"])
+    sys.setrecursionlimit(max(sys.getrecursionlimit(), 2000 + 40 * n))  # the sums are nested about 3n deep
     qs = [f"q{i}" for i in range(1, n + 1)]
     V = " + ".join(f"a1*{x}^2 + a2*{x}^4 + a3*{x}^6" for x in s)
     force = [f"2*a1*{x} + 4*a2*{x}^3 + 6*a3*{x}^5" for x in s]          # V' of each spring
     L = " + ".join(f"{q}_dot^2/2" for q in qs) + f" - ({V})"
     eom = tuple(f"{force[i + 1]} - ({force[i]})" for i in range(n))
     Le = parse(L)
-    for q, e in zip(qs, eom, strict=True):                              # the mass is 1
-        if p_add(to_poly(diff(Le, q), {}), to_poly(parse(e), {}), -1):
-            raise AssertionError(f"dL/d{q} is not {e}")
+    check_motion(Le, qs, eom)
     middle = {q: parse(f"({q}_0 + {q}_1)/2") for q in qs} | {f"{q}_dot": parse(f"({q}_1 - {q}_0)/h") for q in qs}
     v = spec["values"]
     slope = pipeline_family.slope({a: pipeline_family.decimal(v[a]) for a in COEFFICIENTS if v[a]})
@@ -332,59 +355,29 @@ def program(d: Derived) -> str:
     return f"(chainProg {d.n} springD {window(d).rounds})"
 
 
-def motion_proof(c: derivation.Claim) -> str:
-    """Link 1 for a mass matrix that is 1: each Euler-Lagrange expression is left side minus right side of its equation.
-    (The proof search of tools/eulerlagrange.py inverts the mass matrix, and does that for at most two coordinates.)"""
-    from .tools.eulerlagrange import NONZERO, UNFOLD
-    n, x = c.n, c.index()
-    L, sides = to_lean(c.lagrangian, x), [(to_lean(a, x), to_lean(b, x)) for a, b in c.eom]
-    ok = f"simp [{UNFOLD}] <;> norm_num [{NONZERO}]"
-    equal = "".join(f"have e{k} : (EL {n} {k} {L}).eval env = Expr.eval env {a} - Expr.eval env {b} := by\n"
-                    f"  simp [{UNFOLD}]\n  try ring\n" for k, (a, b) in enumerate(sides))
-    there = "\n".join(f"  · exact sub_eq_zero.1 (e{k}.symm.trans (hE {k} (by decide)))" for k in range(n))
-    back = "\n".join(f"  · exact e{k}.trans (sub_eq_zero.2 (hC (⟨{a}, {b}⟩ : Law) (by simp)))"
-                     for k, (a, b) in enumerate(sides))
-    return derivation.witness_proof(c, derivation.find_witness(c)) + f"""intro env _
-{equal}refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_⟩
-· {ok}
-· intro k hk
-  interval_cases k <;> {ok}
-· simp [PhysOK, Expr.physOK, Expr.eval]
-· intro hE c hc
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
-  rcases hc with {' | '.join(['rfl'] * n)}
-{there}
-· intro hC k hk
-  interval_cases k
-{back}"""
-
-
 def lean_items(d: Derived) -> list[Item]:
-    from .tools import conserved as TC
-    n, v, files = d.n, d.spec["values"], d.claims()
+    """Links 1 to 3 come from the theorems of LinksChainGeneral.lean, which hold for every n >= 1. What is left for this file is
+    that its printed expressions are the ones of those theorems; the kernel computes that (`same`)."""
+    n, files = d.n, d.claims()
     c1 = derivation.load_claim(files["1-equations-of-motion"])
     c2 = conserved.load_conserved(files["2-energy"])
-    velocities = [parse(f"{q}_dot") for q in d.coordinates]             # dH/dt = sum v_i EL_i
-    items = [
-        Item(1, "link1", VERIFIED, derivation.statement("verified", c1), motion_proof(c1)),
-        Item(2, "link2", VERIFIED, conserved.statement("verified", c2), conserved.PREFIX +
-             TC.verified_tactic(c2, velocities).replace("simp [", "simp (maxSteps := 10000000) [")),    # another limit on the search
-    ]
-
     t = variational.lean_terms(variational.load_variational(files["3-discrete-lagrangian"]))
-    run = f"{EVAL}, Finset.sum_range_succ, str"
-    items += [
+    def by(name: str, sames: int) -> str:
+        return f"General.{name} (n := {n}) (by norm_num)" + " (by decide +kernel)" * sames
+    lag = f"have e1 : LF a = lag {n} (a 0) (a 1) (a 2) := {by('lag_of_same', 1)} rfl\n"
+    items = [
+        Item(1, "link1", VERIFIED, derivation.statement("verified", c1), "exact " + by("link1_of_same", 3)),
+        Item(2, "link2", VERIFIED, conserved.statement("verified", c2), "exact " + by("link2_of_same", 3)),
         Item(2, "energy_of_lagrangian", VERIFIED, f"∀ a : ℕ → ℝ, IsHamiltonian {n} (LF a) (HF a)",
-             "intro a\n"
-             f"have e1 : LF a = lag {n} (a 0) (a 1) (a 2) := by\n  funext q v\n  simp [LF, lagAt, lag, {run}]\n  try ring\n"
-             f"have e2 : HF a = energy {n} (a 0) (a 1) (a 2) := by\n  funext q p\n  rw [energy_eq]\n"
-             f"  simp [HF, lagAt, {run}]\n  try ring\n"
+             f"intro a\n{lag}have e2 : HF a = energy {n} (a 0) (a 1) (a 2) := {by('energy_of_same', 1)} rfl\n"
              "rw [e1, e2]\nexact hamiltonian_chain _ _ _ _"),
         Item(3, "is_the_chain", VERIFIED, f"∀ a : ℕ → ℝ, IsLagrangian {n} (LF a) (a 0) (a 1) (a 2)",
-             f"intro a q v\nsimp [LF, lagAt, {run}]\ntry ring"),
+             f"intro a\n{lag}rw [e1]\nexact lag_chain _ _ _ _"),
         Item(3, "link3", VERIFIED,
              f"(Expr.dimOf {t['ctx']} {t['Ld']}).isSome = true ∧ ∀ (a : ℕ → ℝ) (h : ℝ), Link3 (LF a) (LdF a h) h",
-             "refine ⟨by decide, fun a h q0 q1 => ?_⟩\nsimp [LF, LdF, lagAt, stepAt, Expr.eval]"),
+             f"refine ⟨{by('units_of_same', 2)}, fun a h => ?_⟩\n{lag}"
+             f"have e2 : LdF a h = dlag {n} (a 0) (a 1) (a 2) h := {by('dlag_of_same', 1)} rfl\n"
+             "rw [e1, e2]\nexact link3_chain _ _ _ _ _"),
         Item(4, "spring_physOK", VERIFIED, "∀ env : ℕ → ℝ, springD.physOK env", "intro env\nsimp [springD, Expr.physOK]"),
         Item(4, "spring_roundable", VERIFIED, "springD.Roundable",
              "unfold springD\nrepeat' first | exact trivial | exact lit_roundable (by decide +kernel) | refine ⟨?_, ?_⟩"),

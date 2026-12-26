@@ -136,8 +136,8 @@ UNEQUAL = [*springs()[:-1], {"between": [3, 4], "a2": "1/8"}]
     (with_(springs=[*springs(), {"between": [4, 5]}]), "with ends from 0 to 4"),
     (with_(springs=[*springs()[:-1], {"between": [3, 4], "a4": "1"}]), "a spring must be like"),
     (with_(springs={}), "`springs` must be a list"),
-    (with_(n=33), "n = 33 is above 32, the largest n for which Lean took the generated proofs of links 1 to 3. This is a limit of "
-                  "those proofs, not of the bound in links 4 to 6"),
+    (with_(n=pc.LARGEST + 1), f"n = {pc.LARGEST + 1} is above {pc.LARGEST}, the largest n that was run with Lean. This is a limit of "
+                              "what we ran, not of the theorems for links 1 to 3 or of the bound in links 4 to 6"),
     (with_(n=0), "n must be a whole number, at least 1"),
     (with_(n=True), "n must be a whole number, at least 1"),
     (with_(n=3.0), "n must be a whole number, at least 1"),
@@ -395,7 +395,7 @@ def test_the_record_belongs_to_the_files():
     now = ask("from pathlib import Path\ns = c.step\nimport re\n"
               "out = [c.hashes(), s.sha256(Path(c.__file__)), s.sha256(s.LEAN / 'lake-manifest.json'),"
               " (s.LEAN / 'lean-toolchain').read_text().strip(), c.HEADERS,"
-              " [t for m in c.OURS for t in re.findall(r'^theorem ([^\\s:({]+)', s.text_of(m), re.M)]]")
+              " [('General.' if m == 'LinksChainGeneral' else '') + t for m in c.OURS for t in re.findall(r'^theorem ([^\\s:({]+)', s.text_of(m), re.M)]]")
     assert now[:5] == [RECORD[k] for k in ("sources", "check_py_sha256", "lake_manifest_sha256", "toolchain", "headers")]
     assert len(RECORD["traps"]) == len(pc.checker().TRAPS) and now[5] == list(RECORD["axioms"])
 
@@ -405,6 +405,9 @@ def test_lean_accepted_the_proofs_and_the_examples():
     assert {"link3_chain", "link4_chain", "link4_one_rho", "link5_chain", "link6_chain", "hamiltonian_chain", "links_of_check",
             "exec_chainProg", "sexticLinks32", "sexticLinks1024", "sexticLinks32E1", "sexticLinks1024E1",
             "chainS32_one_round_fewer", "chainS32E1_one_round_fewer"} <= set(RECORD["axioms"])
+    assert {f"General.{t}" for t in ("chainL_eval", "chainH_eval", "chainLd_eval", "link1_general", "link2_general", "link3_general",
+            "link1_of_same", "link2_of_same", "lag_of_same", "energy_of_same", "dlag_of_same", "units_of_same",
+            "not_lagrangian")} <= set(RECORD["axioms"])
     assert all(r["exit"] == 0 for r in RECORD["runs"].values()) and set(RECORD["runs"]) == set(RECORD["headers"])
     good = {**dict.fromkeys(["1", "2", "3", "4", "5", "6", "7a"], pl.VERIFIED), "7b": pl.TESTED}
     c = pc.checker()
@@ -428,9 +431,11 @@ def test_lean_rejected_every_wrong_lagrangian_and_every_wrong_text():
     traps, c = RECORD["traps"], pc.checker()
     wrong = [f"chain-{name}.json: {what}" for name in ("sextic", "stiff") for what, *_ in c.WRONG]
     assert list(traps)[:len(wrong) + len(c.WRONG_C) + 1] == [*wrong, *(w[0] for w in c.WRONG_C), c.CHANGED_LATER]
-    for what in wrong:
+    largest = f"chain-stiff.json, n = {pc.LARGEST}: {c.WRONG[0][0]}"
+    assert list(traps)[-1] == largest and c.RUNS[-1] == ("stiff", {"n": pc.LARGEST})
+    for what in (*wrong, largest):
         assert traps[what]["lean_proves_not_the_chain"] is True, what
-        assert [traps[what]["verdicts"][k] for k in ("3", "4", "5", "6", "7a")] == [pl.UNKNOWN] * 5, what
+        assert list(traps[what]["verdicts"].values())[:7] == [pl.UNKNOWN] * 7 and traps[what]["exit"] == 1, what
         assert traps[what]["7a"] == "text_to_bound rests on link 6, which is UNKNOWN"
     for what, _, _, expected in c.WRONG_C:
         r = traps[what]
@@ -439,6 +444,27 @@ def test_lean_rejected_every_wrong_lagrangian_and_every_wrong_text():
         assert r["7a"].startswith("reads_back: ") and r["the_reader"] == expected and r["lean_proves_it"] is True, what
     r = traps[c.CHANGED_LATER]
     assert list(r["verdicts"].values()) == [*PROVED[:6], pl.UNKNOWN, pl.NOT_TESTED] and r["exit"] == 1 and r["7a"] == r["7b"]
+
+
+def test_lean_rejected_a_wrong_equation_of_motion_and_a_wrong_energy():
+    """L is right here, and only the link that states the wrong text fails."""
+    c = pc.checker()
+    assert [fails for *_, fails in c.WRONG_DERIVED] == [{"1"}, {"2"}]
+    for what, _, fails in c.WRONG_DERIVED:
+        r = RECORD["traps"][f"chain-stiff.json: {what}"]
+        assert r["verdicts"] == {**dict.fromkeys(["1", "2", "3", "4", "5", "6", "7a"], pl.VERIFIED), "7b": pl.TESTED,
+                                 **dict.fromkeys(fails, pl.UNKNOWN)} and r["exit"] == 1, what
+
+
+@pytest.mark.parametrize("n, i, old, new", [(1, 0, "2*a1", "3*a1"), (3, 0, "4*a2", "2*a2"), (3, 1, "q3 - q2", "q3 + q2"),
+                                            (40, 20, "6*a3*(q21 - q20)", "6*a3*(q21 - q19)")])
+def test_the_derivation_checks_every_equation(n, i, old, new):
+    d = derived(n)
+    L, qs = parse(d.lagrangian), list(d.coordinates)
+    pc.check_motion(L, qs, d.eom)
+    assert old in d.eom[i]
+    with pytest.raises(AssertionError, match=f"dL/dq{i + 1} is not"):
+        pc.check_motion(L, qs, (*d.eom[:i], d.eom[i].replace(old, new), *d.eom[i + 1:]))
 
 
 def test_lean_rejected_every_misused_certificate():
@@ -454,3 +480,8 @@ def test_link_4_has_one_defect_and_one_rho_for_both_halves():
     text = (DIR / "lean/LinksChainStep.lean").read_text()
     assert re.search(r"theorem link4_one_rho[^\n]*(\n +[^\n]*)*¬", text)
     assert "sorry" not in text and "native_decide" not in text
+
+
+def test_the_general_theorems_have_no_gap():
+    text = (DIR / "lean/LinksChainGeneral.lean").read_text()
+    assert not re.search(r"\b(sorry|native_decide|axiom)\b", text)
