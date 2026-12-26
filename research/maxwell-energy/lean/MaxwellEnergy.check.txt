@@ -1,0 +1,16 @@
+MaxwellEnergy.lean, checked 2026-12-26 from lean/ with `lake env lean -j1 ../research/maxwell-energy/lean/MaxwellEnergy.lean`
+after `lake exe cache get`.
+sha256 of the file: e367c53d8b423aa105d5b5f595500d6239f03d29444df08d47c449f43c5599f2
+toolchain: leanprover/lean4:v4.30.0-rc1, Mathlib as pinned in lean/lake-manifest.json
+exit status 0; no errors, no warnings; 10.4 s; full output:
+
+'MaxwellEnergy.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellEnergy.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellEnergy.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellEnergy.energy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellEnergy.one_cell' depends on axioms: [propext, Quot.sound]
+'MaxwellEnergy.ssp_rk2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaxwellEnergy.ssp_rk3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The `#guard` on the digest passed (it prints nothing).
+Not part of the PhysVerify library and not in the measured Lean store: no lakefile entry, so the Lean key is unchanged.
