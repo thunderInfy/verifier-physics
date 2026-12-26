@@ -50,7 +50,7 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-123 files, 2,394 top-level functions and classes, 33,877 lines.
+123 files, 2,394 top-level functions and classes, 33,879 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
@@ -58,9 +58,9 @@ row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (s
 | domain | 42 | 1,086 | 11 |
 | io | 165 | 1,997 | 187 |
 | utils | 138 | 1,070 | 286 |
-| services | 548 | 0 | 7,382 |
+| services | 548 | 0 | 7,384 |
 | cli | 67 | 231 (bench plumbing, run decisions and reporting) | 982 |
-| total | 2,394 | 25,017 | 8,860 |
+| total | 2,394 | 25,017 | 8,862 |
 
 So 74% of the package is trusted today, and kernel/ would hold 20,645 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
@@ -191,8 +191,8 @@ The total is 24,834 of 33,577 (74%).
 SSP claims about data in an interval (2026-12-26, `schemes/state_range.py`) adds 183 trusted lines and 21 untrusted ones.
 The total is 25,017 of 33,781 (74%).
 
-The warning about spec keys that no check reads (2026-12-26, `spec_keys.py`) adds 96 untrusted lines. The total is
-25,017 of 33,877 (74%).
+The warning about spec keys that no check reads (2026-12-26, `spec_keys.py`) adds 98 untrusted lines. The total is
+25,017 of 33,879 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
