@@ -400,6 +400,55 @@ def test_the_record_belongs_to_the_files():
     assert len(RECORD["traps"]) == len(pc.checker().TRAPS) and now[5] == list(RECORD["axioms"])
 
 
+def library_imports(texts, ours) -> set[str]:
+    """The PhysVerify modules that these Lean texts import, directly or through others. `ours`: the text of each module that is not in
+    the library. Written apart from the script's own walk."""
+    todo, seen = list(texts), set()
+    while todo:
+        for line in todo.pop().splitlines():
+            words = line.split("--")[0].split()
+            if "import" in words[:3]:
+                for m in words[words.index("import") + 1:]:
+                    if m not in seen and (m in ours or m.split(".")[0] == "PhysVerify"):
+                        seen.add(m)
+                        todo.append(ours.get(m) or (ROOT / "lean" / (m.replace(".", "/") + ".lean")).read_text())
+    return seen - set(ours)
+
+
+def test_the_record_has_every_library_file_that_a_run_imports(tmp_path):
+    """The headers, what `lake build` gets, and each kind of Lean file that the script or the command writes."""
+    c, d = pc.checker(), derived()
+    pc.write(d, pc.lean_items(d), tmp_path)
+    ours = {m: c.HEADERS[m] + c.step.text_of(m) for m in c.HEADERS}
+    written = [(tmp_path / "Chain.lean").read_text(), c.not_the_chain(pc, d), c.refuses_the_certificate(pc, d, "cert"),
+               c.not_the_program(pc, d, pc.c_text(d), c.reader.REFUSED)]
+    assert all(t.startswith("import ") for t in written)
+    needed = library_imports([*ours.values(), *written, *(f"import {m}" for m in c.BUILT)], ours)
+    assert {"PhysVerify.Conserved", "PhysVerify.Expr", "PhysVerify.MidpointRounding"} <= library_imports(written[:1], ours) <= needed
+    hashed = {f[len("lean/"):-len(".lean")].replace("/", ".") for f in RECORD["sources"] if f.startswith("lean/")}
+    assert needed == hashed and "PhysVerify.BurgersRange" not in hashed
+    assert (ROOT / "lean/PhysVerify/BurgersRange.lean").exists()
+
+
+@pytest.mark.parametrize("name, stale", [("Expr", True), ("Conserved", True), ("Rounded", True), ("BurgersRange", False)])
+def test_only_a_changed_file_that_a_run_imports_makes_the_record_stale(name, stale, monkeypatch):
+    c, real = pc.checker(), pc.checker().step.sha256
+    monkeypatch.setattr(c.step, "sha256", lambda p: "changed" if p == ROOT / f"lean/PhysVerify/{name}.lean" else real(p))
+    now = c.hashes()
+    assert {f for f in now.keys() | RECORD["sources"].keys() if now.get(f) != RECORD["sources"].get(f)} == (
+        {f"lean/PhysVerify/{name}.lean"} if stale else set())
+
+
+def test_a_new_import_in_a_header_or_in_the_written_file_is_hashed(monkeypatch):
+    c, new = pc.checker(), ROOT / "lean/PhysVerify/BurgersRange.lean"
+    assert new not in c.library()
+    with monkeypatch.context() as m:
+        m.setitem(c.HEADERS, "LinksChain", c.HEADERS["LinksChain"] + "import PhysVerify.BurgersRange\n")
+        assert {new, ROOT / "lean/PhysVerify/SSP.lean"} <= set(c.library())
+    monkeypatch.setattr(pc, "MODULES", pc.MODULES + "\nimport PhysVerify.BurgersRange")
+    assert new in c.library()
+
+
 def test_lean_accepted_the_proofs_and_the_examples():
     assert all(set(a) <= STANDARD for a in RECORD["axioms"].values())
     assert {"link3_chain", "link4_chain", "link4_one_rho", "link5_chain", "link6_chain", "hamiltonian_chain", "links_of_check",

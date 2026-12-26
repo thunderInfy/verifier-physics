@@ -43,6 +43,7 @@ RECORD = HERE / "check_links_chain.json"
 EXAMPLES = {k: HERE.parent / f"chain-{k}.json" for k in ("sextic", "stiff", "harmonic")}
 PACKAGE = ["PhysVerify.MidpointRounding", "PhysVerify.Deriv", "PhysVerify.Discrete", "PhysVerify.EulerLagrange",
            "PhysVerify.Conserved"]
+BUILT = [*PACKAGE, *bound.COUPLED, bound.FIELD]
 OURS = {
     "LinksChain": "import ChainBound\nimport PhysVerify.Deriv\n",
     "LinksChainExec": "import LinksChain\nimport PhysVerify.Discrete\n",
@@ -276,8 +277,18 @@ TRAPS = [*((f"L of {name}", k) for name in ("sextic", "stiff") for k in range(le
          (f"L of stiff at {RUNS[-1][1]['n']}", 0)]
 
 
+def library() -> list[Path]:
+    """The files of lean/PhysVerify that a run needs: every PhysVerify module that `lake build` gets in `main`, that a header
+    imports, or that a generated Lean file imports, and all that these import. Other files of the library do not count."""
+    pc = pipeline()
+    heads = [*HEADERS.values(), reader.TOP, *(f"import {m}\n" for m in (*BUILT, pc.MODULES, pc.pipeline.MODULES))]
+    walk = step.load("check_step_bound_for_library", HERE / "check_step_bound.py")      # a copy: IMPORTED of `step` stays
+    walk.IMPORTED = tuple(re.findall(r"^import (PhysVerify\b[\w.]*)", "".join(heads), re.M))
+    return walk.closure()
+
+
 def hashes() -> dict:
-    files = [*step.closure(), *(HERE / f"{m}.lean" for m in HEADERS), *(step.ROOT / "lean/PhysVerify").glob("*.lean"), *EXAMPLES.values(),
+    files = [*step.closure(), *(HERE / f"{m}.lean" for m in HEADERS), *library(), *EXAMPLES.values(),
              *(step.ROOT / "physverify" / f for f in ("pipeline_chain.py", "pipeline_family.py", "pipeline.py", "variational.py", "derivation.py",
                                                       "conserved.py", "expr.py", "lean_backend.py", "chain_c.py", "kernel_c.py")),
              HERE / "check_c_loop_reader.py", HERE / "ChainBoundGen.py", HERE / "StepBoundGen.py"]
@@ -297,7 +308,7 @@ def main() -> int:
     for module in HEADERS:
         if step.FORBIDDEN.search(step.text_of(module)):
             return step.refuse(f"{module} has a forbidden word")
-    built = subprocess.run(["lake", "build", *PACKAGE, *bound.COUPLED, bound.FIELD], cwd=step.LEAN, capture_output=True, text=True)
+    built = subprocess.run(["lake", "build", *BUILT], cwd=step.LEAN, capture_output=True, text=True)
     if built.returncode:
         return step.refuse("lake build", built.stdout + built.stderr)
     names = [("General." if m == "LinksChainGeneral" else "") + t for m in OURS for t in re.findall(r"^theorem ([^\s:({]+)", step.text_of(m), re.M)]
