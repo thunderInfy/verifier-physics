@@ -2480,5 +2480,34 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   change, so no reading, verdict or score made with them changes. The writer brief and
   `benchmark/later_readings/spec_keys.json` are unchanged. **Tests that pin this:** `tests/test_spec_keys.py`,
   `tests/test_spec_format_raises.py`.
+- 2026-12-26, after the line above, committed before the edit it declares. **A claim kind for the 1D Maxwell
+  equations.** The registry gains one kind of the schemes layer, `em_energy_nonincreasing_under_cfl`: one time step
+  does not increase the discrete electromagnetic energy under the claimed CFL number
+  (`physverify/schemes/maxwell_energy.py`, `docs/schemes.md`). It stands after `positive_density_pressure_under_cfl`.
+  The lines added, verbatim:
+  `+    "em_energy_nonincreasing_under_cfl": {`
+  `+        "gloss": "one time step does not increase the discrete electromagnetic energy under the claimed CFL number (1D "`
+  `+                 "vacuum Maxwell)",`
+  `+        "quantifier": "for every periodic grid, all data and every lam = dt/dx > 0 with v*lam <= c (v the speed of light): "`
+  `+                      "H^{n+1} <= H^n after one time step, with H = sum_i (E_i^2 + v^2*B_i^2)/2",`
+  `+        "layers": ["schemes"], "meaning": None,`
+  `+        "params": {"c": {"schemes": "claims.em_energy.cfl"}}},`
+  No other entry changes. `physverify/claimkinds.py` changes from sha256
+  `45a271947866ebc3f275c2376211538a12c245e93a8b7331b20e615707071c61` to `physverify/claimkinds.py` (sha256
+  `36494a9196a5098fd940f896016f99ae7f734fac34bd758545d5080928a5d212`). The generated table gains that kind's row:
+  `docs/claim-kinds.md` changes from sha256 `9a01e4ff6ff6c7191a4dfd206cc89987d83937b8b2e21f59f2d3a9228b0ad249` to
+  `docs/claim-kinds.md` (sha256 `ad9b9aa99642e22f253d8593600a9f67a39e6e11de640994c91538733fe44454`). The spec format
+  says what the kind reads, marked main only, and lines 1 to 343 keep their numbers: `docs/spec-format.md` changes
+  from sha256 `69cbc656a8f89e2e05c3342da09e21f9da83e145d8e44b38e9ad0d86803a58ce` to `docs/spec-format.md` (sha256
+  `40c1f66b5de2d16e0af95712c1f3da75cd782a1732edbd7bfc2efd3927b506fe`). That row also carries the mark `added after
+  dbcf669`, so the key file generated from the table does not change (`benchmark/later_readings/spec_keys.json`, which
+  the development pin records). `CLAIMKINDS_SHA256` moves to the registry above: `benchmark/reading_layer_b.py`
+  changes from sha256 `43b5c4b70211fe63035100dadbd6b7f46f42a65bd5b41069c7f5388f9b3913b3` to
+  `benchmark/reading_layer_b.py` (sha256 `7d46d622b6a6cecb8449b571d9124ed0e6f769d31a21940ae74fdf626e99e63e`); no row
+  changes, no row routes a reading to the new kind, and `CLAIMKINDS_SHA256_AT_PIN` is unchanged. Every pin is run with
+  its own checker commit, so no reading, verdict or score changes. The second paper's baseline study
+  (`benchmark/p2_baseline/`) keeps its pin of `benchmark/reading_layer_b.py`, as the line on the 1D Euler equations
+  says. The later sets were not opened. The writer brief is unchanged. **Tests that pin this:**
+  `tests/test_claimkinds.py`.
 
 <!-- later-readings-followup:end -->
