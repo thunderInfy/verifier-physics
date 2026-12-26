@@ -165,3 +165,53 @@ def test_run_mode_certifies_nothing_that_rests_on_them(tmp_path, capsys, stored,
     assert scheme["run"]["verdict"] == "UNDETERMINED"
     route = scheme["run"]["route"]
     assert route["verdict"] == "REFUSED" and any(f"no check reads {name}" in r for r in route["reasons"])
+
+
+# ---------------------------------------------------------------- a spec with two schemes
+
+PAIR = ("godunov", "engquist-osher")
+
+
+def pair(part: str | None = None, key: str = "", value: str = "") -> dict:
+    """The Burgers spec with the two schemes of PAIR; a key under `scheme` goes to godunov only."""
+    spec = small("godunov", part, key, value)
+    spec["schemes"] += small("engquist-osher")["schemes"]
+    return spec
+
+
+@pytest.fixture(scope="module")
+def clean_pair() -> dict:
+    """The report generated for the clean two-scheme spec. Not the committed one: a Lean statement is named after its
+    row's place in the spec, and the recorded Lean theorem on godunov is about the committed spec's bytes only."""
+    return json.loads(dict(S.artifacts(S.dump(pair())))["convergence_report.json"]())
+
+
+def reported(tmp_path: Path, capsys, clean: dict, spec: dict, *options: str) -> dict:
+    """slug -> the scheme as the command reports it, with `clean` stored beside the spec under the spec's sha256."""
+    assert V.main([stored_for(tmp_path, spec, clean), "--json", *options]) == 0
+    out = {s["slug"]: s for s in json.loads(capsys.readouterr().out)["schemes"]}
+    assert out.keys() == set(PAIR)
+    return out
+
+
+@pytest.mark.parametrize("options", [(), ("--fresh",)], ids=["stored", "fresh"])
+def test_two_schemes_without_a_key_both_hold(tmp_path, capsys, clean_pair, options):
+    out = reported(tmp_path, capsys, clean_pair, pair(), *options)
+    assert list(out.values()) == clean_pair["schemes"]
+    for slug in PAIR:
+        assert out[slug]["verdict"].startswith(HOLD), slug
+
+
+def test_a_key_of_one_scheme_withholds_that_scheme_only(tmp_path, capsys, clean_pair):
+    """The stored report is dropped for the whole spec; the scheme without the key gets the same report again."""
+    out = reported(tmp_path, capsys, clean_pair, pair("scheme", "limiter", "minmod"))
+    assert_withheld(out["godunov"], "scheme.limiter")
+    other = out["engquist-osher"]
+    assert other["verdict"].startswith(HOLD)
+    assert other == next(s for s in clean_pair["schemes"] if s["slug"] == "engquist-osher")
+
+
+def test_a_key_of_the_equation_withholds_both_schemes(tmp_path, capsys, clean_pair):
+    out = reported(tmp_path, capsys, clean_pair, pair("pde", "source", "-u"))
+    for slug in PAIR:
+        assert_withheld(out[slug], "pde.source")
