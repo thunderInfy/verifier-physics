@@ -83,6 +83,8 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Van Albada's limiter: up to 1 − (1 + √2)/16 is enough, above 7/8 is not; the exact limit is open | by hand, from the two halves | `research/milestone-order2/EXACT_LIMIT.md` |
 | The correction term, the upwind side of r, and the size P c(1 − c)/2 against the upwind jump | Lean definitions; the size by hand in the paper | `lean/PhysVerify/BurgersOrder2.lean` `bCorr`, `bRatio`; `research/milestone-order2/EXACT_LIMIT.md` |
 | The same step with the textbook superbee formula: 3/4 | Lean, for a formula we wrote and not a transcription | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `superbee_range_iff`, `superbee_tv_iff`, `superbee_fix_range_iff`, `superbee_fix_tv_iff` |
+| The second entry computes min(1, 2r) in PyClaw 5.15.0 and is named superbee | source code, 5.15.0 | `research/milestone-order2/SUPERBEE.md` |
+| PyClaw has since corrected it to the textbook formula | source: PyClaw pull request 796, read on 2026-12-26; we have not transcribed or run the corrected file | same note |
 | Enough for any number of cells | Lean | `research/milestone-order2/exact-limit-lean/Enough.lean` `enough`, `enough_fix` |
 | Six cells break it above the limit, with data 1, 1, 1 − ε, B, B, B, B = 1/λ − 1, small ε | Lean | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `not_above` |
 | The Python source means the Lean definition | tested, 6312 cells | `research/milestone-order2/exact-limit-lean/RESULTS.md` |

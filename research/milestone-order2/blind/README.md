@@ -29,8 +29,8 @@ criteria to the limits and the failing data. The proof was checked by reading.
   safe, rests on the proof.
 - The brief states (R) with five old cells, our note with three. The proof gives the three-cell range (step 9), and its failing data
   exceed the largest of all old cells (step 14), so the limits are the same for both forms.
-- `scheme.py` uses the textbook superbee formula. PyClaw's Python `superbee_limiter` computes something else (see `../SUPERBEE.md`), so the
-  superbee entries here are about the textbook limiter.
+- `scheme.py` uses the textbook superbee formula. The Python `superbee_limiter` of PyClaw 5.15.0 computes something else (since
+  fixed upstream, see `../SUPERBEE.md`), so the superbee entries here are about the textbook limiter.
 - On prior art: we found no exact threshold in what we could read. See "Prior art" in `../EXACT_LIMIT.md`.
 
 ## Rerun the judge

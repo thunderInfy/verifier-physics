@@ -22,7 +22,8 @@ close to P near 0+: [exact-limit-lean/RESULTS.md](exact-limit-lean/RESULTS.md).
 
 **What the Lean proof is about.** For PyClaw's four limiters the theorems are about a transcription of the Python step, made
 by hand. That the Python file means that transcription is tested on 6312 cells, not proved. For textbook superbee, which is not
-in PyClaw's Python table, and for the class they are about the formula under "Setting" with that phi, not about any other code. All of it is exact arithmetic, periodic cells, one step.
+in the Python table of PyClaw 5.15.0, and for the class they are about the formula under "Setting" with that phi, not
+about any other code. All of it is exact arithmetic, periodic cells, one step.
 CI checks file hashes and the Python side; it does not run Lean on this proof.
 
 **Independent derivation.** One clean-room AI session (gpt-6.3-astra, effort high) that had not seen this note was given the
@@ -60,9 +61,10 @@ No symmetry is assumed.
 | MC | min((1+r)/2, 2, 2r) | 2 is one of the terms | <= 2, equal to 2 for r <= 1/3 | 2 |
 | van Leer | 2r/(1+r) | r/(1+r) < 1 | 2/(1+r) < 2, tends to 2 as r -> 0+ | 2 |
 | textbook superbee | max(min(1, 2r), min(2, r)) | both terms <= 2 | <= 2, equal to 2 for r <= 1/2 | 2 |
-| PyClaw's Python superbee | min(1, 2r) | <= 1 | <= 2, equal to 2 for r <= 1/2 | 2 |
+| PyClaw 5.15.0's Python superbee | min(1, 2r) | <= 1 | <= 2, equal to 2 for r <= 1/2 | 2 |
 
-The last line is what PyClaw's Python kernel computes for its limiter 2; it is not superbee (see `SUPERBEE.md`).
+The last line is what the Python kernel of PyClaw 5.15.0 computes for its limiter 2; it is not superbee. It has since been
+fixed upstream (see `SUPERBEE.md`). Below, "PyClaw's Python superbee" always means the 5.15.0 code.
 The sufficient half holds for the whole class. The sharp half also uses phi(r)/r -> P as r -> 0+, which all five satisfy.
 It is enough that phi(r)/r comes arbitrarily close to P at arbitrarily small r > 0. If it comes arbitrarily close to Q
 there, both (R) and (T) fail for every nu in (1 - Q/8, 1], so for Q = P the limit L is exact. PROVED IN LEAN
@@ -251,7 +253,7 @@ other three. PROVED BY HAND (that proof plus the family). There is no Lean theor
 sufficient half for limiters with that symmetry (`lean/PhysVerify/BurgersOrder2.lean`, applied there to minmod and MC only),
 and the failure of (T) on the family as above.
 
-PyClaw's Python superbee has no such symmetry, and the coefficient bound does fail for it. On the periodic data
+PyClaw 5.15.0's Python superbee has no such symmetry, and the coefficient bound does fail for it. On the periodic data
 [0, 305, 195, -1695, 695, 705, 795, 705, 300]/1000 at wave Courant number 3/4, max(C_j + D_j) = 413/400 > 1 (textbook
 superbee: 159999/160000). The total variation still falls, from 5.59 to 4.445. The script's 4000 seeded data sets at 3/4,
 340 of them with a coefficient sum above 1, show no rise. So for this limiter: (T) can fail just above 3/4 (PROVED BY
@@ -296,5 +298,5 @@ whatever the speed at the interface itself. That is the P/8 in L.
   section and the rarefaction argument. These rest on the hand proofs and exact checks here. (`SCOPE.md`'s sufficient
   bound, fix off, is in `lean/PhysVerify/BurgersOrder2.lean`.)
 - The exact size of the TV rise above L, and the exact range excess at a given wave Courant number.
-- PyClaw's Python superbee at wave Courant number exactly 3/4 (searched only).
+- PyClaw 5.15.0's Python superbee at wave Courant number exactly 3/4 (searched only).
 - Convergence to the entropy solution: (R) and (T) do not give it.

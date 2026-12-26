@@ -42,8 +42,9 @@ For a negative `lam` no data meet the bound, and both sides are true.
 ## The step
 
 `PyClawStep.lean` has one definition per quantity of the code. The docstrings there name the file and the lines.
-Interface `j` lies between the cells `j` and `j + 1`. The entries 1 to 4 of PyClaw's Python limiter table are
-`minmod`, `superbeePy`, `vanLeer`, `mc`. PyClaw calls entry 2 superbee, but it computes min(1, 2r).
+Interface `j` lies between the cells `j` and `j + 1`. The entries 1 to 4 of the Python limiter table in PyClaw 5.15.0
+are `minmod`, `superbeePy`, `vanLeer`, `mc`. PyClaw calls entry 2 superbee, but in 5.15.0 it computes min(1, 2r). It has since
+been fixed upstream (see [SUPERBEE.md](../SUPERBEE.md)).
 
 ```lean
 def pyWave (u : ZMod N → α) (j : ZMod N) : α := u (j + 1) - u j
@@ -141,7 +142,7 @@ theorem enough_fix {N : ℕ} [NeZero N] {φ : α → α} {P : α} (h : LimiterCl
 ## Not above, for five limiters
 
 From `NotAbove.lean`. `NamedLimiter` has PyClaw's four and the textbook superbee, max(min(1, 2r), min(2, r)), which is
-not in PyClaw's Python table. `NamedLimiter.inClass` puts all five in the class. Six cells break both properties at
+not in the Python table of PyClaw 5.15.0. `NamedLimiter.inClass` puts all five in the class. Six cells break both properties at
 every nu in (1 - P/8, 1]:
 
 ```lean
