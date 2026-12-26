@@ -58,7 +58,8 @@ def claims_keys(text: str, absent: frozenset[str] = frozenset()) -> set[str]:
 
 
 # the claim kinds added after the checker of the v4 pin: absent there too
-AFTER_V4 = ("tvd_incremental_form", "max_principle_incremental_form", "positive_density_pressure_under_cfl")
+AFTER_V4 = ("tvd_incremental_form", "max_principle_incremental_form", "positive_density_pressure_under_cfl",
+            "em_energy_nonincreasing_under_cfl")
 
 
 def absent_kinds(text: str) -> frozenset[str]:
@@ -321,7 +322,8 @@ def test_documented_keys_and_fields_are_read_by_the_code():
     assert main_only_keys(TEXT) == {"claims.stated_identity.lhs", "claims.stated_identity.target",
                                     "claims.stated_identity.branches", "claims.courant_speed",
                                     "claims.ssp.state_range", "claims.ssp.cells",
-                                    "claims.positivity.cfl", "claims.positivity.method"}
+                                    "claims.positivity.cfl", "claims.positivity.method",
+                                    "claims.em_energy.cfl", "claims.em_energy.method"}
     assert not main_only_keys(TEXT) & claims_keys(TEXT)
 
 
@@ -429,7 +431,8 @@ def test_true_of_the_pin(tmp_path, which):
     assert got["unread"] == []
     assert all(got["counts"][k] >= n for k, n in MINIMUM.items()), got["counts"]
     assert got["counts"]["main only"] == 0, got["counts"]
-    # at dbcf669 the seven class kinds and the three added after the v4 pin are skipped; at the checker of the v4 pin
-    # those three (2026-12-02: Harten's lemma from the incremental form; 2026-12-26: the 1D Euler step) and no other
+    # at dbcf669 the seven class kinds and the four added after the v4 pin are skipped; at the checker of the v4 pin
+    # those four (2026-12-02: Harten's lemma from the incremental form; 2026-12-26: the 1D Euler step and the energy of
+    # the 1D Maxwell equations) and no other
     assert set(AFTER_V4) <= set(got["absent"]), got["absent"]
     assert len(got["absent"]) == (7 + len(AFTER_V4) if which == "old" else len(AFTER_V4)), got["absent"]

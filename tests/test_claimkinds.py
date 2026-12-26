@@ -243,16 +243,16 @@ def test_write_is_clean_and_idempotent(tmp_path, monkeypatch):
 # the follow-up line dated 2026-12-02, and after amendment (a) of the line of 2026-12-02 on soundness (`excludes`)
 SHA256_AS_SCORED = "51fc7fd6fe2b332b7f38e18332495628615b912ce3d8faee6c5a3e96ee0a2cf4"
 SHA256_SECTION_10 = "4061f09215e06ad36f1b464b83c6c017b879323290c76e41bf5cbc8b26934090"
-SHA256_BEFORE = "7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a"     # after the line of 2026-12-11
-SHA256_AMENDED = "45a271947866ebc3f275c2376211538a12c245e93a8b7331b20e615707071c61"
-BEFORE_COMMIT = "954f2e53"         # the last commit on main that edited the registry: orbit_excluded, 2026-12-11
-ADDED = "positive_density_pressure_under_cfl"
+SHA256_BEFORE = "45a271947866ebc3f275c2376211538a12c245e93a8b7331b20e615707071c61"     # after the first line of 2026-12-26
+SHA256_AMENDED = "36494a9196a5098fd940f896016f99ae7f734fac34bd758545d5080928a5d212"
+BEFORE_COMMIT = "50709bb2"         # the last commit on main that edited the registry: the 1D Euler kind, 2026-12-26
+ADDED = "em_energy_nonincreasing_under_cfl"
 
 
-def test_the_amended_registry_only_adds_the_euler_kind(tmp_path):
-    """What the follow-up line of section 11 dated 2026-12-26 states about its edit of physverify/claimkinds.py,
+def test_the_amended_registry_only_adds_the_maxwell_kind(tmp_path):
+    """What the second follow-up line of section 11 dated 2026-12-26 states about its edit of physverify/claimkinds.py,
     checked against the file before it (read from main's history, conftest.show_on_history): one kind is added, right
-    after `positive_depth_under_cfl`; every other entry is the same, in the same order; the file only gains lines, and
+    after `positive_density_pressure_under_cfl`; every other entry is the same, in the same order; the file only gains lines, and
     the prereg line has them verbatim with both hashes; the generated table gains that kind's row and no other line.
 
     This test describes ONE amendment. The next declared edit of the registry replaces it by a test of that one."""
@@ -268,19 +268,19 @@ def test_the_amended_registry_only_adds_the_euler_kind(tmp_path):
     old = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(old)
     names = list(KINDS)
-    assert ADDED not in old.KINDS and names[names.index(ADDED) - 1] == "positive_depth_under_cfl"
+    assert ADDED not in old.KINDS and names[names.index(ADDED) - 1] == "positive_density_pressure_under_cfl"
     assert [k for k in names if k != ADDED] == list(old.KINDS) and LAYERS == old.LAYERS
     assert all(KINDS[k] == old.KINDS[k] for k in old.KINDS)
 
     def edits(a, b):
         return [x for x in difflib.ndiff(a.split("\n"), b.split("\n")) if x[0] in "+-"]
     lines = edits(old_path.read_text(), new_path.read_text())
-    assert len(lines) == 8 and all(x.startswith("+ ") for x in lines)
+    assert len(lines) == 7 and all(x.startswith("+ ") for x in lines)
     row = edits(old.table(), claimkinds.table())
     assert len(row) == 1 and row[0].startswith(f"+ | `{ADDED}` |")
     prereg = " ".join((ROOT / "benchmark" / "READING_POLICY_PREREG.md").read_text().split())
     line = prereg.split("<!-- later-readings-followup:begin -->", 1)[1].split("<!-- later-readings-followup:end -->")[0]
-    line = line.split("**A claim kind for the 1D Euler equations.**", 1)[1]
+    line = line.split("**A claim kind for the 1D Maxwell equations.**", 1)[1]
     for phrase in (f"`{SHA256_BEFORE}`", f"`physverify/claimkinds.py` (sha256 `{SHA256_AMENDED}`)",
                    *(f"`+ {' '.join(x[2:].split())}" for x in lines)):
         assert phrase in line, phrase

@@ -3789,6 +3789,8 @@ CLAIM_FAMILIES = (
                                      "tvd_under_cfl_all_n", "ssp_preserves_all_n")),
     # added on 2026-12-26 with its theorem (lean/PhysVerify/EulerPositivity.lean); no scored run has used it
     ("added with the 1D Euler equations", ("positive_density_pressure_under_cfl",)),
+    # added on 2026-12-26 with its theorem (lean/PhysVerify/MaxwellEnergy.lean); no scored run has used it
+    ("added with the 1D Maxwell equations", ("em_energy_nonincreasing_under_cfl",)),
 )
 CLAIM_FAMILIES_FILE = HERE / "claim_families_table.tex"
 CHECKER_LAYERS = ("schemes", "reconstruction", "all_n")   # all_n: claims for every time step, over schemes kinds

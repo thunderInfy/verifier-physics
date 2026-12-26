@@ -1564,7 +1564,7 @@ def test_the_kinds_of_the_key_file_are_the_pins_and_every_key_is_a_string_of_the
     for layer in ("schemes", "reconstruction"):
         assert sorted(got[layer]) == sorted(k for k, v in K["kinds"].items() if v["layer"] == layer), layer
         # a kind whose row in docs/spec-format.md is marked as added after the pins is in no key file
-        assert sorted(set(head[layer]) - {"positive_density_pressure_under_cfl"}) == \
+        assert sorted(set(head[layer]) - {"positive_density_pressure_under_cfl", "em_energy_nonincreasing_under_cfl"}) == \
             sorted(k for k, v in REAL_K["kinds"].items() if v["layer"] == layer), layer
     code = {"schemes": "".join(p.read_text() for p in sorted((tree / "physverify/schemes").glob("*.py"))),
             "reconstruction": "".join((tree / "physverify" / f"{m}.py").read_text()

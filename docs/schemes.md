@@ -96,6 +96,7 @@ code: an `exact` verdict that Lean has not replayed rests on this Python.
 | `positive_depth_under_cfl` (systems) | depth_positivity (Riemann runs) | necessary | empirical |
 | | depth_positivity_exact | equivalent | exact |
 | `positive_density_pressure_under_cfl` (systems) | euler_positivity | equivalent | exact |
+| `em_energy_nonincreasing_under_cfl` (systems) | maxwell_energy | equivalent | exact |
 | `converges_to_riemann_solution` (systems; scalar Burgers) | riemann_l1 (scalar: `scalar_riemann.study`, exact cell averages of the entropy solution, boundary certificate before each run) | necessary | empirical |
 | `stated_identity` | stated_identity | equivalent | exact Python (the `poly.py` normal form is trusted); no Lean meaning |
 
@@ -140,6 +141,28 @@ are positive. It is not a claim for all time: the condition has to hold again at
 method is `UNKNOWN`: the wave speeds change from stage to stage, so C <= 1 on the data does not give C <= 1 at the stages, and
 we do not carry the claim over by convexity. That the condition is sufficient is classical for one global speed (Zhang and Shu
 (2010), Remark 2.4; see also Perthame and Shu (1996)); we claim no new theorem. Examples: `specs/euler-positivity/`.
+
+### The energy of the 1D Maxwell equations
+
+`em_energy_nonincreasing_under_cfl` with the number C in `claims.em_energy.cfl` (`physverify/schemes/maxwell_energy.py`) is a claim
+about one time step for the 1D vacuum Maxwell equations, with state [E, B] in this order and flux [c^2*B, E]: on every periodic
+grid, for all data and every lam = dt/dx > 0 with c*lam <= C, the step does not increase H = sum_i (E_i^2 + c^2*B_i^2)/2. The
+claim fixes H; a spec cannot state another energy. c is a number > 0 in `params`. The condition does not depend on the data, so
+it holds at every later step with the same lam: as a consequence H never increases over any number of steps. The claim about the
+Euler equations above has no such consequence.
+
+| Verdict of the row `maxwell_energy` | When |
+|---|---|
+| VERIFIED | the numerical flux is, as parsed expressions, (F(L) + F(R))/2 - (c/2)*(R - L) in each component (the Rusanov flux, which is upwind here), nothing else is under `scheme`, c is the only parameter, C <= 1, and the measured Lean store holds the theorems of `lean/PhysVerify/MaxwellEnergy.lean` for the time stepper: `energy_iff` (N >= 2 cells) and `nonincreasing` (N >= 1) for forward Euler, `ssp_rk2` for SSP-RK2, `ssp_rk3` for SSP-RK3 |
+| REFUTED | forward Euler only: an exact replay of the spec's own step at lam = C/c increases H, from E = 1 in one of two cells or from four cells with E + c*B = 2, 0, -2, 0 and E - c*B = 0. For the scheme above it does for every C > 1; for another numerical flux it may or may not |
+| MALFORMED | C <= 0: c*lam is positive, so no dt/dx meets the condition |
+| UNKNOWN | anything else: another state, order of the components or `pde.flux` (nothing is replayed then, since H would be summed over the wrong components); a `pde.domain`; c missing, symbolic or <= 0; a numerical flux that the replay does not break; SSP-RK2 or SSP-RK3 with C > 1; another time stepper; a key under `claims.em_energy` other than `cfl` and `method` |
+
+The time stepper is stated in `claims.em_energy.method` or `claims.ssp.method` and is recognised by its Butcher matrix. Stated in
+one place, it counts for the whole claim; two different ones give `UNKNOWN`; stated in neither, the step is forward Euler. For
+forward Euler the bound C <= 1 is also necessary (`energy_iff`). For the two Runge-Kutta methods it is only sufficient. The result
+is of textbook type (an upwind scheme for a linear system with constant coefficients); we did not check where it is written down.
+The claim does not cover Yee or FDTD schemes, two space dimensions, materials or boundaries. Examples: `specs/maxwell-energy/`.
 
 ## The exact checks
 
@@ -460,8 +483,9 @@ how its flux is written. The generator checks that each one is a flux_equality a
 
 ## Scope
 
-One space dimension. Scalar laws, except shallow water ([systems.md](systems.md)) and one claim about the 1D Euler
-equations ([above](#positive-density-and-pressure-for-the-1d-euler-equations)). Three-point stencils for the Tadmor check,
+One space dimension. Scalar laws, except shallow water ([systems.md](systems.md)), one claim about the 1D Euler
+equations ([above](#positive-density-and-pressure-for-the-1d-euler-equations)) and one about the 1D vacuum Maxwell
+equations ([above](#the-energy-of-the-1d-maxwell-equations)). Three-point stencils for the Tadmor check,
 five points for the rest. Limiter checks for linear advection only. Periodic grids (the shock-speed and
 rarefaction studies use transmissive boundaries). Riemann data with a single shock or a single fan; the exact
 fan is for Burgers only. Positivity of nonlinear schemes is out of scope, except the depth

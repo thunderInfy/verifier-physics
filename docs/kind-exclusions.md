@@ -41,6 +41,7 @@ Result: one kind with an exclusion, `godunov_order_barrier`. Line numbers are th
 | `hyperbolic` | none (the stated domain) | physverify/claimkinds.py:151; physverify/schemes/systems.py:118 |
 | `positive_depth_under_cfl` | none: the class is positive data (quantifier); a domain with h = 0 allowed (wet/dry) gives NOT_APPLICABLE, never VERIFIED | physverify/claimkinds.py:157; physverify/schemes/claims.py:123; physverify/schemes/systems.py:826-837 |
 | `positive_density_pressure_under_cfl` | none: the class is data with positive density and pressure (quantifier); one forward Euler step, not all time | physverify/claimkinds.py:161; physverify/schemes/euler_positivity.py:176 |
+| `em_energy_nonincreasing_under_cfl` | none: all data, and the condition c*lam <= C does not depend on them. The kind fixes the energy H and the order [E, B] of the state | physverify/claimkinds.py:169; physverify/schemes/maxwell_energy.py:175 |
 | `converges_to_riemann_solution` | none (empirical) | physverify/claimkinds.py:161; physverify/schemes/systems.py:486 |
 | `stated_identity` | none: "with every denominator non-zero" is a definedness condition in the kind's own quantifier (no value exists there) | physverify/claimkinds.py:168; physverify/schemes/__init__.py:168; physverify/schemes/identity.py:310 |
 | `ssp_preserves` | none (nu in [0, cfl]) | physverify/claimkinds.py:180; physverify/schemes/ssp.py:476,571,688 |

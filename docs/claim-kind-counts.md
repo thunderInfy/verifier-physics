@@ -5,8 +5,9 @@ one of them (27) was frozen on 2026-12-01 while the registry kept growing. This 
 appears, what it counts and when each kind was added. It was written on 2026-12-12, on top of `87ee4735`. The
 registry `physverify/claimkinds.py` was last changed in `954f2e53` (2026-12-11).
 
-Since 2026-12-26 the registry has one kind more, `positive_density_pressure_under_cfl` (`schemes` layer): 37 scheme kinds,
-48 checker kinds and 59 kinds in all. The text and tables below are the page of 2026-12-12 and do not have it.
+Since 2026-12-26 the registry has two kinds more, `positive_density_pressure_under_cfl` and
+`em_energy_nonincreasing_under_cfl` (both in the `schemes` layer): 38 scheme kinds,
+49 checker kinds and 60 kinds in all. The text and tables below are the page of 2026-12-12 and do not have them.
 
 ## Summary
 

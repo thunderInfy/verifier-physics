@@ -106,6 +106,7 @@ LIN = {"pde": {"flux": "a*u"}, "params": {"a": "1"}, "scheme": {"numerical_flux"
 LIN_UPDATE = {"pde": {"flux": "a*u"}, "params": {"a": "1"},
               "scheme": {"update": "u0 - lam*a*(u0 - um1)"}}
 EULER = json.loads((DOC.parents[1] / "specs/euler-positivity/euler-rusanov-cfl-1.json").read_text())
+MAXWELL = json.loads((DOC.parents[1] / "specs/maxwell-energy/maxwell-rusanov-cfl-1.json").read_text())
 BURG = {"pde": {"flux": "u^2/2"},
         "scheme": {"numerical_flux": "(uL^2/2 + uR^2/2)/2 - (uR - uL)/(2*lam)"}}
 BURG_UPDATE = {"pde": {"flux": "u^2/2"},
@@ -518,6 +519,9 @@ REPORT_CASES += [
     Report("positivity.cfl = 0", "main only, C <= 0 in `claims.positivity.cfl`",
            spec(EULER, ["positive_density_pressure_under_cfl"], {"positivity": {"cfl": "0"}}),
            {"positive_density_pressure_under_cfl": "MALFORMED"}, {"euler_positivity": ("MALFORMED",)}),
+    Report("em_energy.cfl = 0", "main only, C <= 0 in `claims.em_energy.cfl`",
+           spec(MAXWELL, ["em_energy_nonincreasing_under_cfl"], {"em_energy": {"cfl": "0"}}),
+           {"em_energy_nonincreasing_under_cfl": "MALFORMED"}, {"maxwell_energy": ("MALFORMED",)}),
     Report("pde.source", "main only, a key under `pde` or `scheme`",
            spec(LIN, ["consistent"], pde={"flux": "a*u", "source": "-u"}), {"consistent": "UNKNOWN"},
            {"consistency": ("VERIFIED",)}, claim_words={"consistent": ("no check reads pde.source: ", "VERIFIED")}),

@@ -1256,8 +1256,9 @@ does not check other points, nor the series branch that a \textsf{VERIFIED-UNDER
 Appendix~\ref{app:trust} has the counts in full, what the gate refuses and why, and what it cannot catch.
 
 \paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for hyperbolicity,
-conservation, consistency and depth positivity, and the 1D Euler equations (a $3\times3$ system) for one claim:
-positive density and pressure after one forward Euler step. Three-point stencils, and five-point stencils for limited schemes
+conservation, consistency and depth positivity, the 1D Euler equations (a $3\times3$ system) for one claim:
+positive density and pressure after one forward Euler step, and the 1D vacuum Maxwell equations (a linear $2\times2$ system)
+for one claim: a time step does not increase the discrete energy. Three-point stencils, and five-point stencils for limited schemes
 of linear advection. Polynomials, $|\cdot|$, $\min$, $\max$, $\mathrm{minmod}$ and square roots of even powers;
 division only by monomials, except in \code{stated\_identity}. Anything else is meant to return \U, and fault 1
 above is the known breach of that. The global order of accuracy of a nonlinear scheme is empirical only.
