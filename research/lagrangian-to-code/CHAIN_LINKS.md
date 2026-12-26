@@ -21,7 +21,7 @@ Examples, all with n = 3: [chain-sextic.json](chain-sextic.json), [chain-stiff.j
 
 | link | statement | for |
 |---|---|---|
-| 1 | L gives the n equations qi_ddot = V'(s_i) - V'(s_(i-1)) | all a1, a2, a3; Lean is run for the n of the file |
+| 1 | L gives the n equations qi_ddot = V'(s_i) - V'(s_(i-1)) | all a1, a2, a3, the n of the file; it follows from a theorem for every n |
 | 2 | the energy is constant along the motion, and is sum v_i dL/dv_i - L | the same |
 | 3 | L of the file is the chain above, and Ld(q0, q1) = h L((q0+q1)/2, (q1-q0)/h) | the same, every h |
 | 4 | one step of `chainProg n D J` in exact arithmetic solves the discrete equations of Ld, for each i, up to a stated defect_i and a rho_i with \|rho_i\| <= rho | the numbers of the file, H <= H_max (1 + 2^-10) |
@@ -34,9 +34,41 @@ In 7a the reader is trusted: [CLoopReader.lean](lean/CLoopReader.lean) is our de
 ([C_LOOP_READER.md](C_LOOP_READER.md)). **That every index is inside its own array is checked by that reader and is not proved.**
 7a is VERIFIED only if link 6 is, and only if `step.c` on the disk and `source` in `Chain.lean` are the same bytes.
 
+### Links 1 to 3 for every n
+
+[LinksChainGeneral.lean](lean/LinksChainGeneral.lean) defines, for every n, the expressions that Python prints for n particles:
+`chainL n` (the Lagrangian), `chainH n` (the energy), `chainLd n` (the discrete Lagrangian) and `chainEqs n` (the n equations of
+motion). They are lists of terms over the springs, added up with the nesting of the printed text. Links 1 to 3 are proved about them
+once, for every n >= 1 and all a1, a2, a3, with lemmas on sums. n = 1, one particle between both walls, is included.
+
+```lean
+theorem link1_general {n : ℕ} (hn : 1 ≤ n) :
+    dimsOK (units n) (chainL n) (chainEqs n) = true ∧ NoAccel n (chainL n) ∧
+      DomainForm n (fun _ : ℕ → ℝ => True) ([] : List Atom) ∧ Verified n (chainL n) (fun _ : ℕ → ℝ => True) (chainEqs n)
+
+theorem link2_general {n : ℕ} (hn : 1 ≤ n) :
+    ((chainL n).dimOf (units n)).isSome = true ∧ ((chainH n).dimOf (units n)).isSome = true ∧
+      NoAccel n (chainL n) ∧ NoAccel n (chainH n) ∧ DomainForm n (fun _ : ℕ → ℝ => True) ([] : List Atom) ∧
+      ∃ lams : List Expr, lams.length = n ∧ (∀ l ∈ lams, NoAccel n l) ∧
+        ConservedVerified n (chainL n) (fun _ : ℕ → ℝ => True) (chainH n) lams
+
+theorem link3_general {n : ℕ} (hn : 1 ≤ n) :
+    ((chainLd n).dimOf (unitsLd n)).isSome = true ∧
+      ∀ (a : ℕ → ℝ) (h : ℝ), Link3 (fun q v => (chainL n).eval (lagAt n a q v)) (fun q0 q1 => (chainLd n).eval (stepAt n a h q0 q1)) h
+```
+
+`chainL_eval`, `chainH_eval` and `chainLd_eval` say that the values are `lag n`, `energy n` and `dlag n`, the sums of
+[LinksChain.lean](lean/LinksChain.lean) and [LinksChainStep.lean](lean/LinksChainStep.lean).
+
+**How a run uses them.** The statements in `Chain.lean` have the printed text of the file in them, as before. `same A B` compares two
+expressions, and `eq_of_same` proves that they are equal if it gives true. The kernel evaluates `same <printed text> (chainL n)` for the
+n of the file (`decide +kernel`), the same for the other texts and for the units, and `link1_of_same`, `link2_of_same`, `lag_of_same`,
+`energy_of_same`, `dlag_of_same` and `units_of_same` then give the statements. If the printed text is not the chain, there is no proof.
+So **the general theorems hold for every n; the command still checks one n at a time.**
+
 ## Which inputs are accepted
 
-n from 1 to 32, a1 > 0, a2 >= 0, a3 >= 0, h > 0, `H_max` > 0, each a short dyadic number (m/2^k, k <= 20, m <= 10^6), if our search
+n from 1 to 128, a1 > 0, a2 >= 0, a3 >= 0, h > 0, `H_max` > 0, each a short dyadic number (m/2^k, k <= 20, m <= 10^6), if our search
 ([ChainBoundGen.py](lean/ChainBoundGen.py)) finds a certificate and Lean accepts it. The search is not trusted. Lean checks the
 certificate with `decide +kernel` and takes links 4 to 6 from the general theorem `links_of_check`
 ([LinksChainStep.lean](lean/LinksChainStep.lean)). J, rho, d(n) and e(n) are numbers from the certificate, rounded up. They are in
@@ -80,7 +112,8 @@ H in links 4 to 6 is the energy of the Lagrangian of link 1, and it equals the `
 
 **For n up to 1024**, links 4 to 6 are proved for one potential only, a1 = 1/2, a2 = 1/4, a3 = 1/8 with h = 1/8, once for every
 1 <= n <= 32 and once for every 1 <= n <= 1024 (`sexticLinks32`, `sexticLinks1024`, `sexticLinks32E1`, `sexticLinks1024E1` in
-[LinksChainS.lean](lean/LinksChainS.lean)). The command does not use these. There is no statement for all n.
+[LinksChainS.lean](lean/LinksChainS.lean)). The command does not use these. Links 4 to 6 have no statement for
+all n.
 
 | H_max | rounds J | rho | d(n) | e(n) |
 |---|---|---|---|---|
@@ -120,29 +153,32 @@ which counts from 0). `link4_one_rho`: a program with the same positions and ano
 - The derivation in Python against sums written out by hand, at rational points, n = 1, 2, 3, 5, 8 (`tests/test_pipeline_chain.py`).
 - 7b: four starts with H_0 inside the range of link 6, two of them near H_max, H_0 computed with fractions. The row says how many
   steps and doubles were compared.
-- The command was run with real Lean on the nine inputs below (record: `lean/check_links_chain.json`). Links 1 to 6 and 7a were VERIFIED
-  and 7b TESTED each time. **The largest n that was run is 32.**
+- The command was run with real Lean on the ten inputs below (record: `lean/check_links_chain.json`). Links 1 to 6 and 7a were VERIFIED
+  and 7b TESTED each time. **The largest n that was run is 128.**
 
   | n | a1, a2, a3 | h | H_max | J | wall time | peak memory | 7b: starts x steps x doubles |
   |---|---|---|---|---|---|---|---|
-  | 3 | 1/2, 1/4, 1/8 | 1/8 | 1 | 20 | 48 s | 3.3 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 1/4, 1/8 | 1/8 | 2 | 35 | 48 s | 3.3 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 1, 1 | 1/8 | 1 | 60 | 41 s | 3.3 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 0, 0 | 1/4 | 2 | 18 | 37 s | 3.3 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 7/8, 11/8 | 1/8 | 1 | 96 | 34 s | 3.3 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 1/4, 1/8 | 1/16 | 2 | 18 | 32 s | 3.3 GB | 4 x 1000 x 6 |
-  | 3 | 1/2, 0, 1/8 | 1/8 | 1 | 19 | 29 s | 3.3 GB | 4 x 1000 x 6 |
-  | 3 | 8, 0, 0 | 1/8 | 2 | 27 | 28 s | 3.3 GB | 4 x 1000 x 6 |
-  | 32 | 1/2, 1, 1 | 1/8 | 1 | 60 | 1013 s | 5.0 GB | 4 x 250 x 64 |
+  | 3 | 1/2, 1/4, 1/8 | 1/8 | 1 | 20 | 31 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 1/4, 1/8 | 1/8 | 2 | 35 | 32 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 1, 1 | 1/8 | 1 | 60 | 23 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 0, 0 | 1/4 | 2 | 18 | 18 s | 3.0 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 7/8, 11/8 | 1/8 | 1 | 96 | 22 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 1/4, 1/8 | 1/16 | 2 | 18 | 19 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 1/2, 0, 1/8 | 1/8 | 1 | 19 | 20 s | 3.1 GB | 4 x 1000 x 6 |
+  | 3 | 8, 0, 0 | 1/8 | 2 | 27 | 19 s | 3.0 GB | 4 x 1000 x 6 |
+  | 32 | 1/2, 1, 1 | 1/8 | 1 | 60 | 35 s | 3.2 GB | 4 x 250 x 64 |
+  | 128 | 1/2, 1, 1 | 1/8 | 1 | 60 | 264 s | 3.6 GB | 4 x 62 x 256 |
 
-  The runs at n = 3 went two at a time, the one at n = 32 alone. The times are with the imported Lean files already compiled; the
-  first run compiles them, 3 to 6 minutes more. At n = 3 the time does not grow visibly with J up to the cap of 96, so the cap stays there.
-- Earlier runs, not in this record, with the same generated proofs of links 1 to 3 but the four fixed certificates we had before, for
-  1/2, 1/4, 1/8, h = 1/8 and `H_max` = 2: n = 8 took 61 s and 3.4 GB, n = 16 took 337 s and 4.2 GB, n = 32 took 1012 to 1025 s and up to
-  6.9 GB. Plan for 7 GB at n = 32.
+  The runs at n = 3 went two at a time, those at n = 32 and n = 128 one after the other. Other jobs ran on the machine, so the
+  times are rough. They are with the imported Lean files already compiled; the first run compiles them, 3 to 6 minutes more. At n = 3
+  the time does not grow visibly with J up to the cap of 96, so the cap stays there.
 - `lean/check_links_chain.py` also gives Lean four wrong Lagrangians for n = 3, with the program unchanged, for chain-sextic.json and for
   chain-stiff.json: a1 of one spring doubled, q2 + q1 in place of q2 - q1, a wall spring missing, and a spring between 1 and 3 added.
-  Each time links 1 to 6 and 7a are all UNKNOWN, and Lean proves that the Lagrangian is not the chain.
+  The first one is also given at n = 128. Each time links 1 to 6 and 7a are all UNKNOWN, and Lean proves that the Lagrangian is not
+  the chain.
+- It gives the right Lagrangian of chain-stiff.json with one error in what Python derives from it. With q2 + q1 for q2 - q1 in one term of
+  the equation of particle 2, link 1 is UNKNOWN. With 2 a1 for a1 at one spring in the energy, link 2 is UNKNOWN. The other links keep
+  their status, and the exit code is 1.
 - The same script gives Lean eight wrong certificates for chain-stiff.json: the certificate of chain-sextic.json, its own with h = 1/4,
   with `H_max` = 2, with J = 20 for 60, for n = 4 (its N is 3), and with one number made smaller (K, then res0, then B). Each time links 1
   to 3 stay VERIFIED, links 4 to 7a are UNKNOWN, the exit code is 1, and Lean proves that the check of that certificate gives false.
@@ -161,15 +197,38 @@ which counts from 0). `link4_one_rho`: a program with the same positions and ano
 - `step.c` changed after `Chain.lean` was written: 7a UNKNOWN and 7b NOT TESTED, "the text in Chain.lean is not the text of step.c".
 
 Refused before Lean starts (exit 3), with the reason: a spring between second neighbours, a missing spring, two springs in one
-place, unequal springs, unequal masses or masses other than 1, a negative coefficient, n > 32, and the inputs of the table of
+place, unequal springs, unequal masses or masses other than 1, a negative coefficient, n > 128, and the inputs of the table of
 refused inputs above.
 
-**Why n stops at 32.** This is a limit of the generated proofs of links 1 to 3, not of the certificates, which go up to 1024. Those
-proofs are written out for each n: the text of link 1 has 0.35 million characters at n = 32 and 1.2 million at n = 64. From the times
-above we expect n = 64 to pass the 30 minutes we give Lean; we did not try it. We tried n = 1024 once, before the limit was set. It
-stopped in Python, at the recursion limit, before Lean started. With a deeper stack the derivation took 992 s and the proof of link 1
-had 269 million characters. We did not give that to Lean. For n = 16 and 32 we raised Lean's limits on the search for a proof
-(`maxRecDepth`, `maxHeartbeats`, and `maxSteps` of `simp`). They do not change what the kernel accepts.
+**Why n stops at 128.** It is the largest n that we ran with every link in its status. No theorem stops there: links 1 to 3 are proved for
+every n, and the certificates of links 4 to 6 go up to 1024. Time and memory do not stop it there either: the whole
+command took 137 s and 3.3 GB at n = 64, and 239 s and 264 s (two runs) and 3.6 GB at n = 128. We stopped at 128 because we
+have no complete run at n = 256, so whether it works, and what it costs, is not shown. What grows now is reading the printed
+statements, not proving them: for link 1 alone at n = 64 (76 s, measured with the style checks still on), 33 s went to type classes
+(mostly the unit vectors of the variables), 21 s to the style checks, 16 s to the rest of elaboration, and 3 s to the kernel.
+
+**What links 1 to 3 cost before.** The proofs used to be written out for each n: the proof of link 1 had 0.29 million characters at n = 32,
+and now it has about 100 at every n. We measured the old ones before we replaced them, for chain-stiff.json, one Lean file for each theorem,
+with the definitions in every file and earlier theorems assumed:
+
+| theorem, old proof | n = 8 | n = 16 | n = 32 |
+|---|---|---|---|
+| the definitions alone | 6 s, 2.9 GB | 16 s, 2.9 GB | 5 s, 2.9 GB |
+| `link1` | 37 s, 3.1 GB | 142 s, 3.8 GB | not finished after 14 min of CPU time |
+| `link2` | 30 s, 3.1 GB | 66 s, 3.6 GB | 872 s, 4.8 GB |
+| `energy_of_lagrangian` | 9 s, 2.9 GB | 12 s, 3.0 GB | 102 s, 3.3 GB |
+| `is_the_chain` | 7 s, 2.9 GB | 8 s, 3.0 GB | 23 s, 3.1 GB |
+| `link3` | 6 s, 2.9 GB | 8 s, 2.9 GB | 18 s, 3.0 GB |
+| links 4 to 7a | 13 s, 3.1 GB | 14 s, 3.1 GB | 25 s, 3.1 GB |
+
+Other jobs ran at the same time, at n = 32 so many that the machine swapped, so the times at n = 32 are too long: the
+record of the old proofs has 1013 s for the whole run at n = 32. The definitions at n = 16 were read from a cold disk cache.
+The slow part was the search for the proofs of links 1 and 2, not the statements. With the proofs left out, links 1 and 2 took 8 s and 9 s at n = 16. Lean's profiler for link 1 at n = 16 (142 s): 52 s `simp`, 49 s other
+tactics, 12 s the kernel, 6 s type classes, 0.5 s `ring`. For link 2 (66 s): 20 s `simp`, 16 s the kernel, 12 s other tactics, 4 s
+type classes, 2 s `ring`. The Python part took 7 s at n = 8 and 16 and 3 s at n = 32.
+
+The generated file turns Lean's style checks off and raises two limits on the search for a proof (`linter.all`, `maxRecDepth`,
+`maxHeartbeats`). They do not change what the kernel accepts.
 
 ## What is not shown
 
@@ -177,7 +236,8 @@ had 269 million characters. We did not give that to Lean. For n = 16 and 32 we r
 - **The indices.** The reader checks them. No theorem says that it does so correctly.
 - Phase, position along the orbit, symplecticity. Links 5 and 6 bound the energy only, and link 5 is not exact conservation.
 - That the midpoint rule follows from L. It is an input. The program solves its equations only up to the defect.
-- Links 1 to 3 and 7 for n > 32; links 4 to 6 for n > 32, except for the one potential above, up to n = 1024.
+- Links 4 to 7 for n > 128, except links 4 to 6 for the one potential above, up to n = 1024. Links 1 to 3 are proved for every n
+  about `chainL n`, `chainH n` and `chainLd n`; for n > 128 no printed text was compared with them.
 - Anything for inputs without a certificate, for unequal springs or for unequal masses.
 
 ## Weaker than for one particle
@@ -186,4 +246,4 @@ had 269 million characters. We did not give that to Lean. For n = 16 and 32 we r
   6.8e-14 (n = 3) against 8.5e-15 in link 6. So some potentials are refused for the chain and not
   for one particle: 1/2, 1, 1 with h = 1/8 and H <= 2 is accepted there ([sextic-stiff.json](sextic-stiff.json)).
 - A wrong chain gives UNKNOWN, never REFUTED: this command does not search for a counterexample.
-- Links 1 to 3 and 7a are checked for one n at a time.
+- The command checks one n at a time. Only links 1 to 3 have a theorem for every n.

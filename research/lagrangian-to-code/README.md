@@ -240,7 +240,7 @@ The first two steps do keep H, so calling links 5 and 6 VERIFIED for them would 
 Links 5 and 6 are UNKNOWN for them because their theorems are about our program and no other proof is tried. A rejected
 proof, as in the last row, does not show that the statement is false.
 
-For n particles joined by springs, links 1 to 7, for n up to 32 and the numbers of an input file: [CHAIN_LINKS.md](CHAIN_LINKS.md).
+For n particles joined by springs, links 1 to 7, for n up to 128 and the numbers of an input file: [CHAIN_LINKS.md](CHAIN_LINKS.md).
 
 ## Third system: even polynomial potentials
 

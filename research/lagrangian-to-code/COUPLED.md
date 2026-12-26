@@ -6,7 +6,7 @@ q' = q + h m, p' = 2m - p. Chain with fixed ends: n+1 bonds, r_b = q_b - q_(b-1)
 **Proved**, exact arithmetic, any finite n, any real B (`lean/CoupledExact.lean`): the change of H is sum_i 2 m_i (m_i - G_i(m)); it
 is 0 for a solved step; G contracts in the maximum norm with factor 2 h^2 K for a chain. **Proved**, binary64 rounding, every n up to
 the N of a certificate: the energy bound of one step and of k steps (`lean/ChainBound.lean`, section "What is proved" below).
-**Proved**, links 1 to 6 from the Lagrangian to `chainProg n D J`, for the n <= 32, the potential, h and H_max of an input file, if our
+**Proved**, links 1 to 6 from the Lagrangian to `chainProg n D J`, for the n <= 128, the potential, h and H_max of an input file, if our
 search finds a certificate that Lean accepts ([CHAIN_LINKS.md](CHAIN_LINKS.md)). For the sextic at h = 1/8, with J = 20 for H <= 1
 and J = 35 for H <= 2, links 4 to 6 are proved for every n <= 1024. The command also writes the C, with loops, and Lean reads it back as `chainProg n D J` (7a, given the reader in [C_LOOP_READER.md](C_LOOP_READER.md)).
 **Tested**: that C, compiled, bit for bit (7b).
