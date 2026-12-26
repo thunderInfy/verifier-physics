@@ -2408,5 +2408,11 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   From sha256 `a08da34f695d996c234731071adbf153fd4c0962a27691f5a1bb27fb42427723` to
   `docs/systems.md` (sha256 `375a947836e7798461fe31488bb9f8e66779994378a5ba11f43169fdf5ae0c6a`). The writer brief,
   spec keys, historical readings and scores are unchanged.
+- 2026-12-26, after the line above. **SSP claims about data in an interval.** A spec may write
+  `claims.ssp.state_range` (`docs/schemes.md`, `physverify/schemes/state_range.py`). The all-n layer refuses such a
+  spec, because its statement does not restrict the data. No spec of any set has the key, so no reading and no
+  verdict changes. `physverify/all_n.py` changes from sha256
+  `8d9d58aa3c9e8083b3a28c6c47e39f5fc993cb4eb0680ac12bf03a8a20b68f91` to
+  `bf9989689adc0aa94c395d30447a874a8557f914b1aff51158c728591afd8d10`. The documents given to spec writers do not change.
 
 <!-- later-readings-followup:end -->
