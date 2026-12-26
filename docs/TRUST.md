@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-123 files, 2,394 top-level functions and classes, 33,879 lines.
+123 files, 2,395 top-level functions and classes, 33,891 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1434 | 20,633 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1435 | 20,645 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,086 | 11 |
 | io | 165 | 1,997 | 187 |
 | utils | 138 | 1,070 | 286 |
 | services | 548 | 0 | 7,384 |
 | cli | 67 | 231 (bench plumbing, run decisions and reporting) | 982 |
-| total | 2,394 | 25,017 | 8,862 |
+| total | 2,395 | 25,029 | 8,862 |
 
-So 74% of the package is trusted today, and kernel/ would hold 20,645 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 20,657 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -193,6 +193,9 @@ The total is 25,017 of 33,781 (74%).
 
 The warning about spec keys that no check reads (2026-12-26, `spec_keys.py`) adds 98 untrusted lines. The total is
 25,017 of 33,879 (74%).
+
+The recursion limit that `derive`, `preamble` and `lean_items` of `pipeline_chain.py` raise is put back when they end (2026-12-26,
+`deep`). That adds 12 trusted lines. The total is 25,029 of 33,891 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
@@ -386,7 +389,7 @@ domain, io, utils, kernel, services, cli.
 | `pipeline_family.py` | `load`, `_terms`, `_numbers`, `_number` | io | T | reads the input and refuses all but these potentials, this rule and short dyadic values |
 | `pipeline_family.py` | `generator`, `decimal`, `slope`, `numeric`, `certificate`, `Derived`, `_symbolic_slope`, `_defect`, `derive`, `starts` | services | U | derives D, the program and the defect of link 4 from L and searches for the certificate (research/lagrangian-to-code/lean/StepBoundGen.py); every result is in a statement Lean decides |
 | `pipeline_family.py` | `write` | cli | U | writes the derived files; pipeline.py:run_files reads step.c and Chain.lean back from the disk, and `same_text` compares them |
-| `pipeline_chain.py` | `program`, `preamble`, `definitions`, `lean_items`, `text_items`, `energy`, `slope_definition`, `spring_definitions`, `_dyadic`, `link_statements`, `Window`, `window`, `root_above`, `step_bounds`, `_up`, `_what`, `_trust`, `rows`, `summary`, `run_chain`, (module level) | kernel | T | links 1 to 7 for n particles between two walls: writes the statement of each link (with the predicates of research/lagrangian-to-code/lean/LinksChain.lean, about the program `chainProg n springD J` of ChainProgram.lean, where `slope_definition` writes springD with the numbers of the input) and the text of the rows; the verdict comes from pipeline.py:judge, VERIFIED only if Lean accepts every theorem the link needs, among them that the Lagrangian of the file is the chain and that `check` accepts the certificate of the input; `window` rounds the numbers of links 4 to 6 up from the certificate, and Lean proves that they are large enough; `root_above`, `step_bounds` and `_up` print the proved bounds, rounded up; `text_items` writes the three theorems of link 7a about the statement of link 6, and `rows` gives 7a VERIFIED only with all of them, with link 6 VERIFIED, and with the same bytes in step.c and in the Lean file; that every index is inside its array is checked by the trusted reader CLoopReader.lean and not proved; `energy` is used for the starts and the note of 7b, and no VERIFIED reads it; a wrong statement or a wrong row text is VERIFIED on another claim. The module level also holds the proof texts, which Lean judges |
+| `pipeline_chain.py` | `deep`, `program`, `preamble`, `definitions`, `lean_items`, `text_items`, `energy`, `slope_definition`, `spring_definitions`, `_dyadic`, `link_statements`, `Window`, `window`, `root_above`, `step_bounds`, `_up`, `_what`, `_trust`, `rows`, `summary`, `run_chain`, (module level) | kernel | T | links 1 to 7 for n particles between two walls: writes the statement of each link (with the predicates of research/lagrangian-to-code/lean/LinksChain.lean, about the program `chainProg n springD J` of ChainProgram.lean, where `slope_definition` writes springD with the numbers of the input) and the text of the rows; the verdict comes from pipeline.py:judge, VERIFIED only if Lean accepts every theorem the link needs, among them that the Lagrangian of the file is the chain and that `check` accepts the certificate of the input; `window` rounds the numbers of links 4 to 6 up from the certificate, and Lean proves that they are large enough; `root_above`, `step_bounds` and `_up` print the proved bounds, rounded up; `text_items` writes the three theorems of link 7a about the statement of link 6, and `rows` gives 7a VERIFIED only with all of them, with link 6 VERIFIED, and with the same bytes in step.c and in the Lean file; that every index is inside its array is checked by the trusted reader CLoopReader.lean and not proved; `energy` is used for the starts and the note of 7b, and no VERIFIED reads it; `deep` runs `derive`, `preamble` and `lean_items` with a higher recursion limit and hands their results on; a wrong statement or a wrong row text is VERIFIED on another claim. The module level also holds the proof texts, which Lean judges |
 | `pipeline_chain.py` | `load`, `_number`, `_value`, `_potential`, `_masses`, `_springs`, `checker`, `lean_source`, `lean_check`, `_python`, `assignments`, `c_bits`, `python_bits`, `c_test` | io | T | reads the input and refuses all but n equal particles joined by equal springs with short dyadic numbers; prints the Lean file, compiles the Lean files it imports (check_links_chain.py) and runs it through lean_backend.check_batch; compiles the bytes of step.c and compares the program bit for bit in Python doubles with the assignment list that `assignments` writes from the Lean definition (TESTED, never VERIFIED) |
 | `pipeline_chain.py` | `Derived`, `stretches`, `certificate`, `summands`, `check_motion`, `derive`, `lag_index`, `links_proof`, `c_text`, `starts` | services | U | writes the Lagrangian in n coordinates, derives the equations of motion, the energy and the discrete Lagrangian, searches for the certificate (research/lagrangian-to-code/lean/ChainBoundGen.py), and writes the proof text of links 4 to 6; every result is in a statement Lean decides. `c_text` calls the printer chain_c.py, whose text Lean reads back; `starts` picks the starts of the test 7b |
 | `pipeline_chain.py` | `write`, `main` | cli | U | writes the derived files, prints the rows and returns the exit code |

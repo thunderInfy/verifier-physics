@@ -143,7 +143,7 @@ def test_the_recursion_limit_is_as_before_after_a_derive_that_raises(limit_1000)
 
 def test_a_sum_that_is_too_deep_is_still_refused_after_a_derive(limit_1000):
     """physverify/schemes refuses it by the recursion limit, so a limit that stays high would let it through."""
-    derived()
+    derived(pc.LARGEST)
     spec = schemes.load(ROOT / "specs/shallow-water/broken-shallow-water-roe-order1.json")
     spec["scheme"]["numerical_flux"][1] += " + " + "+".join(["hL"] * 3000)
     with pytest.raises(limits.OutsideBounds, match="recursion"):
