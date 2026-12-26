@@ -3,8 +3,9 @@
 The scheme and the notation of `RESULT.md`. Data in [0, 1] with largest value 1, so ν = λM = λ. The proofs give, for ν above 2/3,
 data whose **final** value after one whole step is above 1. Nothing is said about which inner stage leaves the range.
 
-The Lean proofs (`rk2_fails`, `rk3_fails` and the step limits in `lean/PhysVerify/BurgersRange.lean`) are what the checker cites.
-They follow the text below with the changes listed at the end. Where the two differ, the Lean file is the proof.
+The Lean proofs are in `lean/PhysVerify/BurgersRange.lean`: `rk2_fails`, `rk3_fails` and the step limits. They follow the text below
+with the changes listed at the end. Where the two differ, the Lean file is the proof. The checker cites the range theorems and the
+step limits, not `rk2_fails` and `rk3_fails`; above 2/3 it refutes by an exact replay of the data.
 
 ## Data and grid
 

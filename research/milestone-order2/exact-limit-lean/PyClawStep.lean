@@ -54,7 +54,7 @@ def PyClawLimiter.number : PyClawLimiter → ℕ
   | .vanLeer => 3
   | .mc => 4
 
-/-- The bodies in `pyclaw/limiters/tvd.py`: `minmod_limiter` l.141-152; `superbee_limiter` l.155-170 (the largest of 0,
+/-- The bodies in `pyclaw/limiters/tvd.py` of PyClaw 5.15.0: `minmod_limiter` l.141-152; `superbee_limiter` l.155-170 (the largest of 0,
 `min(1, 2r)` and `min(0, r)`); entry 3, l.452; `mc_limiter` l.172-185. -/
 def pyLimiter : PyClawLimiter → α → α
   | .minmod, r => max 0 (min 1 r)
@@ -104,13 +104,13 @@ def pyclawStep (lim : PyClawLimiter) (efix : Bool) (nu : α) (u : ZMod N → α)
 
 /-! ### The same step in the notation of `PhysVerify/BurgersOrder2.lean` -/
 
-/-- PyClaw's Python limiter 2 (it is not superbee). -/
+/-- The Python limiter 2 of PyClaw 5.15.0 (it is not superbee). -/
 def pyclawPySuperbee (r : α) : α := max 0 (min 1 (2 * r))
 
 /-- Van Leer, `2r/(1 + r)` for `r > 0`, else 0. -/
 def vanLeer (r : α) : α := if 0 < r then 2 * r / (1 + r) else 0
 
-/-- Textbook superbee, `max(0, min(1, 2r), min(2, r))`. PyClaw's Python limiter table does not have it. -/
+/-- Textbook superbee, `max(0, min(1, 2r), min(2, r))`. The Python limiter table of PyClaw 5.15.0 does not have it. -/
 def superbee (r : α) : α := max 0 (max (min 1 (2 * r)) (min 2 r))
 
 /-- The limiter's function. -/

@@ -14,19 +14,24 @@ import PhysVerify.SSP
 
 The scheme and the proof are in research/burgers-muscl-range/RESULT.md. `flux` is the one of
 research/muscl-hancock/lean/RusanovLimit.lean; the faces are not: here there is no half step in time.
-Everything is over any linearly ordered field, so the statements hold for exact rationals; tests/test_burgers_range_seam.py
-compares these definitions with the checker's step there.
+Everything is over any linearly ordered field, Archimedean for `rk3_fails` and `near_root`, so the statements hold for exact
+rationals; tests/test_burgers_range_seam.py compares these definitions with the checker's step there. `lam = dt/dx`, and
+`lam >= 0` in every statement on the range.
 
-* `stage_local`: if `lam * M <= 2/3`, the new value is between the least and the greatest of the three cells `i-1, i, i+1`.
-* `stage_iff`: the five-cell range is kept for all data of size at most `M` iff `lam * M <= 2/3`.
-* `euler_range_iff`: on a periodic grid of at least five cells, one Euler stage keeps `[lo, hi]` (`lo < hi`) for all data in it
-  iff `lam * max |lo| |hi| <= 2/3`. The direction `euler_range` needs neither five cells nor `lo < hi`.
-* `rk3_range`: on a periodic grid, every stage of SSP-RK3 keeps `[lo, hi]` if `lam * max |lo| |hi| <= 2/3`.
+* `stage_local`: if `lam >= 0` and `lam * M <= 2/3`, the new value is between the least and the greatest of the three cells `i-1, i, i+1`.
+* `stage_iff`: for `lam >= 0` and `M > 0`, the five-cell range is kept for all data of size at most `M` iff `lam * M <= 2/3`.
+* `euler_range_iff`: for `lam >= 0`, on a periodic grid of at least five cells, one Euler stage keeps `[lo, hi]` (`lo < hi`) for
+  all data in it iff `lam * max |lo| |hi| <= 2/3`. The direction `euler_range` needs neither five cells nor `lo < hi`.
+* `rk3_range`: on a periodic grid, every stage of SSP-RK3 keeps `[lo, hi]` if `dx > 0`, `dt >= 0` and
+  `lam * max |lo| |hi| <= 2/3`.
 * `rk2_range`: the same for SSP-RK2.
-* `rk2_fails`: on five or more cells, SSP-RK2 leaves the range for every `2/3 < nu < 1`, `nu = lam * M`.
-* `rk3_fails`, `rk3_fails_param`: on seven or more cells, SSP-RK3 leaves the range for every `2/3 < nu <= 2/3 + 1/384`.
-* `euler_step_limit`, `rk2_step_limit`, `rk3_step_limit`: `2/3` is the largest step LIMIT that keeps the final value in
-  `[lo, hi]` for all data in it, on every interval `lo < hi`.
+* `rk2_fails`: on five or more cells, SSP-RK2 with `lam = nu` leaves the range `[0, 1]` for every `2/3 < nu < 1`. This is the case
+  `M = 1`; other `M > 0` follow by `rk2Final_scale` with `nu = lam * M`.
+* `rk3_fails`: on seven or more cells, SSP-RK3 with `lam = nu` leaves the range `[0, 1]` for every `2/3 < nu <= 2/3 + 1/384`, over
+  an Archimedean field. Other `M > 0` follow by `rk3Final_scale`. `rk3_fails_param` holds over any ordered field, but only for
+  `nu = 2(1+q^2)/3` with `q` in the field; over the rationals that leaves out most `nu`.
+* `euler_step_limit`, `rk2_step_limit` (five or more cells), `rk3_step_limit` (seven or more cells): `2/3` is the largest step
+  LIMIT that keeps the final value in `[lo, hi]` for all data in it, on every interval `lo < hi`.
 
 Not proved: that SSP-RK3 fails for every single `nu` between `2/3 + 1/384` and 1, and anything about SSP-RK3 above `2/3` on five
 or six cells. The failures are about the final value; nothing is said about which inner stage leaves the range.
@@ -320,7 +325,7 @@ theorem max_cell {lam M ull ul u ur urr : K} (hl : 0 ≤ lam) (h : lam * M ≤ 2
 
 /-! ## Statement 1 -/
 
-/-- One Euler stage with `lam * M <= 2/3`: the new value is within the range of the three cells `i-1, i, i+1`. -/
+/-- One Euler stage with `lam >= 0` and `lam * M <= 2/3`: the new value is within the range of the three cells `i-1, i, i+1`. -/
 theorem stage_local {lam M ull ul u ur urr : K} (_hM : 0 ≤ M) (_h0 : |ull| ≤ M) (h1 : |ul| ≤ M) (h2 : |u| ≤ M)
     (h3 : |ur| ≤ M) (_h4 : |urr| ≤ M) (hl : 0 ≤ lam) (h : lam * M ≤ 2 / 3) :
     min ul (min u ur) ≤ step lam ull ul u ur urr ∧ step lam ull ul u ur urr ≤ max ul (max u ur) := by
@@ -362,7 +367,8 @@ theorem step_failing {lam M e : K} (he : 0 < e) (hM : 2 * e ≤ M) :
     max_eq_right (by linarith : M - e + e / 2 ≤ M), max_eq_right (by linarith : M - 2 * e ≤ M - e - e / 2)]
   ring
 
-/-- One Euler stage keeps the range of the five cells, for all data of size at most `M`, exactly when `lam * M <= 2/3`. -/
+/-- For `lam >= 0` and `M > 0`, one Euler stage keeps the range of the five cells, for all data of size at most `M`, exactly
+when `lam * M <= 2/3`. -/
 theorem stage_iff {lam M : K} (hl : 0 ≤ lam) (hM : 0 < M) :
     (∀ ull ul u ur urr : K, |ull| ≤ M → |ul| ≤ M → |u| ≤ M → |ur| ≤ M → |urr| ≤ M →
       min ull (min ul (min u (min ur urr))) ≤ step lam ull ul u ur urr ∧
@@ -534,7 +540,7 @@ theorem euler_range_needs {lam lo hi : K} (hN : 5 ≤ N) (hlt : lo < hi) (hl : 0
   rw [k2] at key
   linarith [mul_pos he0 hd0]
 
-/-- One Euler stage on a periodic grid of at least five cells keeps `[lo, hi]`, `lo < hi`, for all data in `[lo, hi]`,
+/-- For `lam >= 0`, one Euler stage on a periodic grid of at least five cells keeps `[lo, hi]`, `lo < hi`, for all data in `[lo, hi]`,
 exactly when `lam * max |lo| |hi| <= 2/3`. -/
 theorem euler_range_iff {lam lo hi : K} (hN : 5 ≤ N) (hlt : lo < hi) (hl : 0 ≤ lam) :
     (∀ v : ZMod N → K, (∀ j, lo ≤ v j ∧ v j ≤ hi) → ∀ j, lo ≤ euler lam v j ∧ euler lam v j ≤ hi)
@@ -553,7 +559,7 @@ theorem euler_range_iff {lam lo hi : K} (hN : 5 ≤ N) (hlt : lo < hi) (hl : 0 �
     exact ⟨by linarith [k.2], by linarith [k.1]⟩
 
 /-- Every stage of SSP-RK3 (`ssprk33` of PhysVerify/SSP.lean; stage 3 is the new time level) keeps `[lo, hi]` when
-`dt/dx * max |lo| |hi| <= 2/3`. -/
+`dx > 0`, `dt >= 0` and `dt/dx * max |lo| |hi| <= 2/3`. -/
 theorem rk3_range {dx dt lo hi : K} (hdx : 0 < dx) (hdt : 0 ≤ dt) (h : dt / dx * max |lo| |hi| ≤ 2 / 3)
     {u : ℕ → ZMod N → K} (hu : (PhysVerify.SSP.ssprk33 : PhysVerify.SSP.ShuOsher K).Stages (rhs dx) dt u)
     (h0 : ∀ j, lo ≤ u 0 j ∧ u 0 j ≤ hi) : ∀ i ≤ 3, ∀ j, lo ≤ u i j ∧ u i j ≤ hi := by
@@ -609,7 +615,7 @@ theorem leftFace_flat (a : K) : leftFace a 1 1 = 1 := by
 theorem leftFace_flat' (b : K) : leftFace 1 1 b = 1 := by
   rw [leftFace, minmod_opposite (by simp)]; ring
 
-/-- Three equal cells: the middle one does not change, whatever the outer two are. -/
+/-- Three cells equal to 1: the middle one does not change, whatever the outer two are. -/
 theorem step_flat (lam a b : K) : step lam a 1 1 1 b = 1 := by
   rw [step, rightFace_flat, rightFace_flat, leftFace_flat', leftFace_flat]; ring
 
@@ -692,10 +698,10 @@ theorem step_dip_second {lam e s : K} (hs : 0 ≤ s) (hse : s ≤ e) (hz : e + s
 section Final
 variable {N : ℕ}
 
-/-- The new value of SSP-RK2 (`ssprk22`), from two Euler stages. -/
+/-- The new value of SSP-RK2, from two Euler stages. `rk2Final_of_stages`: it is stage 2 of `ssprk22`. -/
 def rk2Final (lam : K) (v : ZMod N → K) : ZMod N → K := fun j => 1 / 2 * v j + 1 / 2 * euler lam (euler lam v) j
 
-/-- The new value of SSP-RK3 (`ssprk33`), from three Euler stages. -/
+/-- The new value of SSP-RK3, from three Euler stages. `rk3Final_of_stages`: it is stage 3 of `ssprk33`. -/
 def rk3Final (lam : K) (v : ZMod N → K) : ZMod N → K := fun j =>
   1 / 3 * v j + 2 / 3 * euler lam (fun k => 3 / 4 * v k + 1 / 4 * euler lam (euler lam v) k) j
 
@@ -715,10 +721,38 @@ theorem rk3Final_eq {lam : K} {v w1 w2 w3 : ZMod N → K} (h1 : ∀ j, w1 j = eu
   obtain rfl : w2 = fun k => 3 / 4 * v k + 1 / 4 * euler lam (euler lam v) k := funext h2
   exact funext h3
 
+/-- Stage 2 of `ssprk22` with the right-hand side `rhs dx` is `rk2Final` at `lam = dt/dx`. -/
+theorem rk2Final_of_stages {dx dt : K} {u : ℕ → ZMod N → K}
+    (hu : (PhysVerify.SSP.ssprk22 : PhysVerify.SSP.ShuOsher K).Stages (rhs dx) dt u) : u 2 = rk2Final (dt / dx) (u 0) := by
+  refine rk2Final_eq (w1 := u 1) (fun j => ?_) (fun j => ?_)
+  · have k := congrFun (hu 1 (by norm_num) (by change 1 ≤ 2; norm_num)) j
+    simp [PhysVerify.SSP.ssprk22] at k
+    rw [k, euler_eq]
+  · have k := congrFun (hu 2 (by norm_num) (by change 2 ≤ 2; norm_num)) j
+    simp [PhysVerify.SSP.ssprk22, Finset.sum_range_succ] at k
+    rw [k, ← euler_eq]
+    ring
+
+/-- Stage 3 of `ssprk33` with the right-hand side `rhs dx` is `rk3Final` at `lam = dt/dx`. -/
+theorem rk3Final_of_stages {dx dt : K} {u : ℕ → ZMod N → K}
+    (hu : (PhysVerify.SSP.ssprk33 : PhysVerify.SSP.ShuOsher K).Stages (rhs dx) dt u) : u 3 = rk3Final (dt / dx) (u 0) := by
+  refine rk3Final_eq (w1 := u 1) (w2 := u 2) (fun j => ?_) (fun j => ?_) (fun j => ?_)
+  · have k := congrFun (hu 1 (by norm_num) (by change 1 ≤ 3; norm_num)) j
+    simp [PhysVerify.SSP.ssprk33] at k
+    rw [k, euler_eq]
+  · have k := congrFun (hu 2 (by norm_num) (by change 2 ≤ 3; norm_num)) j
+    simp [PhysVerify.SSP.ssprk33, Finset.sum_range_succ] at k
+    rw [k, ← euler_eq]
+    ring
+  · have k := congrFun (hu 3 (by norm_num) (by change 3 ≤ 3; norm_num)) j
+    simp [PhysVerify.SSP.ssprk33, Finset.sum_range_succ] at k
+    rw [k, ← euler_eq]
+    ring
+
 /-! ### Up to `2/3` the range is kept -/
 
 /-- Every stage of SSP-RK2 (`ssprk22` of PhysVerify/SSP.lean; stage 2 is the new time level) keeps `[lo, hi]` when
-`dt/dx * max |lo| |hi| <= 2/3`. -/
+`dx > 0`, `dt >= 0` and `dt/dx * max |lo| |hi| <= 2/3`. -/
 theorem rk2_range {dx dt lo hi : K} (hdx : 0 < dx) (hdt : 0 ≤ dt) (h : dt / dx * max |lo| |hi| ≤ 2 / 3)
     {u : ℕ → ZMod N → K} (hu : (PhysVerify.SSP.ssprk22 : PhysVerify.SSP.ShuOsher K).Stages (rhs dx) dt u)
     (h0 : ∀ j, lo ≤ u 0 j ∧ u 0 j ≤ hi) : ∀ i ≤ 2, ∀ j, lo ≤ u i j ∧ u i j ≤ hi := by
@@ -740,7 +774,7 @@ theorem rk2_range_written {lam lo hi : K} (hl : 0 ≤ lam) (h : lam * max |lo| |
     intro i hi0 hi
     change i ≤ 2 at hi
     interval_cases i <;> funext j
-    · simp [u, PhysVerify.SSP.ssprk22, Finset.sum_range_succ, h1, h2, hE]
+    · simp [u, PhysVerify.SSP.ssprk22, h1, hE]
     · simp [u, PhysVerify.SSP.ssprk22, Finset.sum_range_succ, h1, h2, hE]
       ring
   have k := rk2_range (u := u) one_pos hl (by rwa [div_one]) hu hv
@@ -1310,8 +1344,10 @@ theorem rk3Final_mirror (lam : K) (v : ZMod N → K) (j : ZMod N) :
   obtain ⟨w, hw⟩ : ∃ w : ZMod N → K, w = fun i => 3 / 4 * v i + 1 / 4 * euler lam (euler lam v) i := ⟨_, rfl⟩
   rw [rk3Final, h' w (fun i => by rw [hw]), h, rk3Final, ← hw]; ring
 
-/-- From failing data near 1 to every interval: `T` scales and mirrors like the Euler stage, and for every `c > 2/3` and
-every `r > 0` some `nu <= c` has data in `[1-r, 1]` with a value above 1. -/
+/-- From failing data near 1 to every interval, for one given `c`. Hypotheses: `T` scales and mirrors like the Euler stage
+(`scale`, `mirror`); if this `c` is above `2/3`, then for every `r > 0` some `0 <= nu <= c` has data in `[1-r, 1]` with a value
+above 1 (`fails`); and `T` keeps `[lo, hi]` up to the limit `c` (`hs`). Then `c <= 2/3`. The failure is assumed here; the step
+limits below prove it for their `T`. -/
 theorem limit_of_failure {T : K → (ZMod N → K) → ZMod N → K} {lo hi c : K} (hlt : lo < hi)
     (scale : ∀ M : K, 0 < M → ∀ lam v j, T lam (fun i => M * v i) j = M * T (lam * M) v j)
     (mirror : ∀ lam v j, T lam (fun k => -v (-k)) j = -T lam v (-j))

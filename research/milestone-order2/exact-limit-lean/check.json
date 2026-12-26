@@ -2,7 +2,7 @@
  "sources": {
   "lean/PhysVerify/Harten.lean": "ecb9f27c2aeb1d0ae24f52c1d7de6c13ee2f1d72d0b537dd91e71712ec49ab4a",
   "lean/PhysVerify/BurgersOrder2.lean": "170291398f224a2cfabb68ba91cb65b9125d03b1b4f5ff7b3700741e744c07df",
-  "research/milestone-order2/exact-limit-lean/PyClawStep.lean": "25bf66abad9f6daf01040e1342d6c212330fe4282f5422f5aaf51256ad94d69c",
+  "research/milestone-order2/exact-limit-lean/PyClawStep.lean": "2cdf282ce0b99f615dfc5b4e9135ab1431b492c9dac18252865171ec1166823f",
   "research/milestone-order2/exact-limit-lean/Enough.lean": "f5f4796ea864c1b90b42033ff6a3151927b687dc6c36ce88c48b73ebc77b1cf0",
   "research/milestone-order2/exact-limit-lean/NotAbove.lean": "297a0c0557ea6677b80f8d9b2453e6237c8dec459c9ab6f7de2f0233da400b4a",
   "research/milestone-order2/exact-limit-lean/ClassLimit.lean": "da3c7a106ea99fc5bbfbe202e3cbf5aac88481d08f152a1d8bfa5b565d4feb5b",
@@ -19,47 +19,47 @@
  "runs": {
   "PhysVerify/Harten": {
    "exit": 0,
-   "wall_s": 70.67,
-   "peak_kb": 2118936
+   "wall_s": 80.2,
+   "peak_kb": 2099036
   },
   "PhysVerify/BurgersOrder2": {
    "exit": 0,
-   "wall_s": 83.97,
-   "peak_kb": 2187404
+   "wall_s": 30.93,
+   "peak_kb": 2196896
   },
   "PyClawStep": {
    "exit": 0,
-   "wall_s": 10.45,
-   "peak_kb": 2119624
+   "wall_s": 4.24,
+   "peak_kb": 2123908
   },
   "Enough": {
    "exit": 0,
-   "wall_s": 86.08,
-   "peak_kb": 2194968
+   "wall_s": 26.08,
+   "peak_kb": 2205772
   },
   "NotAbove": {
    "exit": 0,
-   "wall_s": 76.78,
-   "peak_kb": 2197248
+   "wall_s": 52.15,
+   "peak_kb": 2205072
   },
   "ClassLimit": {
    "exit": 0,
-   "wall_s": 39.65,
-   "peak_kb": 2139732
+   "wall_s": 15.77,
+   "peak_kb": 2152404
   },
   "Excess": {
    "exit": 0,
-   "wall_s": 23.87,
-   "peak_kb": 2136292
+   "wall_s": 7.47,
+   "peak_kb": 2145872
   },
   "Changed": {
    "exit": 0,
-   "wall_s": 13.55,
-   "peak_kb": 2104340
+   "wall_s": 3.75,
+   "peak_kb": 2115424
   }
  },
- "wall_s": 405.0,
- "peak_kb": 2197248,
+ "wall_s": 220.6,
+ "peak_kb": 2205772,
  "axioms": {
   "pyclawStep_false": [
    "Classical.choice",

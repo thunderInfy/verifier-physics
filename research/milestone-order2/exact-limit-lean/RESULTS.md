@@ -275,7 +275,7 @@ The proof follows the note, with these differences.
 
 ## The recorded run
 
-`check.json`: eight modules, one Lean process at a time, 405.0 s in all, peak 2.10 GiB. That includes `Harten.lean` and
+`check.json`: eight modules, one Lean process at a time, 220.6 s in all, peak 2.10 GiB. That includes `Harten.lean` and
 `BurgersOrder2.lean`, compiled from source and unchanged.
 
 Each change below is made in `Enough.lean`, and the proof is kept. Lean rejects all three.

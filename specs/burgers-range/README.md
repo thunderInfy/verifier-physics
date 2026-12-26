@@ -13,7 +13,7 @@ Hand-written specs of one claim (`claims.ssp.state_range`, see docs/schemes.md):
 | `broken-burgers-range-ssprk22-just-above.json` | SSP-RK2 | 2/3 + 1/10^6 | REFUTED, exact replay on five cells |
 | `broken-burgers-range-ssprk33-just-above.json` | SSP-RK3 | 2/3 + 1/10^6 | REFUTED, exact replay on seven cells |
 
-In the last two the overshoot is far below the rounding of double precision; the exact replay shows it, a run in doubles does not. They
+In the last two the overshoot is far below the rounding of double precision; the exact replay shows it, a run in doubles may not. They
 refute the step limit, not any particular run.
 
 VERIFIED needs the theorems of `lean/PhysVerify/BurgersRange.lean` accepted in the measured Lean store, else UNKNOWN. The scheme is

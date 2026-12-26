@@ -20,7 +20,7 @@ step in time: this is not the MUSCL-Hancock scheme of `research/muscl-hancock/`,
 
 ## Statements
 
-All over any linearly ordered field (so ℚ and ℝ).
+All over any linearly ordered field (so ℚ and ℝ), except `rk3_fails`, where the field is also Archimedean (ℚ and ℝ are).
 
 1. `stage_local`: if M ≥ 0, the five cells i−2, ..., i+2 are at most M in size, λ ≥ 0 and λM ≤ 2/3, then
    min(u_{i−1}, u_i, u_{i+1}) ≤ v ≤ max(u_{i−1}, u_i, u_{i+1}).
@@ -34,8 +34,8 @@ All over any linearly ordered field (so ℚ and ℝ).
 6. `rk2_range`, `rk2_range_written`: statement 3 for SSP-RK2 (`ssprk22`).
 7. `rk2_fails`: for N ≥ 5 and every ν with 2/3 < ν < 1 there are data in [0, 1], with 1 taken, whose value after one whole step of
    SSP-RK2 with λ = ν is above 1 in some cell.
-8. `rk3_fails`: the same for SSP-RK3, N ≥ 7 and 2/3 < ν ≤ 2/3 + 1/384, over an Archimedean field (ℚ and ℝ are). `rk3_fails_param` is
-   the form ν = 2(1 + q²)/3, 0 < q ≤ 1/16, over any ordered field, with data in [1 − 2e, 1] for any 0 < e ≤ q.
+8. `rk3_fails`: the same for SSP-RK3, N ≥ 7 and 2/3 < ν ≤ 2/3 + 1/384, over an Archimedean field. `rk3_fails_param` covers only
+   ν = 2(1 + q²)/3 with q in the field, 0 < q ≤ 1/16, over any ordered field, with data in [1 − 2e, 1] for any 0 < e ≤ q.
 9. `euler_step_limit`, `rk2_step_limit` (N ≥ 5), `rk3_step_limit` (N ≥ 7): for lo < hi and c > 0, the final value stays in [lo, hi]
    for all data in [lo, hi] and all λ ≥ 0 with λ max(|lo|, |hi|) ≤ c, if and only if c ≤ 2/3.
 
@@ -108,8 +108,30 @@ Two theorems of the same chapter are closer in kind: they are maximum principles
   neighbour's. In 1-D its Γ is 2, so near a constant state K > 0 the step condition is 2λK ≤ 1.
 
 **The three-cell maximum principle is therefore known for this scheme at a smaller step** (at best 1/2 in these terms). What this
-file adds is the step 2/3 in max|u| for this flux, and data showing that 2/3 cannot be raised. We have not searched
-the literature for that sharper statement. We make no claim of novelty for any statement here.
+file adds is the step 2/3 in max|u| for this flux, and data showing that 2/3 cannot be raised. For SSP-RK2 and SSP-RK3 the closest
+work is in the next section. We make no claim of novelty for any statement here.
+
+### Range of the final value above the SSP step
+
+What we read, and how far:
+
+- I. Fekete, D. I. Ketcheson and L. Lóczi, *Positivity for convective semi-discretizations*, Journal of Scientific Computing 74(1),
+  244–266 (2018), doi 10.1007/s10915-017-0432-9, arXiv 1610.00228. The closest. We read the abstract and Sections 1 to 2.3. They take
+  limited upwind semi-discretizations of u_t + f(u)_x = 0 with f' ≥ 0 and ask for which step the new value of a Runge–Kutta method
+  stays positive, or in the interval of the initial data. The answer is a step-size coefficient of the method; the abstract calls the
+  conditions "more relaxed" and "sharp in a certain sense". The sense is a class: the coefficients q_k of the problems are free in
+  their bounds at each stage, and for a larger step some problem of the class fails (they show it for non-confluent methods). They
+  say that a given problem need not fail there. Ours is one fixed scheme, with the
+  Rusanov flux, on one equation; its limiter values and wave speeds follow from the data.
+- D. I. Ketcheson and A. C. Robinson, *On the practical importance of the SSP property for Runge–Kutta time integrators for some common
+  Godunov-type schemes*, International Journal for Numerical Methods in Fluids 48, 271–303 (2005). Read in full. For **linear**
+  advection it states, without a proof there, that forward Euler with this limiter is TVD for CFL < 2/3.
+- A. Giuliani and L. Krivodonova, *On the optimal CFL number of SSP methods for hyperbolic problems*, Applied Numerical Mathematics 135,
+  165–172 (2019; online 2018), doi 10.1016/j.apnum.2018.08.015. Read in full. Linear upwind, SSP-RK2 above the SSP limit; its limits
+  are sufficient only.
+- Not read: the necessity results of Horváth and of Higueras (abstracts only) and of Ferracina and Spijker (opening pages only).
+
+We have not found this statement for this scheme in what we read.
 
 ## Tested, not proved
 
@@ -127,7 +149,7 @@ the literature for that sharper statement. We make no claim of novelty for any s
 
 - That SSP-RK3 leaves the range at each single λM between 2/3 + 1/384 and 1. `rk3_step_limit` is about a limit on λM.
 - That a given run with λM > 2/3 leaves its range. The failures are for data made for the purpose, and just above 2/3 the overshoot
-  is far below the rounding of double precision.
+  can be far below the rounding of double precision.
 - TVD.
 - Anything about rounding: the arithmetic is exact.
 - Other limiters or other fluxes.
