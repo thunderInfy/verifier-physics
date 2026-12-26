@@ -2466,5 +2466,19 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   edited: `tests/test_p2_baseline_eval.py` rebuilds them with the pinned file, read from the history of main, and
   the scripts run by hand on a later tree stop at that pin. The later sets were not opened. The
   writer brief is unchanged. **Tests that pin this:** `tests/test_claimkinds.py`.
+- 2026-12-26, after the line above, committed before the edit it declares. **A key under `pde` or `scheme` that no check
+  reads makes the claims about them UNKNOWN.** On main such a key was ignored with a warning. Now every named claim
+  about the pde and the scheme is UNKNOWN and names the key, one that would be REFUTED included
+  (`physverify/schemes/step_keys.py`). A class claim keeps its verdict, MALFORMED stays, and so do the check rows. An
+  unread key elsewhere stays a warning. The spec format says so, marked main only, and lines 1 to 343 keep their
+  numbers: `docs/spec-format.md` changes from sha256
+  `5a4d9df04c33c02a2486886d06bc100104e7f30dad773525743f43798bd5d38d` to
+  `docs/spec-format.md` (sha256
+  `69cbc656a8f89e2e05c3342da09e21f9da83e145d8e44b38e9ad0d86803a58ce`).
+  0 of the 369 tracked specs have such a key (`benchmark/differential/UNREAD_KEYS.md`), so none of their verdicts
+  moves. This covers the tracked specs only, not the later sets, which were not opened. The pinned checkers do not
+  change, so no reading, verdict or score made with them changes. The writer brief and
+  `benchmark/later_readings/spec_keys.json` are unchanged. **Tests that pin this:** `tests/test_spec_keys.py`,
+  `tests/test_spec_format_raises.py`.
 
 <!-- later-readings-followup:end -->
