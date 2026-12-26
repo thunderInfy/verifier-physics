@@ -1,8 +1,10 @@
 """Usage: python -m physverify SPEC.json [SPEC.json ...] [--json] [--lean-packages=DIR]
        python tools/sharp_bound.py build [--lean-packages=DIR]
 
-For scheme specs: the report of `python -m physverify.schemes`, unchanged, and then, for Burgers' equation, who decided
-the sharp monotone CFL bound (the largest c with a monotone step for every lam > 0 and all states with lam*|u| <= c):
+For scheme specs: the report of `python -m physverify.schemes`, unchanged, then a warning if the spec has keys that no
+check reads or params that no expression uses (physverify/spec_keys.py; it changes no verdict and no exit code), and
+then, for Burgers' equation, who decided the sharp monotone CFL bound (the largest c with a monotone step for every
+lam > 0 and all states with lam*|u| <= c):
 
   1. the Lean program of research/next-paper/spec-to-bound, run on the bytes of the file. Its answer is a theorem about
      the flux it reads there;
@@ -38,6 +40,7 @@ sys.path.insert(0, str(ROOT))
 
 from physverify.schemes import poly as P  # noqa: E402
 from physverify.schemes import check, checks, claims, failed, malformed, read_spec, refusal, render  # noqa: E402
+from physverify.spec_keys import show as show_unread, unread  # noqa: E402
 
 LEAN = ROOT / "lean"
 OUT = LEAN / ".lake/build/spec-to-bound"
@@ -283,10 +286,14 @@ def main(argv: list[str]) -> int | None:
                 now = now or int(sharp.get("claim_fails", False))
             except Disagreement as ex:
                 sharp, now = {"error": f"THE TWO ROUTES DISAGREE, no bound is given: {ex}"}, 5
+        extra = unread(spec)                                          # {} for a clean spec: the report as it was
         if "--json" in argv:
-            print(json.dumps({"scheme": spec["name"], **report} | ({"sharp_cfl_bound": sharp} if sharp else {}), indent=1))
+            sharp_part = {"sharp_cfl_bound": sharp} if sharp else {}
+            print(json.dumps({"scheme": spec["name"], **report, **extra, **sharp_part}, indent=1))
         else:
             print(render(spec, report))
+            if extra:
+                print(show_unread(extra))
             if not sharp:
                 print("sharp monotone CFL bound: not asked for, the PDE is not u_t + (u^2/2)_x = 0")
             else:
