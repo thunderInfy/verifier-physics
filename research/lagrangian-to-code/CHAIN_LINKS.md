@@ -169,7 +169,7 @@ which counts from 0). `link4_one_rho`: a program with the same positions and ano
   | 32 | 1/2, 1, 1 | 1/8 | 1 | 60 | 35 s | 3.2 GB | 4 x 250 x 64 |
   | 128 | 1/2, 1, 1 | 1/8 | 1 | 60 | 278 s | 3.6 GB | 4 x 62 x 256 |
 
-  The runs at n = 3 went two at a time, those at n = 32 and n = 128 one after the other. Other jobs ran on the machine, so the
+  The runs at n = 3 went two at a time, those at n = 32 and n = 128 one after the other. Other jobs can run on the machine, so the
   times are rough. They are with the imported Lean files already compiled; the first run compiles them, 3 to 6 minutes more. At n = 3
   the time does not grow visibly with J up to the cap of 96, so the cap stays there.
 - `lean/check_links_chain.py` also gives Lean four wrong Lagrangians for n = 3, with the program unchanged, for chain-sextic.json and for
