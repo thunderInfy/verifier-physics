@@ -111,16 +111,20 @@ SSP and class claims: [class-theorems.md](class-theorems.md).
   the step and M = max(\|lo\|, \|hi\|). lo > hi is `MALFORMED`.
 - `cells: N`: the periodic grid has N cells. Without it the claim is about every periodic grid.
 
-The time stepper is forward Euler or SSP-RK3 (Shu-Osher), recognised by its matrix; any other gets `UNKNOWN`. The rows:
+The time stepper is forward Euler, SSP-RK2 or SSP-RK3 (Shu-Osher), recognised by its matrix; any other gets `UNKNOWN`. The rows:
 
 | Row | Reading | VERIFIED when | REFUTED by |
 |---|---|---|---|
-| `ssp` | every stage and the new time level | the flux is, as a parsed expression, the Rusanov flux at half-minmod faces with the wave speed taken from the face values, lam*M <= 2/3, and the measured Lean store holds `euler_range` (with `euler_range_iff`) or `rk3_range_written` of `lean/PhysVerify/BurgersRange.lean` | never |
+| `ssp` | every stage and the new time level | the flux is, as a parsed expression, the Rusanov flux at half-minmod faces with the wave speed taken from the face values, lam*M <= 2/3, and the measured Lean store holds `euler_range`, `rk2_range_written` or `rk3_range_written` of `lean/PhysVerify/BurgersRange.lean`, with the theorem on the largest limit (`euler_range_iff`, `rk2_step_limit`, `rk3_step_limit`) | never |
 | `ssp_violation` | the new time level | never | an exact replay of the whole step from data in [lo, hi] to a value outside it |
-| `ssp_stage_violation` (SSP-RK3 only; read by no named claim) | every stage | never | the same for the first stage, a forward Euler step |
+| `ssp_stage_violation` (SSP-RK2 and SSP-RK3; read by no named claim) | every stage | never | the same for the first stage, a forward Euler step |
 
-For one Euler step on N >= 5 cells with lo < hi the bound 2/3 is exact (`euler_range_iff`). For the new time level of SSP-RK3 it is
-only sufficient: above it the row is `REFUTED` when one of a few stored data sets leaves the interval on replay, else `UNKNOWN`.
+For this scheme on Burgers, with nu = lam*max\|u\| of the initial data, 2/3 is the largest step limit that keeps the final value
+in range for all data, for forward Euler and SSP-RK2 (5 or more cells) and SSP-RK3 (7 or more). So on those grids, with lo < hi,
+every cfl above 2/3 is `REFUTED`, by data that are replayed; the theorem alone refutes nothing. With fewer cells stated, or more
+than 1000 (not replayed), the row is `UNKNOWN`. RK2 fails at every nu in (2/3, 1). For RK3 that is a conjecture. Just above 2/3
+the overshoot can be far below the rounding of double precision (about 1.5e-17 at nu = 2/3 + 1/15000 for RK3): a run of the code
+will not show it. The claim is about a limit on lam, not about one run or one initial state.
 The all-n layer refuses a spec with `state_range`. Examples: `specs/burgers-range/`.
 
 ### Positive density and pressure for the 1D Euler equations
