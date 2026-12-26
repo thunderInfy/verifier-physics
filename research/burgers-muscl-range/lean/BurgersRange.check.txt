@@ -1,0 +1,36 @@
+BurgersRange.lean, checked 2026-12-26, from lean/ (after `lake exe cache get` and `lake build PhysVerify.SSP`) with:
+lake env lean -j1 ../research/burgers-muscl-range/lean/BurgersRange.lean
+file sha256: 513e97acdb4eef58dc1817f192c4cb5a3c967f1b408b5e884f4e11a2ef420642
+toolchain: leanprover/lean4:v4.30.0-rc1 (lean/lean-toolchain); Mathlib as pinned in lean/lake-manifest.json
+exit status 0; no errors, no warnings; 46 s; full output:
+
+'BurgersRange.stage_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurgersRange.stage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurgersRange.rk3_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BurgersRange.rk3_range_written' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The file also compares its `step` with check.py: seven values and a digest over the 3125 cell sets with entries -2..2 at
+lam = 1/3 (`#guard`, silent when equal). The Python side, run from the top of the repository with `python3 -B`:
+
+import itertools, sys
+from fractions import Fraction as Q
+sys.path.insert(0, "research/burgers-muscl-range"); sys.argv = ["check.py", "need"]
+from check import F, faces
+def step(lam, w):
+    a, b, a1, b1 = faces(w)
+    return w[2] - lam * (F(a, b) - F(a1, b1))
+for lam, w in [(Q(1,3),(0,1,2,2,-1)), (Q(2,9),(-3,1,2,3,3)), (Q(1,6),(4,3,1,-2,-4)), (Q(1,2),(1,0,-1,1,0)),
+               (Q(2,3),(-1,1,-1,1,1)), (Q(7,1000),(98,98,99,100,100)), (Q(1,150),(98,98,99,100,100))]:
+    print(step(lam, w))
+h = 0
+for w in itertools.product(range(-2, 3), repeat=5):
+    v = Q(step(Q(1, 3), w))
+    h = ((h * 1000003 + v.numerator) * 1000003 + v.denominator) % (2**61 - 1)
+print(h)
+
+It printed (after the lines of check.py itself): 27/16 113/72 45/32 -15/32 1/3 156741/1600 7841/80 2063137336261244917
+
+Control, not kept as a file: with |a| for max |a| |b| in the Lean `flux`, the digest and the first four values differ and Lean
+exits 1 (the other three values do not change, so those three alone would not notice).
+
+Not part of the PhysVerify library and not in the measured Lean store: no lakefile entry, so the Lean key is unchanged.
