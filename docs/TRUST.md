@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-126 files, 2,426 top-level functions and classes, 34,223 lines.
+126 files, 2,431 top-level functions and classes, 34,266 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1465 | 20,937 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1467 | 20,966 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,101 | 11 |
 | io | 165 | 1,998 | 187 |
 | utils | 138 | 1,070 | 286 |
-| services | 549 | 0 | 7,408 |
+| services | 552 | 0 | 7,422 |
 | cli | 67 | 231 (bench plumbing, run decisions and reporting) | 982 |
-| total | 2,426 | 25,337 | 8,886 |
+| total | 2,431 | 25,366 | 8,900 |
 
-So 74% of the package is trusted today, and kernel/ would hold 20,949 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 20,978 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -209,6 +209,10 @@ The total is 25,196 of 34,077 (74%).
 
 The claim that one time step of the 1D Maxwell equations does not increase the energy (2026-12-26,
 `schemes/maxwell_energy.py`) adds 141 trusted lines and 5 untrusted ones. The total is 25,337 of 34,223 (74%).
+
+The range claims for SSP-RK2, the refutations above 2/3 for SSP-RK2 and SSP-RK3 and the label of rows that cite a Lean
+theorem (2026-12-26, `schemes/state_range.py`, `schemes/lean_cite.py`) add 29 trusted lines and 14 untrusted ones. The total
+is 25,366 of 34,266 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.

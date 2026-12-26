@@ -29,6 +29,7 @@ from conftest import accepted, fake_lean_store
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "specs" / "burgers-range"
 TWO_THIRDS = Fr(2, 3)
+SIDES = {"ssprk22": 54102, "ssprk33": 7776}          # the largest m with an overshoot of 2^-53 or more at cfl = 2/3 + 1/m, M = 1
 METHODS = ("forward_euler", "ssprk22", "ssprk33")
 NEEDS = {"forward_euler": 5, "ssprk22": 5, "ssprk33": 7}          # cells of the counterexamples
 # both signs of M, wide and narrow, one end 0
@@ -239,7 +240,38 @@ def test_the_specs_just_above_two_thirds(name):
     replayed(rows["ssp_violation"], method, ("-1/2", "1"))
     replayed(rows["ssp_stage_violation"], "forward_euler", ("-1/2", "1"))
     assert 0 < Fr(rows["ssp_violation"]["witness"]["overshoot"]) < Fr(1, 2 ** 53)       # a run in doubles cannot show it
-    assert "will not show it" in rows["ssp_violation"]["detail"]
+    assert ROUNDING in rows["ssp_violation"]["detail"] and "it is outside by about " in rows["ssp_violation"]["detail"]
+
+
+ROUNDING = "a run in doubles may not show it"
+
+
+@pytest.mark.parametrize("interval", [("0", "1"), ("-1", "0"), ("0", "1000000"), ("-1/1000000", "0")])
+@pytest.mark.parametrize("method,cfl,small", [
+    ("ssprk22", "1", False), ("ssprk33", "1", False), ("ssprk22", "4/5", False), ("ssprk33", "6/5", False),
+    # the two sides of 2^-53, found by a search over cfl = 2/3 + 1/m
+    ("ssprk22", TWO_THIRDS + Fr(1, SIDES["ssprk22"]), False), ("ssprk22", TWO_THIRDS + Fr(1, SIDES["ssprk22"] + 1), True),
+    ("ssprk33", TWO_THIRDS + Fr(1, SIDES["ssprk33"]), False), ("ssprk33", TWO_THIRDS + Fr(1, SIDES["ssprk33"] + 1), True)])
+def test_the_rounding_sentence_is_about_this_counterexample(method, cfl, small, interval):
+    """The row always says by how much; it speaks of rounding only where that is less than 2^-53 of M."""
+    row = report(spec_of(method, cfl, interval))[0]["ssp_violation"]
+    replayed(row, method, interval)
+    over, M = Fr(row["witness"]["overshoot"]), max(abs(Fr(x)) for x in interval)
+    assert (over / M < Fr(1, 2 ** 53)) == small == (ROUNDING in row["detail"])
+    assert f"it is outside by about {float(over):.1e}".replace("e-0", "e-").replace("e+0", "e+") in row["detail"]
+
+
+@pytest.mark.parametrize("interval", [("0", str(10 ** 400)), (str(-10 ** 400), "0"), ("0", f"1/{10 ** 400}"),
+                                      (f"-1/{10 ** 400}", "0")], ids=["huge", "huge-mirror", "tiny", "tiny-mirror"])
+@pytest.mark.parametrize("method", ["ssprk22", "ssprk33"])
+def test_an_interval_that_no_float_holds(method, interval):
+    for cfl, small in (("1", False), (TWO_THIRDS + Fr(1, 10 ** 6), True)):
+        rows, verdict = report(spec_of(method, cfl, interval))
+        assert verdict == rows["ssp_violation"]["status"] == "REFUTED"
+        replayed(rows["ssp_violation"], method, interval)
+        text = rows["ssp_violation"]["detail"]
+        size = Fr(text.split("it is outside by about ")[1].split()[0].rstrip(".;"))
+        assert abs(size / Fr(rows["ssp_violation"]["witness"]["overshoot"]) - 1) < Fr(1, 10) and (ROUNDING in text) == small
 
 
 # ---------------------------------------------------------------- SSP-RK2 and SSP-RK3 on both sides of 2/3

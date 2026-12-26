@@ -30,6 +30,7 @@ A value outside [lo, hi] is also outside the range of its own data, so one repla
 
 from __future__ import annotations
 
+from decimal import MAX_EMAX, MIN_EMIN, Context
 from fractions import Fraction
 from itertools import chain
 from math import ceil, isqrt
@@ -258,13 +259,13 @@ def _outside(v: list, lo, hi) -> list:
 
 
 def _about(x: Fraction) -> str:
-    """x > 0 to two digits, for reading only."""
-    return f"about {float(x):.1e}" if x > Fraction(1, 10 ** 300) else "less than 1e-300"
+    """x > 0 to two digits, for reading only; not through a float, which x can be too large or too small for."""
+    return f"about {Context(Emax=MAX_EMAX, Emin=MIN_EMIN).divide(x.numerator, x.denominator):.1e}"
 
 
 def _refute(spec, check, reading, K, tries, lo, hi, cfl, c, failed: str, small=False) -> dict:
     """REFUTED by the first pair of `tries` whose replayed step (matrix K) has a value outside [lo, hi]. small: the row says
-    by how much, and that it may be too little for a run in floating point to show."""
+    by how much, and where that is less than 2^-53 of M, that a run in doubles may not show it."""
     M, H, tried = largest(lo, hi), intern(checks.update(spec)), 0
     try:
         for u, lam in tries:
@@ -285,8 +286,10 @@ def _refute(spec, check, reading, K, tries, lo, hi, cfl, c, failed: str, small=F
             if small:
                 over = v[j] - hi if v[j] > hi else lo - v[j]
                 wit["overshoot"] = str(over)
-                by = (f"; it is outside by {_about(over)}. For lam*M near {BOUND} this is far below the rounding of double "
-                      "precision, and a run of the code will not show it")
+                by = f"; it is outside by {_about(over)}"
+                if over / M < Fraction(1, 2 ** 53):
+                    by += (". For this counterexample that is less than 2^-53 of max(|lo|, |hi|), below the rounding of double "
+                           "precision: a run in doubles may not show it")
             return result(check, REFUTED, c, f"{reading}: at lam = {lam} (lam*M = {lam * M}) cell {j} becomes {v[j]}, "
                           f"{side}, from data in [{lo}, {hi}] on {len(u)} cells (exact replay){by}", wit,
                           ["periodic grid, exact arithmetic, lam fixed for the step"])
