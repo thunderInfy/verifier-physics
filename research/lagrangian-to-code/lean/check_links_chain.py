@@ -157,7 +157,8 @@ def wrong_lagrangians(d) -> list[tuple[str, object]]:
 def not_the_chain(pc, d) -> str:
     """A Lean file: this L is not the chain. The kernel evaluates it and the chain at one point, in fractions: q = (1, 2, 0, ...),
     v = 0, a1 = 1, a2 = a3 = 0."""
-    return (f"import {pc.MODULES}\nopen {pc.OPENS}\n\n{pc.preamble(d)}\nset_option maxRecDepth 100000\n"
+    return (f"import {pc.MODULES}\nopen {pc.OPENS}\n\nset_option linter.all false\n"
+            f"set_option maxRecDepth 1000000\nset_option maxHeartbeats 20000000\n{pc.preamble(d)}\n"
             f"theorem not_the_chain : ¬ ∀ a : ℕ → ℝ, IsLagrangian {d.n} (LF a) (a 0) (a 1) (a 2) :=\n"
             f"  General.not_lagrangian (n := {d.n}) (by norm_num) (fun i => if i = 0 then 1 else 0)\n"
             "    (fun i => if i = 0 then 1 else if i = 1 then 2 else 0) (fun _ => 0) (by decide +kernel)\n\n"
