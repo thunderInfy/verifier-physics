@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-120 files, 2,345 top-level functions and classes, 33,325 lines.
+121 files, 2,368 top-level functions and classes, 33,589 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1396 | 20,193 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1418 | 20,454 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,086 | 11 |
 | io | 165 | 1,997 | 187 |
-| utils | 137 | 1,070 | 283 |
+| utils | 138 | 1,070 | 286 |
 | services | 538 | 0 | 7,273 |
 | cli | 67 | 231 (bench plumbing, run decisions and reporting) | 982 |
-| total | 2,345 | 24,577 | 8,748 |
+| total | 2,368 | 24,838 | 8,751 |
 
-So 74% of the package is trusted today, and kernel/ would hold 20,205 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 20,466 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -180,6 +180,9 @@ Link 7 of that command, 7a (Lean reads the C with loops back) and 7b (the C test
 The same command with a certificate made for the input file in place of four fixed ones (2026-12-25;
 `spring_definitions`, `link_statements`, `assignments` and others in `pipeline_chain.py`) adds 49 trusted lines and 51
 untrusted ones. The total is 24,577 of 33,325 (74%).
+
+The check of stated wave speeds against the flux Jacobian (2026-12-26, `schemes/wavespeeds.py`) adds 261 trusted lines
+and 3 untrusted ones. The total is 24,838 of 33,589 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
@@ -629,6 +632,10 @@ domain, io, utils, kernel, services, cli.
 | `schemes/systems.py` | `_f_side`, `star_state`, `riemann_exact`, `wave_speeds`, `cell_averages`, `run`, `_l1_verdict`, `_emp` | services | U | float studies (numpy, bisection); not re-checked but capped: depth_positivity and riemann_l1 are EMPIRICAL in claims.GUARANTEE, so schemes/claims.py:strength and bear give at most NOT_REFUTED / REFUTED_EMPIRICALLY whatever status the row carries; schemes/__init__.py:_on_the_domain touches only VERIFIED/REFUTED rows |
 | `schemes/univariate.py` | `trim`, `deg`, `ev`, `add`, `mul`, `power`, `divmod_`, `monic`, `gcd`, `derivative`, `squarefree`, `sturm_sequence`, `variations`, `roots_open`, `_interior_sample`, `_sign_change`, `nonneg_on`, (module level) | utils | T | exact decision of p >= 0 on an interval; schemes/checks.py:positivity returns VERIFIED on nonneg True; REFUTED at the counterexample x only after schemes/replay.py:in_range and unit_response (x in the interval, the coefficient negative there, from the update as written), as do linear.py:max_principle_linear, tvd_linear and ssp.py:ssp_linear for the range. The VERIFIED side has no certificate a small checker could replay |
 | `schemes/univariate.py` | `show`, `jsonable` | utils | U | text of certificates and messages only (callers: schemes/checks.py:positivity witness, error messages); no status, guarantee, claim text or assumption is computed from them |
+| `schemes/wavespeeds.py` | (module level), `Refused`, `_speeds`, `frozen`, `at_state` | kernel | T | reads the stated speeds and the state, evaluates df/dq (schemes/systems.py:jacobian) in fractions, clips the fan at 0 and routes the rows; SCOPE is the limit printed with every row. A misreading gives a verdict about another list or another fan |
+| `schemes/wavespeeds.py` | `matmul`, `characteristic`, `diagonalizable`, `Root`, `_rational`, `real_roots`, `sign_at` | kernel | T | the characteristic polynomial (checked by Cayley-Hamilton in the same function), its real roots with multiplicity as isolating intervals (Sturm counts of schemes/univariate.py) and the sign of a polynomial at a root, which decides the bracket, Q < 0 and the forward-Euler conditions. A lost root would hide a negative viscosity |
+| `schemes/wavespeeds.py` | `_row`, `_hyperbolic`, `_spectrum`, `_fan`, `_bracket`, `viscosity`, `_negative_wave`, `_viscosity`, `euler_conditions`, `growth_squared`, `_step` | kernel | T | the statuses and claim texts, the formula for Q and the two growth conditions derived in the docstring. `_negative_wave` tests a REFUTED witness again from its numbers; a pass (TESTED) has no replay |
+| `schemes/wavespeeds.py` | `render` | utils | U | text of finished rows; no status or claim text is computed from it |
 | `spec/__init__.py` | (module level), `_no_duplicates`, `_float`, `loads`, `_keys`, `slugs`, `scheme_rows` | io | T | Run mode reads the input bytes through these helpers. Duplicate keys and decimals changed by a float round trip are refused. The format, key sets, slug and shared-path rules, unique slug order and expansion of shared blocks determine which PDE, scheme and claims supply H9, the run requirements and the H7v check. Rechecking the wrong row would miss a misread spec. The whole module level counts, including generator constants. The “generated, untrusted” label applies to the artifacts. |
 | `spec/__init__.py` | `numerics_config` | io | T | Validates and normalizes the solver binding against the spec. A wrong requirement can change the run's link verdict. H7v gets its bound separately. |
 | `spec/__init__.py` | `dump`, `sha256` | io | T | The typed comparison and both manifest checks in `spec_binding` depend on these functions. `dump` uses its default sorted mode here, so the row-only ordering helper stays outside the decision. |

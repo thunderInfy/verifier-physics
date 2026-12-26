@@ -37,7 +37,8 @@ of identically zero denominators still apply.
 
 **Hyperbolicity.** A real 2x2 matrix has real, distinct eigenvalues exactly when tr(A)^2 - 4 det(A) > 0; for
 shallow water the discriminant is 4 g h, certified positive by form. A refutation is an exact domain point
-where it is <= 0. The test decides n = 2 only; for n > 2 it returns `UNKNOWN`. The eigenvalues u ± sqrt(g h)
+where it is <= 0. The test decides n = 2 only; for n > 2 it returns `UNKNOWN` (at single states, see "Stated wave
+speeds" below). The eigenvalues u ± sqrt(g h)
 are reported for information; no check depends on them.
 
 **Conservation and consistency** work componentwise with the scalar telescoping argument.
@@ -344,6 +345,27 @@ non-conservative scheme goes past the CFL bound and blows up on the near-dry cas
 looks like convergence to the wrong shock, but the error has not settled by the 10% rule. A spec whose PDE flux
 writes a denominator other than h is not taken for the shallow-water flux, and its Riemann studies are
 `UNKNOWN` (the exact Riemann solver is for shallow water only).
+
+**Stated wave speeds (`schemes/wavespeeds.py`).** A system spec can state its wave speeds,
+`"wave_speeds": ["m/rho - a", "m/rho + a"]`, with multiplicity. `wavespeeds.at_state(spec, state)` compares them with
+df/dq at one rational state, in fractions, for any number of components. With sL = min(0, smallest speed) and
+sR = max(0, largest), the two-wave HLL flux has viscosity Q(lam) = ((sL + sR) lam - 2 sL sR)/(sR - sL) on a wave of
+speed lam. That Q must not be negative is a known condition (Einfeldt 1988). If the fan is built from only some of the
+stated speeds, list those in `"fan_speeds"`. The rows are:
+
+- `real_speeds`: REFUTED (not hyperbolic) if an eigenvalue is not real; it says when df/dq is defective.
+- `wave_spectrum`: REFUTED if the product of (x - s_i) is not the characteristic polynomial. It names the stated speeds
+  that are not eigenvalues and counts the real ones missing.
+- `wave_bracket`: WARNING if a true speed lies outside [sL, sR]. This refutes nothing: with speeds ±1/2 and the fan
+  [-1/4, 1/4], Q = 1/4 and SSP-RK3 at dt/dx = 1.6 is stable, though forward Euler at 1.6 is not.
+- `hll_viscosity`: REFUTED if Q < 0 on a true speed, with the state, the speed (or its isolating interval) and the sign.
+  Otherwise there is no refutation from Q, which is not a stability statement.
+- `hll_step`, only if a stepper and dt/dx = r are given. Forward Euler is stable on a wave iff r lam² <= Q and r Q <= 1
+  (derived in the module), decided at irrational speeds too. SSP-RK3 is decided at rational speeds, else UNKNOWN.
+
+A pass is TESTED: it holds at that state only, for the linear system with frozen coefficients, and for the two-wave HLL
+flux only. Local Lax-Friedrichs has Q >= 0 always; Roe and other fluxes are not checked. A stated speed that is irrational
+at the state is refused. No named claim and no command uses these rows yet.
 
 **Not carried over from the scalar case.** Tadmor's entropy test (it needs vector entropy variables and an
 entropy-conservative flux defined by a line integral) is not ported. Monotonicity has no direct analogue for
