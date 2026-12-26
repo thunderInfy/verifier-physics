@@ -254,9 +254,15 @@ QUOTE_EDITS = [(', "expect": ..., "why": ...}', "}", 1),
 
 # The bundles are published and their sha256 is recorded by the runs that read them, so they keep quoting the source they
 # were staged from. {repo file: (stored copy, its sha256)}. physverify/expr.py changed on 2026-12-23: a damaged formula
-# raises ValueError. No well-formed formula changed its reading.
+# raises ValueError. No well-formed formula changed its reading. physverify/claimkinds.py and docs/spec-format.md changed on
+# 2026-12-26: a claim kind for the 1D Euler equations moved the quoted lines of the registry down, and one quoted line of
+# the document gained a sentence on keys that no check reads. No quoted registry entry changed.
 QUOTED_COPY = {"physverify/expr.py": (HERE / "quoted" / "expr.py.txt",
-                                      "3ff042bc274a90868c7cf6c38a44b0e9f235c3aaaca863d05d23b57bd4c1c3da")}
+                                      "3ff042bc274a90868c7cf6c38a44b0e9f235c3aaaca863d05d23b57bd4c1c3da"),
+               "physverify/claimkinds.py": (HERE / "quoted" / "claimkinds.py.txt",
+                                            "7ddf17b7a7abba3b438d3d339ede804d5445587b121c6a8c5defd9377692113a"),
+               "docs/spec-format.md": (HERE / "quoted" / "spec-format.md.txt",
+                                       "25f069675e94521e0b4758c28fb634fd3944daafab1f8ff8a673123a6869f850")}
 
 
 def quoted_source(path: str) -> str:
