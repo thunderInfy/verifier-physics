@@ -2401,5 +2401,12 @@ commit subjects on the main branch name no result, no item, no topic of an item,
   From sha256 `aade50d6d7a6c264161edccc98d30472da63bed16181241575115324992da2bb` to
   `docs/systems.md` (sha256 `a08da34f695d996c234731071adbf153fd4c0962a27691f5a1bb27fb42427723`). The writer brief,
   spec keys, historical readings and scores are unchanged.
+- 2026-12-26, after the line above, a change of bookkeeping only. **Stated wave speeds.** `docs/systems.md`
+  gains the paragraph "Stated wave speeds" (`schemes/wavespeeds.py`, rows at one rational state) and a pointer
+  to it in the hyperbolicity paragraph. No named claim and no command uses these rows, so no check already
+  described and no verdict changes.
+  From sha256 `a08da34f695d996c234731071adbf153fd4c0962a27691f5a1bb27fb42427723` to
+  `docs/systems.md` (sha256 `375a947836e7798461fe31488bb9f8e66779994378a5ba11f43169fdf5ae0c6a`). The writer brief,
+  spec keys, historical readings and scores are unchanged.
 
 <!-- later-readings-followup:end -->
