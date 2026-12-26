@@ -1,0 +1,25 @@
+{
+ "name": "Burgers, half-minmod faces a = uL + minmod(uL - uLL, uR - uL)/2, b = uR - minmod(uR - uL, uRR - uR)/2, Rusanov flux (a^2 + b^2)/4 - max(|a|, |b|)*(b - a)/2, one forward Euler step: data in [-1/2, 1] stay in [-1/2, 1] while (dt/dx)*max|u| <= 2/3, max|u| = 1 over that interval. True (euler_range in lean/PhysVerify/BurgersRange.lean).",
+ "pde": {
+  "flux": "u^2/2"
+ },
+ "scheme": {
+  "numerical_flux": "((uL + minmod(uL - uLL, uR - uL)/2)^2 + (uR - minmod(uR - uL, uRR - uR)/2)^2)/4 - max(abs((uL + minmod(uL - uLL, uR - uL)/2)), abs((uR - minmod(uR - uL, uRR - uR)/2)))*((uR - minmod(uR - uL, uRR - uR)/2) - (uL + minmod(uL - uLL, uR - uL)/2))/2"
+ },
+ "named_claims": [
+  "consistent",
+  "conservative",
+  "ssp_preserves"
+ ],
+ "claims": {
+  "ssp": {
+   "method": "forward_euler",
+   "property": "max_principle",
+   "cfl": "2/3",
+   "state_range": [
+    "-1/2",
+    "1"
+   ]
+  }
+ }
+}

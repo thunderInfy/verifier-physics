@@ -16,7 +16,7 @@ import pytest
 from conftest import STD_AXIOMS, accepted, fake_lean_store
 
 from physverify import schemes
-from physverify.schemes import courant, lean_cite, sw_lean
+from physverify.schemes import courant, lean_cite, state_range, sw_lean
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "specs" / "wave-propagation"
@@ -206,6 +206,8 @@ def test_released_citations_and_exact_verdicts(ml):
                                        "burgers_coeff_bounds", "tvd_burgers_limiter_meaning")}
     expected.update({n: f"PhysVerify.ShallowWaterHLL.{n}" for n in
                      ("pyclaw_hll_depth_pos", "hll_depth_pos", "hll_speed_le_state")})
+    expected.update({n: f"BurgersRange.{n}" for n in
+                     ("euler_range", "euler_range_iff", "rk3_range", "rk3_range_written")})
     assert set(lean_cite.cited_names()) == set(expected)
     assert ml.citation_theorems() == expected
     store = lean_cite._store_path()
@@ -219,7 +221,9 @@ def test_released_citations_and_exact_verdicts(ml):
     hll = ROOT / "specs/shallow-water/shallow-water-hll-order1.json"
     for path, claim, check in ((hll, "positive_depth_under_cfl", "depth_positivity_exact"),
                                (D / "burgers-wave-propagation-minmod-roe.json", "tvd_under_cfl", "tvd_harten"),
-                               (D / "burgers-wave-propagation-mc-roe.json", "tvd_under_cfl", "tvd_harten")):
+                               (D / "burgers-wave-propagation-mc-roe.json", "tvd_under_cfl", "tvd_harten"),
+                               (ROOT / "specs/burgers-range/burgers-range-euler.json", "ssp_preserves", "ssp"),
+                               (ROOT / "specs/burgers-range/burgers-range-ssprk33.json", "ssp_preserves", "ssp")):
         result = schemes.check(schemes.load(path))
         [c] = [c for c in result["claims"] if c["claim"] == claim]
         [row] = [r for r in result["checks"] if r["check"] == check]
@@ -240,15 +244,17 @@ def test_the_meaning_part_of_the_registry_is_byte_identical(ml):
 
 def test_every_citing_module_is_listed_and_cites_only_its_cited_names():
     """A module of physverify/ that calls lean_cite is in lean_cite.CITING and exports CITED (so the registry
-    prints its names); courant.py's hook passes its theorem and SUPPORT, sw_lean.py's its CITED, and neither
-    keeps a text search of its own."""
+    prints its names); courant.py's hook passes its theorem and SUPPORT, sw_lean.py's its CITED,
+    state_range.py's the theorems of the method (and the iff for forward Euler), and none keeps a text search of its own."""
     users = sorted(".".join(p.relative_to(ROOT).with_suffix("").parts) for p in (ROOT / "physverify").rglob("*.py")
                    if p.name != "lean_cite.py" and "lean_cite" in p.read_text())
     assert users == sorted(lean_cite.CITING)
     assert set(courant.CITED) == {t for t, _ in courant.THEOREMS.values()} | set(courant.SUPPORT)
     assert sw_lean.CITED == (sw_lean.THEOREM, *sw_lean.SUPPORT)
-    assert set(lean_cite.cited_names()) == set(courant.CITED) | set(sw_lean.CITED)
-    for mod, arg in ((courant, "(name, *SUPPORT)"), (sw_lean, "CITED")):
+    assert set(state_range.CITED) == {t for ts in state_range.THEOREMS.values() for t in ts} | {state_range.SHARP}
+    assert set(lean_cite.cited_names()) == set(courant.CITED) | set(sw_lean.CITED) | set(state_range.CITED)
+    for mod, arg in ((courant, "(name, *SUPPORT)"), (sw_lean, "CITED"),
+                     (state_range, "names if method != 'forward_euler' else (*names, SHARP)")):
         calls = [n for n in ast.walk(ast.parse(Path(mod.__file__).read_text()))
                  if isinstance(n, ast.Call) and getattr(n.func, "attr", None) == "kernel_checked"]
         assert [ast.unparse(c.args[0]) for c in calls] == [arg], mod.__name__

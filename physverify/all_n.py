@@ -161,6 +161,8 @@ def refusals(spec: dict, name: str) -> list[str]:
             out.append("claims.ssp.cfl is not a number: the claimed range is not fixed")
         elif not _fixed_method(claim.get("method")):
             out.append("claims.ssp.method is neither a name nor a table of numbers")
+        elif "state_range" in claim:
+            out.append("claims.ssp.state_range restricts the data to an interval; the all-n statement does not say so")
     elif not (isinstance(claim, list) and len(claim) == 2 and all(_number(x) for x in claim)):
         out.append(f"claims.{key} is not a range of two numbers: the claimed range, and with it S, is not fixed")
     if invariant(name, spec) is None:

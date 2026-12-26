@@ -93,6 +93,27 @@ code: an `exact` verdict that Lean has not replayed rests on this Python.
 
 SSP and class claims: [class-theorems.md](class-theorems.md).
 
+### An SSP claim about data in an interval
+
+`claims.ssp` takes two more keys, both optional (`physverify/schemes/state_range.py`):
+
+- `state_range: [lo, hi]`: the claim is about data with every value in [lo, hi], and says that the new values are in [lo, hi].
+  It needs `"property": "max_principle"` and `pde.flux = u^2/2`. `cfl` bounds lam*M from above, with lam = dt/dx >= 0 fixed for
+  the step and M = max(\|lo\|, \|hi\|). lo > hi is `MALFORMED`.
+- `cells: N`: the periodic grid has N cells. Without it the claim is about every periodic grid.
+
+The time stepper is forward Euler or SSP-RK3 (Shu-Osher), recognised by its matrix; any other gets `UNKNOWN`. The rows:
+
+| Row | Reading | VERIFIED when | REFUTED by |
+|---|---|---|---|
+| `ssp` | every stage and the new time level | the flux is, as a parsed expression, the Rusanov flux at half-minmod faces with the wave speed taken from the face values, lam*M <= 2/3, and the measured Lean store holds `euler_range` (with `euler_range_iff`) or `rk3_range_written` of `lean/PhysVerify/BurgersRange.lean` | never |
+| `ssp_violation` | the new time level | never | an exact replay of the whole step from data in [lo, hi] to a value outside it |
+| `ssp_stage_violation` (SSP-RK3 only; read by no named claim) | every stage | never | the same for the first stage, a forward Euler step |
+
+For one Euler step on N >= 5 cells with lo < hi the bound 2/3 is exact (`euler_range_iff`). For the new time level of SSP-RK3 it is
+only sufficient: above it the row is `REFUTED` when one of a few stored data sets leaves the interval on replay, else `UNKNOWN`.
+The all-n layer refuses a spec with `state_range`. Examples: `specs/burgers-range/`.
+
 ## The exact checks
 
 | Check | VERIFIED when | REFUTED by |

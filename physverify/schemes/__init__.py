@@ -41,7 +41,7 @@ from ..defined import (as_written, denominator_nodes, monomial_in, not_decided, 
                        zero_state)
 from ..expr import FUNCS, PIECEWISE, lit, parse, substitute, variables
 from . import checks, claims, convergence, entropy, fixedjump, identity, limiters, linear, shock, shockspeed, ssp, systems
-from . import harten_class, scalar_riemann, ssp_class, sw_flux
+from . import harten_class, scalar_riemann, ssp_class, state_range, sw_flux
 
 CLASS_ONLY = {"ssp_class_preserves": ssp_class.ssp_class, "ssp_coefficient": ssp_class.ssp_coefficient,
               "tvd_monotone_class": harten_class.monotone_class, "tvd_limiter_class": harten_class.limiter_class}
@@ -330,6 +330,7 @@ QUANTIFIES = {
     "ssp": (FOR_ALL, "every state, every nu in [0, cfl]"),
     "ssp_linear": (FOR_ALL, "every grid function, every nu in [0, cfl]"),
     "ssp_violation": _WITNESS,
+    "ssp_stage_violation": _WITNESS,
     "ssp_class": (FOR_ALL, "every method of the class, every convex set and forward-Euler operator"),
     "ssp_coefficient": (LISTED, "nothing: a relation between numbers computed from the stated tableau"),
     "monotone_class": (FOR_ALL, "every flux of the class, every state"),
@@ -551,7 +552,9 @@ def _lam_restrictions(spec: dict, r: dict) -> tuple[list, list, list]:
             bounds.append((text, hi / a, hi_strict, lo / a, lo_strict))
     key = NU_RANGE.get(r["check"])
     try:
-        if key == "ssp" and isinstance(cl.get("ssp"), dict) and Fraction(cl["ssp"]["cfl"]) == 0:
+        if key == "ssp" and state_range.declared(spec):
+            bounds.append(state_range.lam_bound(spec))
+        elif key == "ssp" and isinstance(cl.get("ssp"), dict) and Fraction(cl["ssp"]["cfl"]) == 0:
             bounds.append(("lam in [0, 0] (claims.ssp.cfl = 0: dt = 0)", Fraction(0), False, Fraction(0), False))
         elif key == "ssp" and isinstance(cl.get("ssp"), dict):
             nu_in(f"nu = a*lam in [0, {cl['ssp']['cfl']}] (claims.ssp.cfl)", Fraction(0), Fraction(cl["ssp"]["cfl"]))
@@ -702,6 +705,8 @@ def _check(spec: dict, shock_grids, rarefaction_grids, riemann_grids) -> dict:
     raw = _rows(spec, names, shock_grids, rarefaction_grids, riemann_grids)
     out = _nonempty(spec, _on_the_domain(spec, raw))
     verdicts = claims.judge(names, out)
+    if state_range.declared(spec):                        # the claim is about data in the stated interval only
+        verdicts = [{**v, "statement": state_range.STATEMENT} if v["claim"] == "ssp_preserves" else v for v in verdicts]
     if any(a["status"] != b["status"] for a, b in zip(raw, out)):
         # a claim that would be VERIFIED where every denominator is non-zero, and is not: the reason, and the
         # narrower statement as a finding
@@ -789,7 +794,7 @@ def _rows(spec: dict, names, shock_grids, rarefaction_grids, riemann_grids) -> l
         for f in (limiters.truncation_branches, limiters.truncation_smooth_data):
             run(f, spec)
     if "ssp" in params or "ssp_preserves" in names:
-        for f in (ssp.ssp, ssp.ssp_linear, ssp.ssp_violation):
+        for f in state_range.checkers(spec) if state_range.declared(spec) else (ssp.ssp, ssp.ssp_linear, ssp.ssp_violation):
             run(f, spec)
     for n, f in CLASS_ONLY.items():
         if n in names:

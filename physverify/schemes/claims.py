@@ -51,6 +51,7 @@ GUARANTEE.update({"flux_lipschitz": EXACT, "shock_scope_monotone": EXACT, "shock
 GUARANTEE.update({"stationary_rh_violation": EXACT, "stationary_shock_rh_violation": EXACT})  # fixedjump.py
 GUARANTEE.update({"stated_identity": EXACT})  # identity.py
 GUARANTEE.update({"ssp": EXACT, "ssp_linear": EXACT, "ssp_violation": EXACT})  # ssp.py
+GUARANTEE["ssp_stage_violation"] = EXACT  # state_range.py; read by no named claim
 GUARANTEE.update({"ssp_class": EXACT, "ssp_coefficient": EXACT})  # ssp_class.py
 GUARANTEE.update({"monotone_class": EXACT, "limiter_class": EXACT, "max_principle_class": EXACT})  # harten_class.py
 
