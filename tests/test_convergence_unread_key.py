@@ -145,8 +145,10 @@ def test_the_recheck_refuses_a_clean_report(stored, part, key, value):
 def test_run_mode_on_the_clean_row(tmp_path, capsys, stored):
     path = stored_for(tmp_path, small(), stored)
     assert V.main([path, "--scheme", "godunov", "--run", str(SETUP), "--json"]) == 0
-    rows = by_id(json.loads(capsys.readouterr().out)["schemes"][0])
+    scheme = json.loads(capsys.readouterr().out)["schemes"][0]
+    rows = by_id(scheme)
     assert rows["H6"]["status"] in (V.ARGUED, V.CERTIFIED) and rows["H7v"]["status"] == V.CERTIFIED
+    assert scheme["run"]["route"]["verdict"] == "HOLDS"
 
 
 @KEYS
@@ -161,4 +163,5 @@ def test_run_mode_certifies_nothing_that_rests_on_them(tmp_path, capsys, stored,
         assert rows[h]["status"] == V.NOT_CERTIFIED and f"no check reads {name}" in rows[h]["reason"], h
     assert rows["H9"]["status"] == V.NOT_CERTIFIED     # the link refuses to bind a row with the key
     assert scheme["run"]["verdict"] == "UNDETERMINED"
-    assert scheme["run"]["route"]["verdict"] not in ("COVERED", "CERTIFIED")
+    route = scheme["run"]["route"]
+    assert route["verdict"] == "REFUSED" and any(f"no check reads {name}" in r for r in route["reasons"])
