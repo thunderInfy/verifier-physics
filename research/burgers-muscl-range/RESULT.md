@@ -1,8 +1,8 @@
-# Burgers, half-minmod faces, Rusanov flux: one Euler stage keeps the range iff λM ≤ 2/3
+# Burgers, half-minmod faces, Rusanov flux: one Euler stage keeps the range of all data with max|u| ≤ M iff λM ≤ 2/3
 
 **Status.** Proved in Lean 4 with Mathlib (`lean/BurgersRange.lean`: no `sorry`, standard axioms only; the run is recorded in
-`lean/BurgersRange.check.txt`). The constant 2/3 is known, see "What is known already". `check.py` tests the inequalities of the hand
-proof in exact arithmetic; it supports the proof and is not part of it.
+`lean/BurgersRange.check.txt`). The constant 2/3 is known, and so is the maximum principle at a smaller step, see "What is known
+already". `check.py` tests the inequalities of the hand proof in exact arithmetic; it supports the proof and is not part of it.
 
 ## Scheme
 
@@ -60,8 +60,8 @@ max(|lo|, |hi|) bounds that data at every stage.
 ## What is known already
 
 T. Barth, R. Herbin and M. Ohlberger, *Finite Volume Methods: Foundation and Analysis*, Encyclopedia of Computational Mechanics
-(2nd ed.), Theorem 18 (MUSCL TVD). We read it in a text extract and have not checked it against the page image. It covers any
-monotone Lipschitz flux g and the κ family of faces, and gives TVD if
+(2nd ed.), Theorem 18 (MUSCL TVD), checked on the page image, p. 29 of the authors' PDF. It covers any monotone Lipschitz flux g and the
+κ family of faces, and gives TVD if
 
     1 − λ (2 − (2 + α)κ)/(1 − κ) |||∂g/∂u||| ≥ 0.
 
@@ -71,7 +71,20 @@ therefore known.**
 What differs is the wave speed. |||∂g/∂u||| is a supremum of ∂₁g − ∂₂g over the face values, not max|u|, and for this Rusanov flux
 it can be larger: at (a, b) = (1, −1) the one-sided derivative ∂₁F, taken with |a| the larger, is a/2 + |a|/2 + (a − b)/2 = 2 while
 max|u| = 1. There that theorem gives a smaller step, and it does not by itself give λ max|u| ≤ 2/3. It gives TVD, which we do not
-claim. We make no claim of novelty for any statement here.
+claim.
+
+Two theorems of the same chapter are closer in kind: they are maximum principles. Both were checked on the page images.
+
+- Theorem 21 (pp. 36–37, credited there to Spekreijse 1987): for 2-D MUSCL, the new value is within the cell and its direct
+  neighbours if 1 − (1 + β)λ(|||∂g/∂u||| + |||∂h/∂u|||) ≥ 0. Minmod has β = 1, so the factor is 2, not 3/2. The theorem also asks
+  Ψ ∈ C² near R = 1, which minmod is not.
+- Theorem 22 (p. 40): on any mesh, the new value is between the least and greatest of the cell and its neighbours, if its
+  condition (94) and its step condition hold. Half-minmod faces satisfy (94), because each lies between the cell value and the
+  neighbour's. In 1-D its Γ is 2, so near a constant state K > 0 the step condition is 2λK ≤ 1.
+
+**The three-cell maximum principle is therefore known for this scheme at a smaller step** (at best 1/2 in these terms). What this
+file adds is the step 2/3 in max|u| for this flux, and data showing that 2/3 cannot be raised for one stage. We have not searched
+the literature for that sharper statement. We make no claim of novelty for any statement here.
 
 ## Tested, not proved
 
