@@ -59,7 +59,7 @@ It is below the least cell M − 2e when λ(3M/2 − 15e/8) > 1. If λM > 2/3, p
 1 + d/2, and e ≤ 2M/5. Choosing e directly, not a whole number K, is why no Archimedean property is needed.
 
 **Necessity on an interval.** Statement 5 needs data inside [lo, hi], which the cells above need not be. For hi ≥ |lo| take M = hi
-and the decreasing cells (M, M, M−e, M−2e, M−2e), with M on every further cell. The third cell becomes exactly
+and the decreasing cells (M, M, M−e, M−2e, M−2e), with M−2e on every further cell. The third cell becomes exactly
 
     v = M − e + λe(3M/2 − 9e/8),
 
