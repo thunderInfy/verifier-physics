@@ -104,11 +104,12 @@ def parse_messages(text: str) -> list[str]:
 
 LIN = {"pde": {"flux": "a*u"}, "params": {"a": "1"}, "scheme": {"numerical_flux": "a*uL"}}
 LIN_UPDATE = {"pde": {"flux": "a*u"}, "params": {"a": "1"},
-              "scheme": {"update": "u0 - lam*a*(u0 - um1)", "stencil": ["um1", "u0"]}}
+              "scheme": {"update": "u0 - lam*a*(u0 - um1)"}}
+EULER = json.loads((DOC.parents[1] / "specs/euler-positivity/euler-rusanov-cfl-1.json").read_text())
 BURG = {"pde": {"flux": "u^2/2"},
         "scheme": {"numerical_flux": "(uL^2/2 + uR^2/2)/2 - (uR - uL)/(2*lam)"}}
 BURG_UPDATE = {"pde": {"flux": "u^2/2"},
-               "scheme": {"update": "u0 - lam*(u0^2/2 - um1^2/2)", "stencil": ["um1", "u0"]}}
+               "scheme": {"update": "u0 - lam*(u0^2/2 - um1^2/2)"}}
 SW = {"pde": {"state": ["h", "m"], "flux": ["m", "m^2/h + g*h^2/2"], "parameters": {"g": "positive"},
               "domain": {"h": "positive"}},
       "scheme": {"numerical_flux": ["(mL + mR)/2 - (hR - hL)/(2*lam)",
@@ -191,7 +192,7 @@ RAISES_CASES = [
     Raises("no scheme", "no `pde`, or no `scheme`", spec(LIN, ["consistent"], drop=("scheme",)), item=1),
     Raises("scheme with neither field", "no `pde`, or no `scheme`", spec(LIN, ["consistent"], scheme={}), item=2),
     Raises("undeclared symbol in an update", "a symbol in a scalar update",
-           spec(LIN, ["consistent"], scheme={"update": "u0 - lam*b*(u0 - um1)", "stencil": ["um1", "u0"]}),
+           spec(LIN, ["consistent"], scheme={"update": "u0 - lam*b*(u0 - um1)"}),
            fill="b"),
     Raises("undeclared symbol in an update, default stencil", "a symbol in a scalar update",
            spec(LIN, ["consistent"], scheme={"update": "u0 - lam*b*(u0 - um1)"}), fill="b"),
@@ -514,6 +515,15 @@ REPORT_CASES += [
            scalar_riemann({"cfl": "1/4", "cases": [TRANSONIC]}),
            {"converges_to_riemann_solution": "UNKNOWN"},
            {"riemann_l1": ("UNKNOWN", "dt/dx = 2/5: needs T > 0", "<= 1/4, the claimed CFL number")}),
+    Report("positivity.cfl = 0", "main only, C <= 0 in `claims.positivity.cfl`",
+           spec(EULER, ["positive_density_pressure_under_cfl"], {"positivity": {"cfl": "0"}}),
+           {"positive_density_pressure_under_cfl": "MALFORMED"}, {"euler_positivity": ("MALFORMED",)}),
+    Report("pde.source", "main only, a key under `pde` or `scheme`",
+           spec(LIN, ["consistent"], pde={"flux": "a*u", "source": "-u"}), {"consistent": "UNKNOWN"},
+           {"consistency": ("VERIFIED",)}, claim_words={"consistent": ("no check reads pde.source: ", "VERIFIED")}),
+    Report("scheme.update beside a numerical flux", "main only, a key under `pde` or `scheme`",
+           spec(LIN, ["consistent"], scheme={"numerical_flux": "a*uL", "update": "u0"}), {"consistent": "UNKNOWN"},
+           {"consistency": ("VERIFIED",)}, claim_words={"consistent": ("no check reads scheme.update: ", "VERIFIED")}),
 ]
 
 

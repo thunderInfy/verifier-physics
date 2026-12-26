@@ -1,4 +1,5 @@
-"""The warning about spec keys that no check reads (physverify/spec_keys.py), and the two tests that keep its table true.
+"""The spec keys that no check reads: the warning (physverify/spec_keys.py), the rule that one under `pde` or `scheme`
+makes the named claims about them UNKNOWN (physverify/schemes/step_keys.py), and the two tests that keep the table true.
 
 Against the document: the table has exactly the keys that docs/spec-format.md documents.
 Against the code: the checks run on specs wrapped in a dict that records its reads. Every key read must be in the table,
@@ -17,8 +18,8 @@ from pathlib import Path
 import pytest
 
 from conftest import scheme_file
-from physverify import spec_keys as K
-from physverify.schemes import check, claims, exact_numbers, render
+from physverify import all_n, parametric, spec_keys as K
+from physverify.schemes import check, claims, exact_numbers, render, step_keys as S
 from test_spec_format_doc import TEXT, blocks, claims_keys, main_only_keys, region, rows, ticked
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +52,7 @@ def merged(a, b):
 
 
 CLAIMS = {**K.CLASSES, **merged(K.SCALAR, K.SYSTEM)}
-ALL = set(paths({**K.TOP, "pde": K.PDE["system"], "scheme": K.SCHEME, "test": K.TEST, "claims": CLAIMS}))
+ALL = set(paths({**K.TOP, "pde": S.PDE["system"], "scheme": S.SCHEME, "test": K.TEST, "claims": CLAIMS}))
 FREE = ("params.", "pde.parameters.", "pde.domain.", "claims.stated_identity.let.")     # the names are the author's
 
 
@@ -86,8 +87,8 @@ def documented():
 def test_the_table_is_what_the_document_says():
     keys, scalar_unread = documented()
     assert sorted(keys - ALL) == [] and sorted(ALL - keys) == []
-    assert {f"pde.{k}" for k in set(K.PDE["system"]) - set(K.PDE["scalar"])} == scalar_unread
-    assert set(K.PDE["scalar"]) <= set(K.PDE["system"])
+    assert {f"pde.{k}" for k in set(S.PDE["system"]) - set(S.PDE["scalar"])} == scalar_unread
+    assert set(S.PDE["scalar"]) <= set(S.PDE["system"])
 
 
 # ---------------------------------------------------------------- the table against the running checks
@@ -247,9 +248,7 @@ def put(spec, path, value):
     return spec
 
 
-CASES = [(UPWIND, "pde.source", "-u"), (UPWIND, "pde.bogus", 1), (UPWIND, "source", "-u"), (UPWIND, "pde.state", ["u"]),
-         (UPWIND, "scheme.limiter", "minmod"), (UPWIND, "scheme.update", "u0"), (SSP, "claims.ssp.note", "x"),
-         (SSP, "claims.ssp.state_rnage", ["0", "1"]),
+CASES = [(UPWIND, "source", "-u"), (SSP, "claims.ssp.note", "x"), (SSP, "claims.ssp.state_rnage", ["0", "1"]),
          (EULER, "claims.ssp.state_rnage", ["0", "1"]), (SSP, "claims.ssp.cells", 8), (UPWIND, "claims.order", {"combined": 1}),
          (UPWIND, "claims.tvd_monotone_class", MONOTONE), (SYSTEM, "claims.positive_cfl", ["0", "1"]),
          (SYSTEM, "claims.ssp", {"method": "forward_euler"}), (GAS, "claims.ssp.cfl", "1"),
@@ -302,7 +301,7 @@ def test_keys_inside_lists_and_objects_that_are_no_table():
 
 def test_the_command_prints_the_warning_and_leaves_the_rest(tmp_path, capsys):
     spec = {**UPWIND, "named_claims": ["consistent"]}
-    more = put(put(spec, "pde.source", "-u"), "params.b", "2")
+    more = put(put(spec, "source", "-u"), "params.b", "2")
     report = check(exact_numbers(spec))
     clean, warned = run_tool(tmp_path, capsys, spec), run_tool(tmp_path, capsys, more)
     head = render(spec, report) + "\n"
@@ -313,7 +312,114 @@ def test_the_command_prints_the_warning_and_leaves_the_rest(tmp_path, capsys):
     code, out = run_tool(tmp_path, capsys, more, "--json")
     assert code == clean[0]
     assert json.loads(out) == {**json.loads(json.dumps({"scheme": spec["name"], **report})),
-                               "unread_keys": ["pde.source"], "unused_params": ["b"]}
+                               "unread_keys": ["source"], "unused_params": ["b"]}
+
+
+# ---------------------------------------------------------------- the rule for `pde` and `scheme`
+
+STEP_KEYS = [("pde.source", "-u"), ("pde.bogus", 1), ("pde.state", ["u"]), ("scheme.limiter", "minmod"),
+             ("scheme.update", "u0")]
+HOLDS = scalar(UPWIND, "consistent monotone_under_cfl", monotone_cfl="1")
+FAILS = scalar(UPWIND, "monotone_under_cfl", monotone_cfl="2")
+GAS_FAILS = json.loads((ROOT / "specs/euler-positivity/broken-euler-rusanov-cfl-11-10.json").read_text())
+
+
+def verdicts(spec):
+    return {v["claim"]: v["verdict"] for v in check(exact_numbers(spec))["claims"]}
+
+
+@pytest.mark.parametrize("path, value", STEP_KEYS, ids=[p for p, _ in STEP_KEYS])
+@pytest.mark.parametrize("spec, before", [(HOLDS, "VERIFIED"), (FAILS, "REFUTED")], ids=["verified", "refuted"])
+def test_an_unread_key_of_the_pde_or_the_scheme_makes_the_claims_unknown(spec, before, path, value):
+    more = put(spec, path, value)
+    old, new = check(exact_numbers(spec)), check(exact_numbers(more))
+    assert {v["verdict"] for v in old["claims"]} == {before}
+    assert new["checks"] == old["checks"]                                      # they are about the step as read
+    for v, was in zip(new["claims"], old["claims"], strict=True):
+        assert (v["verdict"], v["guarantee"], v["decided_by"], v["assumes"]) == ("UNKNOWN", "", [], [])
+        assert v["detail"].startswith(f"no check reads {path}: ") and f"For the step as read: {before}" in v["detail"]
+        assert (v["claim"], v["statement"], v["evidence"]) == (was["claim"], was["statement"], was["evidence"])
+    assert K.unread(more) == {"unread_keys": [path]} and "UNKNOWN" in K.show(K.unread(more))
+
+
+@pytest.mark.parametrize("path", ["pde.source", "scheme.limiter", "scheme.update"])
+def test_the_rule_holds_for_a_system(path):
+    assert verdicts(GAS_FAILS) == {"positive_density_pressure_under_cfl": "REFUTED"}
+    assert verdicts(put(GAS_FAILS, path, ["0", "0", "0"])) == {"positive_density_pressure_under_cfl": "UNKNOWN"}
+    assert S.unread_step(put(GAS_FAILS, "pde.state", ["rho", "m", "E"])) == []
+
+
+def test_a_class_claim_keeps_its_verdict_and_a_scheme_claim_beside_it_does_not():
+    only = scalar(UPWIND, "tvd_monotone_class", tvd_monotone_class=MONOTONE)
+    mixed = scalar(UPWIND, "tvd_monotone_class consistent", tvd_monotone_class=MONOTONE)
+    assert verdicts(mixed) == {"tvd_monotone_class": "VERIFIED", "consistent": "VERIFIED"}
+    assert verdicts(put(mixed, "pde.source", "-u")) == {"tvd_monotone_class": "VERIFIED", "consistent": "UNKNOWN"}
+    assert check(exact_numbers(put(only, "pde.source", "-u"))) == check(exact_numbers(only))
+
+
+def test_an_ill_posed_spec_stays_malformed():
+    undefined = scalar({**UPWIND, "scheme": {"numerical_flux": "a*uL/(uR - uR)"}}, "consistent")
+    nothing = put(GAS, "claims.positivity.cfl", "0")
+    for spec in (undefined, nothing):
+        assert set(verdicts(spec).values()) == {"MALFORMED"}
+        assert check(exact_numbers(put(spec, "pde.source", "1"))) == check(exact_numbers(spec))
+
+
+def test_the_alarm_about_contradicting_checks_is_not_silenced():
+    alarm = [{"claim": "consistent", "verdict": "INCONSISTENT", "detail": ""}]
+    assert S.withhold(put(UPWIND, "pde.source", "-u"), alarm, K.CLASS_ONLY) == alarm
+
+
+def test_the_all_n_answer_obeys_the_rule():
+    """all_n refuses a key it does not know itself; `update` beside a flux it knows, and passes on the one-step UNKNOWN."""
+    spec = {**scalar(UPWIND, positive_cfl=["0", "1"]), "all_n": {"claims": ["positive_under_cfl_all_n"], "step": "fixed"}}
+    answer = lambda s: all_n.check(s)["all_n"][0]
+    assert answer(spec)["verdict"] == "VERIFIED"
+    assert [answer(put(spec, k, "-u"))["verdict"] for k in ("pde.source", "scheme.limiter")] == [all_n.REFUSED] * 2
+    both = answer(put(spec, "scheme.update", "u0"))
+    assert (both["verdict"], both["one_step"]) == ("UNKNOWN", "UNKNOWN")
+
+
+def test_the_parametric_claim_obeys_the_rule(tmp_path):
+    record_ = json.loads(next((ROOT / "parametric").glob("*.json")).read_text())
+    spec = json.loads((ROOT / record_["spec"]).read_text())
+    (tmp_path / "spec.json").write_text(json.dumps(put(spec, "pde.source", "-u")))
+    row = parametric.check({**record_, "spec": str(tmp_path / "spec.json")})[1]["checks"][0]      # an absolute path
+    assert row["status"] == "UNKNOWN" and "pde.source" in row["detail"]
+
+
+@pytest.mark.parametrize("names", ["monotone_under_cfl", "", "tvd_monotone_class"], ids=["scheme", "no names", "class"])
+def test_the_sharp_bound_program_asks_nobody(tmp_path, capsys, monkeypatch, names):
+    """It decides from the file itself, also when the spec names no claim or only a claim about a class."""
+    godunov = {"name": "Godunov", "pde": {"flux": "u^2/2"},
+               "scheme": {"numerical_flux": "max(max(uL, 0)^2/2, min(uR, 0)^2/2)"}}
+    spec = scalar(godunov, names, monotone_cfl="1", tvd_monotone_class=MONOTONE)
+    asked = []
+    monkeypatch.setattr(tool, "not_ready", lambda pkgs: None)
+    monkeypatch.setattr(tool, "ask", lambda pkgs, files: (asked.append(files), (["certified 1"], {"output": ""}))[1])
+    _, out = run_tool(tmp_path, capsys, spec, "--json")
+    assert len(asked) == 1 and json.loads(out)["sharp_cfl_bound"]["sharp_bound"] == "1"
+    _, out = run_tool(tmp_path, capsys, put(spec, "pde.source", "-u"), "--json")
+    sharp = json.loads(out)["sharp_cfl_bound"]
+    assert len(asked) == 1 and sharp["decided_by"] == "nobody" and "pde.source" in sharp["result"] and "sharp_bound" not in sharp
+
+
+def test_a_lean_run_gives_no_verdict_back(monkeypatch):
+    from physverify.schemes import lean_cert
+    spec = put(HOLDS, "pde.source", "-u")
+    report = check(exact_numbers(spec))
+    for r in report["checks"]:
+        r["guarantee"] = lean_cert.LEAN                                     # as if Lean had accepted every row
+    lean_cert.relabel_claims(report)
+    assert {(v["verdict"], v["guarantee"]) for v in report["claims"]} == {("UNKNOWN", "")}
+
+
+def test_no_tracked_spec_has_such_a_key():
+    """So the rule moves no verdict of one. The tracked specs only: the later sets were not opened."""
+    count = load("unread_keys_specs", ROOT / "benchmark/differential/unread_keys.py")
+    specs = [(file, where, spec) for file in count.partial_domain.tracked() for start, value in count.values(file)
+             for find in (count.partial_domain.specs_in, count.class_only_in) for where, spec in find(value, start)]
+    assert len(specs) >= 369 and [at for *at, spec in specs if S.unread_step(spec)] == []
 
 
 def test_the_committed_count_is_current():

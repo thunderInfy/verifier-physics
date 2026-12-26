@@ -35,7 +35,7 @@ expression parser. A block whose comment starts with "main only:" is run on the 
 <!-- top-level:end -->
 
 No other top-level field is read. An unknown key, here or in any block, is ignored: a misspelt key is an absent key.
-Main only: `python -m physverify SPEC.json` prints a warning that names the ignored keys; it changes no verdict.
+Main only: `python -m physverify SPEC.json` prints a warning that names the ignored keys. They change no verdict, except under `pde` and `scheme`: a key there that no check reads (`pde.source`, a misspelt key, `scheme.update` beside a `numerical_flux`) makes every named claim about the pde and the scheme `UNKNOWN`, one that would be `REFUTED` included, and the reason names the key. `MALFORMED` stays, the raw rows stay, and a class claim (1.4) keeps its verdict.
 
 With `named_claims` empty the report has raw check rows and no claim verdicts.
 
@@ -47,7 +47,7 @@ With `named_claims` empty the report has raw check rows and no claim verdicts.
 - `scheme.update` (string): u_i^{n+1} as an expression in `um1`, `u0`, `up1` (and `um2`, `up2`), `lam` and the
   params. Read only when `numerical_flux` is absent; one of the two is required. A non-conservative scheme can
   only be written this way.
-- `pde.state`, `pde.parameters`, `pde.domain` are not read for a scalar spec.
+- `pde.state`, `pde.parameters`, `pde.domain` are not read for a scalar spec. Main only: they make its claims `UNKNOWN` (section 1).
 
 ```json spec
 {"name": "Lax-Friedrichs, linear advection a = 1", "pde": {"flux": "a*u"}, "params": {"a": "1"}, "scheme": {"numerical_flux": "a*(uL + uR)/2 - (uR - uL)/(2*lam)"},
@@ -761,6 +761,7 @@ Does not raise:
 | half an entropy pair: `entropy_stability` with `eta` and no `q`, or with `q` and no `eta` | the `entropy_stability` row `MALFORMED`, "ill-posed: claims.entropy_stability gives eta without q: ...", naming the missing key (the witness: the missing key and the one given); Tadmor's check does not run, and a claim that reads the row is `MALFORMED`. At the pin: `eta` without `q` raised `KeyError: 'q'`, and `q` without `eta` was passed over (the default pair when the flux is u^2/2, else `UNKNOWN`) |
 | main only, C <= 0 in `claims.positivity.cfl` | the `euler_positivity` row and its claim `MALFORMED`: the sound speed is positive, so no state meets the condition |
 | `monotone_cfl` that is no number | the `monotonicity` row `UNKNOWN`, "claims.monotone_cfl = '...' is no number", and the claim `UNKNOWN` (at the pin: `ValueError: Invalid literal for Fraction: '...'`) |
+| main only, a key under `pde` or `scheme` that no check reads, `scheme.update` beside a `numerical_flux` included | every named claim about the pde and the scheme `UNKNOWN`, "no check reads pde.source: ...", then the verdict for the step as read; the check rows are those of the spec without the key. `MALFORMED` stays, and a class claim keeps its verdict |
 | a stencil name inside a numerical flux; an unknown top-level field | nothing: the name is one more symbol, the field is ignored (main only: the warning of section 1 names the field) |
 
 ```json spec

@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-124 files, 2,408 top-level functions and classes, 34,032 lines.
+125 files, 2,412 top-level functions and classes, 34,058 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1447 | 20,773 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1453 | 20,800 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,094 | 11 |
 | io | 165 | 1,997 | 187 |
 | utils | 138 | 1,070 | 286 |
-| services | 549 | 0 | 7,389 |
+| services | 547 | 0 | 7,388 |
 | cli | 67 | 231 (bench plumbing, run decisions and reporting) | 982 |
-| total | 2,408 | 25,165 | 8,867 |
+| total | 2,412 | 25,192 | 8,866 |
 
-So 74% of the package is trusted today, and kernel/ would hold 20,785 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 20,812 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -200,6 +200,10 @@ The recursion limit that `derive`, `preamble` and `lean_items` of `pipeline_chai
 The claim that one Euler step keeps density and pressure positive (2026-12-26, `schemes/euler_positivity.py`) adds 136 trusted
 lines and 5 untrusted ones. The total is 25,165 of 34,032 (74%).
 
+An unread key under `pde` or `scheme` makes the claims about them UNKNOWN (2026-12-26). The table of the keys that are read
+there moved from `spec_keys.py`, where it only fed a warning, to the trusted `schemes/step_keys.py`: 27 trusted lines more
+and 1 untrusted line less. The total is 25,192 of 34,058 (74%).
+
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
 With `--spec` it checks both manifest hashes and
@@ -294,7 +298,7 @@ domain, io, utils, kernel, services, cli.
 | `__init__.py` | (module level) | services | U | empty package file |
 | `all_n.py` | `invariant`, `_number`, `_strings`, `refusals`, `_fixed_method`, `_leaves`, `_row`, `_global_violation`, `judge`, `check`, (module level) | kernel | T | the all-n layer (docs/ALL_N_LAYER.md): the refusal rule read from the spec and the map from the one-step verdict to the all-n verdict; a wrong refusal rule or map gives a wrong all-n verdict. The induction it cites is lean/PhysVerify/AllN.lean (core Lean, no axioms); the one-step verdict is schemes.check's |
 | `all_n.py` | `main` | cli | U | prints the verdicts as JSON |
-| `spec_keys.py` | `keys`, `block`, `table`, `split`, `strings`, `unread`, `show`, (module level) | services | U | the warning that names the keys of a scheme spec no check reads and the params no expression uses; it is printed beside the report by `tools/sharp_bound.py` and enters no check and no verdict. A wrong table gives a wrong or a missing warning; tests/test_spec_keys.py compares it with docs/spec-format.md and with the reads of the checks |
+| `spec_keys.py` | `table`, `split`, `strings`, `unread`, `show`, (module level) | services | U | the warning that names the keys of a scheme spec no check reads and the params no expression uses; it is printed beside the report by `tools/sharp_bound.py` and enters no check and no verdict (the keys under `pde` and `scheme`, which do, are in `schemes/step_keys.py`). A wrong table gives a wrong or a missing warning; tests/test_spec_keys.py compares it with docs/spec-format.md and with the reads of the checks |
 | `cellaverage.py` | `_fadd`, `_fscale`, `linear_form`, `functional`, `_combine`, `parse_spec` | io | T | spec reading: the update and the hypotheses as vectors on the polynomial coefficients (incl. the cell-average functional). No read-back; the REFUTED replay (cellaverage.py:_evaluate) uses the same parsed object, so a misreading gives a consistent verdict about another claim |
 | `cellaverage.py` | `solve`, `_dot` | utils | T | exact linear solve with polynomial right side; cellaverage.py:decide takes the weights mu_i and the 'inside the span' answer from it for VERIFIED (also limiter.py:positive_weights) |
 | `cellaverage.py` | `rank_independent` | utils | U | no caller in physverify/ or tests/ |
@@ -635,6 +639,7 @@ domain, io, utils, kernel, services, cli.
 | `schemes/state_range.py` | `pinned`, `lean_citation`, `ssp` | kernel | T | VERIFIED `ssp` for a state_range spec, only by citation: the spec equals PINNED as parsed expressions, the claimed lam*M stays at or below 2/3, and `lean_cite.kernel_checked` holds for the theorems of lean/PhysVerify/BurgersRange.lean. That the Lean step is the checker's step is tested (tests/test_burgers_range_seam.py), not proven |
 | `schemes/state_range.py` | `_outside`, `_refute`, `_refute_euler`, `ssp_violation`, `ssp_stage_violation` | kernel | T | REFUTED for a state_range spec: the step is computed by schemes/replay.py:rk_step from the spec's own expressions, a value lies outside [lo, hi], and the data and lam*M are checked to lie in the claimed ranges |
 | `schemes/state_range.py` | `euler_data`, `rk3_data` | services | U | propose data; `_refute` replays each proposal and checks its range before REFUTED. Without a hit the row is UNKNOWN |
+| `schemes/step_keys.py` | (module level), `keys`, `block`, `step`, `unread_step`, `why`, `withhold` | kernel | T | (2026-12-26) the keys under `pde` and `scheme` that a check reads, and the rule that a named claim about the two is UNKNOWN when they hold another key. A key missing in the table makes a good spec UNKNOWN; a key too many hides a part of the problem that nothing checks, and VERIFIED or REFUTED is then about another problem. tests/test_spec_keys.py compares the table with docs/spec-format.md and with the reads of the checks |
 | `schemes/euler_positivity.py` | (module level), `_flux`, `_speed`, `statement`, `_same`, `_gamma`, `_config`, `euler_positivity` | kernel | T | (2026-12-26) claims.positivity.cfl for the 1D Euler equations: reads gamma, the CFL number and the time stepper, compares state and flux with PINNED, writes the claim text and chooses the row. PINNED, BOUND and CITED say which scheme and range the Lean theorems are cited for. A misreading gives a verdict about another gas, bound or stepper |
 | `schemes/euler_positivity.py` | `pinned`, `lean_citation` | kernel | T | VERIFIED `euler_positivity`, only by citation: the spec equals PINNED as parsed expressions, the claimed CFL number is at most 1, and `lean_cite.kernel_checked` holds for the theorems of lean/PhysVerify/EulerPositivity.lean. That the Lean step is the checker's step is tested (tests/test_euler_positivity_seam.py), not proven |
 | `schemes/euler_positivity.py` | `pressure`, `meets_cfl`, `_refute` | kernel | T | REFUTED `euler_positivity`: the step is computed by schemes/replay.py:step from the spec's own expressions, rho or p of a cell is not positive, and the data are checked to be positive and to meet the CFL condition (squares compared, no rounding) |
@@ -1163,6 +1168,7 @@ proposals.
 | `schemes/ssp_class.py` | `kernel/schemes/ssp_class.py`; optionally `_pool` to services |
 | `schemes/state_range.py` SPLIT | `kernel/schemes/state_range.py`, `services/ssp_witness.py` (`euler_data`, `rk3_data`) |
 | `schemes/euler_positivity.py` SPLIT | `kernel/schemes/euler_positivity.py`, `services/euler_witness.py` (`witness`) |
+| `schemes/step_keys.py` | `kernel/schemes/step_keys.py` |
 | `schemes/lean_cert.py` | `kernel/schemes/lean_cert.py` (the five planner defaults removed) |
 | `schemes/lean_readback.py` | `kernel/schemes/lean_readback.py` |
 | `schemes/lean_planner.py` | `services/lean_planner.py` |

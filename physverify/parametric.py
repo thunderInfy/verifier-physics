@@ -31,7 +31,7 @@ from pathlib import Path
 
 from . import lean_backend
 from .expr import E, diff, lit, parse, substitute, to_str, var, variables
-from .schemes import checks, load, poly as P, render
+from .schemes import checks, load, poly as P, render, step_keys
 from .schemes.lean_cert import LEAN, PREAMBLE, _with_roots, poly_lean, rat, real
 from .schemes.lean_planner import sqrt_proof
 
@@ -132,6 +132,9 @@ def check(record: dict) -> tuple[dict, dict]:
     if record.get("claim") not in CHECKS:
         raise ValueError(f"unknown parametric claim {record.get('claim')!r}; known: {sorted(CHECKS)}")
     spec = load(ROOT / record["spec"])
+    if unread := step_keys.unread_step(spec):
+        return spec, {"checks": [checks.result(record["claim"], checks.UNKNOWN, record["claim"], step_keys.why(unread))],
+                      "claims": []}
     return spec, {"checks": [CHECKS[record["claim"]](spec, record["above"], record["witness"])], "claims": []}
 
 

@@ -1,8 +1,11 @@
 """Usage: python -m physverify.spec_keys SPEC.json [SPEC.json ...]
 
 The keys of a scheme spec that no check reads, and the params that no expression of it uses. A warning only: nothing here
-changes a verdict. `python -m physverify SCHEME.json` prints it under the report (tools/sharp_bound.py); this command
-prints it alone, also for the specs that command does not take (a class claim without `pde`).
+changes a verdict. The keys under `pde` and `scheme` are not in this file but in schemes/step_keys.py, because they do: an
+unread key there makes every named claim about the pde and the scheme UNKNOWN.
+
+`python -m physverify SCHEME.json` prints the warning under the report (tools/sharp_bound.py); this command prints it
+alone, also for the specs that command does not take (a class claim without `pde`).
 
 The table below says which keys are read. It is written by hand, not recorded at run time (the checks copy specs, and a
 check that returns early leaves good keys unread), and tests/test_spec_keys.py holds it to docs/spec-format.md and to the
@@ -10,7 +13,7 @@ reads of the running checks. It depends on the spec:
 
   - scalar or system (`pde.flux` is a list). For a system only `claims.riemann` is read under `claims`, and `test` is not.
     With `claims.positivity` or its claim named, that block and `claims.ssp.method` are read too (the stepper);
-  - `scheme.update` is read only without a `scheme.numerical_flux`;
+  - `scheme.update` is read only without a `scheme.numerical_flux` (schemes/step_keys.py);
   - when every named claim is about a class (schemes.CLASS_ONLY), nothing but the blocks of the named claims is read;
   - a block of a class claim is read only if the claim is named. Every other block of a scalar spec is read when it is
     there, named or not (it gives a raw row), except `order`, `order_l1`, `order_linf`, which need `test`, and
@@ -27,12 +30,7 @@ import re
 import sys
 
 from .schemes import CLASS_ONLY, load
-
-
-def keys(names: str, **deeper) -> dict:
-    """{key: None (any value is read whole), a table (an object), or [a table] (a list of objects)}"""
-    return {**dict.fromkeys(names.split()), **deeper}
-
+from .schemes.step_keys import block, keys, step
 
 METHOD = keys("", butcher=keys("A b"), shu_osher=keys("alpha beta"))
 LIMITER = keys("nu_max zero_for_nonpositive_r", pieces=[keys("on lo hi")])
@@ -41,8 +39,6 @@ METHODS = keys("stages c families conditions")
 CONDITIONS = keys("conditions")
 
 TOP = keys("name pde scheme params named_claims claims test")
-PDE = {"scalar": keys("flux"), "system": keys("state flux parameters domain")}
-SCHEME = keys("numerical_flux update")
 TEST = keys("T lam boundary grids", problem=keys("kind speed amplitude mean x1 x2"))
 SCALAR = keys(
     "positive_cfl monotone_cfl consistent_order von_neumann_cfl tvd_cfl courant_speed",
@@ -67,21 +63,14 @@ BLOCK = {"ssp_class_preserves": "ssp_class"}             # class claim -> its bl
 WITH_PARAMS = ("entropy_stability", "stated_identity")   # the blocks whose expressions the params go into
 
 
-def block(spec: dict, key: str) -> dict:
-    """spec[key], or {} when it is absent or no object."""
-    return spec[key] if isinstance(spec.get(key), dict) else {}
-
-
 def table(spec: dict) -> dict:
     """The keys read on this spec, nested as the spec is."""
-    names, claims, scheme = spec.get("named_claims") or [], block(spec, "claims"), block(spec, "scheme")
+    names, claims = spec.get("named_claims") or [], block(spec, "claims")
     classes = {BLOCK.get(n, n): CLASSES[BLOCK.get(n, n)] for n in names if n in CLASS_ONLY}
     if names and set(names) <= set(CLASS_ONLY):
         return keys("name named_claims", claims=classes)
     system = isinstance(block(spec, "pde").get("flux"), list)
-    top = {**TOP, "pde": PDE["system" if system else "scalar"], "scheme": dict(SCHEME)}
-    if scheme.get("numerical_flux") is not None:
-        del top["scheme"]["update"]
+    top = {**TOP, **step(spec)}
     if system:
         del top["test"]
         positivity = "positivity" in claims or "positive_density_pressure_under_cfl" in names
@@ -138,8 +127,14 @@ def show(found: dict[str, list[str]]) -> str:
     """The warning in words, one line for the keys and one for the params."""
     lines = []
     if "unread_keys" in found:
-        lines.append(f"WARNING: no check reads {', '.join(found['unread_keys'])}: the verdicts are about the spec without "
-                     "it (a misspelt key counts as absent)")
+        step_keys = [k for k in found["unread_keys"] if k.startswith(("pde.", "scheme."))]
+        others = [k for k in found["unread_keys"] if k not in step_keys]
+        if step_keys:
+            lines.append(f"WARNING: no check reads {', '.join(step_keys)}: every named claim about the pde and the scheme is "
+                         "UNKNOWN, and the other rows are about the step without it")
+        if others:
+            lines.append(f"WARNING: no check reads {', '.join(others)}: the verdicts are about the spec without it (a "
+                         "misspelt key counts as absent)")
     if "unused_params" in found:
         lines.append(f"WARNING: no expression of the spec uses the params {', '.join(found['unused_params'])}")
     return "\n".join(lines)

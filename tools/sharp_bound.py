@@ -2,7 +2,7 @@
        python tools/sharp_bound.py build [--lean-packages=DIR]
 
 For scheme specs: the report of `python -m physverify.schemes`, unchanged, then a warning if the spec has keys that no
-check reads or params that no expression uses (physverify/spec_keys.py; it changes no verdict and no exit code), and
+check reads or params that no expression uses (physverify/spec_keys.py; the warning changes no exit code), and
 then, for Burgers' equation, who decided the sharp monotone CFL bound (the largest c with a monotone step for every
 lam > 0 and all states with lam*|u| <= c):
 
@@ -10,7 +10,8 @@ lam > 0 and all states with lam*|u| <= c):
      the flux it reads there;
   2. else exact Python (physverify/schemes/checks.py), which can only put the sharp bound in an interval around the
      bound the spec claims;
-  3. else nobody. The reason is printed.
+  3. else nobody. The reason is printed. With a key under `pde` or `scheme` that no check reads (a source term, say) it
+     is always nobody: neither route is asked, as neither knows the problem (physverify/schemes/step_keys.py).
 
 A claimed bound is still checked by exact Python. If the two routes disagree the command stops with exit code 5 and
 gives no bound. Other exit codes are those of `python -m physverify.schemes`, and 1 if Lean's bound is below the claim.
@@ -39,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from physverify.schemes import poly as P  # noqa: E402
-from physverify.schemes import check, checks, claims, failed, malformed, read_spec, refusal, render  # noqa: E402
+from physverify.schemes import check, checks, claims, failed, malformed, read_spec, refusal, render, step_keys  # noqa: E402
 from physverify.spec_keys import show as show_unread, unread  # noqa: E402
 
 LEAN = ROOT / "lean"
@@ -275,7 +276,9 @@ def main(argv: list[str]) -> int | None:
             return 3
         inconsistent = any(v["verdict"] == claims.INCONSISTENT for v in report["claims"])
         now = 3 if inconsistent or malformed(report) else 1 if failed(report) else 0
-        if is_burgers(spec):
+        if is_burgers(spec) and (left := step_keys.unread_step(spec)):
+            sharp = {"decided_by": "nobody", "result": step_keys.why(left), "lean": "not asked"}
+        elif is_burgers(spec):
             why, answer = not_ready(pkgs), None
             if why is None:
                 got, run = ask(pkgs, [(None, raw)])

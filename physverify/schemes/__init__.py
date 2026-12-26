@@ -27,6 +27,10 @@ not known to lie where the denominators are non-zero is reported UNKNOWN. The gr
 where a written denominator is 0 and answer UNKNOWN (`convergence.UndefinedState`). `check` raises on no
 spec whose expressions parse: a checker that leaves the polynomial fragment late (`poly.Undecided`) or
 divides by zero in exact arithmetic gives an UNKNOWN row with the reason.
+
+A spec with a key under `pde` or `scheme` that no check reads (`step_keys.py`) is about more than the step the
+checks read: every named claim about the pde and the scheme is UNKNOWN, one that would be REFUTED included, and
+the detail names the key. The raw rows stay.
 """
 
 from __future__ import annotations
@@ -41,7 +45,7 @@ from ..defined import (as_written, denominator_nodes, monomial_in, not_decided, 
                        zero_state)
 from ..expr import FUNCS, PIECEWISE, lit, parse, substitute, variables
 from . import checks, claims, convergence, entropy, fixedjump, identity, limiters, linear, shock, shockspeed, ssp, systems
-from . import harten_class, scalar_riemann, ssp_class, state_range, sw_flux
+from . import harten_class, scalar_riemann, ssp_class, state_range, step_keys, sw_flux
 
 CLASS_ONLY = {"ssp_class_preserves": ssp_class.ssp_class, "ssp_coefficient": ssp_class.ssp_coefficient,
               "tvd_monotone_class": harten_class.monotone_class, "tvd_limiter_class": harten_class.limiter_class}
@@ -716,7 +720,7 @@ def _check(spec: dict, shock_grids, rarefaction_grids, riemann_grids) -> dict:
                 by = claims.rests_on(v["claim"], n["decided_by"])
                 v["detail"] = not_decided(reached(spec), f"this claim (by {', '.join(by)}: see the "
                                           f"row{'s' if len(by) > 1 else ''} below)")
-    return {"checks": out, "claims": verdicts}
+    return {"checks": out, "claims": step_keys.withhold(spec, verdicts, CLASS_ONLY)}
 
 
 def _half_entropy_pair(spec: dict) -> dict | None:

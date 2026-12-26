@@ -26,6 +26,13 @@ file they cannot take ends with one line and exit code 3, without a verdict:
 
 With `--json` the same is an object: `{"file": ..., "refused": "MALFORMED" or "NOT CHECKED", "reason": ...}`.
 
+A key under `pde` or `scheme` that no check reads is not refused, but it makes every named claim about the pde and the
+scheme UNKNOWN, and the reason names the key (`physverify/schemes/step_keys.py`). With `pde.source` in the file the
+problem has a source term and the step we checked has none, so neither a proof nor a counterexample for that step
+answers the claim. The same holds for `scheme.update` beside a `numerical_flux`: two descriptions of the step, of which
+we check one. The rows below the claims stay; they are about the step as read. A claim about a whole class reads neither
+object and keeps its verdict, and MALFORMED stays MALFORMED. An unread key anywhere else gives a warning only.
+
 The names of a scalar scheme are `u` in `pde.flux`; `uL`, `uR`, `lam` in `scheme.numerical_flux` (with a stencil: also the
 others in `checks.FLUX_ARGS`); the cells `checks.STENCIL5` and `lam` in `scheme.update`; and in all three the names under
 `params`. A name that is none of these is refused. We do not check names here in systems and in specs with claims about a
