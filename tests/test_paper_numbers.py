@@ -413,9 +413,10 @@ def test_lean_stores_are_named_explicitly():
     MidpointProgram.lean and MidpointRounding.lean, the binary64 energy bound of the midpoint oscillator, changed the
     Lean project, so no carry was possible): lean_measured_key_0730efc64360.json, in one link at the same key. The
     theorem files and the registry's statements are those of the run at 8bca904; that run and its eight links stay.
+    The second link (lean_measured_key_48ad451f5910.json) adds schemes/wavespeeds.py, which no theorem file reads.
     The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_0730efc64360.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_48ad451f5910.json"
     assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_3ccbbd0.json"
     run3, cur8 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("1fdf6d7", "key_e2316d916ce1"))
     c13 = cur8["carried"]
@@ -493,7 +494,8 @@ def test_lean_stores_are_named_explicitly():
     assert (c22["claims_changed"], c22["checks_changed"], c22["theorems_dropped"]) == ([], [], 0)
     assert cur17["registry"] == cur16["registry"] and cur17["theorems"] == cur16["theorems"]
     assert len(cur17["theorems"]) == c22["theorems_carried"] == 688
-    run5, cur18 = (json.loads(p.read_text()) for p in (pn.MAIN_MEASURED_STORE, pn.MAIN_STORE))
+    run5, cur18, cur19 = (json.loads(p.read_text()) for p in (
+        pn.MAIN_MEASURED_STORE, PAPER / "lean_measured_key_0730efc64360.json", pn.MAIN_STORE))
     c23 = cur18["carried"]
     assert (c23["from"], c23["measured_store"], c23["theorems_rerun"], len(c23["chain"])) == (
         "lean_measured_3ccbbd0.json", "lean_measured_3ccbbd0.json", 0, 1)
@@ -505,6 +507,13 @@ def test_lean_stores_are_named_explicitly():
     assert run5["registry"]["citations"] == cur17["registry"]["citations"]
     assert cur18["registry"] == run5["registry"] and cur18["theorems"] == run5["theorems"]
     assert len(cur18["theorems"]) == c23["theorems_carried"] == 688
+    c24 = cur19["carried"]
+    assert (c24["from"], c24["measured_store"], c24["theorems_rerun"], len(c24["chain"])) == (
+        "lean_measured_key_0730efc64360.json", "lean_measured_3ccbbd0.json", 0, 2)
+    assert c24["from_key"] == cur18["key"] != cur19["key"]
+    assert (c24["claims_changed"], c24["checks_changed"], c24["theorems_dropped"]) == ([], [], 0)
+    assert cur19["registry"] == cur18["registry"] and cur19["theorems"] == cur18["theorems"]
+    assert len(cur19["theorems"]) == c24["theorems_carried"] == 688
     run2, cur2 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("61e36eb", "key_9df7d9435cbd"))
     c7 = cur2["carried"]
     assert (c7["from"], c7["measured_store"], c7["theorems_rerun"], len(c7["chain"])) == (
@@ -1498,7 +1507,7 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_0730efc64360.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_48ad451f5910.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
     assert (out["main: measured commit"], out["main: carried from"]) == ("3ccbbd0", "3ccbbd0")
     assert out["main: theorems re-run since the measured commit"] == "0"
