@@ -1,7 +1,8 @@
 # 1D Maxwell in vacuum, first-order upwind step: the energy never increases iff c·dt/dx ≤ 1
 
-**Status.** Proved in Lean 4 with Mathlib (`lean/MaxwellEnergy.lean`: no `sorry`, standard axioms only; the run is in
-`lean/MaxwellEnergy.check.txt`). `check.py` tests the same step in exact arithmetic and is not part of the proof. The result is
+**Status.** Proved in Lean 4 with Mathlib (`lean/PhysVerify/MaxwellEnergy.lean`: no `sorry`, standard axioms only; the run before the
+file moved there is in `lean/MaxwellEnergy.check.txt`). The checker cites it for the claim `em_energy_nonincreasing_under_cfl`
+(`physverify/schemes/maxwell_energy.py`, specs in `specs/maxwell-energy/`). `check.py` tests the same step in exact arithmetic and is not part of the proof. The result is
 of textbook type: upwind for a linear system with constant coefficients. We did not check where it is written down.
 
 ## Scheme
@@ -24,7 +25,7 @@ Values are in any linearly ordered field (so ℚ and ℝ).
 
 1. `balance`, N ≥ 1, any c and λ:
    H(U') − H(U) = −(ν(1 − ν)/4) · Σ_i [(w_i − w_{i−1})² + (v_{i+1} − v_i)²].
-2. `sufficient`, N ≥ 1, c ≥ 0, λ ≥ 0: if ν ≤ 1 then H(U') ≤ H(U) for every U.
+2. `nonincreasing`, N ≥ 1, c ≥ 0, λ ≥ 0: if ν ≤ 1 then H(U') ≤ H(U) for every U.
 3. `energy_iff`, N ≥ 2, c > 0, λ > 0: H(U') ≤ H(U) for every U if and only if ν ≤ 1. The "only if" is `growth`: for ν > 1 the state
    with E = 1 in one cell and zeros elsewhere gains energy.
 4. `one_cell`: for N = 1 the step is the identity. The energy then never increases for any ν, which is why 3 needs N ≥ 2.
@@ -85,4 +86,4 @@ convex and each stage is an average of the old state and an Euler step of the st
     python3 -I research/maxwell-energy/check.py                      (a few seconds)
     uv run pytest -q tests/test_maxwell_energy.py
     from lean/:  lake exe cache get
-                 lake env lean -j1 ../research/maxwell-energy/lean/MaxwellEnergy.lean
+                 lake env lean -j1 PhysVerify/MaxwellEnergy.lean

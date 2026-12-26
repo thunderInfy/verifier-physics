@@ -1,5 +1,5 @@
 """The exact check of research/maxwell-energy: the upwind step for 1D Maxwell never increases the energy up to c lam = 1.
-The proof is in research/maxwell-energy/lean/MaxwellEnergy.lean; these tests do not run Lean."""
+The proof is in lean/PhysVerify/MaxwellEnergy.lean; these tests do not run Lean."""
 import importlib.util
 import random
 import re
@@ -8,7 +8,8 @@ from pathlib import Path
 
 import pytest
 
-DIR = Path(__file__).resolve().parents[1] / "research" / "maxwell-energy"
+ROOT = Path(__file__).resolve().parents[1]
+DIR = ROOT / "research" / "maxwell-energy"
 spec = importlib.util.spec_from_file_location("maxwell_energy_check", DIR / "check.py")
 check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check)
@@ -69,5 +70,5 @@ def test_runge_kutta_at_one(order):
 
 
 def test_same_step_as_in_lean():
-    lean = (DIR / "lean" / "MaxwellEnergy.lean").read_text()
+    lean = (ROOT / "lean" / "PhysVerify" / "MaxwellEnergy.lean").read_text()
     assert int(re.search(r"#guard digest = (\d+)", lean)[1]) == check.LEAN_DIGEST == check.digest()

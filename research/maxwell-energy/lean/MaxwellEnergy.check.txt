@@ -1,3 +1,8 @@
+Record of the file before it moved to lean/PhysVerify/MaxwellEnergy.lean (same day). In the moved file the header comment is
+changed, the seven #print axioms lines are gone, and the theorem `sufficient` is called `nonincreasing` (the library already has
+a cited theorem with the short name `sufficient`); definitions, statements, proofs and the #guard line are otherwise the same. The
+last paragraph below no longer holds: the file is in the library and its cited theorems are in the measured Lean store.
+
 MaxwellEnergy.lean, checked 2026-12-26 from lean/ with `lake env lean -j1 ../research/maxwell-energy/lean/MaxwellEnergy.lean`
 after `lake exe cache get`.
 sha256 of the file: e367c53d8b423aa105d5b5f595500d6239f03d29444df08d47c449f43c5599f2

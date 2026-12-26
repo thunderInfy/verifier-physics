@@ -20,14 +20,14 @@ The scheme, the hand proof and the limits are in research/maxwell-energy/RESULT.
 `balance` and in proofs; `step_w` and `step_v` derive their upwind form from `step`.
 
 * `balance`: the exact change of the energy in one step, for any `N >= 1`.
-* `sufficient`: for `c >= 0`, `lam >= 0` and `c lam <= 1` the energy does not increase, for any `N >= 1`.
+* `nonincreasing`: for `c >= 0`, `lam >= 0` and `c lam <= 1` the energy does not increase, for any `N >= 1`.
 * `growth`: for `N >= 2` and `c lam > 1` there is a state whose energy increases.
 * `energy_iff`: for `N >= 2`, `c > 0`, `lam > 0`: no state gains energy iff `c lam <= 1`.
 * `one_cell`: for `N = 1` the step changes nothing.
 * `ssp_rk2`, `ssp_rk3`: `c lam <= 1` is enough for these two Runge-Kutta methods too. Nothing is said about whether it is needed.
 
-Check it with `lake env lean` from lean/. There is no lakefile entry: this file is not part of the PhysVerify library.
-The output is in MaxwellEnergy.check.txt.
+The checker cites `energy_iff`, `nonincreasing`, `ssp_rk2` and `ssp_rk3` (physverify/schemes/maxwell_energy.py);
+tests/test_maxwell_energy_seam.py compares the definitions of this file with the checker's step.
 -/
 
 namespace MaxwellEnergy
@@ -126,7 +126,7 @@ theorem balance (c lam : K) (U : ZMod N → Cell K) :
   ring
 
 /-- **Sufficient.** If `c lam ≤ 1`, one step does not increase the energy of any state. -/
-theorem sufficient {c lam : K} (hc : 0 ≤ c) (hlam : 0 ≤ lam) (h : c * lam ≤ 1) (U : ZMod N → Cell K) :
+theorem nonincreasing {c lam : K} (hc : 0 ≤ c) (hlam : 0 ≤ lam) (h : c * lam ≤ 1) (U : ZMod N → Cell K) :
     energy c (step c lam U) ≤ energy c U := by
   rw [← sub_nonpos, balance, neg_mul, neg_nonpos]
   have h1 : 0 ≤ c * lam := mul_nonneg hc hlam
@@ -156,7 +156,7 @@ theorem growth (hN : 2 ≤ N) {c lam : K} (h : 1 < c * lam) :
 exactly when `c lam ≤ 1`. -/
 theorem energy_iff (hN : 2 ≤ N) {c lam : K} (hc : 0 < c) (hlam : 0 < lam) :
     (∀ U : ZMod N → Cell K, energy c (step c lam U) ≤ energy c U) ↔ c * lam ≤ 1 :=
-  ⟨fun h => not_lt.1 fun h1 => (h spike).not_gt (growth hN h1), fun h => sufficient hc.le hlam.le h⟩
+  ⟨fun h => not_lt.1 fun h1 => (h spike).not_gt (growth hN h1), fun h => nonincreasing hc.le hlam.le h⟩
 
 omit [LinearOrder K] [IsStrictOrderedRing K] [NeZero N] in
 /-- With one cell the two faces are the same and the step changes nothing, so `energy_iff` needs `N ≥ 2`. -/
@@ -180,8 +180,8 @@ theorem energy_mix {a b : K} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) (c 
 /-- **SSP-RK2, sufficient only.** -/
 theorem ssp_rk2 {c lam : K} (hc : 0 ≤ c) (hlam : 0 ≤ lam) (h : c * lam ≤ 1) (U : ZMod N → Cell K) :
     energy c (rk2 c lam U) ≤ energy c U := by
-  have h1 := sufficient hc hlam h U
-  have h2 := sufficient hc hlam h (step c lam U)
+  have h1 := nonincreasing hc hlam h U
+  have h2 := nonincreasing hc hlam h (step c lam U)
   have h3 := energy_mix (a := 1 / 2) (b := 1 / 2) (by norm_num) (by norm_num) (by norm_num) c U (step c lam (step c lam U))
   unfold rk2
   linarith
@@ -189,10 +189,10 @@ theorem ssp_rk2 {c lam : K} (hc : 0 ≤ c) (hlam : 0 ≤ lam) (h : c * lam ≤ 1
 /-- **SSP-RK3, sufficient only.** -/
 theorem ssp_rk3 {c lam : K} (hc : 0 ≤ c) (hlam : 0 ≤ lam) (h : c * lam ≤ 1) (U : ZMod N → Cell K) :
     energy c (rk3 c lam U) ≤ energy c U := by
-  have h1 := sufficient hc hlam h U
-  have h2 := sufficient hc hlam h (step c lam U)
+  have h1 := nonincreasing hc hlam h U
+  have h2 := nonincreasing hc hlam h (step c lam U)
   have h3 := energy_mix (a := 3 / 4) (b := 1 / 4) (by norm_num) (by norm_num) (by norm_num) c U (step c lam (step c lam U))
-  have h4 := sufficient hc hlam h (mix (3 / 4) (1 / 4) U (step c lam (step c lam U)))
+  have h4 := nonincreasing hc hlam h (mix (3 / 4) (1 / 4) U (step c lam (step c lam U)))
   have h5 := energy_mix (a := 1 / 3) (b := 2 / 3) (by norm_num) (by norm_num) (by norm_num) c U
     (step c lam (mix (3 / 4) (1 / 4) U (step c lam (step c lam U))))
   unfold rk3
@@ -221,11 +221,3 @@ def digest : ℕ := Id.run do
 #guard digest = 687765455785948982
 
 end MaxwellEnergy
-
-#print axioms MaxwellEnergy.balance
-#print axioms MaxwellEnergy.sufficient
-#print axioms MaxwellEnergy.growth
-#print axioms MaxwellEnergy.energy_iff
-#print axioms MaxwellEnergy.one_cell
-#print axioms MaxwellEnergy.ssp_rk2
-#print axioms MaxwellEnergy.ssp_rk3
