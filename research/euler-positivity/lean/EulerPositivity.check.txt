@@ -1,0 +1,14 @@
+EulerPositivity.lean, checked 2026-12-26, from lean/ (after `lake exe cache get`) with:
+lake env lean -j1 ../research/euler-positivity/lean/EulerPositivity.lean
+file sha256: f0b24b8a20710e6cfa3caa903a0315127c1ba7f6e8f24a3e5127357799045f8d
+toolchain: leanprover/lean4:v4.30.0-rc1 (lean/lean-toolchain); Mathlib as pinned in lean/lake-manifest.json
+exit status 0; no errors, no warnings; 26 s; full output:
+
+'EulerPositivity.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerPositivity.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerPositivity.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerPositivity.positive_iff_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The file also compares its `step` with check.py: one digest over 216 three-cell states (`#guard`, silent when equal).
+
+Not part of the PhysVerify library and not in the measured Lean store: no lakefile entry, so the Lean key is unchanged.
