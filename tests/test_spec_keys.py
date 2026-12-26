@@ -196,6 +196,9 @@ def with_ssp(spec, **more):
 
 SAMPLE |= {**RANGE, "a range, 8 cells": with_ssp(EULER, cells=8),
            "a range, another property": with_ssp(EULER, property="tvd", cells=8)}
+GAS = json.loads((ROOT / "specs/euler-positivity/euler-rusanov-cfl-1.json").read_text())       # 1D Euler, a system
+SAMPLE |= {"gas": GAS, **{f"gas, {k}": {**GAS, "claims": {"positivity": {"cfl": "1", "method": m}, "ssp": {"method": m}}}
+                          for k, m in (("butcher", BUTCHER), ("shu-osher", SHU_OSHER))}}
 
 UNSEEN = {"name"}                      # only the commands read it, for the title of the report
 
@@ -249,6 +252,7 @@ CASES = [(UPWIND, "pde.source", "-u"), (UPWIND, "pde.bogus", 1), (UPWIND, "sourc
          (SSP, "claims.ssp.state_rnage", ["0", "1"]),
          (EULER, "claims.ssp.state_rnage", ["0", "1"]), (SSP, "claims.ssp.cells", 8), (UPWIND, "claims.order", {"combined": 1}),
          (UPWIND, "claims.tvd_monotone_class", MONOTONE), (SYSTEM, "claims.positive_cfl", ["0", "1"]),
+         (SYSTEM, "claims.ssp", {"method": "forward_euler"}), (GAS, "claims.ssp.cfl", "1"),
          (BY_HAND["classes, a value"], "pde", {"flux": "u"}), (UPWIND, "params.b", "2")]
 
 

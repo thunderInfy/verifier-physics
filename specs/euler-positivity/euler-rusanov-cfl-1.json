@@ -1,0 +1,36 @@
+{
+ "name": "euler-rusanov-cfl-1",
+ "pde": {
+  "state": [
+   "rho",
+   "m",
+   "E"
+  ],
+  "flux": [
+   "m",
+   "m*(m/rho) + (gamma - 1)*(E - m^2/(2*rho))",
+   "(m/rho)*(E + (gamma - 1)*(E - m^2/(2*rho)))"
+  ],
+  "domain": {
+   "rho": "positive"
+  }
+ },
+ "params": {
+  "gamma": "7/5"
+ },
+ "scheme": {
+  "numerical_flux": [
+   "(mL + mR)/2 - max(abs(mL/rhoL) + sqrt(gamma*((gamma - 1)*(EL - mL^2/(2*rhoL)))/rhoL), abs(mR/rhoR) + sqrt(gamma*((gamma - 1)*(ER - mR^2/(2*rhoR)))/rhoR))/2*(rhoR - rhoL)",
+   "(mL*(mL/rhoL) + (gamma - 1)*(EL - mL^2/(2*rhoL)) + mR*(mR/rhoR) + (gamma - 1)*(ER - mR^2/(2*rhoR)))/2 - max(abs(mL/rhoL) + sqrt(gamma*((gamma - 1)*(EL - mL^2/(2*rhoL)))/rhoL), abs(mR/rhoR) + sqrt(gamma*((gamma - 1)*(ER - mR^2/(2*rhoR)))/rhoR))/2*(mR - mL)",
+   "((mL/rhoL)*(EL + (gamma - 1)*(EL - mL^2/(2*rhoL))) + (mR/rhoR)*(ER + (gamma - 1)*(ER - mR^2/(2*rhoR))))/2 - max(abs(mL/rhoL) + sqrt(gamma*((gamma - 1)*(EL - mL^2/(2*rhoL)))/rhoL), abs(mR/rhoR) + sqrt(gamma*((gamma - 1)*(ER - mR^2/(2*rhoR)))/rhoR))/2*(ER - EL)"
+  ]
+ },
+ "named_claims": [
+  "positive_density_pressure_under_cfl"
+ ],
+ "claims": {
+  "positivity": {
+   "cfl": "1"
+  }
+ }
+}

@@ -58,7 +58,7 @@ def claims_keys(text: str, absent: frozenset[str] = frozenset()) -> set[str]:
 
 
 # the claim kinds added after the checker of the v4 pin: absent there too
-AFTER_V4 = ("tvd_incremental_form", "max_principle_incremental_form")
+AFTER_V4 = ("tvd_incremental_form", "max_principle_incremental_form", "positive_density_pressure_under_cfl")
 
 
 def absent_kinds(text: str) -> frozenset[str]:
@@ -320,7 +320,8 @@ def test_documented_keys_and_fields_are_read_by_the_code():
     # the main-only keys are there, and none of them is in the table the key file of the pinned checker comes from
     assert main_only_keys(TEXT) == {"claims.stated_identity.lhs", "claims.stated_identity.target",
                                     "claims.stated_identity.branches", "claims.courant_speed",
-                                    "claims.ssp.state_range", "claims.ssp.cells"}
+                                    "claims.ssp.state_range", "claims.ssp.cells",
+                                    "claims.positivity.cfl", "claims.positivity.method"}
     assert not main_only_keys(TEXT) & claims_keys(TEXT)
 
 
@@ -328,7 +329,7 @@ def test_every_param_key_of_the_claim_kinds_table_is_documented():
     from physverify import claimkinds
     from physverify.schemes import claims as C
 
-    table, keys = _kinds_table(), claims_keys(TEXT)
+    table, keys = _kinds_table(), claims_keys(TEXT) | main_only_keys(TEXT)
     assert set(table) == set(C.CLAIMS) == {n for n, k in claimkinds.KINDS.items() if "schemes" in k["layers"]}
     assert len([k for ks in table.values() for k in ks]) >= 30          # the table was parsed, not skipped
     assert [(n, k) for n, ks in table.items() for k in ks if k not in keys] == []
@@ -340,13 +341,14 @@ def test_every_claim_kind_has_a_row_with_a_minimal_claims_block():
     body = rows(region(TEXT, "claim-kinds"))
     named = [name for r in body for name in ticked(r[0])]
     assert sorted(named) == sorted(C.CLAIMS)
-    first_level = {k.split(".")[1] for k in claims_keys(TEXT)}
+    keys = claims_keys(TEXT) | main_only_keys(TEXT)
+    first_level = {k.split(".")[1] for k in keys}
     for r in body:
         block = json.loads(ticked(r[-1])[-1])            # the last cell is a JSON object for `claims`
         assert isinstance(block, dict) and set(block) <= first_level, r[0]
         for key, value in block.items():
             if isinstance(value, dict):
-                assert all(f"claims.{key}.{sub}" in claims_keys(TEXT) for sub in value), (r[0], key)
+                assert all(f"claims.{key}.{sub}" in keys for sub in value), (r[0], key)
 
 
 def test_every_field_of_every_example_spec_is_documented():
@@ -427,7 +429,7 @@ def test_true_of_the_pin(tmp_path, which):
     assert got["unread"] == []
     assert all(got["counts"][k] >= n for k, n in MINIMUM.items()), got["counts"]
     assert got["counts"]["main only"] == 0, got["counts"]
-    # at dbcf669 the seven class kinds and the two added after the v4 pin are skipped; at the checker of the v4 pin
-    # those two (2026-12-02: Harten's lemma from the incremental form) and no other
+    # at dbcf669 the seven class kinds and the three added after the v4 pin are skipped; at the checker of the v4 pin
+    # those three (2026-12-02: Harten's lemma from the incremental form; 2026-12-26: the 1D Euler step) and no other
     assert set(AFTER_V4) <= set(got["absent"]), got["absent"]
     assert len(got["absent"]) == (7 + len(AFTER_V4) if which == "old" else len(AFTER_V4)), got["absent"]

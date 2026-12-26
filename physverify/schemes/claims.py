@@ -52,6 +52,7 @@ GUARANTEE.update({"stationary_rh_violation": EXACT, "stationary_shock_rh_violati
 GUARANTEE.update({"stated_identity": EXACT})  # identity.py
 GUARANTEE.update({"ssp": EXACT, "ssp_linear": EXACT, "ssp_violation": EXACT})  # ssp.py
 GUARANTEE["ssp_stage_violation"] = EXACT  # state_range.py; read by no named claim
+GUARANTEE["euler_positivity"] = EXACT  # euler_positivity.py
 GUARANTEE.update({"ssp_class": EXACT, "ssp_coefficient": EXACT})  # ssp_class.py
 GUARANTEE.update({"monotone_class": EXACT, "limiter_class": EXACT, "max_principle_class": EXACT})  # harten_class.py
 
@@ -267,6 +268,10 @@ CLAIMS = {
     "positive_depth_under_cfl": ("the depth h stays positive under the claimed CFL number",
                                  (("depth_positivity", NECESSARY, "on the spec's Riemann data, grids and dt/dx only"),
                                   ("depth_positivity_exact", EQUIVALENT, _DEPTH_STEP))),
+    "positive_density_pressure_under_cfl": (
+        "one forward-Euler step of the 1D Euler equations keeps density and pressure positive on every periodic grid, for "
+        "all positive data and every dt/dx > 0 with (dt/dx)*(|u| + sqrt(gamma*p/rho)) <= claims.positivity.cfl in every cell",
+        (("euler_positivity", EQUIVALENT, "one step; the condition has to hold again at the next one"),)),
     "converges_to_riemann_solution": ("the scheme converges in L1 to the exact (entropy) Riemann solution",
                                       (("riemann_l1", NECESSARY, "on the spec's Riemann data, grids and dt/dx only"),)),
     # printed formulas (identity.py): the check decides the stated identity both ways

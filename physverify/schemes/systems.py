@@ -1097,4 +1097,7 @@ def check_all(spec: dict, riemann_grids=None, run=None) -> list[dict]:
     if "positive_depth_under_cfl" in spec.get("named_claims", []):
         from . import sw_lean                          # depth_positivity_exact, then R3 and the Lean route on UNKNOWN
         out += run(sw_lean.depth_positivity_exact, spec)
+    from . import euler_positivity as euler
+    if euler.CLAIM in spec.get("named_claims", []) or euler.KEY in spec.get("claims", {}):
+        out += run(euler.euler_positivity, spec)
     return out

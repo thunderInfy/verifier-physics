@@ -60,7 +60,7 @@ def test_the_index_lists_every_docs_file():
 
 
 def test_the_front_page_stays_short():
-    assert len((ROOT / "README.md").read_text().splitlines()) <= 273  # was 260; +1 all-n docs row, +4 generated all-n kind rows, +1 dev-rerun docs row, +1 kind-exclusions row, +1 claim-kind-counts row, +1 spec-generator trust row, +1 solver-link trust row, +1 convergence-report trust row, +1 claims-necessity-sweep row, +1 Lagrangian-to-code command row
+    assert len((ROOT / "README.md").read_text().splitlines()) <= 275  # was 260; +1 all-n docs row, +4 generated all-n kind rows, +1 dev-rerun docs row, +1 kind-exclusions row, +1 claim-kind-counts row, +1 spec-generator trust row, +1 solver-link trust row, +1 convergence-report trust row, +1 claims-necessity-sweep row, +1 Lagrangian-to-code command row, +1 Euler positivity kind row, +1 line on the Euler equations in Known limits
 
 
 def test_short_claim_kinds_table_is_generated():

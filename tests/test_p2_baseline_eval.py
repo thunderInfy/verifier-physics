@@ -1,9 +1,13 @@
 """Paper 2 baseline STEP 4: the one eval run's committed outputs and their scoring (benchmark/p2_baseline/
 eval_score.py; result entry benchmark/prereg/*-paper2-nonmodel-baseline-step4-result.md). The translator is not run
 again here: the raw outputs are checked by sha256 and the report is rebuilt from them."""
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
+
+import pytest
+from conftest import show_on_history
 
 ROOT = Path(__file__).resolve().parents[1]
 P2 = ROOT / "benchmark" / "p2_baseline"
@@ -16,16 +20,40 @@ def _load(name, path):
     return m
 
 
-def _es():
-    return _load("p2_eval_score", P2 / "eval_score.py")
+LAYER_B = "benchmark/reading_layer_b.py"
+LAYER_B_COMMIT = "954f2e53"        # the last edit of layer B on main before the study froze it (2026-12-11)
 
 
-def test_every_pinned_input_holds():
-    assert _es().pin_errors() == []
+@pytest.fixture
+def frozen(tmp_path):
+    """Loads a script of the study with layer B as the study pinned it. The file in the tree moved on 2026-12-26
+    with the registry hash it records (section 11 of benchmark/READING_POLICY_PREREG.md), so the pinned bytes come
+    from the history of main. The scripts are not edited, and every other pinned file is the one in the tree."""
+    old = tmp_path / "benchmark" / "reading_layer_b.py"
+    old.parent.mkdir()
+    old.write_bytes(show_on_history(LAYER_B_COMMIT, LAYER_B))
+
+    def load(name, path):
+        m = _load(name, old if path == ROOT / LAYER_B else path)
+        if hasattr(m, "_load"):
+            m._load = load
+        if hasattr(m, "_sha"):
+            sha = m._sha
+            m._sha = lambda rel: hashlib.sha256(old.read_bytes()).hexdigest() if rel == LAYER_B else sha(rel)
+        return m
+    return load
 
 
-def test_report_rebuilds_byte_for_byte():
-    assert (P2 / "eval" / "report.txt").read_text(encoding="utf-8") == _es().build()
+def _es(load):
+    return load("p2_eval_score", P2 / "eval_score.py")
+
+
+def test_every_pinned_input_holds(frozen):
+    assert _es(frozen).pin_errors() == []
+
+
+def test_report_rebuilds_byte_for_byte(frozen):
+    assert (P2 / "eval" / "report.txt").read_text(encoding="utf-8") == _es(frozen).build()
 
 
 def test_raw_outputs_valid_and_sidecar_clean():
@@ -65,11 +93,10 @@ POSTHOC_SHA256 = "25cb7912a2124f6f29a2b97e316da954005f3d4b31c4fccd1cabc14018627b
 POSTHOC_SCRIPT_SHA256 = "85c8a52e51c57718faee69a9bb23855e00d621bb956f0349e1b5a0730831ee63"
 
 
-def test_posthoc_equal_typing_output_pinned_and_rebuilds():
-    import hashlib
+def test_posthoc_equal_typing_output_pinned_and_rebuilds(frozen):
     assert hashlib.sha256((P2 / "posthoc_equal_typing.py").read_bytes()).hexdigest() == POSTHOC_SCRIPT_SHA256
     assert hashlib.sha256(POSTHOC.read_bytes()).hexdigest() == POSTHOC_SHA256
-    ph = _load("p2_posthoc_equal_typing", P2 / "posthoc_equal_typing.py")
+    ph = frozen("p2_posthoc_equal_typing", P2 / "posthoc_equal_typing.py")
     assert POSTHOC.read_text(encoding="utf-8") == ph.build()
 
 

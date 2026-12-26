@@ -30,7 +30,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CITING = ("physverify.schemes.courant", "physverify.schemes.sw_lean", "physverify.schemes.state_range")
+CITING = ("physverify.schemes.courant", "physverify.schemes.sw_lean", "physverify.schemes.state_range",
+          "physverify.schemes.euler_positivity")
 
 _DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*(?:theorem|lemma)\s+"
                    r"([^\s:({\[]+)")

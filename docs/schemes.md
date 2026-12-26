@@ -88,6 +88,7 @@ code: an `exact` verdict that Lean has not replayed rests on this Python.
 | `hyperbolic` (systems) | hyperbolicity | equivalent | exact |
 | `positive_depth_under_cfl` (systems) | depth_positivity (Riemann runs) | necessary | empirical |
 | | depth_positivity_exact | equivalent | exact |
+| `positive_density_pressure_under_cfl` (systems) | euler_positivity | equivalent | exact |
 | `converges_to_riemann_solution` (systems; scalar Burgers) | riemann_l1 (scalar: `scalar_riemann.study`, exact cell averages of the entropy solution, boundary certificate before each run) | necessary | empirical |
 | `stated_identity` | stated_identity | equivalent | exact Python (the `poly.py` normal form is trusted); no Lean meaning |
 
@@ -113,6 +114,25 @@ The time stepper is forward Euler or SSP-RK3 (Shu-Osher), recognised by its matr
 For one Euler step on N >= 5 cells with lo < hi the bound 2/3 is exact (`euler_range_iff`). For the new time level of SSP-RK3 it is
 only sufficient: above it the row is `REFUTED` when one of a few stored data sets leaves the interval on replay, else `UNKNOWN`.
 The all-n layer refuses a spec with `state_range`. Examples: `specs/burgers-range/`.
+
+### Positive density and pressure for the 1D Euler equations
+
+`positive_density_pressure_under_cfl` with the number C in `claims.positivity.cfl` (`physverify/schemes/euler_positivity.py`)
+is a claim about ONE forward Euler step for the state [rho, m, E] of an ideal gas: on every periodic grid, for all data with
+rho > 0 and p > 0 and every lam = dt/dx > 0 with lam*(\|u_j\| + sqrt(gamma p_j/rho_j)) <= C in every cell, the new rho and p
+are positive. It is not a claim for all time: the condition has to hold again at each step. gamma is a number > 1 in `params`.
+
+| Verdict of the row `euler_positivity` | When |
+|---|---|
+| VERIFIED | the flux and the numerical flux are, as parsed expressions, the Euler flux and the Rusanov flux with face speed max(\|uL\| + cL, \|uR\| + cR); C <= 1; and the measured Lean store holds `positive_iff_real` and `sufficient` of `lean/PhysVerify/EulerPositivity.lean` |
+| REFUTED | an exact replay of the spec's own step, from gas at rest on two cells with equal sound speeds and densities 1 and e, gives rho <= 0 or p <= 0. For the scheme above it does for every C > 1; for another numerical flux it may or may not |
+| MALFORMED | C <= 0: the sound speed is positive, so no state meets the condition |
+| UNKNOWN | anything else: gamma missing, symbolic or <= 1; another flux or speed estimate that the replay does not break; a time stepper other than forward Euler; a key under `claims.positivity` other than `cfl` and `method` |
+
+`claims.positivity.method` (or `claims.ssp.method`) states the time stepper; without it the step is forward Euler. A Runge-Kutta
+method is `UNKNOWN`: the wave speeds change from stage to stage, so C <= 1 on the data does not give C <= 1 at the stages, and
+we do not carry the claim over by convexity. That the condition is sufficient is classical for one global speed (Zhang and Shu
+(2010), Remark 2.4; see also Perthame and Shu (1996)); we claim no new theorem. Examples: `specs/euler-positivity/`.
 
 ## The exact checks
 

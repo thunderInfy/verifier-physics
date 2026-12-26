@@ -8,7 +8,8 @@ The table below says which keys are read. It is written by hand, not recorded at
 check that returns early leaves good keys unread), and tests/test_spec_keys.py holds it to docs/spec-format.md and to the
 reads of the running checks. It depends on the spec:
 
-  - scalar or system (`pde.flux` is a list). For a system only `claims.riemann` is read under `claims`, and `test` is not;
+  - scalar or system (`pde.flux` is a list). For a system only `claims.riemann` is read under `claims`, and `test` is not.
+    With `claims.positivity` or its claim named, that block and `claims.ssp.method` are read too (the stepper);
   - `scheme.update` is read only without a `scheme.numerical_flux`;
   - when every named claim is about a class (schemes.CLASS_ONLY), nothing but the blocks of the named claims is read;
   - a block of a class claim is read only if the claim is named. Every other block of a scalar spec is read when it is
@@ -52,7 +53,8 @@ SCALAR = keys(
     stated_identity=keys("form eta q entropy_flux dissipation Q g let domain lhs target",
                          branches=[keys("when target")]),
     ssp=keys("property cfl state_range cells", method=METHOD))
-SYSTEM = {"riemann": keys("g cfl x0 lams", cases=[keys("hL uL hR uR T name lams")])}
+SYSTEM = {"riemann": keys("g cfl x0 lams", cases=[keys("hL uL hR uR T name lams")]),
+          "positivity": keys("cfl", method=METHOD), "ssp": keys("", method=METHOD)}
 CLASSES = {                                              # block under `claims` -> its keys
     "ssp_class": METHODS, "ssp_class_preserves_exists": METHODS,
     "ssp_coefficient": keys("relation value", method=METHOD, other=METHOD),
@@ -82,7 +84,8 @@ def table(spec: dict) -> dict:
         del top["scheme"]["update"]
     if system:
         del top["test"]
-        return {**top, "claims": SYSTEM}
+        positivity = "positivity" in claims or "positive_density_pressure_under_cfl" in names
+        return {**top, "claims": SYSTEM if positivity else {"riemann": SYSTEM["riemann"]}}
     blocks = {**SCALAR, **classes}
     if "test" not in spec:
         for k in ("order_l1", "order_linf", *["order"] * ("converges_order_p" not in names)):

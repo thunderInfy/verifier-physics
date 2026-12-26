@@ -313,6 +313,7 @@ QUANTIFIES = {
                             "spec's own study"),
     "hyperbolicity": (FOR_ALL, "every state of the stated domain"),
     "depth_positivity_exact": (FOR_ALL, "every positive stencil state within the CFL bound"),
+    "euler_positivity": (FOR_ALL, "every periodic state with rho > 0 and p > 0 within the CFL bound"),
     "tvd_harten": (FOR_ALL, "every state, every nu in the claimed range"),
     "tv_increase": _WITNESS,
     "truncation_branches": (FOR_ALL, "every stencil sampled from smooth data"),

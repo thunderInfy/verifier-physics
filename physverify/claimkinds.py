@@ -158,6 +158,14 @@ KINDS: dict[str, dict] = {
                       "h_i^{n+1} > 0",
         "layers": ["schemes"], "meaning": None,
         "params": {"c": {"schemes": "claims.riemann.cfl"}}},
+    "positive_density_pressure_under_cfl": {
+        "gloss": "one forward-Euler step keeps density and pressure positive under the claimed CFL number (1D Euler, ideal "
+                 "gas)",
+        "quantifier": "for every periodic grid, all data with rho > 0 and p > 0, and every lam = dt/dx > 0 with "
+                      "lam*(|u_j| + sqrt(gamma*p_j/rho_j)) <= c in every cell: rho_i^{n+1} > 0 and p_i^{n+1} > 0 after one "
+                      "forward-Euler step",
+        "layers": ["schemes"], "meaning": None,
+        "params": {"c": {"schemes": "claims.positivity.cfl"}}},
     "converges_to_riemann_solution": {
         "gloss": "the scheme converges in L1 to the exact (entropy) Riemann solution",
         "quantifier": "on the spec's Riemann data: ||u_dx - u_exact||_L1 -> 0 as dx -> 0 at fixed dt/dx",
