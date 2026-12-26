@@ -21,3 +21,4 @@ import PhysVerify.Rounded
 import PhysVerify.MidpointProgram
 import PhysVerify.MidpointRounding
 import PhysVerify.BurgersRange
+import PhysVerify.EulerPositivity

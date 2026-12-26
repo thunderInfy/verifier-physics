@@ -1,5 +1,5 @@
 """The exact check of research/euler-positivity: the Rusanov Euler step keeps density and pressure positive up to lam * max s = 1.
-The proof is in research/euler-positivity/lean/EulerPositivity.lean; these tests do not run Lean."""
+The proof is in lean/PhysVerify/EulerPositivity.lean; these tests do not run Lean."""
 import importlib.util
 import random
 import re
@@ -56,5 +56,5 @@ def test_twice_the_viscosity_is_another_scheme(states):
 
 
 def test_same_step_as_in_lean():
-    lean = (DIR / "lean" / "EulerPositivity.lean").read_text()
+    lean = (DIR.parents[1] / "lean" / "PhysVerify" / "EulerPositivity.lean").read_text()
     assert int(re.search(r"#guard digest = (\d+)", lean)[1]) == check.LEAN_DIGEST == check.digest()

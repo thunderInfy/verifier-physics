@@ -1,7 +1,8 @@
 # 1D Euler, ideal gas, Rusanov flux: one Euler step keeps density and pressure positive iff λ·max(|u| + c) ≤ 1
 
-**Status.** Proved in Lean 4 with Mathlib (`lean/EulerPositivity.lean`: no `sorry`, standard axioms only; the run is in
-`lean/EulerPositivity.check.txt`). `check.py` tests the same step in exact arithmetic and is not part of the proof. That the
+**Status.** Proved in Lean 4 with Mathlib (`lean/PhysVerify/EulerPositivity.lean` of the repository: no `sorry`, standard
+axioms only; `lean/EulerPositivity.check.txt` here records the run of the file before it moved there). The checker cites it for
+specs with `claims.positivity`, see docs/schemes.md. `check.py` tests the same step in exact arithmetic and is not part of the proof. That the
 condition is enough is known for one global wave speed, see "What is known already".
 
 ## Scheme
@@ -93,4 +94,4 @@ We did not check whether the version with local speeds, or the example for C > 1
     python3 -I research/euler-positivity/check.py                      (about 25 s)
     uv run pytest -q tests/test_euler_positivity.py
     from lean/:  lake exe cache get
-                 lake env lean -j1 ../research/euler-positivity/lean/EulerPositivity.lean
+                 lake env lean -j1 PhysVerify/EulerPositivity.lean

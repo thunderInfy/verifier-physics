@@ -1,3 +1,7 @@
+Record of the file before it moved to lean/PhysVerify/EulerPositivity.lean (same day). In the moved file the header comment is
+changed and the four #print axioms lines are gone; definitions, theorems, proofs and the #guard line are the same. The last
+paragraph below no longer holds: the file is in the library and its cited theorems are in the measured Lean store.
+
 EulerPositivity.lean, checked 2026-12-26, from lean/ (after `lake exe cache get`) with:
 lake env lean -j1 ../research/euler-positivity/lean/EulerPositivity.lean
 file sha256: f0b24b8a20710e6cfa3caa903a0315127c1ba7f6e8f24a3e5127357799045f8d

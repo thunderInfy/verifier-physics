@@ -28,8 +28,8 @@ Division: `x / 0 = 0` in Lean. The theorems divide by `2`, by densities and (in 
 * `positive_iff`: for `N >= 2`, `lam * s_j <= C` in every cell keeps every positive state positive iff `C <= 1`; and for every
   `C > 0` there is a positive, non-constant state with `lam * s_j = C` in every cell, so neither side is about an empty set.
 
-Check it with `lake env lean` from lean/. There is no lakefile entry: this file is not part of the PhysVerify library.
-The output is in EulerPositivity.check.txt.
+The checker cites `positive_iff_real` and `sufficient` (physverify/schemes/euler_positivity.py);
+tests/test_euler_positivity_seam.py compares the definitions of this file with the checker's step.
 -/
 
 namespace EulerPositivity
@@ -325,8 +325,3 @@ def digest : ℕ := Id.run do
 #guard digest = 750710002636788985
 
 end EulerPositivity
-
-#print axioms EulerPositivity.sufficient
-#print axioms EulerPositivity.sharp
-#print axioms EulerPositivity.positive_iff
-#print axioms EulerPositivity.positive_iff_real
