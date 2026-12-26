@@ -1,6 +1,6 @@
 """claims.ssp.state_range (physverify/schemes/state_range.py) and its seam with lean/PhysVerify/BurgersRange.lean.
 
-Seam. `lean_euler` and `lean_rk3` transcribe the definitions of the Lean file in Fractions on a periodic grid (Python's
+Seam. `lean_euler`, `lean_rk2` and `lean_rk3` transcribe the definitions of the Lean file in Fractions on a periodic grid (Python's
 index % n plays ZMod n). They must equal, cell for cell and exactly, what the checker computes from the pinned spec:
 replay.scalar_step and every stage of ssp.rk_stages. The definition lines are also quoted here and must be in the Lean
 file, so an edit there fails this test.
@@ -22,14 +22,15 @@ import pytest
 
 from physverify import all_n, schemes
 from physverify.expr import intern
-from physverify.schemes import checks, replay, ssp, state_range as R
+from physverify.schemes import checks, lean_cite, replay, ssp, state_range as R
 
 from conftest import accepted, fake_lean_store
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "specs" / "burgers-range"
 TWO_THIRDS = Fr(2, 3)
-METHODS = ("forward_euler", "ssprk33")
+METHODS = ("forward_euler", "ssprk22", "ssprk33")
+NEEDS = {"forward_euler": 5, "ssprk22": 5, "ssprk33": 7}          # cells of the counterexamples
 # both signs of M, wide and narrow, one end 0
 INTERVALS = [("-1/2", "1"), ("-1", "1/2"), ("-1", "1"), ("999/1000", "1"), ("-1", "-999/1000"), ("-3", "-2"), ("2", "3"),
              ("0", "5"), ("-5", "0"), ("-1000", "1/7")]
@@ -70,6 +71,9 @@ LEAN_LINES = (
     "  step lam (v (j - 2)) (v (j - 1)) (v j) (v (j + 1)) (v (j + 2))",
     "(e1 : ∀ j, u1 j = euler lam v j)",
     "(e2 : ∀ j, u2 j = 3 / 4 * v j + 1 / 4 * euler lam u1 j) (e3 : ∀ j, u3 j = 1 / 3 * v j + 2 / 3 * euler lam u2 j)",
+    "(h1 : ∀ j, w1 j = euler lam v j)\n    (h2 : ∀ j, w2 j = 1 / 2 * v j + 1 / 2 * euler lam w1 j) :\n    ∀ j, (lo",
+    "fun j => 1 / 2 * v j + 1 / 2 * euler lam (euler lam v) j",
+    "fun j =>\n  1 / 3 * v j + 2 / 3 * euler lam (fun k => 3 / 4 * v k + 1 / 4 * euler lam (euler lam v) k) j",
 )
 
 
@@ -98,10 +102,19 @@ def lean_euler(lam, v: list) -> list:
     return [lean_step(lam, *(v[(j + k) % n] for k in (-2, -1, 0, 1, 2))) for j in range(n)]
 
 
+def lean_rk2(lam, v: list) -> tuple:
+    u1 = lean_euler(lam, v)
+    return u1, [Fr(1, 2) * a + Fr(1, 2) * b for a, b in zip(v, lean_euler(lam, u1))]
+
+
 def lean_rk3(lam, v: list) -> tuple:
     u1 = lean_euler(lam, v)
     u2 = [Fr(3, 4) * a + Fr(1, 4) * b for a, b in zip(v, lean_euler(lam, u1))]
     return u1, u2, [Fr(1, 3) * a + Fr(2, 3) * b for a, b in zip(v, lean_euler(lam, u2))]
+
+
+def lean_final(method: str, lam, v: list) -> list:
+    return lean_euler(lam, v) if method == "forward_euler" else {"ssprk22": lean_rk2, "ssprk33": lean_rk3}[method](lam, v)[-1]
 
 
 def test_the_transcribed_lines_are_in_the_lean_file():
@@ -136,43 +149,48 @@ def test_the_states_reach_every_case():
     assert {("slopes", s, t, c) for s in (1, -1) for t in (1, -1) for c in (1, -1)} <= seen
 
 
-def test_seam_euler_and_every_stage_of_rk3():
+def test_seam_euler_and_every_stage_of_rk2_and_rk3():
     spec = load("burgers-range-ssprk33")
     assert R.pinned(spec)
     H = intern(checks.update(spec))
-    K, K1 = ssp.method_K("ssprk33")[0], ssp.method_K("forward_euler")[0]
+    K, K1, K2 = (ssp.method_K(m)[0] for m in ("ssprk33", "forward_euler", "ssprk22"))
     for i, v in enumerate(seam_states()):
         lam = (Fr(1, 3), Fr(2, 3), Fr(7, 5))[i % 3]
         want = lean_euler(lam, v)
         assert replay.scalar_step(H, v, lam) == want == replay.rk_step(H, K1, v, lam), (v, lam)
         if i % 4 == 0:
             assert replay.rk_step(H, K, v, lam) == lean_rk3(lam, v)[2], (v, lam)
+            assert replay.rk_step(H, K2, v, lam) == lean_rk2(lam, v)[1], (v, lam)
     for v in seam_states()[-6:]:
         stages = [list(s) for s in ssp.rk_stages(spec, K, v, Fr(1, 3))]
         assert stages[-3:] == [list(s) for s in lean_rk3(Fr(1, 3), v)]
+        assert [list(s) for s in ssp.rk_stages(spec, K2, v, Fr(1, 3))][-2:] == [list(s) for s in lean_rk2(Fr(1, 3), v)]
 
 
 # ---------------------------------------------------------------- the committed specs
 
-@pytest.mark.parametrize("name,theorem", [("burgers-range-euler", "euler_range"), ("burgers-range-ssprk33", "rk3_range_written")])
-def test_verified_at_two_thirds(name, theorem, accepted_store):
+@pytest.mark.parametrize("name,theorem,limit,cells", [("burgers-range-euler", "euler_range", "euler_range_iff", 5),
+                                                      ("burgers-range-ssprk22", "rk2_range_written", "rk2_step_limit", 5),
+                                                      ("burgers-range-ssprk33", "rk3_range_written", "rk3_step_limit", 7)])
+def test_verified_at_two_thirds(name, theorem, limit, cells, accepted_store):
     rows, verdict = report(load(name))
     r = rows["ssp"]
     assert r["status"] == verdict == "VERIFIED", r["detail"]
     assert r["witness"]["lean theorem"] == theorem and r["witness"]["measured store"] == accepted_store.name
     assert "every stage and the new time level" in r["claim"]
-    assert ("euler_range_iff" in r["detail"]) == (theorem == "euler_range")
-    assert ("not proved" in r["detail"]) == (theorem != "euler_range")
+    assert f"{limit}: for N >= {cells} cells" in r["detail"] and "not proved" not in r["detail"]
+    assert ("not about each lam*M above it" in r["detail"]) == (theorem != "euler_range")
+    assert r["guarantee"] == lean_cite.CITED_EXACT
     assert all(rows[c]["status"] == "UNKNOWN" for c in rows if c != "ssp")
 
 
-@pytest.mark.parametrize("name", ["burgers-range-euler", "burgers-range-ssprk33"])
-def test_no_verified_without_an_accepted_theorem(name, monkeypatch, tmp_path):
+@pytest.mark.parametrize("name,limit", [("burgers-range-euler", "euler_range_iff"), ("burgers-range-ssprk22", "rk2_step_limit"),
+                                        ("burgers-range-ssprk33", "rk3_step_limit")])
+def test_no_verified_without_an_accepted_theorem(name, limit, monkeypatch, tmp_path):
     full = accepted(*R.CITED, full="BurgersRange.{}".format)
-    assert "euler_range_iff" in R.CITED
-    if name == "burgers-range-euler":                 # the Euler row also quotes the iff
-        fake_lean_store(monkeypatch, tmp_path, {k: v for k, v in full.items() if k != "euler_range_iff"})
-        assert report(load(name))[1] == "UNKNOWN"
+    assert limit in R.CITED                           # the row also quotes the theorem on the limit
+    fake_lean_store(monkeypatch, tmp_path, {k: v for k, v in full.items() if k != limit})
+    assert report(load(name))[1] == "UNKNOWN"
     for citations in (None, {k: v for k, v in full.items() if k != "euler_range"},
                       {**full, "euler_range": {**full["euler_range"], "status": "rejected"}}):
         fake_lean_store(monkeypatch, tmp_path, citations)
@@ -189,7 +207,7 @@ def replayed(row: dict, method: str, interval) -> None:
     w = row["witness"]
     u, lam, j = [Fr(x) for x in w["periodic state u^n"]], Fr(w["lam"]), w["cell"]
     assert lam >= 0 and Fr(w["lam*M"]) == lam * max(abs(lo), abs(hi)) and all(lo <= x <= hi for x in u)
-    v = lean_euler(lam, u) if method == "forward_euler" else lean_rk3(lam, u)[2]
+    v = lean_final(method, lam, u)
     assert [str(x) for x in v] == w["values after the step"]
     assert not lo <= v[j] <= hi and not min(u) <= v[j] <= max(u)          # both readings of "range"
 
@@ -211,10 +229,71 @@ def test_rk3_above_is_refuted_in_both_readings():
     replayed(stage, "forward_euler", ("-1/2", "1"))
 
 
-def test_rk3_just_above_two_thirds_refutes_the_stages_only(accepted_store):
-    rows, verdict = report(spec_of("ssprk33", TWO_THIRDS + Fr(1, 10 ** 6)))
-    assert rows["ssp_stage_violation"]["status"] == "REFUTED"
-    assert rows["ssp"]["status"] == rows["ssp_violation"]["status"] == verdict == "UNKNOWN"
+@pytest.mark.parametrize("name", ["broken-burgers-range-ssprk22-just-above", "broken-burgers-range-ssprk33-just-above"])
+def test_the_specs_just_above_two_thirds(name):
+    s = load(name)
+    method = s["claims"]["ssp"]["method"]
+    assert Fr(s["claims"]["ssp"]["cfl"]) == TWO_THIRDS + Fr(1, 10 ** 6)
+    rows, verdict = report(s)
+    assert verdict == rows["ssp_violation"]["status"] == rows["ssp_stage_violation"]["status"] == "REFUTED"
+    replayed(rows["ssp_violation"], method, ("-1/2", "1"))
+    replayed(rows["ssp_stage_violation"], "forward_euler", ("-1/2", "1"))
+    assert 0 < Fr(rows["ssp_violation"]["witness"]["overshoot"]) < Fr(1, 2 ** 53)       # a run in doubles cannot show it
+    assert "will not show it" in rows["ssp_violation"]["detail"]
+
+
+# ---------------------------------------------------------------- SSP-RK2 and SSP-RK3 on both sides of 2/3
+
+@pytest.mark.parametrize("interval", INTERVALS)
+@pytest.mark.parametrize("method", ["ssprk22", "ssprk33"])
+def test_rk_is_refuted_at_every_number_above_two_thirds(method, interval, accepted_store):
+    """The claim is about every lam with lam*M <= cfl, so one lam in reach is enough."""
+    below = report(spec_of(method, TWO_THIRDS - Fr(1, 10 ** 6), interval))
+    assert below[1] == below[0]["ssp"]["status"] == "VERIFIED"
+    lo, hi = map(Fr, interval)
+    for cfl in (TWO_THIRDS + Fr(1, 10 ** 12), TWO_THIRDS + Fr(1, 10 ** 6), Fr("0.6667"), TWO_THIRDS + Fr(1, 384), Fr(7, 10),
+                Fr(4, 5), Fr(1), Fr(3, 2)):
+        rows, verdict = report(spec_of(method, cfl, interval))
+        assert verdict == rows["ssp_violation"]["status"] == "REFUTED", (cfl, rows["ssp_violation"]["detail"])
+        assert rows["ssp_violation"]["guarantee"] == checks.EXACT
+        replayed(rows["ssp_violation"], method, interval)
+        w = rows["ssp_violation"]["witness"]
+        v, j = [Fr(x) for x in w["values after the step"]], w["cell"]
+        assert TWO_THIRDS < Fr(w["lam*M"]) <= cfl
+        assert Fr(w["overshoot"]) == (v[j] - hi if v[j] > hi else lo - v[j]) > 0
+
+
+@pytest.mark.parametrize("interval", INTERVALS)
+@pytest.mark.parametrize("n", [5, 6, 7, 8, 12])
+@pytest.mark.parametrize("method", ["ssprk22", "ssprk33"])
+def test_the_family_alone_leaves_every_interval(method, n, interval):
+    """The data of the proofs on n cells, with the Lean step: where the theorems say so it always leaves the interval."""
+    lo, hi = map(Fr, interval)
+    M = max(abs(lo), abs(hi))
+    if n < NEEDS[method]:
+        return
+    family = R.rk2_family if method == "ssprk22" else R.rk3_family
+    for cfl in (TWO_THIRDS + Fr(1, 10 ** 9), TWO_THIRDS + Fr(1, 1000), Fr(3, 4), Fr(9, 10), Fr(2)):
+        [(u, lam)] = family(lo, hi, cfl, n)
+        assert len(u) == n and all(lo <= x <= hi for x in u) and TWO_THIRDS < lam * M <= cfl
+        v = lean_final(method, lam, u)
+        assert max(v) > hi if hi == M else min(v) < lo, cfl
+    assert not list(family(lo, hi, TWO_THIRDS, n)) and not list(family(hi, hi, Fr(1), n))
+
+
+def test_the_family_takes_the_largest_q_in_reach():
+    for m in (1, 7, 383, 384, 385, 10 ** 6, 10 ** 9 + 7):
+        [(u, lam)] = R.rk3_family(Fr(-1), Fr(1), TWO_THIRDS + Fr(1, m), 7)
+        q2 = Fr(3, 2) * lam - 1
+        k = next(k for k in range(16, 10 ** 6) if Fr(2, 3 * k * k) <= Fr(1, m))
+        assert q2 == Fr(1, k * k)
+
+
+def test_how_small_the_overshoot_is():
+    """q = 1/100: lam*M = 2/3 + 1/15000, on seven cells; the overshoot is about 1.5e-17."""
+    [(u, lam)] = R.rk3_family(Fr(-1), Fr(1), TWO_THIRDS + Fr(1, 15000), 7)
+    assert lam == TWO_THIRDS + Fr(1, 15000)
+    assert Fr("1.4e-17") < max(lean_rk3(lam, u)[2]) - 1 < Fr("1.6e-17")
 
 
 # ---------------------------------------------------------------- what must not be VERIFIED
@@ -259,11 +338,23 @@ def test_another_scheme_is_not_verified(what, method, accepted_store):
 @pytest.mark.parametrize("method", METHODS)
 def test_a_range_ending_above_two_thirds_is_not_verified(method, accepted_store):
     rows, verdict = report(spec_of(method, TWO_THIRDS + Fr(1, 10 ** 9)))
-    assert rows["ssp"]["status"] == "UNKNOWN" and verdict != "VERIFIED"
-    assert rows["ssp_violation" if method == "forward_euler" else "ssp_stage_violation"]["status"] == "REFUTED"
+    assert rows["ssp"]["status"] == "UNKNOWN" and verdict == "REFUTED"
+    assert all(r["status"] == "REFUTED" for c, r in rows.items() if c != "ssp")
 
 
-@pytest.mark.parametrize("change", ["ssprk22", "ssprk54", "rk4", {"A": [["0", "0"], ["1/2", "0"]], "b": ["0", "1"]}, "bogus"])
+def butcher(a21, *b) -> dict:
+    return {"butcher": {"A": [["0", "0"], [a21, "0"]], "b": list(b)}}
+
+
+HEUN = butcher("1", "1/2", "1/2")
+
+
+def test_rk2_is_matched_by_its_matrix(accepted_store):
+    assert report(spec_of(HEUN))[1] == "VERIFIED" and report(spec_of(HEUN, "7/10"))[1] == "REFUTED"
+
+
+@pytest.mark.parametrize("change", ["ssprk54", "rk4", butcher("1/2", "0", "1"), "bogus",
+                                    butcher("1", "1/3", "2/3"), butcher("1", "0", "1")])
 def test_another_time_stepper_gets_no_verdict(change, accepted_store):
     for cfl in ("2/3", "2"):
         rows, verdict = report(spec_of(change, cfl))
@@ -322,26 +413,32 @@ def test_the_rk3_witness_leaves_every_interval(interval):
 def test_every_stored_rk3_seed_works_at_its_own_number(seed, monkeypatch):
     nu = R.SEEDS[seed][0]
     monkeypatch.setattr(R, "SEEDS", (R.SEEDS[seed],))
+    monkeypatch.setattr(R, "rk3_family", lambda *_: [])
     for interval in (("-1", "1"), ("-3", "-2")):
         rows, _ = report(spec_of("ssprk33", nu, interval))
         assert rows["ssp_violation"]["status"] == "REFUTED", nu
         replayed(rows["ssp_violation"], "ssprk33", interval)
 
 
-@pytest.mark.parametrize("n", [1, 4, 5, 8, 9, 13])
+@pytest.mark.parametrize("n", [1, 4, 5, 6, 7, 8, 9, 13])
 def test_a_stated_number_of_cells(n, accepted_store):
-    assert report(spec_of(cells=n))[1] == report(spec_of("ssprk33", cells=n))[1] == "VERIFIED"
-    rows, verdict = report(spec_of(cfl="1", cells=n))
-    assert verdict == ("REFUTED" if n >= 5 else "UNKNOWN")
-    if n >= 5:
-        assert len(rows["ssp_violation"]["witness"]["periodic state u^n"]) == n
-        replayed(rows["ssp_violation"], "forward_euler", ("-1/2", "1"))
-    rows, verdict = report(spec_of("ssprk33", "1", cells=n))
-    assert rows["ssp_stage_violation"]["status"] == ("REFUTED" if n >= 5 else "UNKNOWN")
-    assert verdict == ("REFUTED" if n >= 9 else "UNKNOWN")
-    if n >= 9:
-        assert len(rows["ssp_violation"]["witness"]["periodic state u^n"]) == n
-        replayed(rows["ssp_violation"], "ssprk33", ("-1/2", "1"))
+    for method in METHODS:
+        assert report(spec_of(method, cells=n))[1] == "VERIFIED"
+        for cfl in (TWO_THIRDS + Fr(1, 10 ** 6), Fr(1)):
+            rows, verdict = report(spec_of(method, cfl, cells=n))
+            assert verdict == ("REFUTED" if n >= NEEDS[method] else "UNKNOWN"), method
+            if n >= NEEDS[method]:
+                assert len(rows["ssp_violation"]["witness"]["periodic state u^n"]) == n
+                replayed(rows["ssp_violation"], method, ("-1/2", "1"))
+            else:
+                assert f"the data need {NEEDS[method]} to 1000 cells" in rows["ssp_violation"]["detail"]
+            if method != "forward_euler":
+                assert rows["ssp_stage_violation"]["status"] == ("REFUTED" if n >= 5 else "UNKNOWN")
+
+
+def test_too_many_cells_are_not_replayed(accepted_store):
+    for method in METHODS:
+        assert report(spec_of(method, cells=1001))[1] == "VERIFIED" and report(spec_of(method, "1", cells=1001))[1] == "UNKNOWN"
 
 
 def test_one_value_and_the_zero_state(accepted_store):
@@ -364,7 +461,8 @@ def test_bad_input(accepted_store):
 def test_no_replay_no_refutation(monkeypatch):
     """The formula alone refutes nothing: with a replay that keeps the data, no row is REFUTED."""
     monkeypatch.setattr(replay, "rk_step", lambda H, K, u, lam: list(u))
-    for name in ("broken-burgers-range-euler-cfl-1", "broken-burgers-range-ssprk33-cfl-1"):
+    for name in ("broken-burgers-range-euler-cfl-1", "broken-burgers-range-ssprk33-cfl-1",
+                 "broken-burgers-range-ssprk22-just-above", "broken-burgers-range-ssprk33-just-above"):
         rows, verdict = report(load(name))
         assert {r["status"] for r in rows.values()} == {"UNKNOWN"} and verdict == "UNKNOWN"
 
@@ -374,10 +472,15 @@ def test_without_the_key_nothing_hands_over(monkeypatch):
         raise AssertionError("state_range ran on a spec without its key")
     for f in ("ssp", "ssp_violation", "ssp_stage_violation"):
         monkeypatch.setattr(R, f, boom)
-    s = spec_of()
-    del s["claims"]["ssp"]["state_range"]
-    rows, _ = report(s)
-    assert set(rows) == {"ssp", "ssp_linear", "ssp_violation"}
+    for method in METHODS:
+        for cfl in ("2/3", "7/10"):
+            s = spec_of(method, cfl)
+            del s["claims"]["ssp"]["state_range"]
+            rows, verdict = report(s)
+            assert set(rows) == {"ssp", "ssp_linear", "ssp_violation"}
+            # one step size, or one initial state, is not a claim of this module and is not refuted for being above 2/3
+            s.update(lam="7/10", initial_state=["1", "1", "9/10", "4/5", "1", "1", "1"])
+            assert report(s) == (rows, verdict)
 
 
 def test_the_statement_and_the_all_n_layer_name_the_interval(accepted_store):
@@ -389,9 +492,9 @@ def test_the_statement_and_the_all_n_layer_name_the_interval(accepted_store):
 
 
 def test_the_words_of_the_rows():
-    """No threshold for the new time level of SSP-RK3 is stated anywhere in the rows."""
-    for cfl in ("7/10", "17/20", "1"):
-        rows, _ = report(spec_of("ssprk33", cfl))
+    """No row says that a method fails at every number above 2/3, or uses a word stronger than the theorems."""
+    for method, cfl in itertools.product(("ssprk22", "ssprk33"), ("2/3", "7/10", "17/20", "1")):
+        rows, _ = report(spec_of(method, cfl))
         text = " ".join(r["claim"] + r["detail"] for r in rows.values())
         assert "0.85" not in text and "sharp" not in text and "optimal" not in text
         assert all("exact" in " ".join(r["assumptions"]) for r in rows.values() if r["status"] == "REFUTED")

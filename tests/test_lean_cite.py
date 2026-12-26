@@ -207,7 +207,8 @@ def test_released_citations_and_exact_verdicts(ml):
     expected.update({n: f"PhysVerify.ShallowWaterHLL.{n}" for n in
                      ("pyclaw_hll_depth_pos", "hll_depth_pos", "hll_speed_le_state")})
     expected.update({n: f"BurgersRange.{n}" for n in
-                     ("euler_range", "euler_range_iff", "rk3_range", "rk3_range_written")})
+                     ("euler_range", "euler_range_iff", "rk3_range", "rk3_range_written", "rk2_range", "rk2_range_written",
+                      "rk2_step_limit", "rk3_step_limit")})
     expected.update({n: f"EulerPositivity.{n}" for n in ("positive_iff_real", "sufficient")})
     expected.update({n: f"MaxwellEnergy.{n}" for n in ("energy_iff", "nonincreasing", "ssp_rk2", "ssp_rk3")})
     assert set(lean_cite.cited_names()) == set(expected)
@@ -237,6 +238,7 @@ def test_released_citations_and_exact_verdicts(ml):
         [row] = [r for r in result["checks"] if r["check"] == check]
         assert (c["verdict"], c["guarantee"]) == ("VERIFIED", "exact"), path
         assert row["status"] == "VERIFIED" and row["witness"]["measured store"] == store.name, path
+        assert row["guarantee"] == lean_cite.CITED_EXACT, path
 
 
 def test_the_meaning_part_of_the_registry_is_byte_identical(ml):
@@ -253,19 +255,19 @@ def test_the_meaning_part_of_the_registry_is_byte_identical(ml):
 def test_every_citing_module_is_listed_and_cites_only_its_cited_names():
     """A module of physverify/ that calls lean_cite is in lean_cite.CITING and exports CITED (so the registry
     prints its names); courant.py's hook passes its theorem and SUPPORT, sw_lean.py's its CITED,
-    state_range.py's the theorems of the method (and the iff for forward Euler), euler_positivity.py's its CITED,
+    state_range.py's the theorems of the method and the one on its limit, euler_positivity.py's its CITED,
     maxwell_energy.py's the theorems of the stepper, and none keeps a text search of its own."""
     users = sorted(".".join(p.relative_to(ROOT).with_suffix("").parts) for p in (ROOT / "physverify").rglob("*.py")
                    if p.name != "lean_cite.py" and "lean_cite" in p.read_text())
     assert users == sorted(lean_cite.CITING)
     assert set(courant.CITED) == {t for t, _ in courant.THEOREMS.values()} | set(courant.SUPPORT)
     assert sw_lean.CITED == (sw_lean.THEOREM, *sw_lean.SUPPORT)
-    assert set(state_range.CITED) == {t for ts in state_range.THEOREMS.values() for t in ts} | {state_range.SHARP}
+    assert set(state_range.CITED) == {t for ts in state_range.THEOREMS.values() for t in ts} | set(state_range.LIMIT.values())
     assert set(lean_cite.cited_names()) == (set(courant.CITED) | set(sw_lean.CITED) | set(state_range.CITED)
                                              | set(euler_positivity.CITED) | set(maxwell_energy.CITED))
     for mod, arg in ((courant, "(name, *SUPPORT)"), (sw_lean, "CITED"), (euler_positivity, "CITED"),
                      (maxwell_energy, "THEOREMS[stepper]"),
-                     (state_range, "names if method != 'forward_euler' else (*names, SHARP)")):
+                     (state_range, "(*names, LIMIT[method])")):
         calls = [n for n in ast.walk(ast.parse(Path(mod.__file__).read_text()))
                  if isinstance(n, ast.Call) and getattr(n.func, "attr", None) == "kernel_checked"]
         assert [ast.unparse(c.args[0]) for c in calls] == [arg], mod.__name__

@@ -181,10 +181,10 @@ def euler_positivity(spec: dict) -> dict:
     gamma, C, c = got
     store, how = lean_citation(spec, C)
     if store is not None:
-        return result(CHECK, VERIFIED, c, f"by {CITED[0]} (N >= 2 cells) and {CITED[1]} (N >= 1): {how}; {CITED[0]}: with N >= 2 "
-                      f"the claim holds only for C <= {BOUND}",
-                      {"lean theorem": CITED[0], "rests on": list(CITED[1:]), "measured store": store},
-                      [*ASSUMES, "lam = dt/dx > 0"])
+        return lean_cite.cited(result(
+            CHECK, VERIFIED, c, f"by {CITED[0]} (N >= 2 cells) and {CITED[1]} (N >= 1): {how}; {CITED[0]}: with N >= 2 "
+            f"the claim holds only for C <= {BOUND}",
+            {"lean theorem": CITED[0], "rests on": list(CITED[1:]), "measured store": store}, [*ASSUMES, "lam = dt/dx > 0"]))
     try:
         row, why = _refute(spec, gamma, C, c)
     except checks.NOT_CONFIRMED as ex:

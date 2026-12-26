@@ -196,6 +196,6 @@ def tvd_harten(spec: dict, r) -> dict:
         return result("tvd_harten", UNKNOWN, c,
                       f"{AWAITS}: Harten's coefficients of the nonlinear step are bounded only by a proof, and no "
                       f"sampled or searched check gives VERIFIED here ({how})")
-    return result("tvd_harten", VERIFIED, c, f"by {name}: {how}",
-                  {"lean theorem": name, "rests on": list(SUPPORT), "measured store": store},
-                  [f"the Courant number is lam * max_j |s_j| with s = {text} (claims.{KEY})"])
+    return lean_cite.cited(result("tvd_harten", VERIFIED, c, f"by {name}: {how}",
+                                  {"lean theorem": name, "rests on": list(SUPPORT), "measured store": store},
+                                  [f"the Courant number is lam * max_j |s_j| with s = {text} (claims.{KEY})"]))

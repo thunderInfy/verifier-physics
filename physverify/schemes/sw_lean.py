@@ -274,4 +274,4 @@ def depth_positivity_exact(spec: dict, cfl=None) -> dict:
                        SETTLED: settled_hll(spec)},
                       assumptions + ["the CFL number is the state CFL lam*max_j (|u_j| + sqrt(g h_j)), "
                                      "not PyClaw's Courant number"])
-    return systems._guard_depth_step(spec, sys, verified)
+    return systems._guard_depth_step(spec, sys, lean_cite.cited(verified))

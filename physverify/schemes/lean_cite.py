@@ -33,6 +33,10 @@ ROOT = Path(__file__).resolve().parents[2]
 CITING = ("physverify.schemes.courant", "physverify.schemes.sw_lean", "physverify.schemes.state_range",
           "physverify.schemes.euler_positivity", "physverify.schemes.maxwell_energy")
 
+# The guarantee label of a row that is VERIFIED because a theorem of lean/PhysVerify/ covers the spec. It starts with
+# "exact" like checks.EXACT, and no verdict or strength reads more of it than that (claims.strength reads the table).
+CITED_EXACT = "exact (cited Lean theorem; its match to this spec is checked in Python, not in Lean)"
+
 _DECL = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*(?:theorem|lemma)\s+"
                    r"([^\s:({\[]+)")
 _UNSOUND = re.compile(r"\b(sorry|admit|axiom)\b")
@@ -41,6 +45,11 @@ _UNSOUND = re.compile(r"\b(sorry|admit|axiom)\b")
 def cited_names() -> tuple[str, ...]:
     """Every name a hook may cite: the CITED tuples of the CITING modules, in order, without repeats."""
     return tuple(dict.fromkeys(n for m in CITING for n in importlib.import_module(m).CITED))
+
+
+def cited(row: dict) -> dict:
+    """The VERIFIED row of a hook that cites a theorem, with the label that says so. A row of another status is as it was."""
+    return {**row, "guarantee": CITED_EXACT} if row["status"] == "VERIFIED" else row
 
 
 def declarations(text: str) -> dict[str, list[str]]:

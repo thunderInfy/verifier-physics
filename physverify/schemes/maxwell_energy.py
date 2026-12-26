@@ -184,10 +184,11 @@ def maxwell_energy(spec: dict) -> dict:
         by, more = ((f"{names[0]} (N >= 2 cells) and {names[1]} (N >= 1)",
                      f"{names[0]}: with N >= 2 the claim holds only for C <= {BOUND}") if stepper == "forward_euler" else
                     (names[0], f"{names[0]} gives a sufficient bound; nothing is said about C > {BOUND}"))
-        return result(CHECK, VERIFIED, s, f"by {by}: {how}; {more}. The condition does not depend on the data, so H never "
-                      "increases over any number of steps with the same lam",
-                      {"lean theorem": names[0], "rests on": list(names[1:]), "measured store": store},
-                      [*_assumes(stepper), "lam = dt/dx > 0"])
+        return lean_cite.cited(result(
+            CHECK, VERIFIED, s, f"by {by}: {how}; {more}. The condition does not depend on the data, so H never "
+            "increases over any number of steps with the same lam",
+            {"lean theorem": names[0], "rests on": list(names[1:]), "measured store": store},
+            [*_assumes(stepper), "lam = dt/dx > 0"]))
     if stepper != "forward_euler":
         return result(CHECK, UNKNOWN, s, f"no Lean theorem cited ({how}); a counterexample is searched for forward Euler only")
     try:
