@@ -66,8 +66,8 @@
 
 \begin{abstract}
 Does verifying published claims about numerical schemes fail in checking or in formalizing the sentences?
-Blind automated readers translated sentences from four outside sets into a claim language of \rn{families.kinds}
-kinds for an exact checker. We separate translation errors
+Blind automated readers translated sentences from four outside sets into the claim language of
+an exact checker. We separate translation errors
 (the reader misstates a claim the language can state), expressivity gaps (the language cannot state
 it) and gap-induced mistranslations (a gap forces a nearby, wrong reading). The primary reader stated none of
 \rn{blind.sentences} clean blind sentences in full, mostly class-of-schemes claims the language cannot express
@@ -119,7 +119,7 @@ so correctness is measured only where the checker decides a verdict. Agreement n
 \node[box=1.6cm, right=of c] (v) {verdict\\{\scriptsize \V{} \R{} \U}};
 \draw[->] (s) -- (r); \draw[->] (r) -- (f); \draw[->] (f) -- (c); \draw[->] (c) -- (v);
 \node[draw,dashed,rounded corners=4pt,fit={(f) (c)},inner sep=6pt,
-  label={[font=\scriptsize]above:claim language (\rv{families.kinds} kinds)}] (L) {};
+  label={[font=\scriptsize]above:claim language}] (L) {};
 \node[fail, anchor=north] (te) at ($(r |- L.south)+(0,-4mm)$) {\TE\\(the language\\could state it)};
 \node[fail, anchor=north] (eg) at ($(f |- L.south)+(0,-4mm)$) {\EG\\(outside the\\language)};
 \node[fail, anchor=north east] (ck) at ($(v.east |- L.south)+(0,-4mm)$) {\U, checker\\limits, faults};
@@ -145,11 +145,11 @@ solver workflows. None asks for a formal verdict on a scheme property. \emph{Mod
 % ====================================================================================================
 \section{Method}\label{sec:method}
 
-\paragraph{The claim language.} The checker's input is a \emph{named claim}: a \emph{claim kind}, one of
-\rn{families.kinds} properties with a fixed formal statement (e.g.\ monotone or TVD under a CFL bound; in a few
+\paragraph{The claim language.} The checker's input is a \emph{named claim}: a \emph{claim kind}, a property
+with a fixed formal statement (today \rn{families.kinds} kinds; e.g.\ monotone or TVD under a CFL bound; in a few
 \emph{class kinds} a flux, limiter or Runge--Kutta coefficients are symbols with bounds), applied to a \emph{spec},
 the file that holds one scheme's formulas. Scope: one space dimension, scalar laws (and $2\times2$ systems for a few
-kinds), three-point stencils. A \emph{reading} of a sentence is a conjunction of named claims, each marked
+kinds, the $3\times3$ 1D Euler equations for one), three-point stencils. A \emph{reading} of a sentence is a conjunction of named claims, each marked
 equivalent to, necessary for or sufficient for the sentence, plus an unformalised entry (\UF) with a reason for each
 part no named claim expresses. The language is this list of kinds (\code{physverify/claimkinds.py}); each set was
 read against the list at its pinned commit, so an \EG{} is relative to that list. Adding a kind moves the

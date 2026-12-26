@@ -460,8 +460,10 @@ how its flux is written. The generator checks that each one is a flux_equality a
 
 ## Scope
 
-One space dimension. Scalar laws except [systems.md](systems.md). Three-point stencils for the Tadmor check,
+One space dimension. Scalar laws, except shallow water ([systems.md](systems.md)) and one claim about the 1D Euler
+equations ([above](#positive-density-and-pressure-for-the-1d-euler-equations)). Three-point stencils for the Tadmor check,
 five points for the rest. Limiter checks for linear advection only. Periodic grids (the shock-speed and
 rarefaction studies use transmissive boundaries). Riemann data with a single shock or a single fan; the exact
-fan is for Burgers only. Positivity of nonlinear schemes is out of scope; monotonicity is covered for fluxes
+fan is for Burgers only. Positivity of nonlinear schemes is out of scope, except the depth
+of shallow water and that claim about the Euler equations; monotonicity is covered for fluxes
 whose cells give affine partials in w = lam*u.

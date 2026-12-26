@@ -4554,8 +4554,8 @@ def test_pass8_the_fifth_outside_read():
     # pass 9: the column says what is compared
     assert "against the sentence as printed \\\\ \\midrule \\input{printed_statements_table.tex}" in body and "does it stand?" not in tex
     # related work: the scope of ours in the same sentence (pass 9: what ours does, beside quantifier elimination)
-    assert ("ours only certifies or refutes given bounds, within its scope (one space dimension, scalar laws, three-point "
-            "stencils: Section~\\ref{sec:trust})") in body
+    assert ("ours only certifies or refutes given bounds, within its scope (one space dimension, scalar laws and a few "
+            "claims about systems, three-point stencils: Section~\\ref{sec:trust})") in body
     assert "\\paragraph{Scope.} One space dimension. Scalar conservation laws" in body and "Three-point stencils" in body
     # the excerpt of the worked example: the files', at most eight lines
     e = _out("rusanov_excerpt")

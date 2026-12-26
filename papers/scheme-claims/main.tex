@@ -1256,7 +1256,8 @@ does not check other points, nor the series branch that a \textsf{VERIFIED-UNDER
 Appendix~\ref{app:trust} has the counts in full, what the gate refuses and why, and what it cannot catch.
 
 \paragraph{Scope.} One space dimension. Scalar conservation laws, plus $2\times2$ systems for hyperbolicity,
-conservation, consistency and depth positivity. Three-point stencils, and five-point stencils for limited schemes
+conservation, consistency and depth positivity, and the 1D Euler equations (a $3\times3$ system) for one claim:
+positive density and pressure after one forward Euler step. Three-point stencils, and five-point stencils for limited schemes
 of linear advection. Polynomials, $|\cdot|$, $\min$, $\max$, $\mathrm{minmod}$ and square roots of even powers;
 division only by monomials, except in \code{stated\_identity}. Anything else is meant to return \U, and fault 1
 above is the known breach of that. The global order of accuracy of a nonlinear scheme is empirical only.
@@ -1284,7 +1285,7 @@ algebraic decomposition, and PyModPDE \cite{pymodpde2020} for the modified equat
 conditions or expressions. Monotonicity, positivity or Harten's conditions for a given update formula under a polynomial
 CFL constraint are sentences of the first-order theory of the reals, decidable by quantifier elimination,
 applied to the stability of difference schemes in the 1990s \cite{hongliskasteinberg1997}. General
-tools (cylindrical algebraic decomposition) can return the sharp bound; ours only certifies or refutes given bounds, within its scope (one space dimension, scalar laws, three-point stencils:
+tools (cylindrical algebraic decomposition) can return the sharp bound; ours only certifies or refutes given bounds, within its scope (one space dimension, scalar laws and a few claims about systems, three-point stencils:
 Section~\ref{sec:trust}). Closer to our aim, Phocus \cite{laurel2025phocus} returns sound CFL and total-variation
 bounds for the nonlinear schemes its abstract transformers support, a DSL pipeline \cite{shockconfidence2025}
 proves stability and conservation of the solvers built in its DSL, generated finite-difference code has been
@@ -1863,8 +1864,8 @@ half\repro{tests/test_paper_numbers.py::test_the_zero_as_printed_is_a_result_onl
 variable: Lean carries the quantifier over the class, and the exact checks certify that a given scheme belongs to
 it. The second need is a reading step that states the sentence and not a special case, and that records the
 quantifier when it does narrow.\repro{paper_numbers.py::outside_heldout} The reading policy written for that step
-failed its first measurement and passed its second by the smallest count that passes. After classes, the gaps are systems beyond $2\times2$, several
-space dimensions and time stepping.
+failed its first measurement and passed its second by the smallest count that passes. After classes, the gaps are systems beyond $2\times2$ (one
+kind, on the 1D Euler equations, was added later), several space dimensions and time stepping.
 
 \subsection{The outside sets: design}\label{sec:outside}
 
