@@ -159,8 +159,7 @@ Each finding carries a label in parentheses saying what backs it:
 | `proven`, `proven (Lean)` | the Lean kernel accepted a theorem whose statement the trusted judge wrote |
 | `proven (Lean, per cell; cover in exact Python)` | Lean accepted every per-cell fact; that the cells cover the state space, and the step from cell facts to the claim, are exact Python |
 | `coefficient identities Lean-checked` | reconstruction order: Lean checked the coefficient identities; the series model behind them is exact Python |
-| `exact`, `exact (Python)`, `exact (Python Fraction arithmetic; not replayed in Lean)` | rational arithmetic in Python with a printed witness. No float decides anything, but the code is tested, not proven |
-| `exact (cited Lean theorem; its match to this spec is checked in Python, not in Lean)` | a general Lean theorem, accepted by the kernel in the measured run, covers the spec. That the spec meets its hypotheses, and that the theorem says what the row says, is checked in Python or by reading |
+| `exact`, `exact (Python)`, `exact (Python Fraction arithmetic; not replayed in Lean)` | rational arithmetic in Python with a printed witness. No float decides anything, but the code is tested, not proven. `exact (cited Lean theorem; its match to this spec is checked in Python, not in Lean)`: a general theorem, accepted by Lean in the measured run, covers the spec; that the spec meets its hypotheses is checked in Python |
 | `validated-numeric` | interval arithmetic (mpmath) replayed by the judge |
 | `empirical (float64 refinement study; not a proof)` | a numerical experiment |
 
