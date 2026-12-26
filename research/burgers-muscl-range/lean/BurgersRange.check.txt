@@ -1,3 +1,7 @@
+Record of the file before it moved to lean/PhysVerify/BurgersRange.lean (same day). The moved file has no #guard lines, and
+adds euler_range and euler_range_iff; tests/test_burgers_range_seam.py now does the comparison with the Python side. The last
+paragraph below no longer holds: the file is in the library and its cited theorems are in the measured Lean store.
+
 BurgersRange.lean, checked 2026-12-26, from lean/ (after `lake exe cache get` and `lake build PhysVerify.SSP`) with:
 lake env lean -j1 ../research/burgers-muscl-range/lean/BurgersRange.lean
 file sha256: 513e97acdb4eef58dc1817f192c4cb5a3c967f1b408b5e884f4e11a2ef420642

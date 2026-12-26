@@ -13,14 +13,14 @@ import PhysVerify.SSP
 
 The scheme and the proof are in research/burgers-muscl-range/RESULT.md. `flux` is the one of
 research/muscl-hancock/lean/RusanovLimit.lean; the faces are not: here there is no half step in time.
-Everything is over any linearly ordered field, so the same definitions run on rationals (last section, against check.py).
+Everything is over any linearly ordered field, so the statements hold for exact rationals; tests/test_burgers_range_seam.py
+compares these definitions with the checker's step there.
 
 * `stage_local`: if `lam * M <= 2/3`, the new value is between the least and the greatest of the three cells `i-1, i, i+1`.
 * `stage_iff`: the five-cell range is kept for all data of size at most `M` iff `lam * M <= 2/3`.
+* `euler_range_iff`: on a periodic grid of at least five cells, one Euler stage keeps `[lo, hi]` (`lo < hi`) for all data in it
+  iff `lam * max |lo| |hi| <= 2/3`. The direction `euler_range` needs neither five cells nor `lo < hi`.
 * `rk3_range`: on a periodic grid, every stage of SSP-RK3 keeps `[lo, hi]` if `lam * max |lo| |hi| <= 2/3`. Only this direction.
-
-Check it with `lake env lean` from lean/, after `lake build PhysVerify.SSP`. There is no lakefile entry: this file is not part
-of the PhysVerify library, so it does not move the Lean key. The output is in BurgersRange.check.txt.
 -/
 
 namespace BurgersRange
@@ -421,6 +421,128 @@ theorem euler_range {lam lo hi : K} (hl : 0 ≤ lam) (h : lam * max |lo| |hi| �
     (hb (j + 2)) hl h
   exact ⟨(le_min (hv _).1 (le_min (hv _).1 (hv _).1)).trans hs.1, hs.2.trans (max_le (hv _).2 (max_le (hv _).2 (hv _).2))⟩
 
+/-! ### The bound is needed, for every interval with `lo < hi` -/
+
+/-- Reversing the grid and the sign of the data reverses the new values in the same way. -/
+theorem euler_mirror (lam : K) (v : ZMod N → K) (j : ZMod N) :
+    euler lam (fun k => -v (-k)) j = -euler lam v (-j) := by
+  have e1 : -(j - 2) = -j + 2 := by ring
+  have e2 : -(j - 1) = -j + 1 := by ring
+  have e3 : -(j + 1) = -j - 1 := by ring
+  have e4 : -(j + 2) = -j - 2 := by ring
+  simp only [euler, e1, e2, e3, e4, step_mirror]
+
+/-- Decreasing data `M, M, M-e, M-2e, M-2e`: the new value of the third cell. -/
+theorem step_failing_above {lam M e : K} (he : 0 < e) (hM : 2 * e ≤ M) :
+    step lam M M (M - e) (M - 2 * e) (M - 2 * e) = M - e + lam * (e * (3 / 2 * M - 9 / 8 * e)) := by
+  have s1 : minmod (M - M) (M - e - M) = 0 := minmod_opposite (by simp)
+  have s2 : minmod (M - e - M) (M - 2 * e - (M - e)) = -e := by
+    have e1 : M - e - M = -e := by ring
+    have e2 : M - 2 * e - (M - e) = -e := by ring
+    rw [e1, e2, minmod_neg, minmod, if_neg (not_le.2 (mul_pos he he)), if_pos he, min_self]
+  have s3 : minmod (M - 2 * e - (M - e)) (M - 2 * e - (M - 2 * e)) = 0 := minmod_opposite (by simp)
+  have a1 : |M - e + -e / 2| = M - e + -e / 2 := abs_of_nonneg (by linarith)
+  have a2 : |M - 2 * e - 0 / 2| = M - 2 * e := by rw [zero_div, sub_zero]; exact abs_of_nonneg (by linarith)
+  have a3 : |M + 0 / 2| = M := by rw [zero_div, add_zero]; exact abs_of_nonneg (by linarith)
+  have a4 : |M - e - -e / 2| = M - e - -e / 2 := abs_of_nonneg (by linarith)
+  rw [step, rightFace, rightFace, leftFace, leftFace, s1, s2, s3, flux, flux, a1, a2, a3, a4,
+    max_eq_left (by linarith : M - 2 * e ≤ M - e + -e / 2), max_eq_left (by linarith : M - e - -e / 2 ≤ M)]
+  ring
+
+/-- The numbers `0, 1, 2, 3, 4` are different cells of a grid of at least five cells. -/
+theorem cells_differ (hN : 5 ≤ N) {a b : ℕ} (ha : a < 5) (hb : b < 5) (h : (a : ZMod N) = (b : ZMod N)) : a = b := by
+  have := congrArg ZMod.val h
+  rwa [ZMod.val_natCast_of_lt (by omega), ZMod.val_natCast_of_lt (by omega)] at this
+
+/-- The half of the bound at `hi` (`max |lo| |hi| = hi` when `|lo| <= hi`). The data are `hi, hi, hi-e, hi-2e, hi-2e, ..., hi-2e`; above the bound
+the third cell goes above `hi`. -/
+theorem euler_range_needs {lam lo hi : K} (hN : 5 ≤ N) (hlt : lo < hi) (hl : 0 ≤ lam)
+    (hs : ∀ v : ZMod N → K, (∀ j, lo ≤ v j ∧ v j ≤ hi) → ∀ j, lo ≤ euler lam v j ∧ euler lam v j ≤ hi) :
+    lam * hi ≤ 2 / 3 := by
+  by_contra hc
+  rw [not_le] at hc
+  have hl0 : 0 < lam := by
+    rcases hl.eq_or_lt with h0 | h0
+    · rw [← h0, zero_mul] at hc; linarith
+    · exact h0
+  obtain ⟨d, hd⟩ : ∃ d, d = 3 / 2 * (lam * hi) - 1 := ⟨_, rfl⟩
+  have hd0 : 0 < d := by linarith
+  obtain ⟨e, he⟩ : ∃ e, e = min (4 * d / (15 * lam)) ((hi - lo) / 2) := ⟨_, rfl⟩
+  have he0 : 0 < e := by rw [he]; exact lt_min (by positivity) (by linarith)
+  have hlo : 2 * e ≤ hi - lo := by linarith [he.le.trans (min_le_right _ _)]
+  have hle : lam * e ≤ 4 / 15 * d := by
+    have h1 := mul_le_mul_of_nonneg_left (he.le.trans (min_le_left _ _)) hl
+    have h2 : lam * (4 * d / (15 * lam)) = 4 / 15 * d := by field_simp
+    exact h1.trans h2.le
+  have heM : 2 * e ≤ hi := by
+    refine le_of_mul_le_mul_left ?_ hl0
+    linarith
+  let v : ZMod N → K := fun j => if j = 0 ∨ j = 1 then hi else if j = 2 then hi - e else hi - 2 * e
+  have hv : ∀ j, lo ≤ v j ∧ v j ≤ hi := by
+    intro j
+    simp only [v]
+    split_ifs <;> constructor <;> linarith
+  have n20 : (2 : ZMod N) ≠ 0 := fun h => by
+    have := cells_differ hN (a := 2) (b := 0) (by omega) (by omega) (by exact_mod_cast h)
+    omega
+  have n21 : (2 : ZMod N) ≠ 1 := fun h => by
+    have := cells_differ hN (a := 2) (b := 1) (by omega) (by omega) (by exact_mod_cast h)
+    omega
+  have n30 : (3 : ZMod N) ≠ 0 := fun h => by
+    have := cells_differ hN (a := 3) (b := 0) (by omega) (by omega) (by exact_mod_cast h)
+    omega
+  have n31 : (3 : ZMod N) ≠ 1 := fun h => by
+    have := cells_differ hN (a := 3) (b := 1) (by omega) (by omega) (by exact_mod_cast h)
+    omega
+  have n32 : (3 : ZMod N) ≠ 2 := fun h => by
+    have := cells_differ hN (a := 3) (b := 2) (by omega) (by omega) (by exact_mod_cast h)
+    omega
+  have n40 : (4 : ZMod N) ≠ 0 := fun h => by
+    have := cells_differ hN (a := 4) (b := 0) (by omega) (by omega) (by exact_mod_cast h)
+    omega
+  have n41 : (4 : ZMod N) ≠ 1 := fun h => by
+    have := cells_differ hN (a := 4) (b := 1) (by omega) (by omega) (by exact_mod_cast h)
+    omega
+  have n42 : (4 : ZMod N) ≠ 2 := fun h => by
+    have := cells_differ hN (a := 4) (b := 2) (by omega) (by omega) (by exact_mod_cast h)
+    omega
+  have c0 : v (2 - 2) = hi := by simp [v]
+  have c1 : v (2 - 1) = hi := by
+    have : (2 : ZMod N) - 1 = 1 := by ring
+    simp [v, this]
+  have c2 : v 2 = hi - e := by simp [v, n20, n21]
+  have c3 : v (2 + 1) = hi - 2 * e := by
+    have : (2 : ZMod N) + 1 = 3 := by ring
+    simp [v, this, n30, n31, n32]
+  have c4 : v (2 + 2) = hi - 2 * e := by
+    have : (2 : ZMod N) + 2 = 4 := by ring
+    simp [v, this, n40, n41, n42]
+  have key := (hs v hv 2).2
+  rw [euler, c0, c1, c2, c3, c4, step_failing_above he0 heM] at key
+  have k1 : e * (lam * e) ≤ e * (4 / 15 * d) := mul_le_mul_of_nonneg_left hle he0.le
+  have k2 : lam * (e * (3 / 2 * hi - 9 / 8 * e)) = e + e * d - 9 / 8 * (e * (lam * e)) := by
+    linear_combination -e * hd
+  rw [k2] at key
+  linarith [mul_pos he0 hd0]
+
+/-- One Euler stage on a periodic grid of at least five cells keeps `[lo, hi]`, `lo < hi`, for all data in `[lo, hi]`,
+exactly when `lam * max |lo| |hi| <= 2/3`. -/
+theorem euler_range_iff {lam lo hi : K} (hN : 5 ≤ N) (hlt : lo < hi) (hl : 0 ≤ lam) :
+    (∀ v : ZMod N → K, (∀ j, lo ≤ v j ∧ v j ≤ hi) → ∀ j, lo ≤ euler lam v j ∧ euler lam v j ≤ hi)
+      ↔ lam * max |lo| |hi| ≤ 2 / 3 := by
+  refine ⟨fun hs => ?_, fun h v hv j => euler_range hl h hv j⟩
+  rcases le_total (-lo) hi with hc | hc
+  · have h1 : |lo| ≤ hi := abs_le.2 ⟨by linarith, hlt.le⟩
+    rw [abs_of_nonneg ((abs_nonneg lo).trans h1), max_eq_right h1]
+    exact euler_range_needs hN hlt hl hs
+  · have h1 : |hi| ≤ -lo := abs_le.2 ⟨by linarith, hc⟩
+    have h2 : |lo| = -lo := abs_of_nonpos (by linarith [(abs_nonneg hi).trans h1])
+    rw [h2, max_eq_left h1]
+    refine euler_range_needs (lo := -hi) hN (by linarith) hl (fun v hv j => ?_)
+    have k := hs (fun i => -v (-i)) (fun i => ⟨by linarith [(hv (-i)).2], by linarith [(hv (-i)).1]⟩) (-j)
+    rw [euler_mirror, neg_neg] at k
+    exact ⟨by linarith [k.2], by linarith [k.1]⟩
+
 /-- Every stage of SSP-RK3 (`ssprk33` of PhysVerify/SSP.lean; stage 3 is the new time level) keeps `[lo, hi]` when
 `dt/dx * max |lo| |hi| <= 2/3`. -/
 theorem rk3_range {dx dt lo hi : K} (hdx : 0 < dx) (hdt : 0 ≤ dt) (h : dt / dx * max |lo| |hi| ≤ 2 / 3)
@@ -449,35 +571,4 @@ theorem rk3_range_written {lam lo hi : K} (hl : 0 ≤ lam) (h : lam * max |lo| |
 
 end Grid
 
-/-! ## The same scheme as check.py: the definitions run on rationals
-
-The right-hand sides are the values of `w[2] - lam * (F(a, b) - F(a1, b1))` with `F` and `faces` of check.py; `#guard` stops the
-check if one differs. This is evaluation, not proof: no theorem above depends on it. BurgersRange.check.txt has the
-Python lines. -/
-
-#guard step (1 / 3 : ℚ) 0 1 2 2 (-1) = 27 / 16
-#guard step (2 / 9 : ℚ) (-3) 1 2 3 3 = 113 / 72
-#guard step (1 / 6 : ℚ) 4 3 1 (-2) (-4) = 45 / 32
-#guard step (1 / 2 : ℚ) 1 0 (-1) 1 0 = -15 / 32
-#guard step (2 / 3 : ℚ) (-1) 1 (-1) 1 1 = 1 / 3
--- the failing data with K = 98: `lam * M = 7/10` leaves the range (below 98), `lam * M = 2/3` does not
-#guard step (7 / 1000 : ℚ) 98 98 99 100 100 = 156741 / 1600
-#guard step (1 / 150 : ℚ) 98 98 99 100 100 = 7841 / 80
-
-/-- A digest of the new values, numerators and denominators, over all 3125 cell sets with entries -2..2, at `lam = 1/3`. -/
-def digest : Int := Id.run do
-  let r : List ℚ := [-2, -1, 0, 1, 2]
-  let mut h : Int := 0
-  for a in r do for b in r do for c in r do for d in r do for e in r do
-    let v := step (1 / 3) a b c d e
-    h := ((h * 1000003 + v.num) * 1000003 + v.den) % (2 ^ 61 - 1)
-  return h
-
-#guard digest = 2063137336261244917
-
 end BurgersRange
-
-#print axioms BurgersRange.stage_local
-#print axioms BurgersRange.stage_iff
-#print axioms BurgersRange.rk3_range
-#print axioms BurgersRange.rk3_range_written

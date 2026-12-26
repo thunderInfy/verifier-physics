@@ -1,7 +1,8 @@
 # Burgers, half-minmod faces, Rusanov flux: one Euler stage keeps the range of all data with max|u| ≤ M iff λM ≤ 2/3
 
-**Status.** Proved in Lean 4 with Mathlib (`lean/BurgersRange.lean`: no `sorry`, standard axioms only; the run is recorded in
-`lean/BurgersRange.check.txt`). The constant 2/3 is known, and so is the maximum principle at a smaller step, see "What is known
+**Status.** Proved in Lean 4 with Mathlib (`lean/PhysVerify/BurgersRange.lean` of the repository: no `sorry`, standard axioms
+only; `lean/BurgersRange.check.txt` here records the run of the file before it moved there). The checker cites it for specs with
+`claims.ssp.state_range` (`physverify/schemes/state_range.py`, `docs/schemes.md`). The constant 2/3 is known, and so is the maximum principle at a smaller step, see "What is known
 already". `check.py` tests the inequalities of the hand proof in exact arithmetic; it supports the proof and is not part of it.
 
 ## Scheme
@@ -27,6 +28,9 @@ All over any linearly ordered field (so ℚ and ℝ).
 3. `rk3_range`: on a periodic grid of N cells, with data in [lo, hi] and (dt/dx) max(|lo|, |hi|) ≤ 2/3, all stages of SSP-RK3 (the
    last one is the new time level) stay in [lo, hi]. The method is `ssprk33` of `lean/PhysVerify/SSP.lean`, and the step from one
    stage to three is `ssp_bounds` there. `rk3_range_written` is the same with the three stages written out.
+4. `euler_range`: the same for one Euler stage on the periodic grid.
+5. `euler_range_iff`: for N ≥ 5 cells, lo < hi and λ ≥ 0, one Euler stage keeps all data of [lo, hi] in [lo, hi] if and only if
+   λ max(|lo|, |hi|) ≤ 2/3.
 
 ## Proof
 
@@ -53,6 +57,14 @@ new value of the third cell is exactly
 
 It is below the least cell M − 2e when λ(3M/2 − 15e/8) > 1. If λM > 2/3, put d = (3/2)λM − 1 > 0 and e = 4d/(15λ): the left side is
 1 + d/2, and e ≤ 2M/5. Choosing e directly, not a whole number K, is why no Archimedean property is needed.
+
+**Necessity on an interval.** Statement 5 needs data inside [lo, hi], which the cells above need not be. For hi ≥ |lo| take M = hi
+and the decreasing cells (M, M, M−e, M−2e, M−2e), with M on every further cell. The third cell becomes exactly
+
+    v = M − e + λe(3M/2 − 9e/8),
+
+above hi when λ(3M/2 − 9e/8) > 1. With d as above and e = min(4d/(15λ), (hi − lo)/2) that holds, and all cells are in [lo, hi]. If
+|lo| > hi, the mirror image x → −x, u → −u goes below lo.
 
 **SSP-RK3.** Each stage is a convex combination of Euler stages with the same or a smaller λ from data in [lo, hi], and
 max(|lo|, |hi|) bounds that data at every stage.
@@ -91,12 +103,14 @@ the literature for that sharper statement. We make no claim of novelty for any s
 - `check.py` (exact rationals, λM = 2/3) finds no failure of any inequality above on the 59049 cell sets with entries −4..4
   (`grid`) and on 100000 random ones for each of the seeds 1 and 2 (`random SEED`). `need` finds the failing K for three values of λM
   just above 2/3.
-- The Lean `step` and the scheme in `check.py` give the same value on seven cell sets, and the same digest over the 3125 cell sets with
-  entries −2..2 at λ = 1/3. This is evaluation (`#guard`); the theorems do not use it.
+- `tests/test_burgers_range_seam.py` transcribes the Lean step and the three stages in fractions and finds them equal to what the
+  checker computes, on ties, sign changes, faces of equal size, zero data and seeded random states.
+- SSP-RK3 above 2/3: exact replays of the whole step find data in [lo, hi] with a value of the new time level outside it, at
+  λM = 43/50, 9/10, 19/20, 1, 11/10 and 6/5. They come from a limited search and say nothing about the values in between or below.
 
 ## Not claimed
 
-- That λM ≤ 2/3 is necessary for SSP-RK3 as a whole. `stage_iff` is about one Euler stage.
+- That λM ≤ 2/3 is necessary for SSP-RK3 as a whole. `stage_iff` and `euler_range_iff` are about one Euler stage.
 - TVD.
 - Anything about rounding: the arithmetic is exact.
 - Other limiters or other fluxes.
@@ -105,5 +119,4 @@ the literature for that sharper statement. We make no claim of novelty for any s
 ## Run it again
 
     python3 -I research/burgers-muscl-range/check.py grid        (also: random 1, random 2, need)
-    from lean/:  lake build PhysVerify.SSP
-                 lake env lean ../research/burgers-muscl-range/lean/BurgersRange.lean
+    from lean/:  lake build PhysVerify.BurgersRange

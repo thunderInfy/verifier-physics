@@ -20,3 +20,4 @@ import PhysVerify.ShallowWaterHLL
 import PhysVerify.Rounded
 import PhysVerify.MidpointProgram
 import PhysVerify.MidpointRounding
+import PhysVerify.BurgersRange
