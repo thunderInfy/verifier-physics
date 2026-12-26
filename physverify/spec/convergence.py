@@ -17,6 +17,10 @@ H6 and H7v recheck the selected scheme's H5 status and bound. H6 also rechecks H
 step. Run mode uses only H1-H5 from the cached hypotheses and rebuilds every run row. The H6 shock-study
 note belongs to the spec-only report.
 
+A key under `pde` or `scheme` that no check reads (physverify/schemes/step_keys.py) makes H2 to H5 of that scheme NOT
+CERTIFIED, whatever the checks say about the step as read: the spec then describes more than that step. H6 and H7v
+lose their support with them. A stored report is not reused for a spec that has such a key.
+
 Exit codes. Without --run: 0 when the report is printed, whatever it says. With --run:
 
     0  COVERED up to the requested time T
@@ -47,7 +51,7 @@ from fractions import Fraction
 from pathlib import Path
 
 from ..schemes import checks as C
-from ..schemes import exact_numbers, shockspeed
+from ..schemes import exact_numbers, shockspeed, step_keys
 from .replaced import HAND_FILES, REPLACED, same_bytes
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -306,14 +310,25 @@ def _scope_detail(sc: dict, row: dict, c, rows: list) -> str:
     return detail
 
 
-def gaps(rows: list, c) -> list:
+def _withheld(r: dict, unread: list) -> dict:
+    """One of H2 to H5 when the row has keys that no check reads: not certified, with the check's answer for the step
+    as read in the reason (step_keys.withhold does the same to a named claim)."""
+    return _row(r["id"], r["level"], r["hypothesis"], NOT_CERTIFIED, NONE,
+                f"{step_keys.why(unread)}. For the step as read: {r['status']} ({r['reason']})",
+                short=f"{r['id']} not certified (no check reads {', '.join(unread)})")
+
+
+def gaps(rows: list, c, unread: list = ()) -> list:
     """The scheme's gaps: the argued steps, each said to have no support when a hypothesis it goes through is not
     CERTIFIED for this scheme (H4's step needs H5 and H6; H6's extension needs H5's maximum principle, which needs H2
     and H5: MAX_PRINCIPLE, not H3; on H5's range, read from the H5 row; a supported H6 gap still names H3 when H3 is
-    not certified, since the convergence theorem needs it), the H10 reductions, and the run-level hypotheses."""
+    not certified, since the convergence theorem needs it), the H10 reductions, and the run-level hypotheses. `unread`:
+    the row's keys that no check reads."""
     st = {r["id"]: r["status"] for r in rows}
     h4 = f"{SCOPE}, section 3, H4 row"
-    if st["H4"] == CERTIFIED:
+    if unread:
+        g4 = (f"H4: the argued step to Lipschitz on [min u0, max u0] has no support: {step_keys.why(unread)}.")
+    elif st["H4"] == CERTIFIED:
         g4 = ("H4: the Lean theorem gives the Lipschitz bound on each box of states [m, M], not on all of R (F is "
               "quadratic); that the box is enough for the cited theorem is argued: the scheme never leaves it (H6), "
               f"so F may be changed outside it ({h4}).")
@@ -336,7 +351,8 @@ def gaps(rows: list, c) -> list:
           f"H2 and H5, not H3 ({SCOPE}, section 3, H6 row)" + (f"; the convergence theorem still needs H3, and {h3}"
                                                                if h3 else "") + "." if not miss else
           f"H6: the extension of the CFL condition from the data to every step would go through H5's maximum "
-          f"principle (the range a monotone conservative scheme keeps), and {miss}, so the extension has no support; a "
+          f"principle (the range a monotone conservative scheme keeps), and {miss}"
+          + (f" ({step_keys.why(unread)})" if unread else "") + ", so the extension has no support; a "
           "run's cfl_bound line covers the run's data only.")
     return [g4, g6, f"H10: the reductions (u0 not in L1(R); x0 inside a cell or at its centre) are argued in "
             f"{H10_REDUCTION}.", "H1 as the solver uses it and H6-H11 are about a run: no spec decides them (run "
@@ -430,6 +446,12 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
                          f"checks.monotonicity {mono['status']}: {mono.get('detail', '')}",
                          short="H5 not certified: no CFL bound claimed (claims.monotone_cfl)" if c is None
                          else f"H5 not certified (checks.monotonicity {mono['status']})"))
+    unread, tested = step_keys.unread_step(row), TESTED.get(slug, NO_STUDY)
+    if unread:
+        named = ", ".join(unread)
+        rows = [dict(rows[0], reason=f"{rows[0]['reason']} No check reads {named}: the spec may describe another law or "
+                     "step than the one the rows below name.")] + [_withheld(r, unread) for r in rows[1:]]
+        tested = f"(about the step without {named}) {tested}" if slug in TESTED else tested
     sc, h5, h3 = res["shock_scope_monotone"], {r["id"]: r for r in rows}["H5"], _missing(rows, ("H3",))
     unsupported = _missing(rows, MAX_PRINCIPLE)
     rows.append(_row("H6", *words["H6"], PER_RUN, NONE, "a run's data and λ decide it (the solver link's cfl_bound "
@@ -437,9 +459,11 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
                      "row's range), through the maximum principle, which needs H2 and H5, not H3"
                      + (f" (the convergence theorem does, and {h3})" if h3 else "") if not unsupported else
                      "a run's data and λ decide it at the data (the solver link's cfl_bound line, for a fixed step); "
-                     f"the extension to every step goes through H5's maximum principle, and {unsupported}, so it has "
-                     "no support for this scheme", argued_in=f"{SCOPE}, section 3, H6 row; {MAX_LEAN}" if not unsupported else None,
-                     note=f"the spec's own shock-study cases (shockspeed.shock_scope_monotone): "
+                     f"the extension to every step goes through H5's maximum principle, and {unsupported}"
+                     + (f" ({step_keys.why(unread)})" if unread else "") + ", so it has no support for this scheme", argued_in=f"{SCOPE}, section 3, H6 row; {MAX_LEAN}" if not unsupported else None,
+                     note=f"the spec's own shock-study cases (shockspeed.shock_scope_monotone): not decided: "
+                     f"{step_keys.why(unread)}." if unread else
+                     f"the spec's own shock-study cases (shockspeed.shock_scope_monotone): "
                      f"{sc['status']}: {_scope_detail(sc, row, c, rows)}. A note on the spec's study, not a hypothesis "
                      "of a run."))
     rows.append(_row("H7", *words["H7"], PER_RUN, NONE, "checks.update builds this update from the spec by "
@@ -452,7 +476,7 @@ def scheme_report(slug: str, row: dict, report: dict, lean: dict) -> dict:
                      argued_in=H10_REDUCTION))
     rows.append(_row("H11", *words["H11"], PER_RUN, NONE, "the link's bc and bc_certificate lines."))
     return {"slug": slug, "name": row["name"], "monotone_cfl": c, "hypotheses": rows,
-            "verdict": verdict(rows, c), "tested": TESTED.get(slug, NO_STUDY), "gaps": gaps(rows, c)}
+            "verdict": verdict(rows, c), "tested": tested, "gaps": gaps(rows, c, unread)}
 
 
 def with_theorem(scheme: dict, rec: dict) -> dict:
@@ -702,6 +726,9 @@ def _checked_h5(row: dict, slug: str, reports: list) -> tuple:
         schemes.claims.validate(names)
         if schemes.systems.is_system(row) or (names and set(names) <= schemes.CLASS_ONLY.keys()):
             return None, f"H5 for {slug} requires a scalar scheme"
+        unread = step_keys.unread_step(row)
+        if unread:
+            return None, f"H5 for {slug} is not certified: {step_keys.why(unread)}"
         why = schemes.undefined(row)
         if why:
             return None, f"H5 for {slug} is undefined: {'; '.join(why)}"
@@ -896,9 +923,11 @@ def artifacts(spec: dict, sha: str, head: str, slugs: list, rows: list, reports,
 
 
 def _spec_level(spec_path: Path, data: bytes, fresh: bool) -> dict:
-    from . import loads, sha256
-    committed = spec_path.parent / "generated" / loads(data)["system"]["slug"] / "convergence_report.json"
-    if not fresh and committed.is_file():
+    from . import loads, scheme_rows, sha256
+    spec = loads(data)
+    committed = spec_path.parent / "generated" / spec["system"]["slug"] / "convergence_report.json"
+    # A stored report of a spec with an unread key can be older than the rule: recompute it.
+    if not fresh and committed.is_file() and not any(step_keys.unread_step(r) for r in scheme_rows(spec)):
         rep = json.loads(committed.read_text())
         if rep.get("spec_sha256") == sha256(data):
             return rep

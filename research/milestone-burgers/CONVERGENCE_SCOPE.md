@@ -469,6 +469,12 @@ bound. H7v can pass while H9 fails. Neither the H6 induction nor H7v changes the
 exit. The [OS] route reads H7v's step log. When it holds, the report's summary and exit (0) are the route's, and the link's
 summary is printed beside it. These decisions prove neither the execution of a run nor convergence.
 
+**A key that no check reads.** If the spec's `pde` or the scheme row's `scheme` has a key that no check reads
+(`physverify/schemes/step_keys.py`; e.g. `pde.source`), H2–H5 of that scheme are NOT CERTIFIED, with
+the key and the check's answer for the step as read in the reason, even if that answer is REFUTED: the
+spec describes more than the step the checks see. The verdict is then "not shown to apply", the two
+rechecks above fail, so H6 and H7v have no support, and a stored report is not reused.
+
 **Direct calls.** `run_rows` assumes a matching link and hypothesis mapping. Without `checked_cfl`
 it relies on the supplied H2 and H5. `per_step_row` and `with_per_step` without `checked_h5`
 assume a correct supplied H5, a matching setup configuration and its PDE flux. Callers passing

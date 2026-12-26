@@ -50,19 +50,19 @@ Three kinds of U appear in the last column:
 Counting rule: lines that are not blank, not a comment and not part of a docstring, attributed to the top-level
 function or class they sit in; module-level statements (imports, constants, tables) are the file's "(module level)"
 row. Files under `solvers/vendor/` are upstream code, pinned, and not counted (see "Trusted outside the package").
-125 files, 2,412 top-level functions and classes, 34,058 lines.
+125 files, 2,413 top-level functions and classes, 34,077 lines.
 
 | target | functions | lines T | lines U |
 |---|---|---|---|
-| kernel | 1453 | 20,800 | 12 (one replay function that no verdict path calls yet) |
+| kernel | 1453 | 20,803 | 12 (one replay function that no verdict path calls yet) |
 | domain | 42 | 1,094 | 11 |
-| io | 165 | 1,997 | 187 |
+| io | 165 | 1,998 | 187 |
 | utils | 138 | 1,070 | 286 |
-| services | 547 | 0 | 7,388 |
+| services | 548 | 0 | 7,403 |
 | cli | 67 | 231 (bench plumbing, run decisions and reporting) | 982 |
-| total | 2,412 | 25,192 | 8,866 |
+| total | 2,413 | 25,196 | 8,881 |
 
-So 74% of the package is trusted today, and kernel/ would hold 20,812 lines (61%). Most of the kernel is the exact
+So 74% of the package is trusted today, and kernel/ would hold 20,815 lines (61%). Most of the kernel is the exact
 Python checkers: a verdict labelled `exact` that Lean has not replayed rests on them, and a verdict Lean has
 replayed keeps its Python status when a proof is rejected (only the label depends on Lean). The untrusted 26% is
 the Lean planners (about 2,000 lines), the floating-point studies (about 700), the witness searches of the scheme
@@ -203,6 +203,9 @@ lines and 5 untrusted ones. The total is 25,165 of 34,032 (74%).
 An unread key under `pde` or `scheme` makes the claims about them UNKNOWN (2026-12-26). The table of the keys that are read
 there moved from `spec_keys.py`, where it only fed a warning, to the trusted `schemes/step_keys.py`: 27 trusted lines more
 and 1 untrusted line less. The total is 25,192 of 34,058 (74%).
+
+The convergence report obeys that rule too (2026-12-26, `spec/convergence.py`): 4 trusted lines and 15 untrusted ones more.
+The total is 25,196 of 34,077 (74%).
 
 The solver CLI takes `--required` as an assertion. The link expects string `code`, `solver` and
 `riemann_solver` fields, a `required` object, the `scheme` slug and the `spec_scheme` object below.
@@ -674,12 +677,12 @@ domain, io, utils, kernel, services, cli.
 | `spec/plain.py` | (module level), `tokens`, `_Reader`, `parse`, `lean_tokens`, `_subst`, `_ids`, `_bound`, `context`, `clean`, `_name`, `show`, `_binders`, `_scalar_names`, `outline`, `statement`, `render` | cli | U | the plain rendering of each Lean statement (specs/generated/<system>/lean_statements.md), evidence for a human reader, not a proof; no verdict, label or claim text is computed from it. A wrong rendering misleads a reader who reads it instead of the Lean text printed next to it; the token round trip (lean_tokens(parse(s)) is s's tokens) is tested on every Burgers statement, the notation changes are listed in LEGEND |
 | `spec/__main__.py` | `main`, (module level) | cli | U | entry point: writes or `--check`s the artifacts; all file I/O of the generator |
 | `spec/convergence.py` | `store_path` | io | T | Parses the `MAIN_STORE` filename from `papers/scheme-claims/paper_numbers.py` for `schemes/lean_cite.py:_store_path`. A wrong path can make the HLL and all Burgers citations read older evidence with matching registry entries. |
-| `spec/convergence.py` | `_suffixes`, `_store_rows`, `lean_evidence`, `negation`, `_flux_results`, `_lean`, `_lean_text`, `_missing`, `_scope_detail`, `gaps`, `scheme_report`, `verdict`, `report`, `artifacts` | services | U | Spec report generation. These artifacts supply evidence, never the selected H9 flux or solver-link verdict. |
+| `spec/convergence.py` | `_suffixes`, `_store_rows`, `lean_evidence`, `negation`, `_flux_results`, `_lean`, `_lean_text`, `_missing`, `_scope_detail`, `_withheld`, `gaps`, `scheme_report`, `verdict`, `report`, `artifacts` | services | U | Spec report generation. H2–H5 of a row with a key that no check reads are NOT CERTIFIED (`_withheld`). These artifacts supply evidence, never the selected H9 flux or solver-link verdict. |
 | `spec/convergence.py` | `spec_theorem` | io | T | Reads the record of the Lean run on the `godunov` row (`research/milestone-burgers/GodunovSpec.check.json`) and returns it only when it has exit 0 and the sha256 of the spec, the three Lean sources, the toolchain and the Mathlib pin all match. Run mode grades H6's extension to every step by it. It trusts the record: Lean is rerun by `research/milestone-burgers/check_godunov.py`, not here, and not in CI. |
 | `spec/convergence.py` | `with_theorem` | services | U | Rewords the `godunov` row of the spec-only report. Run mode does not read it for H6–H11. |
-| `spec/convergence.py` | `_spec_level` | io | T | Selects the report by spec hash or regenerates it with `--fresh`. Wrong retrieval can mislabel a run or block selection. The CLI assumes a readable report with the expected structure and a matching scheme. It needs no cached run rows. |
+| `spec/convergence.py` | `_spec_level` | io | T | Selects the report by spec hash or regenerates it with `--fresh`, and always when a scheme row has a key that no check reads (`step_keys.unread_step`). Wrong retrieval can mislabel a run or block selection. The CLI assumes a readable report with the expected structure and a matching scheme. It needs no cached run rows. |
 | `spec/convergence.py` | (module level) | domain | T | The hypothesis definitions, `_SPEC_IDS`, status and assurance strings and argument references determine which claims get run decisions and what those decisions say. The count includes all module statements. |
-| `spec/convergence.py` | `_selected_row`, `_checked_h5`, `c_mono` | kernel | T | Select by spec slug, normalize with `schemes.exact_numbers`, validate named claims, exclude systems and class-only rows, check `undefined` and require guarded VERIFIED monotonicity. Read a positive `limits.fraction` of the spec's `monotone_cfl`. Require a single report matching slug and name and agreement on the verified CFL left side and exact bound. A wrong bound can change H6 and H7v. |
+| `spec/convergence.py` | `_selected_row`, `_checked_h5`, `c_mono` | kernel | T | Select by spec slug, normalize with `schemes.exact_numbers`, validate named claims, exclude systems and class-only rows, refuse a row with a key that no check reads (`step_keys.unread_step`), check `undefined` and require guarded VERIFIED monotonicity. Read a positive `limits.fraction` of the spec's `monotone_cfl`. Require a single report matching slug and name and agreement on the verified CFL left side and exact bound. A wrong bound can change H6 and H7v. |
 | `spec/convergence.py` | `_guarded`, `_premise`, `_h2_issue`, `_checked_cfl` | kernel | T | Apply `schemes._run`, `_on_the_domain` and `_nonempty`. Require one spec row per checked premise with matching status; for our bound for one jump, one spec row of each of H2, H3 and H4 with an accepted status. Share the H5 result and, only if it succeeds, check conservation for H6. A missed guard or mismatched premise can wrongly support the induction. |
 | `spec/convergence.py` | `required_for`, `_run_hypotheses`, `run_rows`, `with_per_step`, `with_jump_route`, `_row` | kernel | T | Bind the selected PDE, scheme, optional params and claimed bound. Keep only H1–H5 by ID, build H6–H11 from the current claims and link, apply the H6 guard and insert H7v after H7. `with_jump_route` asks H1–H5, H8 and H9 as for a fixed step (H2–H4 read from the supplied report by `_premise`) and that the link found the flux to be Godunov's for Burgers, and for a variable step takes the route's summary only when `jump_route` holds too (for a fixed step the summary and exit stay the link's); for data of one sign it accepts efix=False if the flux with the fix is the spec's. Its exit is 0 only when the run reached the requested time, else 3. A wrong choice can misstate the claim, verdict or support, including an argument citation. |
 | `spec/convergence.py` | `per_step_row`, `_per_step_row` | kernel | T | Direct `per_step_row` calls (also `with_per_step` without `checked_h5`) assume a configuration from `read_setup`, the corresponding PDE flux and a correct H5 for the scheme. Here `c_mono` reads the supplied status and bound without a spec recheck. Callers supplying a checked pair must establish it themselves. For each logged accepted step both local and initial-hull Courant numbers must be at most binary64 `cfl_max` and strictly below H5's bound. Missed outputs are flagged separately. H7v does not establish solver equivalence (H9). |
