@@ -48,7 +48,7 @@ COEFFICIENTS = ("a1", "a2", "a3")
 KEYS = {"name", "integrator", "n", "potential", "values"}
 OPTIONAL = {"masses", "springs"}
 VALUES = (*COEFFICIENTS, "h", "H_max")
-LARGEST = 32               # the largest n that was run with Lean, all links; CHAIN_LINKS.md has the times
+LARGEST = 128              # the largest n that was run with Lean, all links; CHAIN_LINKS.md has the times
 ROOM = 2 ** 10             # links 4 to 6 hold up to H_max (1 + 1/ROOM), so they allow a drift of H_max / ROOM
 
 
@@ -338,8 +338,8 @@ def c_text(d: Derived) -> str:
 
 def definitions(d: Derived, text: str) -> str:
     """What stands in front of the theorems: the preamble, the springs with their certificate, and the text of step.c as
-    `source`. The two limits are on the search for the proofs, which grows with n; they do not change what the kernel accepts."""
-    return (f"{preamble(d)}{spring_definitions(d)}\nset_option maxRecDepth 20000\nset_option maxHeartbeats 20000000\n"
+    `source`. The options (no style checks, two limits on the search for proofs) do not change what the kernel accepts."""
+    return (f"set_option linter.all false\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 20000000\n{preamble(d)}{spring_definitions(d)}\n"
             "open PhysVerify.LagrangianToCode.CLoopReader (readLoops readLoops_defined Defined)\n"
             f"/-- The text of step.c, byte for byte. -/\n{pipeline.SOURCE}{pipeline.literal(text)}\n")
 

@@ -6,12 +6,13 @@
    a temporary directory, with these `import` lines in front and warnings as errors. For the files of the C reader the style
    linters are off, as in check_c_loop_reader.py. Every theorem of the LinksChain files may have only the axioms propext, Classical.choice and Quot.sound.
 2. THE COMMAND, physverify/pipeline_chain.py, once for each input of RUNS, with its time and its peak memory: links 1 to 6 and
-   7a must be VERIFIED and 7b TESTED. The largest n runs alone, everything else two at a time.
-3. TRAPS. The same functions on Lagrangians with one error: links 3 to 6 and 7a must not be VERIFIED, and Lean must prove that
-   the wrong L is not the chain. The same on C texts with one error: links 1 to 6 stay VERIFIED, 7a must not be, and Lean must
-   prove that the reader refuses the text or reads another program. A step.c that is changed after Chain.lean was written must
-   stop 7a and 7b. The certificate of one input used for another, or with one number made smaller: links 4 to 6 and 7a must not
-   be VERIFIED, and Lean must prove that `check` is false.
+   7a must be VERIFIED and 7b TESTED. n = 32 and the largest n run alone, everything else two at a time.
+3. TRAPS. The same functions on Lagrangians with one error, for n = 3 and one of them for the largest n: links 1 to 6 and 7a
+   must be UNKNOWN, and Lean must prove that the wrong L is not the chain. The right L with one wrong equation of motion, or
+   with one wrong term in the energy: link 1, or link 2, must be UNKNOWN. C texts with one error: links 1 to 6 stay VERIFIED,
+   7a must not be, and Lean must prove that the reader refuses the text or reads another program. A step.c that is changed
+   after Chain.lean was written must stop 7a and 7b. The certificate of one input used for another, or with one number made
+   smaller: links 4 to 6 and 7a must not be VERIFIED, and Lean must prove that `check` is false.
 
 Exit 0 only if all of that holds. `--write` records the run in check_links_chain.json.
 """
@@ -75,9 +76,11 @@ WRONG_C = [
     ("the C for H_max = 1 (J = 20), with H_max = 2 (J = 35)", "2", reader.edit("j < 35", "j < 20"), reader.ANOTHER),
 ]
 CHANGED_LATER = "step.c changed after Chain.lean was written: 1/9 for 1/8"
-# (example, what is changed in it); the last one is the largest and runs alone
+# (example, what is changed in it); the last one is the largest
 RUNS = [("sextic", {}), ("sextic", {"H_max": "2"}), ("stiff", {}), ("harmonic", {}), ("stiff", {"a2": "7/8", "a3": "11/8"}),
-        ("sextic", {"h": "1/16", "H_max": "2"}), ("sextic", {"a2": "0"}), ("harmonic", {"a1": "8", "h": "1/8"}), ("stiff", {"n": 32})]
+        ("sextic", {"h": "1/16", "H_max": "2"}), ("sextic", {"a2": "0"}), ("harmonic", {"a1": "8", "h": "1/8"}), ("stiff", {"n": 32}),
+        ("stiff", {"n": 128})]
+ALONE = 16      # from this n on, a run has the machine for itself
 # The certificate of the stiff example, misused: (what, how the input or the certificate changes, the certificate that `check` refuses)
 MISUSED = [
     ("the certificate of chain-sextic.json", lambda pc, d: (d, given(pc, "sextic").cert), "cert"),
@@ -312,13 +315,23 @@ def main() -> int:
         if shown["exit"] or list(axioms) != names or not all(set(ax) <= step.AXIOMS for ax in axioms.values()):
             return step.refuse("the statements or the axioms are not the expected ones")
 
+        # the large ones first, one after the other
+        largest, got_largest, wrong = trap(*TRAPS[-1], folder)
+        print("TRAP", largest, got_largest, flush=True)
+        if wrong:
+            return step.refuse(f"TRAP: {largest}", wrong)
+        large = {}
+        for run in RUNS:
+            if run[1].get("n", 3) >= ALONE:
+                large[run_name(*run)] = command(*run, folder)
+                print("RUN", run_name(*run), large[run_name(*run)], flush=True)
         commands, traps = {}, {}
         with ProcessPoolExecutor(2) as pool:
-            asked = [pool.submit(command, *run, folder) for run in RUNS[:-1]]
+            asked = {run_name(*run): pool.submit(command, *run, folder) for run in RUNS if run[1].get("n", 3) < ALONE}
             caught = [pool.submit(trap, *t, folder) for t in TRAPS[:-1]]
-            for run, job in zip(RUNS, asked):
-                commands[run_name(*run)] = job.result()
-                print("RUN", run_name(*run), job.result(), flush=True)
+            for name, job in asked.items():
+                commands[name] = job.result()
+                print("RUN", name, job.result(), flush=True)
             for job in caught:
                 what, got, wrong = job.result()
                 traps[what] = got
@@ -326,13 +339,8 @@ def main() -> int:
                 if wrong:
                     pool.shutdown(cancel_futures=True)
                     return step.refuse(f"TRAP: {what}", wrong)
-        what, got, wrong = trap(*TRAPS[-1], folder)
-        traps[what] = got
-        print("TRAP", what, got, flush=True)
-        if wrong:
-            return step.refuse(f"TRAP: {what}", wrong)
-        commands[run_name(*RUNS[-1])] = command(*RUNS[-1], folder)
-        print("RUN", run_name(*RUNS[-1]), commands[run_name(*RUNS[-1])], flush=True)
+        commands |= large
+        traps[largest] = got_largest
         for name, done in commands.items():
             if done["exit"] or done["verdicts"] != GOOD:
                 return step.refuse(f"RUN: {name}")
