@@ -29,6 +29,12 @@ The limiter phi is in the class of EXACT_LIMIT.md: phi(r) = 0 for r <= 0, and 0 
 5. Statement 4 is false for the whole class. Take phi(r) = r on (0, 1] and 0 elsewhere, and C = 7/8. Then (R) holds for
    every flux, and (T) fails for some convex flux.
 
+The bound on f is asked for all x and y, and f(x) = x^2/2 does not satisfy it on the whole line. But the step reads f only at
+the cell values, so for (R) and (T) to hold it is enough that the bound holds between any two cell values. To see this, sort
+the cell values and replace f by the function that is linear between consecutive ones and goes on as a straight line on both
+sides (a constant if all cells are equal). It gives the same step, its slopes are at most C/nu in size, and it is convex if f
+is. So for Burgers a bound nu |u_j| <= C on the data is enough. This argument is by hand and not in Lean.
+
 ## The limits
 
 | limiter | (R), all fluxes or convex ones | (T), all fluxes | (T), convex fluxes |
@@ -77,7 +83,8 @@ with f(x) = x^2/2 is the Burgers step of the other modules; the (T) limits over 
 Koren and min(1, 2r); and the limit 7/8 for minmod with convex fluxes. [RESULTS.md](exact-limit-lean/RESULTS.md) quotes the
 theorems and describes the run.
 
-By hand: every other number in the table. Each is the solution of the inequality above for one limiter.
+By hand: every other number in the table. Each is the solution of the inequality above for one limiter. Also by hand: that the
+bound on f is needed only between cell values, and so that the statements cover Burgers with a bound on nu |u_j|.
 
 Tested: [any_flux.py](any_flux.py) has its own step in fractions. For every row except MC and superbee, the data of the
 proof fail 1/1000 above each limit. 1/1000 below, the data of the proof and random data all pass. With f(x) = x^2/2 its
@@ -90,4 +97,20 @@ step agrees with the vendored PyClaw code.
 - Limiters that are not 0 for r <= 0.
 - Systems, several steps with a changing dt, other boundary conditions, and floating-point arithmetic.
 
-Our search for prior work on these statements is not finished, so we do not say that they are new.
+## Prior work
+
+We did not find these limits in the works we read. The three closest are:
+
+- Jameson and Lax (1986), "Conditions for the construction of multi-point total variation diminishing difference schemes",
+  Appl. Numer. Math. 2, 335-345, Theorem E. The "enough" half of (T) uses this kind of condition: write the new differences in
+  terms of the old ones and ask for non-negative coefficients. The method is not ours. The theorem as printed says "if". There
+  is a Corrigendum (Appl. Numer. Math. 3, 1987, p. 289), which we have not seen.
+- Tadmor (1984), "The large-time behavior of the scalar, genuinely nonlinear Lax-Friedrichs scheme", Math. Comp. 43, 353-368,
+  Lemma 2.2 and Corollary 2.3. This is the closest of the works we read. It has an exact condition for three-point conservative
+  schemes: keeping monotone data monotone, not raising the total variation, and lam |df/dv| <= Q <= 1 are equivalent (in
+  the notation of that paper). The necessity part uses data with one nonzero jump. On such data our limiter is 0 and the step
+  is first order, so one gets only C <= 1.
+- Osher and Tadmor (1988), "On the convergence of difference approximations to scalar conservation laws", Math. Comp. 50,
+  19-51, sections 3 and 4. It has five-point second-order schemes for any scalar flux, with a sufficient Courant limit of 2/3
+  for the Engquist-Osher, Godunov and Roe-Murman schemes. The authors say that it can be improved (Remarks 4.4 and 4.8), and
+  (4.12) gives a better one. We read only the part on total variation (sections 1 to 4), not the part on entropy.
