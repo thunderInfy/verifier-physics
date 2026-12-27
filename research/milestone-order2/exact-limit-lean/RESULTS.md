@@ -9,11 +9,11 @@ lam <= 1 - P/8, where nu = dt/dx, P = 1 for minmod (limit 7/8) and P = 2 for the
 - (T) The total variation does not rise.
 
 The same limit 1 - P/8 is proved for our step with any limiter of a class ("The limit is exact for a class of limiters").
-For limiters of the class whose phi(r)/r is not largest near r = 0, one inequality gives the exact limit ("The exact limit
-for the whole class"). For van Albada's formula, set to 0 for r <= 0, the limit is 7/8. The inequality can be solved for lam,
-which gives the limit as a formula in phi. If phi(1) = 1, no limit is above 47/48, for (R) or for (T) ("The limit as a
-formula in phi"). Without the cut and with the entropy fix off there is no safe lam at all ("Limiters that are not cut at
-r <= 0").
+For limiters of the class whose phi(r)/r is not largest near r = 0, one inequality gives the exact limit, the same for (R)
+and (T) ("The exact limit for the whole class"). For van Albada's formula, set to 0 for r <= 0, the limit is 7/8. The
+inequality can be solved for lam, which gives the limit as a formula in phi. If phi(1) = 1, no limit is above 47/48, for (R)
+or for (T), and min(r^2, 1) reaches 47/48 for both ("The limit as a formula in phi"). Without the cut and with the entropy
+fix off there is no safe lam at all ("Limiters that are not cut at r <= 0").
 
 The hand proof, its sources and the prior art are in [EXACT_LIMIT.md](../EXACT_LIMIT.md). Lean 4.30.0-rc1, 2026-12-27.
 
@@ -248,14 +248,33 @@ theorem StepCondition.mono {φ : α → α} {lam lam' : α} (hs : StepCondition 
 ```
 
 The left side is the most the correction can add. The right side is what the first-order part leaves free: 1 - lam, and a
-second term because a finite ratio r needs a finite jump, which lowers the first-order part. For (R) the condition is exact
-at every lam. For (T) it is exact for lam <= 7/8, and at every lam if phi(r)/r comes arbitrarily close to some Q >= 1 near 0:
+second term because a finite ratio r needs a finite jump, which lowers the first-order part. The condition is exact
+at every lam, for (R) and for (T). The last statement puts the two together: for each limiter in the class and each lam, the
+range is kept on all data exactly when the total variation is. The two about (T) are in `ClassLimitTV.lean`:
 
 ```lean
 theorem full_range_iff {φ : α → α} {P : α} (h : LimiterClass φ P) (efix : Bool) (lam : α) :
     (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
       InRange u (classStep φ efix nu u)) ↔ StepCondition φ lam
 
+theorem full_tv_iff_all {φ : α → α} {P : α} (h : LimiterClass φ P) (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep φ efix nu u) ≤ TV u) ↔ StepCondition φ lam
+
+theorem full_range_iff_tv {φ : α → α} {P : α} (h : LimiterClass φ P) (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      InRange u (classStep φ efix nu u)) ↔
+    ∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep φ efix nu u) ≤ TV u
+```
+
+Two earlier theorems about (T), in `ClassLimitFull.lean`, are special cases. One needs lam <= 7/8, the other a phi(r)/r that
+comes arbitrarily close to some Q >= 1 near 0. The bound 7/8 came from that proof, which bounded the correction of the
+interface ahead without `StepCondition`, and not from the scheme. The comments in `ClassLimitFull.lean` and
+`LimitFormula.lean` that call the total variation above 7/8 open are out of date. The [limit tool](../limit-tool/README.md)
+still reports only "kept up to 7/8" when the limit is larger: true, but weaker than `full_tv_iff_all`.
+
+```lean
 theorem full_tv_iff {φ : α → α} {P : α} (h : LimiterClass φ P) (efix : Bool) {lam : α} (hl : lam ≤ 7 / 8) :
     (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
       TV (classStep φ efix nu u) ≤ TV u) ↔ StepCondition φ lam
@@ -356,9 +375,6 @@ theorem vanLeer_full_tv_iff (efix : Bool) (lam : α) :
       TV (classStep vanLeer efix nu u) ≤ TV u) ↔ lam ≤ 3 / 4
 ```
 
-**Open:** (T) for lam between 7/8 and 1, when the condition holds at lam and phi(r)/r does not come arbitrarily close to any
-Q >= 1 near 0. There (R) holds, by `full_range_iff`, but we do not know whether the total variation can rise.
-
 ## The limit as a formula in phi
 
 From `LimitFormula.lean`. `StepCondition` asks for an inequality at every r and c. For each r the worst c can be computed,
@@ -382,8 +398,8 @@ theorem one_fails {φ : α → α} {P lam : α} (h : LimiterClass φ P) (h1 : φ
       ¬ InRange u (classStep φ efix nu u) ∧ ¬ TV (classStep φ efix nu u) ≤ TV u
 ```
 
-**min(r^2, 1), set to 0 for r <= 0, reaches 47/48 for (R).** For (T) we prove less: it holds for lam <= 7/8, and by `one_fails`
-it can fail above 47/48.
+**min(r^2, 1), set to 0 for r <= 0, reaches 47/48, for (R) and for (T).** `quad_tv_iff` is in `ClassLimitTV.lean`; `quad_tv` is
+the earlier, weaker statement.
 
 ```lean
 def quad (r : α) : α := if r ≤ 0 then 0 else min (r ^ 2) 1
@@ -396,13 +412,16 @@ theorem quad_range_iff (efix : Bool) (lam : α) :
     (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
       InRange u (classStep quad efix nu u)) ↔ lam ≤ 47 / 48
 
+theorem quad_tv_iff (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep quad efix nu u) ≤ TV u) ↔ lam ≤ 47 / 48
+
 theorem quad_tv (efix : Bool) {lam : α} (hl : lam ≤ 7 / 8) :
     ∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
       TV (classStep quad efix nu u) ≤ TV u
 ```
 
-**Open:** (T) for this limiter with lam above 7/8 and at most 47/48. Searches found no rise there (SEARCHED, see
-[EXACT_LIMIT.md](../EXACT_LIMIT.md)). In our measurements it was less accurate than minmod (TESTED, same place). PyClaw has no
+In our measurements this limiter was less accurate than minmod (TESTED, see [EXACT_LIMIT.md](../EXACT_LIMIT.md)). PyClaw has no
 such limiter; `limit_formula.py` runs the vendored step with it as an extra table entry.
 
 **If phi(r) >= r for all small enough r > 0, where r is the ratio of jumps as in this step, the limit is at most 7/8.** And
@@ -551,31 +570,35 @@ The proof follows the note, with these differences.
   with an e read off from a small enough r.
 - For the whole class, one lemma, `two_speeds`, covers rising and falling data together. The van Albada inequality is split
   at r = 2.
+- For (T) at every lam, the lemma for the interface ahead, `two_speeds_room`, does not treat c = lam as a case without a
+  jump. It bounds the term with p <= 2, and lam + lam (1 - lam) <= 1 is enough.
 - For the formula, `lam <= 0` is not a separate case. If the worst c is not below `lam`, one inequality,
   p - 2q <= 4(1 - q), shows that the formula holds.
 
 ## The recorded run
 
-`check.json`: eleven modules, one Lean process at a time, 284.1 s in all, peak 2.27 GiB. That includes `Harten.lean` and
+`check.json`: twelve modules, one Lean process at a time, 167.9 s in all, peak 2.27 GiB. That includes `Harten.lean` and
 `BurgersOrder2.lean`, compiled from source and unchanged.
 
-Each change below is made in the Lean source, and the proof is kept. The first three are in `Enough.lean`, the next two in
-`ClassLimitFull.lean`, the next two in `LimitFormula.lean`, the last in `Uncut.lean`. Lean rejects all eight.
+Each change below is made in the Lean source, and the proof is kept. The first three are in `Enough.lean`, the next one in
+`ClassLimitFull.lean`, the next two in `LimitFormula.lean`, the next two in `ClassLimitTV.lean`, the last in `Uncut.lean`.
+Lean rejects all nine.
 
 | change | errors in |
 |---|---|
 | 1 - P/9 for 1 - P/8 | `coeffs_same`, `extraStep_inRange` |
 | phi r <= P r dropped | `slope_bounds` |
 | nu \|s_j\| for nu \|u j\| in (R) | `extraStep_inRange`, `enough`, `enough_fix` |
-| 9/10 for 7/8 in (T), whole class | `both_neighbours` |
 | first-order term of StepCondition doubled | `StepCondition.mono`, `StepCondition.le_one`, `StepCondition.le_of_slope`, `two_speeds`, `full_fails`, `vanAlbada_stepCondition`, `steep_stepCondition`, `steep_condition_iff` |
 | 23/24 for 47/48 | `StepCondition.le_of_one`, `one_fails`, `quad_condition_iff` |
 | 16 for 8 in the formula | `stepCondition_iff_formula`, `StepCondition.le_of_one`, `quad_condition_iff`, `formula_enough`, `formula_not_above`, `steep_formula` |
+| lam - y0 for (lam - y0)/2 | `two_speeds_room`, `right_pair_room`, `left_pair_room` |
+| 48/49 for 47/48 in (T), quad | `quad_tv_iff` |
 | entropy fix on, uncut limiter | `uncut_fails`, `uncut_no_range_limit`, `uncut_no_tv_limit` |
 
 A failing proof does not show that the changed statement is false. `Changed.lean` proves that it is false in
-seven of the eight cases. For 9/10 in place of 7/8 we know only that the proof fails; whether the changed statement is
-false is not known. Four are refuted for (R) with the fix off, on the data below. The cell shown is the third one, counted from 1:
+all nine cases. Four are refuted for (R) with the fix off, on the data below. The cell shown is the third one, counted from
+1:
 
 | change | theorem | limiter | nu | data | that cell becomes |
 |---|---|---|---|---|---|
@@ -589,6 +612,14 @@ Two are statements about `StepCondition`, and min(r^2, 1) refutes both:
 - 23/24 for 47/48 (`changed_bound`): the condition holds at lam = 47/48, which is above 23/24.
 - 16 for 8 in the formula (`changed_formula`): at lam = 95/96 the changed formula holds and the condition does not.
 
+Two are changes in `ClassLimitTV.lean`:
+
+- lam - y0 for (lam - y0)/2 (`changed_room`): this is the lemma for the interface ahead, with more room than there is. Take
+  minmod, lam = 7/8, the scaled cells -7/8, 7/8, 7/8 and R = 0. The first-order part is 0 and so is the correction, and the
+  changed lemma says 0 <= 1 - 7/4.
+- 48/49 for 47/48 in (T), quad (`changed_quad_tv`): at lam = 48/49 the changed statement says that the total variation never
+  rises. By `quad_tv_iff` it can.
+
 The last one is refuted with the fix on (`changed_fix`): with phi = 1 at r = -2 and 0 elsewhere, nu = 1 and lam = 1/2, the
 five cells [-1/2, -1/2, 1/2, 0, 0] become [-1/2, -3/8, 27/64, 5/64, -1/8], and no cell leaves its range.
 
@@ -598,8 +629,6 @@ five cells [-1/2, -1/2, 1/2, 0, 0] become [-1/2, -3/8, 27/64, 5/64, -1/8], and n
 - The infinite line, or other boundary conditions.
 - Other equations, other PyClaw limiters and the Fortran kernel.
 - Limiters that are not cut at r <= 0, with the entropy fix on.
-- (T) for lam between 7/8 and 1, when the condition holds and phi(r)/r does not come close to any Q >= 1 near 0.
-  This includes min(r^2, 1) for lam above 7/8 and at most 47/48.
 - Whether van Leer attains the excess bound.
 - A bound on the rise of the total variation above the limit.
 - Convergence to the entropy solution.

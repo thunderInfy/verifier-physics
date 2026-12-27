@@ -27,8 +27,7 @@ For the other limiters of the class the exact limit is given by one inequality i
 
 That inequality can be solved for lam, which leaves a formula in phi alone: see "The limit as a formula". It shows that for
 a limiter of the class with phi(1) = 1 both (R) and (T) fail on some data at every lam > 47/48, and that min(r^2, 1) keeps
-(R) up to 47/48. Whether min(r^2, 1) also keeps (T) between 7/8 and 47/48 is OPEN. In our measurements min(r^2, 1) was less
-accurate than minmod. PROVED BY HAND and IN LEAN, except the accuracy, which is TESTED.
+both up to 47/48. In our measurements min(r^2, 1) was less accurate than minmod. PROVED BY HAND and IN LEAN, except the accuracy, which is TESTED.
 
 The class asks for phi(r) = 0 at r <= 0. Entries 7 and 8 of PyClaw's Python limiter table do not do that. With the entropy
 fix off, a limiter with phi(r0) > 0 at one r0 < -1 has no safe Courant number: see "Limiters that are not cut". PROVED BY
@@ -205,16 +204,18 @@ q(r) = r/(1 + 2r). For a number lam, consider the condition
 **Theorem.** One step, periodic cells, entropy fix off or on. "All data" means all nu > 0 and u with nu |u_j| <= lam.
 
 - (R) holds for all data exactly when (*) holds. This is for every lam (`full_range_iff`).
-- (T) holds for all data exactly when (*) holds, if lam <= 7/8 (`full_tv_iff`). The same is true for every lam if phi(r)/r
-  comes arbitrarily close to some Q >= 1 at arbitrarily small r > 0 (`full_tv_iff_of_slope`).
+- (T) holds for all data exactly when (*) holds. This too is for every lam (`full_tv_iff_all`).
+- So for each limiter of the class and each lam, (R) holds for all data exactly when (T) does (`full_range_iff_tv`).
 - If (*) fails, there are six cells on which (R) and (T) both fail, with the fix off and on (`full_fails`).
 - If (*) holds at lam, it holds at every smaller lam (`StepCondition.mono`).
 
-PROVED BY HAND below and PROVED IN LEAN (`exact-limit-lean/ClassLimitFull.lean`).
+PROVED BY HAND below and PROVED IN LEAN (`exact-limit-lean/ClassLimitFull.lean`, and `exact-limit-lean/ClassLimitTV.lean`
+for the two statements about (T)).
 
-**What stays open.** If phi(r)/r does not come close to any Q >= 1 near 0+, and (*) holds at some lam between 7/8 and 1,
-then (R) holds there, but we do not know whether (T) does. The limiter min(r^2, 1) between 7/8 and 47/48 is such a case;
-see "The limit as a formula".
+Earlier we had (T) only for lam <= 7/8 (`full_tv_iff`), or for limiters whose phi(r)/r comes close to some Q >= 1 near 0+
+(`full_tv_iff_of_slope`). The comments in `exact-limit-lean/ClassLimitFull.lean` and `exact-limit-lean/LimitFormula.lean`
+that call the rest open are out of date. The tool in [limit-tool](limit-tool/README.md) still reports only "kept up to 7/8"
+when the limit is larger: that is true, but weaker than `full_tv_iff_all`.
 
 **What (*) says.** Take an interface with Courant number c and jump ratio r. The left side is the most that its correction
 can add to the coefficient. The right side is what the first-order part leaves of 1. A large phi(r)/r at a ratio r away
@@ -249,22 +250,33 @@ which is above x + 2 r t = lam. (R) fails. The middle one of the three cells B h
 value. The new data contain B and a value above lam, so their total variation exceeds 2 (lam - B), the old one. (T) fails.
 The entropy fix can act only at the wrap from B to lam, which touches neither of these two cells.
 
-### (*) is enough for (T) when lam <= 7/8
+### (*) is enough for (T)
 
-Use step 3 and take s_j > 0; s_j < 0 is the mirror image.
+As before, (*) gives lam <= 1. Use step 3 and take s_j > 0; s_j < 0 is the mirror image. Put a = nu u_j, x = nu u_{j+1}, so
+c_j = (a + x)/2, and let c = c_{j+1}, r = r_{j+1}, p = p(r), q = q(r). All scaled cells lie in [-lam, lam]. The two
+neighbours share what the first-order part leaves of 1.
 
-- The neighbour j-1 does not contribute: the sum is at most c_j + k_{j+1} p_{j+1}, which is at most 1 as for (R).
-- The neighbour j-1 contributes, alone or with j+1, and u_j >= 0. The data increase at each interface that contributes.
-  Put a = x_j, x = x_{j+1} >= a and c' = c_{j+1}, which lies between x and (x + lam)/2. As in step 3,
-  c_{j-1} <= (lam - a)/2, so the sum is at most (a + x)/2 + (lam - a) P/4 + P c' (1 - c')/2. This does not fall when a or P
-  grows, so put a = x and P = 2: at most (x + lam)/2 + c' (1 - c').
-  If x >= 1/2, this is at most (x + lam)/2 + x (1 - x) <= 9/16 + lam/2 <= 1. **This is where lam <= 7/8 is used.**
-  If x < 1/2, it is at most 1/2 + lam/2 < 1.
-- u_j < 0, or a transonic interface with the fix: lam/2 + P/4 <= 7/16 + 1/2 = 15/16.
-- s_j = 0 without the fix: only the k p terms remain, at most P/4.
+**The interface ahead, j+1.** Let A be its term: c (1 - c) p/2 if it contributes, else 0. Then
 
-For lam > 7/8, let phi(r)/r come arbitrarily close to some Q >= 1 near 0+. Then (*) fails, with c = 1/2 and r -> 0, since it
-would give lam <= 1 - Q/8 <= 7/8. So (T) fails too, and the equivalence holds at every lam.
+    c_j + A  <=  1 - (lam - a)/2.
+
+- It contributes, r > 0 and 0 < c < lam. As for (R), c_j = (1 - q) a + q c = lam - q (lam - c) - (1 - q)(lam - a). By (*),
+  c_j + A <= 1 - (1 - q)(lam - a). Since q < 1/2 and a <= lam, this is at most 1 - (lam - a)/2.
+- A = 0: c_j = (a + x)/2 <= (a + lam)/2 = lam - (lam - a)/2 <= 1 - (lam - a)/2.
+- c = lam. Then the cells j+1 and j+2 are both equal to lam. There is no jump at the interface j+1, and A = 0.
+
+**The interface behind, j-1.** It contributes only if s_{j-1} <= 0. Then its Courant number is c' = -(w + a)/2, where
+w = nu u_{j-1} >= -lam, so c' <= (lam - a)/2. As p <= 2, its term is at most c' (1 - c') <= c' <= (lam - a)/2.
+
+**Sum.** C_j + D_j <= 1 - (lam - a)/2 + (lam - a)/2 = 1. The sign of a plays no role. If s_{j-1} > 0 the term behind is 0,
+which is also at most (lam - a)/2.
+
+**Fix on and transonic.** The first-order part is at most lam/2, and the neighbours add at most P/4 <= 1/2. So the sum is at
+most 1, as lam <= 1. **s_j = 0 without the fix.** Only the terms of the neighbours remain, at most P/4.
+
+This proves (T) at every lam at which (*) holds. The converse is the section above. ∎
+
+The bound 7/8 in `full_tv_iff` came from our earlier proof, which bounded the term ahead without (*), and not from the scheme.
 
 ### Examples
 
@@ -313,16 +325,16 @@ and q = r/(1 + 2r). For one r, condition (*) must hold for every c in (0, lam). 
 
     lam  <=  1 - (p - 2q)^2 / (8 p (1 - q))      for every r > 0 with p > 2q.
 
-Lean: `stepCondition_iff_formula`. By `full_range_iff` this is the exact condition for (R). By `full_tv_iff` it is also the
-exact condition for (T) when lam <= 7/8. A ratio r with p <= 2q sets no limit below 1.
+Lean: `stepCondition_iff_formula`. By `full_range_iff` this is the exact condition for (R), and by `full_tv_iff_all` it is
+also the exact condition for (T). A ratio r with p <= 2q sets no limit below 1.
 
 **Consequences.** All are PROVED BY HAND below and PROVED IN LEAN (`exact-limit-lean/LimitFormula.lean`).
 
 - **If phi(1) = 1, then (*) gives lam <= 47/48** (`StepCondition.le_of_one`). For every lam > 47/48 there are six cells with
   nu |u_j| <= lam on which (R) and (T) both fail, with the fix off and on (`one_fails`).
 - **The limiter min(r^2, 1), set to 0 for r <= 0, is in the class with P = 1** (`quad_inClass`), and phi(1) = 1. (R) holds for
-  all data exactly when lam <= 47/48, with the fix off or on (`quad_range_iff`). So 47/48 cannot be lowered for (R). (T) holds
-  for all data if lam <= 7/8 (`quad_tv`) and can fail above 47/48. In between it is OPEN.
+  all data exactly when lam <= 47/48, with the fix off or on (`quad_range_iff`). The same is true for (T) (`quad_tv_iff`, in
+  `exact-limit-lean/ClassLimitTV.lean`). So 47/48 cannot be lowered for (R) or for (T).
 - **If phi(r) >= r for all small enough r > 0, where r is the ratio of jumps as in this step, then (*) gives lam <= 7/8**
   (`StepCondition.le_of_ge_near_zero`). Minmod meets this and reaches 7/8. min(r^2, 1) lies below the line phi = r for r < 1.
   That line is familiar as an edge of the region in Sweby's diagram. We say nothing about his scheme, whose r is a different
@@ -331,7 +343,7 @@ exact condition for (T) when lam <= 7/8. A ratio r with p <= 2q sets no limit be
   (*) for phi at the same lam (`StepCondition.anti`).
 
 The bound 47/48, for limiters of the class with phi(1) = 1, holds for (R) and for (T): `one_fails` breaks both at every
-lam > 47/48. That a limiter reaches 47/48 is known for (R) only, with min(r^2, 1). For (T) it is open.
+lam > 47/48. The limiter min(r^2, 1) reaches it for both.
 
 ### Proof of the formula
 
@@ -401,12 +413,12 @@ EXACT CHECK, rounded for print. At lam = 47/48 the third cell ends exactly on th
 data sets of 4 to 7 cells at 47/48, fix off and on, had no cell outside its range and no rise of the total variation. The
 same data scaled to lam = 1 leave the range in 412 sets.
 
-**Total variation between 7/8 and 47/48: OPEN.** `full_tv_iff` stops at 7/8, and `full_tv_iff_of_slope` does not apply, because
-phi(r)/r = r tends to 0. SEARCHED: 600 hill climbs of 1500 moves for each of lam = 9/10, 15/16 and 47/48, each of 4 to 7
-cells, and the fix off and on. No rise was found beyond rounding, and the data where each search ended show no rise in
-fractions. As a control, the same search at 47/48 + 1/500 and at 1 finds a rise in all 16 cases, confirmed in fractions. A
-second search went for C_j + D_j of step 3 at 47/48. If it never exceeds 1, (T) holds there. The largest value found in 4000
-climbs each for the fix off and on was 0.99999998. That suggests a proof along the lines of step 3; we do not have one.
+**Total variation between 7/8 and 47/48.** (T) holds there, by `quad_tv_iff`. We searched this range before we had the proof,
+and the searches stay here as a record. SEARCHED: 600 hill climbs of 1500 moves for each of lam = 9/10, 15/16 and 47/48, each
+of 4 to 7 cells, and the fix off and on. No rise was found beyond rounding, and the data where each search ended show no rise
+in fractions. As a control, the same search at 47/48 + 1/500 and at 1 finds a rise in all 16 cases, confirmed in fractions. A
+second search went for C_j + D_j of step 3 at 47/48. The largest value found in 4000 climbs each for the fix off and on was
+0.99999998. The proof shows that it never exceeds 1.
 
 ### What the larger limit costs
 
@@ -668,8 +680,6 @@ whatever the speed at the interface itself. That is the P/8 in L.
 - Other equations, systems, source terms, non-uniform grids, other PyClaw limiters, and the Fortran kernel (we ran only
   the Python one).
 - Floating-point rounding. All checks and Lean theorems are in exact arithmetic.
-- (T) for lam between 7/8 and 1 when (*) holds and phi(r)/r does not come close to any Q >= 1 near 0+: OPEN.
-  min(r^2, 1) between 7/8 and 47/48 is an example (searched only).
 - Why min(r^2, 1) converges more slowly near its limit, and its accuracy on other data.
 - The exact limit of limiters that are not cut at r <= 0, with the entropy fix on. For entry 7 of PyClaw's Python table we
   know only that it is below 87/100; that it is above 0 is searched, not proved.

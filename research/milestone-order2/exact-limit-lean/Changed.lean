@@ -1,13 +1,13 @@
-import LimitFormula
+import ClassLimitTV
 import Uncut
 
 /-!
-# Seven changed statements are false
+# Nine changed statements are false
 
-`check.py` changes one thing in `Enough.lean`, `ClassLimitFull.lean`, `LimitFormula.lean` or `Uncut.lean` at a time and
-records that the proof then fails. A failing proof does not show that the changed statement is false; for seven of the
-eight changes this file does, over the rationals: four with exact data and the entropy fix off, two with `quad`, one with
-exact data and the fix on. For the eighth, 9/10 in place of 7/8 in `full_tv_iff`, we do not know.
+`check.py` changes one thing in `Enough.lean`, `ClassLimitFull.lean`, `LimitFormula.lean`, `ClassLimitTV.lean` or
+`Uncut.lean` at a time and records that the proof then fails. A failing proof does not show that the changed statement is
+false. This file does, for each of the nine changes, over the rationals: four with exact data and the entropy fix off,
+three with `quad`, one with exact data and the fix on, one with numbers for the cells in `two_speeds_room`.
 -/
 
 namespace OrderTwoLimit
@@ -184,5 +184,26 @@ theorem changed_fix : ¬ ∀ (φ : ℚ → ℚ) (r0 nu lam : ℚ), r0 < -1 → 0
   · rw [v2, b2, a2, u1, u2, u3]; norm_num
   · rw [v3, b3, a3, u2, u3, u4]; norm_num
   · rw [v4, b4, a4, u3, u4, u0]; norm_num
+
+/-- `two_speeds_room` with all of `lam - y0` left over, not half: minmod, `lam = 7/8`, the cells `-7/8, 7/8, 7/8`, so
+`c0 = 0` and `c1 = 7/8`, and `R = 0`. The changed lemma says `0 <= -3/4`. -/
+theorem changed_room : ¬ ∀ (φ : ℚ → ℚ) (P lam y0 y1 y2 c0 c1 R : ℚ), LimiterClass φ P → StepCondition φ lam →
+    y0 ≤ lam → y1 ≤ lam → y2 ≤ lam → 2 * c0 = y0 + y1 → 2 * c1 = y1 + y2 → 0 ≤ c1 →
+    (0 < R → R * (y2 - y1) = y1 - y0) → c0 + bk c1 * (φ R / R) ≤ 1 - (lam - y0) := by
+  intro h
+  have cls : LimiterClass (minmod : ℚ → ℚ) 1 := NamedLimiter.inClass .minmod
+  have k := h minmod 1 (1 - 1 / 8) (-(7 / 8)) (7 / 8) (7 / 8) 0 (7 / 8) 0 cls cls.stepCondition (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) fun hr => absurd hr (lt_irrefl 0)
+  rw [div_zero, mul_zero] at k
+  norm_num at k
+
+/-- With 48/49 in place of 47/48: `quad` at `lam = 48/49`. The changed statement keeps the total variation there,
+`quad_tv_iff` says that it does not. -/
+theorem changed_quad_tv : ¬ ∀ (efix : Bool) (lam : ℚ),
+    (∀ (N : ℕ) [NeZero N] (nu : ℚ) (u : ZMod N → ℚ), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep quad efix nu u) ≤ TV u) ↔ lam ≤ 48 / 49 := by
+  intro h
+  have k := (quad_tv_iff false (48 / 49 : ℚ)).mp ((h false (48 / 49)).mpr le_rfl)
+  norm_num at k
 
 end OrderTwoLimit

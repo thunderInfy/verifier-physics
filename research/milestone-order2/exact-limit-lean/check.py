@@ -8,7 +8,7 @@
    the periodic data of `data_sets`, and compares every cell with the vendored PyClaw code run on fractions
    (`exact_step` of physverify/solvers/order2.py).
 3. Runs the changed statements (MUTANTS) with the same proof. Lean must reject each in the lemma named. Changed.lean,
-   compiled in step 1, proves that seven of them are false. For "9/10 for 7/8" only the proof is known to fail.
+   compiled in step 1, proves that all nine are false.
 
 Exit 0 only if all of that holds. `--write` records the run in check.json, which
 tests/test_order2_exact_limit_lean.py compares with the files, without Lean.
@@ -45,8 +45,8 @@ roe = load("roe_run_check", ROOT / "research/next-paper/roe-run-lean/check.py")
 sha256, AXIOMS, FORBIDDEN, PINS = roe.sha256, roe.AXIOMS, roe.FORBIDDEN, roe.PINS
 
 IMPORTED = ("PhysVerify/Harten", "PhysVerify/BurgersOrder2")
-OWN = ("PyClawStep", "Enough", "NotAbove", "ClassLimit", "ClassLimitFull", "LimitFormula", "Excess",
-       "Uncut", "Changed")
+OWN = ("PyClawStep", "Enough", "NotAbove", "ClassLimit", "ClassLimitFull", "LimitFormula",
+       "ClassLimitTV", "Excess", "Uncut", "Changed")
 SOURCES = {**{m: LEAN / f"{m}.lean" for m in IMPORTED}, **{m: HERE / f"{m}.lean" for m in OWN}}
 VENDORED = tuple(ROOT / "physverify/solvers/vendor/clawpack" / p for p in (
     "riemann/burgers_1D_py.py", "pyclaw/limiters/tvd.py", "pyclaw/classic/solver.py"))
@@ -59,10 +59,11 @@ THEOREMS = ("pyclawStep_false", "pyclawStep_true", "enough", "enough_fix", "Name
             "steep_range_iff", "steep_tv_iff", "minmod_full_range_iff", "minmod_full_tv_iff", "vanLeer_full_range_iff",
             "vanLeer_full_tv_iff", "stepCondition_iff_formula", "StepCondition.le_of_one", "one_fails", "quad_inClass",
             "quad_condition_iff", "quad_range_iff", "quad_tv", "StepCondition.le_of_ge_near_zero", "StepCondition.anti",
-            "minmod_formula", "vanLeer_formula", "vanAlbada_formula", "steep_formula", "excess", "excess_fix",
-            "excess_attained", "uncut_cells", "uncut_fails", "uncut_no_range_limit", "uncut_no_tv_limit", "uncut_three",
+            "minmod_formula", "vanLeer_formula", "vanAlbada_formula", "steep_formula", "full_tv_iff_all",
+            "full_range_iff_tv", "quad_tv_iff", "excess", "excess_fix", "excess_attained", "uncut_cells", "uncut_fails", "uncut_no_range_limit", "uncut_no_tv_limit", "uncut_three",
             "uncut_three_fails", "entry7_three", "entry8_three", "entry7_no_limit", "entry8_no_limit", "changed_ninth",
-            "changed_slope", "changed_speed", "changed_step", "changed_bound", "changed_formula", "changed_fix")
+            "changed_slope", "changed_speed", "changed_step", "changed_bound", "changed_formula", "changed_fix",
+            "changed_room", "changed_quad_tv")
 
 # name: (module, old text, new text, how often the old text occurs, a lemma that must fail)
 MUTANTS = {
@@ -71,7 +72,6 @@ MUTANTS = {
     "nu |s_j| for nu |u j| in (R)": (
         "Enough", "(hu : ∀ j, ν * |u j| ≤ 1 - P / 8) (hE : SmallExtra ν u E) :\n    InRange",
         "(hu : ∀ j, ν * |bSpeed u j| ≤ 1 - P / 8) (hE : SmallExtra ν u E) :\n    InRange", 1, "extraStep_inRange"),
-    "9/10 for 7/8 in (T), whole class": ("ClassLimitFull", "lam ≤ 7 / 8)", "lam ≤ 9 / 10)", 5, "both_neighbours"),
     "first-order term of StepCondition doubled": (
         "ClassLimitFull", "1 - lam + r / (1 + 2 * r) * (lam - c)\n",
         "1 - lam + 2 * (r / (1 + 2 * r) * (lam - c))\n", 1, "two_speeds"),
@@ -79,6 +79,9 @@ MUTANTS = {
                         "(hs : StepCondition φ lam) : lam ≤ 23 / 24 := by", 1, "StepCondition.le_of_one"),
     "16 for 8 in the formula": ("LimitFormula", "(8 * (φ r / r) * (1 - r / (1 + 2 * r)))",
                                 "(16 * (φ r / r) * (1 - r / (1 + 2 * r)))", 1, "stepCondition_iff_formula"),
+    "lam - y0 for (lam - y0)/2": ("ClassLimitTV", "≤ 1 - (lam - y0) / 2 := by", "≤ 1 - (lam - y0) := by", 1,
+                                  "two_speeds_room"),
+    "48/49 for 47/48 in (T), quad": ("ClassLimitTV", "lam ≤ 47 / 48 :=", "lam ≤ 48 / 49 :=", 1, "quad_tv_iff"),
     "entropy fix on, uncut limiter": ("Uncut", "classStep φ false nu (uncutData (lam / nu) r0)",
                                       "classStep φ true nu (uncutData (lam / nu) r0)", 2, "uncut_fails"),
 }

@@ -30,7 +30,8 @@ writes a short record without the Lean files.
 | no loss | 1 | no loss anywhere | kept up to 7/8, open between | PROVED | 5.3 |
 
 `examples.json` has the definitions. The first five limits were known, by hand and in Lean, before the tool was written;
-the tool does not use them. The two irrational limits are
+the tool does not use them. "kept up to 7/8, open between" is what the tool reports when C* > 7/8. The range between is no
+longer open, see "What is proved". The two irrational limits are
 
 - irrational above 7/8: the root of 256 C^3 - 352 C^2 - 1381 C + 1445 in (40/41, 41/42), about 0.9758833411
 - irrational below 7/8: the root of 18579456 C^7 - 60650496 C^6 - 72323680 C^5 + 621041041 C^4 - 1207435696 C^3 + 1152432746 C^2 - 566915736 C + 115581501 in (11/13, 72/85), about 0.8465765951
@@ -94,7 +95,10 @@ theorem phi_range_iff (efix : Bool) (lam : α) :
 - `phi_range_iff`: as above, with and without the entropy fix.
 - Total variation, if `C* <= 7/8`: `phi_tv_iff`, the same with `TV (classStep phi efix nu u) ≤ TV u`.
 - Total variation, if `C* > 7/8`: `phi_tv_kept` (it never grows if `lam <= 7/8`) and `phi_tv_fails` (for every
-  `lam > C*` there are six cells on which it grows). **Between 7/8 and `C*` it is open.** The report says so.
+  `lam > C*` there are six cells on which it grows). The report calls the range between 7/8 and `C*` open.
+  That is out of date: what the tool proves is true but weaker than `full_tv_iff_all` in
+  [exact-limit-lean](../exact-limit-lean/RESULTS.md), by which the total variation never grows exactly for `lam <= C*`. The
+  tool is unchanged.
 
 If `C*` and the place of the supremum are rational, the theorems hold over every linearly ordered field, otherwise over ℝ.
 An irrational limit is fixed inside the statement, as a root of a written-out polynomial in a rational interval, and
