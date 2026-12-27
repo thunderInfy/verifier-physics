@@ -26,14 +26,16 @@ of the 50 that came from outside our own generator, and for 66 of the 200 valid 
 does not support that form of flux (Section~\ref{sec:eval}).
 \item For one scheme and one PyClaw setup we follow every link from the file to the convergence theorem, and say which links are
 proved, checked, argued or cited (Section~\ref{sec:burgers}).
-\item For PyClaw's second-order step on Burgers' equation, with the four limiters we transcribed from its table, one step keeps
-the range of the data, and does not raise the total variation, exactly up to $\lambda\max|u|=1-P/8$, where $P$ is read off the
-limiter. With the default limiter this is $7/8$. PyClaw's default target of $0.9$ is a different measure, taken from interface
-speeds, so the two numbers do not compare directly. With the textbook superbee formula the limit is $3/4$. All this is proved
-in Lean, for our transcription of the step (Section~\ref{sec:order2}).
+\item For PyClaw's second-order step on Burgers' equation, a formula in the limiter alone gives the largest
+$\lambda\max|u|$ up to which one step keeps the range of the data. Where this limit is at most $7/8$, it is also exact for not
+raising the total variation. With the default limiter it is $7/8$, and with the textbook superbee formula $3/4$. PyClaw's
+default target of $0.9$ is a different measure, taken from interface speeds, so it does not compare directly with $7/8$. All
+this is proved in Lean, for our transcription of the step. A second program takes a piecewise rational limiter and returns its
+exact limit with a Lean proof (Section~\ref{sec:order2}).
 \item For Roe's scheme we prove the statements above, and for the HLL scheme with Einfeldt's speeds that depths stay
 positive for a whole run at CFL numbers up to $1$ (Section~\ref{sec:roe}).
 \end{itemize}
-Only the first of these limits was found by a program. The others were derived by language-model sessions and proved in Lean
-afterwards. All the theorems are about exact real arithmetic, and Section~\ref{sec:notshown} lists what they leave out.
+The program in the first item found its limits itself. The program in the third item applies a formula that language-model
+sessions derived. The other limits were derived by such sessions and proved in Lean afterwards. All the theorems are about
+exact real arithmetic, and Section~\ref{sec:notshown} lists what they leave out.
 Section~\ref{sec:claim} fixes the terms, and Section~\ref{sec:proofs} says where the proofs are.

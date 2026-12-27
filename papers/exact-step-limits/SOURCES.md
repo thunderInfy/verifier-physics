@@ -24,7 +24,7 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | One AI session, asked to write a program that finds the one-step limit, did not succeed | recorded run | `research/next-paper/derived-cfl/RUN_REPORT.md` |
 | Program finds the largest monotone CFL number from a file | Lean | see Section 3 |
 | 270 unseen formulas, none contradicted, no answer for 33 of 50 (set A) and 66 of 200 (set B, one reason) | measured | see Section 7 |
-| PyClaw order 2: exact limit 1 − P/8 in λ max\|u\| for the four transcribed limiters, minmod 7/8; textbook superbee formula 3/4 | Lean | see Section 5 |
+| PyClaw order 2: a formula in the limiter gives the exact range limit, also exact for the total variation where it is at most 7/8; minmod 7/8, textbook superbee formula 3/4; a second program computes it with a Lean proof | Lean | see Section 5 |
 | PyClaw's default target 0.9, measured with interface speeds | source code | see Section 5 |
 | HLL: positive for a whole run up to CFL number 1 | Lean | see Section 6 |
 
@@ -80,24 +80,38 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Range and total variation kept exactly when λ max\|u\| ≤ C with C ≤ 1 − P/8, four limiters, entropy fix off or on | Lean | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `pyclaw_range_iff`, `pyclaw_tv_iff` |
 | The same for our step with any φ of the class: 0 ≤ φ ≤ 2, φ = 0 for r ≤ 0, φ ≤ P r, 0 < P ≤ 2, φ(r)/r arbitrarily close to P near 0+ | Lean, for our formula and not for any other code | `research/milestone-order2/exact-limit-lean/ClassLimit.lean` `class_not_above`, `class_range_iff`, `class_tv_iff` |
 | Koren's limiter is in the class, with P = 2 | Lean | same file, `koren_inClass`, `koren_slopeNearZero` |
-| Without the assumption near 0+: the range is kept exactly under the displayed condition; the total variation too if C ≤ 7/8, or if φ(r)/r comes arbitrarily close to some Q ≥ 1 near 0+. Otherwise the total variation between 7/8 and 1 is open | Lean, for our formula and not for any other code | `research/milestone-order2/exact-limit-lean/ClassLimitFull.lean` `full_range_iff`, `full_tv_iff`, `full_tv_iff_of_slope`, `full_fails` |
+| Any φ of the class, no assumption near 0+: the range is kept exactly when C ≤ 1 and C ≤ 1 − (p − 2q)²/(8p(1 − q)) for every r > 0 with p > 2q | Lean, for our formula and not for any other code | `research/milestone-order2/exact-limit-lean/LimitFormula.lean` `stepCondition_iff_formula`, with `ClassLimitFull.lean` `full_range_iff` |
+| Total variation: the same limit if it is at most 7/8; otherwise kept up to 7/8, fails above the range limit, open between | Lean, except that it is open | `research/milestone-order2/exact-limit-lean/ClassLimitFull.lean` `full_tv_iff`, `full_fails` |
+| For one r the worst c is 1/2 + q/p | by hand in the paper; the formula it leads to is Lean | `research/milestone-order2/EXACT_LIMIT.md`, "The limit as a formula" |
+| q is the weight of c in the Courant number of the upwind interface | by hand | this row. The cells are a, b, d with c = λ(b + d)/2 and x = λa. With r = (b − a)/(d − b), λ(a + b)/2 = (1 − q)x + qc: put b = a + rj, d = b + j; then c − x = λj(2r + 1)/2 and λ(a + b)/2 − x = λrj/2 = q(c − x) |
+| 1 − P/8 follows from the formula | by hand; the limit itself is Lean (`class_range_iff`, above) | this row. (p − 2q)/(1 − q) ≤ p when p ≤ 2, so the fraction is at most (p − 2q)/8 ≤ P/8 |
+| φ(r) ≥ r near 0+ gives a limit of at most 7/8, and minmod has 7/8 | Lean | `research/milestone-order2/exact-limit-lean/LimitFormula.lean` `StepCondition.le_of_ge_near_zero`, `minmod_formula` |
+| φ(1) = 1: both properties fail above 47/48; min(r², 1) keeps the range exactly up to 47/48 | Lean; its total variation between 7/8 and 47/48 is open | same file, `StepCondition.le_of_one`, `one_fails`, `quad_inClass`, `quad_range_iff`, `quad_tv` |
+| Its L¹ error is the largest of three on every grid, 9.1 times minmod's on 2048 cells | measured, one example | `research/milestone-order2/EXACT_LIMIT.md`, "What the larger limit costs" |
+| What the tool reads, returns, refuses and trusts | description of the tool | `research/milestone-order2/limit-tool/README.md` |
+| Held-out lists: unseen 10 of 10, seen 18 of 19, and the miss r²/(1 + r) | measured; the limits in Lean | same file, "Held-out list"; `research/milestone-order2/limit-tool/heldout/` |
+| Count by function alone: 22 of 23, or 21 of 22 distinct | recounted after the results, with exact values at many points and all breakpoints | `research/milestone-order2/limit-tool/examples.json`, `refused.json`, `extra.json` and `heldout/` |
+| Linear advection: both properties kept up to Courant number 1 | source: Harten, Sweby; the argument in the paper is by hand | this row |
+| φ(r₀) > 0 at one r₀ < −1, fix off: both properties fail at every C in (0, 1]; entries 7 and 8; the three cells with 3/160 | Lean | `research/milestone-order2/exact-limit-lean/Uncut.lean` `uncut_fails`, `entry7_no_limit`, `entry8_no_limit`, `entry7_three` |
+| With the fix on, entry 7 fails at 0.87 | exact check in PyClaw's own code | `research/milestone-order2/EXACT_LIMIT.md`, "With the entropy fix on" |
 | Van Albada's formula, set to 0 for r ≤ 0: 7/8 for both properties | Lean, for our formula and not for any other code | `research/milestone-order2/exact-limit-lean/ClassLimitFull.lean` `vanAlbada_range_iff`, `vanAlbada_tv_iff` |
 | As usually printed, van Albada's formula is positive for r < −1 | by hand: r² + r = r(r + 1) > 0 there | `research/milestone-order2/EXACT_LIMIT.md` |
-| The correction term, the upwind side of r, and the size P c(1 − c)/2 against the upwind jump | Lean definitions; the size by hand in the paper | `lean/PhysVerify/BurgersOrder2.lean` `bCorr`, `bRatio`; `research/milestone-order2/EXACT_LIMIT.md` |
+| The correction term, the upwind side of r, and the size p c(1 − c)/2 against the upwind jump | Lean definitions; the size by hand in the paper | `lean/PhysVerify/BurgersOrder2.lean` `bCorr`, `bRatio`; `research/milestone-order2/EXACT_LIMIT.md` |
 | The same step with the textbook superbee formula: 3/4 | Lean, for a formula we wrote and not a transcription | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `superbee_range_iff`, `superbee_tv_iff`, `superbee_fix_range_iff`, `superbee_fix_tv_iff` |
 | The second entry computes min(1, 2r) in PyClaw 5.15.0 and is named superbee | source code, 5.15.0 | `research/milestone-order2/SUPERBEE.md` |
 | PyClaw has since corrected it to the textbook formula | source: PyClaw pull request 796, read on 2026-12-26; we have not transcribed or run the corrected file | same note |
 | Enough for any number of cells | Lean | `research/milestone-order2/exact-limit-lean/Enough.lean` `enough`, `enough_fix` |
-| Six cells break it above the limit, with data 1, 1, 1 − ε, B, B, B, B = 1/λ − 1, small ε | Lean | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `not_above` |
+| Six cells break it above the limit | Lean | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `not_above`; `ClassLimitFull.lean` `full_fails` |
 | The Python source means the Lean definition | tested, 6312 cells | `research/milestone-order2/exact-limit-lean/RESULTS.md` |
-| Continuous integration compares the files with the recorded run and does not run Lean on this proof | description | `tests/test_order2_exact_limit_lean.py` |
+| Continuous integration compares the files with the recorded run and does not run Lean on this proof (stated in Section 9) | description | `tests/test_order2_exact_limit_lean.py` |
 | A monotone step with a consistent flux keeps the range, and the two limits can differ for one flux | by hand; the paper gives no number | this row. Rusanov is monotone only up to 1/3 (Section 3). With cells t, u, w its new value is u + λ(w − u)(a/2 − (u + w)/4) + λ(t − u)(b/2 + (t + u)/4), a = max(\|u\|, \|w\|), b = max(\|t\|, \|u\|). Both factors are ≥ 0 and add up to at most 3 max\|u\|/2, so the range is kept at least up to λ max\|u\| = 2/3 |
 | A step at 0.9 by PyClaw's measure has λ max\|u\| ≥ 0.9, since a mean of two values is at most the largest | by hand, one line | this row |
 | At 0.9 the excess is at most 1/2880 (minmod) and 1/80 (others) | Lean | `research/milestone-order2/exact-limit-lean/Excess.lean` `excess`, `excess_fix` |
 | Minmod reaches 1/2880 | Lean | same file, `excess_attained` |
 | MC, the second entry and textbook superbee reach 1/80; van Leer unknown | exact check | `research/milestone-order2/EXACT_LIMIT.md` |
 | At 0.9 by PyClaw's own measure, about 1% with minmod on data of one sign | searched | same note |
-| Harten, Sweby, LeVeque section 12.8 (Courant numbers below 1/2); no exact threshold found; Jiang, among others, not read | source | same note, table of sources |
+| Harten, Sweby, LeVeque section 12.8 (Courant numbers below 1/2); no exact step limit over a class of limiters for a nonlinear equation found; Jiang, among others, not read | source | same note, table of sources |
+| Kemm 2011 not read; of the 2015 review of TVD schemes only the first part read | our reading status; nothing is cited from their content | this row |
 | MUSCL-Hancock with Rusanov: 2/θ − 1 | Lean | `research/muscl-hancock/lean/RusanovLimit.lean` `exact_limit` |
 | MUSCL-Hancock with Godunov: min(D(t₀), 4 − 2θ), and t₀ exists and is unique | Lean | `research/muscl-hancock/lean/GodunovLimit.lean` `exact_limit`, `exists_t0`, `t0_unique` |
 | Value 0.960 at θ = 1.5 | computed from the formula | `research/muscl-hancock/GODUNOV_LIMIT.md` |
@@ -175,8 +189,8 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 ## 9 What is not shown
 
 This section repeats limits stated in the files above. The replay limits are in `research/milestone-order2/exact-limit-lean/RESULTS.md`
-and `research/next-paper/roe-limit-lean/RESULTS.md`.
+and `research/next-paper/roe-limit-lean/RESULTS.md`, those of the limiter tool in `research/milestone-order2/limit-tool/README.md`.
 
 ## 10 Where the proofs are
 
-Each row of Table 5 names a file and its theorems at the commit given there. The row for `ClassLimitFull.lean` is newer and has no commit. The Lean version is in `lean/lean-toolchain`.
+Each row of Table 5 names a file and its theorems at the commit given there. The sha256 of the limiter tool is in `research/milestone-order2/limit-tool/heldout/list_a_results.json` and `list_b_results.json`. The Lean version is in `lean/lean-toolchain`.

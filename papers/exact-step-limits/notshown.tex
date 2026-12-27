@@ -12,6 +12,9 @@ a flat bottom.
 \item \emph{Fluxes without an answer.} The program cannot read a flux that uses $\Delta t/\Delta x$ or \texttt{if}. This leaves
 out the Lax--Friedrichs scheme. Some fluxes that it can read get no number either.
 \item \emph{The Python parts.} The command around the verified program, with its fallback, is ordinary code. No proof covers it.
+\item \emph{The limiter tool.} It covers one step of one scheme on Burgers' equation, and only piecewise rational limiters
+that are $0$ for $r\le0$. If Lean does not finish in time ($600$ seconds by default), the limit is reported as not proved. That a
+limit is irrational is computed, not proved.
 \item \emph{Automation beyond Burgers.} One AI session wrote one program to find Roe's limit, and it failed. One failure does
 not show that the task is out of reach, and we have no success to report either.
 \item \emph{Independent replay.} The proofs behind Sections~\ref{sec:order2} and~\ref{sec:roe} are not compiled again by
@@ -19,8 +22,8 @@ our continuous integration, which only checks that the files have not changed si
 replayed them.
 \item \emph{Open values.} For van Leer's limiter we do not know the largest excess at $0.9$. We have no proved bound on the rise
 of the total variation above the limits of Section~\ref{sec:order2}. For some limiters the exact limit for the total variation,
-between $7/8$ and $1$, is open.
+between $7/8$ and $1$, is open. So is that of entry~7 with the entropy fix on.
 \item \emph{Unread papers.} We have not read some papers that may bear on our limits, among
-others~\cite{murillo2006cfl,jiang2009}, and we read only a preview of another~\cite{tongyanchen2023}.
-Some of our limits may be in them.
+others~\cite{murillo2006cfl,jiang2009,kemm2011}. We read only a preview of another~\cite{tongyanchen2023} and the first part of
+a review~\cite{zhang2015}. Some of our limits may be in them.
 \end{itemize}
