@@ -9,8 +9,10 @@ lam <= 1 - P/8, where nu = dt/dx, P = 1 for minmod (limit 7/8) and P = 2 for the
 - (T) The total variation does not rise.
 
 The same limit 1 - P/8 is proved for our step with any limiter of a class ("The limit is exact for a class of limiters").
+For limiters of the class whose phi(r)/r is not largest near r = 0, one inequality gives the exact limit ("The exact limit
+for the whole class"). For van Albada's formula, set to 0 for r <= 0, the limit is 7/8.
 
-The hand proof, its sources and the prior art are in [EXACT_LIMIT.md](../EXACT_LIMIT.md). Lean 4.30.0-rc1, 2026-12-25.
+The hand proof, its sources and the prior art are in [EXACT_LIMIT.md](../EXACT_LIMIT.md). Lean 4.30.0-rc1, 2026-12-27.
 
 These statements bound nu |u_j|, with the cell values. The wave Courant number, which PyClaw controls, is a different
 number: it is nu times the largest |u_j + u_{j+1}|/2.
@@ -227,10 +229,131 @@ theorem koren_slopeNearZero : SlopeNearZero (koren : α → α) 2
 These theorems are about our step `burgersStep` or `burgersStepFix` with that phi. Only the four limiters of
 `PyClawLimiter` are tied to a program, by the transcription and the test above.
 
-If the largest value of phi(r)/r is not approached near 0, the two halves leave a gap. For van Albada's limiter,
-(r^2 + r)/(1 + r^2) for r > 0, that largest value is (1 + sqrt 2)/2, at r = sqrt 2 - 1, and phi(r)/r tends to 1 at 0. So
-lam <= 1 - (1 + sqrt 2)/16, about 0.849, is enough, and both properties can fail just above 7/8. **The exact limit between
-the two is not known.** These numbers are derived by hand from the two halves, not proved in Lean.
+If phi(r)/r is not largest near 0, the two halves leave a gap. The next section closes it.
+
+## The exact limit for the whole class
+
+From `ClassLimitFull.lean`. Here nothing is assumed about phi(r)/r near 0. The limit is given by one inequality, asked for
+every jump ratio r > 0 and every Courant number c of an interface with 0 < c < lam:
+
+```lean
+def StepCondition (φ : α → α) (lam : α) : Prop :=
+  ∀ r c, 0 < r → 0 < c → c < lam → φ r / r * (c * (1 - c) / 2) ≤ 1 - lam + r / (1 + 2 * r) * (lam - c)
+
+theorem StepCondition.mono {φ : α → α} {lam lam' : α} (hs : StepCondition φ lam) (hl : lam' ≤ lam) :
+    StepCondition φ lam'
+```
+
+The left side is the most the correction can add. The right side is what the first-order part leaves free: 1 - lam, and a
+second term because a finite ratio r needs a finite jump, which lowers the first-order part. For (R) the condition is exact
+at every lam. For (T) it is exact for lam <= 7/8, and at every lam if phi(r)/r comes arbitrarily close to some Q >= 1 near 0:
+
+```lean
+theorem full_range_iff {φ : α → α} {P : α} (h : LimiterClass φ P) (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      InRange u (classStep φ efix nu u)) ↔ StepCondition φ lam
+
+theorem full_tv_iff {φ : α → α} {P : α} (h : LimiterClass φ P) (efix : Bool) {lam : α} (hl : lam ≤ 7 / 8) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep φ efix nu u) ≤ TV u) ↔ StepCondition φ lam
+
+theorem full_tv_iff_of_slope {φ : α → α} {P Q : α} (h : LimiterClass φ P) (hQ : SlopeNearZero φ Q) (hQ1 : 1 ≤ Q)
+    (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep φ efix nu u) ≤ TV u) ↔ StepCondition φ lam
+```
+
+If the condition fails, the same six cells break both properties, with the fix off and on, at every lam. The proof uses
+`failData` with nu = 1, where r and c are values at which the inequality fails:
+
+```lean
+theorem full_fails {φ : α → α} {P : α} (h : LimiterClass φ P) {lam : α} (hs : ¬ StepCondition φ lam) :
+    ∃ (nu : α) (u : ZMod 6 → α), 0 < nu ∧ (∀ j, nu * |u j| ≤ lam) ∧ ∀ efix,
+      ¬ InRange u (classStep φ efix nu u) ∧ ¬ TV (classStep φ efix nu u) ≤ TV u
+
+def failData (lam r c : α) : ZMod 6 → α :=
+  ![lam, lam, lam - 2 * r * ((lam - c) / (1 + 2 * r)), lam - 2 * (1 + r) * ((lam - c) / (1 + 2 * r)),
+    lam - 2 * (1 + r) * ((lam - c) / (1 + 2 * r)), lam - 2 * (1 + r) * ((lam - c) / (1 + 2 * r))]
+```
+
+If phi(r)/r comes arbitrarily close to P near 0, the condition is lam <= 1 - P/8, as in the section before:
+
+```lean
+theorem stepCondition_iff {φ : α → α} {P : α} (h : LimiterClass φ P) (hP : SlopeNearZero φ P) (lam : α) :
+    StepCondition φ lam ↔ lam ≤ 1 - P / 8
+```
+
+**Van Albada's formula, set to 0 for r <= 0, has the exact limit 7/8**, for (R) and (T), with the fix off and on:
+
+```lean
+def vanAlbada (r : α) : α := if r ≤ 0 then 0 else (r ^ 2 + r) / (1 + r ^ 2)
+
+theorem vanAlbada_inClass : LimiterClass (vanAlbada : α → α) 2
+
+theorem vanAlbada_slopeNearZero : SlopeNearZero (vanAlbada : α → α) 1
+
+theorem vanAlbada_range_iff (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      InRange u (classStep vanAlbada efix nu u)) ↔ lam ≤ 7 / 8
+
+theorem vanAlbada_tv_iff (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep vanAlbada efix nu u) ≤ TV u) ↔ lam ≤ 7 / 8
+```
+
+As usually printed, (r^2 + r)/(1 + r^2) is positive for r < -1, and then it is outside the class. Entry 7 of the limiter table
+in PyClaw 5.15.0 evaluates the printed formula at every r. So these theorems are about our formula, and not about that entry.
+
+At lam = 0.876, just above 7/8, both properties fail on explicit data. The third cell leaves the range by about 5.6e-7:
+
+```lean
+theorem vanAlbada_876 (u : ZMod 6 → α)
+    (hu : u = ![219 / 250, 219 / 250, 877 / 1002, 125 / 1002, 125 / 1002, 125 / 1002]) :
+    (∀ j, 1 * |u j| ≤ 219 / 250) ∧ ∀ efix,
+      ¬ InRange u (classStep vanAlbada efix 1 u) ∧ ¬ TV (classStep vanAlbada efix 1 u) ≤ TV u
+```
+
+A made-up limiter, `steep`, shows that the limit need not be either of the two earlier bounds. Its phi(r)/r reaches 2 at
+r = 1/8 and tends to 1 at 0, so those bounds are 3/4 and 7/8. The exact limit is 31/40:
+
+```lean
+def steep (r : α) : α := if r ≤ 0 then 0 else min (min (r + 8 * r ^ 2) (2 * r)) 2
+
+theorem steep_inClass : LimiterClass (steep : α → α) 2
+
+theorem steep_slopeNearZero : SlopeNearZero (steep : α → α) 1
+
+theorem steep_range_iff (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      InRange u (classStep steep efix nu u)) ↔ lam ≤ 31 / 40
+
+theorem steep_tv_iff (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep steep efix nu u) ≤ TV u) ↔ lam ≤ 31 / 40
+```
+
+Minmod and van Leer come out again, this time from `full_range_iff` and `full_tv_iff_of_slope`:
+
+```lean
+theorem minmod_full_range_iff (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      InRange u (classStep PhysVerify.BurgersOrder2.minmod efix nu u)) ↔ lam ≤ 7 / 8
+
+theorem minmod_full_tv_iff (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep PhysVerify.BurgersOrder2.minmod efix nu u) ≤ TV u) ↔ lam ≤ 7 / 8
+
+theorem vanLeer_full_range_iff (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      InRange u (classStep vanLeer efix nu u)) ↔ lam ≤ 3 / 4
+
+theorem vanLeer_full_tv_iff (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep vanLeer efix nu u) ≤ TV u) ↔ lam ≤ 3 / 4
+```
+
+**Open:** (T) for lam between 7/8 and 1, when the condition holds at lam and phi(r)/r does not come arbitrarily close to any
+Q >= 1 near 0. There (R) holds, by `full_range_iff`, but we do not know whether the total variation can rise.
 
 ## How far a cell can leave the range
 
@@ -272,35 +395,42 @@ The proof follows the note, with these differences.
 - The failure on `sharpData` is proved once for any value of phi(r)/r at the one ratio that matters. Minmod, MC and both
   superbees then share one inequality, and van Leer has its own. The class theorem uses the same lemma, `sharp_fails`,
   with an e read off from a small enough r.
+- For the whole class, one lemma, `two_speeds`, covers rising and falling data together. The van Albada inequality is split
+  at r = 2.
 
 ## The recorded run
 
-`check.json`: eight modules, one Lean process at a time, 220.6 s in all, peak 2.10 GiB. That includes `Harten.lean` and
+`check.json`: nine modules, one Lean process at a time, 205.2 s in all, peak 2.22 GiB. That includes `Harten.lean` and
 `BurgersOrder2.lean`, compiled from source and unchanged.
 
-Each change below is made in `Enough.lean`, and the proof is kept. Lean rejects all three.
+Each change below is made in the Lean source, and the proof is kept. The first three are in `Enough.lean`, the last two in
+`ClassLimitFull.lean`. Lean rejects all five.
 
 | change | errors in |
 |---|---|
 | 1 - P/9 for 1 - P/8 | `coeffs_same`, `extraStep_inRange` |
 | phi r <= P r dropped | `slope_bounds` |
 | nu \|s_j\| for nu \|u j\| in (R) | `extraStep_inRange`, `enough`, `enough_fix` |
+| 9/10 for 7/8 in (T), whole class | `both_neighbours` |
+| first-order term of StepCondition doubled | `StepCondition.mono`, `StepCondition.le_one`, `StepCondition.le_of_slope`, `two_speeds`, `full_fails`, `vanAlbada_stepCondition`, `steep_stepCondition`, `steep_condition_iff` |
 
 A failing proof does not show that the changed statement is false. `Changed.lean` proves that for (R) with the fix off,
-in all three cases. The cell shown is the third one, counted from 1:
+in four of the five cases. For 9/10 in place of 7/8 we know only that the proof fails; whether the changed statement is
+false is not known. The cell shown is the third one, counted from 1:
 
 | change | theorem | limiter | nu | data | that cell becomes |
 |---|---|---|---|---|---|
 | 1 - P/9 for 1 - P/8 | `changed_ninth` | minmod | 8/9 | [1, 1, 71/72, 1/8, 1/8, 1/8] | 1 + 101/944784 |
 | phi r <= P r dropped | `changed_slope` | 2 for r > 0, with P = 1 | 7/8 | [1, 1, 6/7, 1/7, 1/7, 1/7] | 1 + 267/1792 |
 | nu \|s_j\| for nu \|u j\| in (R) | `changed_speed` | minmod | 7/4 | [-1, 2, -1, 0] | 5/2 |
+| first-order term of StepCondition doubled | `changed_step` | 2 at r = 1, 0 elsewhere | 1 | [9/10, 9/10, 67/90, 53/90, 53/90, 53/90] | 9/10 + 14/2025 |
 
 ## Not covered
 
 - Floating-point arithmetic.
 - The infinite line, or other boundary conditions.
 - Other equations, other PyClaw limiters and the Fortran kernel.
-- The exact limit when phi(r)/r stays away from P near 0, as for van Albada's limiter.
+- (T) for lam between 7/8 and 1, when the condition holds and phi(r)/r does not come close to any Q >= 1 near 0.
 - Whether van Leer attains the excess bound.
 - A bound on the rise of the total variation above the limit.
 - Convergence to the entropy solution.

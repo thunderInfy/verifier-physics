@@ -2,64 +2,70 @@
  "sources": {
   "lean/PhysVerify/Harten.lean": "ecb9f27c2aeb1d0ae24f52c1d7de6c13ee2f1d72d0b537dd91e71712ec49ab4a",
   "lean/PhysVerify/BurgersOrder2.lean": "170291398f224a2cfabb68ba91cb65b9125d03b1b4f5ff7b3700741e744c07df",
-  "research/milestone-order2/exact-limit-lean/PyClawStep.lean": "2cdf282ce0b99f615dfc5b4e9135ab1431b492c9dac18252865171ec1166823f",
+  "research/milestone-order2/exact-limit-lean/PyClawStep.lean": "0dc689b2b1815a439fbffa05f45e4f77e378a46360d8afa6648c06d01e243cb0",
   "research/milestone-order2/exact-limit-lean/Enough.lean": "f5f4796ea864c1b90b42033ff6a3151927b687dc6c36ce88c48b73ebc77b1cf0",
   "research/milestone-order2/exact-limit-lean/NotAbove.lean": "297a0c0557ea6677b80f8d9b2453e6237c8dec459c9ab6f7de2f0233da400b4a",
   "research/milestone-order2/exact-limit-lean/ClassLimit.lean": "da3c7a106ea99fc5bbfbe202e3cbf5aac88481d08f152a1d8bfa5b565d4feb5b",
+  "research/milestone-order2/exact-limit-lean/ClassLimitFull.lean": "7b9a37d748fee4ef9366e51ccf4f5ed8865ca5eba1ed273ab711696f34790777",
   "research/milestone-order2/exact-limit-lean/Excess.lean": "9cf3d932fed482c9743aa10c7ab2c7b175d05b900dd616f899a0448bbd36a406",
-  "research/milestone-order2/exact-limit-lean/Changed.lean": "6296b012df036d806040bb143a4a68c2d1b5a99cc711f537855cf82ffba018c4",
+  "research/milestone-order2/exact-limit-lean/Changed.lean": "a308b09f01c858afca60a6a1a1f7b9fdf03f68de1a726dee767e7781a1f8bc2b",
   "physverify/solvers/vendor/clawpack/riemann/burgers_1D_py.py": "ca41bc4e29bfd911733e3ea85c6458e3e9411f2b2041b94f1f08c89d95cd2d42",
   "physverify/solvers/vendor/clawpack/pyclaw/limiters/tvd.py": "58d51bc57363921884265d071a75683bda0a9c32e44dc14a41fd15cd7409cb87",
   "physverify/solvers/vendor/clawpack/pyclaw/classic/solver.py": "a1e890b919f300726d2556aeef5724b0bbc7c063b48bb5744104c8e74d3bf0e2"
  },
- "check_py_sha256": "6bb5fa091d7d589449f78c42bb382ebd4464b81057bfa75ba81dfa02eed43b2e",
+ "check_py_sha256": "213fbd8484305542c1a5123a4802a81f68babdcb94c77c21cf3f96394da6794f",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "command": "lean -j2 [-DwarningAsError=true, own modules] --root=DIR SOURCE -o OLEAN",
  "runs": {
   "PhysVerify/Harten": {
    "exit": 0,
-   "wall_s": 80.2,
-   "peak_kb": 2099036
+   "wall_s": 13.96,
+   "peak_kb": 2157008
   },
   "PhysVerify/BurgersOrder2": {
    "exit": 0,
-   "wall_s": 30.93,
-   "peak_kb": 2196896
+   "wall_s": 28.02,
+   "peak_kb": 2227716
   },
   "PyClawStep": {
    "exit": 0,
-   "wall_s": 4.24,
-   "peak_kb": 2123908
+   "wall_s": 3.99,
+   "peak_kb": 2159328
   },
   "Enough": {
    "exit": 0,
-   "wall_s": 26.08,
-   "peak_kb": 2205772
+   "wall_s": 24.31,
+   "peak_kb": 2236280
   },
   "NotAbove": {
    "exit": 0,
-   "wall_s": 52.15,
-   "peak_kb": 2205072
+   "wall_s": 25.97,
+   "peak_kb": 2238648
   },
   "ClassLimit": {
    "exit": 0,
-   "wall_s": 15.77,
-   "peak_kb": 2152404
+   "wall_s": 22.23,
+   "peak_kb": 2181828
+  },
+  "ClassLimitFull": {
+   "exit": 0,
+   "wall_s": 75.52,
+   "peak_kb": 2323580
   },
   "Excess": {
    "exit": 0,
-   "wall_s": 7.47,
-   "peak_kb": 2145872
+   "wall_s": 7.11,
+   "peak_kb": 2164304
   },
   "Changed": {
    "exit": 0,
-   "wall_s": 3.75,
-   "peak_kb": 2115424
+   "wall_s": 4.13,
+   "peak_kb": 2147492
   }
  },
- "wall_s": 220.6,
- "peak_kb": 2205772,
+ "wall_s": 205.2,
+ "peak_kb": 2323580,
  "axioms": {
   "pyclawStep_false": [
    "Classical.choice",
@@ -151,6 +157,101 @@
    "Quot.sound",
    "propext"
   ],
+  "StepCondition.mono": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "full_fails": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "full_range_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "full_tv_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "full_tv_iff_of_slope": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "stepCondition_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "vanAlbada_inClass": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "vanAlbada_slopeNearZero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "vanAlbada_range_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "vanAlbada_tv_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "vanAlbada_876": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "steep_inClass": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "steep_slopeNearZero": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "steep_range_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "steep_tv_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "minmod_full_range_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "minmod_full_tv_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "vanLeer_full_range_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "vanLeer_full_tv_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "excess": [
    "Classical.choice",
    "Quot.sound",
@@ -177,6 +278,11 @@
    "propext"
   ],
   "changed_speed": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed_step": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -239,6 +345,27 @@
     "extraStep_inRange",
     "enough",
     "enough_fix"
+   ]
+  },
+  "9/10 for 7/8 in (T), whole class": {
+   "module": "ClassLimitFull",
+   "exit": 1,
+   "errors_in": [
+    "both_neighbours"
+   ]
+  },
+  "first-order term of StepCondition doubled": {
+   "module": "ClassLimitFull",
+   "exit": 1,
+   "errors_in": [
+    "StepCondition.mono",
+    "StepCondition.le_one",
+    "StepCondition.le_of_slope",
+    "two_speeds",
+    "full_fails",
+    "vanAlbada_stepCondition",
+    "steep_stepCondition",
+    "steep_condition_iff"
    ]
   }
  }

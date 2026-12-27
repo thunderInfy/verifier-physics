@@ -1,10 +1,11 @@
-import NotAbove
+import ClassLimitFull
 
 /-!
-# Three changed statements are false
+# Four changed statements are false
 
-`check.py` changes one thing in `Enough.lean` at a time and records that the proof then fails. A failing proof does not
-show that the changed statement is false; the exact data here does, over the rationals, with the entropy fix off.
+`check.py` changes one thing in `Enough.lean` or `ClassLimitFull.lean` at a time and records that the proof then fails.
+A failing proof does not show that the changed statement is false; for four of the five changes the exact data here does,
+over the rationals, with the entropy fix off. For the fifth, 9/10 in place of 7/8 in `full_tv_iff`, we do not know.
 -/
 
 namespace OrderTwoLimit
@@ -77,5 +78,35 @@ theorem changed_speed : ¬ ∀ (φ : ℚ → ℚ) (P nu : ℚ) (u : ZMod 4 → �
   change burgersStep minmod (7 / 4) u 2 ≤ _ at k
   rw [v, i1, i3, u1, u2, u3] at k
   norm_num at k
+
+/-- With the term `r/(1 + 2r) (lam - c)` of `StepCondition` doubled: `phi = 2` at `r = 1` and 0 elsewhere, `lam = 9/10`,
+`nu = 1`, the data `[9/10, 9/10, 67/90, 53/90, 53/90, 53/90]`. -/
+theorem changed_step : ¬ ∀ (φ : ℚ → ℚ) (P lam nu : ℚ) (u : ZMod 6 → ℚ), LimiterClass φ P →
+    (∀ r c, 0 < r → 0 < c → c < lam →
+      φ r / r * (c * (1 - c) / 2) ≤ 1 - lam + 2 * (r / (1 + 2 * r) * (lam - c))) →
+    0 < nu → (∀ j, nu * |u j| ≤ lam) → InRange u (burgersStep φ nu u) := by
+  intro h
+  obtain ⟨φ, hφ⟩ : ∃ φ : ℚ → ℚ, φ = fun r => if r = 1 then 2 else 0 := ⟨_, rfl⟩
+  have h1 : φ 1 = 2 := by rw [hφ]; exact if_pos rfl
+  have h0 : ∀ r, r ≠ 1 → φ r = 0 := fun r hr => by rw [hφ]; exact if_neg hr
+  have cls : LimiterClass φ 2 := by
+    refine ⟨two_pos, le_rfl, fun r hr => h0 r (by linarith), fun r hr => ?_, fun r hr => ?_, fun r hr => ?_⟩ <;>
+      rcases eq_or_ne r 1 with e | e
+    · rw [e, h1]; norm_num
+    · rw [h0 r e]
+    · rw [e, h1]
+    · rw [h0 r e]; norm_num
+    · rw [e, h1]; norm_num
+    · rw [h0 r e]; positivity
+  obtain ⟨a, b⟩ := failData_fails (φ := φ) (lam := 9 / 10) (r := 1) (c := 2 / 3) (h0 0 (by norm_num)) (by norm_num)
+    (by norm_num) (by norm_num) (by rw [h1]; norm_num)
+  refine (b false).1 (h φ 2 (9 / 10) 1 _ cls (fun r c hr hc hcl => ?_) one_pos a)
+  rcases eq_or_ne r 1 with e | e
+  · rw [e, h1]
+    norm_num
+    nlinarith [sq_nonneg (c - 5 / 6)]
+  · rw [h0 r e, zero_div, zero_mul]
+    have : 0 < r / (1 + 2 * r) * (9 / 10 - c) := mul_pos (ratio_part hr).1 (by linarith)
+    linarith
 
 end OrderTwoLimit

@@ -65,7 +65,7 @@ def test_lean_rejected_every_changed_statement():
     """The changes still apply to the sources: check.mutate counts the text it replaces."""
     changed = ask("{n: [check.mutate(n)[0], check.mutate(n)[1] != check.SOURCES[m[0]].read_text(), m[4]]"
                   " for n, m in check.MUTANTS.items()}")
-    assert len(changed) == 3 and list(changed) == list(RECORD["changed_statements"])
+    assert len(changed) == 5 and list(changed) == list(RECORD["changed_statements"])
     for name, (module, differs, must_fail) in changed.items():
         run = RECORD["changed_statements"][name]
         assert differs and run["module"] == module and run["exit"] != 0 and must_fail in run["errors_in"]
@@ -77,7 +77,7 @@ def test_the_counterexamples_in_the_results_file():
     """The data and the new cell of each row, recomputed from the formula of the step."""
     from physverify.solvers.order2 import exact_step
     rows = re.findall(r"`(changed_\w+)` \| ([^|]+) \| ([\d/]+) \| \[(.*?)\] \| (.*?) \|", RESULTS)
-    assert [r[0] for r in rows] == ["changed_ninth", "changed_slope", "changed_speed"]
+    assert [r[0] for r in rows] == ["changed_ninth", "changed_slope", "changed_speed", "changed_step"]
     for name, limiter, nu, data, cell in rows:
         u, nu, cell = [Fr(x) for x in data.split(", ")], Fr(nu), sum(Fr(x) for x in cell.split(" + "))
         if limiter == "minmod":

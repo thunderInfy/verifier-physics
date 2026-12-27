@@ -40,7 +40,7 @@ def pyApdq (efix : Bool) (u : ZMod N → α) (j : ZMod N) : α :=
 
 /-! ### The limiter functions, `pyclaw/limiters/tvd.py`, `limiter_functions` entries 1 to 4 (l.450-453) -/
 
-/-- The entries 1 to 4 of `limiter_functions`. Entry 2 is called superbee there; it is `min(1, 2r)` cut at 0. -/
+/-- The entries 1 to 4 of `limiter_functions`. Entry 2 of PyClaw 5.15.0 is called superbee there; it is `min(1, 2r)` cut at 0. -/
 inductive PyClawLimiter
   | minmod
   | superbeePy
