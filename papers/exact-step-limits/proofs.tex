@@ -2,17 +2,17 @@
 \label{sec:proofs}
 
 The proofs, programs and records are in the public repository \url{https://github.com/thunderInfy/verifier-physics}. The paths
-in Table~\ref{tab:proofs} are those of commit \texttt{b5fa56c7}, with four exceptions. The
-row on MUSCL with Euler, RK2 and RK3 is from commit \texttt{5d3be145}. The rows for \texttt{ClassLimitFull.lean},
-\texttt{LimitFormula.lean}, \texttt{Uncut.lean} and the limiter tool are from commit \texttt{da418679}. The row for
-\texttt{ClassLimitTV.lean} is from commit \texttt{d5ba77cf}, and that for \texttt{AnyFlux.lean} from commit \texttt{6a75844b}. The sha256 of the
+in Table~\ref{tab:proofs} are those of commit \texttt{b5fa56c7}, with four exceptions:
+\texttt{5d3be145} for the row on MUSCL with Euler, RK2 and RK3; \texttt{da418679} for \texttt{ClassLimitFull.lean},
+\texttt{LimitFormula.lean}, \texttt{Uncut.lean} and the limiter tool; \texttt{d5ba77cf} for \texttt{ClassLimitTV.lean}; and
+\texttt{6a75844b} for \texttt{AnyFlux.lean}. The sha256 of the
 tool's files is recorded with the results in \path{limit-tool/heldout/}; that of \texttt{limit\_tool.py} begins with
 \texttt{7a70510a79d7184f}. The Lean version is 4.30.0-rc1.
 
 \begin{table}[!htb]
 \centering\footnotesize
-\caption{The main theorems. Paths are under \texttt{research/}, except the one that starts with \texttt{lean/}, which is from
-the root of the repository.}\label{tab:proofs}
+\caption{The main theorems. Paths are under \texttt{research/}, but \texttt{lean/} is at the root of the
+repository.}\label{tab:proofs}
 \begin{tabular}{@{}>{\raggedright}p{0.23\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
 \toprule
 Statement & File & Theorem\\
@@ -36,10 +36,9 @@ The same condition as formula~\eqref{eq:formula}; its two consequences &
 \path{StepCondition.le_of_ge_near_zero}, \path{one_fails}, \path{quad_range_iff}\\
 Limiters that are not cut & \path{milestone-order2/exact-limit-lean/Uncut.lean} & \path{uncut_fails},
 \path{entry7_no_limit}, \path{entry8_no_limit}, \path{entry7_three}\\
-Any flux, condition~\eqref{eq:anyflux}; convex fluxes; minmod, $\sqrt3/2$ and $7/8$ &
+Any flux, condition~\eqref{eq:anyflux}; convex fluxes; minmod &
 \path{milestone-order2/exact-limit-lean/AnyFlux.lean} & \path{data_range_iff}, \path{data_tv_iff};
-\path{data_convex_range_iff}, \path{data_convex_tv_iff}, \path{convex_limits_differ}; \path{anyflux_minmod_tv_iff},
-\path{convex_minmod_tv_iff}\\
+\path{data_convex_tv_iff}; \path{anyflux_minmod_tv_iff}\\
 Limiter tool & \path{milestone-order2/limit-tool/limit_tool.py}, \path{milestone-order2/limit-tool/LimitCert.lean} & in each
 generated file: \path{phi_range_iff}; \path{phi_tv_iff}, or \path{phi_tv_kept} and \path{phi_tv_fails}\\
 PyClaw step, $1-P/8$ & \path{milestone-order2/exact-limit-lean/NotAbove.lean} & \path{pyclaw_range_iff},

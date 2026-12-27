@@ -25,7 +25,7 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Program finds the largest monotone CFL number from a file | Lean | see Section 3 |
 | 270 unseen formulas, none contradicted, no answer for 33 of 50 (set A) and 66 of 200 (set B, one reason) | measured | see Section 7 |
 | PyClaw order 2: a formula in the limiter gives the exact limit for the range, and the same limit is exact for the total variation; minmod 7/8, textbook superbee formula 3/4; a second program computes it with a Lean proof for the range | Lean | see Section 5 |
-| Over all fluxes, fix off, the default limiter has 7/8 for the range and √3/2 for the total variation; over convex fluxes 7/8 for both (the abstract gives only √3/2) | total variation Lean; range by hand from a Lean condition | see Section 5 |
+| Over all fluxes with the same speed bound, fix off, the default limiter has √3/2 for the total variation | Lean | see Section 5 |
 | PyClaw's default target 0.9, measured with interface speeds | source code | see Section 5 |
 | HLL: positive for a whole run up to CFL number 1 | Lean | see Section 6 |
 
@@ -104,7 +104,6 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Minmod, convex fluxes: 7/8 for the total variation | Lean. For the range, 7/8 is by hand from `data_convex_range_iff` | same file, `convex_minmod_tv_iff` |
 | Limiters with φ(r)/r = φ(1/r): one limit for both properties with convex fluxes; minmod, MC, van Leer and textbook superbee are of this kind | Lean, with the bound asked on the whole line | same file, `convex_symmetric_tv_iff`, `convex_range_iff`, `symmetric_limiters` |
 | φ(r) = r on (0, 1], 0 elsewhere: at C = 7/8 the range is kept for every flux and the total variation rises for some convex one | Lean | same file, `cutLimiter`, `convex_limits_differ` |
-| Total variation over all fluxes: van Leer, MC, textbook superbee, Koren 3/4; min(1, 2r) √2/2 | Lean | same file, `anyflux_vanLeer_tv_iff`, `anyflux_mc_tv_iff`, `anyflux_superbee_tv_iff`, `anyflux_koren_tv_iff`, `anyflux_superbeePy_tv_iff` |
 | min(r², 1) over all fluxes: range 7/8, total variation 0.8451… | by hand from the two conditions; tested in fractions 1/1000 above and below | `research/milestone-order2/ANY_FLUX.md`; `any_flux.py` |
 | Burgers' equation is a case: λ\|uⱼ\| ≤ C gives the bound; the conditions are only enough there | Lean | `AnyFlux.lean` `burgers_dataBound`, `burgers_convex`, `burgers_range`, `burgers_tv`, `burgers_minmod` |
 | φ(r₀) > 0 at one r₀ < −1, fix off: both properties fail at every C in (0, 1]; entries 7 and 8; the three cells with 3/160 | Lean | `research/milestone-order2/exact-limit-lean/Uncut.lean` `uncut_fails`, `entry7_no_limit`, `entry8_no_limit`, `entry7_three` |
