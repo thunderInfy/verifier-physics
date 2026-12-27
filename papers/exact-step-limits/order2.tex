@@ -92,12 +92,12 @@ Both conditions are proved in Lean. With minmod the limit is $7/8$ for the range
 $\sqrt3/2=0.8660\ldots$ for the total variation (in Lean), because one jump can be the upwind neighbour of both faces
 next to it, while its own speed, times $\lambda$, is $C$. In the worst case, which sets this limit, $\lambda$ times the speeds
 of three jumps of one sign in a row are $-\frac12,C,\frac12$; for $C>\frac12$ a convex flux does not allow this. For $f$ convex on
-the whole line the range condition is unchanged, only the term in $s$ in~\eqref{eq:anyflux} gets the factor $4C(1-C)$, and minmod has $7/8$ for both. Any limiter of the
+the whole line the range condition is unchanged and only the term in $s$ of~\eqref{eq:anyflux} gets the factor $4C(1-C)$, and minmod has $7/8$ for both. Any limiter of the
 class with $\varphi(r)/r=\varphi(1/r)$ for $r>0$ then has one limit for both. The whole class does not: with $\varphi(r)=r$ on
 $(0,1]$ and $0$ elsewhere, $C=7/8$ keeps the range, yet the total variation rises for some convex flux (all in Lean, but
 minmod's range by hand). Over all fluxes $\min(r^2,1)$ has $7/8$ for the range and $0.8451\ldots$ for the total variation (both by
-hand). On Burgers' equation $\lambda|u_j|\le C$ gives the bound, so the conditions are enough there, but they miss its exact
-limit $47/48$.
+hand). On Burgers' equation $\lambda|u_j|\le C$ gives the bound, so the conditions are enough there, but they miss this
+limiter's exact limit $47/48$.
 
 \paragraph{Limiters that are not cut at $r\le0$.} If $\varphi(r_0)>0$ at one $r_0<-1$ and the entropy fix is off, both
 properties fail for some data at every $C$ in $(0,1]$ (proved in Lean). Entries~7 (van Albada's formula as usually printed)
