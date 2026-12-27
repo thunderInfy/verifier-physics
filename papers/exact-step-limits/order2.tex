@@ -2,9 +2,9 @@
 \label{sec:order2}
 
 This section is about three schemes with a limiter for Burgers' equation $u_t+(u^2/2)_x=0$: a step of PyClaw that people run
-(Section~\ref{sec:pyclaw}) and two MUSCL schemes (Section~\ref{sec:muscl}). Language-model sessions derived the limits in both
-parts, though the constant $2/3$ in the second was known. The tool in the first part only applies their
-formula. The program of Section~\ref{sec:sharp} found none of these limits.
+(Section~\ref{sec:pyclaw}), for which we also let the flux vary, and two MUSCL schemes (Section~\ref{sec:muscl}). Language-model
+sessions derived the limits in both parts, though the constant $2/3$ in the second was known. The tool in the first part only
+applies their formula. The program of Section~\ref{sec:sharp} found none of these limits.
 
 \subsection{PyClaw's second-order step}
 \label{sec:pyclaw}
@@ -83,6 +83,27 @@ Lean, the reason is that the new value is $u_i-K(u_i-u_{i-1})$ with
 $K=\nu\bigl[1+\tfrac{1-\nu}2\bigl(\varphi(r)/r-\varphi(r_-)\bigr)\bigr]$, where $r$ and $r_-$ are the ratios at the right and
 left faces of the cell. Both terms lie in $[0,2]$, so $K$ lies in $[\nu^2,\nu(2-\nu)]\subset[0,1]$. So the loss on
 Burgers' equation comes from the wave speed changing between faces.
+
+\paragraph{Any flux.} Take the same step for $u_t+f(u)_x=0$ with any function $f$, the entropy fix off and a limiter of the same
+class. We ask only for a number $C\ge0$ with $\lambda|f(u_i)-f(u_j)|\le C\,|u_i-u_j|$ for any two cell values of the data. Which $C$
+are safe for all such $f$ and all periodic data at once? One fixed flux can have a larger limit. The range is kept exactly when
+$C+\varphi(r)/(8r)\le1$ for every $r>0$, so its limit is $1-\frac18\sup_{r>0}\varphi(r)/r$. The total variation does not rise
+exactly when this holds and also
+\begin{equation}\label{eq:anyflux}
+  C+\frac{r\,\varphi(1/r)}8+\frac{\varphi(s)}{8s}-C(1-C)\,\varphi(r)\;\le\;1\qquad\text{for all }r,s>0 .
+\end{equation}
+Both conditions are proved in Lean. With minmod the limit is $7/8$ for the range (by hand from the condition) and
+$\sqrt3/2=0.8660\ldots$ for the total variation (in Lean), so between the two the range is kept and the total variation can rise.
+The reason is that one jump can be the upwind neighbour of both faces next to it, while its own speed, times $\lambda$, is $C$. That
+needs speeds $-\frac12,C,\frac12$ on three jumps of one sign in a row, which a convex flux does not allow. If $f$ must be convex on
+the whole line, the range condition stays, $\varphi(s)/(8s)$ in~\eqref{eq:anyflux} gets the factor $4C(1-C)\le1$, and minmod's
+limit for the total variation becomes $7/8$, as for the range. Any limiter of the class with $\varphi(r)/r=\varphi(1/r)$ for $r>0$, such as minmod, MC, van Leer or textbook
+superbee, then has one limit for both. Not every limiter of the class does: with $\varphi(r)=r$ on $(0,1]$ and $0$ elsewhere,
+$C=7/8$ keeps the range for every flux, but for some convex flux the total variation rises. All this about convex fluxes is in
+Lean. So are the limits for the total variation over all fluxes with van Leer, MC, textbook superbee and Koren, all $3/4$, and with
+$\min(1,2r)$, $\sqrt2/2$. For $\min(r^2,1)$ the $47/48$ on Burgers' equation becomes $7/8$ for the range and $0.8451\ldots$ for the
+total variation over all fluxes (both by hand from the conditions). Burgers' equation is a case, since $\lambda|u_j|\le C$ in every
+cell gives the bound. For it these conditions are only enough, and the exact limits are those given above.
 
 \paragraph{Limiters that are not cut at $r\le0$.} If $\varphi(r_0)>0$ at one $r_0<-1$ and the entropy fix is off, both
 properties fail for some data at every $C$ in $(0,1]$ (proved in Lean). Entries~7 (van Albada's formula as usually printed)
