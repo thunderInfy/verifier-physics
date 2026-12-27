@@ -1,11 +1,13 @@
 import LimitFormula
+import Uncut
 
 /-!
-# Six changed statements are false
+# Seven changed statements are false
 
-`check.py` changes one thing in `Enough.lean`, `ClassLimitFull.lean` or `LimitFormula.lean` at a time and records that the proof then fails.
-A failing proof does not show that the changed statement is false; for six of the seven changes this file does, over
-the rationals: four with exact data and the entropy fix off, two with `quad`. For the seventh, 9/10 in place of 7/8 in `full_tv_iff`, we do not know.
+`check.py` changes one thing in `Enough.lean`, `ClassLimitFull.lean`, `LimitFormula.lean` or `Uncut.lean` at a time and
+records that the proof then fails. A failing proof does not show that the changed statement is false; for seven of the
+eight changes this file does, over the rationals: four with exact data and the entropy fix off, two with `quad`, one with
+exact data and the fix on. For the eighth, 9/10 in place of 7/8 in `full_tv_iff`, we do not know.
 -/
 
 namespace OrderTwoLimit
@@ -128,5 +130,59 @@ theorem changed_formula : ¬ ∀ (φ : ℚ → ℚ) (P lam : ℚ), LimiterClass 
     linarith [quad_loss hr hpq]
   have := (quad_condition_iff _).mp k
   norm_num at this
+
+/-- `uncut_fails` with the entropy fix on: `phi = 1` at `r = -2` and 0 elsewhere, `nu = 1`, `lam = 1/2`, the data
+`[-1/2, -1/2, 1/2, 0, 0]`. The step gives `[-1/2, -3/8, 27/64, 5/64, -1/8]`, which is in range. -/
+theorem changed_fix : ¬ ∀ (φ : ℚ → ℚ) (r0 nu lam : ℚ), r0 < -1 → 0 < φ r0 → 0 < nu → 0 < lam → lam ≤ 1 →
+    (∀ j, nu * |uncutData (lam / nu) r0 j| ≤ lam) ∧
+    ¬ InRange (uncutData (lam / nu) r0) (classStep φ true nu (uncutData (lam / nu) r0)) ∧
+    ¬ TV (classStep φ true nu (uncutData (lam / nu) r0)) ≤ TV (uncutData (lam / nu) r0) := by
+  intro h
+  obtain ⟨φ, hφ⟩ : ∃ φ : ℚ → ℚ, φ = fun r => if r = -2 then 1 else 0 := ⟨_, rfl⟩
+  have p2 : φ (-2) = 1 := by rw [hφ]; exact if_pos rfl
+  have p0 : φ 0 = 0 := by rw [hφ]; exact if_neg (by norm_num)
+  refine (h φ (-2) 1 (1 / 2) (by norm_num) (by rw [p2]; norm_num) one_pos (by norm_num) (by norm_num)).2.1 ?_
+  obtain ⟨u, hu⟩ : ∃ u, u = uncutData ((1 / 2 : ℚ) / 1) (-2) := ⟨_, rfl⟩
+  rw [← hu]
+  have u0 : u 0 = -(1 / 2) := by rw [hu]; change -((1 / 2 : ℚ) / 1) = _; norm_num
+  have u1 : u 1 = -(1 / 2) := by rw [hu]; change -((1 / 2 : ℚ) / 1) = _; norm_num
+  have u2 : u 2 = 1 / 2 := by rw [hu]; change (1 / 2 : ℚ) / 1 = _; norm_num
+  have u3 : u 3 = 0 := by rw [hu]; change (1 / 2 : ℚ) / 1 + 2 * (1 / 2 / 1) / -2 = _; norm_num
+  have u4 : u 4 = 0 := by rw [hu]; change (1 / 2 : ℚ) / 1 + 2 * (1 / 2 / 1) / -2 = _; norm_num
+  have a0 : (0 + 1 : ZMod 5) = 1 := rfl
+  have a1 : (1 + 1 : ZMod 5) = 2 := rfl
+  have a2 : (2 + 1 : ZMod 5) = 3 := rfl
+  have a3 : (3 + 1 : ZMod 5) = 4 := rfl
+  have a4 : (4 + 1 : ZMod 5) = 0 := rfl
+  have b0 : (0 - 1 : ZMod 5) = 4 := rfl
+  have b1 : (1 - 1 : ZMod 5) = 0 := rfl
+  have b2 : (2 - 1 : ZMod 5) = 1 := rfl
+  have b3 : (3 - 1 : ZMod 5) = 2 := rfl
+  have b4 : (4 - 1 : ZMod 5) = 3 := rfl
+  have v0 : burgersStepFix φ 1 u 0 = -(1 / 2) := by
+    simp only [burgersStepFix, fixPlus, fixMinus, bCorr, bRatio, bSpeed, a0, a1, a4, b0, b4, u0, u1, u2, u3, u4]
+    norm_num [p0]
+  have v1 : burgersStepFix φ 1 u 1 = -(3 / 8) := by
+    simp only [burgersStepFix, fixPlus, fixMinus, bCorr, bRatio, bSpeed, a0, a1, a2, b0, b1, u0, u1, u2, u3, u4]
+    norm_num [p0]
+  have v2 : burgersStepFix φ 1 u 2 = 27 / 64 := by
+    simp only [burgersStepFix, fixPlus, fixMinus, bCorr, bRatio, bSpeed, a1, a2, a3, b1, b2, u0, u1, u2, u3, u4]
+    norm_num [p2]
+  have v3 : burgersStepFix φ 1 u 3 = 5 / 64 := by
+    simp only [burgersStepFix, fixPlus, fixMinus, bCorr, bRatio, bSpeed, a2, a3, a4, b2, b3, u0, u1, u2, u3, u4]
+    norm_num [p2]
+  have v4 : burgersStepFix φ 1 u 4 = -(1 / 8) := by
+    simp only [burgersStepFix, fixPlus, fixMinus, bCorr, bRatio, bSpeed, a0, a3, a4, b3, b4, u0, u1, u2, u3, u4]
+    norm_num [p0]
+  intro i
+  change min (u (i - 1)) (min (u i) (u (i + 1))) ≤ burgersStepFix φ 1 u i ∧
+    burgersStepFix φ 1 u i ≤ max (u (i - 1)) (max (u i) (u (i + 1)))
+  have cells : ∀ j : ZMod 5, j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 := by decide
+  rcases cells i with e | e | e | e | e <;> rw [e]
+  · rw [v0, b0, a0, u0, u1, u4]; norm_num
+  · rw [v1, b1, a1, u0, u1, u2]; norm_num
+  · rw [v2, b2, a2, u1, u2, u3]; norm_num
+  · rw [v3, b3, a3, u2, u3, u4]; norm_num
+  · rw [v4, b4, a4, u3, u4, u0]; norm_num
 
 end OrderTwoLimit
