@@ -281,15 +281,35 @@ def small_interval(x, width=Fr(1, 1000)):
     return simplest_between(x.lo - width / 2, x.lo), simplest_between(x.hi, x.hi + width / 2)
 
 
+def limit_interval(C):
+    """The interval that says which root an irrational limit is: 7/8 is not inside, and the polynomial is monotone on
+    it, so it has no other root there."""
+    slope, width = deriv(C.poly), Fr(1, 1000)
+    while True:
+        a, b = small_interval(C, width)
+        if not a < Fr(7, 8) < b and ev(slope, a) and ev(slope, b) and not roots(slope, a, b):
+            return a, b
+        width /= 2
+
+
+def decimal(x, digits=10):
+    """The first decimals of a positive irrational number, cut off."""
+    x = x.copy()
+    while x.lo * 10 ** digits // 1 != x.hi * 10 ** digits // 1:
+        x.refine()
+    whole = str(x.lo * 10 ** digits // 1).rjust(digits + 1, "0")
+    return f"{whole[:-digits]}.{whole[-digits:]}..."
+
+
 def describe(found):
     """The limit and the place of the supremum, as JSON values."""
     C = found.C
     if C.rational:
         limit = {"value": str(C.lo)}
     else:
-        a, b = small_interval(C, Fr(1, 10 ** 6))
+        a, b = limit_interval(C)
         limit = {"minimal_polynomial": C.poly, "interval": [str(a), str(b)],
-                 "text": f"the root of {show_poly(C.poly)} in ({a}, {b})"}
+                 "text": f"the root of {show_poly(C.poly)} in ({a}, {b})", "decimal": decimal(C)}
     places = []
     for c in found.best:
         w = c.where
