@@ -66,7 +66,8 @@ THEOREMS = ("pyclawStep_false", "pyclawStep_true", "enough", "enough_fix", "Name
             "anyflux_mc_tv_iff", "anyflux_vanLeer_tv_iff", "anyflux_superbee_tv_iff", "anyflux_koren_tv_iff",
             "anyflux_superbeePy_tv_iff", "convex_range_iff", "convex_tv_iff", "RangeCond.convexTVCond",
             "convex_symmetric_tv_iff", "symmetric_limiters", "convex_minmod_tv_iff", "convex_limits_differ",
-            "changed_ninth",
+            "FluxBound.dataBound", "data_range_iff", "data_tv_iff", "data_convex_range_iff", "data_convex_tv_iff",
+            "burgers_dataBound", "burgers_convex", "burgers_range", "burgers_tv", "burgers_minmod", "changed_ninth",
             "changed_slope", "changed_speed", "changed_step", "changed_bound", "changed_formula", "changed_fix",
             "changed_room", "changed_quad_tv", "changed_minmod_flux", "changed_flux_range", "changed_flux_tv")
 
