@@ -3,7 +3,7 @@
 
 The proofs, programs and records are in the public repository \url{https://github.com/thunderInfy/verifier-physics}. The paths
 in Table~\ref{tab:proofs} are those of commit \texttt{b5fa56c7}, except in the row on MUSCL with Euler, RK2 and RK3, which is newer: its path is that of
-commit \texttt{5d3be145}. The Lean version is 4.30.0-rc1.
+commit \texttt{5d3be145}. The row for \texttt{ClassLimitFull.lean} is newer than both commits. The Lean version is 4.30.0-rc1.
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -21,6 +21,9 @@ Error for one jump, variable steps & \path{milestone-burgers/ShockRate.lean} & \
 \addlinespace
 Any limiter of the class, $1-P/8$ & \path{milestone-order2/exact-limit-lean/ClassLimit.lean} & \path{class_range_iff},
 \path{class_tv_iff}\\
+Any limiter of the class, condition~\eqref{eq:order2full}; van Albada's formula, $7/8$ &
+\path{milestone-order2/exact-limit-lean/ClassLimitFull.lean} & \path{full_range_iff}, \path{full_tv_iff},
+\path{full_tv_iff_of_slope}; \path{vanAlbada_range_iff}, \path{vanAlbada_tv_iff}\\
 PyClaw step, $1-P/8$ & \path{milestone-order2/exact-limit-lean/NotAbove.lean} & \path{pyclaw_range_iff},
 \path{pyclaw_tv_iff}\\
 Superbee formula, $3/4$ & same file & \path{superbee_range_iff}, \path{superbee_tv_iff}; with the fix

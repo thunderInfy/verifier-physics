@@ -18,11 +18,20 @@ This is about our formula for the step, not about any other code. The four limit
 transcribed are instances. Minmod has $P=1$ and limit $7/8$. Van Leer, MC and the table's second entry, which in
 version 5.15.0 computes $\min(1,2r)$ for $r>0$, have $P=2$ and limit $3/4$. So do the textbook superbee formula and Koren's
 limiter. The second entry is named superbee, and PyClaw has since corrected it to the textbook
-formula~\cite{pyclaw796}, which has the same limit $3/4$. For van Albada's limiter, $(r^2+r)/(1+r^2)$ for $r>0$,
-$\varphi(r)/r$ is largest away from $0$, and we know only by hand that
-$C\le1-(1+\sqrt2)/16\approx0.849$ is enough and that no $C>7/8$ is; the exact limit between the two is open.
+formula~\cite{pyclaw796}, which has the same limit $3/4$.
 
-The reason is short. Let $\Delta$ be the jump at an interface, right value minus left, let $s$ be the mean of the two values,
+Without the assumption on small $r$, the step keeps the range for all such data exactly when
+\begin{equation}\label{eq:order2full}
+  \frac{\varphi(r)}{r}\,\frac{c(1-c)}{2}\;\le\;1-C+\frac{r}{1+2r}\,(C-c)\qquad\text{for all }r>0\text{ and }0<c<C .
+\end{equation}
+Here $c$ stands for the Courant number at an interface. The last term matters when $\varphi(r)/r$ is large only at a finite jump
+ratio $r$: a jump of that size lowers the first-order part of the step. For the total variation the same condition is exact if
+$C\le7/8$, and at every $C$ if $\varphi(r)/r$ comes arbitrarily close to some $Q\ge1$ at arbitrarily small $r>0$. Otherwise the
+condition is still needed, but whether it is enough for $C$ between $7/8$ and $1$ is open. Van Albada's formula
+$(r^2+r)/(1+r^2)$, set to $0$ for $r\le0$, has limit $7/8$ for both properties. As usually printed it is positive for $r<-1$,
+which puts it outside the class.
+
+The reason for~\eqref{eq:order2} is short. Let $\Delta$ be the jump at an interface, right value minus left, let $s$ be the mean of the two values,
 and let $c=\lambda|s|$. The correction to $\lambda$ times the flux there is
 \begin{equation}\label{eq:correction}
   \frac{c(1-c)}{2}\,\varphi(r)\,\Delta,\qquad r=\frac{\Delta_{\rm up}}{\Delta},
@@ -34,7 +43,7 @@ allows $\lambda\max|u|$ up to $1$, and the correction can use up $P/8$ of that. 
 with $B=1/\lambda-1$ and small $\varepsilon>0$, come as close to using up both amounts as we like, so the limit cannot be
 raised.
 
-Both directions of~\eqref{eq:order2} are proved in Lean, in exact arithmetic. The bound holds for any number of cells, and six cells are enough
+Both directions of~\eqref{eq:order2} and of~\eqref{eq:order2full}, and the van Albada limit, are proved in Lean, in exact arithmetic. The bound holds for any number of cells, and six cells are enough
 to break it above the limit. Three things are outside the proof. We transcribed the step from the Python source, and that the
 source means our Lean definition is tested (6312 cells in rational arithmetic, all equal), not proved. The proof says nothing
 about rounding. And we ran Lean on this proof ourselves and recorded the run. Our continuous integration only checks that the

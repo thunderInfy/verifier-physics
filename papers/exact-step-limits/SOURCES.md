@@ -80,7 +80,9 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Range and total variation kept exactly when λ max\|u\| ≤ C with C ≤ 1 − P/8, four limiters, entropy fix off or on | Lean | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `pyclaw_range_iff`, `pyclaw_tv_iff` |
 | The same for our step with any φ of the class: 0 ≤ φ ≤ 2, φ = 0 for r ≤ 0, φ ≤ P r, 0 < P ≤ 2, φ(r)/r arbitrarily close to P near 0+ | Lean, for our formula and not for any other code | `research/milestone-order2/exact-limit-lean/ClassLimit.lean` `class_not_above`, `class_range_iff`, `class_tv_iff` |
 | Koren's limiter is in the class, with P = 2 | Lean | same file, `koren_inClass`, `koren_slopeNearZero` |
-| Van Albada's limiter: up to 1 − (1 + √2)/16 is enough, above 7/8 is not; the exact limit is open | by hand, from the two halves | `research/milestone-order2/EXACT_LIMIT.md` |
+| Without the assumption near 0+: the range is kept exactly under the displayed condition; the total variation too if C ≤ 7/8, or if φ(r)/r comes arbitrarily close to some Q ≥ 1 near 0+. Otherwise the total variation between 7/8 and 1 is open | Lean, for our formula and not for any other code | `research/milestone-order2/exact-limit-lean/ClassLimitFull.lean` `full_range_iff`, `full_tv_iff`, `full_tv_iff_of_slope`, `full_fails` |
+| Van Albada's formula, set to 0 for r ≤ 0: 7/8 for both properties | Lean, for our formula and not for any other code | `research/milestone-order2/exact-limit-lean/ClassLimitFull.lean` `vanAlbada_range_iff`, `vanAlbada_tv_iff` |
+| As usually printed, van Albada's formula is positive for r < −1 | by hand: r² + r = r(r + 1) > 0 there | `research/milestone-order2/EXACT_LIMIT.md` |
 | The correction term, the upwind side of r, and the size P c(1 − c)/2 against the upwind jump | Lean definitions; the size by hand in the paper | `lean/PhysVerify/BurgersOrder2.lean` `bCorr`, `bRatio`; `research/milestone-order2/EXACT_LIMIT.md` |
 | The same step with the textbook superbee formula: 3/4 | Lean, for a formula we wrote and not a transcription | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `superbee_range_iff`, `superbee_tv_iff`, `superbee_fix_range_iff`, `superbee_fix_tv_iff` |
 | The second entry computes min(1, 2r) in PyClaw 5.15.0 and is named superbee | source code, 5.15.0 | `research/milestone-order2/SUPERBEE.md` |
@@ -177,4 +179,4 @@ and `research/next-paper/roe-limit-lean/RESULTS.md`.
 
 ## 10 Where the proofs are
 
-Each row of Table 5 names a file and its theorems at the commit given there. The Lean version is in `lean/lean-toolchain`.
+Each row of Table 5 names a file and its theorems at the commit given there. The row for `ClassLimitFull.lean` is newer and has no commit. The Lean version is in `lean/lean-toolchain`.
