@@ -676,12 +676,61 @@ theorem convex_limits_differ : LimiterClass (cutLimiter (α := α)) 1 ∧
       FluxBound f nu (7 / 8) → TV (fluxStep cutLimiter f nu u) ≤ TV u
 ```
 
+The step reads f only at the cell values, so the bound is needed only there. With `DataBound` in place of `FluxBound` the
+conditions stay the same:
+
+```lean
+def DataBound (f : α → α) (nu C : α) (u : ZMod N → α) : Prop := ∀ i j, nu * |f (u i) - f (u j)| ≤ C * |u i - u j|
+
+theorem FluxBound.dataBound {f : α → α} {nu C : α} (hf : FluxBound f nu C) (u : ZMod N → α) : DataBound f nu C u
+
+theorem data_range_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → DataBound f nu C u →
+      InRange u (fluxStep φ f nu u)) ↔ RangeCond φ C
+
+theorem data_tv_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → DataBound f nu C u →
+      TV (fluxStep φ f nu u) ≤ TV u) ↔ TVCond φ C
+
+theorem data_convex_range_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → DataBound f nu C u →
+      InRange u (fluxStep φ f nu u)) ↔ RangeCond φ C
+
+theorem data_convex_tv_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → DataBound f nu C u →
+      TV (fluxStep φ f nu u) ≤ TV u) ↔ ConvexTVCond φ C
+```
+
+x^2/2 does not satisfy `FluxBound` on the whole line. It is convex, and a bound on nu |u_j| gives `DataBound`. So Burgers is a
+case of the general theorems:
+
+```lean
+theorem burgers_dataBound {nu C : α} (hnu : 0 ≤ nu) {u : ZMod N → α} (hu : ∀ j, nu * |u j| ≤ C) :
+    DataBound (fun x => x ^ 2 / 2) nu C u
+
+theorem burgers_convex : ConvexOn α Set.univ (fun x : α => x ^ 2 / 2)
+
+theorem burgers_range {φ : α → α} {P C nu : α} (h : LimiterClass φ P) (hR : RangeCond φ C) (hnu : 0 < nu)
+    {u : ZMod N → α} (hu : ∀ j, nu * |u j| ≤ C) : InRange u (burgersStep φ nu u)
+
+theorem burgers_tv [NeZero N] {φ : α → α} {P C nu : α} (h : LimiterClass φ P) (hT : ConvexTVCond φ C) (hnu : 0 < nu)
+    {u : ZMod N → α} (hu : ∀ j, nu * |u j| ≤ C) : TV (burgersStep φ nu u) ≤ TV u
+
+theorem burgers_minmod [NeZero N] {C nu : α} (hC : C ≤ 7 / 8) (hnu : 0 < nu) {u : ZMod N → α}
+    (hu : ∀ j, nu * |u j| ≤ C) :
+    InRange u (burgersStep minmod nu u) ∧ TV (burgersStep minmod nu u) ≤ TV u
+```
+
+These Burgers statements say only that the condition is enough. `full_range_iff` and `full_tv_iff_all` above give the exact
+limits for Burgers, with the entropy fix off or on, and `minmod_full_range_iff` and `minmod_full_tv_iff` already have 7/8 for
+minmod.
+
 `any_flux.py` checks these limits, and those of three more limiters, with a step of its own in fractions.
 
 ## Axioms and proof
 
-For every theorem above Lean prints `depends on axioms: [propext, Classical.choice, Quot.sound]`. There is no `sorry`,
-no `native_decide` and no new axiom.
+For every theorem above Lean prints `depends on axioms: [propext, Classical.choice, Quot.sound]`, except that
+`FluxBound.dataBound` does not need `Classical.choice`. There is no `sorry`, no `native_decide` and no new axiom.
 
 The proof follows the note, with these differences.
 
@@ -701,7 +750,7 @@ The proof follows the note, with these differences.
 
 ## The recorded run
 
-`check.json`: thirteen modules, one Lean process at a time, 215.5 s in all, peak 2.44 GiB. That includes `Harten.lean` and
+`check.json`: thirteen modules, one Lean process at a time, 214.4 s in all, peak 2.53 GiB. That includes `Harten.lean` and
 `BurgersOrder2.lean`, compiled from source and unchanged.
 
 Each change below is made in the Lean source, and the proof is kept. The first three are in `Enough.lean`, the next one in

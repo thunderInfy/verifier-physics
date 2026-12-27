@@ -30,10 +30,8 @@ The limiter phi is in the class of EXACT_LIMIT.md: phi(r) = 0 for r <= 0, and 0 
    every flux, and (T) fails for some convex flux.
 
 The bound on f is asked for all x and y, and f(x) = x^2/2 does not satisfy it on the whole line. But the step reads f only at
-the cell values, so for (R) and (T) to hold it is enough that the bound holds between any two cell values. To see this, sort
-the cell values and replace f by the function that is linear between consecutive ones and goes on as a straight line on both
-sides (a constant if all cells are equal). It gives the same step, its slopes are at most C/nu in size, and it is convex if f
-is. So for Burgers a bound nu |u_j| <= C on the data is enough. This argument is by hand and not in Lean.
+the cell values, and the proof uses the bound only there. So statements 1 to 3 stay true if the bound is asked only between
+any two cell values of the data. For Burgers a bound nu |u_j| <= C on the data gives this. This is proved in Lean.
 
 ## The limits
 
@@ -80,11 +78,11 @@ use speeds -1/2, C and C.
 
 In Lean, in [AnyFlux.lean](exact-limit-lean/AnyFlux.lean), over any linearly ordered field: statements 1 to 5; that the step
 with f(x) = x^2/2 is the Burgers step of the other modules; the (T) limits over all fluxes for minmod, MC, van Leer, superbee,
-Koren and min(1, 2r); and the limit 7/8 for minmod with convex fluxes. [RESULTS.md](exact-limit-lean/RESULTS.md) quotes the
-theorems and describes the run.
+Koren and min(1, 2r); and the limit 7/8 for minmod with convex fluxes. Also in Lean: statements 1 to 3 with the bound on f
+only between cell values, and Burgers with a bound on nu |u_j| as a case. For Burgers this gives only "enough"; the exact
+limits are in EXACT_LIMIT.md. [RESULTS.md](exact-limit-lean/RESULTS.md) quotes the theorems and describes the run.
 
-By hand: every other number in the table. Each is the solution of the inequality above for one limiter. Also by hand: that the
-bound on f is needed only between cell values, and so that the statements cover Burgers with a bound on nu |u_j|.
+By hand: every other number in the table. Each is the solution of the inequality above for one limiter.
 
 Tested: [any_flux.py](any_flux.py) has its own step in fractions. For every row except MC and superbee, the data of the
 proof fail 1/1000 above each limit. 1/1000 below, the data of the proof and random data all pass. With f(x) = x^2/2 its

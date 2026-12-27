@@ -11,85 +11,85 @@
   "research/milestone-order2/exact-limit-lean/ClassLimitTV.lean": "fbb7b1fb2967d5812f2e21505799b7481eb5bf5aac62afa35aef2e8923ef5998",
   "research/milestone-order2/exact-limit-lean/Excess.lean": "9cf3d932fed482c9743aa10c7ab2c7b175d05b900dd616f899a0448bbd36a406",
   "research/milestone-order2/exact-limit-lean/Uncut.lean": "82ef22518b9406eb2abc468df2d7d17722bda5e0fe8aa547df2f2b1dbe4d6c47",
-  "research/milestone-order2/exact-limit-lean/AnyFlux.lean": "2d212c277b1011d9f52670e6148731d33f5c942daee405cd8f98f10cb56e5601",
+  "research/milestone-order2/exact-limit-lean/AnyFlux.lean": "f52e1e60e572c9c94acd90cb0e590942ff0891108d4b2c7bb008ce02c269ae5b",
   "research/milestone-order2/exact-limit-lean/Changed.lean": "c5bf54f48467d0b2d1ee20e97529a1b446b7c3fc2fc827ced221d624396be507",
   "physverify/solvers/vendor/clawpack/riemann/burgers_1D_py.py": "ca41bc4e29bfd911733e3ea85c6458e3e9411f2b2041b94f1f08c89d95cd2d42",
   "physverify/solvers/vendor/clawpack/pyclaw/limiters/tvd.py": "58d51bc57363921884265d071a75683bda0a9c32e44dc14a41fd15cd7409cb87",
   "physverify/solvers/vendor/clawpack/pyclaw/classic/solver.py": "a1e890b919f300726d2556aeef5724b0bbc7c063b48bb5744104c8e74d3bf0e2"
  },
- "check_py_sha256": "81df196af3ae2422352cf5d1f51e27ef13283d471efe5edc5cd913a05b2cadb0",
+ "check_py_sha256": "712c85430e6ff71db8b058fba3a955f162c75ed7ee6717f491b97eaeb4ca4127",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "command": "lean -j2 [-DwarningAsError=true, own modules] --root=DIR SOURCE -o OLEAN",
  "runs": {
   "PhysVerify/Harten": {
    "exit": 0,
-   "wall_s": 8.82,
-   "peak_kb": 2131024
+   "wall_s": 11.17,
+   "peak_kb": 2199168
   },
   "PhysVerify/BurgersOrder2": {
    "exit": 0,
-   "wall_s": 34.93,
-   "peak_kb": 2199024
+   "wall_s": 26.04,
+   "peak_kb": 2266456
   },
   "PyClawStep": {
    "exit": 0,
-   "wall_s": 2.68,
-   "peak_kb": 2130444
+   "wall_s": 3.02,
+   "peak_kb": 2197328
   },
   "Enough": {
    "exit": 0,
-   "wall_s": 16.23,
-   "peak_kb": 2206736
+   "wall_s": 22.07,
+   "peak_kb": 2278728
   },
   "NotAbove": {
    "exit": 0,
-   "wall_s": 17.66,
-   "peak_kb": 2220556
+   "wall_s": 17.16,
+   "peak_kb": 2292072
   },
   "ClassLimit": {
    "exit": 0,
-   "wall_s": 8.47,
-   "peak_kb": 2153220
+   "wall_s": 8.65,
+   "peak_kb": 2220460
   },
   "ClassLimitFull": {
    "exit": 0,
-   "wall_s": 36.63,
-   "peak_kb": 2379900
+   "wall_s": 39.56,
+   "peak_kb": 2449888
   },
   "LimitFormula": {
    "exit": 0,
-   "wall_s": 12.23,
-   "peak_kb": 2211252
+   "wall_s": 13.53,
+   "peak_kb": 2279556
   },
   "ClassLimitTV": {
    "exit": 0,
-   "wall_s": 9.22,
-   "peak_kb": 2156820
+   "wall_s": 10.42,
+   "peak_kb": 2222336
   },
   "Excess": {
    "exit": 0,
-   "wall_s": 5.69,
-   "peak_kb": 2147448
+   "wall_s": 9.79,
+   "peak_kb": 2216328
   },
   "Uncut": {
    "exit": 0,
-   "wall_s": 12.66,
-   "peak_kb": 2157732
+   "wall_s": 8.84,
+   "peak_kb": 2229376
   },
   "AnyFlux": {
    "exit": 0,
-   "wall_s": 44.32,
-   "peak_kb": 2558348
+   "wall_s": 40.14,
+   "peak_kb": 2648816
   },
   "Changed": {
    "exit": 0,
-   "wall_s": 5.95,
-   "peak_kb": 2329920
+   "wall_s": 4.06,
+   "peak_kb": 2396128
   }
  },
- "wall_s": 215.5,
- "peak_kb": 2558348,
+ "wall_s": 214.4,
+ "peak_kb": 2648816,
  "axioms": {
   "pyclawStep_false": [
    "Classical.choice",
@@ -502,6 +502,55 @@
    "propext"
   ],
   "convex_limits_differ": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "FluxBound.dataBound": [
+   "Quot.sound",
+   "propext"
+  ],
+  "data_range_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "data_tv_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "data_convex_range_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "data_convex_tv_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "burgers_dataBound": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "burgers_convex": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "burgers_range": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "burgers_tv": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "burgers_minmod": [
    "Classical.choice",
    "Quot.sound",
    "propext"
