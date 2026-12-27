@@ -1,11 +1,12 @@
 import ClassLimit
+import Mathlib.Analysis.Convex.Slope
 
 /-!
 # The exact step limits when the flux is any function
 
 The same order-2 step as in `BurgersOrder2`, with the entropy fix off, for `u_t + f(u)_x = 0` and any function `f`.
 The only thing asked of `f` is `nu |f x - f y| <= C |x - y|`. The limits below are for all such `f` at once. One fixed
-flux can have a larger limit.
+flux can have a larger limit. The last part asks in addition that `f` is convex.
 -/
 
 namespace OrderTwoLimit
@@ -1001,5 +1002,232 @@ theorem anyflux_superbeePy_tv_iff {C : α} (hC : 0 ≤ C) :
     have h7 := mul_nonneg h4 (sub_nonneg.mpr hC2)
     unfold bk
     linarith
+
+/-! ## Convex fluxes -/
+
+/-- The condition for the total variation when the flux is convex. -/
+def ConvexTVCond (φ : α → α) (C : α) : Prop :=
+  RangeCond φ C ∧ ∀ r, 0 < r → ∀ ρ, 0 < ρ → C + φ (1 / r) / (1 / r) / 8 + bk C * (φ ρ / ρ - 2 * φ r) ≤ 1
+
+/-- Where a convex flux meets two rising jumps, the second one is the faster one. -/
+lemma fluxSpeed_up {f : α → α} (hcv : ConvexOn α Set.univ f) (u : ZMod N → α) (j : ZMod N)
+    (h1 : 0 < u (j + 1) - u j) (h2 : 0 < u (j + 1 + 1) - u (j + 1)) : fluxSpeed f u j ≤ fluxSpeed f u (j + 1) :=
+  hcv.slope_mono_adjacent (Set.mem_univ _) (Set.mem_univ _) (sub_pos.mp h1) (sub_pos.mp h2)
+
+/-- With two falling jumps it is the slower one. -/
+lemma fluxSpeed_down {f : α → α} (hcv : ConvexOn α Set.univ f) (u : ZMod N → α) (j : ZMod N)
+    (h1 : u (j + 1) - u j < 0) (h2 : u (j + 1 + 1) - u (j + 1) < 0) : fluxSpeed f u (j + 1) ≤ fluxSpeed f u j := by
+  have h := hcv.slope_mono_adjacent (Set.mem_univ _) (Set.mem_univ _) (sub_neg.mp h2) (sub_neg.mp h1)
+  unfold fluxSpeed
+  rw [← neg_div_neg_eq, neg_sub, neg_sub, ← neg_div_neg_eq (f (u (j + 1)) - f (u j)), neg_sub, neg_sub]
+  exact h
+
+lemma bk_anti {a b : α} (ha : 1 / 2 ≤ a) (hab : a ≤ b) : bk b ≤ bk a := by
+  have h := mul_nonneg (sub_nonneg.mpr hab) (by linarith : 0 ≤ a + b - 1)
+  unfold bk
+  linarith
+
+/-- `c + k(c) (p - 2 q)` grows with `c` from `1/2` to `1`. -/
+lemma convex_mono {c C p q : α} (hc : 1 / 2 ≤ c) (hcC : c ≤ C) (hC1 : C ≤ 1) (hp : p ≤ 2) (hq : 0 ≤ q) :
+    c + bk c * (p - 2 * q) ≤ C + bk C * (p - 2 * q) := by
+  have h1 : C + bk C * (p - 2 * q) - (c + bk c * (p - 2 * q))
+      = (C - c) * (1 - (C + c - 1) / 2 * (p - 2 * q)) := by unfold bk; ring
+  have h2 : (C + c - 1) / 2 * (p - 2 * q) ≤ (C + c - 1) / 2 * 2 :=
+    mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+  have h3 : 0 ≤ (C - c) * (1 - (C + c - 1) / 2 * (p - 2 * q)) := mul_nonneg (by linarith) (by linarith)
+  linarith
+
+/-- Enough for the total variation with a convex flux. -/
+lemma convex_tv {φ : α → α} {P C nu : α} {f : α → α} [NeZero N] (h : LimiterClass φ P) (hC : 0 ≤ C)
+    (hT : ConvexTVCond φ C) (hnu : 0 < nu) (hcv : ConvexOn α Set.univ f) (hf : FluxBound f nu C) (u : ZMod N → α) :
+    TV (fluxStep φ f nu u) ≤ TV u := by
+  have hC1 := hT.1.le_one h
+  have hK := fluxK_bounds hnu hC hC1 hf u
+  have hL : ∀ j, 0 ≤ (if 0 < fluxSpeed f u j then 0 else fluxK f nu u j)
+      ∧ (if 0 < fluxSpeed f u j then 0 else fluxK f nu u j) ≤ 1 / 8 := by
+    intro j
+    split_ifs
+    · exact ⟨le_rfl, by norm_num⟩
+    · exact hK j
+  have hM : ∀ j, 0 ≤ (if 0 < fluxSpeed f u j then fluxK f nu u j else 0)
+      ∧ (if 0 < fluxSpeed f u j then fluxK f nu u j else 0) ≤ 1 / 8 := by
+    intro j
+    split_ifs
+    · exact hK j
+    · exact ⟨le_rfl, by norm_num⟩
+  have key : ∀ c r K2 ρ : α, c ≤ C → K2 ≤ bk c → 1 / 2 ≤ c → 0 < r → 0 < ρ →
+      c + φ (1 / r) / (1 / r) / 8 + K2 * (φ ρ / ρ) - 2 * bk c * φ r ≤ 1 := by
+    intro c r K2 ρ hcC hK2 hc hr hρ
+    have h1 := hT.2 r hr ρ hρ
+    have h2 := convex_mono hc hcC hC1 (slope_le_two h ρ) (slope_bounds h r).1
+    have h3 := mul_le_mul_of_nonneg_right hK2 (slope_bounds h ρ).2.2.1
+    linarith
+  refine tv_of_sums h hC hT.1 hnu hf u (fun j hj => ?_) (fun j hj => ?_)
+  · have hc := cour_bounds hnu hC hf u j
+    refine splitSum_le h hT.1 hc.1 hc.2 (hL _).1 (hL _).2 (hM _).1 (hM _).2
+      fun h1 h2 h3 h4 h5 => key _ _ _ _ hc.2 ?_ h1 h2 h3
+    have hl : ¬ 0 < fluxSpeed f u (j - 1) := fun hx => by rw [if_pos hx] at h4; exact lt_irrefl _ h4
+    have hr : 0 < fluxSpeed f u (j + 1) := by
+      by_contra hx; rw [if_neg hx] at h5; exact lt_irrefl _ h5
+    unfold fluxRatio at h2 h3
+    rw [if_pos hj] at h2
+    rw [if_pos hr, add_sub_cancel_right] at h3
+    rw [if_pos hr]
+    rcases div_pos_iff.mp h2 with ⟨d1, d2⟩ | ⟨d1, d2⟩
+    · have d3 : 0 < u (j + 1 + 1) - u (j + 1) := by
+        rcases div_pos_iff.mp h3 with ⟨_, d⟩ | ⟨d, _⟩
+        · exact d
+        · linarith
+      have hm := fluxSpeed_up hcv u j d2 d3
+      unfold fluxK
+      refine bk_anti h1 (mul_le_mul_of_nonneg_left ?_ hnu.le)
+      rw [abs_of_pos hj, abs_of_pos hr]
+      exact hm
+    · have hm := fluxSpeed_down hcv u (j - 1) (by rw [sub_add_cancel]; exact d1) (by rw [sub_add_cancel]; exact d2)
+      rw [sub_add_cancel] at hm
+      exact absurd (hj.trans_le hm) hl
+  · have hc := cour_bounds hnu hC hf u j
+    refine splitSum_le h hT.1 hc.1 hc.2 (hM _).1 (hM _).2 (hL _).1 (hL _).2
+      fun h1 h2 h3 h4 h5 => key _ _ _ _ hc.2 ?_ h1 h2 h3
+    have hr : 0 < fluxSpeed f u (j + 1) := by
+      by_contra hx; rw [if_neg hx] at h4; exact lt_irrefl _ h4
+    have hl : ¬ 0 < fluxSpeed f u (j - 1) := fun hx => by rw [if_pos hx] at h5; exact lt_irrefl _ h5
+    unfold fluxRatio at h2 h3
+    rw [if_neg hj] at h2
+    rw [if_neg hl, sub_add_cancel] at h3
+    rw [if_neg hl]
+    rcases div_pos_iff.mp h2 with ⟨d1, d2⟩ | ⟨d1, d2⟩
+    · have d3 : 0 < u j - u (j - 1) := by
+        rcases div_pos_iff.mp h3 with ⟨_, d⟩ | ⟨d, _⟩
+        · exact d
+        · linarith
+      have hm := fluxSpeed_up hcv u (j - 1) (by rw [sub_add_cancel]; exact d3) (by rw [sub_add_cancel]; exact d2)
+      rw [sub_add_cancel] at hm
+      unfold fluxK
+      refine bk_anti h1 (mul_le_mul_of_nonneg_left ?_ hnu.le)
+      rw [abs_of_nonpos (not_lt.mp hj), abs_of_nonpos (not_lt.mp hl)]
+      exact neg_le_neg hm
+    · exact absurd (hr.trans_le (fluxSpeed_down hcv u j d2 d1)) hj
+
+lemma threeSlopes_convex {a b c : α} (hab : a ≤ b) (hbc : b ≤ c) : ConvexOn α Set.univ (threeSlopes a b c) := by
+  refine ⟨convex_univ, fun x _ y _ s t hs ht hst => ?_⟩
+  have key : ∀ d : α, max (s * x + t * y - d) 0 ≤ s * max (x - d) 0 + t * max (y - d) 0 := by
+    intro d
+    have h1 := mul_le_mul_of_nonneg_left (le_max_left (x - d) 0) hs
+    have h2 := mul_le_mul_of_nonneg_left (le_max_left (y - d) 0) ht
+    have h3 : s * x + t * y - d = s * (x - d) + t * (y - d) := by linear_combination d * hst
+    exact max_le (by linarith) (add_nonneg (mul_nonneg hs (le_max_right _ _)) (mul_nonneg ht (le_max_right _ _)))
+  have h0 := key 0
+  rw [sub_zero, sub_zero, sub_zero] at h0
+  have h1 := mul_le_mul_of_nonneg_left h0 (sub_nonneg.mpr hab)
+  have h2 := mul_le_mul_of_nonneg_left (key 1) (sub_nonneg.mpr hbc)
+  unfold threeSlopes
+  simp only [smul_eq_mul]
+  linarith
+
+/-- The exact limit for the range, over the convex fluxes with the bound `C`: the same as over all fluxes. -/
+theorem convex_range_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → FluxBound f nu C →
+      InRange u (fluxStep φ f nu u)) ↔ RangeCond φ C := by
+  refine ⟨fun H => ?_, fun hR N _ nu f u hnu _ hf => anyflux_range h hC hR hnu hf u⟩
+  by_contra hn
+  obtain ⟨ρ, hρ, hbad⟩ := not_rangeCond hn
+  obtain ⟨hC2, u, hu, -⟩ := range_data h hρ hbad
+  exact hu (H 6 1 _ u one_pos (threeSlopes_convex hC2 le_rfl) (slopes_bound_range hC2))
+
+/-- The exact limit for the total variation, over the convex fluxes with the bound `C`. -/
+theorem convex_tv_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → FluxBound f nu C →
+      TV (fluxStep φ f nu u) ≤ TV u) ↔ ConvexTVCond φ C := by
+  refine ⟨fun H => ?_, fun hT N _ nu f u hnu hcv hf => convex_tv h hC hT hnu hcv hf u⟩
+  have hR : RangeCond φ C := by
+    by_contra hn
+    obtain ⟨ρ, hρ, hbad⟩ := not_rangeCond hn
+    obtain ⟨hC2, u, -, hu⟩ := range_data h hρ hbad
+    exact hu (H 6 1 _ u one_pos (threeSlopes_convex hC2 le_rfl) (slopes_bound_range hC2))
+  refine ⟨hR, fun r hr ρ hρ => not_lt.mp fun hbad => ?_⟩
+  have hk := bk_bounds hC (hR.le_one h)
+  have h1 := slope_le_two h (1 / r)
+  have h2 := mul_le_mul hk.2 (slope_le_two h ρ) (slope_bounds h ρ).2.2.1 (by norm_num)
+  have h3 := mul_nonneg hk.1 (slope_bounds h r).1
+  have hC2 : 1 / 2 ≤ C := by linarith
+  have hC0 : 0 < C := by linarith
+  obtain ⟨u, hu⟩ := tv_data (φ := φ) (C := C) (e := C) (r := r) (ρ := ρ) hC0 hC0 hr hρ (by linarith)
+  exact hu (H 8 1 _ u one_pos (threeSlopes_convex (by linarith) le_rfl) (slopes_bound_tv hC2 hC0 le_rfl))
+
+/-- For a symmetric limiter the range condition is enough for the total variation too, if the flux is convex. -/
+theorem RangeCond.convexTVCond {φ : α → α} {P C : α} (h : LimiterClass φ P) (hsym : ∀ r, 0 < r → φ r / r = φ (1 / r))
+    (hC : 0 ≤ C) (hR : RangeCond φ C) : ConvexTVCond φ C := by
+  refine ⟨hR, fun r hr ρ hρ => ?_⟩
+  have hk := bk_bounds hC (hR.le_one h)
+  have h1 := hR (1 / r) (one_div_pos.mpr hr)
+  have h2 := hR ρ hρ
+  have h3 : φ (1 / r) / (1 / r) = φ r := by rw [hsym _ (one_div_pos.mpr hr), one_div_one_div]
+  have h4 := mul_nonneg hk.1 (slope_bounds h r).1
+  rw [h3] at h1 ⊢
+  rcases le_total (φ ρ / ρ) (φ r) with h5 | h5
+  · have h6 := mul_le_mul_of_nonneg_left h5 hk.1
+    linarith
+  · have h6 := mul_le_mul_of_nonneg_right hk.2 (sub_nonneg.mpr h5)
+    linarith
+
+/-- So for a symmetric limiter and convex fluxes there is one limit for both properties. -/
+theorem convex_symmetric_tv_iff {φ : α → α} {P C : α} (h : LimiterClass φ P)
+    (hsym : ∀ r, 0 < r → φ r / r = φ (1 / r)) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → FluxBound f nu C →
+      TV (fluxStep φ f nu u) ≤ TV u) ↔ RangeCond φ C :=
+  (convex_tv_iff h hC).trans ⟨fun hT => hT.1, fun hR => hR.convexTVCond h hsym hC⟩
+
+/-- The four symmetric limiters. -/
+theorem symmetric_limiters {r : α} (hr : 0 < r) :
+    minmod r / r = minmod (1 / r) ∧ mc r / r = mc (1 / r) ∧ vanLeer r / r = vanLeer (1 / r) ∧
+      superbee r / r = superbee (1 / r) := by
+  have hx : 0 < 1 / r := one_div_pos.mpr hr
+  refine ⟨by rw [one_div]; exact minmod_class.2.2 r hr, by rw [one_div]; exact mc_class.2.2 r hr, ?_, ?_⟩
+  · unfold vanLeer
+    rw [if_pos hr, if_pos hx]
+    have : 1 + r ≠ 0 := by linarith
+    have : r + 1 ≠ 0 := by linarith
+    field_simp
+    ring
+  · have hk : ∀ y : α, 0 < y → superbee y = max (min 1 (2 * y)) (min 2 y) := fun y hy =>
+      max_eq_right ((le_min zero_le_one (by linarith)).trans (le_max_left _ _))
+    have hxr : 1 / r * r = 1 := div_mul_cancel₀ _ hr.ne'
+    rw [div_eq_iff hr.ne', hk r hr, hk _ hx, max_mul_of_nonneg _ _ hr.le, min_mul_of_nonneg _ _ hr.le,
+      min_mul_of_nonneg _ _ hr.le, mul_assoc, hxr, one_mul, mul_one, max_comm, min_comm 2 r, min_comm 1 (2 * r)]
+
+/-- Minmod with a convex flux: the limit is `7/8` for both properties. -/
+theorem convex_minmod_tv_iff {C : α} (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → FluxBound f nu C →
+      TV (fluxStep minmod f nu u) ≤ TV u) ↔ C ≤ 7 / 8 := by
+  have h : LimiterClass (minmod (α := α)) 1 := NamedLimiter.inClass .minmod
+  refine (convex_symmetric_tv_iff h (fun r hr => (symmetric_limiters hr).1) hC).trans
+    ⟨fun hR => ?_, fun hC2 ρ _ => by linarith [(slope_bounds h ρ).2.2.2]⟩
+  have h1 : minmod (1 : α) = 1 := by unfold minmod; rw [min_self]; exact max_eq_right zero_le_one
+  have h2 := hR 1 one_pos
+  rw [div_one, h1] at h2
+  linarith
+
+/-- `r` up to `1`, then `0`: in the class, not symmetric. -/
+def cutLimiter (r : α) : α := if 0 < r ∧ r ≤ 1 then r else 0
+
+/-- For this limiter the two limits differ even for convex fluxes: at `C = 7/8` the range is kept with every flux, and
+the total variation is not kept with every convex flux. -/
+theorem convex_limits_differ : LimiterClass (cutLimiter (α := α)) 1 ∧
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu (7 / 8) →
+      InRange u (fluxStep cutLimiter f nu u)) ∧
+    ¬ ∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f →
+      FluxBound f nu (7 / 8) → TV (fluxStep cutLimiter f nu u) ≤ TV u := by
+  have h : LimiterClass (cutLimiter (α := α)) 1 := by
+    refine ⟨one_pos, one_le_two, fun r hr => if_neg fun hx => absurd hx.1 (not_lt.mpr hr), fun r hr => ?_, fun r hr => ?_,
+      fun r hr => ?_⟩ <;> unfold cutLimiter <;> split_ifs with hx <;> linarith
+  refine ⟨h, (anyflux_range_iff h (by norm_num)).mpr fun ρ _ => by linarith [(slope_bounds h ρ).2.2.2], fun H => ?_⟩
+  have h1 := ((convex_tv_iff h (by norm_num)).mp H).2 2 two_pos 1 one_pos
+  have e1 : cutLimiter (2 : α) = 0 := if_neg fun hx => absurd hx.2 (by norm_num)
+  have e2 : cutLimiter (1 / 2 : α) = 1 / 2 := if_pos ⟨by norm_num, by norm_num⟩
+  have e3 : cutLimiter (1 : α) = 1 := if_pos ⟨one_pos, le_rfl⟩
+  rw [e1, e2, e3] at h1
+  unfold bk at h1
+  norm_num at h1
 
 end OrderTwoLimit
