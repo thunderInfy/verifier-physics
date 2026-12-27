@@ -1,6 +1,7 @@
 # The exact step limit of PyClaw's order-2 Burgers step
 
-2026-12-24, section "The whole class" added 2026-12-27. Script: `exact_limit.py` in this directory. Test: `tests/test_order2_exact_limit.py`.
+2026-12-24, sections "The whole class" and "The limit as a formula" added 2026-12-27. Scripts: `exact_limit.py` and
+`limit_formula.py` in this directory. Tests: `tests/test_order2_exact_limit.py`, `tests/test_order2_limit_formula.py`.
 
 ## Result
 
@@ -22,6 +23,10 @@ close to P near 0+: [exact-limit-lean/RESULTS.md](exact-limit-lean/RESULTS.md).
 
 For the other limiters of the class the exact limit is given by one inequality in r and c, see "The whole class". It gives
 7/8 for van Albada's formula set to 0 for r <= 0. PROVED BY HAND and IN LEAN.
+
+That inequality can be solved for lam, which leaves a formula in phi alone: see "The limit as a formula". It shows that a
+limiter of the class with phi(1) = 1 loses (R) somewhere above 47/48, and that min(r^2, 1) keeps (R) up to 47/48. In our
+measurements min(r^2, 1) was less accurate than minmod. PROVED BY HAND and IN LEAN, except the accuracy, which is TESTED.
 
 **What the Lean proof is about.** For PyClaw's four limiters the theorems are about a transcription of the Python step, made
 by hand. That the Python file means that transcription is tested on 6312 cells, not proved. For textbook superbee, which is not
@@ -201,7 +206,8 @@ q(r) = r/(1 + 2r). For a number lam, consider the condition
 PROVED BY HAND below and PROVED IN LEAN (`exact-limit-lean/ClassLimitFull.lean`).
 
 **What stays open.** If phi(r)/r does not come close to any Q >= 1 near 0+, and (*) holds at some lam between 7/8 and 1,
-then (R) holds there, but we do not know whether (T) does.
+then (R) holds there, but we do not know whether (T) does. The limiter min(r^2, 1) between 7/8 and 47/48 is such a case;
+see "The limit as a formula".
 
 **What (*) says.** Take an interface with Courant number c and jump ratio r. The left side is the most that its correction
 can add to the coefficient. The right side is what the first-order part leaves of 1. A large phi(r)/r at a ratio r away
@@ -290,6 +296,129 @@ r = 1/1000 and c = 1/2: a cell ends above the largest old value by about 5.6e-7.
 `tests/test_order2_exact_limit.py` runs the step in fractions. TESTED: the six cells above, for van Albada and "steep" from
 1e-9 to 1/100 above the limit, break (R) and (T), fix off and on. SEARCHED: at the limit, 3000 seeded data sets of 4 to 6
 cells for each of the two, fix off and on, gave no failure.
+
+## The limit as a formula
+
+One step, Burgers, periodic cells, exact arithmetic, this step; phi is any limiter of the class. As before p = phi(r)/r
+and q = r/(1 + 2r). For one r, condition (*) must hold for every c in (0, lam). The worst c can be computed, and c drops out.
+
+**Theorem.** (*) holds at lam exactly when lam <= 1 and
+
+    lam  <=  1 - (p - 2q)^2 / (8 p (1 - q))      for every r > 0 with p > 2q.
+
+Lean: `stepCondition_iff_formula`. By `full_range_iff` this is the exact condition for (R). By `full_tv_iff` it is also the
+exact condition for (T) when lam <= 7/8. A ratio r with p <= 2q sets no limit below 1.
+
+**Consequences.** All are PROVED BY HAND below and PROVED IN LEAN (`exact-limit-lean/LimitFormula.lean`).
+
+- **If phi(1) = 1, then (*) gives lam <= 47/48** (`StepCondition.le_of_one`). For every lam > 47/48 there are six cells with
+  nu |u_j| <= lam on which (R) and (T) both fail, with the fix off and on (`one_fails`).
+- **The limiter min(r^2, 1), set to 0 for r <= 0, is in the class with P = 1** (`quad_inClass`), and phi(1) = 1. (R) holds for
+  all data exactly when lam <= 47/48, with the fix off or on (`quad_range_iff`). So 47/48 cannot be lowered for (R). (T) holds
+  for all data if lam <= 7/8 (`quad_tv`) and can fail above 47/48. In between it is OPEN.
+- **If phi(r) >= r for 0 < r <= 1, then (*) gives lam <= 7/8** (`StepCondition.le_of_sweby`). The line phi = r is the lower
+  edge of Sweby's region for r <= 1. Minmod is in the region and reaches 7/8. min(r^2, 1) lies below that edge.
+- **A larger limiter cannot have a larger limit.** If phi <= psi for r > 0 and psi is in the class, then (*) for psi gives
+  (*) for phi at the same lam (`StepCondition.anti`).
+
+The bound 47/48 concerns the range, for limiters of the class with phi(1) = 1.
+
+### Proof of the formula
+
+Fix r > 0 and put
+
+    f(c) = p c (1 - c)/2 - (1 - lam) - q (lam - c),      so (*) at this r says f(c) <= 0 for 0 < c < lam.
+
+(*) implies lam <= 1, as shown above, so let lam <= 1. If p = 0, f(c) <= 0 is clear. Let p > 0. Then f is a concave
+quadratic, largest at c* = 1/2 + q/p. Write B for the right side of the formula. Two facts:
+
+- f(c*) = (p + 2q)^2/(8p) - 1 + lam (1 - q). Since (p + 2q)^2 - 8pq = (p - 2q)^2, f(c*) <= 0 is the same as lam <= B.
+- For 0 <= lam <= 1, f(lam) = (1 - lam)(p lam/2 - 1) <= 0, as p <= 2.
+
+*The formula gives (*).* If lam <= B, then f <= f(c*) <= 0 everywhere. If p <= 2q, then c* >= 1 >= lam, so f is increasing
+on (0, lam) and f(c) <= f(lam) <= 0.
+
+*(*) gives the formula.* Let p > 2q. If 0 < c* < lam, then (*) at c = c* gives f(c*) <= 0, so lam <= B. If lam <= c*, use
+p - 2q <= 4(1 - q), which holds because p <= 2 and q < 1/2. It gives (p - 2q)^2/(8 p (1 - q)) <= (p - 2q)/(2p) = 1/2 - q/p, so
+B >= 1/2 + q/p = c* >= lam. This includes lam <= 0, where (*) is empty. QED
+
+### Proof of the consequences
+
+**phi(1) = 1.** At r = 1, p = 1 and q = 1/3, so the loss (p - 2q)^2/(8 p (1 - q)) is (1/9)/(16/3) = 1/48. The worst Courant
+number is c* = 5/6. If lam > 47/48, (*) fails, and `full_fails` gives the six cells.
+
+**min(r^2, 1).** The loss is at most 1/48 at every r:
+
+- r <= 1/2: p = r <= 2q, no constraint.
+- 1/2 < r <= 1: p = r, and the loss is r (2r - 1)^2/(8 (1 + r)(1 + 2r)). It increases with r and is 1/48 at r = 1.
+- r > 1: p = 1/r. While 1 + 2r - 2r^2 > 0 the loss is (1 + 2r - 2r^2)^2/(8 r (1 + r)(1 + 2r)). The numerator is below 1 and the
+  denominator above 48. For larger r, p <= 2q.
+
+**phi(r) >= r on (0, 1].** Then p >= 1 there, so (*) with c = 1/2 and r -> 0 gives lam <= 1 - 1/8.
+
+**Order.** (*) forces lam <= 1, so c (1 - c) >= 0 for 0 < c < lam, and the left side of (*) does not fall when phi grows.
+
+### The known limits from the formula
+
+Where p > 2q the loss is at most (p - 2q)/8, since p q <= 2q, and at least (p - 4q)/8. So if phi(r)/r comes close to Q near
+0+, losses close to Q/8 occur there, and an upper bound on p - 2q gives the other direction. Lean derives all of these
+from the formula: `minmod_formula`, `vanAlbada_formula`, `vanLeer_formula`, `steep_formula`, `quad_condition_iff`.
+
+| limiter | bound on p - 2q | least upper bound of the loss | where | limit |
+|---|---|---|---|---|
+| minmod | <= 1 | 1/8 | r -> 0+ | 7/8 |
+| van Albada, 0 for r <= 0 | <= 1 | 1/8 | r -> 0+ | 7/8 |
+| van Leer | <= 2 | 1/4 | r -> 0+ | 3/4 |
+| "steep" | <= 9/5 | 9/40 | r = 1/8 | 31/40 |
+| min(r^2, 1) | not needed | 1/48 | r = 1 | 47/48 |
+
+`limit_formula.py` evaluates the formula in fractions for these five on a grid of r and compares it with (*) on 4000 random
+triples (p, r, lam), a third of them exactly on the edge. No disagreement (EXACT CHECK).
+
+### min(r^2, 1) in the vendored PyClaw step
+
+PyClaw has no such limiter. The script adds it to the limiter table in memory and runs the vendored step in fractions. It
+takes the six cells of "If (*) fails" with r = 1 and c = 5/6, with the fix off and on, and gets the same numbers for both:
+
+| lam - 47/48 | third cell above the largest old value | TV rises by |
+|---|---|---|
+| 1e-9 | 6.48e-11 | 1.30e-10 |
+| 1e-6 | 6.48e-8 | 1.30e-7 |
+| 1/1000 | 6.53e-5 | 1.31e-4 |
+| 1/100 | 6.93e-4 | 1.39e-3 |
+
+EXACT CHECK, rounded for print. At lam = 47/48 the third cell ends exactly on the largest old value. SEARCHED: 3000 seeded
+data sets of 4 to 7 cells at 47/48, fix off and on, had no cell outside its range and no rise of the total variation. The
+same data scaled to lam = 1 leave the range in 412 sets.
+
+**Total variation between 7/8 and 47/48: OPEN.** `full_tv_iff` stops at 7/8, and `full_tv_iff_of_slope` does not apply, because
+phi(r)/r = r tends to 0. SEARCHED: 600 hill climbs of 1500 moves for each of lam = 9/10, 15/16 and 47/48, each of 4 to 7
+cells, and the fix off and on. No rise was found beyond rounding, and the data where each search ended show no rise in
+fractions. As a control, the same search at 47/48 + 1/500 and at 1 finds a rise in all 16 cases, confirmed in fractions. A
+second search went for C_j + D_j of step 3 at 47/48. If it never exceeds 1, (T) holds there. The largest value found in 4000
+climbs each for the fix off and on was 0.99999998. That suggests a proof along the lines of step 3; we do not have one.
+
+### What the larger limit costs
+
+min(r^2, 1) <= min(r, 1) for r > 0, so it corrects less than minmod. TESTED, in floating point: u0 = 0.6 + 0.4 sin(2 pi x) on
+[0, 1], periodic, up to t = 0.2, with the shock forming at t = 0.398. The table has the L1 error of the cell averages against the
+exact solution, fix off. "0.7" is lam = 0.7. "own" is the limiter's own limit minus 1/1000. lam is rounded down a little so
+that a whole number of steps fits.
+
+| limiter | lam | 64 cells | 128 | 256 | 512 | 1024 | 2048 |
+|---|---|---|---|---|---|---|---|
+| minmod | 0.7 | 4.734e-4 | 1.296e-4 | 3.522e-5 | 9.294e-6 | 2.434e-6 | 6.315e-7 |
+| van Leer | 0.7 | 3.318e-4 | 8.092e-5 | 1.952e-5 | 4.664e-6 | 1.123e-6 | 2.696e-7 |
+| min(r^2, 1) | 0.7 | 8.075e-4 | 2.912e-4 | 9.110e-5 | 2.783e-5 | 7.876e-6 | 2.171e-6 |
+| minmod | own | 3.483e-4 | 9.558e-5 | 2.535e-5 | 6.685e-6 | 1.737e-6 | 4.472e-7 |
+| van Leer | own | 3.248e-4 | 7.976e-5 | 1.930e-5 | 4.635e-6 | 1.130e-6 | 2.715e-7 |
+| min(r^2, 1) | own | 4.553e-4 | 1.215e-4 | 4.328e-5 | 2.308e-5 | 9.895e-6 | 4.066e-6 |
+
+On these data min(r^2, 1) has the largest error on every grid, in both settings. At lam = 0.7 its error is 1.7 times that of
+minmod on 64 cells and 3.4 times on 2048. Near the limits the factor goes from 1.3 to 9.1. In exchange it needs 419 steps
+where minmod needs 469 and van Leer 547, on 2048 cells. Its observed order between the last two grids is 1.86 at 0.7 and
+1.28 near its limit. For minmod these are 1.95 and 1.96, for van Leer 2.06 and 2.06. From 1024 cells on, its error near the
+limit is larger than at 0.7. We have not analysed why. This is one smooth example, so it does not rank the limiters in general.
 
 ## How large is the violation?
 
@@ -405,6 +534,8 @@ whatever the speed at the interface itself. That is the P/8 in L.
   the Python one).
 - Floating-point rounding. All checks and Lean theorems are in exact arithmetic.
 - (T) for lam between 7/8 and 1 when (*) holds and phi(r)/r does not come close to any Q >= 1 near 0+: OPEN.
+  min(r^2, 1) between 7/8 and 47/48 is an example (searched only).
+- Why min(r^2, 1) converges more slowly near its limit, and its accuracy on other data.
 - Van Albada's formula without the cut at r <= 0, which is what entry 7 of PyClaw's Python table computes.
 - In Lean: the line with finite total variation, many steps, the bound
   attained by limiters other than minmod, the exact limit in the wave Courant number, the other examples of that
