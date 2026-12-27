@@ -22,8 +22,8 @@ The rows (exact arithmetic, not floats):
 - `ssp_stage_violation` (SSP-RK2 and SSP-RK3; read by no named claim, since `ssp_preserves` is about the new time level):
   every stage. REFUTED by the first stage, which is the forward-Euler step.
 
-A claim here is about a step limit: every lam with lam*M <= cfl. A claim about one lam is a different claim: SSP-RK3 at one
-lam*M above 2/3 may keep the range for all we know (rk3_fails covers 2/3 < lam*M <= 2/3 + 1/384).
+A claim here is about a step limit: every lam with lam*M <= cfl. A claim about one lam is a different claim, and no
+row here makes it (in Lean, rk2_fails and rk3_fails cover each single 2/3 < lam*M < 1; at lam*M >= 1 the RKs have none).
 
 A value outside [lo, hi] is also outside the range of its own data, so one replay refutes both readings of "range".
 """
