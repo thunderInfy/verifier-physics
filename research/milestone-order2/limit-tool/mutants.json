@@ -1,0 +1,116 @@
+{
+ "mutants_py_sha256": "749139d93c746a82be7cca2fcb89f74c2163f1a15792af6d8af5f17b540e6416",
+ "lean_modules": {
+  "lean/PhysVerify/Harten.lean": "ecb9f27c2aeb1d0ae24f52c1d7de6c13ee2f1d72d0b537dd91e71712ec49ab4a",
+  "lean/PhysVerify/BurgersOrder2.lean": "170291398f224a2cfabb68ba91cb65b9125d03b1b4f5ff7b3700741e744c07df",
+  "research/milestone-order2/exact-limit-lean/PyClawStep.lean": "0dc689b2b1815a439fbffa05f45e4f77e378a46360d8afa6648c06d01e243cb0",
+  "research/milestone-order2/exact-limit-lean/Enough.lean": "f5f4796ea864c1b90b42033ff6a3151927b687dc6c36ce88c48b73ebc77b1cf0",
+  "research/milestone-order2/exact-limit-lean/NotAbove.lean": "297a0c0557ea6677b80f8d9b2453e6237c8dec459c9ab6f7de2f0233da400b4a",
+  "research/milestone-order2/exact-limit-lean/ClassLimit.lean": "da3c7a106ea99fc5bbfbe202e3cbf5aac88481d08f152a1d8bfa5b565d4feb5b",
+  "research/milestone-order2/exact-limit-lean/ClassLimitFull.lean": "7b9a37d748fee4ef9366e51ccf4f5ed8865ca5eba1ed273ab711696f34790777",
+  "research/milestone-order2/exact-limit-lean/LimitFormula.lean": "e5b633f51b6a95863f1c11e1c3cabc59d09a45226a7ef70ab12e2fcc5f3529f8",
+  "research/milestone-order2/limit-tool/LimitCert.lean": "01a8ab55a3b46806c094e2ea6f5110cc13186d5da8d6d6b467cf1a8e45a51d77",
+  "lean/lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "lean/lake-manifest.json": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97"
+ },
+ "mutants": {
+  "minmod, C* + 1/1000": {
+   "file_sha256": "c65fb5c030a72fdc190ef2bdda1147cf9bdc70eb2e5258cac7debf2e4bebd7d2",
+   "exit": 1,
+   "errors_in": [
+    "loss_1"
+   ],
+   "seconds": 6.6
+  },
+  "minmod, C* - 1/1000": {
+   "file_sha256": "9723420bff83dfa5faa4cb76e97159958f2db16cf296fde50a78ffc42d3f0155",
+   "exit": 1,
+   "errors_in": [
+    "sup"
+   ],
+   "seconds": 7.9
+  },
+  "van Leer, C* + 1/1000": {
+   "file_sha256": "03443b2614b90ba0796ba48f8e8129b6a636d55a25c575e59fe003ba8dd8666c",
+   "exit": 1,
+   "errors_in": [
+    "loss_1"
+   ],
+   "seconds": 6.5
+  },
+  "van Leer, C* - 1/1000": {
+   "file_sha256": "5a23fcd840d413892dc90f7f55f394a8d443ce3f5802ba51ce56877d17f90a10",
+   "exit": 1,
+   "errors_in": [
+    "sup"
+   ],
+   "seconds": 5.6
+  },
+  "min(r + 8r^2, 2r, 2), C* + 1/1000": {
+   "file_sha256": "faafee165b42277942dbf653c49a60efcba43a11d6c6cf276beb387bd472e64a",
+   "exit": 1,
+   "errors_in": [
+    "loss_1",
+    "loss_2",
+    "sup"
+   ],
+   "seconds": 10.1
+  },
+  "min(r + 8r^2, 2r, 2), C* - 1/1000": {
+   "file_sha256": "08d4f1b5de40c4e81511e1246b8efc36f37fbedeb251ce8b047ee8d93d7dfb4e",
+   "exit": 1,
+   "errors_in": [
+    "sup"
+   ],
+   "seconds": 9.4
+  },
+  "jump, not attained, C* + 1/1000": {
+   "file_sha256": "1a73418ae594d84a9d600967d1106835f7e3cae372c41f63908f13738af4d66f",
+   "exit": 1,
+   "errors_in": [
+    "loss_1"
+   ],
+   "seconds": 8.5
+  },
+  "jump, not attained, C* - 1/1000": {
+   "file_sha256": "473d79b9abd0466c74fef33dcc044d00376d114ebd2d372247cd9e4c975ed2c1",
+   "exit": 1,
+   "errors_in": [
+    "sup"
+   ],
+   "seconds": 8.8
+  },
+  "irrational above 7/8, C* + 1/1000": {
+   "file_sha256": "fdd9219827ebc60e63e7847bf0591ec3bd47b5176ab767539cc9e0ecbcb4fd18",
+   "exit": 1,
+   "errors_in": [
+    "peak_1_value"
+   ],
+   "seconds": 9.1
+  },
+  "irrational above 7/8, C* - 1/1000": {
+   "file_sha256": "27575012a1dcf6ce37125a74654e27f4aed3324634aa66b1921c8381d6785091",
+   "exit": 1,
+   "errors_in": [
+    "peak_1_value"
+   ],
+   "seconds": 8.8
+  },
+  "irrational below 7/8, C* + 1/1000": {
+   "file_sha256": "b979414c6cd35fe97c227d2786eb194577baa0cd353c20ae52396b46d320e619",
+   "exit": 1,
+   "errors_in": [
+    "peak_1_value"
+   ],
+   "seconds": 8.6
+  },
+  "irrational below 7/8, C* - 1/1000": {
+   "file_sha256": "eccc79e84aa9e5dfee8cec0c9fd22efa33b59c8f7875a21ab8b5827de1237850",
+   "exit": 1,
+   "errors_in": [
+    "peak_1_value"
+   ],
+   "seconds": 8.5
+  }
+ }
+}
