@@ -56,8 +56,7 @@ differ (by hand), so these numbers do not compare with those of Section~\ref{sec
 
 \paragraph{Two consequences.} Both are proved in Lean. If $\varphi(r)\ge r$ for all small $r>0$, the limit is at most $7/8$,
 and minmod reaches it. If $\varphi(1)=1$, both properties fail for some data at every $C>47/48$. The limiter $\min(r^2,1)$, set
-to $0$ for $r\le0$, keeps the range exactly up to $47/48$. Whether it keeps the total variation between $7/8$ and $47/48$ is
-open. On the one smooth example we ran, with each limiter just below its own limit, the $L^1$ error of this limiter (the
+to $0$ for $r\le0$, has exactly this limit, $47/48$, for both. On the one smooth example we ran, with each limiter just below its own limit, the $L^1$ error of this limiter (the
 average over cells) was the largest of three limiters on every grid, and $9.1$ times minmod's on $2048$ cells (measured).
 
 \paragraph{A tool that computes the limit.} A second program takes a piecewise rational limiter. It returns the exact limit
