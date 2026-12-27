@@ -24,9 +24,9 @@ The same condition is exact for the total variation not to rise for all such dat
 properties, the largest such $C$, which we call $C^*$. Both statements are about all data at a given $C$. We do not claim that
 one property implies the other for a single data set.
 
-If $\varphi(r)/r$ comes arbitrarily close to the bound $P$ at arbitrarily small $r>0$, the limit for both properties is
-$1-P/8$. For the range this follows from~\eqref{eq:formula}: since $p\le2$, the fraction there is at most $(p-2q)/8\le P/8$, and
-as $r\to0$ we have $q\to0$, so it comes as close to $P/8$ as we like. For the total variation it is a separate theorem. Of the four limiters we transcribed from PyClaw's Python table, minmod has
+If $\varphi(r)/r$ comes arbitrarily close to the bound $P$ at arbitrarily small $r>0$, the limit is $1-P/8$. This
+follows from~\eqref{eq:formula}: since $p\le2$, the fraction there is at most $(p-2q)/8\le P/8$, and as $r\to0$ we have
+$q\to0$, so it comes as close to $P/8$ as we like. Of the four limiters we transcribed from PyClaw's Python table, minmod has
 $P=1$ and limit $7/8$. Van Leer, MC and the table's second entry, which in version 5.15.0 computes $\min(1,2r)$ for $r>0$, have
 $P=2$ and limit $3/4$. So do Koren's limiter and the textbook superbee formula, to which PyClaw
 has since corrected the second entry, named superbee~\cite{pyclaw796}. Van Albada's formula $(r^2+r)/(1+r^2)$, set to $0$ for
