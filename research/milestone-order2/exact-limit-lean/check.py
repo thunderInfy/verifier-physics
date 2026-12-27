@@ -57,7 +57,7 @@ THEOREMS = ("pyclawStep_false", "pyclawStep_true", "enough", "enough_fix", "Name
             "vanAlbada_range_iff", "vanAlbada_tv_iff", "vanAlbada_876", "steep_inClass", "steep_slopeNearZero",
             "steep_range_iff", "steep_tv_iff", "minmod_full_range_iff", "minmod_full_tv_iff", "vanLeer_full_range_iff",
             "vanLeer_full_tv_iff", "stepCondition_iff_formula", "StepCondition.le_of_one", "one_fails", "quad_inClass",
-            "quad_condition_iff", "quad_range_iff", "quad_tv", "StepCondition.le_of_sweby", "StepCondition.anti",
+            "quad_condition_iff", "quad_range_iff", "quad_tv", "StepCondition.le_of_ge_near_zero", "StepCondition.anti",
             "minmod_formula", "vanLeer_formula", "vanAlbada_formula", "steep_formula", "excess", "excess_fix",
             "excess_attained", "changed_ninth", "changed_slope", "changed_speed", "changed_step", "changed_bound",
             "changed_formula")

@@ -7,9 +7,10 @@ import ClassLimitFull
 With `p = phi(r)/r` and `q = r/(1 + 2r)`, the ratio `r` asks for `lam <= 1 - (p - 2q)^2/(8p(1 - q))` if `2q < p`, and for
 nothing beyond `lam <= 1` otherwise.
 
-At `r = 1` this gives 47/48 for every limiter in the class with `phi(1) = 1`, and `quad`, which is `min(r^2, 1)` for
-`r > 0`, reaches it. These limits are for the range in one step on Burgers. On the total variation there are only
-`one_fails` and `quad_tv`. The hand proof is in `EXACT_LIMIT.md`.
+At `r = 1` this gives the bound 47/48 for every limiter in the class with `phi(1) = 1`. Above it both the range and the
+total variation fail on some data (`one_fails`), in one step on Burgers. `quad`, which is `min(r^2, 1)` for `r > 0`, reaches
+47/48 for the range (`quad_range_iff`). For the total variation we know this only up to 7/8 (`quad_tv`); from there to 47/48
+it is open. The hand proof is in `EXACT_LIMIT.md`.
 -/
 
 namespace OrderTwoLimit
@@ -163,12 +164,12 @@ theorem quad_tv (efix : Bool) {lam : α} (hl : lam ≤ 7 / 8) :
 
 /-! ### Two comparisons -/
 
-/-- With `r <= phi(r)` for `0 < r <= 1`, the lower edge of Sweby's region there, no limit is above 7/8. -/
-theorem StepCondition.le_of_sweby {φ : α → α} {P lam : α} (h : LimiterClass φ P)
-    (hS : ∀ r, 0 < r → r ≤ 1 → r ≤ φ r) (hs : StepCondition φ lam) : lam ≤ 7 / 8 := by
+/-- If `r <= phi(r)` for all small enough `r > 0`, no limit is above 7/8. Here `r` is the ratio of jumps of this step. -/
+theorem StepCondition.le_of_ge_near_zero {φ : α → α} {P lam δ : α} (h : LimiterClass φ P) (hδ : 0 < δ)
+    (hS : ∀ r, 0 < r → r ≤ δ → r ≤ φ r) (hs : StepCondition φ lam) : lam ≤ 7 / 8 := by
   have hQ : SlopeNearZero φ 1 := by
     intro eta h1 delta h2
-    obtain ⟨r, hr0, hr⟩ := exists_between (lt_min h2 one_pos)
+    obtain ⟨r, hr0, hr⟩ := exists_between (lt_min h2 hδ)
     obtain ⟨hr1, hr2⟩ := lt_min_iff.mp hr
     refine ⟨r, hr0, hr1, ?_⟩
     linarith [hS r hr0 hr2.le, mul_pos h1 hr0]

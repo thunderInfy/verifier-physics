@@ -24,9 +24,10 @@ close to P near 0+: [exact-limit-lean/RESULTS.md](exact-limit-lean/RESULTS.md).
 For the other limiters of the class the exact limit is given by one inequality in r and c, see "The whole class". It gives
 7/8 for van Albada's formula set to 0 for r <= 0. PROVED BY HAND and IN LEAN.
 
-That inequality can be solved for lam, which leaves a formula in phi alone: see "The limit as a formula". It shows that a
-limiter of the class with phi(1) = 1 loses (R) somewhere above 47/48, and that min(r^2, 1) keeps (R) up to 47/48. In our
-measurements min(r^2, 1) was less accurate than minmod. PROVED BY HAND and IN LEAN, except the accuracy, which is TESTED.
+That inequality can be solved for lam, which leaves a formula in phi alone: see "The limit as a formula". It shows that for
+a limiter of the class with phi(1) = 1 both (R) and (T) fail on some data at every lam > 47/48, and that min(r^2, 1) keeps
+(R) up to 47/48. Whether min(r^2, 1) also keeps (T) between 7/8 and 47/48 is OPEN. In our measurements min(r^2, 1) was less
+accurate than minmod. PROVED BY HAND and IN LEAN, except the accuracy, which is TESTED.
 
 **What the Lean proof is about.** For PyClaw's four limiters the theorems are about a transcription of the Python step, made
 by hand. That the Python file means that transcription is tested on 6312 cells, not proved. For textbook superbee, which is not
@@ -316,12 +317,15 @@ exact condition for (T) when lam <= 7/8. A ratio r with p <= 2q sets no limit be
 - **The limiter min(r^2, 1), set to 0 for r <= 0, is in the class with P = 1** (`quad_inClass`), and phi(1) = 1. (R) holds for
   all data exactly when lam <= 47/48, with the fix off or on (`quad_range_iff`). So 47/48 cannot be lowered for (R). (T) holds
   for all data if lam <= 7/8 (`quad_tv`) and can fail above 47/48. In between it is OPEN.
-- **If phi(r) >= r for 0 < r <= 1, then (*) gives lam <= 7/8** (`StepCondition.le_of_sweby`). The line phi = r is the lower
-  edge of Sweby's region for r <= 1. Minmod is in the region and reaches 7/8. min(r^2, 1) lies below that edge.
+- **If phi(r) >= r for all small enough r > 0, where r is the ratio of jumps as in this step, then (*) gives lam <= 7/8**
+  (`StepCondition.le_of_ge_near_zero`). Minmod meets this and reaches 7/8. min(r^2, 1) lies below the line phi = r for r < 1.
+  That line is familiar as an edge of the region in Sweby's diagram. We say nothing about his scheme, whose r is a different
+  ratio: see "Why Sweby's condition is not ours".
 - **A larger limiter cannot have a larger limit.** If phi <= psi for r > 0 and psi is in the class, then (*) for psi gives
   (*) for phi at the same lam (`StepCondition.anti`).
 
-The bound 47/48 concerns the range, for limiters of the class with phi(1) = 1.
+The bound 47/48, for limiters of the class with phi(1) = 1, holds for (R) and for (T): `one_fails` breaks both at every
+lam > 47/48. That a limiter reaches 47/48 is known for (R) only, with min(r^2, 1). For (T) it is open.
 
 ### Proof of the formula
 
@@ -354,7 +358,7 @@ number is c* = 5/6. If lam > 47/48, (*) fails, and `full_fails` gives the six ce
 - r > 1: p = 1/r. While 1 + 2r - 2r^2 > 0 the loss is (1 + 2r - 2r^2)^2/(8 r (1 + r)(1 + 2r)). The numerator is below 1 and the
   denominator above 48. For larger r, p <= 2q.
 
-**phi(r) >= r on (0, 1].** Then p >= 1 there, so (*) with c = 1/2 and r -> 0 gives lam <= 1 - 1/8.
+**phi(r) >= r near 0.** Then p >= 1 for small r > 0, so (*) with c = 1/2 and r -> 0 gives lam <= 1 - 1/8.
 
 **Order.** (*) forces lam <= 1, so c (1 - c) >= 0 for 0 < c < lam, and the left side of (*) does not fall when phi grows.
 

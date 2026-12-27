@@ -11,7 +11,8 @@ lam <= 1 - P/8, where nu = dt/dx, P = 1 for minmod (limit 7/8) and P = 2 for the
 The same limit 1 - P/8 is proved for our step with any limiter of a class ("The limit is exact for a class of limiters").
 For limiters of the class whose phi(r)/r is not largest near r = 0, one inequality gives the exact limit ("The exact limit
 for the whole class"). For van Albada's formula, set to 0 for r <= 0, the limit is 7/8. The inequality can be solved for lam,
-which gives the limit as a formula in phi, and the bound 47/48 for (R) if phi(1) = 1 ("The limit as a formula in phi").
+which gives the limit as a formula in phi. If phi(1) = 1, no limit is above 47/48, for (R) or for (T) ("The limit as a
+formula in phi").
 
 The hand proof, its sources and the prior art are in [EXACT_LIMIT.md](../EXACT_LIMIT.md). Lean 4.30.0-rc1, 2026-12-27.
 
@@ -402,15 +403,19 @@ theorem quad_tv (efix : Bool) {lam : α} (hl : lam ≤ 7 / 8) :
 [EXACT_LIMIT.md](../EXACT_LIMIT.md)). In our measurements it was less accurate than minmod (TESTED, same place). PyClaw has no
 such limiter; `limit_formula.py` runs the vendored step with it as an extra table entry.
 
-**A limiter with phi(r) >= r for 0 < r <= 1 has a limit of at most 7/8**, and a larger limiter cannot have a larger limit:
+**If phi(r) >= r for all small enough r > 0, where r is the ratio of jumps as in this step, the limit is at most 7/8.** And
+a larger limiter cannot have a larger limit:
 
 ```lean
-theorem StepCondition.le_of_sweby {φ : α → α} {P lam : α} (h : LimiterClass φ P)
-    (hS : ∀ r, 0 < r → r ≤ 1 → r ≤ φ r) (hs : StepCondition φ lam) : lam ≤ 7 / 8
+theorem StepCondition.le_of_ge_near_zero {φ : α → α} {P lam δ : α} (h : LimiterClass φ P) (hδ : 0 < δ)
+    (hS : ∀ r, 0 < r → r ≤ δ → r ≤ φ r) (hs : StepCondition φ lam) : lam ≤ 7 / 8
 
 theorem StepCondition.anti {φ ψ : α → α} {P lam : α} (h : LimiterClass ψ P) (hle : ∀ r, 0 < r → φ r ≤ ψ r)
     (hs : StepCondition ψ lam) : StepCondition φ lam
 ```
+
+The line phi = r is familiar from Sweby's diagram, but his r is a different ratio, so this is not a statement about his scheme
+(see "Why Sweby's condition is not ours" in the note).
 
 As a check of the formula, the four limits known from the sections above are derived from it again:
 
