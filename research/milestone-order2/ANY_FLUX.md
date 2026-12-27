@@ -59,7 +59,7 @@ outer cells limits the sum. The two interface speeds alone would not be enough.
 If both waves leave the cell, only the corrections act, and they are small.
 
 **Range, not above.** Take falling data with a jump rho at speed C and then a jump 1 at speed 1/2. If C + p(rho)/8 > 1, the
-cell between them passes its left neighbour. The largest value survives, so (T) fails too.
+cell between them passes its left neighbour. The smallest value survives, so (T) fails too.
 
 **Total variation, enough.** We use Harten's incremental form. For each jump, the coefficients that act on it must be at
 least 0 and add up to at most 1.

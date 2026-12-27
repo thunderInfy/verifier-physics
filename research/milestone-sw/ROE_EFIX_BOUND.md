@@ -359,5 +359,8 @@ at step 39 in 300 (`--long`), and binary64 has a negative depth at step 8 at CFL
   switch to HLLE speeds where a Roe middle state is not physical, and take positivity from there. That is a different fix.
 - Einfeldt, Munz, Roe and Sjögreen (1991) do not contradict us: their proof is about the intermediate states of a linearised
   solver, for Euler, and computes no cell average.
-- Not read: Monthe, Benkhaldoun and Elmahi, CMAME 178 (1999) 215–232. Its abstract claims dry areas without loss of mass
-  positivity. We found no proof of a CFL limit for hh1 or hh2 elsewhere, but we have not read everything.
+- Monthe, Benkhaldoun and Elmahi (1999), CMAME 178, 215–232, split a transonic wave at the intermediate Roe state, a different
+  fix from hh1 and hh2. They report positive depths in dam-break tests at CFL 0.95 and state CFL ≤ 1 as sufficient for
+  L-infinity stability, without proof. We found no proved limit for positivity in it. (Read in full by a language-model reader;
+  the statements used were checked on the page images.)
+- We found no proof of a CFL limit for hh1 or hh2 elsewhere, but we have not read everything.

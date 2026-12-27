@@ -12,12 +12,13 @@ held fixed in I. The weight 0 is Lax-Friedrichs, 1/2 is FORCE, 1 is Richtmyer. R
 The general test for a monotone scheme with a two-point flux is standard: Lemma 4.8, page 50, of the
 [lecture notes by Mishra, Fjordholm and Abgrall](https://www.uio.no/studier/emner/matnat/math/MAT4301/h23/numcl_notes.pdf),
 where the proof is left to the reader. The theorem here works out what that test means for this family. The threshold is
-known too. Slides 20 and 21 of a
-[lecture by Toro on FORCE-type schemes](http://www.prague-sum.com/download/2012/Toro_1-FORCE.pdf) give w ≤ 1/(1 + |c|),
-with c the Courant number, as the line between monotone and non-monotone blends. They state no hypotheses on f and give
-no proof, and the properties listed just before are those of linear advection. A summary page of Toro, *Riemann
-Solvers*, 3rd ed. 2009, section 18.2.2, gives the same limit for linear advection. We read the summary, not the book. We
-have not found a source that states the exact condition for a general f, but that is one search.
+known too. Chen and Toro (2004, section 2.7.1) derive 0 ≤ w ≤ 1/(1 + |c|), for |c| < 1, for linear advection from
+non-negative coefficients, with c the Courant number. Toro and Titarev (2006, section 3) draw the same boundary for
+linear advection, and for systems define GFORCE by taking the weight from a prescribed Courant number. We found no
+condition for a general flux in either paper. Both were read in full by a language-model reader; the statements used
+were checked on the page images. A summary page of Toro, *Riemann Solvers*, 3rd ed. 2009, section 18.2.2, gives the same
+limit for linear advection. We read the summary, not the book. We have not found a source that states the exact condition
+for a general f, but that is one search.
 
 ## The scheme
 
@@ -159,7 +160,9 @@ that had been told the claim. It is not a second proof.
 
 ## Not covered
 
-- A weight that depends on the states, such as GFORCE with a local wave speed.
+- A weight that depends on the states. GFORCE as Toro and Titarev define it uses a prescribed Courant number, so its
+  weight is a constant. We infer that the theorem applies to one step of it for a scalar law with fixed dt/dx. A variant
+  whose weight uses a local wave speed is not covered, and neither is the multistage use of GFORCE (MUSTA).
 - Floating-point arithmetic.
 - Fluxes that are not C^1 on the whole line, and systems.
 - Any code. The definitions above are ours, and no solver was compared with them.

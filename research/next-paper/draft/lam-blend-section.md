@@ -34,8 +34,9 @@ the limit is lam M <= 1 together with w (1 + lam M) <= 1.
 
 Take the weight w = 1/(1 + c), where c is a Courant number that the user prescribes, 0 < c <= 1. Then the limit is lam
 |f'| <= c, apart from the shifts. So such a scheme is monotone when c really bounds lam |f'| on I. If c is too small,
-the scheme is not monotone, unless it is an exact shift. This covers a constant c only. GFORCE with a wave speed
-computed from the two states has a weight that varies, and the theorem says nothing about it.
+the scheme is not monotone, unless it is an exact shift. This covers a constant c only. GFORCE as Toro and Titarev
+(2006) define it uses a prescribed Courant number, so its weight is a constant. We infer that the theorem applies to one
+step of it for a scalar law with fixed dt/dx. A variant whose weight uses a local wave speed is not covered.
 
 **Why it is true.** Put s = lam f'(u). At three equal states u the derivatives of the update are
 
@@ -55,6 +56,20 @@ holds there. Write p = lam f'(m(b, c)), q = lam f'(m(a, b)) and s = lam f'(b). T
 The first and third are at least 0 because w (1 + |q|) <= 1 and w (1 + |p|) <= 1. The second is at least w (1 - (1 +
 s)/2 - (1 - s)/2) = 0, because p <= 1 and q >= -1.
 
+**A second proof of this direction (by hand).** The Lean proof stays the proof of record. Write m(u, v) = (u + v)/2 -
+(lam/2) (f(v) - f(u)), x = m(a, b) and y = m(b, c). If lam |f'| <= 1 on I, then m does not decrease in either state, and
+m(u, v) lies between u and v, so x and y are in I. One step of Lax-Friedrichs is m(a, c) and one step of FORCE is
+m(x, y), so both are monotone. For w <= 1/2,
+
+    H = (1 - 2w) m(a, c) + 2w m(x, y),
+
+a sum of the two with weights that are at least 0. For w > 1/2,
+
+    H = (2w - 1) b + [(1 - w) x + w lam f(x)] + [(1 - w) y - w lam f(y)].
+
+The brackets do not decrease in x and in y if w (1 + lam |f'|) <= 1, and x and y do not decrease in a, b and c. We
+checked both formulas for H by computer algebra.
+
 **What was checked.** Lean accepts the proof with its three standard axioms. We run it by hand with a script; the
 repository's automatic tests compare the recorded run with the files but do not run Lean on this proof. A language
 model from another family, given the claim in English and the Lean files, wrote its own definitions first and found
@@ -68,14 +83,16 @@ is monotone if and only if F does not decrease in its first state, does not incr
 Lemma 4.8 of the
 [lecture notes by Mishra, Fjordholm and Abgrall](https://www.uio.no/studier/emner/matnat/math/MAT4301/h23/numcl_notes.pdf)
 (page 50), where the proof is
-left to the reader. Our theorem works out what that test means for this family. The threshold is known too. Slides 20
-and 21 of a [lecture by Toro on FORCE-type schemes](http://www.prague-sum.com/download/2012/Toro_1-FORCE.pdf) give w <= 1/(1 + |c|) as the line between monotone and non-monotone
-blends, with c the Courant number. The slides state no hypotheses on f and give no proof, and the properties listed
-just before are those of linear advection. We have not found a source that states the exact condition for a general f.
-That is one search, and we have not read Toro's book (2009, section 18.2.2) or Toro and Titarev's paper on GFORCE
-(2006), so we do not claim that the theorem is new.
+left to the reader. Our theorem works out what that test means for this family. The threshold is known too. Chen
+and Toro (2004, section 2.7.1) derive 0 <= w <= 1/(1 + |c|), for |c| < 1, for linear advection from non-negative
+coefficients. Here c is the Courant number. Toro and Titarev (2006, section 3) draw the same boundary for linear
+advection, and for systems define GFORCE by taking the weight from a prescribed Courant number. We found no condition
+for a general flux in either paper. (Both were read in full by a language-model reader; the statements used were checked
+on the page images.) We have not found a source that states the exact condition for a general f. That is one search, and
+we have not read Toro's book (2009, section 18.2.2), so we do not claim that the theorem is new.
 
-**Not covered.** Weights that depend on the states, systems, floating-point arithmetic, and any existing code.
+**Not covered.** Weights that depend on the states, the multistage use of GFORCE (MUSTA), systems, floating-point
+arithmetic, and any existing code.
 
 ## Where the numbers come from
 

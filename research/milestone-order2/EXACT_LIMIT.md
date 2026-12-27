@@ -45,8 +45,8 @@ us, an AI session on our team, read that proof in full and found no gap; it is n
 [blind/README.md](blind/README.md).
 
 **Prior art.** In the sources we could read we found sufficient conditions, for this step under extra assumptions and
-for different schemes, and no exact threshold and no bound 7/8, 3/4 or 1 - P/8. Some relevant papers could not be
-obtained. See "Prior art" for what was and was not read.
+for different schemes, and no exact threshold and no bound 7/8, 3/4 or 1 - P/8. One relevant source could not be
+obtained, and some were read only in part. See "Prior art" for what was and was not read.
 
 ## Setting
 
@@ -662,10 +662,15 @@ proof that no such result is published.
 | S. Osher, S. Chakravarthy, SIAM J. Numer. Anal. 21 (1984) | preprint NASA CR-172218, in part (searched) | semi-discrete, so no step limit |
 | Tang, arXiv 2606.24186v2 (2026) | in full | Lemma 4.1 restates Sweby's 2/3; nothing on sharpness |
 | Dubey, EJDE Conf. 20 (2013); Dubey and Biswas, arXiv 1503.03239 | in part (searched) | unlimited Lax-Wendroff and Beam-Warming on restricted ratios r. No limit for a limited scheme |
-| R. J. LeVeque, J. Comput. Phys. 131 (1997) 327-353 | **not obtained** (abstract only) | - |
-| N. Jiang, Methods Appl. Anal. 16 (2009) 403-422, van Leer's limiter, fully discrete | **not obtained** (search extract only) | - |
-| Chen, Liu, Math. Comp. 66 (1997), convergence of high-resolution difference schemes | **not obtained** (search extract only) | - |
+| R. J. LeVeque, J. Comput. Phys. 131 (1997) 327-353 | in full (*) | PyClaw's step: sections 2.4-2.5, (18), (19), (22), pp.331-333. After (11), p.329, first-order Godunov "is typically stable for Courant numbers up to 1". No TVD or range condition for the limited step |
+| N. Jiang, Methods Appl. Anal. 16 (2009) 403-422, van Leer's limiter, fully discrete | in full (*) | a different scheme: its ratio (2.6) compares weighted flux differences. Local CFL numbers at most 1 are assumed throughout (p.406). Corollary 2.4, (2.18), p.411: ν⁺ - ν⁻ ≤ 2/(2+Φ), together with (2.19) and (2.20) at extrema, is sufficient for "extremum traceable". Theorem 3.8, p.415: convergence for van Leer's limiter and convex f if the CFL number is "sufficiently small", no value |
+| Chen, Liu, Math. Comp. 66 (1997), convergence of high-resolution difference schemes | in full (*) | Lax-Wendroff with added viscosity, no limiter of our kind. p.1028: "Such a scheme does not have a TVD property". Theorem 3.1, p.1031: convergence for "suitably small" CFL number, no value |
+| F. Kemm, Int. J. Numer. Meth. Fluids 67 (2011) 404-440, comparison of TVD limiters | in full (*) | linear advection: a CFL-dependent sufficient TVD condition, (17), pp.410-411. p.427 says the results cannot answer the question for genuinely nonlinear waves |
+| D. Zhang et al., J. Comput. Phys. 302 (2015) 114-154, review of TVD schemes | in full (*), accepted manuscript | linear advection: the coefficient and a sufficient TVD condition, (15)-(20); CFL at most 2/3 for each Runge-Kutta stage if the limiter is 1 at ratio 1, (62) |
 | Morton, reference [332] of LeVeque (2002), pointed to on p.237 | **not obtained** | - |
+
+(*) Update of 2026-12-27: read in full by a language-model reader; the statements used were checked on the page images. None of
+these five gives an exact limit for a nonlinear equation, and none contradicts ours.
 
 Credit: the incremental form and its lemma are Harten's. LeVeque's section 12.8 gives the TVD property of this step up
 to 1/2 for monotone data and f' of one sign.

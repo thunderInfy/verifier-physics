@@ -78,7 +78,9 @@ with a case the author ran.
 properties up to Courant number $\nu=1$. This is classical~\cite{harten1983,sweby1984}; we claim nothing here. The reason (by hand)
 is that the new value is $u_i-K(u_i-u_{i-1})$ with
 $K=\nu\bigl[1+\tfrac{1-\nu}2\bigl(\varphi(r)/r-\varphi(r_-)\bigr)\bigr]$, where $r$ and $r_-$ are the ratios at the right and
-left faces of the cell. Both terms lie in $[0,2]$, so $K$ lies in $[\nu^2,\nu(2-\nu)]\subset[0,1]$. So the loss on
+left faces of the cell. Both terms lie in $[0,2]$, so $K$ lies in $[\nu^2,\nu(2-\nu)]\subset[0,1]$.
+Kemm~\cite[(16)--(18)]{kemm2011} and Zhang et al.~\cite[(15)--(20)]{zhang2015} write out this coefficient and the condition it
+gives for the total variation, both for linear advection only. So the loss on
 Burgers' equation comes from the wave speed changing between faces.
 
 \paragraph{Any flux.} Take the same step for $u_t+f(u)_x=0$, with the entropy fix off, a limiter of the same class, and data with
@@ -117,8 +119,13 @@ PyClaw's own measure, the largest excess we found with minmod on data of one sig
 search, so larger ones may exist). Data of both signs can do worse, for a reason unrelated to the correction
 (Section~\ref{sec:burgers}).
 
-\paragraph{What was known.} Harten's lemma~\cite{harten1983} gives the method of proof. Sweby~\cite{sweby1984} gives
-sufficient conditions for a scheme whose ratio $r$ is defined differently. LeVeque~\cite[\S12.8]{leveque2002} shows that
+\paragraph{What was known.} The step itself is LeVeque's. LeVeque~\cite[\S\S2.4--2.5]{leveque1997} gives the second-order
+correction and the upwind limiter for waves; our step is the scalar case with one wave (that specialization is ours). That
+paper states no range or total-variation limit for the limited step. Harten's lemma~\cite{harten1983} gives the method of proof.
+Sweby~\cite{sweby1984} gives sufficient conditions for a scheme whose ratio $r$ compares weighted flux differences, where ours
+compares jumps. For a related scheme with such a ratio, Jiang~\cite[Corollary~2.4]{jiang2009} gives sufficient conditions for
+following the extrema in time: Courant number at most $2/(2+\Phi)$ in that paper's notation, and stricter bounds at an extremum.
+LeVeque~\cite[\S12.8]{leveque2002} shows that
 this step does not raise the total variation of monotone data at Courant numbers below $1/2$, when the wave speed keeps one
 sign. We prove~\eqref{eq:anyflux} enough with a condition like that of Jameson and
 Lax~\cite[Theorem~E]{jamesonlax1986}; the corrigendum~\cite{jamesonlax1987} withdraws the claim that the conditions of
@@ -164,7 +171,16 @@ will not show it: for SSP-RK3 at $\nu=2/3+1/15000$ it is about $1.5\cdot10^{-17}
 The constant $2/3$ was known. Barth, Herbin and Ohlberger~\cite[Theorem~18]{barthherbinohlberger2017} prove that the total
 variation does not grow under such a limit, with a different measure of wave speed. We do not claim that property. For linear
 advection, Ketcheson and Robinson~\cite{ketchesonrobinson2005} state it for forward Euler below $2/3$, without a proof there.
+Zhang et al.~\cite[(62)]{zhang2015}, also for linear advection, get CFL number at most $2/3$ as what their sufficient criterion
+for the total variation in each Runge--Kutta stage allows if the limiter is $1$ at ratio $1$.
 The closest work we read is by Fekete, Ketcheson and L{\'o}czi~\cite{feketeketchesonloczi2018} (abstract and Sections~1
 to~2.3). Their limits are sharp over a class of problems, and a given problem need not fail above them. Giuliani and
-Krivodonova~\cite{giulianikrivodonova2019} treat linear problems and give sufficient limits only. Of some other papers on
-necessary limits for Runge--Kutta methods we have read only the abstract or the opening pages.
+Krivodonova~\cite{giulianikrivodonova2019} treat linear problems and give sufficient limits only.
+
+Once forward Euler keeps the interval, SSP-RK2 and SSP-RK3 keep it at the same step, because each stage is a convex
+combination of Euler steps. This argument is standard: Higueras~\cite[Proposition~2.1 and Example~3]{higueras2005} gives it for
+norms and convex functionals, with SSP-RK3 as an example, and credits the idea to Shu and Osher. Ferracina and
+Spijker~\cite[Theorems~2.5 and~4.3]{ferracinaspijker2004} prove that for these two methods no larger step works for all problems
+whose Euler step does not increase the maximum norm. Horv{\'a}th~\cite[Theorem~8]{horvath2005} proves a similar statement for
+positivity, over a class of time-dependent linear problems. Their proofs choose the problem to make the step fail, so they do
+not say whether the fixed scheme here fails.

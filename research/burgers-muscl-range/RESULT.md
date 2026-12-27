@@ -78,7 +78,9 @@ above hi when λ(3M/2 − 9e/8) > 1. With d as above and e = min(4d/(15λ), (hi 
 |lo| > hi, the mirror image x → −x, u → −u goes below lo.
 
 **SSP-RK3.** Each stage is a convex combination of Euler stages with the same or a smaller λ from data in [lo, hi], and
-max(|lo|, |hi|) bounds that data at every stage. SSP-RK2 is the same.
+max(|lo|, |hi|) bounds that data at every stage. SSP-RK2 is the same. This argument is standard: Higueras (2005), Proposition 2.1
+and Example 3 (pp. 929–932), gives it for norms and convex functionals, with SSP-RK3 as an example, and credits the idea to Shu and
+Osher (we have not read those papers). That proposition assumes the Euler bound for every vector; ours holds for data in [lo, hi].
 
 **Statements 7 to 9.** The hand proofs are in `ABOVE_TWO_THIRDS.md`, with what the Lean proofs do differently.
 
@@ -129,7 +131,19 @@ What we read, and how far:
 - A. Giuliani and L. Krivodonova, *On the optimal CFL number of SSP methods for hyperbolic problems*, Applied Numerical Mathematics 135,
   165–172 (2019; online 2018), doi 10.1016/j.apnum.2018.08.015. Read in full. Linear upwind, SSP-RK2 above the SSP limit; its limits
   are sufficient only.
-- Not read: the necessity results of Horváth and of Higueras (abstracts only) and of Ferracina and Spijker (opening pages only).
+- I. Higueras, *Representations of Runge–Kutta methods and strong stability preserving methods*, SIAM Journal on Numerical Analysis
+  43(3), 924–948 (2005), doi 10.1137/S0036142903427068. Proposition 2.1 and Example 3 (pp. 929–932): the convex-combination argument
+  above, for norms and convex functionals.
+- L. Ferracina and M. N. Spijker, *Stepsize restrictions for the total-variation-diminishing property in general Runge–Kutta methods*,
+  SIAM Journal on Numerical Analysis 42(3), 1073–1093 (2004), doi 10.1137/S0036142902415584. Theorem 2.5 (p. 1079) and Theorem 4.3
+  (p. 1083, credited there to Kraaijevanger 1991): for SSP-RK2 and SSP-RK3 no larger step works for all problems whose Euler step
+  does not increase the maximum norm. The proof chooses the problem F to make the step fail (p. 1091).
+- Z. Horváth, *On the positivity step size threshold of Runge–Kutta methods*, Applied Numerical Mathematics 53, 341–356 (2005),
+  doi 10.1016/j.apnum.2004.08.026. Theorem 8 (p. 348, proof p. 349): a similar statement for positivity, over a class of
+  time-dependent linear problems. The proof again chooses the problem.
+
+The last three were read in full by a language-model reader; the statements used were checked on the page images. Since the last two
+choose the problem, they do not say whether the fixed scheme here fails above 2/3.
 
 We have not found this statement for this scheme in what we read.
 

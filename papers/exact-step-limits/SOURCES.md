@@ -93,7 +93,7 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | What the tool reads, returns, refuses and trusts; on the total variation its own proof gives C* if C* ≤ 7/8, and otherwise only "kept up to 7/8, rises above C*" | description of the tool. If C* > 7/8 this is true but weaker than `full_tv_iff_all`, and the exact limit for the total variation rests on that theorem, not on the tool's proof. The tool is frozen, and its report still calls the interval open | `research/milestone-order2/limit-tool/README.md`; `limit_tool.py` `claims` |
 | Held-out lists: unseen 10 of 10, seen 18 of 19, and the miss r²/(1 + r) | measured; the limits in Lean | same file, "Held-out list"; `research/milestone-order2/limit-tool/heldout/` |
 | Count by function alone: 21 of 22 distinct functions; several share a limit with a case the author ran | recounted after the results, with exact values at many points and all breakpoints | `research/milestone-order2/limit-tool/examples.json`, `refused.json`, `extra.json` and `heldout/` |
-| Linear advection: both properties kept up to Courant number 1 | source: Harten, Sweby; the argument in the paper is by hand | this row |
+| Linear advection: both properties kept up to Courant number 1 | source: Harten, Sweby; Kemm 2011, (16) to (18), and Zhang et al. 2015, (15) to (20), write out the coefficient; the argument in the paper is by hand | this row |
 | Any flux f with λ\|f(uᵢ) − f(uⱼ)\| ≤ C\|uᵢ − uⱼ\| between cell values, fix off, any φ of the class: the range is kept for all such f and all data exactly when C + φ(r)/(8r) ≤ 1 for every r > 0 | Lean | `research/milestone-order2/exact-limit-lean/AnyFlux.lean` `data_range_iff`, `DataBound`, `RangeCond` |
 | So the limit for the range is 1 − sup φ(r)/r / 8 | by hand from that condition, one line | this row |
 | The total variation does not rise for all such f and all data exactly when that holds and C + rφ(1/r)/8 + φ(s)/(8s) − C(1 − C)φ(r) ≤ 1 for all r, s > 0 | Lean | same file, `data_tv_iff`, `TVCond`. The file writes φ(1/r)/(1/r) for rφ(1/r) and 2·bk(C) for C(1 − C) |
@@ -124,9 +124,11 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Minmod reaches 1/2880 | Lean | same file, `excess_attained` |
 | MC, the second entry and textbook superbee reach 1/80; van Leer unknown | exact check | `research/milestone-order2/EXACT_LIMIT.md` |
 | At 0.9 by PyClaw's own measure, about 1% with minmod on data of one sign | searched | same note |
-| Harten, Sweby, LeVeque section 12.8 (Courant numbers below 1/2); no exact step limit over a class of limiters for a nonlinear equation found; Jiang, among others, not read | source | same note, table of sources |
+| Harten, Sweby, LeVeque section 12.8 (Courant numbers below 1/2); no exact step limit over a class of limiters for a nonlinear equation found | source | `research/milestone-order2/EXACT_LIMIT.md`, table of sources |
+| LeVeque 1997, Sections 2.4 and 2.5: the step is LeVeque's; it states no range or total-variation limit for the limited step. That our step is the scalar case with one wave is by hand | source: read in full by a language-model reader; the statements used were checked on the page images | same table |
+| Jiang 2009, Corollary 2.4: sufficient conditions for "extremum traceable", Courant number at most 2/(2 + Φ) and stricter bounds at an extremum, for a scheme whose ratio compares weighted flux differences | source: read in full by a language-model reader; the statements used were checked on the page images | same table |
 | Jameson and Lax 1986, Theorem E; Tadmor 1984, Lemma 2.2 and Corollary 2.3; Osher and Tadmor 1988, Sections 1 to 4 (2/3 is enough, Remarks 4.4 and 4.8 say it can be improved) | source; the corrigendum to the first (Appl. Numer. Math. 3, 1987, p. 289) read: the conditions of Theorems A and C are necessary only in the linear case. It does not mention Theorem E, and we do not use the necessity. That Tadmor's necessity gives only C ≤ 1 for our step is by hand | `research/milestone-order2/ANY_FLUX.md`, "Prior work" |
-| Kemm 2011 not read; of the 2015 review of TVD schemes only the first part read | our reading status; nothing is cited from their content | this row |
+| Kemm 2011, (16) to (18), and Zhang et al. 2015 (accepted manuscript), (15) to (20) and (62): sufficient conditions for the total variation, linear advection only | source: read in full by a language-model reader; the statements used were checked on the page images | same table |
 | MUSCL-Hancock with Rusanov: 2/θ − 1 | Lean | `research/muscl-hancock/lean/RusanovLimit.lean` `exact_limit` |
 | MUSCL-Hancock with Godunov: min(D(t₀), 4 − 2θ), and t₀ exists and is unique | Lean | `research/muscl-hancock/lean/GodunovLimit.lean` `exact_limit`, `exists_t0`, `t0_unique` |
 | Value 0.960 at θ = 1.5 | computed from the formula | `research/muscl-hancock/GODUNOV_LIMIT.md` |
@@ -135,7 +137,11 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Failing data at every ν in (2/3, 1) for SSP-RK2, and in (2/3, 2/3 + 1/384] for SSP-RK3 | Lean | same file, `rk2_fails`, `rk3_fails` |
 | SSP-RK3 fails at every other ν in (2/3, 1) | conjecture | `research/burgers-muscl-range/RESULT.md` |
 | Overshoot about 1.5e-17 for SSP-RK3 at ν = 2/3 + 1/15000 | by hand, from the formula there | `research/burgers-muscl-range/ABOVE_TWO_THIRDS.md` |
-| The constant 2/3 was known; what the four cited works give and how far we read them | source | `research/burgers-muscl-range/RESULT.md`, "What is known already" |
+| The constant 2/3 was known; what the cited works give and how far we read them | source | `research/burgers-muscl-range/RESULT.md`, "What is known already"; for Zhang et al. 2015, (62), the table of sources in `research/milestone-order2/EXACT_LIMIT.md` |
+| From Euler to SSP-RK2 and SSP-RK3: each stage is a convex combination of Euler steps, so the interval is kept at the same step | standard, cited (Higueras 2005, Proposition 2.1 and Example 3, for norms and convex functionals, assuming the Euler bound for every vector; ours holds for data in the interval, so the step to our scheme is by hand). The result for our scheme is Lean, see above | `research/burgers-muscl-range/RESULT.md`, "SSP-RK3" |
+| Higueras 2005, Proposition 2.1 and Example 3; the idea is credited there to Shu and Osher, whom we have not read | source: read in full by a language-model reader; the statements used were checked on the page images | same note, "What is known already" |
+| Ferracina and Spijker 2004, Theorems 2.5 and 4.3: for SSP-RK2 and SSP-RK3 no larger step works for all problems whose Euler step does not increase the maximum norm | source: read in full by a language-model reader; the statements used were checked on the page images | same note |
+| Horváth 2005, Theorem 8: a similar statement for positivity, over a class of time-dependent linear problems | source: read in full by a language-model reader; the statements used were checked on the page images | same note |
 
 ## 6 Roe
 
