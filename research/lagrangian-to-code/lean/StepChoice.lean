@@ -7,7 +7,7 @@ rational numbers. If they hold, every rounded run stays within `tol * ‖(q0, p0
 `n h ≤ T`, in the norm `‖(q, p)‖ = √((w q)² + p²)` (`oscNorm`).
 
 * `accuracy_of_choice`: the facts give the accuracy. It follows from `trajectory_error_le` in MidpointAccuracy.lean.
-* `run_and_solution_exist`: there is a rounded run and there is a true solution, so the statement is about something.
+* `exists_run_and_solution`: there is a rounded run and there is a true solution, so the statement is about something.
 * `tolerance_98_false`: for `h = 51/512`, `w = 1`, `T = 12`, from `(1, 0)`, the tolerance 0.98 % is false.
 
 The statement speaks of the times `n h` only, and not of the times between them.
@@ -45,7 +45,7 @@ theorem accuracy_of_choice {h w q0 p0 T tol : ℝ} {N : ℕ} (hhF : h ∈ F64) (
 
 /-- `accuracy_of_choice` is about something: from every start there is a rounded run with `n` steps, and there is a true
 solution. -/
-theorem run_and_solution_exist (h w q0 p0 T : ℝ) (hw : w ≠ 0) :
+theorem exists_run_and_solution (h w q0 p0 T : ℝ) (hw : w ≠ 0) :
     (∀ n : ℕ, n * h ≤ T → ∃ (z : ℕ → ℕ → ℝ) (tr : ℕ → List Check),
       z 0 0 = q0 ∧ z 0 1 = p0 ∧ z 0 2 = h ∧ z 0 3 = w ∧ ∀ k < n, RExec midpointProg (z k) (z (k + 1)) (tr k)) ∧
     ∃ x v : ℝ → ℝ, IsOscillation w x v ∧ x 0 = q0 ∧ v 0 = p0 := by
@@ -62,7 +62,7 @@ theorem tolerance_98_false : ¬ ∀ (z : ℕ → ℕ → ℝ) (tr : ℕ → List
     ∀ x v : ℝ → ℝ, IsOscillation 1 x v → x 0 = 1 → v 0 = 0 →
       oscNorm 1 (z n 0 - x (n * (51 / 512))) (z n 1 - v (n * (51 / 512))) ≤ 98 / 10000 * oscNorm 1 1 0 := by
   intro H
-  obtain ⟨hruns, x, v, hsol, hx, hv⟩ := run_and_solution_exist (51 / 512) 1 1 0 12 one_ne_zero
+  obtain ⟨hruns, x, v, hsol, hx, hv⟩ := exists_run_and_solution (51 / 512) 1 1 0 12 one_ne_zero
   obtain ⟨z, tr, h0, h1, h2, h3, hrun⟩ := hruns 120 (by norm_num)
   have hle := H z tr 120 h0 h1 h2 h3 (by norm_num) hrun x v hsol hx hv
   have hE : oscEnergy (z 0) = 1 / 2 := by rw [oscEnergy, h0, h1, h3]; norm_num

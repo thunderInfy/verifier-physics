@@ -437,9 +437,9 @@ def preamble() -> str:
     return LINKS_LEAN.read_text()
 
 
-def lean_source(items: list[Item], definitions: str) -> str:
+def lean_source(items: list[Item], definitions: str, modules: str = MODULES) -> str:
     """The Lean file, character for character what `lean_backend.check_batch` runs."""
-    return (f"import {MODULES}\nopen {OPENS}\n\n{definitions}\n"
+    return (f"import {modules}\nopen {OPENS}\n\n{definitions}\n"
             + "".join(lean_backend._theorem(i.name, i.statement, i.proof) + "\n" for i in items))
 
 
@@ -790,9 +790,9 @@ def _complete(need: list[str], yes: list[Item]) -> bool:
 
 
 def exit_code(rs: list[Row]) -> int:
-    """0 only if links 1 to 6 and 7a are all VERIFIED and the C test, 7b, passed. 1 otherwise."""
-    v = {r.link: r.verdict for r in rs}
-    return 0 if all(v.get(n) == VERIFIED for n in (*range(1, 7), "7a")) and v.get("7b") == TESTED else 1
+    """0 only if links 1 to 6 and 7a, and row 8 if there is one, are all VERIFIED and the C test, 7b, passed. 1 otherwise."""
+    v = {8: VERIFIED} | {r.link: r.verdict for r in rs}
+    return 0 if all(v.get(n) == VERIFIED for n in (*range(1, 7), "7a", 8)) and v.get("7b") == TESTED else 1
 
 
 def table(rs: list[Row]) -> str:
@@ -825,17 +825,17 @@ class Outcome:
 
 
 def run_files(K: Kernel, items: list[Item], out: Path, definitions: str, check: Callable | None, starts: list,
-              measure: Callable[[Path], list]) -> Outcome:
+              measure: Callable[[Path], list], modules: str = MODULES) -> Outcome:
     """Lean on the step.c in `out`, then the C compiler on the same bytes: the text is taken out of the Chain.lean in
     `out`, which must be what Lean checked. `measure`: the program -> the measured run, after a test that passed."""
     step_c, chain = out / "step.c", out / "Chain.lean"
     definitions = with_text(definitions, step_c.read_bytes().decode(errors="replace"))
     results = (check or lean_backend.check_batch)([(i.name, i.statement, i.proof) for i in items], preamble=definitions,
-                                                  module=MODULES, opens=OPENS)
+                                                  module=modules, opens=OPENS)
     drift = []
     with tempfile.TemporaryDirectory() as tmp:
         try:
-            c_result = c_test(K, same_text(chain, step_c, lean_source(items, definitions)), Path(tmp), starts)
+            c_result = c_test(K, same_text(chain, step_c, lean_source(items, definitions, modules)), Path(tmp), starts)
         except NotTheText as why:
             return Outcome(results, (NOT_TESTED, str(why)), [], definitions, str(why))
         if c_result[0] == TESTED:
@@ -869,7 +869,7 @@ def run_chain(d: Derived, check: Callable | None = None, items: list[Item] | Non
     return in_folder(go, lambda folder: write(d, items, folder), out)
 
 
-def write(d: Derived, items: list[Item], out: Path, definitions: str | None = None) -> list[Path]:
+def write(d: Derived, items: list[Item], out: Path, definitions: str | None = None, modules: str = MODULES) -> list[Path]:
     """The claim files, step.c, and Chain.lean with the bytes of step.c as they are on the disk."""
     out.mkdir(parents=True, exist_ok=True)
     files = {f"{k}.json": json.dumps(v, indent=2) + "\n" for k, v in d.claims().items()}
@@ -878,13 +878,13 @@ def write(d: Derived, items: list[Item], out: Path, definitions: str | None = No
     step_c, chain = out / "step.c", out / "Chain.lean"
     step_c.write_bytes(kernel_c.emit(d.kernel()).encode())
     text = step_c.read_bytes().decode()
-    chain.write_bytes(lean_source(items, with_text(preamble() if definitions is None else definitions, text)).encode())
+    chain.write_bytes(lean_source(items, with_text(preamble() if definitions is None else definitions, text), modules).encode())
     return [*(out / name for name in files), step_c, chain]
 
 
 def system(file: Path):
     """The module that handles this input. The rule `energy-keeping` goes to `pipeline_family` if the file has `values`,
-    else to `pipeline_quartic`; everything else is handled here."""
+    else to `pipeline_quartic`; `midpoint` with `accuracy` goes to `pipeline_accuracy`; the rest is handled here."""
     spec = json.loads(file.read_text())
     if isinstance(spec, dict) and spec.get("integrator") == "energy-keeping":
         if "values" in spec:
@@ -892,6 +892,9 @@ def system(file: Path):
             return pipeline_family
         from . import pipeline_quartic
         return pipeline_quartic
+    if isinstance(spec, dict) and spec.get("integrator") == "midpoint" and "accuracy" in spec:
+        from . import pipeline_accuracy
+        return pipeline_accuracy
     return sys.modules[__name__]
 
 
