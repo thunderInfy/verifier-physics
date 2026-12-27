@@ -222,7 +222,11 @@ the functions are new, but every kind of refusal had been tried before.
 **The one disagreement** is `no_loss` in list a, phi = r^2/(1 + r). We expected the limit 1, and the tool refused it. The
 tool is right: phi(5) = 25/6 > 2, so phi is not in the class. The script behind the expected answers computed only the loss
 and never checked phi <= 2. The frozen answer is left as it was. This entry counts as seen only because of the expected
-limit 1, which other cases have; the function itself had not been tried.
+limit 1, which other cases have; the function itself had not been tried. Counted by function alone, a count made after the
+results, 23 of the 29 functions are in none of `examples.json`, `refused.json` and `extra.json`, and 22 of these 23 came out as
+expected (16 limits PROVED, 6 refusals; the miss is `no_loss`). `square_bump` and `smooth_square` are the same function, with
+limit 0.9758833411..., so this is 21 of 22 distinct functions, and several of them share a limit such as 3/4 or 13/16 with a
+case the author had run, which is why the rule fixed in advance does not count them as unseen.
 
 | list | name | seen or unseen | expected | result | status |
 |---|---|---|---|---|---|
