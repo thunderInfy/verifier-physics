@@ -27,11 +27,10 @@ does not support that form of flux (Section~\ref{sec:eval}).
 \item For one scheme and one PyClaw setup we follow every link from the file to the convergence theorem, and say which links are
 proved, checked, argued or cited (Section~\ref{sec:burgers}).
 \item For PyClaw's second-order step on Burgers' equation, a formula in the limiter alone gives the largest
-$\lambda\max|u|$ up to which one step keeps the range of the data. Where this limit is at most $7/8$, it is also exact for not
-raising the total variation. With the default limiter it is $7/8$, and with the textbook superbee formula $3/4$. PyClaw's
+$\lambda\max|u|$ up to which one step keeps the range of the data. The same limit is exact for not raising the total variation. With the default limiter it is $7/8$, and with the textbook superbee formula $3/4$. PyClaw's
 default target of $0.9$ is a different measure, taken from interface speeds, so it does not compare directly with $7/8$. All
 this is proved in Lean, for our transcription of the step. A second program takes a piecewise rational limiter and returns its
-exact limit with a Lean proof (Section~\ref{sec:order2}).
+exact limit with a Lean proof for the range (Section~\ref{sec:order2}).
 \item For Roe's scheme we prove the statements above, and for the HLL scheme with Einfeldt's speeds that depths stay
 positive for a whole run at CFL numbers up to $1$ (Section~\ref{sec:roe}).
 \end{itemize}
