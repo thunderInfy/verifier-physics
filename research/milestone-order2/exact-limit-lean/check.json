@@ -7,71 +7,77 @@
   "research/milestone-order2/exact-limit-lean/NotAbove.lean": "297a0c0557ea6677b80f8d9b2453e6237c8dec459c9ab6f7de2f0233da400b4a",
   "research/milestone-order2/exact-limit-lean/ClassLimit.lean": "da3c7a106ea99fc5bbfbe202e3cbf5aac88481d08f152a1d8bfa5b565d4feb5b",
   "research/milestone-order2/exact-limit-lean/ClassLimitFull.lean": "7b9a37d748fee4ef9366e51ccf4f5ed8865ca5eba1ed273ab711696f34790777",
-  "research/milestone-order2/exact-limit-lean/LimitFormula.lean": "e5b633f51b6a95863f1c11e1c3cabc59d09a45226a7ef70ab12e2fcc5f3529f8",
+  "research/milestone-order2/exact-limit-lean/LimitFormula.lean": "f39988d85d378a982657d5f82ce7427406022c16260b824b756334380fc488a1",
   "research/milestone-order2/exact-limit-lean/Excess.lean": "9cf3d932fed482c9743aa10c7ab2c7b175d05b900dd616f899a0448bbd36a406",
-  "research/milestone-order2/exact-limit-lean/Changed.lean": "10b8a77ae5e12b42aeba46b68136a33b0cececa73d0d1b02d5bc21299cc5d90b",
+  "research/milestone-order2/exact-limit-lean/Uncut.lean": "82ef22518b9406eb2abc468df2d7d17722bda5e0fe8aa547df2f2b1dbe4d6c47",
+  "research/milestone-order2/exact-limit-lean/Changed.lean": "1751b7bd8e0a1efdf8712800602f4a73813968e8afe3349d2e04adb62f264238",
   "physverify/solvers/vendor/clawpack/riemann/burgers_1D_py.py": "ca41bc4e29bfd911733e3ea85c6458e3e9411f2b2041b94f1f08c89d95cd2d42",
   "physverify/solvers/vendor/clawpack/pyclaw/limiters/tvd.py": "58d51bc57363921884265d071a75683bda0a9c32e44dc14a41fd15cd7409cb87",
   "physverify/solvers/vendor/clawpack/pyclaw/classic/solver.py": "a1e890b919f300726d2556aeef5724b0bbc7c063b48bb5744104c8e74d3bf0e2"
  },
- "check_py_sha256": "09eb5256d4b34929315d96afcd0d770b3a1d1c0d40676ce0114b18e90835f051",
+ "check_py_sha256": "6e1625518c6232200416794f33d3f1b18d27f3249e4c91d721944dea1d1c8665",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "command": "lean -j2 [-DwarningAsError=true, own modules] --root=DIR SOURCE -o OLEAN",
  "runs": {
   "PhysVerify/Harten": {
    "exit": 0,
-   "wall_s": 14.28,
-   "peak_kb": 2160516
+   "wall_s": 14.0,
+   "peak_kb": 2134296
   },
   "PhysVerify/BurgersOrder2": {
    "exit": 0,
-   "wall_s": 28.54,
-   "peak_kb": 2227860
+   "wall_s": 27.84,
+   "peak_kb": 2204816
   },
   "PyClawStep": {
    "exit": 0,
-   "wall_s": 3.9,
-   "peak_kb": 2161552
+   "wall_s": 3.91,
+   "peak_kb": 2133740
   },
   "Enough": {
    "exit": 0,
-   "wall_s": 52.67,
-   "peak_kb": 2239328
+   "wall_s": 24.28,
+   "peak_kb": 2210728
   },
   "NotAbove": {
    "exit": 0,
-   "wall_s": 25.97,
-   "peak_kb": 2208572
+   "wall_s": 28.25,
+   "peak_kb": 2220700
   },
   "ClassLimit": {
    "exit": 0,
-   "wall_s": 12.78,
-   "peak_kb": 2171448
+   "wall_s": 14.6,
+   "peak_kb": 2156104
   },
   "ClassLimitFull": {
    "exit": 0,
-   "wall_s": 49.88,
-   "peak_kb": 2391680
+   "wall_s": 89.42,
+   "peak_kb": 2376588
   },
   "LimitFormula": {
    "exit": 0,
-   "wall_s": 18.68,
-   "peak_kb": 2227972
+   "wall_s": 34.41,
+   "peak_kb": 2214384
   },
   "Excess": {
    "exit": 0,
-   "wall_s": 6.98,
-   "peak_kb": 2165028
+   "wall_s": 13.44,
+   "peak_kb": 2150904
+  },
+  "Uncut": {
+   "exit": 0,
+   "wall_s": 24.04,
+   "peak_kb": 2159892
   },
   "Changed": {
    "exit": 0,
-   "wall_s": 4.13,
-   "peak_kb": 2150588
+   "wall_s": 9.93,
+   "peak_kb": 2154148
   }
  },
- "wall_s": 217.8,
- "peak_kb": 2391680,
+ "wall_s": 284.1,
+ "peak_kb": 2376588,
  "axioms": {
   "pyclawStep_false": [
    "Classical.choice",
@@ -293,7 +299,7 @@
    "Quot.sound",
    "propext"
   ],
-  "StepCondition.le_of_sweby": [
+  "StepCondition.le_of_ge_near_zero": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -338,6 +344,56 @@
    "Quot.sound",
    "propext"
   ],
+  "uncut_cells": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "uncut_fails": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "uncut_no_range_limit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "uncut_no_tv_limit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "uncut_three": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "uncut_three_fails": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "entry7_three": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "entry8_three": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "entry7_no_limit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "entry8_no_limit": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "changed_ninth": [
    "Classical.choice",
    "Quot.sound",
@@ -364,6 +420,11 @@
    "propext"
   ],
   "changed_formula": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed_fix": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -468,6 +529,15 @@
     "formula_enough",
     "formula_not_above",
     "steep_formula"
+   ]
+  },
+  "entropy fix on, uncut limiter": {
+   "module": "Uncut",
+   "exit": 1,
+   "errors_in": [
+    "uncut_fails",
+    "uncut_no_range_limit",
+    "uncut_no_tv_limit"
    ]
   }
  }

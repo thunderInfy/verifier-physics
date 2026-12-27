@@ -65,7 +65,7 @@ def test_lean_rejected_every_changed_statement():
     """The changes still apply to the sources: check.mutate counts the text it replaces."""
     changed = ask("{n: [check.mutate(n)[0], check.mutate(n)[1] != check.SOURCES[m[0]].read_text(), m[4]]"
                   " for n, m in check.MUTANTS.items()}")
-    assert len(changed) == 7 and list(changed) == list(RECORD["changed_statements"])
+    assert len(changed) == 8 and list(changed) == list(RECORD["changed_statements"])
     for name, (module, differs, must_fail) in changed.items():
         run = RECORD["changed_statements"][name]
         assert differs and run["module"] == module and run["exit"] != 0 and must_fail in run["errors_in"]

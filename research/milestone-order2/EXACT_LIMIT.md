@@ -432,7 +432,7 @@ limit is larger than at 0.7. We have not analysed why. This is one smooth exampl
 
 ## Limiters that are not cut
 
-Everything above asks for phi(r) = 0 at r <= 0. PyClaw's Python limiter table (`tvd_dict` in `tvd.py`) also has formulas
+Everything above asks for phi(r) = 0 at r <= 0. PyClaw's Python limiter table (in `tvd.py`) also has formulas
 without that cut. Entry 7 is van Albada's formula at every r, phi_7(r) = (r^2 + r)/(1 + r^2), and entry 8 is
 phi_8(r) = (1 + r)(1 - |1 - r|^3/(1 + |r|^3))/2. Both are positive at every r < -1.
 
@@ -510,7 +510,7 @@ We ran the five cells through the vendored step in fractions, fix off, for r0 = 
 | 5 | -2 | no failure |
 | 12, 13, 14 | depends on the Courant number, < 0 | no failure |
 
-- NOT CHECKED: entries 11, 19, 20, 21, 22. They do not run in fractions on these data: 19 calls `numpy.choose`, the others
+- NOT CHECKED: entries 11, 19, 20, 21, 22. They do not run in fractions on these data: 19 calls numpy.choose, the others
   divide by zero.
 - "No failure" is about these 12 data sets only. It does not show that an entry is safe.
 - Entries 0 and 24 are not in the table, so PyClaw does not limit at all there (phi = 1). They fail too, which is no
@@ -543,7 +543,7 @@ For entry 7 the picture is different, and we do not know the exact limit.
   missing key raises an error.
 - **What PyClaw's own Burgers examples set.** Read on 2026-12-27, branch master:
   [`examples/burgers_1d/burgers_1d.py`](https://raw.githubusercontent.com/clawpack/pyclaw/master/examples/burgers_1d/burgers_1d.py)
-  sets `efix` to True and uses the van Leer limiter.
+  sets efix to True and uses the van Leer limiter.
   [`fvmbook/chap11/burgers/burgers1D.py`](https://raw.githubusercontent.com/clawpack/pyclaw/master/fvmbook/chap11/burgers/burgers1D.py)
   sets it to True and uses MC. Neither meets this. We found these two by file name and did not search the contents of the other examples.
 - **Upstream today.** In

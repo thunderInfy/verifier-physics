@@ -60,7 +60,7 @@ def test_the_search_with_the_fix_on_and_its_control():
 
 def test_the_note():
     section = " ".join(NOTE.split("\n## Limiters that are not cut")[1].split("\n## ")[0].split())
-    for words in ("e = lam^2 (2 - lam) phi(-2)/8", "87/100", "SEARCHED", "`uncut_fails`", "`efix`",
+    for words in ("e = lam^2 (2 - lam) phi(-2)/8", "87/100", "SEARCHED", "`uncut_fails`", "sets efix to True",
                   "NOT CHECKED: entries 11, 19, 20, 21, 22"):
         assert words in section, words
     for _, lam, e in U.three_cells(lams=(Fr(1, 2), Fr(7, 8), Fr(1))):

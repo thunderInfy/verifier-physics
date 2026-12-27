@@ -12,7 +12,8 @@ The same limit 1 - P/8 is proved for our step with any limiter of a class ("The 
 For limiters of the class whose phi(r)/r is not largest near r = 0, one inequality gives the exact limit ("The exact limit
 for the whole class"). For van Albada's formula, set to 0 for r <= 0, the limit is 7/8. The inequality can be solved for lam,
 which gives the limit as a formula in phi. If phi(1) = 1, no limit is above 47/48, for (R) or for (T) ("The limit as a
-formula in phi").
+formula in phi"). Without the cut and with the entropy fix off there is no safe lam at all ("Limiters that are not cut at
+r <= 0").
 
 The hand proof, its sources and the prior art are in [EXACT_LIMIT.md](../EXACT_LIMIT.md). Lean 4.30.0-rc1, 2026-12-27.
 
@@ -305,6 +306,7 @@ theorem vanAlbada_tv_iff (efix : Bool) (lam : α) :
 
 As usually printed, (r^2 + r)/(1 + r^2) is positive for r < -1, and then it is outside the class. Entry 7 of the limiter table
 in PyClaw 5.15.0 evaluates the printed formula at every r. So these theorems are about our formula, and not about that entry.
+For that entry see "Limiters that are not cut at r <= 0".
 
 At lam = 0.876, just above 7/8, both properties fail on explicit data. The third cell leaves the range by about 5.6e-7:
 
@@ -457,6 +459,82 @@ theorem excess_attained :
     ((9 / 10 : α) - (1 - 1 / 8)) ^ 2 / (2 * (9 / 10)) = 1 / 2880
 ```
 
+## Limiters that are not cut at r <= 0
+
+From `Uncut.lean`, with the entropy fix off. Let phi be any function with phi(r0) > 0 at one r0 < -1. It need not be in the
+class, and nothing is assumed about its other values. Then five cells break both properties at every Courant number in (0, 1]:
+
+```lean
+def uncutData (m r0 : α) : ZMod 5 → α := ![-m, -m, m, m + 2 * m / r0, m + 2 * m / r0]
+
+theorem uncut_cells (φ : α → α) {ν m r0 : α} (hm : 0 < m) (hr : r0 < -1) :
+    classStep φ false ν (uncutData m r0) 1 = -m ∧
+    classStep φ false ν (uncutData m r0) 2 =
+      m + ν * (m + m / r0) * (1 - ν * (m + m / r0)) * (m / -r0) * φ r0
+
+theorem uncut_fails {φ : α → α} {r0 nu lam : α} (hr : r0 < -1) (hφ : 0 < φ r0) (hnu : 0 < nu) (h0 : 0 < lam)
+    (h1 : lam ≤ 1) :
+    (∀ j, nu * |uncutData (lam / nu) r0 j| ≤ lam) ∧
+    ¬ InRange (uncutData (lam / nu) r0) (classStep φ false nu (uncutData (lam / nu) r0)) ∧
+    ¬ TV (classStep φ false nu (uncutData (lam / nu) r0)) ≤ TV (uncutData (lam / nu) r0)
+```
+
+So no lam > 0 is safe, for the range or for the total variation:
+
+```lean
+theorem uncut_no_range_limit {φ : α → α} {r0 lam : α} (hr : r0 < -1) (hφ : 0 < φ r0) (h0 : 0 < lam) :
+    ¬ ∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      InRange u (classStep φ false nu u)
+
+theorem uncut_no_tv_limit {φ : α → α} {r0 lam : α} (hr : r0 < -1) (hφ : 0 < φ r0) (h0 : 0 < lam) :
+    ¬ ∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep φ false nu u) ≤ TV u
+```
+
+If phi(-2) > 0, three cells are enough, and one step only makes the extremes larger:
+
+```lean
+def threeCells (m : α) : ZMod 3 → α := ![-m, m, 0]
+
+theorem uncut_three (φ : α → α) (ν : α) {m e : α} (hm : 0 < m) (he : e = ν * m ^ 2 * (2 - ν * m) * φ (-2) / 8) :
+    classStep φ false ν (threeCells m) = threeCells (m + e)
+
+theorem uncut_three_fails {φ : α → α} (hφ : 0 < φ (-2)) {ν m e : α} (hν : 0 < ν) (hm : 0 < m) (h2 : ν * m < 2)
+    (he : e = ν * m ^ 2 * (2 - ν * m) * φ (-2) / 8) :
+    ¬ InRange (threeCells m) (classStep φ false ν (threeCells m)) ∧
+    0 < e ∧ TV (classStep φ false ν (threeCells m)) = TV (threeCells m) + 4 * e
+```
+
+Entries 7 and 8 of the limiter table in PyClaw 5.15.0 have such formulas, with phi(-2) = 2/5 and phi(-2) = 1:
+
+```lean
+def entry7 (r : α) : α := (r ^ 2 + r) / (1 + r ^ 2)
+
+def entry8 (r : α) : α := 1 / 2 * (1 + r) * (1 - |1 - r| ^ 3 / (1 + |r| ^ 3))
+
+theorem entry7_three (ν : α) {m e : α} (hm : 0 < m) (he : e = ν * m ^ 2 * (2 - ν * m) / 20) :
+    classStep entry7 false ν (threeCells m) = threeCells (m + e)
+
+theorem entry8_three (ν : α) {m e : α} (hm : 0 < m) (he : e = ν * m ^ 2 * (2 - ν * m) / 8) :
+    classStep entry8 false ν (threeCells m) = threeCells (m + e)
+
+theorem entry7_no_limit {lam : α} (h0 : 0 < lam) :
+    (¬ ∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      InRange u (classStep entry7 false nu u)) ∧
+    ¬ ∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep entry7 false nu u) ≤ TV u
+
+theorem entry8_no_limit {lam : α} (h0 : 0 < lam) :
+    (¬ ∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      InRange u (classStep entry8 false nu u)) ∧
+    ¬ ∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep entry8 false nu u) ≤ TV u
+```
+
+These theorems are about our step with these formulas. `uncut_limiters.py` compares that step with the vendored code for both
+entries, in fractions. With the fix on, the statement of `uncut_fails` is false (`changed_fix` below), and we have no limit
+for these entries in Lean. The note says what is known and what PyClaw's own examples use.
+
 ## Axioms and proof
 
 For every theorem above Lean prints `depends on axioms: [propext, Classical.choice, Quot.sound]`. There is no `sorry`,
@@ -478,11 +556,11 @@ The proof follows the note, with these differences.
 
 ## The recorded run
 
-`check.json`: ten modules, one Lean process at a time, 217.8 s in all, peak 2.28 GiB. That includes `Harten.lean` and
+`check.json`: eleven modules, one Lean process at a time, 284.1 s in all, peak 2.27 GiB. That includes `Harten.lean` and
 `BurgersOrder2.lean`, compiled from source and unchanged.
 
 Each change below is made in the Lean source, and the proof is kept. The first three are in `Enough.lean`, the next two in
-`ClassLimitFull.lean`, the last two in `LimitFormula.lean`. Lean rejects all seven.
+`ClassLimitFull.lean`, the next two in `LimitFormula.lean`, the last in `Uncut.lean`. Lean rejects all eight.
 
 | change | errors in |
 |---|---|
@@ -493,9 +571,10 @@ Each change below is made in the Lean source, and the proof is kept. The first t
 | first-order term of StepCondition doubled | `StepCondition.mono`, `StepCondition.le_one`, `StepCondition.le_of_slope`, `two_speeds`, `full_fails`, `vanAlbada_stepCondition`, `steep_stepCondition`, `steep_condition_iff` |
 | 23/24 for 47/48 | `StepCondition.le_of_one`, `one_fails`, `quad_condition_iff` |
 | 16 for 8 in the formula | `stepCondition_iff_formula`, `StepCondition.le_of_one`, `quad_condition_iff`, `formula_enough`, `formula_not_above`, `steep_formula` |
+| entropy fix on, uncut limiter | `uncut_fails`, `uncut_no_range_limit`, `uncut_no_tv_limit` |
 
 A failing proof does not show that the changed statement is false. `Changed.lean` proves that it is false in
-six of the seven cases. For 9/10 in place of 7/8 we know only that the proof fails; whether the changed statement is
+seven of the eight cases. For 9/10 in place of 7/8 we know only that the proof fails; whether the changed statement is
 false is not known. Four are refuted for (R) with the fix off, on the data below. The cell shown is the third one, counted from 1:
 
 | change | theorem | limiter | nu | data | that cell becomes |
@@ -505,16 +584,20 @@ false is not known. Four are refuted for (R) with the fix off, on the data below
 | nu \|s_j\| for nu \|u j\| in (R) | `changed_speed` | minmod | 7/4 | [-1, 2, -1, 0] | 5/2 |
 | first-order term of StepCondition doubled | `changed_step` | 2 at r = 1, 0 elsewhere | 1 | [9/10, 9/10, 67/90, 53/90, 53/90, 53/90] | 9/10 + 14/2025 |
 
-The last two are statements about `StepCondition`, and min(r^2, 1) refutes both:
+Two are statements about `StepCondition`, and min(r^2, 1) refutes both:
 
 - 23/24 for 47/48 (`changed_bound`): the condition holds at lam = 47/48, which is above 23/24.
 - 16 for 8 in the formula (`changed_formula`): at lam = 95/96 the changed formula holds and the condition does not.
+
+The last one is refuted with the fix on (`changed_fix`): with phi = 1 at r = -2 and 0 elsewhere, nu = 1 and lam = 1/2, the
+five cells [-1/2, -1/2, 1/2, 0, 0] become [-1/2, -3/8, 27/64, 5/64, -1/8], and no cell leaves its range.
 
 ## Not covered
 
 - Floating-point arithmetic.
 - The infinite line, or other boundary conditions.
 - Other equations, other PyClaw limiters and the Fortran kernel.
+- Limiters that are not cut at r <= 0, with the entropy fix on.
 - (T) for lam between 7/8 and 1, when the condition holds and phi(r)/r does not come close to any Q >= 1 near 0.
   This includes min(r^2, 1) for lam above 7/8 and at most 47/48.
 - Whether van Leer attains the excess bound.
@@ -531,6 +614,6 @@ uv run python research/milestone-order2/exact-limit-lean/check.py
 ```
 
 With a built Mathlib of the same version elsewhere, skip the first line and add `--packages DIR`, where DIR is its
-`.lake/packages`. The run takes about 4 to 11 minutes, depending on the machine's load. With `--write` it is recorded in `check.json`.
+`.lake/packages`. The run takes about 4 to 14 minutes, depending on the machine's load. With `--write` it is recorded in `check.json`.
 `tests/test_order2_exact_limit_lean.py` compares the record with the files, without Lean, and runs the Python side of
 the comparison again. CI does not run Lean on this proof.
