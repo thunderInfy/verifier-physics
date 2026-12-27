@@ -59,83 +59,73 @@ and minmod reaches it. If $\varphi(1)=1$, both properties fail for some data at 
 to $0$ for $r\le0$, has exactly this limit, $47/48$, for both. On the one smooth example we ran, with each limiter just below its own limit, the $L^1$ error of this limiter (the
 average over cells) was the largest of three limiters on every grid, and $9.1$ times minmod's on $2048$ cells (measured).
 
-\paragraph{A tool that computes the limit.} A second program takes a piecewise rational limiter. It returns the exact limit
-$C^*$, a rational or an algebraic number, with a Lean proof for the range. It refuses input that leaves a gap, overlaps, has a pole or is
-outside the class, and its format cannot express a limiter that is nonzero at some $r<0$. The answer PROVED means that Lean
-accepted $C^*$ as the exact limit for the range. For the total variation the tool's proof gives the same limit if $C^*\le7/8$;
-if $C^*>7/8$ it shows only that the total variation does not rise up to $7/8$ and rises for some data above $C^*$, which is
-true but weaker than the theorem above. The search is not trusted. Lean's kernel and Mathlib are, and so are our Lean definitions and the code that reads Lean's output.
-
-We tested it on two lists that we wrote ourselves. Inputs and expected answers were fixed by hash before the frozen tool ran on
-them, once each. A case counts as seen if the tool's author had already run the same function or one with the same limit. Of the
-unseen cases, $10$ of $10$ came out as expected: four limits, $1175/1344$, $3000007/4000008$, $31/32$ and the irrational
-$0.97729846\ldots$, each proved in Lean, and six refusals. Of the seen cases, $18$ of $19$ did. The miss is an error in our
-frozen answer: we had expected the limit $1$ for $r^2/(1+r)$, but this function exceeds $2$ (it is $25/6$ at $r=5$), so the
-tool was right to refuse it. The evidence rests on the four unseen limits. The refusals are weak evidence, and the seen cases
-are only a regression check. Our marks do not cover random runs of the search that the author did not record.
-
-Counted by function alone, after the results, $21$ of the $22$ distinct functions absent from the author's recorded files came out
-as expected; several share a limit with a case the author ran.
+\paragraph{A tool that computes the limit.} A second program takes a piecewise rational limiter of the class and returns the
+exact limit $C^*$, a rational or an algebraic number, with a Lean proof for the range. It refuses input that leaves a gap,
+overlaps, has a pole or is outside the class. For the total variation the proof gives the same limit if $C^*\le7/8$; if
+$C^*>7/8$ it shows only that the total variation does not rise up to $7/8$ and rises for some data above $C^*$.
+The search is not trusted; Lean's kernel, Mathlib, our Lean definitions and the code that reads Lean's
+output are. We ran the frozen tool once on each of two lists that we wrote ourselves, with inputs and expected answers
+fixed by hash before.
+A case counts as seen if the tool's author had already run the same function or one with the same limit, as far as the runs were
+recorded. Of the unseen cases, $10$ of $10$ came out as expected: four limits, $1175/1344$, $3000007/4000008$, $31/32$ and the
+irrational $0.97729846\ldots$, each proved in Lean, and six refusals, which are weak evidence. Of the seen cases, only a regression
+check, $18$ of $19$ did. The miss is our error: we had expected the limit $1$ for $r^2/(1+r)$, but this function is $25/6$ at
+$r=5$, above $2$, so the tool rightly refused it. Counted by function alone, after the results,
+$21$ of the $22$ distinct functions absent from the author's files did; several share a limit
+with a case the author ran.
 
 \paragraph{Linear advection loses nothing.} For $u_t+u_x=0$ the same limited step, with any limiter of the class, keeps both
-properties up to Courant number $\nu=1$. This is classical~\cite{harten1983,sweby1984}; we claim nothing here. By hand, not in
-Lean, the reason is that the new value is $u_i-K(u_i-u_{i-1})$ with
+properties up to Courant number $\nu=1$. This is classical~\cite{harten1983,sweby1984}; we claim nothing here. The reason (by hand)
+is that the new value is $u_i-K(u_i-u_{i-1})$ with
 $K=\nu\bigl[1+\tfrac{1-\nu}2\bigl(\varphi(r)/r-\varphi(r_-)\bigr)\bigr]$, where $r$ and $r_-$ are the ratios at the right and
 left faces of the cell. Both terms lie in $[0,2]$, so $K$ lies in $[\nu^2,\nu(2-\nu)]\subset[0,1]$. So the loss on
 Burgers' equation comes from the wave speed changing between faces.
 
-\paragraph{Any flux.} Take the same step for $u_t+f(u)_x=0$ with any function $f$, the entropy fix off and a limiter of the same
-class. We ask only for a number $C\ge0$ with $\lambda|f(u_i)-f(u_j)|\le C\,|u_i-u_j|$ for any two cell values of the data. Which $C$
-are safe for all such $f$ and all periodic data at once? One fixed flux can have a larger limit. The range is kept exactly when
-$C+\varphi(r)/(8r)\le1$ for every $r>0$, so its limit is $1-\frac18\sup_{r>0}\varphi(r)/r$. The total variation does not rise
-exactly when this holds and also
+\paragraph{Any flux.} Take the same step for $u_t+f(u)_x=0$, with the entropy fix off, a limiter of the same class, and data with
+$\lambda|f(u_i)-f(u_j)|\le C\,|u_i-u_j|$ for any two cell values. Which $C\ge0$ are safe for all $f$ and
+all such data at once? (One fixed flux can have a larger limit.) The range is kept exactly when $C+\varphi(r)/(8r)\le1$ for every $r>0$, so its limit
+is $1-\frac18\sup_{r>0}\varphi(r)/r$. The total variation does not rise exactly when this holds and also
 \begin{equation}\label{eq:anyflux}
   C+\frac{r\,\varphi(1/r)}8+\frac{\varphi(s)}{8s}-C(1-C)\,\varphi(r)\;\le\;1\qquad\text{for all }r,s>0 .
 \end{equation}
-Both conditions are proved in Lean. With minmod the limit is $7/8$ for the range (by hand from the condition) and
-$\sqrt3/2=0.8660\ldots$ for the total variation (in Lean), so between the two the range is kept and the total variation can rise.
-The reason is that one jump can be the upwind neighbour of both faces next to it, while its own speed, times $\lambda$, is $C$. That
-needs speeds $-\frac12,C,\frac12$ on three jumps of one sign in a row, which a convex flux does not allow. If $f$ must be convex on
-the whole line, the range condition stays, $\varphi(s)/(8s)$ in~\eqref{eq:anyflux} gets the factor $4C(1-C)\le1$, and minmod's
-limit for the total variation becomes $7/8$, as for the range. Any limiter of the class with $\varphi(r)/r=\varphi(1/r)$ for $r>0$, such as minmod, MC, van Leer or textbook
-superbee, then has one limit for both. Not every limiter of the class does: with $\varphi(r)=r$ on $(0,1]$ and $0$ elsewhere,
-$C=7/8$ keeps the range for every flux, but for some convex flux the total variation rises. All this about convex fluxes is in
-Lean. So are the limits for the total variation over all fluxes with van Leer, MC, textbook superbee and Koren, all $3/4$, and with
-$\min(1,2r)$, $\sqrt2/2$. For $\min(r^2,1)$ the $47/48$ on Burgers' equation becomes $7/8$ for the range and $0.8451\ldots$ for the
-total variation over all fluxes (both by hand from the conditions). Burgers' equation is a case, since $\lambda|u_j|\le C$ in every
-cell gives the bound. For it these conditions are only enough, and the exact limits are those given above.
+Both conditions are proved in Lean. With minmod the limit is $7/8$ for the range (by hand from the condition) but
+$\sqrt3/2=0.8660\ldots$ for the total variation (in Lean), because one jump can be the upwind neighbour of both faces
+next to it, while its own speed, times $\lambda$, is $C$. That needs $-\frac12,C,\frac12$ for $\lambda$ times the speeds of three
+jumps of one sign in a row, which a convex flux does not allow. For $f$ convex on the whole line the range condition stays,
+$\varphi(s)/(8s)$ in~\eqref{eq:anyflux} gets the factor $4C(1-C)$, and minmod has $7/8$ for both. Any limiter of the
+class with $\varphi(r)/r=\varphi(1/r)$ for $r>0$ then has one limit for both. The whole class does not: with $\varphi(r)=r$ on
+$(0,1]$ and $0$ elsewhere, $C=7/8$ keeps the range, yet the total variation rises for some convex flux (all in Lean, but
+minmod's range by hand). Over all fluxes $\min(r^2,1)$ has $7/8$ for the range and $0.8451\ldots$ for the total variation (both by
+hand), against $47/48$ on Burgers' equation, which is a case because $\lambda|u_j|\le C$ gives the bound; there these conditions
+are only enough.
 
 \paragraph{Limiters that are not cut at $r\le0$.} If $\varphi(r_0)>0$ at one $r_0<-1$ and the entropy fix is off, both
 properties fail for some data at every $C$ in $(0,1]$ (proved in Lean). Entries~7 (van Albada's formula as usually printed)
 and~8 of PyClaw's table are of this kind. With entry~7 and $\lambda=1$, the three periodic cells $-\frac12,\frac12,0$ become
 $-\frac12-\frac3{160},\,\frac12+\frac3{160},\,0$. This is not a bug: a user has to turn the fix off and choose one of these
 entries. With the fix on, entry~7 fails at $C=0.87$ (exact computation in PyClaw's own code), below the $7/8$ of the cut
-formula; its exact limit is open for both properties.
+formula.
 
 \paragraph{How much it matters.} By default PyClaw uses minmod and aims at Courant number $0.9$. That is its own measure, taken
 from the interface speeds $s$ and not from the cell values, so it is not directly comparable with $7/8$. Since $|s|\le\max|u|$,
 though, a step that reaches $0.9$ by it has $\lambda\max|u|\ge0.9$, which is above $7/8$. PyClaw claims neither property there,
-so this is not a bug.
-
-The damage from the correction is small. If $\lambda\max|u|\le0.9$, a cell leaves the range by at most $1/2880$ of $\max|u|$
+so this is not a bug. The damage from the correction is small. If $\lambda\max|u|\le0.9$, a cell leaves the range by at most $1/2880$ of $\max|u|$
 with minmod, which reaches this value, and by at most $1/80$ with any limiter of the class (proved in Lean),
-which leaves out entries~7 and~8 as they stand. MC, the second entry and
-textbook superbee reach $1/80$ on an example we computed exactly. For van Leer we do not know the largest value. At $0.9$ by
+which leaves out entries~7 and~8. MC, the second entry and
+textbook superbee reach $1/80$ on an example we computed exactly. At $0.9$ by
 PyClaw's own measure, the largest excess we found with minmod on data of one sign was about $1\%$ of $\max|u|$ (a numerical
-search, so larger ones may exist). Data of both signs can do worse for a reason that has nothing to do with the correction
+search, so larger ones may exist). Data of both signs can do worse, for a reason unrelated to the correction
 (Section~\ref{sec:burgers}).
 
 \paragraph{What was known.} Harten's lemma~\cite{harten1983} gives the method of proof. Sweby~\cite{sweby1984} gives
 sufficient conditions for a scheme whose ratio $r$ is defined differently. LeVeque~\cite[\S12.8]{leveque2002} shows that
 this step does not raise the total variation of monotone data at Courant numbers below $1/2$, when the wave speed keeps one
-sign. For any flux, our proof that~\eqref{eq:anyflux} is enough uses the kind of condition in Jameson and
-Lax~\cite[Theorem~E]{jamesonlax1986}, whose corrigendum we have not seen: each new difference is a combination of old ones with
-non-negative coefficients. The closest result we read is by Tadmor~\cite[Lemma~2.2, Corollary~2.3]{tadmor1984}, an exact condition
-for three-point conservative schemes; its necessity uses data with one nonzero jump, where our limiter is $0$, so here it gives
-only $C\le1$. Osher and Tadmor~\cite{oshertadmor1988}, of which we read Sections~1 to~4, prove that a Courant limit of $2/3$ is
-enough for some five-point second-order schemes with any scalar flux, and say that it can be improved. We searched for an exact step limit over a class of limiters for a nonlinear equation, and found none in what we could
-read. Some relevant papers we have not read, among others Jiang~\cite{jiang2009}, who treats van Leer's limiter, and a
-comparison of limiters by Kemm~\cite{kemm2011}. Of a review of TVD schemes~\cite{zhang2015} we have read only the first part.
+sign. We prove~\eqref{eq:anyflux} enough with a condition like that of Jameson and
+Lax~\cite[Theorem~E]{jamesonlax1986} (corrigendum not seen). The closest result we read, by
+Tadmor~\cite[Lemma~2.2, Corollary~2.3]{tadmor1984}, is exact for three-point conservative schemes; for our step its argument gives
+only $C\le1$. Osher and Tadmor~\cite{oshertadmor1988} prove $2/3$ enough for some five-point second-order schemes with any scalar
+flux. We searched for an exact step limit over a class of limiters for a nonlinear equation, and found none in what we could
+read. Section~\ref{sec:notshown} lists papers we have not read.
 
 \subsection{Two MUSCL schemes}
 \label{sec:muscl}
