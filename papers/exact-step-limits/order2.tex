@@ -128,7 +128,12 @@ search, so larger ones may exist). Data of both signs can do worse for a reason 
 \paragraph{What was known.} Harten's lemma~\cite{harten1983} gives the method of proof. Sweby~\cite{sweby1984} gives
 sufficient conditions for a scheme whose ratio $r$ is defined differently. LeVeque~\cite[\S12.8]{leveque2002} shows that
 this step does not raise the total variation of monotone data at Courant numbers below $1/2$, when the wave speed keeps one
-sign. We searched for an exact step limit over a class of limiters for a nonlinear equation, and found none in what we could
+sign. For any flux, our proof that~\eqref{eq:anyflux} is enough uses the kind of condition in Jameson and
+Lax~\cite[Theorem~E]{jamesonlax1986}, whose corrigendum we have not seen: each new difference is a combination of old ones with
+non-negative coefficients. The closest result we read is by Tadmor~\cite[Lemma~2.2, Corollary~2.3]{tadmor1984}, an exact condition
+for three-point conservative schemes; its necessity uses data with one nonzero jump, where our limiter is $0$, so here it gives
+only $C\le1$. Osher and Tadmor~\cite{oshertadmor1988}, of which we read Sections~1 to~4, prove that a Courant limit of $2/3$ is
+enough for some five-point second-order schemes with any scalar flux, and say that it can be improved. We searched for an exact step limit over a class of limiters for a nonlinear equation, and found none in what we could
 read. Some relevant papers we have not read, among others Jiang~\cite{jiang2009}, who treats van Leer's limiter, and a
 comparison of limiters by Kemm~\cite{kemm2011}. Of a review of TVD schemes~\cite{zhang2015} we have read only the first part.
 
