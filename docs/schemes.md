@@ -122,7 +122,7 @@ The time stepper is forward Euler, SSP-RK2 or SSP-RK3 (Shu-Osher), recognised by
 For this scheme on Burgers, with nu = lam*max\|u\| of the initial data, 2/3 is the largest step limit that keeps the final value
 in range for all data, for forward Euler and SSP-RK2 (5 or more cells) and SSP-RK3 (7 or more). So on those grids, with lo < hi,
 every cfl above 2/3 is `REFUTED`, by data that are replayed; the theorem alone refutes nothing. With fewer cells stated, or more
-than 1000 (not replayed), the row is `UNKNOWN`. RK2 fails at every nu in (2/3, 1). For RK3 that is a conjecture. Just above 2/3
+than 1000 (not replayed), the row is `UNKNOWN`. On those grids RK2 and RK3 fail at every nu in (2/3, 1). Just above 2/3
 the overshoot can be far below the rounding of double precision (about 1.5e-17 at nu = 2/3 + 1/15000 for RK3): near 2/3 a run in
 doubles may not show it. The claim is about a limit on lam, not about one run or one initial state. The closest work we read is
 Fekete, Ketcheson and Lóczi (2018), who give sharp step sizes of this kind for whole classes of limited upwind problems; what we

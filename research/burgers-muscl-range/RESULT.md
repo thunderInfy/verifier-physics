@@ -20,7 +20,8 @@ step in time: this is not the MUSCL-Hancock scheme of `research/muscl-hancock/`,
 
 ## Statements
 
-All over any linearly ordered field (so ℚ and ℝ), except `rk3_fails`, where the field is also Archimedean (ℚ and ℝ are).
+All over any linearly ordered field (so ℚ and ℝ), except `rk3_fails`, `rk3_fails_close` and `rk3_range_iff`, where the field is also
+Archimedean (ℚ and ℝ are).
 
 1. `stage_local`: if M ≥ 0, the five cells i−2, ..., i+2 are at most M in size, λ ≥ 0 and λM ≤ 2/3, then
    min(u_{i−1}, u_i, u_{i+1}) ≤ v ≤ max(u_{i−1}, u_i, u_{i+1}).
@@ -34,14 +35,17 @@ All over any linearly ordered field (so ℚ and ℝ), except `rk3_fails`, where 
 6. `rk2_range`, `rk2_range_written`: statement 3 for SSP-RK2 (`ssprk22`).
 7. `rk2_fails`: for N ≥ 5 and every ν with 2/3 < ν < 1 there are data in [0, 1], with 1 taken, whose value after one whole step of
    SSP-RK2 with λ = ν is above 1 in some cell.
-8. `rk3_fails`: the same for SSP-RK3, N ≥ 7 and 2/3 < ν ≤ 2/3 + 1/384, over an Archimedean field. `rk3_fails_param` covers only
-   ν = 2(1 + q²)/3 with q in the field, 0 < q ≤ 1/16, over any ordered field, with data in [1 − 2e, 1] for any 0 < e ≤ q.
+8. `rk3_fails`: the same for SSP-RK3, N ≥ 7 and every ν with 2/3 < ν < 1, over an Archimedean field. `rk3_fails_close`: the data can
+   be taken in [1 − ρ, 1] for any ρ > 0. `rk3_fails_param` covers only ν = 2(1 + q²)/3 with q in the field, 0 < q ≤ 1/16, over any
+   ordered field, with data in [1 − 2e, 1] for any 0 < e ≤ q.
 9. `euler_step_limit`, `rk2_step_limit` (N ≥ 5), `rk3_step_limit` (N ≥ 7): for lo < hi and c > 0, the final value stays in [lo, hi]
    for all data in [lo, hi] and all λ ≥ 0 with λ max(|lo|, |hi|) ≤ c, if and only if c ≤ 2/3.
+10. `rk3_range_iff`: one given λ. For N ≥ 7, lo < hi, λ ≥ 0 and λ max(|lo|, |hi|) < 1, the final value of SSP-RK3 stays in [lo, hi]
+    for all data in [lo, hi] if and only if λ max(|lo|, |hi|) ≤ 2/3.
 
 For this scheme on Burgers, with ν = λ max|u| of the initial data, 2/3 is the largest step limit that keeps the final value in range
-for all data, for forward Euler, SSP-RK2 and SSP-RK3. RK2 fails at every ν in (2/3, 1). For RK3 that is a conjecture. Statements 7 to
-9 are about the final value, and say nothing about which inner stage leaves the range.
+for all data, for forward Euler, SSP-RK2 and SSP-RK3. RK2 (N ≥ 5) and RK3 (N ≥ 7) fail at every ν in
+(2/3, 1). Statements 7 to 10 are about the final value, and say nothing about which inner stage leaves the range.
 
 ## Proof
 
@@ -82,7 +86,7 @@ max(|lo|, |hi|) bounds that data at every stage. SSP-RK2 is the same. This argum
 and Example 3 (pp. 929–932), gives it for norms and convex functionals, with SSP-RK3 as an example, and credits the idea to Shu and
 Osher (we have not read those papers). That proposition assumes the Euler bound for every vector; ours holds for data in [lo, hi].
 
-**Statements 7 to 9.** The hand proofs are in `ABOVE_TWO_THIRDS.md`, with what the Lean proofs do differently.
+**Statements 7 to 10.** The hand proofs are in `ABOVE_TWO_THIRDS.md`, with what the Lean proofs do differently.
 
 ## What is known already
 
@@ -156,12 +160,14 @@ We have not found this statement for this scheme in what we read.
   checker computes, on ties, sign changes, faces of equal size, zero data and seeded random states.
 - SSP-RK3 above 2/3: exact replays of the whole step find data in [lo, hi] with a value of the new time level outside it, at
   λM = 43/50, 9/10, 19/20, 1, 11/10 and 6/5. They come from a limited search and say nothing about the values in between.
-  That SSP-RK3 fails at **every** ν in (2/3, 1) is a conjecture; it is proved up to 2/3 + 1/384.
+  Below 1 statement 8 covers every value; at 1, 11/10 and 6/5 we have only these replays.
+- The same test file replays the data of the RK3 proof for 2/3 + 1/384 ≤ ν < 1 on seven cells, at a spread of ν, and compares the
+  stages with the formulas of `ABOVE_TWO_THIRDS.md`.
 - SSP-RK3 above 2/3 on 5 or 6 cells, and SSP-RK2 on 4: open. The data of the proofs do not overshoot there for the values tried.
 
 ## Not claimed
 
-- That SSP-RK3 leaves the range at each single λM between 2/3 + 1/384 and 1. `rk3_step_limit` is about a limit on λM.
+- That SSP-RK2 or SSP-RK3 leaves the range at each single λM ≥ 1. The step limits are about a limit on λM.
 - That a given run with λM > 2/3 leaves its range. The failures are for data made for the purpose, and just above 2/3 the overshoot
   can be far below the rounding of double precision.
 - TVD.

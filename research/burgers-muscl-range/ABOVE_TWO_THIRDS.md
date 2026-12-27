@@ -3,7 +3,8 @@
 The scheme and the notation of `RESULT.md`. Data in [0, 1] with largest value 1, so ν = λM = λ. The proofs give, for ν above 2/3,
 data whose **final** value after one whole step is above 1. Nothing is said about which inner stage leaves the range.
 
-The Lean proofs are in `lean/PhysVerify/BurgersRange.lean`: `rk2_fails`, `rk3_fails` and the step limits. They follow the text below
+The Lean proofs are in `lean/PhysVerify/BurgersRange.lean`: `rk2_fails` and `rk3_fails` (every ν in (2/3, 1)), the step limits, and
+`rk3_range_iff`. RK3 is done in three ranges of ν, one section each. The derivations below are by hand; the Lean proofs follow them
 with the changes listed at the end. Where the two differ, the Lean file is the proof. The checker cites the range theorems and the
 step limits, not `rk2_fails` and `rk3_fails`; above 2/3 it refutes by an exact replay of the data.
 
@@ -78,6 +79,71 @@ and the final overshoot is 2/3 of it. It is positive: Dq² > 2.7·10⁻⁵νe⁴
 
 The overshoot is tiny: at q = e = 1/100, that is ν = 2/3 + 1/15000, it is about 1.5·10⁻¹⁷.
 
+## RK3, 2/3 + 1/384 ≤ ν ≤ 17/25
+
+Two equal cells: t = 0, and any 0 < e ≤ 1/50 works. This is the pattern of the last section with k = m = 1, and the three stages are
+the same step by step; only the numbers differ. Lean: `rk3_fails_mid`, on the same lemma `rk3_dip`. The bounds below are the ones
+Lean checks. Write x = νe ≤ 17/1250 and X = νe².
+
+**Stage 1.** d = X/4, y = (1 − ν)e + X/4, w = e − X/4. As 1 − ν ≥ 8/25, y ≥ 2d; as 2(1 − ν) < 0.662, w ≥ 2y − d.
+
+**Stage 2.** D = νd²/64 = Xx²/1024, and 4y₂ = XT with
+
+    T = 17x²/256 + ((1 − ν)/2 − x/8)²/4 − (3ν/2 − 1)/4.
+
+Here 0.158 ≤ (1 − ν)/2 − x/8 ≤ 1/6 − 1/768 and 1/256 ≤ 3ν/2 − 1 ≤ 1/50, so 1/1000 ≤ T ≤ 6/1000. As x² < 0.0002, y₂ ≥ 2D.
+
+**Stage 3.** As before, with 0 ≤ g₂ ≤ y₂, the overshoot is positive if D(3ν/2 − 1) > ν(17D²/16 + y₂²/4). Divide by Xx²:
+
+    (3ν/2 − 1)/1024 > 17Xνx²/(16·1024²) + T²/64.
+
+The left side is at least 3.8·10⁻⁶. On the right T²/64 ≤ 5.7·10⁻⁷ and the other term is below 2·10⁻¹⁰.
+
+## RK3, 17/25 ≤ ν < 1
+
+A second pattern. Above, u_R stays well below u_P after stage 1. Here the dip is chosen so that after stage 1 the value at R is
+at least the value at P. Then both cells have slope 0, and stage 2 takes four times as much from Q. Lean: `rk3_fails_high`, on the
+lemma `rk3_dip_low`. The formulas and the bounds below are the ones Lean checks.
+
+Let r = 1 − ν ≤ 8/25 and p = 2ν − 1 ≥ 9/25. Any 0 < a ≤ r/20 works, so a ≤ 2/125. Put
+
+    C = 1 + r²/2 − 3p²/4,   η = νaC,   b = (p − η)a,   e = (a + b)/2,   s = a − b,
+
+and take the data v_R = 1 − e, v_{R+1} = 1 − (e + s), all other cells 1. So a = e + s/2 and b = e − s/2 are the losses at the two
+faces of R. As 0 ≤ C ≤ 1, we have 0 ≤ η ≤ 2/125 and 1/3 ≤ p − η ≤ 1, so 0 ≤ s ≤ e, e ≥ 2a/3 and e + s ≤ 2a.
+
+**Stage 1.** v_Q = 1, v_P = 1 − d, v_R = 1 − y with d = νb²/4 and
+
+    y = e − νa + ν(a²/2 + s²/16 − b²/4) = νa²(p²/8 + η(1 + 3p)/8 − 3η²/16).
+
+b is chosen so that the terms of first order in a cancel. Then 0 ≤ y ≤ d: the first since 3η²/16 ≤ η/8, the second since
+
+    d − y = νa²(p²/8 − η(1 + 7p)/8 + 7η²/16),   p²/8 ≥ 0.0162,   η(1 + 7p)/8 ≤ 0.016.
+
+At R+1 the value is 1 − w with a²/4 ≤ w ≤ 1, and d ≤ a²/4, so y ≤ w.
+
+**Stage 2**, a step from v. P is a minimum and R a maximum of its three cells, so s_P = s_R = 0. With W the second stage's values:
+
+- W = 1 at Q − 1, and W_Q = 1 − D with D = νd²/16.
+- W_P = 1 − Y with 4Y = (1 − ν)d + νy(2d − y)/4.
+- E(v)_R ≤ 1 − y, so W_R ≤ 1 − 3e/4.
+
+**Bounds.** νd ≤ d ≤ a²/4 ≤ r/5000 and d ≤ a/50. As 0 ≤ y(2d − y) ≤ d², rd ≤ 4Y ≤ rd + νd²/4. So Y ≥ 2D, Y ≤ 2rd/7 and
+2Y − D ≤ 3e/4.
+
+**Stage 3**, a step from W. s_{Q−1} = 0 and s_Q = −D, since Y − D ≥ D. By 2Y − D ≤ 3e/4 the drop from P to R is at least Y − D, so
+s_P = −(Y − D). With g = Y − (Y − D)/2 − 3D/2 = Y/2 − D, which is in [0, rd/7],
+
+    E(W)_Q − 1 = D(3ν/2 − 1) − ν(17D²/16 + g²/4),
+
+and the final overshoot is 2/3 of it. Divide by νd²/16: it is positive if
+
+    3ν/2 − 1 > 17(νd)²/256 + 4r²/49.
+
+The left side is 1/2 − 3r/2 ≥ 1/50, the right side is below 0.0084.
+
+The argument stops at ν = 1: a ≤ r/20 leaves no data there. We claim nothing for a single ν ≥ 1.
+
 ## From one ν to the step limit
 
 Take a claimed limit c > 2/3 on an interval lo < hi, and M = max(|lo|, |hi|). It is enough to break the range at one ν in (2/3, c].
@@ -85,17 +151,19 @@ Take ν close enough to 2/3 that the least value 1 − (1 + t)e of the data, tim
 scales, euler λ (Mv) = M · euler (λM) v for M > 0, so the data times M overshoot hi. If |lo| > hi, the mirror image x → −x,
 u → −u goes below lo.
 
-This is a statement about a limit. For RK3 it does not say that every single ν in (2/3, 1) fails.
+This is a statement about a limit. For one given λ with ν = λM in (2/3, 1), the data of the three RK3 sections can be put as close to
+1 as we like (`rk3_fails_close`), so times M they fit in [lo, hi] and the same scaling applies. This gives `rk3_range_iff`: for λ ≥ 0
+and λM < 1, on 7 or more cells, SSP-RK3 keeps the final value of all data of [lo, hi] in [lo, hi] if and only if λM ≤ 2/3.
 
 ## What the Lean proofs do differently
 
 - **No square root.** Over a general ordered field ν = 2(1 + q²)/3 may have no solution q. `rk3_fails_near` asks only for
   q² ≤ 3ν/2 − 1 ≤ (3/2)q², with the same data. `rk3_fails_param` is the case of equality, over any ordered field. `rk3_fails` takes ν
-  itself, 2/3 < ν ≤ 2/3 + 1/384, over any Archimedean ordered field, so over ℚ and ℝ; `near_root` finds the q. The step
-  limits need no such assumption.
+  itself over any Archimedean ordered field, so over ℚ and ℝ; for ν ≤ 2/3 + 1/384 `near_root` finds the q. The other two ranges
+  and the step limits need no such assumption.
 - **The second cell of the dip.** Lean bounds 1 − v_{R+1} from below by e, with the flux F(1 − z, 1) of the rise in it
   (`step_dip_second`). That is enough for the slope at R in stage 2.
-- **Stage 3 of RK3 needs nothing about the value at R.** minmod lies between 0 and its first argument, so the slope at P is between
-  −(y₂ − D) and 0 whatever that value is. The bound "0.7e below 1", and the estimate of the flux at R + 1/2 behind it, are not in
-  the Lean proof.
+- **For ν ≤ 17/25, stage 3 of RK3 needs nothing about the value at R.** minmod lies between 0 and its first argument, so the slope
+  at P is between −(y₂ − D) and 0 whatever that value is. The bound "0.7e below 1", and the estimate of the flux at R + 1/2 behind
+  it, are not in the Lean proof. For ν ≥ 17/25 Lean does use W_R ≤ 1 − 3e/4, for the exact slope at P.
 - **RK2.** Case A is stated with e: 3ν = 2 + 4e, e ≤ 1/10.
