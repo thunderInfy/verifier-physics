@@ -5,8 +5,9 @@ import Mathlib.Analysis.Convex.Slope
 # The exact step limits when the flux is any function
 
 The same order-2 step as in `BurgersOrder2`, with the entropy fix off, for `u_t + f(u)_x = 0` and any function `f`.
-The only thing asked of `f` is `nu |f x - f y| <= C |x - y|`. The limits below are for all such `f` at once. One fixed
-flux can have a larger limit. The last part asks in addition that `f` is convex.
+The only thing asked of `f` is `nu |f x - f y| <= C |x - y|`, and only at the cell values (`DataBound`). The limits below
+are for all such `f` at once. One fixed flux can have a larger limit. The second part asks in addition that `f` is convex.
+The last part is Burgers' equation.
 -/
 
 namespace OrderTwoLimit
@@ -38,6 +39,12 @@ def fluxStep (φ f : α → α) (nu : α) (u : ZMod N → α) (i : ZMod N) : α 
 
 /-- `C` bounds the step ratio times the slope of `f` between any two values. -/
 def FluxBound (f : α → α) (nu C : α) : Prop := ∀ x y, nu * |f x - f y| ≤ C * |x - y|
+
+/-- The same bound, asked only between the cell values. -/
+def DataBound (f : α → α) (nu C : α) (u : ZMod N → α) : Prop := ∀ i j, nu * |f (u i) - f (u j)| ≤ C * |u i - u j|
+
+theorem FluxBound.dataBound {f : α → α} {nu C : α} (hf : FluxBound f nu C) (u : ZMod N → α) : DataBound f nu C u :=
+  fun _ _ => hf _ _
 
 /-- The condition for the range. -/
 def RangeCond (φ : α → α) (C : α) : Prop := ∀ ρ, 0 < ρ → C + φ ρ / ρ / 8 ≤ 1
@@ -88,8 +95,8 @@ lemma fluxSpeed_mul (f : α → α) (u : ZMod N → α) (j : ZMod N) :
     fluxSpeed f u j * (u (j + 1) - u j) = f (u (j + 1)) - f (u j) :=
   div_mul_of_zero fun h => by rw [sub_eq_zero.mp h, sub_self]
 
-lemma cour_bounds {f : α → α} {nu C : α} (hnu : 0 < nu) (hC : 0 ≤ C) (hf : FluxBound f nu C) (u : ZMod N → α)
-    (j : ZMod N) : 0 ≤ nu * |fluxSpeed f u j| ∧ nu * |fluxSpeed f u j| ≤ C := by
+lemma cour_bounds {f : α → α} {nu C : α} (hnu : 0 < nu) (hC : 0 ≤ C) {u : ZMod N → α}
+    (hf : DataBound f nu C u) (j : ZMod N) : 0 ≤ nu * |fluxSpeed f u j| ∧ nu * |fluxSpeed f u j| ≤ C := by
   refine ⟨mul_nonneg hnu.le (abs_nonneg _), ?_⟩
   unfold fluxSpeed
   by_cases hj : u (j + 1) - u j = 0
@@ -222,9 +229,9 @@ lemma fluxStep_split {φ : α → α} {P : α} (h : LimiterClass φ P) (f : α �
 
 /-! ## The range -/
 
-lemma fluxK_bounds {f : α → α} {nu C : α} (hnu : 0 < nu) (hC : 0 ≤ C) (hC1 : C ≤ 1) (hf : FluxBound f nu C)
-    (u : ZMod N → α) (j : ZMod N) : 0 ≤ fluxK f nu u j ∧ fluxK f nu u j ≤ 1 / 8 := by
-  have h := cour_bounds hnu hC hf u j
+lemma fluxK_bounds {f : α → α} {nu C : α} (hnu : 0 < nu) (hC : 0 ≤ C) (hC1 : C ≤ 1)
+    {u : ZMod N → α} (hf : DataBound f nu C u) (j : ZMod N) : 0 ≤ fluxK f nu u j ∧ fluxK f nu u j ≤ 1 / 8 := by
+  have h := cour_bounds hnu hC hf j
   exact bk_bounds h.1 (h.2.trans hC1)
 
 lemma part_le {k p : α} (h0 : 0 ≤ k) (h1 : k ≤ 1 / 8) (hp : p ≤ 2) : k * p ≤ 1 / 4 := by
@@ -265,24 +272,24 @@ lemma cell_range {A B Q R : α} (hQ0 : 0 ≤ Q) (hR0 : 0 ≤ R) (hQ1 : Q ≤ 1) 
 
 /-- Enough for the range. -/
 lemma anyflux_range {φ : α → α} {P C nu : α} {f : α → α} (h : LimiterClass φ P) (hC : 0 ≤ C) (hR : RangeCond φ C)
-    (hnu : 0 < nu) (hf : FluxBound f nu C) (u : ZMod N → α) : InRange u (fluxStep φ f nu u) := by
+    (hnu : 0 < nu) {u : ZMod N → α} (hf : DataBound f nu C u) : InRange u (fluxStep φ f nu u) := by
   have hC1 := hR.le_one h
-  have hK := fluxK_bounds hnu hC hC1 hf u
+  have hK := fluxK_bounds hnu hC hC1 hf
   intro i
   have e1 : i - 1 + 1 = i := sub_add_cancel i 1
   have hφ := fun r => slope_bounds h r
   have hp := slope_le_two h
   have hK1 := hK i
   have hK0 := hK (i - 1)
-  have hc1 := cour_bounds hnu hC hf u i
-  have hc0 := cour_bounds hnu hC hf u (i - 1)
+  have hc1 := cour_bounds hnu hC hf i
+  have hc0 := cour_bounds hnu hC hf (i - 1)
   have hu1 : 0 ≤ nu * |fluxSpeed f u i| - fluxK f nu u i * φ (fluxRatio f u i) :=
     upwind_ge hc1.1 (hc1.2.trans hC1) ((hφ _).2.1)
   have hu0 : 0 ≤ nu * |fluxSpeed f u (i - 1)| - fluxK f nu u (i - 1) * φ (fluxRatio f u (i - 1)) :=
     upwind_ge hc0.1 (hc0.2.trans hC1) ((hφ _).2.1)
   have hs1 := fluxSpeed_mul f u i
   have hs0 := fluxSpeed_mul f u (i - 1)
-  have hff := hf (u (i + 1)) (u (i - 1))
+  have hff := hf (i + 1) (i - 1)
   have hr1 : 0 < fluxSpeed f u i → fluxRatio f u i = (u i - u (i - 1)) / (u (i + 1) - u i) := fun hh => if_pos hh
   have hr0 : ¬ 0 < fluxSpeed f u (i - 1) → fluxRatio f u (i - 1) = (u (i + 1) - u i) / (u i - u (i - 1)) := by
     intro hh
@@ -399,7 +406,7 @@ def splitSum (φ : α → α) (c r K1 K2 ρ : α) : α :=
 
 /-- Enough for the total variation: all the sums are at most `1`. -/
 lemma tv_of_sums {φ : α → α} {P C nu : α} {f : α → α} [NeZero N] (h : LimiterClass φ P) (hC : 0 ≤ C)
-    (hR : RangeCond φ C) (hnu : 0 < nu) (hf : FluxBound f nu C) (u : ZMod N → α)
+    (hR : RangeCond φ C) (hnu : 0 < nu) {u : ZMod N → α} (hf : DataBound f nu C u)
     (hpos : ∀ j, 0 < fluxSpeed f u j → splitSum φ (nu * |fluxSpeed f u j|) (fluxRatio f u j)
       (if 0 < fluxSpeed f u (j - 1) then 0 else fluxK f nu u (j - 1))
       (if 0 < fluxSpeed f u (j + 1) then fluxK f nu u (j + 1) else 0) (fluxRatio f u (j + 1)) ≤ 1)
@@ -408,11 +415,11 @@ lemma tv_of_sums {φ : α → α} {P C nu : α} {f : α → α} [NeZero N] (h : 
       (if 0 < fluxSpeed f u (j - 1) then 0 else fluxK f nu u (j - 1)) (fluxRatio f u (j - 1)) ≤ 1) :
     TV (fluxStep φ f nu u) ≤ TV u := by
   have hC1 := hR.le_one h
-  have hK := fluxK_bounds hnu hC hC1 hf u
+  have hK := fluxK_bounds hnu hC hC1 hf
   have hp : ∀ r, 0 ≤ φ r / r := fun r => (slope_bounds h r).2.2.1
   have hup : ∀ j, 0 ≤ nu * |fluxSpeed f u j| - fluxK f nu u j * φ (fluxRatio f u j) := by
     intro j
-    have hc := cour_bounds hnu hC hf u j
+    have hc := cour_bounds hnu hC hf j
     exact upwind_ge hc.1 (hc.2.trans hC1) (slope_bounds h _).2.1
   have hL : ∀ j, 0 ≤ (if 0 < fluxSpeed f u (j - 1) then 0 else fluxK f nu u (j - 1))
       * (φ (fluxRatio f u (j - 1)) / fluxRatio f u (j - 1)) := by
@@ -529,9 +536,9 @@ lemma upwind_mono {c C q : α} (hc : 1 / 2 ≤ c) (hcC : c ≤ C) (hq : 0 ≤ q)
 
 /-- Enough for the total variation. -/
 lemma anyflux_tv {φ : α → α} {P C nu : α} {f : α → α} [NeZero N] (h : LimiterClass φ P) (hC : 0 ≤ C)
-    (hT : TVCond φ C) (hnu : 0 < nu) (hf : FluxBound f nu C) (u : ZMod N → α) :
+    (hT : TVCond φ C) (hnu : 0 < nu) {u : ZMod N → α} (hf : DataBound f nu C u) :
     TV (fluxStep φ f nu u) ≤ TV u := by
-  have hK := fluxK_bounds hnu hC (hT.1.le_one h) hf u
+  have hK := fluxK_bounds hnu hC (hT.1.le_one h) hf
   have hL : ∀ j, 0 ≤ (if 0 < fluxSpeed f u j then 0 else fluxK f nu u j)
       ∧ (if 0 < fluxSpeed f u j then 0 else fluxK f nu u j) ≤ 1 / 8 := by
     intro j
@@ -551,11 +558,11 @@ lemma anyflux_tv {φ : α → α} {P C nu : α} {f : α → α} [NeZero N] (h : 
     have h2 := upwind_mono hc hcC (slope_bounds h r).1
     have h3 := mul_le_mul_of_nonneg_right hK2 (slope_bounds h ρ).2.2.1
     linarith
-  refine tv_of_sums h hC hT.1 hnu hf u (fun j _ => ?_) (fun j _ => ?_)
-  · have hc := cour_bounds hnu hC hf u j
+  refine tv_of_sums h hC hT.1 hnu hf (fun j _ => ?_) (fun j _ => ?_)
+  · have hc := cour_bounds hnu hC hf j
     exact splitSum_le h hT.1 hc.1 hc.2 (hL _).1 (hL _).2 (hM _).1 (hM _).2
       fun h1 h2 h3 _ _ => key _ _ _ _ hc.2 (hM _).2 h1 h2 h3
-  · have hc := cour_bounds hnu hC hf u j
+  · have hc := cour_bounds hnu hC hf j
     exact splitSum_le h hT.1 hc.1 hc.2 (hM _).1 (hM _).2 (hL _).1 (hL _).2
       fun h1 h2 h3 _ _ => key _ _ _ _ hc.2 (hL _).2 h1 h2 h3
 
@@ -789,7 +796,7 @@ lemma slopes_bound_tv {C e : α} (hC : 1 / 2 ≤ C) (he0 : 0 < e) (he : e ≤ C)
 theorem anyflux_range_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
     (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
       InRange u (fluxStep φ f nu u)) ↔ RangeCond φ C := by
-  refine ⟨fun H => ?_, fun hR N _ nu f u hnu hf => anyflux_range h hC hR hnu hf u⟩
+  refine ⟨fun H => ?_, fun hR N _ nu f u hnu hf => anyflux_range h hC hR hnu (hf.dataBound u)⟩
   by_contra hn
   obtain ⟨ρ, hρ, hbad⟩ := not_rangeCond hn
   obtain ⟨hC2, u, hu, -⟩ := range_data h hρ hbad
@@ -799,7 +806,7 @@ theorem anyflux_range_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (h
 theorem anyflux_tv_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
     (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
       TV (fluxStep φ f nu u) ≤ TV u) ↔ TVCond φ C := by
-  refine ⟨fun H => ?_, fun hT N _ nu f u hnu hf => anyflux_tv h hC hT hnu hf u⟩
+  refine ⟨fun H => ?_, fun hT N _ nu f u hnu hf => anyflux_tv h hC hT hnu (hf.dataBound u)⟩
   have hR : RangeCond φ C := by
     by_contra hn
     obtain ⟨ρ, hρ, hbad⟩ := not_rangeCond hn
@@ -1039,10 +1046,11 @@ lemma convex_mono {c C p q : α} (hc : 1 / 2 ≤ c) (hcC : c ≤ C) (hC1 : C ≤
 
 /-- Enough for the total variation with a convex flux. -/
 lemma convex_tv {φ : α → α} {P C nu : α} {f : α → α} [NeZero N] (h : LimiterClass φ P) (hC : 0 ≤ C)
-    (hT : ConvexTVCond φ C) (hnu : 0 < nu) (hcv : ConvexOn α Set.univ f) (hf : FluxBound f nu C) (u : ZMod N → α) :
+    (hT : ConvexTVCond φ C) (hnu : 0 < nu) (hcv : ConvexOn α Set.univ f) {u : ZMod N → α}
+    (hf : DataBound f nu C u) :
     TV (fluxStep φ f nu u) ≤ TV u := by
   have hC1 := hT.1.le_one h
-  have hK := fluxK_bounds hnu hC hC1 hf u
+  have hK := fluxK_bounds hnu hC hC1 hf
   have hL : ∀ j, 0 ≤ (if 0 < fluxSpeed f u j then 0 else fluxK f nu u j)
       ∧ (if 0 < fluxSpeed f u j then 0 else fluxK f nu u j) ≤ 1 / 8 := by
     intro j
@@ -1062,8 +1070,8 @@ lemma convex_tv {φ : α → α} {P C nu : α} {f : α → α} [NeZero N] (h : L
     have h2 := convex_mono hc hcC hC1 (slope_le_two h ρ) (slope_bounds h r).1
     have h3 := mul_le_mul_of_nonneg_right hK2 (slope_bounds h ρ).2.2.1
     linarith
-  refine tv_of_sums h hC hT.1 hnu hf u (fun j hj => ?_) (fun j hj => ?_)
-  · have hc := cour_bounds hnu hC hf u j
+  refine tv_of_sums h hC hT.1 hnu hf (fun j hj => ?_) (fun j hj => ?_)
+  · have hc := cour_bounds hnu hC hf j
     refine splitSum_le h hT.1 hc.1 hc.2 (hL _).1 (hL _).2 (hM _).1 (hM _).2
       fun h1 h2 h3 h4 h5 => key _ _ _ _ hc.2 ?_ h1 h2 h3
     have hl : ¬ 0 < fluxSpeed f u (j - 1) := fun hx => by rw [if_pos hx] at h4; exact lt_irrefl _ h4
@@ -1086,7 +1094,7 @@ lemma convex_tv {φ : α → α} {P C nu : α} {f : α → α} [NeZero N] (h : L
     · have hm := fluxSpeed_down hcv u (j - 1) (by rw [sub_add_cancel]; exact d1) (by rw [sub_add_cancel]; exact d2)
       rw [sub_add_cancel] at hm
       exact absurd (hj.trans_le hm) hl
-  · have hc := cour_bounds hnu hC hf u j
+  · have hc := cour_bounds hnu hC hf j
     refine splitSum_le h hT.1 hc.1 hc.2 (hM _).1 (hM _).2 (hL _).1 (hL _).2
       fun h1 h2 h3 h4 h5 => key _ _ _ _ hc.2 ?_ h1 h2 h3
     have hr : 0 < fluxSpeed f u (j + 1) := by
@@ -1129,7 +1137,7 @@ lemma threeSlopes_convex {a b c : α} (hab : a ≤ b) (hbc : b ≤ c) : ConvexOn
 theorem convex_range_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
     (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → FluxBound f nu C →
       InRange u (fluxStep φ f nu u)) ↔ RangeCond φ C := by
-  refine ⟨fun H => ?_, fun hR N _ nu f u hnu _ hf => anyflux_range h hC hR hnu hf u⟩
+  refine ⟨fun H => ?_, fun hR N _ nu f u hnu _ hf => anyflux_range h hC hR hnu (hf.dataBound u)⟩
   by_contra hn
   obtain ⟨ρ, hρ, hbad⟩ := not_rangeCond hn
   obtain ⟨hC2, u, hu, -⟩ := range_data h hρ hbad
@@ -1139,7 +1147,7 @@ theorem convex_range_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC
 theorem convex_tv_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
     (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → FluxBound f nu C →
       TV (fluxStep φ f nu u) ≤ TV u) ↔ ConvexTVCond φ C := by
-  refine ⟨fun H => ?_, fun hT N _ nu f u hnu hcv hf => convex_tv h hC hT hnu hcv hf u⟩
+  refine ⟨fun H => ?_, fun hT N _ nu f u hnu hcv hf => convex_tv h hC hT hnu hcv (hf.dataBound u)⟩
   have hR : RangeCond φ C := by
     by_contra hn
     obtain ⟨ρ, hρ, hbad⟩ := not_rangeCond hn
@@ -1229,5 +1237,76 @@ theorem convex_limits_differ : LimiterClass (cutLimiter (α := α)) 1 ∧
   rw [e1, e2, e3] at h1
   unfold bk at h1
   norm_num at h1
+
+/-! ## The bound only at the cell values
+
+The step reads `f` only at the cell values, so the bound is needed only there. The limits stay the same. -/
+
+theorem data_range_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → DataBound f nu C u →
+      InRange u (fluxStep φ f nu u)) ↔ RangeCond φ C :=
+  ⟨fun H => (anyflux_range_iff h hC).mp fun N _ nu f u hnu hf => H N nu f u hnu (hf.dataBound u),
+    fun hR _ _ _ _ _ hnu hf => anyflux_range h hC hR hnu hf⟩
+
+theorem data_tv_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → DataBound f nu C u →
+      TV (fluxStep φ f nu u) ≤ TV u) ↔ TVCond φ C :=
+  ⟨fun H => (anyflux_tv_iff h hC).mp fun N _ nu f u hnu hf => H N nu f u hnu (hf.dataBound u),
+    fun hT _ _ _ _ _ hnu hf => anyflux_tv h hC hT hnu hf⟩
+
+theorem data_convex_range_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → DataBound f nu C u →
+      InRange u (fluxStep φ f nu u)) ↔ RangeCond φ C :=
+  ⟨fun H => (convex_range_iff h hC).mp fun N _ nu f u hnu hcv hf => H N nu f u hnu hcv (hf.dataBound u),
+    fun hR _ _ _ _ _ hnu _ hf => anyflux_range h hC hR hnu hf⟩
+
+theorem data_convex_tv_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → DataBound f nu C u →
+      TV (fluxStep φ f nu u) ≤ TV u) ↔ ConvexTVCond φ C :=
+  ⟨fun H => (convex_tv_iff h hC).mp fun N _ nu f u hnu hcv hf => H N nu f u hnu hcv (hf.dataBound u),
+    fun hT _ _ _ _ _ hnu hcv hf => convex_tv h hC hT hnu hcv hf⟩
+
+/-! ## Burgers' equation as a case
+
+`full_range_iff` and `full_tv_iff_all` have the exact limits for Burgers. Here is only what the general theorems give. -/
+
+theorem burgers_dataBound {nu C : α} (hnu : 0 ≤ nu) {u : ZMod N → α} (hu : ∀ j, nu * |u j| ≤ C) :
+    DataBound (fun x => x ^ 2 / 2) nu C u := by
+  intro i j
+  have h1 : u i ^ 2 / 2 - u j ^ 2 / 2 = (u i + u j) / 2 * (u i - u j) := by ring
+  have h2 : |(u i + u j) / 2| ≤ (|u i| + |u j|) / 2 := by
+    rw [abs_div, abs_two]
+    exact div_le_div_of_nonneg_right (abs_add_le _ _) zero_le_two
+  have h3 := mul_le_mul_of_nonneg_left h2 hnu
+  change nu * |u i ^ 2 / 2 - u j ^ 2 / 2| ≤ _
+  rw [h1, abs_mul, ← mul_assoc]
+  exact mul_le_mul_of_nonneg_right (by linarith [hu i, hu j]) (abs_nonneg _)
+
+theorem burgers_convex : ConvexOn α Set.univ (fun x : α => x ^ 2 / 2) := by
+  refine ⟨convex_univ, fun x _ y _ s t hs ht hst => ?_⟩
+  have h := mul_nonneg (mul_nonneg hs ht) (sq_nonneg (x - y))
+  obtain rfl : t = 1 - s := by linarith
+  simp only [smul_eq_mul]
+  linarith
+
+theorem burgers_range {φ : α → α} {P C nu : α} (h : LimiterClass φ P) (hR : RangeCond φ C) (hnu : 0 < nu)
+    {u : ZMod N → α} (hu : ∀ j, nu * |u j| ≤ C) : InRange u (burgersStep φ nu u) := by
+  rw [← fluxStep_burgers]
+  exact anyflux_range h ((mul_nonneg hnu.le (abs_nonneg _)).trans (hu 0)) hR hnu (burgers_dataBound hnu.le hu)
+
+theorem burgers_tv [NeZero N] {φ : α → α} {P C nu : α} (h : LimiterClass φ P) (hT : ConvexTVCond φ C) (hnu : 0 < nu)
+    {u : ZMod N → α} (hu : ∀ j, nu * |u j| ≤ C) : TV (burgersStep φ nu u) ≤ TV u := by
+  rw [← fluxStep_burgers]
+  exact convex_tv h ((mul_nonneg hnu.le (abs_nonneg _)).trans (hu 0)) hT hnu burgers_convex
+    (burgers_dataBound hnu.le hu)
+
+theorem burgers_minmod [NeZero N] {C nu : α} (hC : C ≤ 7 / 8) (hnu : 0 < nu) {u : ZMod N → α}
+    (hu : ∀ j, nu * |u j| ≤ C) :
+    InRange u (burgersStep minmod nu u) ∧ TV (burgersStep minmod nu u) ≤ TV u := by
+  have h : LimiterClass (minmod (α := α)) 1 := NamedLimiter.inClass .minmod
+  have hR : RangeCond (minmod (α := α)) C := fun ρ _ => by linarith [(slope_bounds h ρ).2.2.2]
+  have hC0 : 0 ≤ C := (mul_nonneg hnu.le (abs_nonneg _)).trans (hu 0)
+  exact ⟨burgers_range h hR hnu hu,
+    burgers_tv h (hR.convexTVCond h (fun r hr => (symmetric_limiters hr).1) hC0) hnu hu⟩
 
 end OrderTwoLimit
