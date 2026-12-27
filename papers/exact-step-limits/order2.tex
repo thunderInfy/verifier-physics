@@ -60,11 +60,11 @@ to $0$ for $r\le0$, has exactly this limit, $47/48$, for both. On the one smooth
 average over cells) was the largest of three limiters on every grid, and $9.1$ times minmod's on $2048$ cells (measured).
 
 \paragraph{A tool that computes the limit.} A second program takes a piecewise rational limiter. It returns the exact limit
-$C^*$, a rational or an algebraic number, with a Lean proof. It refuses input that leaves a gap, overlaps, has a pole or is
+$C^*$, a rational or an algebraic number, with a Lean proof for the range. It refuses input that leaves a gap, overlaps, has a pole or is
 outside the class, and its format cannot express a limiter that is nonzero at some $r<0$. The answer PROVED means that Lean
-accepted $C^*$ as the exact limit for the range. For the total variation Lean then has the same limit if $C^*\le7/8$, and
-otherwise that it does not rise up to $7/8$ and rises for some data above $C^*$. The search is not
-trusted. Lean's kernel and Mathlib are, and so are our Lean definitions and the code that reads Lean's output.
+accepted $C^*$ as the exact limit for the range. For the total variation the tool's proof gives the same limit if $C^*\le7/8$;
+if $C^*>7/8$ it shows only that the total variation does not rise up to $7/8$ and rises for some data above $C^*$, which is
+true but weaker than the theorem above. The search is not trusted. Lean's kernel and Mathlib are, and so are our Lean definitions and the code that reads Lean's output.
 
 We tested it on two lists that we wrote ourselves. Inputs and expected answers were fixed by hash before the frozen tool ran on
 them, once each. A case counts as seen if the tool's author had already run the same function or one with the same limit. Of the
