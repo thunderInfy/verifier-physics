@@ -29,8 +29,8 @@ With this rule any other Lagrangian, except this one with the potential's sign f
 Links 4 and 5 hold for all `h > 0` and `w > 0`; link 6 only on its range. There `eps(10^6)` is 7.2e-9, rounded up.
 The energy in link 6 is evaluated exactly on the computed `q` and `p`. How the bound is proved is in
 [ROUNDING.md](ROUNDING.md). That note also bounds the distance of the computed state from the true solution, for this
-oscillator; the command does not print or check that bound. Its second part proves the same kind of energy bound for a
-nonlinear oscillator.
+oscillator. The command uses that bound only if you give a tolerance ([below](#a-step-size-for-a-tolerance)). The
+note's second part proves the same kind of energy bound for a nonlinear oscillator.
 
 ## Output
 
@@ -131,6 +131,70 @@ Each test in `tests/test_lean.py` breaks one thing and checks what Lean says.
 
 With the flipped sign, links 4, 5 and 6 are not VERIFIED either: that program divides by `4 - h^2*w^2`, which is 0 at
 `h*w = 2`.
+
+## A step size for a tolerance
+
+    uv run python -m physverify.pipeline research/lagrangian-to-code/oscillator-accuracy.json --out DIR
+
+The input ([oscillator-accuracy.json](oscillator-accuracy.json)) is `oscillator.json` with one more key, `accuracy`: the
+frequency `w`, the start `q0`, `p0`, a final time `T` and a relative tolerance `tol`. The command picks the step size `h`.
+Lean checks the result: at every time `n h` up to `T`, every rounded run of the program from that start is at most
+`tol ||(q0, p0)||` away from the true solution, with `||(q, p)|| = sqrt((w q)^2 + p^2)`.
+
+The search for `h` is Python and is not trusted. Lean checks the numbers it returns, so a bad choice gives UNKNOWN in row 8.
+The search tries every `h = m/2^k` with `m < 64` between 1/1024 and 1 and takes the largest with
+`N ((h w)^3/12 + 20/2^53) <= tol`, where `N = floor(T/h)`. We do not claim that this `h` is optimal: the test is sufficient, not
+necessary.
+
+The output has the rows of the first command, then this (run on 2026-12-27; exit 0):
+
+```
+[8] VERIFIED: accuracy: from q = 1, p = 0, with w = 1, h = 51/512, in doubles:
+      ||(q_n, p_n) - (q(n h), p(n h))|| <= tol ||(q_0, p_0)||, tol = 1/100, for every n with n h <= T = 12
+      (n <= N = 120), every rounded run and every true solution q(t), p(t) from the same start;
+      ||(q, p)|| = sqrt((w q)^2 + p^2). It speaks of the times n h only, not of the times between them.
+      The same holds for whatever program our reader finds in step.c: theorem text_to_accuracy
+      backed by: Lean theorems choice_ok, h_is_double, w_is_double, accuracy, accuracy_not_empty, text_to_accuracy
+      trusted:   Lean and Mathlib; that the Lean statement says this; the definitions IsOscillation
+                 and oscNorm in MidpointAccuracy.lean, RExec, IsNearest, Check; for step.c what row 7a trusts. The
+                 search for h is not trusted
+
+the choice: h = 51/512, N = 120 steps, N h = 765/64 <= T = 12
+      the start, exactly: q = 1, p = 0, with w = 1
+      h is the largest m/2^k with m < 64 that passes the test N ((h w)^3/12 + 20/2^53) <= tol. The test is
+      sufficient, not necessary: a larger h may be good enough too.
+relative distance from the true solution, in the norm sqrt((w q)^2 + p^2):
+      tolerance:                         1 %
+      proved bound, every run, n <= N:   0.98833 %   (N ((h w)^3/12 + 20/2^53), rounded up)
+      measured, one run of the C file:   0.98685 %   (the largest over all steps)
+      the cost of the simple bound:      the exact lag of the program without rounding, 2 |sin(N delta/2)|, is 0.98685 %
+                                         (delta = h w - 2 arctan(h w/2), the lag per step)
+```
+
+| w | T | tol | h | N |
+|---|---|---|---|---|
+| 1 | 12 | 1/100 | 51/512 | 120 |
+| 1 | 1000 | 1/100 | 11/1024 | 93090 |
+| 1 | 1000 | 1/1000 | 7/2048 | 292571 |
+| 4 | 100 | 1/100 | 35/8192 | 23405 |
+| 1/4 | 10 | 1/2 | 1 | 10 |
+| 1 | 1000 | 1/100000 | refused: `h = 1/1024` gives about 7.95e-5 | |
+
+The choice costs little here: the simple bound is 0.98833 % and the exact lag is 0.98685 %. It costs more when `N d` is large,
+with `d = h w - 2 arctan(h w/2)`: the lag `2 |sin(N d/2)|` never exceeds 2, and the simple bound grows with `N`.
+
+`w`, `q0` and `p0` become the nearest doubles and the statement is about those; the output says which ones were not doubles. The
+command refuses, with exit 3 and a reason, a tolerance outside `(0, 1)`, a `T` below 1/1024, a `w` or a starting energy outside
+the range of link 6, more than `2^45` steps, and a tolerance that needs `h` below 1/1024. It also refuses a value that is not
+a finite number, and a missing or an extra key.
+
+The folder also gets `run.c`, a short caller of `step.c` with these numbers. The proof does not cover it. Its result has the
+same bits as the Python run, and that test is part of link 7b.
+
+[lean/check_step_choice.py](lean/check_step_choice.py) gives Lean wrong numbers: the next larger `h`, an `N` that is one too
+small, an `h` just below 1/1024, `w = 5`, a condition without `(h w)^3/12`, and a changed byte in `step.c`. Lean rejects each. A
+rejected proof does not show that a statement is false. One statement is proved false, in
+[lean/StepChoice.lean](lean/StepChoice.lean): the tolerance 0.98 % with `h = 51/512` and `T = 12`.
 
 ## Second system: the quartic oscillator
 
@@ -304,11 +368,13 @@ is absolute, c u E per step, so for H far below E it is weak relative to H.
 
 ## What is not claimed
 
-- That the links show the computed `q` to be close to the true solution. Links 5 and 6 are about the energy only: the
+- That links 1 to 7 show the computed `q` to be close to the true solution. Links 5 and 6 are about the energy only: the
   midpoint rule keeps the energy and still gets the phase wrong. For the harmonic oscillator, on the range of link 6, a
   separate Lean theorem gives the distance: `2 |sin(N d/2)|` times the size of the start, with `d = h w - 2 arctan(h w/2)`,
-  up to `20 N 2^-53` times that size for rounding ([ROUNDING.md](ROUNDING.md), "Distance from the true solution"). It is
-  not a link of the chain. For the other systems we prove nothing of the kind.
+  up to `20 N 2^-53` times that size for rounding ([ROUNDING.md](ROUNDING.md), "Distance from the true solution"). Row 8
+  uses it, when you give a tolerance, for one start, one `h` and the times `n h` up to `T`. For the other systems we prove
+  nothing of the kind.
+- With a tolerance: anything about times between the steps, or that the chosen `h` is optimal.
 - Anything about doubles outside the range of link 6, or about an energy the program itself would print.
 - Any other system or rule. The Lagrangians of the three sections, each with its own rule, are the only ones handled; the
   quartic with `midpoint` is refused.
@@ -324,9 +390,9 @@ equation and prove that the C program's result stays within a stated distance of
 both the rule's error and rounding, for one step size and 1000 steps. We start from the Lagrangian, and our chain is
 about the energy: it is conserved in exact arithmetic, for every step size and number of steps, and in double precision
 it drifts by at most `N * 2^-47` of its starting value, on the range above. For the midpoint rule on this oscillator we
-also prove a distance from the true solution, rounding included, on the same range ([ROUNDING.md](ROUNDING.md)). That
-theorem is about the rounded program, not about compiled C. We read the start of the paper and the main files of the
-repository, not all of either.
+also prove a distance from the true solution, rounding included, on the same range ([ROUNDING.md](ROUNDING.md)), and the
+command can pick a step size for a given tolerance. That is about the rounded program and what our reader finds in
+`step.c`, not about compiled C. We read the start of the paper and the main files of the repository, not all of either.
 
 - A. E. Kellison and A. W. Appel, "Verified Numerical Methods for Ordinary Differential Equations", 15th
   International Workshop on Numerical Software Verification (NSV 2022), LNCS 13466, pp. 147–163, 2022,

@@ -107,7 +107,9 @@ One rounded step is within `11.25 u R` of the exact one in `w q` and within `12.
 where `R` is the norm of the current state. By `midpoint_energy_drift`, `R` is at most `√(5/4) ‖z₀‖`. That makes
 `19.02 u ‖z₀‖` per step; the theorem uses 20. An exact step does not change distances, so the errors of the steps add up.
 
-In the demonstration `x³/12` alone gives 1 % at step 120 and leaves nothing for rounding. The proof uses the term `x⁵/80`.
+In the demonstration the linear bound `N x³/12` gives 1 % at step 120 and leaves nothing for rounding. The proof uses the
+term `x⁵/80`. It could do without: kept inside the sine, as `2 sin(N x³/24)`, the cubic bound leaves about 4e-8 at step 120,
+and the rounding is below 3e-13.
 
 ### Measured (tests, not proof)
 
@@ -131,6 +133,11 @@ is lost. `tests/test_midpoint_accuracy.py` repeats these runs and checks them ag
 same proof: 10 instead of 20, a program that turns by `h w`, and `t_N = N/10`. Lean rejects all three. A rejected proof
 does not show that a statement is false, and we do not know whether 10 is enough. The two statements that end in `_false`
 in the table are proved false.
+
+### Choosing the step from a tolerance
+
+The command can pick `h` for a given tolerance and final time, using `trajectory_error_le`. Lean then checks the numbers.
+See "A step size for a tolerance" in [README.md](README.md) and [lean/StepChoice.lean](lean/StepChoice.lean).
 
 ### What is trusted, and what is not claimed
 

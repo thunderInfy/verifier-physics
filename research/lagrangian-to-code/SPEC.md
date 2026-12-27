@@ -39,6 +39,20 @@ rounding half owns that file; the exact half imports or matches it, never a seco
 - Target: N = 10^6 steps, relative drift at most 1e-8, with an explicit eps(N). Hand count, maximised numerically: 25.6u per
   step, 2.84e-9 at 10^6 steps, worst at h w = 4 (a first-order hand count, not machine-checked).
 
+## A step size for a tolerance (row 8, only with the key `accuracy`)
+Input: the keys of `oscillator.json` and `accuracy`, with exactly `w`, `q0`, `p0`, `T`, `tol`, each a fraction or a decimal in
+quotes. `w`, `q0`, `p0` become the nearest doubles, and the output names each one that was not a double. `T` and `tol` stay exact.
+- Python picks the largest `h = m/2^k`, `1 <= m < 64`, with `1/1024 <= h <= 1`, `h <= T`, `N = floor(T/h) <= 2^45` and
+  `N ((h w)^3/12 + 20/2^53) <= tol`. This search is not trusted.
+- Row 8: for every rounded run of the pinned program from `(q0, p0)` with these `h` and `w`, every `n` with `n h <= T` and every true
+  solution from the same start, the distance at the time `n h` is at most `tol ||(q0, p0)||`, `||(q, p)|| = sqrt((w q)^2 + p^2)`.
+- VERIFIED needs all six theorems, and 7a: `choice_ok`, `h_is_double`, `w_is_double`, `accuracy`, `accuracy_not_empty`,
+  `text_to_accuracy`. Otherwise UNKNOWN, and the command does not exit with 0.
+- `run.c` runs `step.c` with these numbers. It is tested, not proved, and is part of 7b. So is one measured run: an error above the
+  proved bound makes 7b TEST FAILED.
+- An input outside the range of the theorem is refused with exit 3 and a reason. No value is changed to fit.
+- Without the key `accuracy` nothing changes.
+
 ## Traps that must fail, each at the named link
 sign-flipped potential in L with the old H (2); a wrong equation of motion (1); the do-nothing program (4); explicit Euler (4 and 5);
 the two assignments swapped without the temporary (4).
@@ -56,7 +70,7 @@ This is about exact arithmetic. The step is not variational and not symplectic, 
 Check: `quartic_unique_check.py` (record beside it). Test on random draws: `tests/test_quartic_unique.py`. Not yet in the pipeline.
 
 ## Not claimed in v1
-Closeness of q(t) to the true solution; nonlinear systems (this method does not conserve a general nonlinear energy exactly); a proved C
+Closeness of q(t) to the true solution (except row 8, at the times `n h`, for one start, `h` and `T`); nonlinear systems (this method does not conserve a general nonlinear energy exactly); a proved C
 printer or compiler; novelty. Prior work to cite after reading: Kellison and Appel, "Verified Numerical Methods for
 Ordinary Differential Equations" (2022), and the VerifiedLeapfrog repository (Coq, C leapfrog for this same oscillator).
 
