@@ -1,5 +1,14 @@
 {
- "mutants_py_sha256": "749139d93c746a82be7cca2fcb89f74c2163f1a15792af6d8af5f17b540e6416",
+ "mutants_py_sha256": "1e13507fc3d2737276b4d15ab49d53b6d50a284ca6763eaf7139ca9f57e84656",
+ "tool": {
+  "limit_tool.py": "7a70510a79d7184f35e61e2e96530b048eaea23ef4c479b48b2ef7312101b1bb",
+  "limit_search.py": "6651b179d04c3b8ec993acef51f7940aab6941c9d3d0d9158bd9589b72f80688",
+  "limit_poly.py": "f37f0c7a38fa814d4440519356039d5947fd606c46ee558911a56bad4629c9ad",
+  "limit_certs.py": "feb1c0f798622f2eb0bbb821a030de36fe0aa987dd75a414a0ac48dcaf05b16c",
+  "limit_write.py": "e1402e3e637354d75c0c205b9a4485ec9682d954d19e8544a816dce42fe59055",
+  "limit_lean.py": "e8c488609029b69da6c8e94d6d4ef2477da1be6fc88d793200e460672c3d229f",
+  "check_definition.py": "6b7e5d0decea66c752d58d1530bd946610a6f76347cb61198a6ba27072c0a1bf"
+ },
  "lean_modules": {
   "lean/PhysVerify/Harten.lean": "ecb9f27c2aeb1d0ae24f52c1d7de6c13ee2f1d72d0b537dd91e71712ec49ab4a",
   "lean/PhysVerify/BurgersOrder2.lean": "170291398f224a2cfabb68ba91cb65b9125d03b1b4f5ff7b3700741e744c07df",
@@ -20,7 +29,7 @@
    "errors_in": [
     "loss_1"
    ],
-   "seconds": 5.5
+   "seconds": 5.4
   },
   "minmod, C* - 1/1000": {
    "file_sha256": "9723420bff83dfa5faa4cb76e97159958f2db16cf296fde50a78ffc42d3f0155",
@@ -28,7 +37,7 @@
    "errors_in": [
     "sup"
    ],
-   "seconds": 5.2
+   "seconds": 5.3
   },
   "van Leer, C* + 1/1000": {
    "file_sha256": "03443b2614b90ba0796ba48f8e8129b6a636d55a25c575e59fe003ba8dd8666c",
@@ -36,7 +45,7 @@
    "errors_in": [
     "loss_1"
    ],
-   "seconds": 4.6
+   "seconds": 4.4
   },
   "van Leer, C* - 1/1000": {
    "file_sha256": "5a23fcd840d413892dc90f7f55f394a8d443ce3f5802ba51ce56877d17f90a10",
@@ -44,7 +53,7 @@
    "errors_in": [
     "sup"
    ],
-   "seconds": 4.5
+   "seconds": 4.6
   },
   "min(r + 8r^2, 2r, 2), C* + 1/1000": {
    "file_sha256": "faafee165b42277942dbf653c49a60efcba43a11d6c6cf276beb387bd472e64a",
@@ -54,7 +63,7 @@
     "loss_2",
     "sup"
    ],
-   "seconds": 7.0
+   "seconds": 7.3
   },
   "min(r + 8r^2, 2r, 2), C* - 1/1000": {
    "file_sha256": "08d4f1b5de40c4e81511e1246b8efc36f37fbedeb251ce8b047ee8d93d7dfb4e",
@@ -62,7 +71,7 @@
    "errors_in": [
     "sup"
    ],
-   "seconds": 7.0
+   "seconds": 7.4
   },
   "jump, not attained, C* + 1/1000": {
    "file_sha256": "1a73418ae594d84a9d600967d1106835f7e3cae372c41f63908f13738af4d66f",
@@ -70,7 +79,7 @@
    "errors_in": [
     "loss_1"
    ],
-   "seconds": 6.1
+   "seconds": 6.5
   },
   "jump, not attained, C* - 1/1000": {
    "file_sha256": "473d79b9abd0466c74fef33dcc044d00376d114ebd2d372247cd9e4c975ed2c1",
@@ -94,7 +103,7 @@
    "errors_in": [
     "peak_1_value"
    ],
-   "seconds": 6.5
+   "seconds": 6.4
   },
   "irrational below 7/8, C* + 1/1000": {
    "file_sha256": "b979414c6cd35fe97c227d2786eb194577baa0cd353c20ae52396b46d320e619",
@@ -102,7 +111,7 @@
    "errors_in": [
     "peak_1_value"
    ],
-   "seconds": 6.8
+   "seconds": 6.9
   },
   "irrational below 7/8, C* - 1/1000": {
    "file_sha256": "eccc79e84aa9e5dfee8cec0c9fd22efa33b59c8f7875a21ab8b5827de1237850",
@@ -110,7 +119,138 @@
    "errors_in": [
     "peak_1_value"
    ],
-   "seconds": 6.5
+   "seconds": 6.8
+  }
+ },
+ "weak": {
+  "kept only up to 3/4": {
+   "limiter": "min(r^2, 1)",
+   "theorem": "phi_tv_kept",
+   "file_sha256": "550c17397b7657c73f94ef75bc22ee5715b08701b34659e3890b872cedce1716",
+   "exit": 0,
+   "status": "FOUND, NOT PROVED",
+   "complaints": [
+    "Lean does not accept this part of the check: total-variation theorem up to 7/8"
+   ],
+   "seconds": 5.6
+  },
+  "fails only above C* + 1/1000": {
+   "limiter": "min(r^2, 1)",
+   "theorem": "phi_tv_fails",
+   "file_sha256": "8b2c432a72bb4992140cd9431efaf58594f9ef2fb78b90e887a1391156080ad6",
+   "exit": 0,
+   "status": "FOUND, NOT PROVED",
+   "complaints": [
+    "Lean does not accept this part of the check: total-variation theorem above the limit"
+   ],
+   "seconds": 5.6
+  },
+  "fails, with no bound on the data": {
+   "limiter": "min(r^2, 1)",
+   "theorem": "phi_tv_fails",
+   "file_sha256": "285ff030c74eab7270e4973fe1b16e5bf97ef2e06bb8afc439b2690161fb5fba",
+   "exit": 0,
+   "status": "FOUND, NOT PROVED",
+   "complaints": [
+    "Lean does not accept this part of the check: total-variation theorem above the limit"
+   ],
+   "seconds": 5.5
+  },
+  "kept only without the entropy fix": {
+   "limiter": "min(r^2, 1)",
+   "theorem": "phi_tv_kept",
+   "file_sha256": "fa5ff6bd777310d03b431a7d776477a01e2acf342d397be99c89ac3341560c43",
+   "exit": 0,
+   "status": "FOUND, NOT PROVED",
+   "complaints": [
+    "Lean does not accept this part of the check: total-variation theorem up to 7/8"
+   ],
+   "seconds": 5.5
+  },
+  "iff, only that it is kept": {
+   "limiter": "minmod",
+   "theorem": "phi_tv_iff",
+   "file_sha256": "ec7f2e98ba55ef748d6763b67c71f10495d0f767c19b96b1389122c2a63f8595",
+   "exit": 0,
+   "status": "FOUND, NOT PROVED",
+   "complaints": [
+    "Lean does not accept this part of the check: total-variation theorem"
+   ],
+   "seconds": 5.7
+  },
+  "iff, only that it fails above": {
+   "limiter": "minmod",
+   "theorem": "phi_tv_iff",
+   "file_sha256": "2e15db4a78c0690360582582e6240b47b4ce65254dfb200f33a9f97be11805c9",
+   "exit": 0,
+   "status": "FOUND, NOT PROVED",
+   "complaints": [
+    "Lean does not accept this part of the check: total-variation theorem"
+   ],
+   "seconds": 11.0
+  },
+  "iff, only over the rational numbers": {
+   "limiter": "minmod",
+   "theorem": "phi_tv_iff",
+   "file_sha256": "999463e4f21942ce011cbf6870fddff2956dc724eed7fdbdc311541f86e0ca99",
+   "exit": 0,
+   "status": "FOUND, NOT PROVED",
+   "complaints": [
+    "Lean does not accept this part of the check: total-variation theorem"
+   ],
+   "seconds": 11.2
+  },
+  "irrational, kept only up to 3/4": {
+   "limiter": "irrational above 7/8",
+   "theorem": "phi_tv_kept",
+   "file_sha256": "a58198265a5dac2e59f0e109680af0ee7634ce53e4ae6ff95d0508b632beb48e",
+   "exit": 0,
+   "status": "FOUND, NOT PROVED",
+   "complaints": [
+    "Lean does not accept this part of the check: total-variation theorem up to 7/8"
+   ],
+   "seconds": 17.2
+  },
+  "irrational, fails only above C* + 1/1000": {
+   "limiter": "irrational above 7/8",
+   "theorem": "phi_tv_fails",
+   "file_sha256": "343e15f82da6300f9bb28d25bce9eac22340608d2d1638460b51b3797191cd65",
+   "exit": 0,
+   "status": "FOUND, NOT PROVED",
+   "complaints": [
+    "Lean does not accept this part of the check: total-variation theorem above the limit"
+   ],
+   "seconds": 24.1
+  },
+  "irrational, iff, only that it is kept": {
+   "limiter": "irrational below 7/8",
+   "theorem": "phi_tv_iff",
+   "file_sha256": "4c0d351b2cbdfb20ee64299bf2ada88c089fd08faf1877e23b4273d75f9de048",
+   "exit": 0,
+   "status": "FOUND, NOT PROVED",
+   "complaints": [
+    "Lean does not accept this part of the check: total-variation theorem"
+   ],
+   "seconds": 10.4
+  },
+  "irrational, only that a limit exists": {
+   "limiter": "irrational below 7/8",
+   "theorem": "limit_exists_unique",
+   "file_sha256": "52d8c50feb122f8a0d07674d68c6afd875e340f806e3faf91bb608895ebcc042",
+   "exit": 0,
+   "status": "FOUND, NOT PROVED",
+   "complaints": [
+    "Lean does not accept this part of the check: existence and uniqueness of the limit"
+   ],
+   "seconds": 8.9
+  },
+  "minmod, unchanged": {
+   "limiter": "minmod",
+   "file_sha256": "24b2b34cbb13d996c082ae470ebbcaec7e3bd8d8418b65039d72f0648cd29fd5",
+   "exit": 0,
+   "status": "PROVED",
+   "complaints": [],
+   "seconds": 5.6
   }
  }
 }

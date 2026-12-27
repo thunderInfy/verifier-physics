@@ -1,13 +1,13 @@
 {
  "input_sha256": "2a7a1c49eea6fa569d46bb128d13c93e17a5c11f65403cdd2d8ce3ba66ccfdf9",
  "tool": {
-  "limit_tool.py": "edf0d0245d7c10bb131937a5ffd00ca7720ad9a890d137c9ae02ff0e01403fa3",
+  "limit_tool.py": "7a70510a79d7184f35e61e2e96530b048eaea23ef4c479b48b2ef7312101b1bb",
   "limit_search.py": "6651b179d04c3b8ec993acef51f7940aab6941c9d3d0d9158bd9589b72f80688",
   "limit_poly.py": "f37f0c7a38fa814d4440519356039d5947fd606c46ee558911a56bad4629c9ad",
   "limit_certs.py": "feb1c0f798622f2eb0bbb821a030de36fe0aa987dd75a414a0ac48dcaf05b16c",
-  "limit_write.py": "0e6ddb415c634c1e26290bbca6ac97c2b36c576cf4ce8e1fa6b9f8bf60c895fc",
+  "limit_write.py": "e1402e3e637354d75c0c205b9a4485ec9682d954d19e8544a816dce42fe59055",
   "limit_lean.py": "e8c488609029b69da6c8e94d6d4ef2477da1be6fc88d793200e460672c3d229f",
-  "check_definition.py": "688dc68ef80b1b3fc3d3c63ecde1b23f054cd4b9d7025283677914324f67ac94"
+  "check_definition.py": "6b7e5d0decea66c752d58d1530bd946610a6f76347cb61198a6ba27072c0a1bf"
  },
  "lean_modules": {
   "lean/PhysVerify/Harten.lean": "ecb9f27c2aeb1d0ae24f52c1d7de6c13ee2f1d72d0b537dd91e71712ec49ab4a",
@@ -47,7 +47,7 @@
     "entropy_fix": "all of it with and without the entropy fix"
    },
    "lean_exit": 0,
-   "lean_seconds": 5.5,
+   "lean_seconds": 5.6,
    "axioms": {
     "LimitTool.Minmod.phi_inClass": [
      "propext",
@@ -70,7 +70,7 @@
      "Quot.sound"
     ]
    },
-   "seconds": 5.6,
+   "seconds": 5.7,
    "definition_check": {
     "points": 20,
     "complaints": []
@@ -100,7 +100,7 @@
     "entropy_fix": "all of it with and without the entropy fix"
    },
    "lean_exit": 0,
-   "lean_seconds": 4.7,
+   "lean_seconds": 4.8,
    "axioms": {
     "LimitTool.VanLeer.phi_inClass": [
      "propext",
@@ -123,7 +123,7 @@
      "Quot.sound"
     ]
    },
-   "seconds": 4.8,
+   "seconds": 4.9,
    "definition_check": {
     "points": 14,
     "complaints": []
@@ -153,7 +153,7 @@
     "entropy_fix": "all of it with and without the entropy fix"
    },
    "lean_exit": 0,
-   "lean_seconds": 5.0,
+   "lean_seconds": 4.9,
    "axioms": {
     "LimitTool.VanAlbada0ForR0.phi_inClass": [
      "propext",
@@ -176,7 +176,7 @@
      "Quot.sound"
     ]
    },
-   "seconds": 5.2,
+   "seconds": 5.1,
    "definition_check": {
     "points": 18,
     "complaints": []
@@ -212,7 +212,7 @@
     "entropy_fix": "all of it with and without the entropy fix"
    },
    "lean_exit": 0,
-   "lean_seconds": 7.7,
+   "lean_seconds": 7.5,
    "axioms": {
     "LimitTool.MinR8r22r2.phi_inClass": [
      "propext",
@@ -235,7 +235,7 @@
      "Quot.sound"
     ]
    },
-   "seconds": 7.9,
+   "seconds": 7.6,
    "definition_check": {
     "points": 32,
     "complaints": []
@@ -271,7 +271,7 @@
     "entropy_fix": "all of it with and without the entropy fix"
    },
    "lean_exit": 0,
-   "lean_seconds": 5.4,
+   "lean_seconds": 6.0,
    "axioms": {
     "LimitTool.MinR21.phi_inClass": [
      "propext",
@@ -299,7 +299,7 @@
      "Quot.sound"
     ]
    },
-   "seconds": 5.5,
+   "seconds": 6.1,
    "definition_check": {
     "points": 22,
     "complaints": []
@@ -329,7 +329,7 @@
     "entropy_fix": "all of it with and without the entropy fix"
    },
    "lean_exit": 0,
-   "lean_seconds": 9.4,
+   "lean_seconds": 8.8,
    "axioms": {
     "LimitTool.Superbee.phi_inClass": [
      "propext",
@@ -352,7 +352,7 @@
      "Quot.sound"
     ]
    },
-   "seconds": 9.6,
+   "seconds": 8.9,
    "definition_check": {
     "points": 38,
     "complaints": []
@@ -405,7 +405,7 @@
      "Quot.sound"
     ]
    },
-   "seconds": 5.3,
+   "seconds": 5.2,
    "definition_check": {
     "points": 18,
     "complaints": []
@@ -435,7 +435,7 @@
     "entropy_fix": "all of it with and without the entropy fix"
    },
    "lean_exit": 0,
-   "lean_seconds": 4.9,
+   "lean_seconds": 4.7,
    "axioms": {
     "LimitTool.RationalPeak.phi_inClass": [
      "propext",
@@ -463,7 +463,7 @@
      "Quot.sound"
     ]
    },
-   "seconds": 5.0,
+   "seconds": 4.9,
    "definition_check": {
     "points": 18,
     "complaints": []
@@ -513,7 +513,7 @@
     "entropy_fix": "all of it with and without the entropy fix"
    },
    "lean_exit": 0,
-   "lean_seconds": 6.8,
+   "lean_seconds": 6.7,
    "axioms": {
     "LimitTool.IrrationalAbove78.limit_exists_unique": [
      "propext",
@@ -546,7 +546,7 @@
      "Quot.sound"
     ]
    },
-   "seconds": 7.1,
+   "seconds": 7.0,
    "definition_check": {
     "points": 26,
     "complaints": []
@@ -604,7 +604,7 @@
     "entropy_fix": "all of it with and without the entropy fix"
    },
    "lean_exit": 0,
-   "lean_seconds": 9.4,
+   "lean_seconds": 9.1,
    "axioms": {
     "LimitTool.IrrationalBelow78.limit_exists_unique": [
      "propext",
@@ -632,7 +632,7 @@
      "Quot.sound"
     ]
    },
-   "seconds": 10.4,
+   "seconds": 10.1,
    "definition_check": {
     "points": 20,
     "complaints": []
@@ -662,7 +662,7 @@
     "entropy_fix": "all of it with and without the entropy fix"
    },
    "lean_exit": 0,
-   "lean_seconds": 6.7,
+   "lean_seconds": 6.5,
    "axioms": {
     "LimitTool.JumpNotAttained.phi_inClass": [
      "propext",
@@ -690,7 +690,7 @@
      "Quot.sound"
     ]
    },
-   "seconds": 6.8,
+   "seconds": 6.6,
    "definition_check": {
     "points": 22,
     "complaints": []

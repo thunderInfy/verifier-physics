@@ -26,6 +26,11 @@ def lean_name(name, taken=()):
     return new
 
 
+def in_comment(name):
+    """The name of a limiter for the comment at the top: nothing in it can open or close a Lean comment."""
+    return re.sub(r"-/|/-", "??", re.sub(r"[^\w .,()^*/+-]", "?", name))
+
+
 def number(x):
     x = Fr(x)
     return str(x.numerator) if x.denominator == 1 else f"{x.numerator} / {x.denominator}"
@@ -545,6 +550,6 @@ class Writer:
             self.say(f"#print axioms {t}")
         about = (f"The limit is the root of {show_poly(self.claimed_m)} in ({self.claimed_ab[0]}, {self.claimed_ab[1]})."
                  if self.irrational else f"The limit is {self.C}.")
-        head = HEAD.format(name=re.sub(r"[^\w .,()^*/+-]", "?", self.name), ident=self.ident, about=about,
+        head = HEAD.format(name=in_comment(self.name), ident=self.ident, about=about,
                            definition=self.definition())
         return re.sub(r"\n{3,}", "\n\n", head + "\n".join(self.out) + "\n")

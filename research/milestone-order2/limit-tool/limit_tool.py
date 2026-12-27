@@ -1,11 +1,13 @@
 """Limiter in, exact step limit and Lean proof out:
 
-    python limit_tool.py input.json --out DIR [--no-lean]
+    python limit_tool.py input.json --out DIR [--no-lean] [--summary FILE]
 
-DIR gets one Lean file per limiter and results.json. The status of a limiter is one of
+DIR gets one Lean file per limiter and results.json. FILE gets a short record: status, limit,
+time and file hashes. The status of a limiter is one of
 
-    PROVED             Lean accepted the file, every theorem uses standard axioms only, and the check of the definition
-                       agreed
+    PROVED             Lean accepted the file, every theorem uses standard axioms only, and check_definition.py agreed:
+                       `phi` is the limiter of the input, and the theorems on range and total variation say what the
+                       report says
     FOUND, NOT PROVED  the search has the exact limit, but one of these did not happen
     REFUSED            the input is not a limiter this tool handles; the reason is given
 """
@@ -28,10 +30,10 @@ SOURCES = ("limit_tool.py", "limit_search.py", "limit_poly.py", "limit_certs.py"
            "check_definition.py")
 
 
-def claims(limit, small):
-    """What the theorems say, in words."""
+def claims(limit, tv_case):
+    """What the theorems say, in words. check_definition.py writes the statement for the same case."""
     C = limit.get("value") or "C*"
-    tv = (f"total variation never grows exactly for lam <= {C}" if small else
+    tv = (f"total variation never grows exactly for lam <= {C}" if tv_case == "iff" else
           f"total variation: kept up to 7/8, fails above {C}, open between")
     return {"range": f"the step keeps the range exactly for lam <= {C}", "total_variation": tv,
             "entropy_fix": "all of it with and without the entropy fix"}
@@ -73,6 +75,7 @@ def one(name, raw, out, lean, taken, seconds):
     try:
         writer = Writer(name, lean_name(name, taken), found)
         text = writer.text()
+        tv_case = check_definition.tv_case(report["limit"])
     except (NoCertificate, ArithmeticError, ValueError) as e:
         report["reason"] = f"no certificate: {e}"
     else:
@@ -81,7 +84,7 @@ def one(name, raw, out, lean, taken, seconds):
         path.write_text(text)
         report |= {"lean_file": path.name, "lean_sha256": sha256(path),
                    "field": "the real numbers" if writer.real else "every linearly ordered field",
-                   "claims": claims(report["limit"], writer.small)}
+                   "claims": claims(report["limit"], tv_case)}
         if lean is None:
             report["reason"] = "Lean was not run"
         else:
@@ -90,7 +93,7 @@ def one(name, raw, out, lean, taken, seconds):
             if reason:
                 report["reason"] = reason
             else:
-                item = (name, writer.ident, raw, report["limit"], "ℝ" if writer.real else "ℚ")
+                item = (name, writer.ident, raw, report["limit"], report["field"])
     report["seconds"] = round(time.monotonic() - start, 1)
     return report, item
 
@@ -104,7 +107,7 @@ def confirm(items, limiters, lean, say):
     code, output, took = lean.run(path)
     say(f"check of the definitions: {took:.0f} s")
     results = check_definition.compare(items, text, output)
-    if code and not any(bad for _, bad in results.values()):
+    if code not in (0, 1) or (code and not any(bad for _, bad in results.values())):
         results = {name: (many, [f"Lean ended with exit code {code}"]) for name, (many, _) in results.items()}
     for name, (many, bad) in results.items():
         limiters[name]["definition_check"] = {"points": many, "complaints": bad}
@@ -112,6 +115,13 @@ def confirm(items, limiters, lean, say):
             limiters[name]["reason"] = "the check of the definition failed"
         else:
             limiters[name]["status"] = PROVED
+
+
+def summary(record):
+    """The record without the details: what is needed to compare another run with it."""
+    keys = ("status", "kind", "reason", "limit", "lean_seconds", "lean_sha256", "definition_check")
+    return record | {"limiters": {name: {k: report[k] for k in keys if k in report}
+                                  for name, report in record["limiters"].items()}}
 
 
 def shown(report):
@@ -143,6 +153,7 @@ def main():
     parser.add_argument("--no-lean", action="store_true", help="only the search and the Lean files; nothing is PROVED")
     parser.add_argument("--packages", type=Path, default=LEAN / ".lake/packages", help="built Lean packages")
     parser.add_argument("--build", type=Path, default=HERE / ".build", help="folder for compiled modules")
+    parser.add_argument("--summary", type=Path, help="write a short record of the run to this file as well")
     parser.add_argument("--seconds", type=int, default=600, help="time limit of Lean for one limiter")
     args = parser.parse_args()
     try:
@@ -165,6 +176,8 @@ def main():
               "lean_modules": base_hashes()}
     record["limiters"] = limiters = run(data, out, lean, say, args.seconds)
     (out / "results.json").write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n")
+    if args.summary:
+        args.summary.write_text(json.dumps(summary(record), indent=1, ensure_ascii=False) + "\n")
     say("")
     for name, report in limiters.items():
         say(f"{name:24} {report['status']:18} {shown(report)}")

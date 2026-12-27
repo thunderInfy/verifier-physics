@@ -1,0 +1,87 @@
+{
+ "breakpoint C rat many above 1": [
+  {"from": "0", "to": "7/4", "from_closed": false, "to_closed": false, "num": ["0", "0", "0", "1/3"], "den": ["1", "0", "0", "3"]},
+  {"from": "7/4", "to": "inf", "from_closed": true, "to_closed": false, "num": ["7/4"], "den": ["1"]}
+ ],
+ "inside irrational r C irr many above 1": [
+  {"from": "0", "to": "4", "from_closed": false, "to_closed": true, "num": ["0", "0", "0", "5"], "den": ["1", "0", "0", "5/2"]},
+  {"from": "4", "to": "inf", "from_closed": false, "to_closed": false, "num": ["0", "0", "2/3"], "den": ["1", "0", "5/2"]}
+ ],
+ "no loss C rat many above 1": [
+  {"from": "0", "to": "9/5", "from_closed": false, "to_closed": false, "num": ["0", "0", "0", "1/2"], "den": ["1", "0", "0", "7/2"]},
+  {"from": "9/5", "to": "7/2", "from_closed": true, "to_closed": false, "num": ["0", "0", "2"], "den": ["1", "0", "3/2"]},
+  {"from": "7/2", "to": "inf", "from_closed": true, "to_closed": false, "num": ["0", "0", "1", "2"], "den": ["1", "1", "2", "3"]}
+ ],
+ "limit at 0 C rat one below 1": [
+  {"from": "0", "to": "inf", "from_closed": false, "to_closed": false, "num": ["0", "3/2", "5/2", "1/2"], "den": ["1", "5/3", "5", "1"]}
+ ],
+ "inside irrational r C irr one above 1": [
+  {"from": "0", "to": "inf", "from_closed": false, "to_closed": false, "num": ["0", "0", "2", "3/2"], "den": ["1", "2/3", "6", "2"]}
+ ],
+ "limit from the right C rat many above 1": [
+  {"from": "0", "to": "2/3", "from_closed": false, "to_closed": true, "num": ["0", "0", "1/2"], "den": ["1", "0", "3/2"]},
+  {"from": "2/3", "to": "7/3", "from_closed": false, "to_closed": true, "num": ["1/2"], "den": ["1"]},
+  {"from": "7/3", "to": "inf", "from_closed": false, "to_closed": false, "num": ["0", "0", "0", "0"], "den": ["1", "0", "0", "7/2"]}
+ ],
+ "limit at 0 C rat many below 1": [
+  {"from": "0", "to": "7/5", "from_closed": false, "to_closed": true, "num": ["0", "4/3"], "den": ["1"]},
+  {"from": "7/5", "to": "inf", "from_closed": false, "to_closed": false, "num": ["0", "2", "5/2", "1"], "den": ["1", "3/2", "4/3", "1"]}
+ ],
+ "no loss C rat one above 1": [
+  {"from": "0", "to": "inf", "from_closed": false, "to_closed": false, "num": ["0", "0", "5/3"], "den": ["1", "0", "5"]}
+ ],
+ "limit at 0 C rat many above 1": [
+  {"from": "0", "to": "3", "from_closed": false, "to_closed": true, "num": ["0", "1/2", "0", "4"], "den": ["1", "1", "1/2", "4"]},
+  {"from": "3", "to": "inf", "from_closed": false, "to_closed": false, "num": ["0", "0", "4"], "den": ["1", "5/2", "2"]}
+ ],
+ "limit at 0 C rat one above 1": [
+  {"from": "0", "to": "inf", "from_closed": false, "to_closed": false, "num": ["0", "1/2", "1/3", "1/3"], "den": ["1", "3", "1", "7"]}
+ ],
+ "breakpoint C rat many below 1": [
+  {"from": "0", "to": "1/3", "from_closed": false, "to_closed": false, "num": ["0", "0", "3/2"], "den": ["1", "0", "2"]},
+  {"from": "1/3", "to": "1/2", "from_closed": true, "to_closed": false, "num": ["0", "3", "0", "1"], "den": ["1", "3/2", "5/2", "6"]},
+  {"from": "1/2", "to": "2", "from_closed": true, "to_closed": false, "num": ["3/4", "0"], "den": ["1"]},
+  {"from": "2", "to": "inf", "from_closed": true, "to_closed": false, "num": ["0", "0", "1"], "den": ["1", "0", "3"]}
+ ],
+ "limit from the right C rat many below 1": [
+  {"from": "0", "to": "1", "from_closed": false, "to_closed": true, "num": ["0", "1", "0", "5"], "den": ["1", "5", "5/3", "3/2"]},
+  {"from": "1", "to": "3/2", "from_closed": false, "to_closed": true, "num": ["2"], "den": ["1"]},
+  {"from": "3/2", "to": "inf", "from_closed": false, "to_closed": false, "num": ["0", "2", "3/2"], "den": ["1", "1", "3"]}
+ ],
+ "limit from the left C rat many above 1": [
+  {"from": "0", "to": "1/2", "from_closed": false, "to_closed": false, "num": ["0", "0", "0", "3"], "den": ["1", "0", "0", "8/3"]},
+  {"from": "1/2", "to": "inf", "from_closed": true, "to_closed": false, "num": ["0", "0", "0"], "den": ["1", "0", "8/3"]}
+ ],
+ "inside C rat one above 1": [
+  {"from": "0", "to": "inf", "from_closed": false, "to_closed": false, "num": ["0", "0", "5/2"], "den": ["1", "0", "2"]}
+ ],
+ "isolated point": [
+  {"from": "0", "to": "1", "from_closed": false, "to_closed": false, "num": ["0", "0", "1"], "den": ["1"]},
+  {"from": "1", "to": "1", "from_closed": true, "to_closed": true, "num": ["3/2"], "den": ["1"]},
+  {"from": "1", "to": "inf", "from_closed": false, "to_closed": false, "num": ["1/2"], "den": ["1"]}
+ ],
+ "common factor (r+1)(r-3)": [
+  {"from": "0", "to": "2", "from_closed": false, "to_closed": true, "num": ["0", "-3", "-2", "1"], "den": ["-3", "-5", "-1", "1"]},
+  {"from": "2", "to": "inf", "from_closed": false, "to_closed": false, "num": ["2/3"], "den": ["1"]}
+ ],
+ "zero": [
+  {"from": "0", "to": "inf", "from_closed": false, "to_closed": false, "num": [], "den": ["1"]}
+ ],
+ "zero, then a bump": [
+  {"from": "0", "to": "13/7", "from_closed": false, "to_closed": true, "num": ["0"], "den": ["5"]},
+  {"from": "13/7", "to": "113/29", "from_closed": false, "to_closed": false, "num": ["7/5"], "den": ["1"]},
+  {"from": "113/29", "to": "inf", "from_closed": true, "to_closed": false, "num": ["0", "3"], "den": ["1", "0", "1"]}
+ ],
+ "square": [
+  {"from": "0", "to": "inf", "from_closed": false, "to_closed": false, "num": ["0", "1", "-2", "1"], "den": ["1", "0", "0", "1"]}
+ ],
+ "touches 2r": [
+  {"from": "0", "to": "1", "from_closed": false, "to_closed": true, "num": ["0", "0", "4", "-2"], "den": ["1"]},
+  {"from": "1", "to": "inf", "from_closed": false, "to_closed": false, "num": ["2"], "den": ["1"]}
+ ],
+ "rational limit at an irrational r": [
+  {"from": "0", "to": "11/50", "from_closed": false, "to_closed": false, "num": ["0"], "den": ["1"]},
+  {"from": "11/50", "to": "21/50", "from_closed": true, "to_closed": true, "num": ["0", "-1984020285184/1537692119973", "9690185662720/512564039991", "-489688754756/12501561951", "840313496084/37504685853"], "den": ["1"]},
+  {"from": "21/50", "to": "inf", "from_closed": false, "to_closed": false, "num": ["1/5"], "den": ["1"]}
+ ]
+}

@@ -1,0 +1,323 @@
+{
+ "input_sha256": "8c8ec1e7e0b6dcc9ca8329458209407f59f369a32b986d17a59b4f797f11cb93",
+ "tool": {
+  "limit_tool.py": "7a70510a79d7184f35e61e2e96530b048eaea23ef4c479b48b2ef7312101b1bb",
+  "limit_search.py": "6651b179d04c3b8ec993acef51f7940aab6941c9d3d0d9158bd9589b72f80688",
+  "limit_poly.py": "f37f0c7a38fa814d4440519356039d5947fd606c46ee558911a56bad4629c9ad",
+  "limit_certs.py": "feb1c0f798622f2eb0bbb821a030de36fe0aa987dd75a414a0ac48dcaf05b16c",
+  "limit_write.py": "e1402e3e637354d75c0c205b9a4485ec9682d954d19e8544a816dce42fe59055",
+  "limit_lean.py": "e8c488609029b69da6c8e94d6d4ef2477da1be6fc88d793200e460672c3d229f",
+  "check_definition.py": "6b7e5d0decea66c752d58d1530bd946610a6f76347cb61198a6ba27072c0a1bf"
+ },
+ "lean_modules": {
+  "lean/PhysVerify/Harten.lean": "ecb9f27c2aeb1d0ae24f52c1d7de6c13ee2f1d72d0b537dd91e71712ec49ab4a",
+  "lean/PhysVerify/BurgersOrder2.lean": "170291398f224a2cfabb68ba91cb65b9125d03b1b4f5ff7b3700741e744c07df",
+  "research/milestone-order2/exact-limit-lean/PyClawStep.lean": "0dc689b2b1815a439fbffa05f45e4f77e378a46360d8afa6648c06d01e243cb0",
+  "research/milestone-order2/exact-limit-lean/Enough.lean": "f5f4796ea864c1b90b42033ff6a3151927b687dc6c36ce88c48b73ebc77b1cf0",
+  "research/milestone-order2/exact-limit-lean/NotAbove.lean": "297a0c0557ea6677b80f8d9b2453e6237c8dec459c9ab6f7de2f0233da400b4a",
+  "research/milestone-order2/exact-limit-lean/ClassLimit.lean": "da3c7a106ea99fc5bbfbe202e3cbf5aac88481d08f152a1d8bfa5b565d4feb5b",
+  "research/milestone-order2/exact-limit-lean/ClassLimitFull.lean": "7b9a37d748fee4ef9366e51ccf4f5ed8865ca5eba1ed273ab711696f34790777",
+  "research/milestone-order2/exact-limit-lean/LimitFormula.lean": "f39988d85d378a982657d5f82ce7427406022c16260b824b756334380fc488a1",
+  "research/milestone-order2/limit-tool/LimitCert.lean": "01a8ab55a3b46806c094e2ea6f5110cc13186d5da8d6d6b467cf1a8e45a51d77",
+  "lean/lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "lean/lake-manifest.json": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97"
+ },
+ "limiters": {
+  "breakpoint C rat many above 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "98/99"
+   },
+   "lean_seconds": 6.2,
+   "lean_sha256": "4af6ccfd0923d265b41293392c2a0a39173009244d7cfd6a2c229be0521a8f5d",
+   "definition_check": {
+    "points": 30,
+    "complaints": []
+   }
+  },
+  "inside irrational r C irr many above 1": {
+   "status": "PROVED",
+   "limit": {
+    "minimal_polynomial": [
+     281511989,
+     -1032420036,
+     1792068113,
+     -1809209138,
+     1001182160,
+     -230021280,
+     -20321280,
+     12441600
+    ],
+    "interval": [
+     "34/37",
+     "57/62"
+    ],
+    "text": "the root of 12441600 C^7 - 20321280 C^6 - 230021280 C^5 + 1001182160 C^4 - 1809209138 C^3 + 1792068113 C^2 - 1032420036 C + 281511989 in (34/37, 57/62)",
+    "decimal": "0.9190045405..."
+   },
+   "lean_seconds": 9.2,
+   "lean_sha256": "5fd67de41524554efa25d6c38bed2c898f8c73840e263656168141110c9ebc23",
+   "definition_check": {
+    "points": 38,
+    "complaints": []
+   }
+  },
+  "no loss C rat many above 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "1"
+   },
+   "lean_seconds": 8.6,
+   "lean_sha256": "b0a63a2d71398135972c212e52e2c06728a686b9bc090394443b4ca1b4d1ff7e",
+   "definition_check": {
+    "points": 58,
+    "complaints": []
+   }
+  },
+  "limit at 0 C rat one below 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "13/16"
+   },
+   "lean_seconds": 5.1,
+   "lean_sha256": "3d55d92d1d878994dc6cf6146029bab47195bbe66ca31d8e2e1613193555162c",
+   "definition_check": {
+    "points": 22,
+    "complaints": []
+   }
+  },
+  "inside irrational r C irr one above 1": {
+   "status": "PROVED",
+   "limit": {
+    "minimal_polynomial": [
+     -177177471741700360136,
+     620465702242961918014,
+     -888268732420159198795,
+     654677895340248535196,
+     -249801402129523051440,
+     38975047852434485760,
+     2219754227315318784,
+     -1100008722879479808,
+     17753332698316800
+    ],
+    "interval": [
+     "709/710",
+     "1204/1205"
+    ],
+    "text": "the root of 17753332698316800 C^8 - 1100008722879479808 C^7 + 2219754227315318784 C^6 + 38975047852434485760 C^5 - 249801402129523051440 C^4 + 654677895340248535196 C^3 - 888268732420159198795 C^2 + 620465702242961918014 C - 177177471741700360136 in (709/710, 1204/1205)",
+    "decimal": "0.9990929188..."
+   },
+   "lean_seconds": 9.5,
+   "lean_sha256": "4c8e13715f39aaceeebe73195add34deaa5d5e47879f9591126be4645e8721af",
+   "definition_check": {
+    "points": 22,
+    "complaints": []
+   }
+  },
+  "limit from the right C rat many above 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "667/672"
+   },
+   "lean_seconds": 8.4,
+   "lean_sha256": "a48c70b047b2b0321dfa771d34b58365992ccaff9dd73dc4a263eea3138952fa",
+   "definition_check": {
+    "points": 46,
+    "complaints": []
+   }
+  },
+  "limit at 0 C rat many below 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "5/6"
+   },
+   "lean_seconds": 6.5,
+   "lean_sha256": "ddcd931d67de3b60f2415b77ef2365e320cb48d934b22c1609cd280adb4666eb",
+   "definition_check": {
+    "points": 32,
+    "complaints": []
+   }
+  },
+  "no loss C rat one above 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "1"
+   },
+   "lean_seconds": 4.4,
+   "lean_sha256": "6a891f63fd96de88cfb0652a02a6d2886a40c1b2edd56ad0a009aa2a00a9d7f3",
+   "definition_check": {
+    "points": 18,
+    "complaints": []
+   }
+  },
+  "limit at 0 C rat many above 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "15/16"
+   },
+   "lean_seconds": 6.1,
+   "lean_sha256": "02675b13282baa576269ea07a058073ae06586c4b54c0d7df17956a8569dd19e",
+   "definition_check": {
+    "points": 38,
+    "complaints": []
+   }
+  },
+  "limit at 0 C rat one above 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "15/16"
+   },
+   "lean_seconds": 5.1,
+   "lean_sha256": "4214dac9224de036eb5563342199eff43c18e86a441a0780cb758218d74d1c72",
+   "definition_check": {
+    "points": 22,
+    "complaints": []
+   }
+  },
+  "breakpoint C rat many below 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "1091/1260"
+   },
+   "lean_seconds": 9.9,
+   "lean_sha256": "644cc32ee6b6656c23dd36682158d9d2dec5256b973dcad9b6585ec9594b20a9",
+   "definition_check": {
+    "points": 64,
+    "complaints": []
+   }
+  },
+  "limit from the right C rat many below 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "5/6"
+   },
+   "lean_seconds": 7.8,
+   "lean_sha256": "3353042843e6dd5586655160b19120b92935b7428a8e1f103a40dc3c08957117",
+   "definition_check": {
+    "points": 46,
+    "complaints": []
+   }
+  },
+  "limit from the left C rat many above 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "863/864"
+   },
+   "lean_seconds": 6.8,
+   "lean_sha256": "0829e811381a1691557c44673cb1a5ed8af6a785ecaac81c8aca70f424fbf454",
+   "definition_check": {
+    "points": 38,
+    "complaints": []
+   }
+  },
+  "inside C rat one above 1": {
+   "status": "PROVED",
+   "limit": {
+    "value": "44/45"
+   },
+   "lean_seconds": 4.7,
+   "lean_sha256": "6623e9fab123236a0c9cc1edcc5243560ee634dc20e3e092f413f54818e63f4d",
+   "definition_check": {
+    "points": 18,
+    "complaints": []
+   }
+  },
+  "isolated point": {
+   "status": "PROVED",
+   "limit": {
+    "value": "263/288"
+   },
+   "lean_seconds": 6.3,
+   "lean_sha256": "c3fc38322031a6e22ffb11824143aea87d27aee12571ac259f4fcb90e36d5979",
+   "definition_check": {
+    "points": 22,
+    "complaints": []
+   }
+  },
+  "common factor (r+1)(r-3)": {
+   "status": "PROVED",
+   "limit": {
+    "value": "7/8"
+   },
+   "lean_seconds": 5.9,
+   "lean_sha256": "21a328b7d2f50a909a28d029d9a2794ebdb49e4730a31ab56eef45cbe1644cc2",
+   "definition_check": {
+    "points": 30,
+    "complaints": []
+   }
+  },
+  "zero": {
+   "status": "PROVED",
+   "limit": {
+    "value": "1"
+   },
+   "lean_seconds": 4.4,
+   "lean_sha256": "fa3bb0c7a3e162c186fd8564ffa4d0f314b04da76f4e8d85458df18a61dcc03d",
+   "definition_check": {
+    "points": 8,
+    "complaints": []
+   }
+  },
+  "zero, then a bump": {
+   "status": "PROVED",
+   "limit": {
+    "value": "1"
+   },
+   "lean_seconds": 8.1,
+   "lean_sha256": "9fb1698fafc8643d879b71c3d5338568cf6b7f3b6a9e5f17f8c7e76001bbedf6",
+   "definition_check": {
+    "points": 32,
+    "complaints": []
+   }
+  },
+  "square": {
+   "status": "PROVED",
+   "limit": {
+    "value": "7/8"
+   },
+   "lean_seconds": 4.9,
+   "lean_sha256": "93e07898e4c904a1e2444ee6d00aca6de75658d05f221fc7946e1a36ce7f3d58",
+   "definition_check": {
+    "points": 22,
+    "complaints": []
+   }
+  },
+  "touches 2r": {
+   "status": "PROVED",
+   "limit": {
+    "minimal_polynomial": [
+     823708,
+     -1152305,
+     -1293991,
+     2720168,
+     -1213936,
+     115200
+    ],
+    "interval": [
+     "124/149",
+     "234/281"
+    ],
+    "text": "the root of 115200 C^5 - 1213936 C^4 + 2720168 C^3 - 1293991 C^2 - 1152305 C + 823708 in (124/149, 234/281)",
+    "decimal": "0.8327168325..."
+   },
+   "lean_seconds": 7.2,
+   "lean_sha256": "dfcccbe71d24e122dafd64269f7a9d78d1879b64084ee6844e4bda4aae28e15c",
+   "definition_check": {
+    "points": 24,
+    "complaints": []
+   }
+  },
+  "rational limit at an irrational r": {
+   "status": "PROVED",
+   "limit": {
+    "value": "7/8"
+   },
+   "lean_seconds": 6.5,
+   "lean_sha256": "b00d269804c969f78395faae3fe29daf68df168ded76cf94a08c2f9248fe893a",
+   "definition_check": {
+    "points": 34,
+    "complaints": []
+   }
+  }
+ }
+}

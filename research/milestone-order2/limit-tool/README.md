@@ -7,23 +7,26 @@ rational function, finds `C*` exactly, writes a Lean file with the proof and run
 
     python limit_tool.py examples.json --out examples        # needs Lean and a built Mathlib
     python limit_tool.py examples.json --out DIR --no-lean   # the search and the Lean files only
-    python mutants.py                                        # are wrong limits rejected?
+    python mutants.py                                        # are wrong limits and weaker theorems rejected?
+
+`--packages` and `--build` say where the compiled Mathlib is and where to put our own compiled files; `--summary FILE`
+writes a short record without the Lean files.
 
 ## Results on the examples
 
 | limiter | C* | supremum of the loss | total variation | status | Lean, s |
 |---|---|---|---|---|---|
-| minmod | 7/8 | limit r -> 0+, not attained | same limit | PROVED | 5.5 |
-| van Leer | 3/4 | limit r -> 0+, not attained | same limit | PROVED | 4.7 |
-| van Albada, 0 for r <= 0 | 7/8 | limit r -> 0+, not attained | same limit | PROVED | 5.0 |
-| min(r + 8r^2, 2r, 2) | 31/40 | at the breakpoint 1/8 | same limit | PROVED | 7.7 |
-| min(r^2, 1) | 47/48 | at the breakpoint 1 | kept up to 7/8, open between | PROVED | 5.4 |
-| superbee | 3/4 | limit r -> 0+, not attained | same limit | PROVED | 9.4 |
+| minmod | 7/8 | limit r -> 0+, not attained | same limit | PROVED | 5.6 |
+| van Leer | 3/4 | limit r -> 0+, not attained | same limit | PROVED | 4.8 |
+| van Albada, 0 for r <= 0 | 7/8 | limit r -> 0+, not attained | same limit | PROVED | 4.9 |
+| min(r + 8r^2, 2r, 2) | 31/40 | at the breakpoint 1/8 | same limit | PROVED | 7.5 |
+| min(r^2, 1) | 47/48 | at the breakpoint 1 | kept up to 7/8, open between | PROVED | 6.0 |
+| superbee | 3/4 | limit r -> 0+, not attained | same limit | PROVED | 8.8 |
 | ospre | 13/16 | limit r -> 0+, not attained | same limit | PROVED | 4.9 |
-| rational peak | 44/45 | inside a piece, at 1/2 | kept up to 7/8, open between | PROVED | 4.9 |
-| irrational above 7/8 | 0.9758833411... | inside a piece, at an irrational r in (3229/4240, 3657/4802) | kept up to 7/8, open between | PROVED | 6.8 |
-| irrational below 7/8 | 0.8465765951... | inside a piece, at an irrational r in (677/1273, 794/1493) | same limit | PROVED | 9.4 |
-| jump, not attained | 8/9 | limit at 1/2 from the left, not attained | kept up to 7/8, open between | PROVED | 6.7 |
+| rational peak | 44/45 | inside a piece, at 1/2 | kept up to 7/8, open between | PROVED | 4.7 |
+| irrational above 7/8 | 0.9758833411... | inside a piece, at an irrational r in (3229/4240, 3657/4802) | kept up to 7/8, open between | PROVED | 6.7 |
+| irrational below 7/8 | 0.8465765951... | inside a piece, at an irrational r in (677/1273, 794/1493) | same limit | PROVED | 9.1 |
+| jump, not attained | 8/9 | limit at 1/2 from the left, not attained | kept up to 7/8, open between | PROVED | 6.5 |
 | no loss | 1 | no loss anywhere | kept up to 7/8, open between | PROVED | 5.3 |
 
 `examples.json` has the definitions. The first five limits were known, by hand and in Lean, before the tool was written;
@@ -35,15 +38,18 @@ the tool does not use them. The two irrational limits are
 "Lean, s" is one run on a VM shared with other jobs. `examples/results.json` has the statuses, limits, axioms, times and
 file hashes.
 
-We also ran the finished tool once on 21 limiters that are not in this folder: 14 random ones with one or several pieces,
-chosen so that every kind of supremum occurs, and 7 made to be awkward (phi = 0 everywhere, a single point as a piece, a
-rational limit reached at an irrational r, and so on). All 21 were PROVED; the slowest took Lean 93 s with test suites
-running beside it.
+`extra.json` has 21 further limiters: 14 random ones with one or several pieces, chosen so that every kind of supremum
+occurs, and 7 made to be awkward (phi = 0 everywhere, a single point as a piece, a rational limit reached at an irrational
+r, and so on). They were tried while the tool was built, so they are not unseen. The final tool was run on them once.
+PROVED: 21 of 21. The longest Lean run on one file took 9.9 s. `extra_results.json` has the status, limit, Lean time
+and hash of the Lean file for each; the Lean files themselves are not kept here.
 
 ## The three answers
 
 - **PROVED**: Lean accepted the file (exit code 0, no error, no `sorry`), each theorem listed in the file uses only the
-  axioms `propext`, `Classical.choice` and `Quot.sound`, and the check of the definition below agreed.
+  axioms `propext`, `Classical.choice` and `Quot.sound`, and the check below agreed: `phi` has the values of the
+  input, and the theorems on the range and on the total variation say what the report claims. The check writes these
+  statements itself, from the limit in the report, and Lean has to accept the generated theorems as their proofs.
 - **FOUND, NOT PROVED**: the search has the exact limit, but one of these did not happen. The reason is in `results.json`.
 - **REFUSED**: not a limiter the tool handles, with the reason.
 
@@ -122,10 +128,31 @@ proved in Lean. No theorem depends on it.
 4. **Check of the definition** (`check_definition.py`, shares no code with the rest). Lean evaluates the generated `phi`
    over ℚ at some r <= 0, at every breakpoint and inside every piece. This is the same `phi` the theorems are about, for
    it is defined over any ordered field. The values are compared with the JSON, read by separate code, at more points per
-   piece than two different quotients of these degrees can share. The range theorem is also written again from the limit in
-   the report, and Lean must accept the generated theorem as its proof.
-5. **Wrong limits** (`mutants.py`, `mutants.json`). For six limiters the file is written again with `C* + 1/1000` and
-   `C* - 1/1000`, with new certificates where they exist. Lean rejected all 12 files.
+   piece than two different quotients of these degrees can share.
+   The theorems are also written again, in full, from the limit and the field in the report, and Lean must accept the
+   generated theorems as their proofs: the range theorem; for the total variation the equivalence if `C* <= 7/8`,
+   otherwise both "kept for every `lam <= 7/8`" and "fails on six cells for every `lam > C*`"; and for an irrational limit
+   that exactly one such number exists. The limit in the report decides the case, not the generator. `phi_inClass` is
+   not written again; the report does not claim it.
+5. **Wrong limits and weaker theorems** (`mutants.py`, `mutants.json`). For six limiters the file is written again with
+   `C* + 1/1000` and `C* - 1/1000`, with new certificates where they exist. Lean rejected all 12 files. In 11 more files
+   one theorem is replaced by a true but weaker one of the same name. Lean accepted each of these files alone, and each
+   ended as FOUND, NOT PROVED because Lean did not accept that theorem as a proof of the statement in the check. The
+   unchanged file for minmod, run in the same way, was PROVED.
+
+   | weaker theorem | limiter | theorem replaced | Lean on the file alone | outcome |
+   |---|---|---|---|---|
+   | kept only up to 3/4 | min(r^2, 1) | `phi_tv_kept` | accepted | FOUND, NOT PROVED |
+   | fails only above C* + 1/1000 | min(r^2, 1) | `phi_tv_fails` | accepted | FOUND, NOT PROVED |
+   | fails, with no bound on the data | min(r^2, 1) | `phi_tv_fails` | accepted | FOUND, NOT PROVED |
+   | kept only without the entropy fix | min(r^2, 1) | `phi_tv_kept` | accepted | FOUND, NOT PROVED |
+   | iff, only that it is kept | minmod | `phi_tv_iff` | accepted | FOUND, NOT PROVED |
+   | iff, only that it fails above | minmod | `phi_tv_iff` | accepted | FOUND, NOT PROVED |
+   | iff, only over the rational numbers | minmod | `phi_tv_iff` | accepted | FOUND, NOT PROVED |
+   | irrational, kept only up to 3/4 | irrational above 7/8 | `phi_tv_kept` | accepted | FOUND, NOT PROVED |
+   | irrational, fails only above C* + 1/1000 | irrational above 7/8 | `phi_tv_fails` | accepted | FOUND, NOT PROVED |
+   | irrational, iff, only that it is kept | irrational below 7/8 | `phi_tv_iff` | accepted | FOUND, NOT PROVED |
+   | irrational, only that a limit exists | irrational below 7/8 | `limit_exists_unique` | accepted | FOUND, NOT PROVED |
 
 **Trusted:** Lean's kernel and Mathlib; the Lean definitions of the step, the class and the two properties (what connects
 them to PyClaw's code is in `../EXACT_LIMIT.md`); that `limit_tool.py` reads Lean's output correctly. The search and the
@@ -161,6 +188,12 @@ stopped, and the answer is FOUND, NOT PROVED.
 
 ## Held-out list
 
-A list of limiters in this format was frozen before the tool was written, with limits computed separately. sha256 of the
-file: `b013283f441a4c18e103021018cd1ef2842f72c5ce70ed63b31ff69b7a14d61c`. The author of the tool, an AI session on our team,
-was given the hash and not the list. The tool has not been run on it here.
+Two lists of limiters in this format were frozen before the tool was run on them, by two different readers. sha256 of the
+files:
+
+- `b013283f441a4c18e103021018cd1ef2842f72c5ce70ed63b31ff69b7a14d61c`
+- `93790dde92bd997e895da4232b9c4c3639aa8706e4e4aef3ff14e7178ac7cb30`
+
+The tool has not been run on either list. The authors of the tool, AI sessions on our team, were given the hashes and not
+the lists. Some entries of both lists repeat a function or a limit that was already tried while the tool was built, so
+only the entries that do not will count as unseen.
