@@ -1,13 +1,15 @@
 import ClassLimitTV
 import Uncut
+import AnyFlux
 
 /-!
-# Nine changed statements are false
+# Twelve changed statements are false
 
-`check.py` changes one thing in `Enough.lean`, `ClassLimitFull.lean`, `LimitFormula.lean`, `ClassLimitTV.lean` or
-`Uncut.lean` at a time and records that the proof then fails. A failing proof does not show that the changed statement is
-false. This file does, for each of the nine changes, over the rationals: four with exact data and the entropy fix off,
-three with `quad`, one with exact data and the fix on, one with numbers for the cells in `two_speeds_room`.
+`check.py` changes one thing in `Enough.lean`, `ClassLimitFull.lean`, `LimitFormula.lean`, `ClassLimitTV.lean`,
+`Uncut.lean` or `AnyFlux.lean` at a time and records that the proof then fails. A failing proof does not show that the
+changed statement is false. This file does, for each of the twelve changes, over the rationals: four with exact data and the entropy fix off,
+three with `quad`, one with exact data and the fix on, one with numbers for the cells in `two_speeds_room`,
+three with minmod and one number `C` for the flux.
 -/
 
 namespace OrderTwoLimit
@@ -205,5 +207,36 @@ theorem changed_quad_tv : ¬ ∀ (efix : Bool) (lam : ℚ),
   intro h
   have k := (quad_tv_iff false (48 / 49 : ℚ)).mp ((h false (48 / 49)).mpr le_rfl)
   norm_num at k
+
+/-- With 19/25 in place of 3/4: minmod at `C = 87/100`, whose square is 0.7569. The changed statement keeps the total
+variation there, `anyflux_minmod_tv_iff` says that it does not. -/
+theorem changed_minmod_flux : ¬ ∀ C : ℚ, 0 ≤ C →
+    ((∀ (N : ℕ) [NeZero N] (nu : ℚ) (f : ℚ → ℚ) (u : ZMod N → ℚ), 0 < nu → FluxBound f nu C →
+      TV (fluxStep minmod f nu u) ≤ TV u) ↔ C ^ 2 ≤ 19 / 25) := by
+  intro h
+  have k := (anyflux_minmod_tv_iff (by norm_num)).mp ((h (87 / 100) (by norm_num)).mpr (by norm_num))
+  norm_num at k
+
+/-- With 1/9 in place of 1/8 in the range condition: minmod at `C = 8/9`. The changed condition holds there, and at
+`rho = 1` the right one says `8/9 + 1/8 <= 1`. -/
+theorem changed_flux_range : ¬ ∀ (φ : ℚ → ℚ) (P C : ℚ), LimiterClass φ P → 0 ≤ C →
+    ((∀ (N : ℕ) [NeZero N] (nu : ℚ) (f : ℚ → ℚ) (u : ZMod N → ℚ), 0 < nu → FluxBound f nu C →
+      InRange u (fluxStep φ f nu u)) ↔ ∀ ρ, 0 < ρ → C + φ ρ / ρ / 9 ≤ 1) := by
+  intro h
+  have cls : LimiterClass (minmod : ℚ → ℚ) 1 := NamedLimiter.inClass .minmod
+  have k := (anyflux_range_iff cls (by norm_num)).mp ((h minmod 1 (8 / 9) cls (by norm_num)).mpr fun ρ _ => by
+    linarith [(slope_bounds cls ρ).2.2.2]) 1 one_pos
+  have e : minmod (1 : ℚ) = 1 := by unfold minmod; norm_num
+  rw [e] at k
+  norm_num at k
+
+/-- With the range condition alone for the total variation: minmod at `C = 7/8`, whose square is 49/64, above 3/4. -/
+theorem changed_flux_tv : ¬ ∀ (φ : ℚ → ℚ) (P C : ℚ), LimiterClass φ P → 0 ≤ C →
+    ((∀ (N : ℕ) [NeZero N] (nu : ℚ) (f : ℚ → ℚ) (u : ZMod N → ℚ), 0 < nu → FluxBound f nu C →
+      TV (fluxStep φ f nu u) ≤ TV u) ↔ RangeCond φ C) := by
+  intro h
+  have cls : LimiterClass (minmod : ℚ → ℚ) 1 := NamedLimiter.inClass .minmod
+  obtain ⟨a, b⟩ := anyflux_minmod_gap (α := ℚ) (C := 7 / 8) (by norm_num) (by norm_num) le_rfl
+  exact b ((h minmod 1 (7 / 8) cls (by norm_num)).mpr ((anyflux_range_iff cls (by norm_num)).mp a))
 
 end OrderTwoLimit

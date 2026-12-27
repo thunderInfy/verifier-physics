@@ -554,6 +554,130 @@ These theorems are about our step with these formulas. `uncut_limiters.py` compa
 entries, in fractions. With the fix on, the statement of `uncut_fails` is false (`changed_fix` below), and we have no limit
 for these entries in Lean. The note says what is known and what PyClaw's own examples use.
 
+## Any flux
+
+`AnyFlux.lean` is about `u_t + f(u)_x = 0` with any function f, for our step with a limiter of the class and the entropy fix
+off. The note is [ANY_FLUX.md](../ANY_FLUX.md), with the proof in short and a table of limits. The step and the conditions:
+
+```lean
+def fluxSpeed (f : α → α) (u : ZMod N → α) (j : ZMod N) : α := (f (u (j + 1)) - f (u j)) / (u (j + 1) - u j)
+
+def fluxRatio (f : α → α) (u : ZMod N → α) (j : ZMod N) : α :=
+  if 0 < fluxSpeed f u j then (u j - u (j - 1)) / (u (j + 1) - u j)
+  else (u (j + 1 + 1) - u (j + 1)) / (u (j + 1) - u j)
+
+def fluxK (f : α → α) (nu : α) (u : ZMod N → α) (j : ZMod N) : α := bk (nu * |fluxSpeed f u j|)
+
+def fluxCorr (φ f : α → α) (nu : α) (u : ZMod N → α) (j : ZMod N) : α :=
+  fluxK f nu u j * (φ (fluxRatio f u j) * (u (j + 1) - u j))
+
+def fluxStep (φ f : α → α) (nu : α) (u : ZMod N → α) (i : ZMod N) : α :=
+  u i - nu * (max (fluxSpeed f u (i - 1)) 0 * (u i - u (i - 1)) + min (fluxSpeed f u i) 0 * (u (i + 1) - u i))
+    - (fluxCorr φ f nu u i - fluxCorr φ f nu u (i - 1))
+
+def FluxBound (f : α → α) (nu C : α) : Prop := ∀ x y, nu * |f x - f y| ≤ C * |x - y|
+
+def RangeCond (φ : α → α) (C : α) : Prop := ∀ ρ, 0 < ρ → C + φ ρ / ρ / 8 ≤ 1
+
+def TVCond (φ : α → α) (C : α) : Prop :=
+  RangeCond φ C ∧ ∀ r, 0 < r → ∀ ρ, 0 < ρ → C + φ (1 / r) / (1 / r) / 8 + φ ρ / ρ / 8 - 2 * bk C * φ r ≤ 1
+
+def ConvexTVCond (φ : α → α) (C : α) : Prop :=
+  RangeCond φ C ∧ ∀ r, 0 < r → ∀ ρ, 0 < ρ → C + φ (1 / r) / (1 / r) / 8 + bk C * (φ ρ / ρ - 2 * φ r) ≤ 1
+```
+
+With f(x) = x^2/2 this is the Burgers step of the other modules:
+
+```lean
+theorem fluxStep_burgers (φ : α → α) (nu : α) (u : ZMod N → α) :
+    fluxStep φ (fun x => x ^ 2 / 2) nu u = burgersStep φ nu u
+```
+
+The two exact limits, over all fluxes with the bound C:
+
+```lean
+theorem anyflux_range_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
+      InRange u (fluxStep φ f nu u)) ↔ RangeCond φ C
+
+theorem anyflux_tv_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
+      TV (fluxStep φ f nu u) ≤ TV u) ↔ TVCond φ C
+```
+
+For the named limiters. Minmod has two different limits, and between them the range is kept and the total variation is not:
+
+```lean
+theorem anyflux_minmod_tv_iff {C : α} (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
+      TV (fluxStep minmod f nu u) ≤ TV u) ↔ C ^ 2 ≤ 3 / 4
+
+theorem anyflux_minmod_gap {C : α} (hC : 0 ≤ C) (h0 : 3 / 4 < C ^ 2) (h1 : C ≤ 7 / 8) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
+      InRange u (fluxStep minmod f nu u)) ∧
+    ¬ ∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
+      TV (fluxStep minmod f nu u) ≤ TV u
+
+theorem anyflux_mc_tv_iff {C : α} (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
+      TV (fluxStep mc f nu u) ≤ TV u) ↔ C ≤ 3 / 4
+
+theorem anyflux_vanLeer_tv_iff {C : α} (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
+      TV (fluxStep vanLeer f nu u) ≤ TV u) ↔ C ≤ 3 / 4
+
+theorem anyflux_superbee_tv_iff {C : α} (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
+      TV (fluxStep superbee f nu u) ≤ TV u) ↔ C ≤ 3 / 4
+
+theorem anyflux_koren_tv_iff {C : α} (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
+      TV (fluxStep koren f nu u) ≤ TV u) ↔ C ≤ 3 / 4
+
+theorem anyflux_superbeePy_tv_iff {C : α} (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu C →
+      TV (fluxStep pyclawPySuperbee f nu u) ≤ TV u) ↔ C ^ 2 ≤ 1 / 2
+```
+
+If only convex fluxes are allowed, the limit for (R) stays the same and the limit for (T) can be larger. For a symmetric
+limiter the two are then equal. For the class as a whole they are not:
+
+```lean
+theorem convex_range_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → FluxBound f nu C →
+      InRange u (fluxStep φ f nu u)) ↔ RangeCond φ C
+
+theorem convex_tv_iff {φ : α → α} {P C : α} (h : LimiterClass φ P) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → FluxBound f nu C →
+      TV (fluxStep φ f nu u) ≤ TV u) ↔ ConvexTVCond φ C
+
+theorem RangeCond.convexTVCond {φ : α → α} {P C : α} (h : LimiterClass φ P) (hsym : ∀ r, 0 < r → φ r / r = φ (1 / r))
+    (hC : 0 ≤ C) (hR : RangeCond φ C) : ConvexTVCond φ C
+
+theorem convex_symmetric_tv_iff {φ : α → α} {P C : α} (h : LimiterClass φ P)
+    (hsym : ∀ r, 0 < r → φ r / r = φ (1 / r)) (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → FluxBound f nu C →
+      TV (fluxStep φ f nu u) ≤ TV u) ↔ RangeCond φ C
+
+theorem symmetric_limiters {r : α} (hr : 0 < r) :
+    minmod r / r = minmod (1 / r) ∧ mc r / r = mc (1 / r) ∧ vanLeer r / r = vanLeer (1 / r) ∧
+      superbee r / r = superbee (1 / r)
+
+theorem convex_minmod_tv_iff {C : α} (hC : 0 ≤ C) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f → FluxBound f nu C →
+      TV (fluxStep minmod f nu u) ≤ TV u) ↔ C ≤ 7 / 8
+
+def cutLimiter (r : α) : α := if 0 < r ∧ r ≤ 1 then r else 0
+
+theorem convex_limits_differ : LimiterClass (cutLimiter (α := α)) 1 ∧
+    (∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → FluxBound f nu (7 / 8) →
+      InRange u (fluxStep cutLimiter f nu u)) ∧
+    ¬ ∀ (N : ℕ) [NeZero N] (nu : α) (f : α → α) (u : ZMod N → α), 0 < nu → ConvexOn α Set.univ f →
+      FluxBound f nu (7 / 8) → TV (fluxStep cutLimiter f nu u) ≤ TV u
+```
+
+`any_flux.py` checks these limits, and those of three more limiters, with a step of its own in fractions.
+
 ## Axioms and proof
 
 For every theorem above Lean prints `depends on axioms: [propext, Classical.choice, Quot.sound]`. There is no `sorry`,
@@ -577,12 +701,12 @@ The proof follows the note, with these differences.
 
 ## The recorded run
 
-`check.json`: twelve modules, one Lean process at a time, 167.9 s in all, peak 2.27 GiB. That includes `Harten.lean` and
+`check.json`: thirteen modules, one Lean process at a time, 215.5 s in all, peak 2.44 GiB. That includes `Harten.lean` and
 `BurgersOrder2.lean`, compiled from source and unchanged.
 
 Each change below is made in the Lean source, and the proof is kept. The first three are in `Enough.lean`, the next one in
-`ClassLimitFull.lean`, the next two in `LimitFormula.lean`, the next two in `ClassLimitTV.lean`, the last in `Uncut.lean`.
-Lean rejects all nine.
+`ClassLimitFull.lean`, the next two in `LimitFormula.lean`, the next two in `ClassLimitTV.lean`, the next one in
+`Uncut.lean`, the last three in `AnyFlux.lean`. Lean rejects all twelve.
 
 | change | errors in |
 |---|---|
@@ -595,9 +719,12 @@ Lean rejects all nine.
 | lam - y0 for (lam - y0)/2 | `two_speeds_room`, `right_pair_room`, `left_pair_room` |
 | 48/49 for 47/48 in (T), quad | `quad_tv_iff` |
 | entropy fix on, uncut limiter | `uncut_fails`, `uncut_no_range_limit`, `uncut_no_tv_limit` |
+| 19/25 for 3/4, minmod, any flux | `minmod_tvCond`, `anyflux_minmod_gap` |
+| 1/9 for 1/8 in RangeCond | `anyflux_range`, `splitSum_le`, `not_rangeCond`, `anyflux_minmod_gap`, `RangeCond.le_of_slope`, `RangeCond.convexTVCond`, `convex_minmod_tv_iff` |
+| second part of TVCond repeats the first | `anyflux_tv`, `anyflux_tv_iff`, `minmod_tvCond`, `tvCond_iff_three_quarters`, `anyflux_superbeePy_tv_iff` |
 
 A failing proof does not show that the changed statement is false. `Changed.lean` proves that it is false in
-all nine cases. Four are refuted for (R) with the fix off, on the data below. The cell shown is the third one, counted from
+all twelve cases. Four are refuted for (R) with the fix off, on the data below. The cell shown is the third one, counted from
 1:
 
 | change | theorem | limiter | nu | data | that cell becomes |
@@ -620,14 +747,23 @@ Two are changes in `ClassLimitTV.lean`:
 - 48/49 for 47/48 in (T), quad (`changed_quad_tv`): at lam = 48/49 the changed statement says that the total variation never
   rises. By `quad_tv_iff` it can.
 
-The last one is refuted with the fix on (`changed_fix`): with phi = 1 at r = -2 and 0 elsewhere, nu = 1 and lam = 1/2, the
+The change in `Uncut.lean` is refuted with the fix on (`changed_fix`): with phi = 1 at r = -2 and 0 elsewhere, nu = 1 and lam = 1/2, the
 five cells [-1/2, -1/2, 1/2, 0, 0] become [-1/2, -3/8, 27/64, 5/64, -1/8], and no cell leaves its range.
+
+The three changes in `AnyFlux.lean` are refuted with minmod and one number C each:
+
+- 19/25 for 3/4 (`changed_minmod_flux`): at C = 87/100, C^2 = 0.7569 is below 19/25 and above 3/4. The changed statement
+  says that the total variation never rises there. By `anyflux_minmod_tv_iff` it can.
+- 1/9 for 1/8 in the range condition (`changed_flux_range`): at C = 8/9 the changed condition holds, and at rho = 1 the right
+  one says 8/9 + 1/8 <= 1.
+- The range condition alone for the total variation (`changed_flux_tv`): at C = 7/8 it holds, and C^2 = 49/64 is above 3/4.
 
 ## Not covered
 
 - Floating-point arithmetic.
 - The infinite line, or other boundary conditions.
-- Other equations, other PyClaw limiters and the Fortran kernel.
+- Systems, one fixed flux other than Burgers', other PyClaw limiters and the Fortran kernel.
+- Any flux with the entropy fix on.
 - Limiters that are not cut at r <= 0, with the entropy fix on.
 - Whether van Leer attains the excess bound.
 - A bound on the rise of the total variation above the limit.

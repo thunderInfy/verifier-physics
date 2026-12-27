@@ -8,7 +8,7 @@
    the periodic data of `data_sets`, and compares every cell with the vendored PyClaw code run on fractions
    (`exact_step` of physverify/solvers/order2.py).
 3. Runs the changed statements (MUTANTS) with the same proof. Lean must reject each in the lemma named. Changed.lean,
-   compiled in step 1, proves that all nine are false.
+   compiled in step 1, proves that all twelve are false.
 
 Exit 0 only if all of that holds. `--write` records the run in check.json, which
 tests/test_order2_exact_limit_lean.py compares with the files, without Lean.
@@ -46,7 +46,7 @@ sha256, AXIOMS, FORBIDDEN, PINS = roe.sha256, roe.AXIOMS, roe.FORBIDDEN, roe.PIN
 
 IMPORTED = ("PhysVerify/Harten", "PhysVerify/BurgersOrder2")
 OWN = ("PyClawStep", "Enough", "NotAbove", "ClassLimit", "ClassLimitFull", "LimitFormula",
-       "ClassLimitTV", "Excess", "Uncut", "Changed")
+       "ClassLimitTV", "Excess", "Uncut", "AnyFlux", "Changed")
 SOURCES = {**{m: LEAN / f"{m}.lean" for m in IMPORTED}, **{m: HERE / f"{m}.lean" for m in OWN}}
 VENDORED = tuple(ROOT / "physverify/solvers/vendor/clawpack" / p for p in (
     "riemann/burgers_1D_py.py", "pyclaw/limiters/tvd.py", "pyclaw/classic/solver.py"))
@@ -61,9 +61,14 @@ THEOREMS = ("pyclawStep_false", "pyclawStep_true", "enough", "enough_fix", "Name
             "quad_condition_iff", "quad_range_iff", "quad_tv", "StepCondition.le_of_ge_near_zero", "StepCondition.anti",
             "minmod_formula", "vanLeer_formula", "vanAlbada_formula", "steep_formula", "full_tv_iff_all",
             "full_range_iff_tv", "quad_tv_iff", "excess", "excess_fix", "excess_attained", "uncut_cells", "uncut_fails", "uncut_no_range_limit", "uncut_no_tv_limit", "uncut_three",
-            "uncut_three_fails", "entry7_three", "entry8_three", "entry7_no_limit", "entry8_no_limit", "changed_ninth",
+            "uncut_three_fails", "entry7_three", "entry8_three", "entry7_no_limit", "entry8_no_limit",
+            "fluxStep_burgers", "anyflux_range_iff", "anyflux_tv_iff", "anyflux_minmod_tv_iff", "anyflux_minmod_gap",
+            "anyflux_mc_tv_iff", "anyflux_vanLeer_tv_iff", "anyflux_superbee_tv_iff", "anyflux_koren_tv_iff",
+            "anyflux_superbeePy_tv_iff", "convex_range_iff", "convex_tv_iff", "RangeCond.convexTVCond",
+            "convex_symmetric_tv_iff", "symmetric_limiters", "convex_minmod_tv_iff", "convex_limits_differ",
+            "changed_ninth",
             "changed_slope", "changed_speed", "changed_step", "changed_bound", "changed_formula", "changed_fix",
-            "changed_room", "changed_quad_tv")
+            "changed_room", "changed_quad_tv", "changed_minmod_flux", "changed_flux_range", "changed_flux_tv")
 
 # name: (module, old text, new text, how often the old text occurs, a lemma that must fail)
 MUTANTS = {
@@ -84,6 +89,11 @@ MUTANTS = {
     "48/49 for 47/48 in (T), quad": ("ClassLimitTV", "lam ≤ 47 / 48 :=", "lam ≤ 48 / 49 :=", 1, "quad_tv_iff"),
     "entropy fix on, uncut limiter": ("Uncut", "classStep φ false nu (uncutData (lam / nu) r0)",
                                       "classStep φ true nu (uncutData (lam / nu) r0)", 2, "uncut_fails"),
+    "19/25 for 3/4, minmod, any flux": ("AnyFlux", "C ^ 2 ≤ 3 / 4", "C ^ 2 ≤ 19 / 25", 2, "minmod_tvCond"),
+    "1/9 for 1/8 in RangeCond": ("AnyFlux", "C + φ ρ / ρ / 8 ≤ 1", "C + φ ρ / ρ / 9 ≤ 1", 2, "anyflux_range"),
+    "second part of TVCond repeats the first": (
+        "AnyFlux", "C + φ (1 / r) / (1 / r) / 8 + φ ρ / ρ / 8 - 2 * bk C * φ r ≤ 1", "C + φ ρ / ρ / 8 ≤ 1", 1,
+        "anyflux_tv"),
 }
 
 LIMITERS = ("minmod", "superbeePy", "vanLeer", "mc")  # numbers 1 to 4
