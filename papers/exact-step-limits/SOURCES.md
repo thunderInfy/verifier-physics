@@ -25,6 +25,7 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Program finds the largest monotone CFL number from a file | Lean | see Section 3 |
 | 270 unseen formulas, none contradicted, no answer for 33 of 50 (set A) and 66 of 200 (set B, one reason) | measured | see Section 7 |
 | PyClaw order 2: a formula in the limiter gives the exact limit for the range, and the same limit is exact for the total variation; minmod 7/8, textbook superbee formula 3/4; a second program computes it with a Lean proof for the range | Lean | see Section 5 |
+| Over all fluxes, fix off, the default limiter has 7/8 for the range and √3/2 for the total variation; over convex fluxes 7/8 for both (the abstract gives only √3/2) | total variation Lean; range by hand from a Lean condition | see Section 5 |
 | PyClaw's default target 0.9, measured with interface speeds | source code | see Section 5 |
 | HLL: positive for a whole run up to CFL number 1 | Lean | see Section 6 |
 
@@ -93,6 +94,19 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Held-out lists: unseen 10 of 10, seen 18 of 19, and the miss r²/(1 + r) | measured; the limits in Lean | same file, "Held-out list"; `research/milestone-order2/limit-tool/heldout/` |
 | Count by function alone: 21 of 22 distinct functions; several share a limit with a case the author ran | recounted after the results, with exact values at many points and all breakpoints | `research/milestone-order2/limit-tool/examples.json`, `refused.json`, `extra.json` and `heldout/` |
 | Linear advection: both properties kept up to Courant number 1 | source: Harten, Sweby; the argument in the paper is by hand | this row |
+| Any flux f with λ\|f(uᵢ) − f(uⱼ)\| ≤ C\|uᵢ − uⱼ\| between cell values, fix off, any φ of the class: the range is kept for all such f and all data exactly when C + φ(r)/(8r) ≤ 1 for every r > 0 | Lean | `research/milestone-order2/exact-limit-lean/AnyFlux.lean` `data_range_iff`, `DataBound`, `RangeCond` |
+| So the limit for the range is 1 − sup φ(r)/r / 8 | by hand from that condition, one line | this row |
+| The total variation does not rise for all such f and all data exactly when that holds and C + rφ(1/r)/8 + φ(s)/(8s) − C(1 − C)φ(r) ≤ 1 for all r, s > 0 | Lean | same file, `data_tv_iff`, `TVCond`. The file writes φ(1/r)/(1/r) for rφ(1/r) and 2·bk(C) for C(1 − C) |
+| Minmod over all fluxes: range 7/8 | by hand from `data_range_iff`: φ(r)/r ≤ 1, with equality at r = 1. In Lean by name: kept up to 7/8 | same file, `anyflux_minmod_gap` |
+| Minmod over all fluxes: total variation √3/2 | Lean, stated as C² ≤ 3/4 | same file, `anyflux_minmod_tv_iff` |
+| Why: one jump is the upwind neighbour of both faces next to it; speeds −1/2, C, 1/2 on three jumps of one sign in a row, impossible for a convex flux | by hand, read from the failing data; that a convex flux has ordered speeds there is Lean | `research/milestone-order2/ANY_FLUX.md`; `AnyFlux.lean` `fluxSpeed_up` |
+| f convex on the whole line: the same range condition; for the total variation φ(s)/(8s) gets the factor 4C(1 − C) | Lean | `AnyFlux.lean` `data_convex_range_iff`, `data_convex_tv_iff`, `ConvexTVCond` |
+| Minmod, convex fluxes: 7/8 for the total variation | Lean. For the range, 7/8 is by hand from `data_convex_range_iff` | same file, `convex_minmod_tv_iff` |
+| Limiters with φ(r)/r = φ(1/r): one limit for both properties with convex fluxes; minmod, MC, van Leer and textbook superbee are of this kind | Lean, with the bound asked on the whole line | same file, `convex_symmetric_tv_iff`, `convex_range_iff`, `symmetric_limiters` |
+| φ(r) = r on (0, 1], 0 elsewhere: at C = 7/8 the range is kept for every flux and the total variation rises for some convex one | Lean | same file, `cutLimiter`, `convex_limits_differ` |
+| Total variation over all fluxes: van Leer, MC, textbook superbee, Koren 3/4; min(1, 2r) √2/2 | Lean | same file, `anyflux_vanLeer_tv_iff`, `anyflux_mc_tv_iff`, `anyflux_superbee_tv_iff`, `anyflux_koren_tv_iff`, `anyflux_superbeePy_tv_iff` |
+| min(r², 1) over all fluxes: range 7/8, total variation 0.8451… | by hand from the two conditions; tested in fractions 1/1000 above and below | `research/milestone-order2/ANY_FLUX.md`; `any_flux.py` |
+| Burgers' equation is a case: λ\|uⱼ\| ≤ C gives the bound; the conditions are only enough there | Lean | `AnyFlux.lean` `burgers_dataBound`, `burgers_convex`, `burgers_range`, `burgers_tv`, `burgers_minmod` |
 | φ(r₀) > 0 at one r₀ < −1, fix off: both properties fail at every C in (0, 1]; entries 7 and 8; the three cells with 3/160 | Lean | `research/milestone-order2/exact-limit-lean/Uncut.lean` `uncut_fails`, `entry7_no_limit`, `entry8_no_limit`, `entry7_three` |
 | With the fix on, entry 7 fails at 0.87; its exact limit is open for both properties | exact check in PyClaw's own code; open | `research/milestone-order2/EXACT_LIMIT.md`, "With the entropy fix on" |
 | Van Albada's formula, set to 0 for r ≤ 0: 7/8 for both properties | Lean, for our formula and not for any other code | `research/milestone-order2/exact-limit-lean/ClassLimitFull.lean` `vanAlbada_range_iff`, `vanAlbada_tv_iff` |
@@ -112,6 +126,7 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | MC, the second entry and textbook superbee reach 1/80; van Leer unknown | exact check | `research/milestone-order2/EXACT_LIMIT.md` |
 | At 0.9 by PyClaw's own measure, about 1% with minmod on data of one sign | searched | same note |
 | Harten, Sweby, LeVeque section 12.8 (Courant numbers below 1/2); no exact step limit over a class of limiters for a nonlinear equation found; Jiang, among others, not read | source | same note, table of sources |
+| Jameson and Lax 1986, Theorem E; Tadmor 1984, Lemma 2.2 and Corollary 2.3; Osher and Tadmor 1988, Sections 1 to 4 (2/3 is enough, Remarks 4.4 and 4.8 say it can be improved) | source; the corrigendum to the first (Appl. Numer. Math. 3, 1987, p. 289) not seen. That Tadmor's necessity gives only C ≤ 1 for our step is by hand | `research/milestone-order2/ANY_FLUX.md`, "Prior work" |
 | Kemm 2011 not read; of the 2015 review of TVD schemes only the first part read | our reading status; nothing is cited from their content | this row |
 | MUSCL-Hancock with Rusanov: 2/θ − 1 | Lean | `research/muscl-hancock/lean/RusanovLimit.lean` `exact_limit` |
 | MUSCL-Hancock with Godunov: min(D(t₀), 4 − 2θ), and t₀ exists and is unique | Lean | `research/muscl-hancock/lean/GodunovLimit.lean` `exact_limit`, `exists_t0`, `t0_unique` |
