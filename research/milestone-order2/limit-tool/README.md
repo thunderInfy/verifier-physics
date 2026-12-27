@@ -13,18 +13,18 @@ rational function, finds `C*` exactly, writes a Lean file with the proof and run
 
 | limiter | C* | supremum of the loss | total variation | status | Lean, s |
 |---|---|---|---|---|---|
-| minmod | 7/8 | limit r -> 0+, not attained | same limit | PROVED | 55.6 |
-| van Leer | 3/4 | limit r -> 0+, not attained | same limit | PROVED | 31.9 |
-| van Albada, 0 for r <= 0 | 7/8 | limit r -> 0+, not attained | same limit | PROVED | 10.7 |
-| min(r + 8r^2, 2r, 2) | 31/40 | at the breakpoint 1/8 | same limit | PROVED | 15.2 |
-| min(r^2, 1) | 47/48 | at the breakpoint 1 | kept up to 7/8, open between | PROVED | 10.0 |
-| superbee | 3/4 | limit r -> 0+, not attained | same limit | PROVED | 19.9 |
-| ospre | 13/16 | limit r -> 0+, not attained | same limit | PROVED | 8.1 |
-| rational peak | 44/45 | inside a piece, at 1/2 | kept up to 7/8, open between | PROVED | 6.4 |
-| irrational above 7/8 | 0.9758833411... | inside a piece, at an irrational r in (3229/4240, 3657/4802) | kept up to 7/8, open between | PROVED | 12.7 |
-| irrational below 7/8 | 0.8465765951... | inside a piece, at an irrational r in (677/1273, 794/1493) | same limit | PROVED | 16.6 |
-| jump, not attained | 8/9 | limit at 1/2 from the left, not attained | kept up to 7/8, open between | PROVED | 11.0 |
-| no loss | 1 | no loss anywhere | kept up to 7/8, open between | PROVED | 7.2 |
+| minmod | 7/8 | limit r -> 0+, not attained | same limit | PROVED | 5.5 |
+| van Leer | 3/4 | limit r -> 0+, not attained | same limit | PROVED | 4.7 |
+| van Albada, 0 for r <= 0 | 7/8 | limit r -> 0+, not attained | same limit | PROVED | 5.0 |
+| min(r + 8r^2, 2r, 2) | 31/40 | at the breakpoint 1/8 | same limit | PROVED | 7.7 |
+| min(r^2, 1) | 47/48 | at the breakpoint 1 | kept up to 7/8, open between | PROVED | 5.4 |
+| superbee | 3/4 | limit r -> 0+, not attained | same limit | PROVED | 9.4 |
+| ospre | 13/16 | limit r -> 0+, not attained | same limit | PROVED | 4.9 |
+| rational peak | 44/45 | inside a piece, at 1/2 | kept up to 7/8, open between | PROVED | 4.9 |
+| irrational above 7/8 | 0.9758833411... | inside a piece, at an irrational r in (3229/4240, 3657/4802) | kept up to 7/8, open between | PROVED | 6.8 |
+| irrational below 7/8 | 0.8465765951... | inside a piece, at an irrational r in (677/1273, 794/1493) | same limit | PROVED | 9.4 |
+| jump, not attained | 8/9 | limit at 1/2 from the left, not attained | kept up to 7/8, open between | PROVED | 6.7 |
+| no loss | 1 | no loss anywhere | kept up to 7/8, open between | PROVED | 5.3 |
 
 `examples.json` has the definitions. The first five limits were known, by hand and in Lean, before the tool was written;
 the tool does not use them. The two irrational limits are
