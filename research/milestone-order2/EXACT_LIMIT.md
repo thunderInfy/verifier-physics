@@ -1,7 +1,8 @@
 # The exact step limit of PyClaw's order-2 Burgers step
 
-2026-12-24, sections "The whole class" and "The limit as a formula" added 2026-12-27. Scripts: `exact_limit.py` and
-`limit_formula.py` in this directory. Tests: `tests/test_order2_exact_limit.py`, `tests/test_order2_limit_formula.py`.
+2026-12-24, sections "The whole class", "The limit as a formula" and "Limiters that are not cut" added 2026-12-27.
+Scripts: `exact_limit.py`, `limit_formula.py` and `uncut_limiters.py` in this directory. Tests:
+`tests/test_order2_exact_limit.py`, `tests/test_order2_limit_formula.py`, `tests/test_order2_uncut_limiters.py`.
 
 ## Result
 
@@ -28,6 +29,10 @@ That inequality can be solved for lam, which leaves a formula in phi alone: see 
 a limiter of the class with phi(1) = 1 both (R) and (T) fail on some data at every lam > 47/48, and that min(r^2, 1) keeps
 (R) up to 47/48. Whether min(r^2, 1) also keeps (T) between 7/8 and 47/48 is OPEN. In our measurements min(r^2, 1) was less
 accurate than minmod. PROVED BY HAND and IN LEAN, except the accuracy, which is TESTED.
+
+The class asks for phi(r) = 0 at r <= 0. Entries 7 and 8 of PyClaw's Python limiter table do not do that. With the entropy
+fix off, a limiter with phi(r0) > 0 at one r0 < -1 has no safe Courant number: see "Limiters that are not cut". PROVED BY
+HAND and IN LEAN.
 
 **What the Lean proof is about.** For PyClaw's four limiters the theorems are about a transcription of the Python step, made
 by hand. That the Python file means that transcription is tested on 6312 cells, not proved. For textbook superbee, which is not
@@ -84,7 +89,8 @@ with P = 2 and limit 3/4 (Lean: `koren_inClass`, `koren_slopeNearZero`).
 but phi(r)/r = (1 + r)/(1 + r^2) is largest at r = sqrt 2 - 1 and tends only to 1 at 0. So 1 - P/8 with the best P,
 (1 + sqrt 2)/2, is about 0.849 and is not the exact limit. The exact limit is 7/8: see "The whole class". As usually printed,
 the formula has no cut and is positive for r < -1, which puts it outside the class. Entry 7 of PyClaw 5.15.0's Python limiter
-table computes that printed formula at every r, so our result is not about entry 7, nor about any other code.
+table computes that printed formula at every r, so the limit 7/8 is not about entry 7, nor about any other code. What we
+know about entry 7 is under "Limiters that are not cut".
 
 **Two Courant numbers.** lam = nu max|u| uses the cell values. The *wave Courant number* nu max|s_j| uses the averages
 of neighbours, so it is at most lam. PyClaw measures and controls the wave Courant number. Unless stated otherwise the
@@ -424,6 +430,131 @@ where minmod needs 469 and van Leer 547, on 2048 cells. Its observed order betwe
 1.28 near its limit. For minmod these are 1.95 and 1.96, for van Leer 2.06 and 2.06. From 1024 cells on, its error near the
 limit is larger than at 0.7. We have not analysed why. This is one smooth example, so it does not rank the limiters in general.
 
+## Limiters that are not cut
+
+Everything above asks for phi(r) = 0 at r <= 0. PyClaw's Python limiter table (`tvd_dict` in `tvd.py`) also has formulas
+without that cut. Entry 7 is van Albada's formula at every r, phi_7(r) = (r^2 + r)/(1 + r^2), and entry 8 is
+phi_8(r) = (1 + r)(1 - |1 - r|^3/(1 + |r|^3))/2. Both are positive at every r < -1.
+
+**Claim.** Entropy fix off. Let phi be any function with phi(r0) > 0 at one r0 < -1; nothing is assumed about its other
+values. Then for every nu > 0 and every lam in (0, 1] there are five periodic cells with nu max|u| = lam on which (R) and
+(T) both fail. So no Courant number is safe. PROVED BY HAND and IN LEAN (`uncut_fails`, `uncut_no_range_limit`,
+`uncut_no_tv_limit`). EXACT CHECK: 3000 random cases with phi random away from r0.
+
+This says nothing about PyClaw with the entropy fix on; see below for that case and for what PyClaw's Burgers examples set.
+
+### Proof
+
+Dividing the data by nu reduces the claim to nu = 1. Write a = -r0 > 1 and take the cells
+
+    [-lam, -lam, lam, b, b],   b = lam - 2 lam/a,   so -lam < b < lam.
+
+1. *The second cell stays -lam.* Its left interface has no jump. Its right interface, -lam -> lam, has speed 0. With the
+   fix off neither carries a wave or a correction, whatever phi is.
+2. *The third cell rises.* Nothing comes from its left interface. At lam -> b the speed is s = lam(1 - 1/a), between 0
+   and 1, so the first-order wave goes right and does not touch the third cell. The jump is b - lam = -2 lam/a and the
+   upwind jump is 2 lam, so r = -a = r0. The correction flux is s(1 - s)/2 phi(r0)(b - lam), and it raises the cell by
+
+       e = lam^2 (1 - 1/a)(1 - lam(1 - 1/a)) phi(r0)/a > 0.
+
+3. The largest old cell is lam, so (R) fails at the third cell. The new data have a cell at least lam + e and one at most
+   -lam. On a periodic row the total variation is at least twice the difference, so it is at least 4 lam + 2e. The old
+   total variation is 4 lam, so (T) fails. ∎
+
+### Three cells
+
+If phi(-2) > 0, three cells are enough. For any phi, any nu and any m > 0, one step with the fix off takes
+
+    [-m, m, 0]   to   [-m - e, m + e, 0],   e = nu m^2 (2 - nu m) phi(-2)/8.
+
+With nu = 1 and m = lam this is e = lam^2 (2 - lam) phi(-2)/8. For phi(-2) > 0 and 0 < nu m < 2 the range fails and the
+total variation rises by exactly 4e. PROVED BY HAND and IN LEAN (`uncut_three`, `uncut_three_fails`).
+
+Proof with nu = 1. The interface -lam -> lam has speed 0 and carries nothing. At lam -> 0 the speed is lam/2, the jump -lam and the
+upwind jump 2 lam, so r = -2 and the correction flux is (lam/2)(1 - lam/2)/2 phi(-2)(-lam) = -e. At 0 -> -lam the speed is
+-lam/2 and, by symmetry, r = -2 and the flux is -e again. The second cell gains e and the first loses e. In the third cell
+the two first-order waves cancel, and so do the two fluxes. ∎
+
+| entry | phi(-2) | e at nu = 1 | lam = 1/2 | lam = 7/8 | lam = 1 |
+|---|---|---|---|---|---|
+| 7 | 2/5 | lam^2 (2 - lam)/20 | 3/160 | 441/10240 | 1/20 |
+| 8 | 1 | lam^2 (2 - lam)/8 | 3/64 | 441/4096 | 1/8 |
+
+IN LEAN: `entry7_three`, `entry8_three`, and `entry7_no_limit`, `entry8_no_limit` for "no Courant number is safe". The Lean
+theorems are about the step under "Setting" with these two formulas. EXACT CHECK that the vendored step does the same: for
+both entries at lam = 1e-6, 1/100, 1/20, 3/10, 1/2, 7/8, 1 and nu = 1, 3/7 it gives the row above in fractions. On 60
+random data sets, fix off and on, our step without the cut equals the vendored one for both entries.
+
+### Why it happens
+
+Without the fix, the first-order step leaves the jump -lam -> lam standing: its speed is 0, so no wave leaves it. It is the
+known entropy-violating stationary state. The first-order step therefore takes nothing away from the cell lam. At the next
+interface r < -1, and a positive phi there gives a correction that pushes the cell up. A smaller Courant number makes the
+push smaller but does not change its sign. The stationary jump is not new. What the limiter adds is that the extremes grow.
+
+With the fix on, the jump -lam -> lam opens. In the three-cell example the second cell becomes lam - lam^2/2 + e. For
+entries 7 and 8 that is below lam, since e <= lam^2 (2 - lam)/8.
+
+### Which entries of the table
+
+We ran the five cells through the vendored step in fractions, fix off, for r0 = -2, -3/2, -6/5 and lam = 1/100, 1/2, 7/8,
+1. EXACT CHECK:
+
+| entries | phi(-2) | on these 12 data sets |
+|---|---|---|
+| 7 | 2/5 | (R) and (T) fail in all 12 |
+| 8 | 1 | (R) and (T) fail in all 12 |
+| 6 | -1/2 | (R) fails in all 12, (T) in 6, because phi(0) = 1/2 |
+| 10 | depends on the Courant number, < 0 | (R) fails in all 12, (T) in 11; phi(0) > 0, and so is phi(-6/5) |
+| 1, 2, 3, 4, 9, 15, 16, 17, 18, 23 | 0 | no failure |
+| 5 | -2 | no failure |
+| 12, 13, 14 | depends on the Courant number, < 0 | no failure |
+
+- NOT CHECKED: entries 11, 19, 20, 21, 22. They do not run in fractions on these data: 19 calls `numpy.choose`, the others
+  divide by zero.
+- "No failure" is about these 12 data sets only. It does not show that an entry is safe.
+- Entries 0 and 24 are not in the table, so PyClaw does not limit at all there (phi = 1). They fail too, which is no
+  surprise.
+
+**Entries 6 and 10 fail with the fix on as well.** They are linear formulas with phi(0) > 0. On [lam, lam, 0] with nu = 1 no cell is
+negative, so the fix never acts. The first interface has no jump, and at lam -> 0 the ratio is 0. The second cell becomes
+lam + lam^2 (2 - lam) phi(0)/8, which is above lam for every lam in (0, 2). PROVED BY HAND, and EXACT CHECK for entries 0,
+6, 10 and 24, fix off and on, at the seven lam above. Entries 7 and 8 have phi(0) = 0.
+
+### With the entropy fix on
+
+For entry 7 the picture is different, and we do not know the exact limit.
+
+- **It is below 87/100, so it is lower than the 7/8 of the cut formula.** At nu = 1 and lam = 87/100 the data
+  [3604, 8636, 8700, 8563, 1561]/10000 leave the range by about 3.6e-5, and [8688, 8700, 8668, 0, 0]/10000 raise the total
+  variation by about 2.2e-5. No cell is negative, so the fix does not matter. The cut formula keeps both properties on these data.
+  EXACT CHECK in the vendored step.
+- Smaller lam: SEARCHED. At lam = 1/100, 1/20, 1/4, 3/10, 1/2, 3/5, 4/5, 43/50 and 173/200 a seeded search found no
+  failure of (R) or (T). At 87/100, 7/8, 9/10 and 1 it found failures of both, confirmed in the vendored step in fractions. Each lam
+  had 30000 random rows each of 5, 6 and 7 cells and 400 hill climbs, in floats. This is not a proof that any lam is safe.
+- We did not search entry 8 with the fix on.
+
+### How a user meets this
+
+- **Which entries.** 7 and 8 of the Python table, in the way described here. Entries 6 and 10 also leave the range, for the
+  other reason above.
+- **What it needs.** For entries 7 and 8 at small Courant numbers our data need `problem_data['efix'] = False`. The vendored
+  Burgers solver reads that key. Its docstring says a missing key means false; the Python code indexes the dictionary, so a
+  missing key raises an error.
+- **What PyClaw's own Burgers examples set.** Read on 2026-12-27, branch master:
+  [`examples/burgers_1d/burgers_1d.py`](https://raw.githubusercontent.com/clawpack/pyclaw/master/examples/burgers_1d/burgers_1d.py)
+  sets `efix` to True and uses the van Leer limiter.
+  [`fvmbook/chap11/burgers/burgers1D.py`](https://raw.githubusercontent.com/clawpack/pyclaw/master/fvmbook/chap11/burgers/burgers1D.py)
+  sets it to True and uses MC. Neither meets this. We found these two by file name and did not search the contents of the other examples.
+- **Upstream today.** In
+  [`src/pyclaw/limiters/tvd.py`](https://raw.githubusercontent.com/clawpack/pyclaw/master/src/pyclaw/limiters/tvd.py)
+  on master at `44d7b931`, read on 2026-12-27, entries 7 and 8 are the same as in our copy. The only difference between the two
+  files is one line in superbee.
+
+We do not call this a bug in PyClaw: a user has to turn the fix off and choose one of these entries.
+
+`uncut_limiters.py` runs all checks and the search of this section in about a minute.
+
 ## How large is the violation?
 
 **Measured by lam it is small: at lam = 9/10 at most 1/2880 of max|u| (0.035%) with minmod, and at most 1/80 (1.25%) with
@@ -540,7 +671,8 @@ whatever the speed at the interface itself. That is the P/8 in L.
 - (T) for lam between 7/8 and 1 when (*) holds and phi(r)/r does not come close to any Q >= 1 near 0+: OPEN.
   min(r^2, 1) between 7/8 and 47/48 is an example (searched only).
 - Why min(r^2, 1) converges more slowly near its limit, and its accuracy on other data.
-- Van Albada's formula without the cut at r <= 0, which is what entry 7 of PyClaw's Python table computes.
+- The exact limit of limiters that are not cut at r <= 0, with the entropy fix on. For entry 7 of PyClaw's Python table we
+  know only that it is below 87/100; that it is above 0 is searched, not proved.
 - In Lean: the line with finite total variation, many steps, the bound
   attained by limiters other than minmod, the exact limit in the wave Courant number, the other examples of that
   section and the rarefaction argument. These rest on the hand proofs and exact checks here. (`SCOPE.md`'s sufficient
