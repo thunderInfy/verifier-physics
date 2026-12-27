@@ -325,6 +325,49 @@ def test_how_small_the_overshoot_is():
     assert Fr("1.4e-17") < max(lean_rk3(lam, u)[2]) - 1 < Fr("1.6e-17")
 
 
+def dip_stages(nu, e, z) -> tuple:
+    """SSP-RK3 on seven cells from the data 1-e, 1-z, 1, 1, 1, 1, 1. Returned: what each cell has lost (1 minus its value) after
+    the first Euler stage and after stage 2, and the final overshoot in the cell -2."""
+    u1, u2, u3 = lean_rk3(nu, [1 - e, 1 - z] + [Fr(1)] * 5)
+    return [1 - x for x in u1], [1 - x for x in u2], u3[-2] - 1
+
+
+def test_the_rk3_proof_from_two_thirds_plus_1_384_to_17_25():
+    """The data of `rk3_fails_mid`: two equal cells. Exact, at a spread of nu; the theorem is what covers every nu."""
+    lo, hi = TWO_THIRDS + Fr(1, 384), Fr(17, 25)
+    for i, e in itertools.product(range(41), (Fr(1, 50), Fr(1, 97), Fr(1, 10 ** 7))):
+        nu = lo + (hi - lo) * Fr(i, 40)
+        x, X = nu * e, nu * e ** 2
+        T = Fr(17, 256) * x ** 2 + ((1 - nu) / 2 - x / 8) ** 2 / 4 - (3 * nu / 2 - 1) / 4
+        one, two, over = dip_stages(nu, e, e)
+        assert (one[-2], one[-1], one[0], one[1]) == (0, X / 4, (1 - nu) * e + X / 4, e - X / 4)
+        assert (two[-3], two[-2], two[-1]) == (0, X * x ** 2 / 1024, X * T / 4)
+        assert Fr(1, 1000) <= T <= Fr(6, 1000)
+        assert over > 0, (nu, e)
+
+
+def test_the_rk3_proof_from_17_25_to_1():
+    """The data of `rk3_fails_high`, with r = 1 - nu down to 1e-6. Exact, at a spread of nu, as above."""
+    nus = [Fr(17, 25) + Fr(8, 25) * Fr(i, 40) for i in range(40)] + [1 - Fr(1, 10 ** 6)]
+    for nu, k in itertools.product(nus, (20, 33, 10 ** 6)):
+        r, p = 1 - nu, 2 * nu - 1
+        a = r / k
+        eta = nu * a * (1 + r ** 2 / 2 - 3 * p ** 2 / 4)
+        b = (p - eta) * a
+        e, s = (a + b) / 2, a - b
+        one, two, over = dip_stages(nu, e, e + s)
+        d, y, w = one[-1], one[0], one[1]
+        assert one[-2] == 0 and d == nu * b ** 2 / 4
+        assert y == nu * a ** 2 * (p ** 2 / 8 + eta * (1 + 3 * p) / 8 - 3 * eta ** 2 / 16)
+        assert 0 <= y <= d <= w <= 1 and 0 <= s <= e
+        D, Y = two[-2], two[-1]
+        assert two[-3] == 0 and D == nu * d ** 2 / 16 and 4 * Y == r * d + nu * y * (2 * d - y) / 4
+        assert two[0] >= 3 * e / 4 >= 2 * Y - D and Y >= 2 * D
+        # the exact overshoot: 2/3 of the last Euler stage's
+        assert over == Fr(2, 3) * (D * (3 * nu / 2 - 1) - nu * (17 * D ** 2 / 16 + (Y / 2 - D) ** 2 / 4))
+        assert over > 0, (nu, k)
+
+
 # ---------------------------------------------------------------- what must not be VERIFIED
 
 A, B = R.FACE_R, R.FACE_L
