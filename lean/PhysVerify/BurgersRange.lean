@@ -647,7 +647,8 @@ theorem step_before {lam e s c : K} (a : K) (hs : minmod (1 - e - 1) (c - (1 - e
   rw [step, rightFace_flat, rightFace_flat', leftFace_flat', hb, flux_one_one, flux_down (by linarith) (by linarith)]
   ring
 
-/-- The cell `1-d` between `1` and `1-y`, `2d <= y`; `-s` is the slope of the cell `1-y`. This is the line that goes above 1. -/
+/-- The cell `1-d` between `1` and `1-y`, `2d <= y`; `-s` is the slope of the cell `1-y`. An identity: the
+value is above 1 exactly when the gain `d (3/2 lam - 1)` is larger than the term subtracted after it. -/
 theorem step_after {lam a d y s c : K} (ha : a ≤ 1) (hd : 0 ≤ d) (hdy : 2 * d ≤ y) (hy : y ≤ 1)
     (hs : minmod (1 - y - (1 - d)) (c - (1 - y)) = -s) (h0 : 0 ≤ s) (h1 : s ≤ y - d) :
     step lam a 1 (1 - d) (1 - y) c
@@ -965,7 +966,8 @@ theorem rk2_fails {nu : K} (hN : 5 ≤ N) (h : 2 / 3 < nu) (h1 : nu < 1) :
 /-! ### SSP-RK3 -/
 
 /-- What `rk3_dip` and `rk3_dip_low` share, for the data `v = dip e (e + s)` on seven or more cells: `v` before the dip, the
-first Euler stage in the cells `-5` to `1`, and the second one in the cells `-4` and `-3`. -/
+first Euler stage in the cells `-3` to `1`, and the second one, before the average with `v`: at most 1 in the cell `-4`, equal
+to 1 in the cell `-3`. -/
 theorem rk3_dip_stages {nu e s d y w : K} (hN : 7 ≤ N) (hnu : 0 ≤ nu) (hs : 0 ≤ s) (hse : s ≤ e) (hz : e + s ≤ 1)
     (hd : d = nu * (e - s / 2) ^ 2 / 4)
     (hy : y = e - nu * (e + s / 2) + nu * ((e + s / 2) ^ 2 / 2 + s ^ 2 / 16 - (e - s / 2) ^ 2 / 4))
@@ -1032,8 +1034,8 @@ theorem rk3_dip_stages {nu e s d y w : K} (hN : 7 ≤ N) (hnu : 0 ≤ nu) (hs : 
     rw [h, a2, a3, a4]
     exact step_flat _ _ _
 
-/-- The final value of the cell two before the dip, on seven or more cells. `d`, `y`, `w` are what stage 1 takes from the
-cells `-1`, `0`, `1`; `D`, `Y` are what the second stage has lost in the cells `-2`, `-1`. -/
+/-- The final value of the cell two before the dip is above 1, on seven or more cells. All five letters are distances below 1:
+`d`, `y`, `w` after stage 1 in the cells `-1`, `0`, `1`, and `D`, `Y` after stage 2 (averaged) in the cells `-2`, `-1`. -/
 theorem rk3_dip {nu e s d y w D Y : K} (hN : 7 ≤ N) (hnu : 0 ≤ nu) (hs : 0 ≤ s) (hse : s ≤ e) (hz : e + s ≤ 1)
     (hd : d = nu * (e - s / 2) ^ 2 / 4)
     (hy : y = e - nu * (e + s / 2) + nu * ((e + s / 2) ^ 2 / 2 + s ^ 2 / 16 - (e - s / 2) ^ 2 / 4))
@@ -1101,7 +1103,7 @@ theorem rk3_slope {nu q : K} (hq : 0 < q) (hq1 : q ≤ 1 / 16) (n1 : 2 / 3 < nu)
   · by_contra h
     linarith [mul_lt_mul_of_pos_left (not_le.1 h) n0]
 
-/-- What stage 1 takes from the cell before the rise is at least `e`. -/
+/-- After stage 1 the cell before the rise is at least `e` below 1 (`e <= w` in `rk3_dip`). -/
 theorem rk3_second_cell {nu e s : K} (n0 : 0 < nu) (n2 : nu ≤ 171 / 255) (he : 0 < e) (he1 : e ≤ 1 / 16) (s0 : 0 ≤ s)
     (s1 : s ≤ e) (s2 : 3 / 5 * e ≤ s) :
     e ≤ e + s - nu * (s / 2) + nu * ((e + s) ^ 2 / 4 - (e + s / 2) ^ 2 / 2 - s ^ 2 / 16) := by
@@ -1170,7 +1172,7 @@ theorem rk3_squares {nu q e E d g : K} (n2 : nu ≤ 171 / 255) (hE : E = e ^ 2) 
   · rw [hZ']; exact pow_le_pow_left₀ qe0.le g1 2
   · rw [hZ', ← mul_pow]; exact pow_le_pow_left₀ (qe0.le.trans g1) g2 2
 
-/-- What stage 2 has lost in the last two cells before the dip: `2D <= Y <= 0.08 Z`. -/
+/-- The distances below 1 after stage 2 in the last two cells before the dip: `2D <= Y <= 0.08 Z`. -/
 theorem rk3_second_loss {nu Q E Z d g D Y : K} (n0 : 0 < nu) (n2 : nu ≤ 171 / 255) (hZ : Z = Q * E) (Z0 : 0 < Z)
     (d0 : 0 ≤ d) (h1 : 0 ≤ 3 / 2 * nu - 1) (h2 : 3 / 2 * nu - 1 ≤ 3 / 2 * Q) (d2 : d ≤ nu * E * (49 / 400))
     (E0 : 0 < E) (dd2 : d ^ 2 ≤ 7 / 1000 * Z) (gg1 : Z ≤ g ^ 2) (gg2 : g ^ 2 ≤ (27 / 20) ^ 2 * Z)
@@ -1285,10 +1287,10 @@ theorem near_root [Archimedean K] {x : K} (hx : 0 < x) : ∃ q : K, 0 < q ∧ q 
   · rw [div_pow, ← mul_div_assoc, le_div_iff₀ N0]
     nlinarith
 
-/-! #### Every `nu` up to 1
+/-! #### Every `nu` between `2/3` and 1, both excluded
 
 Three ranges: up to `2/3 + 1/384` (`rk3_fails_near`), from there to `17/25` (`rk3_fails_mid`, the first pattern with two equal
-cells) and from `17/25` to 1 (`rk3_fails_high`, the second pattern). -/
+cells) and from `17/25` to 1, 1 excluded (`rk3_fails_high`, the second pattern). -/
 
 /-- SSP-RK3 for `2/3 + 1/384 <= nu <= 17/25`: two equal cells `1-e`, any `0 < e <= 1/50`. -/
 theorem rk3_fails_mid {nu e : K} (hN : 7 ≤ N) (h1 : 2 / 3 + 1 / 384 ≤ nu) (h2 : nu ≤ 17 / 25) (he : 0 < e) (he1 : e ≤ 1 / 50) :
@@ -1318,7 +1320,7 @@ theorem rk3_fails_mid {nu e : K} (hN : 7 ≤ N) (h1 : 2 / 3 + 1 / 384 ≤ nu) (h
   refine rk3_dip (d := X / 4) (y := e - x + X / 4) (w := e - X / 4) (D := X * x ^ 2 / 1024) (Y := X * T / 4) hN n0.le le_rfl he.le
     (by linarith) (by rw [hX]; ring) (by rw [hX, hx]; ring) (by rw [hX]; ring) (by linarith) (by linarith) (by linarith)
     (by rw [hX, hx]; ring) (by rw [hT, hX, hx]; ring) (by linarith) (by linarith) ?_
-  -- divided by `X^2`: `nu (17/16 (x^2/1024)^2 + T^2/64) < e^2 nu ...`; both sides carry `X x^2`
+  -- take the common factor `X x^2` out of both sides
   have k1 : nu * (17 / 16 * (X * x ^ 2 / 1024) ^ 2 + (X * T / 4) ^ 2 / 4)
       = X * x ^ 2 * (17 / 16 * (X * nu * x ^ 2 / 1024 ^ 2) + T ^ 2 / 64) := by rw [hX, hx]; ring
   have k2 : X * nu * x ^ 2 ≤ 1 * 1 * (17 / 1250) ^ 2 :=
@@ -1327,16 +1329,17 @@ theorem rk3_fails_mid {nu e : K} (hN : 7 ≤ N) (h1 : 2 / 3 + 1 / 384 ≤ nu) (h
   rw [k1, k3]
   exact mul_lt_mul_of_pos_left (by linarith) (by positivity)
 
-/-! #### The second pattern: `u_R` gets above `u_P` in stage 1
+/-! #### The second pattern: `u_R` is at least as high as `u_P` after stage 1
 
-`rk3_dip` needs `2d <= y`. For larger `nu` we choose the dip so that `0 <= y <= d` instead: after stage 1 the cell 0 is above
-the cell `-1`, both of these cells have slope 0, and stage 2 takes four times as much from the cell `-2`. -/
+`rk3_dip` needs `2d <= y`. For larger `nu` we choose the dip so that `0 <= y <= d` and `y <= w` instead: after stage 1 the cell 0
+is at least as high as the cells `-1` and `1`, the cells `-1` and `0` have slope 0, and stage 2 takes four times as much from the
+cell `-2` as in `rk3_dip` at the same `nu` and `d`. -/
 
 /-- Flux at a rise `0 <= a <= b`. -/
 theorem flux_up {a b : K} (ha : 0 ≤ a) (h : a ≤ b) : flux a b = (a ^ 2 + b ^ 2) / 4 - b * (b - a) / 2 := by
   rw [flux, abs_of_nonneg ha, abs_of_nonneg (ha.trans h), max_eq_right h]
 
-/-- One stage in the cell `1-d` that is below both of its neighbours. -/
+/-- One stage in the cell `1-d` that is not above its neighbours. -/
 theorem step_low {lam d y w : K} (hd : 0 ≤ d) (hd1 : d ≤ 1) (hyd : y ≤ d) (hyw : y ≤ w) :
     step lam 1 1 (1 - d) (1 - y) (1 - w) = 1 - ((1 - lam) * d + lam * (y * (2 * d - y)) / 4) := by
   have sP : minmod (1 - d - 1) (1 - y - (1 - d)) = 0 := minmod_opposite (mul_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith))
@@ -1355,7 +1358,7 @@ theorem step_top {lam d y w : K} (c : K) (hl : 0 ≤ lam) (hd1 : d ≤ 1) (hyd :
   have sW := minmod_left_nonpos (c - (1 - w)) (by linarith : 1 - w - (1 - y) ≤ 0)
   have L0 : 0 ≤ L := by rw [hL, leftFace]; linarith
   have L1 : L ≤ 1 - y := by rw [hL, leftFace]; linarith
-  -- the slope of the cell `1-d` is 0 or negative, so its right face `F` is at most `1-d`
+  -- the right face `F` of the cell `1-d` is at most `1-y`: the slope is 0 for `d >= 0`, and at most `d-y` for `d <= 0`
   obtain ⟨F, hF⟩ : ∃ F, F = rightFace 1 (1 - d) (1 - y) := ⟨_, rfl⟩
   have fl : flux F (1 - y) ≤ (1 - y) ^ 2 / 2 := by
     rcases le_total 0 d with hd | hd
@@ -1376,7 +1379,8 @@ theorem step_top {lam d y w : K} (c : K) (hl : 0 ≤ lam) (hd1 : d ≤ 1) (hyd :
   rw [step, ← hL, ← hF, hf]
   linarith [mul_le_mul_of_nonneg_left (fl.trans fr) hl]
 
-/-- `rk3_dip` for the second pattern, `0 <= y <= d`. The bound on `2Y - D` gives the exact slope of the cell `-1` in stage 3. -/
+/-- `rk3_dip` for the second pattern, `0 <= y <= d`, with the same letters (distances below 1). The bound on
+`2Y - D` gives the exact slope of the cell `-1` in stage 3. -/
 theorem rk3_dip_low {nu e s d y w D Y : K} (hN : 7 ≤ N) (hnu : 0 ≤ nu) (hs : 0 ≤ s) (hse : s ≤ e) (hz : e + s ≤ 1)
     (hd : d = nu * (e - s / 2) ^ 2 / 4)
     (hy : y = e - nu * (e + s / 2) + nu * ((e + s / 2) ^ 2 / 2 + s ^ 2 / 16 - (e - s / 2) ^ 2 / 4))
@@ -1468,7 +1472,7 @@ theorem high_ratio {nu a : K} (h1 : 17 / 25 ≤ nu) (h2 : nu < 1) (ha : 0 < a) (
     rw [this]
     linarith only [pp1, tp, t1, sq_nonneg t]
 
-/-- What stage 1 leaves in the cell 1 for `17/25 <= nu < 1`; `a = e + s/2`. -/
+/-- The distance `w` of the cell 1 below 1 after stage 1 is between `a^2/4` and 1, for `0 <= nu <= 1`; `a = e + s/2`. -/
 theorem high_second {nu a e s : K} (n0 : 0 ≤ nu) (h2 : nu ≤ 1) (ha : 0 < a) (ha1 : a ≤ 2 / 125) (s0 : 0 ≤ s) (s1 : s ≤ a)
     (es : e + s / 2 = a) :
     a ^ 2 / 4 ≤ e + s - nu * (s / 2) + nu * ((e + s) ^ 2 / 4 - (e + s / 2) ^ 2 / 2 - s ^ 2 / 16) ∧
@@ -1488,9 +1492,9 @@ theorem high_second {nu a e s : K} (n0 : 0 ≤ nu) (h2 : nu ≤ 1) (ha : 0 < a) 
   · linarith only [A1, ns, ss, w1, w2, ha]
   · linarith only [A1, ns0, as, w3, w4, ha, ha1, s1]
 
-/-- The numbers of the first stage of SSP-RK3 for `17/25 <= nu < 1`: `a = e + s/2` is any number in `(0, r/20]` with
-`r = 1 - nu`, and `b = e - s/2` is `a k` with the `k` of `high_ratio`. Then
-`y = nu a^2 (p^2/8 + t (1+3p)/8 - 3t^2/16)`. -/
+/-- The numbers of the first stage of SSP-RK3 for `17/25 <= nu < 1` and any `0 < a <= 2/125` (`rk3_fails_high` asks for
+`a <= (1-nu)/20`, which is at most that). The proof chooses `e + s/2 = a` and `e - s/2 = a k` with the `k`, `p`, `t` of `high_ratio`;
+then `y = nu a^2 (p^2/8 + t (1+3p)/8 - 3t^2/16)`. -/
 theorem rk3_numbers_high {nu a : K} (h1 : 17 / 25 ≤ nu) (h2 : nu < 1) (ha : 0 < a) (ha1 : a ≤ 2 / 125) :
     ∃ e s d y w, 0 ≤ s ∧ s ≤ e ∧ e + s ≤ 2 * a ∧ 2 / 3 * a ≤ e ∧ d = nu * (e - s / 2) ^ 2 / 4 ∧
       y = e - nu * (e + s / 2) + nu * ((e + s / 2) ^ 2 / 2 + s ^ 2 / 16 - (e - s / 2) ^ 2 / 4) ∧
@@ -1598,8 +1602,8 @@ theorem rk3_fails_close [Archimedean K] {nu rho : K} (hN : 7 ≤ N) (h : 2 / 3 <
       (by linarith : 0 < rho / 2)) (min_le_left _ _)
     exact of_dip e z e0 ez (by linarith [min_le_right ((1 - nu) / 20) (rho / 2)]) hf
 
-/-- SSP-RK3 leaves the range for every `2/3 < nu < 1`, over any Archimedean ordered field (the rationals and the reals among
-them): data in `[0, 1]` whose largest value is 1, and a final value above 1. -/
+/-- SSP-RK3 leaves the range for every `2/3 < nu < 1`, on seven or more cells, over any Archimedean ordered field (the rationals
+and the reals among them): data in `[0, 1]` whose largest value is 1, and a final value above 1. -/
 theorem rk3_fails [Archimedean K] {nu : K} (hN : 7 ≤ N) (h : 2 / 3 < nu) (h1 : nu < 1) :
     ∃ v : ZMod N → K, (∀ j, 0 ≤ v j ∧ v j ≤ 1) ∧ (∃ j, v j = 1) ∧ ∃ j, 1 < rk3Final nu v j := by
   obtain ⟨v, hv, h2, h3⟩ := rk3_fails_close (N := N) hN h h1 one_pos
@@ -1766,9 +1770,9 @@ theorem rk3_step_limit {lo hi c : K} (hN : 7 ≤ N) (hlt : lo < hi) (_hc : 0 < c
   have e3 := min_le_right q (r / 2)
   exact ⟨2 * (1 + q ^ 2) / 3, by positivity, by linarith, v, fun j => ⟨by linarith [(hv j).1], (hv j).2⟩, hj⟩
 
-/-- SSP-RK3 at one given step, at least seven cells: for `0 <= lam` and `lam * max |lo| |hi| < 1`, the final value stays in
-`[lo, hi]` for all data in it iff `lam * max |lo| |hi| <= 2/3`. So every single step number in `(2/3, 1)` fails, on every
-interval `lo < hi`. Nothing is said from 1 on, or on five or six cells. -/
+/-- SSP-RK3 at one given step, at least seven cells, any Archimedean ordered field, `lo < hi`: for `0 <= lam` and
+`lam * max |lo| |hi| < 1`, the final value stays in `[lo, hi]` for all data in it iff `lam * max |lo| |hi| <= 2/3`. So every
+single step number in `(2/3, 1)` fails, on every such interval. Nothing is said from 1 on, or on five or six cells. -/
 theorem rk3_range_iff [Archimedean K] {lam lo hi : K} (hN : 7 ≤ N) (hlt : lo < hi) (hl : 0 ≤ lam) (h1 : lam * max |lo| |hi| < 1) :
     (∀ v : ZMod N → K, (∀ j, lo ≤ v j ∧ v j ≤ hi) → ∀ j, lo ≤ rk3Final lam v j ∧ rk3Final lam v j ≤ hi)
       ↔ lam * max |lo| |hi| ≤ 2 / 3 := by
