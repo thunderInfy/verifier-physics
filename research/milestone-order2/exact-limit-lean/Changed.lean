@@ -1,11 +1,11 @@
-import ClassLimitFull
+import LimitFormula
 
 /-!
-# Four changed statements are false
+# Six changed statements are false
 
-`check.py` changes one thing in `Enough.lean` or `ClassLimitFull.lean` at a time and records that the proof then fails.
-A failing proof does not show that the changed statement is false; for four of the five changes the exact data here does,
-over the rationals, with the entropy fix off. For the fifth, 9/10 in place of 7/8 in `full_tv_iff`, we do not know.
+`check.py` changes one thing in `Enough.lean`, `ClassLimitFull.lean` or `LimitFormula.lean` at a time and records that the proof then fails.
+A failing proof does not show that the changed statement is false; for six of the seven changes this file does, over
+the rationals: four with exact data and the entropy fix off, two with `quad`. For the seventh, 9/10 in place of 7/8 in `full_tv_iff`, we do not know.
 -/
 
 namespace OrderTwoLimit
@@ -108,5 +108,25 @@ theorem changed_step : ¬ ∀ (φ : ℚ → ℚ) (P lam nu : ℚ) (u : ZMod 6 �
   · rw [h0 r e, zero_div, zero_mul]
     have : 0 < r / (1 + 2 * r) * (9 / 10 - c) := mul_pos (ratio_part hr).1 (by linarith)
     linarith
+
+/-- With 23/24 in place of 47/48: `quad` at `lam = 47/48`. -/
+theorem changed_bound : ¬ ∀ (φ : ℚ → ℚ) (P lam : ℚ), LimiterClass φ P → φ 1 = 1 → StepCondition φ lam →
+    lam ≤ 23 / 24 := by
+  intro h
+  have k := h quad 1 (47 / 48) quad_inClass quad_one ((quad_condition_iff _).mpr le_rfl)
+  norm_num at k
+
+/-- With 16 in place of 8 in the formula: `quad` at `lam = 95/96`. The changed formula allows it, the condition fails. -/
+theorem changed_formula : ¬ ∀ (φ : ℚ → ℚ) (P lam : ℚ), LimiterClass φ P →
+    (StepCondition φ lam ↔ lam ≤ 1 ∧ ∀ r, 0 < r → 2 * (r / (1 + 2 * r)) < φ r / r →
+      lam ≤ 1 - (φ r / r - 2 * (r / (1 + 2 * r))) ^ 2 / (16 * (φ r / r) * (1 - r / (1 + 2 * r)))) := by
+  intro h
+  have k : StepCondition (quad : ℚ → ℚ) (95 / 96) := by
+    refine (h quad 1 (95 / 96) quad_inClass).mpr ⟨by norm_num, fun r hr hpq => ?_⟩
+    have e : 16 * (quad r / r) * (1 - r / (1 + 2 * r)) = 8 * (quad r / r) * (1 - r / (1 + 2 * r)) * 2 := by ring
+    rw [e, ← div_div]
+    linarith [quad_loss hr hpq]
+  have := (quad_condition_iff _).mp k
+  norm_num at this
 
 end OrderTwoLimit

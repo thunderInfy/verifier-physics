@@ -8,7 +8,7 @@
    the periodic data of `data_sets`, and compares every cell with the vendored PyClaw code run on fractions
    (`exact_step` of physverify/solvers/order2.py).
 3. Runs the changed statements (MUTANTS) with the same proof. Lean must reject each in the lemma named. Changed.lean,
-   compiled in step 1, proves that four of them are false. For "9/10 for 7/8" only the proof is known to fail.
+   compiled in step 1, proves that six of them are false. For "9/10 for 7/8" only the proof is known to fail.
 
 Exit 0 only if all of that holds. `--write` records the run in check.json, which
 tests/test_order2_exact_limit_lean.py compares with the files, without Lean.
@@ -45,7 +45,7 @@ roe = load("roe_run_check", ROOT / "research/next-paper/roe-run-lean/check.py")
 sha256, AXIOMS, FORBIDDEN, PINS = roe.sha256, roe.AXIOMS, roe.FORBIDDEN, roe.PINS
 
 IMPORTED = ("PhysVerify/Harten", "PhysVerify/BurgersOrder2")
-OWN = ("PyClawStep", "Enough", "NotAbove", "ClassLimit", "ClassLimitFull", "Excess", "Changed")
+OWN = ("PyClawStep", "Enough", "NotAbove", "ClassLimit", "ClassLimitFull", "LimitFormula", "Excess", "Changed")
 SOURCES = {**{m: LEAN / f"{m}.lean" for m in IMPORTED}, **{m: HERE / f"{m}.lean" for m in OWN}}
 VENDORED = tuple(ROOT / "physverify/solvers/vendor/clawpack" / p for p in (
     "riemann/burgers_1D_py.py", "pyclaw/limiters/tvd.py", "pyclaw/classic/solver.py"))
@@ -56,8 +56,11 @@ THEOREMS = ("pyclawStep_false", "pyclawStep_true", "enough", "enough_fix", "Name
             "full_tv_iff_of_slope", "stepCondition_iff", "vanAlbada_inClass", "vanAlbada_slopeNearZero",
             "vanAlbada_range_iff", "vanAlbada_tv_iff", "vanAlbada_876", "steep_inClass", "steep_slopeNearZero",
             "steep_range_iff", "steep_tv_iff", "minmod_full_range_iff", "minmod_full_tv_iff", "vanLeer_full_range_iff",
-            "vanLeer_full_tv_iff", "excess", "excess_fix", "excess_attained", "changed_ninth", "changed_slope",
-            "changed_speed", "changed_step")
+            "vanLeer_full_tv_iff", "stepCondition_iff_formula", "StepCondition.le_of_one", "one_fails", "quad_inClass",
+            "quad_condition_iff", "quad_range_iff", "quad_tv", "StepCondition.le_of_sweby", "StepCondition.anti",
+            "minmod_formula", "vanLeer_formula", "vanAlbada_formula", "steep_formula", "excess", "excess_fix",
+            "excess_attained", "changed_ninth", "changed_slope", "changed_speed", "changed_step", "changed_bound",
+            "changed_formula")
 
 # name: (module, old text, new text, how often the old text occurs, a lemma that must fail)
 MUTANTS = {
@@ -70,6 +73,10 @@ MUTANTS = {
     "first-order term of StepCondition doubled": (
         "ClassLimitFull", "1 - lam + r / (1 + 2 * r) * (lam - c)\n",
         "1 - lam + 2 * (r / (1 + 2 * r) * (lam - c))\n", 1, "two_speeds"),
+    "23/24 for 47/48": ("LimitFormula", "(hs : StepCondition φ lam) : lam ≤ 47 / 48 := by",
+                        "(hs : StepCondition φ lam) : lam ≤ 23 / 24 := by", 1, "StepCondition.le_of_one"),
+    "16 for 8 in the formula": ("LimitFormula", "(8 * (φ r / r) * (1 - r / (1 + 2 * r)))",
+                                "(16 * (φ r / r) * (1 - r / (1 + 2 * r)))", 1, "stepCondition_iff_formula"),
 }
 
 LIMITERS = ("minmod", "superbeePy", "vanLeer", "mc")  # numbers 1 to 4
@@ -246,7 +253,7 @@ def main() -> int:
             runs[module] = {k: run[k] for k in ("exit", "wall_s", "peak_kb")}
 
         asks = "".join(f"#check @{t}\n#print axioms {t}\n" for t in THEOREMS)
-        imports = "import ClassLimit\nimport ClassLimitFull\nimport Excess\nimport Changed\n"
+        imports = "import ClassLimit\nimport ClassLimitFull\nimport LimitFormula\nimport Excess\nimport Changed\n"
         shown = lean(folder, "Shown", f"{imports}open OrderTwoLimit\n{asks}", env, False)
         print(shown["output"])
         found = dict(re.findall(r"'OrderTwoLimit\.([\w.]+)' depends on axioms: \[(.*?)\]", shown["output"], re.S))
