@@ -591,9 +591,12 @@ end Grid
 
 /-! ## Statement 4: the final value of SSP-RK2 and SSP-RK3 above `2/3`
 
-Everything below is about the value after the whole step. The data are one dip of two cells in the constant 1. On a
-periodic grid they step down and also step back up; the lemmas `step_flat` and `step_flat_le` say that the rise does not
-reach the cell looked at. The hand proofs are in research/burgers-muscl-range/. -/
+The failures above `2/3` are about the value after the whole step; the lemmas on single stages lead to it. The statements up
+to `2/3` are for all data in the range. The failing data are one dip of two cells in the constant 1. On a periodic grid they
+step down and also step back up. `step_flat` and `step_flat_le` are facts about one stencil only: a cell in the middle of
+three cells equal to 1 keeps its value, and the first of three cells equal to 1 does not go above 1 when its left neighbour is
+at most 1. The proofs for the dip use them, stage by stage, to show that the rise does not reach the cell looked at. The hand
+proofs are in research/burgers-muscl-range/. -/
 
 theorem minmod_down {p q : K} (hp : 0 ≤ p) (h : p ≤ q) : minmod (-p) (-q) = -p := by
   rcases hp.eq_or_lt with h0 | h0
@@ -821,8 +824,8 @@ theorem euler_at (lam : K) (v : ZMod N → K) (i : ℤ) : euler lam v ((i : ℤ)
 
 /-! ### SSP-RK2 -/
 
-/-- The final value of the last cell before the dip, on five or more cells. `d` and `y` are what stage 1 takes from the
-cells `-1` and `0`. -/
+/-- The final value of the last cell before the dip, on five or more cells. `d` and `y` are distances below 1
+after stage 1, in the cells `-1` and `0`. -/
 theorem rk2_dip {nu e s d y : K} (hN : 5 ≤ N) (hnu : 0 ≤ nu) (hs : 0 ≤ s) (hse : s ≤ e) (hz : e + s ≤ 1)
     (hd : d = nu * (e - s / 2) ^ 2 / 4)
     (hy : y = e - nu * (e + s / 2) + nu * ((e + s / 2) ^ 2 / 2 + s ^ 2 / 16 - (e - s / 2) ^ 2 / 4))

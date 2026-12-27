@@ -326,8 +326,8 @@ def test_how_small_the_overshoot_is():
 
 
 def dip_stages(nu, e, z) -> tuple:
-    """SSP-RK3 on seven cells from the data 1-e, 1-z, 1, 1, 1, 1, 1. Returned: what each cell has lost (1 minus its value) after
-    the first Euler stage and after stage 2, and the final overshoot in the cell -2."""
+    """SSP-RK3 on seven cells from the data 1-e, 1-z, 1, 1, 1, 1, 1. Returned: the distance of each cell below 1 (1 minus its
+    value) after the first Euler stage and after stage 2, and the final overshoot in the cell -2."""
     u1, u2, u3 = lean_rk3(nu, [1 - e, 1 - z] + [Fr(1)] * 5)
     return [1 - x for x in u1], [1 - x for x in u2], u3[-2] - 1
 
