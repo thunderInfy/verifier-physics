@@ -132,6 +132,7 @@ Audit of 2026-12-11. The full run on this VM before the audit was `uv run pytest
 | `test_s13_amend_c.py:61` | `_line_commit` | other | Shallow clone only; the test fails in a full clone (`pytest.fail` right after). |
 | `test_s13_amend_d.py:67` | `_line_commit` | other | Shallow clone only; fails in a full clone. |
 | `test_s13_pin_population.py:91` | `_line_commit` | other | Shallow clone only; fails in a full clone. |
+| `test_step_choice.py:164` | `test_the_chain_is_complete_when_every_theorem_is_accepted` | expected | A C compiler `cc` (present in CI, so it runs there). |
 | `test_stepmap_julia.py:122` | `test_julia_fixtures` | expected | Route (b) Julia (not in CI). |
 | `test_stepmap_julia.py:136` | `test_julia_mutant_list_regenerates` | expected | Julia and the pinned ClimaTimeSteppers source under `/tmp/w0708` (not in CI). |
 | `test_stepmap_layer2.py:64` | `test_pygimli_order3_consistent_with_1_on_forced` | expected | The route (b) venv and pyGIMLi source under `/tmp/w0708` (not in CI). |

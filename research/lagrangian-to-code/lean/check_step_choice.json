@@ -1,0 +1,353 @@
+{
+ "sources": {
+  "lean/PhysVerify/Conserved.lean": "53d97e7a6363ed04f52361819a7985b7cadcb71d8b7112e76dbb37ce89afdbf7",
+  "lean/PhysVerify/Deriv.lean": "d29c54b5229bb10a0178152ff2532635ae129de0e222fe198c0db4e0fe472642",
+  "lean/PhysVerify/EulerLagrange.lean": "639583da7826148e70534517520338a20dff19da26d31d384cc754de88367764",
+  "lean/PhysVerify/Expr.lean": "314070a64bff84ad36ea93955221121b42d8b55128f690beace3a5f28ee21614",
+  "lean/PhysVerify/Kernel.lean": "364ba379141fec8abb585a2a4d6aa691f91e6209ac0e218606fd83a49aef4f93",
+  "lean/PhysVerify/MidpointProgram.lean": "d9ab0fd250ae8b16339eed39c6594257a27a316dca197acc1ddce1cb389cb845",
+  "lean/PhysVerify/MidpointRounding.lean": "913d78aee29d540de249cc117a9637c615376cba580b3a0f704d985c50a5ba75",
+  "lean/PhysVerify/Rounded.lean": "a1c68fd2c80af87f51b4c07465745a76d88ef9837b24c8fc3ec82fd52617af3d",
+  "lean/PhysVerify/Update.lean": "d51eadf2367bec251308e93c5d4b1e85095d359e343e555c079acff4c15bcdf4",
+  "research/lagrangian-to-code/lean/Links.lean": "717c9e5d372826fba3016348ccc585abf5969f8ded0fc2f228b26f2c9340b742",
+  "research/lagrangian-to-code/lean/CReader.lean": "1fb7b39d84f28cd18edb8f8d398fa8913a7037ba44918a4cc5e468191fea8203",
+  "research/lagrangian-to-code/lean/CReaderProof.lean": "9bf3ba08a67440105879173a9fe32708704d0133c185774f56760052033786bd",
+  "research/lagrangian-to-code/lean/MidpointAccuracy.lean": "67a6b371235495567e9161987df9824160de7b7096614fbb1597abec95cc786a",
+  "research/lagrangian-to-code/lean/StepChoice.lean": "68ed01912be8e24c2e63cfc3f8178e55e10b2a8f031b83a5d1c55c5be72de012"
+ },
+ "scripts": {
+  "research/lagrangian-to-code/lean/check_step_choice.py": "8e3c6456bf58ebde5eead11d4ae70e1188345001bac03d757391cb318debdce4",
+  "research/lagrangian-to-code/lean/check_midpoint_accuracy.py": "8663b34d7569a97ac592c75208557f36c4ed6344b9691532ff4ae54401700523",
+  "research/lagrangian-to-code/lean/check_quartic.py": "faac41792b95babf1ca3c26b725c75e8693c84e1275ade35615e9a47226c9d30",
+  "research/lagrangian-to-code/oscillator-accuracy.json": "48a8251034ca3f2de99ea5b443176be78bea714f3d0e553429e62eeeeda36580",
+  "physverify/pipeline.py": "1de6e92c06f725033b4aca854896bea546d460a0a9b97227de2a54b100d56705",
+  "physverify/pipeline_accuracy.py": "612433b74015c66a27a3e0965ca5070d9ddf631b4f0fa77721719c456477ed36"
+ },
+ "toolchain": "leanprover/lean4:v4.30.0-rc1",
+ "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
+ "command": "lean -j2 -DwarningAsError=true --root=DIR SOURCE -o OLEAN",
+ "headers": {
+  "MidpointAccuracy": "import Mathlib.Analysis.Calculus.Deriv.MeanValue\nimport Mathlib.Analysis.Complex.Trigonometric\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds\nimport Mathlib.Tactic\nimport PhysVerify.MidpointRounding\n",
+  "StepChoice": "import MidpointAccuracy\n"
+ },
+ "runs": {
+  "MidpointAccuracy": {
+   "exit": 0,
+   "wall_s": 53.63,
+   "peak_kb": 3911324
+  },
+  "StepChoice": {
+   "exit": 0,
+   "wall_s": 9.47,
+   "peak_kb": 3791440
+  }
+ },
+ "axioms": {
+  "accuracy_of_choice": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "exists_run_and_solution": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "tolerance_98_false": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "cases": {
+  "control: the choice of the command": {
+   "errors_in": [],
+   "first_error": ""
+  },
+  "the next larger h, 13/128": {
+   "errors_in": [
+    "choice_ok"
+   ],
+   "first_error": "unsolved goals ⊢ False"
+  },
+  "N one too small": {
+   "errors_in": [
+    "choice_ok"
+   ],
+   "first_error": "unsolved goals ⊢ False"
+  },
+  "h just below 1/1024": {
+   "errors_in": [
+    "choice_ok"
+   ],
+   "first_error": "unsolved goals ⊢ False"
+  },
+  "w = 5": {
+   "errors_in": [
+    "choice_ok"
+   ],
+   "first_error": "unsolved goals ⊢ False"
+  },
+  "h = 1/2, checked without the term (h w)^3/12": {
+   "errors_in": [
+    "accuracy"
+   ],
+   "first_error": "Application type mismatch: The argument choice_ok has type (1 / 1024 ≤ 1 / 2 ∧ 1 / 2 ≤ 1) ∧ (1 / 4 ≤ 1 ∧ 1 ≤ 4) ∧ (1 / 2 ^ 20 ≤ (0 ^ 2 + 1 ^ 2 * 1 ^ 2) / 2 ∧ (0 ^ 2 + 1 ^ 2 * 1 ^ 2) / 2 ≤ 2 ^ 20) ∧ (↑24 * (1 / 2) ≤ 12 ∧ 12 < (↑24 + 1) * (1 / 2)) ∧ 24 ≤ 2 ^ 45 ∧ ↑24 * (20 / 2 ^ 53) ≤ 1 / 100 but is expected to have type (1 / 1024 ≤ 1 / 2 ∧ 1 / 2 ≤ 1) ∧ (1 / 4 ≤ 1 ∧ 1 ≤ 4) ∧ (1 / 2 ^ 20 ≤ (0 ^ 2 + 1"
+  }
+ },
+ "changed_statements": {
+  "the condition without (h w)^3/12": {
+   "exit": 1,
+   "errors_in": [
+    "accuracy_of_choice"
+   ],
+   "first_error": "unsolved goals"
+  }
+ },
+ "changed_byte_in_step_c": {
+  "verdicts": {
+   "1": "VERIFIED",
+   "2": "VERIFIED",
+   "3": "VERIFIED",
+   "4": "VERIFIED",
+   "5": "VERIFIED",
+   "6": "VERIFIED",
+   "7a": "UNKNOWN",
+   "7b": "TEST FAILED",
+   "8": "UNKNOWN"
+  },
+  "notes": {
+   "7a": "reads_back: error: Tactic `decide` proved that the proposition CReader.readChars 2 2 4 ['\\n', '#', 'i', 'n', 'c', 'l', 'u', 'd', 'e', ' ', '<', 'm', 'a', 't', 'h', '.', 'h'",
+   "7b": "starts and the range of link 6: 1 inside, 2 inside, 3 outside, 4 outside",
+   "8": "text_to_accuracy: error: Tactic `decide` proved that the proposition CReader.readChars 2 2 4 ['\\n', '#', 'i', 'n', 'c', 'l', 'u', 'd', 'e', ' ', '<', 'm', 'a', 't', 'h', '.', 'h'"
+  },
+  "exit": 1
+ },
+ "commands": [
+  {
+   "w": "1",
+   "T": "12",
+   "tol": "1/100",
+   "h": "51/512",
+   "N": 120,
+   "exit": 0,
+   "wall_s": 63.97,
+   "peak_kb": 4022136,
+   "output": [
+    "harmonic oscillator: L = q_dot^2/2 - w^2*q^2/2",
+    "input: the rule \"midpoint\". It is chosen, not derived from L.",
+    "derived program: qn := ((4 - h^2*w^2)*q + 4*h*p)/(4 + h^2*w^2); p := ((4 - h^2*w^2)*p - 4*h*w^2*q)/(4 + h^2*w^2); q := qn",
+    "wrote 1-equation-of-motion.json, 2-energy.json, 3-discrete-lagrangian.json, 4-program.json, step.c, Chain.lean, run.c in DIR/out0",
+    "",
+    "[1] VERIFIED: L gives the equation of motion q_ddot = -w^2*q",
+    "      backed by: Lean theorem link1_verified_0",
+    "      trusted:   Lean and Mathlib; the reading of L; that the Lean statement says this",
+    "[2] VERIFIED: along the motion the energy (q_dot^2 + w^2*q^2)/2 never changes, and it is v dL/dv - L",
+    "      backed by: Lean theorems link2_verified_0, link2_energy",
+    "      trusted:   Lean and Mathlib; that the Lean statement says this",
+    "[3] VERIFIED: with the midpoint rule, an input and not derived from L, the discrete Lagrangian is h L((q0+q1)/2, (q1-q0)/h)",
+    "      backed by: Lean theorem link3",
+    "      trusted:   Lean and Mathlib; the definition Link3 in Links.lean",
+    "[4] VERIFIED: one program step holds iff p = -D1 Ld(q,q') and p' = D2 Ld(q,q'), for h > 0, w > 0",
+    "      backed by: Lean theorems generated_program_is_the_pinned_one, link4",
+    "      trusted:   Lean and Mathlib; the definition Link4 in Links.lean",
+    "[5] VERIFIED: exact arithmetic: (p^2 + w^2*q^2)/2 is the same after N program steps, every N, h > 0, w > 0",
+    "      backed by: Lean theorems link5_step, link5, link5_energy",
+    "      trusted:   Lean and Mathlib; the definition Link5 in Links.lean",
+    "[6] VERIFIED: doubles: with every operation rounded to nearest, |H_N - H_0| <= eps(N) H_0 after N program steps, where",
+    "      H = (p^2 + w^2*q^2)/2 is evaluated exactly, eps(N) = N * 2^-47, eps(10^6) = 7.2e-9 (rounded up);",
+    "      no operation overflows or divides by 0. Range: h and w doubles, h in [2^-10, 1], w in [1/4, 4],",
+    "      H_0 in [2^-20, 2^20], N <= 2^45",
+    "      backed by: Lean theorems generated_program_is_the_pinned_one, link6_energy, link6",
+    "      trusted:   Lean and Mathlib; the definitions Link6, RExec, IsNearest, Check. It says nothing about C: that is link 7",
+    "[7a] VERIFIED: the text of step.c reads back as the program of link 6 (midpointProg): theorem reads_back.",
+    "      So our reader gives step.c a meaning, and link 6 holds for the program that it reads: theorem text_to_bound",
+    "      backed by: Lean theorems reads_back, text_to_bound",
+    "      trusted:   Lean and Mathlib; our reader, the definitions in CReader.lean (what this small part of C means); REval and",
+    "                 RExec (what a rounded run of a program is); the comparison of the bytes of step.c with the text in",
+    "                 Chain.lean, in Python",
+    "[7b] TESTED: the compiler and the hardware do what the reader says",
+    "      backed by: 4 starts x 1000 steps, every bit equal to the Python doubles; run.c, 120 steps: the result has the same bits as in Python; cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 -O2 -std=c99 -ffp-contract=off",
+    "      trusted:   the compiler with these flags (no fused or reordered operations); the hardware (rounds to nearest, keeps",
+    "                 subnormal numbers); <math.h>; the caller main.c; a test is not a proof",
+    "      note:      starts and the range of link 6: 1 inside, 2 inside, 3 outside, 4 outside",
+    "[8] VERIFIED: accuracy: from q = 1, p = 0, with w = 1, h = 51/512, in doubles:",
+    "      ||(q_n, p_n) - (q(n h), p(n h))|| <= tol ||(q_0, p_0)||, tol = 1/100, for every n with n h <= T = 12",
+    "      (n <= N = 120), every rounded run and every true solution q(t), p(t) from the same start;",
+    "      ||(q, p)|| = sqrt((w q)^2 + p^2). It speaks of the times n h only, not of the times between them.",
+    "      The same holds for whatever program our reader finds in step.c: theorem text_to_accuracy",
+    "      backed by: Lean theorems choice_ok, h_is_double, w_is_double, accuracy, accuracy_not_empty, text_to_accuracy",
+    "      trusted:   Lean and Mathlib; that the Lean statement says this; the definitions IsOscillation",
+    "                 and oscNorm in MidpointAccuracy.lean, RExec, IsNearest, Check; for step.c what row 7a trusts. The",
+    "                 search for h is not trusted",
+    "",
+    "the choice: h = 51/512, N = 120 steps, N h = 765/64 <= T = 12",
+    "      the start, exactly: q = 1, p = 0, with w = 1",
+    "      h is the largest m/2^k with m < 64 that passes the test N ((h w)^3/12 + 20/2^53) <= tol. The test is",
+    "      sufficient, not necessary: a larger h may be good enough too.",
+    "relative distance from the true solution, in the norm sqrt((w q)^2 + p^2):",
+    "      tolerance:                         1 %",
+    "      proved bound, every run, n <= N:   0.98833 %   (N ((h w)^3/12 + 20/2^53), rounded up)",
+    "      measured, one run of the C file:   0.98685 %   (the largest over all steps)",
+    "      the cost of the simple bound:      the exact lag of the program without rounding, 2 |sin(N delta/2)|, is 0.98685 %",
+    "                                         (delta = h w - 2 arctan(h w/2), the lag per step)",
+    "",
+    "Links 1 to 6 are proved, link 6 on the range it states. Link 7a is proved, given our reader of C. Link 7b is tested, not proved.",
+    "Together (reads_back, text_to_bound): the bytes of step.c that the compiler got mean one program to our reader, and",
+    "the bound of link 6 holds for every rounded run of that program on the range of link 6. That the compiled code",
+    "runs that program is 7b.",
+    "Row 8 is proved for this one start, this h and this T. run.c, the caller with these numbers, is not covered by the proof."
+   ]
+  },
+  {
+   "w": "4",
+   "T": "100",
+   "tol": "1/100",
+   "h": "35/8192",
+   "N": 23405,
+   "exit": 0,
+   "wall_s": 70.17,
+   "peak_kb": 4025948,
+   "output": [
+    "harmonic oscillator: L = q_dot^2/2 - w^2*q^2/2",
+    "input: the rule \"midpoint\". It is chosen, not derived from L.",
+    "derived program: qn := ((4 - h^2*w^2)*q + 4*h*p)/(4 + h^2*w^2); p := ((4 - h^2*w^2)*p - 4*h*w^2*q)/(4 + h^2*w^2); q := qn",
+    "wrote 1-equation-of-motion.json, 2-energy.json, 3-discrete-lagrangian.json, 4-program.json, step.c, Chain.lean, run.c in DIR/out1",
+    "",
+    "[1] VERIFIED: L gives the equation of motion q_ddot = -w^2*q",
+    "      backed by: Lean theorem link1_verified_0",
+    "      trusted:   Lean and Mathlib; the reading of L; that the Lean statement says this",
+    "[2] VERIFIED: along the motion the energy (q_dot^2 + w^2*q^2)/2 never changes, and it is v dL/dv - L",
+    "      backed by: Lean theorems link2_verified_0, link2_energy",
+    "      trusted:   Lean and Mathlib; that the Lean statement says this",
+    "[3] VERIFIED: with the midpoint rule, an input and not derived from L, the discrete Lagrangian is h L((q0+q1)/2, (q1-q0)/h)",
+    "      backed by: Lean theorem link3",
+    "      trusted:   Lean and Mathlib; the definition Link3 in Links.lean",
+    "[4] VERIFIED: one program step holds iff p = -D1 Ld(q,q') and p' = D2 Ld(q,q'), for h > 0, w > 0",
+    "      backed by: Lean theorems generated_program_is_the_pinned_one, link4",
+    "      trusted:   Lean and Mathlib; the definition Link4 in Links.lean",
+    "[5] VERIFIED: exact arithmetic: (p^2 + w^2*q^2)/2 is the same after N program steps, every N, h > 0, w > 0",
+    "      backed by: Lean theorems link5_step, link5, link5_energy",
+    "      trusted:   Lean and Mathlib; the definition Link5 in Links.lean",
+    "[6] VERIFIED: doubles: with every operation rounded to nearest, |H_N - H_0| <= eps(N) H_0 after N program steps, where",
+    "      H = (p^2 + w^2*q^2)/2 is evaluated exactly, eps(N) = N * 2^-47, eps(10^6) = 7.2e-9 (rounded up);",
+    "      no operation overflows or divides by 0. Range: h and w doubles, h in [2^-10, 1], w in [1/4, 4],",
+    "      H_0 in [2^-20, 2^20], N <= 2^45",
+    "      backed by: Lean theorems generated_program_is_the_pinned_one, link6_energy, link6",
+    "      trusted:   Lean and Mathlib; the definitions Link6, RExec, IsNearest, Check. It says nothing about C: that is link 7",
+    "[7a] VERIFIED: the text of step.c reads back as the program of link 6 (midpointProg): theorem reads_back.",
+    "      So our reader gives step.c a meaning, and link 6 holds for the program that it reads: theorem text_to_bound",
+    "      backed by: Lean theorems reads_back, text_to_bound",
+    "      trusted:   Lean and Mathlib; our reader, the definitions in CReader.lean (what this small part of C means); REval and",
+    "                 RExec (what a rounded run of a program is); the comparison of the bytes of step.c with the text in",
+    "                 Chain.lean, in Python",
+    "[7b] TESTED: the compiler and the hardware do what the reader says",
+    "      backed by: 4 starts x 1000 steps, every bit equal to the Python doubles; run.c, 23405 steps: the result has the same bits as in Python; cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 -O2 -std=c99 -ffp-contract=off",
+    "      trusted:   the compiler with these flags (no fused or reordered operations); the hardware (rounds to nearest, keeps",
+    "                 subnormal numbers); <math.h>; the caller main.c; a test is not a proof",
+    "      note:      starts and the range of link 6: 1 inside, 2 inside, 3 outside, 4 outside",
+    "[8] VERIFIED: accuracy: from q = 1, p = 0, with w = 4, h = 35/8192, in doubles:",
+    "      ||(q_n, p_n) - (q(n h), p(n h))|| <= tol ||(q_0, p_0)||, tol = 1/100, for every n with n h <= T = 100",
+    "      (n <= N = 23405), every rounded run and every true solution q(t), p(t) from the same start;",
+    "      ||(q, p)|| = sqrt((w q)^2 + p^2). It speaks of the times n h only, not of the times between them.",
+    "      The same holds for whatever program our reader finds in step.c: theorem text_to_accuracy",
+    "      backed by: Lean theorems choice_ok, h_is_double, w_is_double, accuracy, accuracy_not_empty, text_to_accuracy",
+    "      trusted:   Lean and Mathlib; that the Lean statement says this; the definitions IsOscillation",
+    "                 and oscNorm in MidpointAccuracy.lean, RExec, IsNearest, Check; for step.c what row 7a trusts. The",
+    "                 search for h is not trusted",
+    "",
+    "the choice: h = 35/8192, N = 23405 steps, N h = 819175/8192 <= T = 100",
+    "      the start, exactly: q = 1, p = 0, with w = 4",
+    "      h is the largest m/2^k with m < 64 that passes the test N ((h w)^3/12 + 20/2^53) <= tol. The test is",
+    "      sufficient, not necessary: a larger h may be good enough too.",
+    "relative distance from the true solution, in the norm sqrt((w q)^2 + p^2):",
+    "      tolerance:                         1 %",
+    "      proved bound, every run, n <= N:   0.97352 %   (N ((h w)^3/12 + 20/2^53), rounded up)",
+    "      measured, one run of the C file:   0.97347 %   (the largest over one step in 3 and the last one)",
+    "      the cost of the simple bound:      the exact lag of the program without rounding, 2 |sin(N delta/2)|, is 0.97347 %",
+    "                                         (delta = h w - 2 arctan(h w/2), the lag per step)",
+    "",
+    "Links 1 to 6 are proved, link 6 on the range it states. Link 7a is proved, given our reader of C. Link 7b is tested, not proved.",
+    "Together (reads_back, text_to_bound): the bytes of step.c that the compiler got mean one program to our reader, and",
+    "the bound of link 6 holds for every rounded run of that program on the range of link 6. That the compiled code",
+    "runs that program is 7b.",
+    "Row 8 is proved for this one start, this h and this T. run.c, the caller with these numbers, is not covered by the proof."
+   ]
+  },
+  {
+   "w": "1/4",
+   "T": "10",
+   "tol": "1/2",
+   "h": "1",
+   "N": 10,
+   "exit": 0,
+   "wall_s": 65.63,
+   "peak_kb": 4012212,
+   "output": [
+    "harmonic oscillator: L = q_dot^2/2 - w^2*q^2/2",
+    "input: the rule \"midpoint\". It is chosen, not derived from L.",
+    "derived program: qn := ((4 - h^2*w^2)*q + 4*h*p)/(4 + h^2*w^2); p := ((4 - h^2*w^2)*p - 4*h*w^2*q)/(4 + h^2*w^2); q := qn",
+    "wrote 1-equation-of-motion.json, 2-energy.json, 3-discrete-lagrangian.json, 4-program.json, step.c, Chain.lean, run.c in DIR/out2",
+    "",
+    "[1] VERIFIED: L gives the equation of motion q_ddot = -w^2*q",
+    "      backed by: Lean theorem link1_verified_0",
+    "      trusted:   Lean and Mathlib; the reading of L; that the Lean statement says this",
+    "[2] VERIFIED: along the motion the energy (q_dot^2 + w^2*q^2)/2 never changes, and it is v dL/dv - L",
+    "      backed by: Lean theorems link2_verified_0, link2_energy",
+    "      trusted:   Lean and Mathlib; that the Lean statement says this",
+    "[3] VERIFIED: with the midpoint rule, an input and not derived from L, the discrete Lagrangian is h L((q0+q1)/2, (q1-q0)/h)",
+    "      backed by: Lean theorem link3",
+    "      trusted:   Lean and Mathlib; the definition Link3 in Links.lean",
+    "[4] VERIFIED: one program step holds iff p = -D1 Ld(q,q') and p' = D2 Ld(q,q'), for h > 0, w > 0",
+    "      backed by: Lean theorems generated_program_is_the_pinned_one, link4",
+    "      trusted:   Lean and Mathlib; the definition Link4 in Links.lean",
+    "[5] VERIFIED: exact arithmetic: (p^2 + w^2*q^2)/2 is the same after N program steps, every N, h > 0, w > 0",
+    "      backed by: Lean theorems link5_step, link5, link5_energy",
+    "      trusted:   Lean and Mathlib; the definition Link5 in Links.lean",
+    "[6] VERIFIED: doubles: with every operation rounded to nearest, |H_N - H_0| <= eps(N) H_0 after N program steps, where",
+    "      H = (p^2 + w^2*q^2)/2 is evaluated exactly, eps(N) = N * 2^-47, eps(10^6) = 7.2e-9 (rounded up);",
+    "      no operation overflows or divides by 0. Range: h and w doubles, h in [2^-10, 1], w in [1/4, 4],",
+    "      H_0 in [2^-20, 2^20], N <= 2^45",
+    "      backed by: Lean theorems generated_program_is_the_pinned_one, link6_energy, link6",
+    "      trusted:   Lean and Mathlib; the definitions Link6, RExec, IsNearest, Check. It says nothing about C: that is link 7",
+    "[7a] VERIFIED: the text of step.c reads back as the program of link 6 (midpointProg): theorem reads_back.",
+    "      So our reader gives step.c a meaning, and link 6 holds for the program that it reads: theorem text_to_bound",
+    "      backed by: Lean theorems reads_back, text_to_bound",
+    "      trusted:   Lean and Mathlib; our reader, the definitions in CReader.lean (what this small part of C means); REval and",
+    "                 RExec (what a rounded run of a program is); the comparison of the bytes of step.c with the text in",
+    "                 Chain.lean, in Python",
+    "[7b] TESTED: the compiler and the hardware do what the reader says",
+    "      backed by: 4 starts x 1000 steps, every bit equal to the Python doubles; run.c, 10 steps: the result has the same bits as in Python; cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0 -O2 -std=c99 -ffp-contract=off",
+    "      trusted:   the compiler with these flags (no fused or reordered operations); the hardware (rounds to nearest, keeps",
+    "                 subnormal numbers); <math.h>; the caller main.c; a test is not a proof",
+    "      note:      starts and the range of link 6: 1 inside, 2 inside, 3 outside, 4 outside",
+    "[8] VERIFIED: accuracy: from q = 1, p = 0, with w = 1/4, h = 1, in doubles:",
+    "      ||(q_n, p_n) - (q(n h), p(n h))|| <= tol ||(q_0, p_0)||, tol = 1/2, for every n with n h <= T = 10",
+    "      (n <= N = 10), every rounded run and every true solution q(t), p(t) from the same start;",
+    "      ||(q, p)|| = sqrt((w q)^2 + p^2). It speaks of the times n h only, not of the times between them.",
+    "      The same holds for whatever program our reader finds in step.c: theorem text_to_accuracy",
+    "      backed by: Lean theorems choice_ok, h_is_double, w_is_double, accuracy, accuracy_not_empty, text_to_accuracy",
+    "      trusted:   Lean and Mathlib; that the Lean statement says this; the definitions IsOscillation",
+    "                 and oscNorm in MidpointAccuracy.lean, RExec, IsNearest, Check; for step.c what row 7a trusts. The",
+    "                 search for h is not trusted",
+    "",
+    "the choice: h = 1, N = 10 steps, N h = 10 <= T = 10",
+    "      the start, exactly: q = 1, p = 0, with w = 1/4",
+    "      h is the largest m/2^k with m < 64 that passes the test N ((h w)^3/12 + 20/2^53) <= tol. The test is",
+    "      sufficient, not necessary: a larger h may be good enough too.",
+    "relative distance from the true solution, in the norm sqrt((w q)^2 + p^2):",
+    "      tolerance:                         50 %",
+    "      proved bound, every run, n <= N:   1.3021 %   (N ((h w)^3/12 + 20/2^53), rounded up)",
+    "      measured, one run of the C file:   1.29 %   (the largest over all steps)",
+    "      the cost of the simple bound:      the exact lag of the program without rounding, 2 |sin(N delta/2)|, is 1.29 %",
+    "                                         (delta = h w - 2 arctan(h w/2), the lag per step)",
+    "",
+    "Links 1 to 6 are proved, link 6 on the range it states. Link 7a is proved, given our reader of C. Link 7b is tested, not proved.",
+    "Together (reads_back, text_to_bound): the bytes of step.c that the compiler got mean one program to our reader, and",
+    "the bound of link 6 holds for every rounded run of that program on the range of link 6. That the compiled code",
+    "runs that program is 7b.",
+    "Row 8 is proved for this one start, this h and this T. run.c, the caller with these numbers, is not covered by the proof."
+   ]
+  }
+ ]
+}

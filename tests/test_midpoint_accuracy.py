@@ -75,8 +75,11 @@ def test_the_demonstration():
     assert max(distance[n] for n in range(1, 121)) == distance[120]
     assert round(float(100 * distance[120]), 5) == 0.99850
     assert round(float(100 * distance[121]), 5) == 1.00682
-    # x^3/12 alone gives 1 % at step 120, so the proof needs the next term
-    assert abs(120 * MP.mpf(0.1) ** 3 / 12 - MP.mpf("0.01")) < 1e-15
+    # the linear bound N x^3/12 gives 1 % at step 120 and leaves nothing for the rounding, so with it the proof needs the
+    # next term; inside the sine, 2 sin(N x^3/24), the cubic bound leaves about 4e-8, and the rounding is below 3e-13
+    cubic = 120 * MP.mpf(0.1) ** 3 / 12
+    assert abs(cubic - MP.mpf("0.01")) < 1e-15
+    assert 4e-8 < MP.mpf("0.01") - 2 * MP.sin(cubic / 2) < 4.2e-8 and 20 * 120 / 2 ** 53 < 3e-13
 
 
 @pytest.mark.parametrize("start", STARTS, ids=lambda s: f"h={s['h']:.4g},w={s['w']:.4g}")
