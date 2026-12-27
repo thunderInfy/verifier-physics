@@ -188,12 +188,73 @@ stopped, and the answer is FOUND, NOT PROVED.
 
 ## Held-out list
 
-Two lists of limiters in this format were frozen before the tool was run on them, by two different readers. sha256 of the
-files:
+Two readers on our team each wrote a list of limiters in this format, with the answers they expected, before the tool was
+run on it. The authors of the tool were given the hashes of the lists and not the lists. Readers and authors are AI
+sessions. The tool was then frozen, and each list was run once, with Lean, on 27 December 2026. The files are in
+`heldout/`:
 
-- `b013283f441a4c18e103021018cd1ef2842f72c5ce70ed63b31ff69b7a14d61c`
-- `93790dde92bd997e895da4232b9c4c3639aa8706e4e4aef3ff14e7178ac7cb30`
+| file | sha256 |
+|---|---|
+| `list_a.json` | `b013283f441a4c18e103021018cd1ef2842f72c5ce70ed63b31ff69b7a14d61c` |
+| `list_a_expected.txt` | `5e6ea9cefbfead21c3e121e342e53a0ea8908851f49a038b0cbd8c287757b6d5` |
+| `list_b.json` | `93790dde92bd997e895da4232b9c4c3639aa8706e4e4aef3ff14e7178ac7cb30` |
+| `list_b_expected.json` | `89b7ed94684d12b436b05c4e563ae03b4b9388fb30dafe5f5820a4633757fea8` |
 
-The tool has not been run on either list. The authors of the tool, AI sessions on our team, were given the hashes and not
-the lists. Some entries of both lists repeat a function or a limit that was already tried while the tool was built, so
-only the entries that do not will count as unseen.
+`list_a_results.json` and `list_b_results.json` are the short records of the two runs. They contain the sha256 of the
+Python files of the tool and of the Lean files it uses, and these are the files in this repository now.
+
+**What counts as unseen.** An entry is seen if it has the same function or the same limit as any case the authors of the
+tool ran: `examples.json`, `refused.json`, `extra.json`. Each reader marked their list by this rule before the run, so by
+the expected limits. The authors also ran random limiters through the search alone. Those runs were not recorded, and the
+marks do not cover them.
+
+**Unseen: 10 of 10 as expected**, 4 limits, all PROVED, and 6 refusals.
+
+- Limits: `cubic_bump` and `late_rise` (list a), `touches_two` and `very_steep` (list b).
+- Refusals: `REFUSE_steep3`, `REFUSE_hquick` and `REFUSE_gap` (list a), `just_above_two`, `just_negative` and
+  `slope_above_two` (list b).
+
+No function or limit is in both unseen sets. So the held-out evidence rests on 4 limits. The refusals are weak evidence:
+the functions are new, but every kind of refusal had been tried before.
+
+**Seen: 18 of 19 as expected.** This is a regression check, not held-out evidence.
+
+**The one disagreement** is `no_loss` in list a, phi = r^2/(1 + r). We expected the limit 1, and the tool refused it. The
+tool is right: phi(5) = 25/6 > 2, so phi is not in the class. The script behind the expected answers computed only the loss
+and never checked phi <= 2. The frozen answer is left as it was. This entry counts as seen only because of the expected
+limit 1, which other cases have; the function itself had not been tried.
+
+| list | name | seen or unseen | expected | result | status |
+|---|---|---|---|---|---|
+| a | `REFUSE_gap` | unseen | refused | gap | REFUSED |
+| a | `REFUSE_hquick` | unseen | refused | out of class | REFUSED |
+| a | `REFUSE_steep3` | unseen | refused | out of class | REFUSED |
+| a | `cubic_bump` | unseen | 0.9772984605... | 0.9772984605... | PROVED |
+| a | `late_rise` | unseen | 31/32 | 31/32 | PROVED |
+| b | `just_above_two` | unseen | refused | out of class | REFUSED |
+| b | `just_negative` | unseen | refused | out of class | REFUSED |
+| b | `slope_above_two` | unseen | refused | out of class | REFUSED |
+| b | `touches_two` | unseen | 1175/1344 | 1175/1344 | PROVED |
+| b | `very_steep` | unseen | 3000007/4000008 | 3000007/4000008 | PROVED |
+| a | `REFUSE_pole` | seen | refused | pole | REFUSED |
+| a | `albada2` | seen | 3/4 | 3/4 | PROVED |
+| a | `jump_closed` | seen | 13/16 | 13/16 | PROVED |
+| a | `jump_open` | seen | 13/16 | 13/16 | PROVED |
+| a | `koren` | seen | 3/4 | 3/4 | PROVED |
+| a | `mc` | seen | 3/4 | 3/4 | PROVED |
+| a | `no_loss` | seen | 1 | out of class | REFUSED |
+| a | `ospre` | seen | 13/16 | 13/16 | PROVED |
+| a | `square_bump` | seen | 0.9758833411... | 0.9758833411... | PROVED |
+| a | `superbee` | seen | 3/4 | 3/4 | PROVED |
+| a | `sweby32` | seen | 13/16 | 13/16 | PROVED |
+| a | `umist` | seen | 3/4 | 3/4 | PROVED |
+| b | `equal_to_2q` | seen | 1 | 1 | PROVED |
+| b | `missing_point` | seen | refused | gap | REFUSED |
+| b | `open_jump` | seen | 13/16 | 13/16 | PROVED |
+| b | `smooth_square` | seen | 0.9758833411... | 0.9758833411... | PROVED |
+| b | `spike_at_one` | seen | 5/6 | 5/6 | PROVED |
+| b | `tie_with_zero` | seen | 7/8 | 7/8 | PROVED |
+| b | `zero` | seen | 1 | 1 | PROVED |
+
+Irrational limits are cut after ten digits here. The expected files have more digits, and the results files have the
+polynomial and the interval. `tests/test_order2_limit_tool.py` compares those.

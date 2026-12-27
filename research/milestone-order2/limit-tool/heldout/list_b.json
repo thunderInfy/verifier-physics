@@ -1,0 +1,387 @@
+{
+ "equal_to_2q": [
+  {
+   "den": [
+    "1",
+    "2"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "0",
+    "2"
+   ],
+   "to": "1",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": false,
+   "num": [
+    "2/3"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "just_above_two": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "2"
+   ],
+   "to": "1",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": false,
+   "num": [
+    "2000001/1000000"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "just_negative": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "1/4",
+    "-1000001/1000000",
+    "1"
+   ],
+   "to": "1",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": false,
+   "num": [
+    "1/4"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "missing_point": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "1"
+   ],
+   "to": "1",
+   "to_closed": false
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": false,
+   "num": [
+    "1"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "open_jump": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0"
+   ],
+   "to": "1/2",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1/2",
+   "from_closed": false,
+   "num": [
+    "0",
+    "2"
+   ],
+   "to": "1",
+   "to_closed": false
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": true,
+   "num": [
+    "1"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "slope_above_two": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "2",
+    "1/1000000"
+   ],
+   "to": "1/2",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1/2",
+   "from_closed": false,
+   "num": [
+    "1"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "smooth_square": [
+  {
+   "den": [
+    "1",
+    "0",
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "0",
+    "2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "spike_at_one": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "1/2"
+   ],
+   "to": "1",
+   "to_closed": false
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": true,
+   "num": [
+    "2"
+   ],
+   "to": "1",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": false,
+   "num": [
+    "1/2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "tie_with_zero": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "1"
+   ],
+   "to": "3/22",
+   "to_closed": false
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "3/22",
+   "from_closed": true,
+   "num": [
+    "27/154"
+   ],
+   "to": "3/22",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "3/22",
+   "from_closed": false,
+   "num": [
+    "0",
+    "1"
+   ],
+   "to": "1",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": false,
+   "num": [
+    "1"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "touches_two": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0"
+   ],
+   "to": "1",
+   "to_closed": false
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": true,
+   "num": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "-1/4"
+   ],
+   "to": "2",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "2",
+   "from_closed": false,
+   "num": [
+    "1"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "very_steep": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "1",
+    "1000000"
+   ],
+   "to": "1/1000000",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1/1000000",
+   "from_closed": false,
+   "num": [
+    "0",
+    "2"
+   ],
+   "to": "1/2",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1/2",
+   "from_closed": false,
+   "num": [
+    "1"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "zero": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ]
+}

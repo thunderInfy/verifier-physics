@@ -1,0 +1,67 @@
+{
+ "equal_to_2q": {
+  "decimal": "1.000000000000000000000000000000000000000",
+  "limit": "1",
+  "status": "LIMIT",
+  "sup": "none"
+ },
+ "just_above_two": {
+  "status": "REFUSED",
+  "why": "phi > 2"
+ },
+ "just_negative": {
+  "status": "REFUSED",
+  "why": "phi < 0"
+ },
+ "missing_point": {
+  "status": "REFUSED",
+  "why": "gap or overlap"
+ },
+ "open_jump": {
+  "decimal": "0.8125000000000000000000000000000000000000",
+  "limit": "13/16",
+  "status": "LIMIT",
+  "sup": "right limit at 0.50000000000000000000"
+ },
+ "slope_above_two": {
+  "status": "REFUSED",
+  "why": "phi > 2r"
+ },
+ "smooth_square": {
+  "decimal": "0.9758833411570591076517606215363221973267",
+  "limit": null,
+  "minpoly": "256*r**3 - 352*r**2 - 1381*r + 1445",
+  "status": "LIMIT",
+  "sup": "critical 0.76155718183189058755"
+ },
+ "spike_at_one": {
+  "decimal": "0.8333333333333333333333333333333333333333",
+  "limit": "5/6",
+  "status": "LIMIT",
+  "sup": "point 1.0000000000000000000"
+ },
+ "tie_with_zero": {
+  "decimal": "0.8750000000000000000000000000000000000000",
+  "limit": "7/8",
+  "status": "LIMIT",
+  "sup": "right limit at 0; tie: point 0.13636363636363636364"
+ },
+ "touches_two": {
+  "decimal": "0.8742559523809523809523809523809523809524",
+  "limit": "1175/1344",
+  "status": "LIMIT",
+  "sup": "right limit at 1.0000000000000000000"
+ },
+ "very_steep": {
+  "decimal": "0.7500002499995000009999980000039999920000",
+  "limit": "3000007/4000008",
+  "status": "LIMIT",
+  "sup": "left limit at 0.0000010000000000000000000; tie: right limit at 0.0000010000000000000000000"
+ },
+ "zero": {
+  "decimal": "1.000000000000000000000000000000000000000",
+  "limit": "1",
+  "status": "LIMIT",
+  "sup": "none"
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "input_sha256": "b013283f441a4c18e103021018cd1ef2842f72c5ce70ed63b31ff69b7a14d61c",
+ "tool": {
+  "limit_tool.py": "7a70510a79d7184f35e61e2e96530b048eaea23ef4c479b48b2ef7312101b1bb",
+  "limit_search.py": "6651b179d04c3b8ec993acef51f7940aab6941c9d3d0d9158bd9589b72f80688",
+  "limit_poly.py": "f37f0c7a38fa814d4440519356039d5947fd606c46ee558911a56bad4629c9ad",
+  "limit_certs.py": "feb1c0f798622f2eb0bbb821a030de36fe0aa987dd75a414a0ac48dcaf05b16c",
+  "limit_write.py": "e1402e3e637354d75c0c205b9a4485ec9682d954d19e8544a816dce42fe59055",
+  "limit_lean.py": "e8c488609029b69da6c8e94d6d4ef2477da1be6fc88d793200e460672c3d229f",
+  "check_definition.py": "6b7e5d0decea66c752d58d1530bd946610a6f76347cb61198a6ba27072c0a1bf"
+ },
+ "lean_modules": {
+  "lean/PhysVerify/Harten.lean": "ecb9f27c2aeb1d0ae24f52c1d7de6c13ee2f1d72d0b537dd91e71712ec49ab4a",
+  "lean/PhysVerify/BurgersOrder2.lean": "170291398f224a2cfabb68ba91cb65b9125d03b1b4f5ff7b3700741e744c07df",
+  "research/milestone-order2/exact-limit-lean/PyClawStep.lean": "0dc689b2b1815a439fbffa05f45e4f77e378a46360d8afa6648c06d01e243cb0",
+  "research/milestone-order2/exact-limit-lean/Enough.lean": "f5f4796ea864c1b90b42033ff6a3151927b687dc6c36ce88c48b73ebc77b1cf0",
+  "research/milestone-order2/exact-limit-lean/NotAbove.lean": "297a0c0557ea6677b80f8d9b2453e6237c8dec459c9ab6f7de2f0233da400b4a",
+  "research/milestone-order2/exact-limit-lean/ClassLimit.lean": "da3c7a106ea99fc5bbfbe202e3cbf5aac88481d08f152a1d8bfa5b565d4feb5b",
+  "research/milestone-order2/exact-limit-lean/ClassLimitFull.lean": "7b9a37d748fee4ef9366e51ccf4f5ed8865ca5eba1ed273ab711696f34790777",
+  "research/milestone-order2/exact-limit-lean/LimitFormula.lean": "f39988d85d378a982657d5f82ce7427406022c16260b824b756334380fc488a1",
+  "research/milestone-order2/limit-tool/LimitCert.lean": "01a8ab55a3b46806c094e2ea6f5110cc13186d5da8d6d6b467cf1a8e45a51d77",
+  "lean/lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "lean/lake-manifest.json": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97"
+ },
+ "limiters": {
+  "REFUSE_gap": {
+   "status": "REFUSED",
+   "kind": "gap",
+   "reason": "nothing is given between the pieces (0, 1] and (2, inf)"
+  },
+  "REFUSE_hquick": {
+   "status": "REFUSED",
+   "kind": "out of class",
+   "reason": "phi <= 2 fails at r = 4: phi = 16/7"
+  },
+  "REFUSE_pole": {
+   "status": "REFUSED",
+   "kind": "pole",
+   "reason": "the denominator on (0, inf) vanishes at r = 1"
+  },
+  "REFUSE_steep3": {
+   "status": "REFUSED",
+   "kind": "out of class",
+   "reason": "phi <= 2 r fails at r = 1/2: phi = 3/2"
+  },
+  "albada2": {
+   "status": "PROVED",
+   "limit": {
+    "value": "3/4"
+   },
+   "lean_seconds": 7.2,
+   "lean_sha256": "5cff2c793fd357a576201fa5cfa2e11d19822f435fd8f057bd8bf053b54ef003",
+   "definition_check": {
+    "points": 16,
+    "complaints": []
+   }
+  },
+  "cubic_bump": {
+   "status": "PROVED",
+   "limit": {
+    "minimal_polynomial": [
+     1349425,
+     -4589040,
+     6672319,
+     -5431633,
+     2626096,
+     -712512,
+     82944
+    ],
+    "interval": [
+     "85/87",
+     "44/45"
+    ],
+    "text": "the root of 82944 C^6 - 712512 C^5 + 2626096 C^4 - 5431633 C^3 + 6672319 C^2 - 4589040 C + 1349425 in (85/87, 44/45)",
+    "decimal": "0.9772984605..."
+   },
+   "lean_seconds": 10.8,
+   "lean_sha256": "cbf75d12dbe7d7d83858ea047a0727fb32303671d0d3f5f8fd739c97ec81be49",
+   "definition_check": {
+    "points": 22,
+    "complaints": []
+   }
+  },
+  "jump_closed": {
+   "status": "PROVED",
+   "limit": {
+    "value": "13/16"
+   },
+   "lean_seconds": 8.6,
+   "lean_sha256": "8e22e27e66caea7d0096b11844d8252b908935217145005aabe413d090bf866f",
+   "definition_check": {
+    "points": 18,
+    "complaints": []
+   }
+  },
+  "jump_open": {
+   "status": "PROVED",
+   "limit": {
+    "value": "13/16"
+   },
+   "lean_seconds": 9.6,
+   "lean_sha256": "76627038e3b18f5cee0eb28dade579fc91b4fd5eeb81e56c5fcc84b0b0050ef8",
+   "definition_check": {
+    "points": 18,
+    "complaints": []
+   }
+  },
+  "koren": {
+   "status": "PROVED",
+   "limit": {
+    "value": "3/4"
+   },
+   "lean_seconds": 10.3,
+   "lean_sha256": "37c3423671207ad96825806afec49b30bd469b865a27e7092a6af18961f28bdc",
+   "definition_check": {
+    "points": 30,
+    "complaints": []
+   }
+  },
+  "late_rise": {
+   "status": "PROVED",
+   "limit": {
+    "value": "31/32"
+   },
+   "lean_seconds": 6.8,
+   "lean_sha256": "88685f047c7fccf27eaf708a6abfe49b453aa9baa7d4c6602ca43d0bd6349d18",
+   "definition_check": {
+    "points": 26,
+    "complaints": []
+   }
+  },
+  "mc": {
+   "status": "PROVED",
+   "limit": {
+    "value": "3/4"
+   },
+   "lean_seconds": 9.2,
+   "lean_sha256": "e5acbcf8f7d2c3dc46b1bee31635b9be550833deec84b4e4cc7b3050c9b6f974",
+   "definition_check": {
+    "points": 30,
+    "complaints": []
+   }
+  },
+  "no_loss": {
+   "status": "REFUSED",
+   "kind": "out of class",
+   "reason": "phi <= 2 fails at r = 5: phi = 25/6"
+  },
+  "ospre": {
+   "status": "PROVED",
+   "limit": {
+    "value": "13/16"
+   },
+   "lean_seconds": 5.2,
+   "lean_sha256": "593cb5874ae4a7f7aa21baedd9adcdf50bccdeabe8d77ee1721eec255ec29676",
+   "definition_check": {
+    "points": 18,
+    "complaints": []
+   }
+  },
+  "square_bump": {
+   "status": "PROVED",
+   "limit": {
+    "minimal_polynomial": [
+     1445,
+     -1381,
+     -352,
+     256
+    ],
+    "interval": [
+     "40/41",
+     "41/42"
+    ],
+    "text": "the root of 256 C^3 - 352 C^2 - 1381 C + 1445 in (40/41, 41/42)",
+    "decimal": "0.9758833411..."
+   },
+   "lean_seconds": 7.2,
+   "lean_sha256": "4c08aa975f5d2197d1a56132db140a5722e1674dfe628fa4c7745141119e0171",
+   "definition_check": {
+    "points": 18,
+    "complaints": []
+   }
+  },
+  "superbee": {
+   "status": "PROVED",
+   "limit": {
+    "value": "3/4"
+   },
+   "lean_seconds": 11.2,
+   "lean_sha256": "9ac5b04244bc54856733a7120ba9d5d5c8d18e7e1cbcffc742ee10e87284f166",
+   "definition_check": {
+    "points": 38,
+    "complaints": []
+   }
+  },
+  "sweby32": {
+   "status": "PROVED",
+   "limit": {
+    "value": "13/16"
+   },
+   "lean_seconds": 12.0,
+   "lean_sha256": "66920107262ecd59d87ac773d99349db74bb3542f608036c95986ef107566559",
+   "definition_check": {
+    "points": 38,
+    "complaints": []
+   }
+  },
+  "umist": {
+   "status": "PROVED",
+   "limit": {
+    "value": "3/4"
+   },
+   "lean_seconds": 11.2,
+   "lean_sha256": "46328041b1bc1667f0804e8d31d17bf29397ea477ff238d9cb485ad282319248",
+   "definition_check": {
+    "points": 40,
+    "complaints": []
+   }
+  }
+ }
+}

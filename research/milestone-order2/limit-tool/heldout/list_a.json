@@ -1,0 +1,497 @@
+{
+ "REFUSE_gap": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "1"
+   ],
+   "to": "1",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "2",
+   "from_closed": false,
+   "num": [
+    "1"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "REFUSE_hquick": [
+  {
+   "den": [
+    "3",
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "4"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "REFUSE_pole": [
+  {
+   "den": [
+    "1",
+    "-1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "1"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "REFUSE_steep3": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "3"
+   ],
+   "to": "2/3",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "2/3",
+   "from_closed": false,
+   "num": [
+    "2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "albada2": [
+  {
+   "den": [
+    "1",
+    "0",
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "cubic_bump": [
+  {
+   "den": [
+    "1",
+    "0",
+    "0",
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "0",
+    "0",
+    "2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "jump_closed": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0"
+   ],
+   "to": "1/2",
+   "to_closed": false
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1/2",
+   "from_closed": true,
+   "num": [
+    "1"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "jump_open": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0"
+   ],
+   "to": "1/2",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1/2",
+   "from_closed": false,
+   "num": [
+    "1"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "koren": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "2"
+   ],
+   "to": "1/4",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1/4",
+   "from_closed": false,
+   "num": [
+    "1/3",
+    "2/3"
+   ],
+   "to": "5/2",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "5/2",
+   "from_closed": false,
+   "num": [
+    "2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "late_rise": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "1/4",
+    "3/4"
+   ],
+   "to": "1",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "2",
+    "1"
+   ],
+   "from": "1",
+   "from_closed": false,
+   "num": [
+    "1",
+    "2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "mc": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "2"
+   ],
+   "to": "1/3",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1/3",
+   "from_closed": false,
+   "num": [
+    "1/2",
+    "1/2"
+   ],
+   "to": "3",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "3",
+   "from_closed": false,
+   "num": [
+    "2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "no_loss": [
+  {
+   "den": [
+    "1",
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "0",
+    "1"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "ospre": [
+  {
+   "den": [
+    "1",
+    "1",
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "3/2",
+    "3/2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "square_bump": [
+  {
+   "den": [
+    "1",
+    "0",
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "0",
+    "2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "superbee": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "2"
+   ],
+   "to": "1/2",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1/2",
+   "from_closed": false,
+   "num": [
+    "1"
+   ],
+   "to": "1",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": false,
+   "num": [
+    "0",
+    "1"
+   ],
+   "to": "2",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "2",
+   "from_closed": false,
+   "num": [
+    "2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "sweby32": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "3/2"
+   ],
+   "to": "2/3",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "2/3",
+   "from_closed": false,
+   "num": [
+    "1"
+   ],
+   "to": "1",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": false,
+   "num": [
+    "0",
+    "1"
+   ],
+   "to": "3/2",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "3/2",
+   "from_closed": false,
+   "num": [
+    "3/2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ],
+ "umist": [
+  {
+   "den": [
+    "1"
+   ],
+   "from": "0",
+   "from_closed": false,
+   "num": [
+    "0",
+    "2"
+   ],
+   "to": "1/5",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1/5",
+   "from_closed": false,
+   "num": [
+    "1/4",
+    "3/4"
+   ],
+   "to": "1",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "1",
+   "from_closed": false,
+   "num": [
+    "3/4",
+    "1/4"
+   ],
+   "to": "5",
+   "to_closed": true
+  },
+  {
+   "den": [
+    "1"
+   ],
+   "from": "5",
+   "from_closed": false,
+   "num": [
+    "2"
+   ],
+   "to": "inf",
+   "to_closed": false
+  }
+ ]
+}

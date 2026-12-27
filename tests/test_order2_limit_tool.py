@@ -268,3 +268,123 @@ def test_the_readme_quotes_the_sources_and_the_record():
     assert "93790dde92bd997e895da4232b9c4c3639aa8706e4e4aef3ff14e7178ac7cb30" in held_out
     for name, r in RECORD["limiters"].items():
         assert f"| {name} | {r['limit'].get('value') or r['limit']['decimal']} |" in README, name
+
+
+HELD = DIR / "heldout"
+HELD_FILES = {
+    "list_a.json": "b013283f441a4c18e103021018cd1ef2842f72c5ce70ed63b31ff69b7a14d61c",
+    "list_a_expected.txt": "5e6ea9cefbfead21c3e121e342e53a0ea8908851f49a038b0cbd8c287757b6d5",
+    "list_a_results.json": "32b8bf24314d595a5d271df142ef90d92c01079c621ff3a2180d527aa31faa36",
+    "list_b.json": "93790dde92bd997e895da4232b9c4c3639aa8706e4e4aef3ff14e7178ac7cb30",
+    "list_b_expected.json": "89b7ed94684d12b436b05c4e563ae03b4b9388fb30dafe5f5820a4633757fea8",
+    "list_b_results.json": "e6bf557917c1a82425236e824d17902b63f2156229c1156ef01c8fc7cacda9d8"}
+UNSEEN = {"a": {"cubic_bump", "late_rise", "REFUSE_steep3", "REFUSE_hquick", "REFUSE_gap"},
+          "b": {"touches_two", "very_steep", "just_above_two", "just_negative", "slope_above_two"}}
+WHY = {"phi > 2": "phi <= 2 fails", "phi < 0": "phi >= 0 fails", "phi > 2r": "phi <= 2 r fails",
+       "gap or overlap": "nothing is given between"}
+
+
+def held(x):
+    """(the limiters, the results, the expected answers) of list a or b; an expected answer is None for a refusal."""
+    data, results = (json.loads((HELD / f"list_{x}{end}.json").read_text()) for end in ("", "_results"))
+    if x == "a":
+        rows = [line.split() for line in (HELD / "list_a_expected.txt").read_text().splitlines()[1:]]
+        assert all(row[1].startswith("C*=") or row[1:] == ["must", "be", "refused"] for row in rows)
+        expected = {row[0]: row[1][3:] if row[1].startswith("C*=") else None for row in rows}
+    else:
+        rows = json.loads((HELD / "list_b_expected.json").read_text())
+        expected = {n: (r["limit"] or r["decimal"]) if r["status"] == "LIMIT" else None for n, r in rows.items()}
+    assert set(data) == set(results["limiters"]) == set(expected)
+    return data, results, expected
+
+
+def value(pieces, r):
+    """phi(r), or None where no piece or a pole gives no value."""
+    for p in pieces:
+        a, b = Fraction(p["from"]), None if p["to"] == "inf" else Fraction(p["to"])
+        if (a < r or a == r and p["from_closed"]) and (b is None or r < b or r == b and p["to_closed"]):
+            top, bottom = (sum(Fraction(c) * r ** k for k, c in enumerate(p[key])) for key in ("num", "den"))
+            return top / bottom if bottom else None
+    return None
+
+
+def same_function(one, two):
+    """Equal at every breakpoint and at 20 points between them, more than two different quotients here can share."""
+    cuts = sorted({Fraction(0)} | {Fraction(p[k]) for p in one + two for k in ("from", "to") if p[k] != "inf"})
+    ends = [*cuts[1:], cuts[-1] + 1]
+    points = cuts[1:] + [a + (b - a) * Fraction(k, 21) for a, b in zip(cuts, ends) for k in range(1, 21)]
+    return all(value(one, r) == value(two, r) for r in points)
+
+
+def is_limit(limit, expected):
+    """The same fraction, or the polynomial changes sign within 1e-19 of the expected digits, inside its interval."""
+    x, near = Fraction(expected), Fraction(1, 10 ** 19)
+    if "value" in limit:
+        return Fraction(limit["value"]) == x
+    low, high = (sum(c * y ** k for k, c in enumerate(limit["minimal_polynomial"])) for y in (x - near, x + near))
+    a, b = map(Fraction, limit["interval"])
+    return low * high < 0 and a < x - near and x + near < b
+
+
+def test_the_held_out_files_are_the_frozen_ones_and_were_run_with_this_tool():
+    assert {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in HELD.iterdir()} == HELD_FILES
+    for x in "ab":
+        results = held(x)[1]
+        assert results["input_sha256"] == HELD_FILES[f"list_{x}.json"]
+        assert results["tool"] == RECORD["tool"] and results["lean_modules"] == RECORD["lean_modules"]
+
+
+def test_the_held_out_answers_and_what_the_readme_says_about_them():
+    tried = {}
+    for name in ("examples", "refused", "extra"):
+        tried |= json.loads((DIR / f"{name}.json").read_text())
+    tried.pop("not a number")
+    limits = [r["limit"] for r in (*RECORD["limiters"].values(), *EXTRA["limiters"].values())]
+    count, wrong, rows, new = {"unseen": [0, 0], "seen": [0, 0]}, set(), set(), {"a": [], "b": []}
+    for x in "ab":
+        data, results, expected = held(x)
+        for name, want in expected.items():
+            got = results["limiters"][name]
+            seen = any(same_function(data[name], p) for p in tried.values()) or (
+                want is not None and any(is_limit(c, want) for c in limits))
+            assert seen == (name not in UNSEEN[x]), name
+            good = got["status"] == "REFUSED" if want is None else (
+                got["status"] == "PROVED" and is_limit(got["limit"], want))
+            mark = "seen" if seen else "unseen"
+            count[mark][0] += good
+            count[mark][1] += 1
+            wrong |= set() if good else {name}
+            new[x] += [] if seen else [(data[name], got.get("limit"))]
+            shown = "refused" if want is None else str(Fraction(want)) if len(want) < 20 else want[:12] + "..."
+            result = got["kind"] if "kind" in got else got["limit"].get("value") or got["limit"]["decimal"]
+            rows.add(f"| {x} | `{name}` | {mark} | {shown} | {result} | {got['status']} |")
+    assert count == {"unseen": [10, 10], "seen": [18, 19]} and wrong == {"no_loss"}
+    for phi, limit in new["a"]:
+        assert not any(same_function(phi, other) or limit is not None and limit == c for other, c in new["b"])
+    section = README.split("## Held-out list")[1]
+    assert "Unseen: 10 of 10 as expected" in section and "Seen: 18 of 19 as expected" in section
+    assert {line for line in section.splitlines() if re.match(r"\| [ab] \|", line)} == rows and len(rows) == 29
+    assert all(digest in section for name, digest in HELD_FILES.items() if "results" not in name)
+    # the one disagreement: phi = r^2/(1 + r) goes above 2, so the refusal is right and the expected answer is wrong
+    assert value(held("a")[0]["no_loss"], Fraction(5)) == Fraction(25, 6) > 2
+
+
+def test_list_b_agrees_in_the_reason_of_each_refusal_and_in_the_polynomial():
+    results = held("b")[1]["limiters"]
+    for name, r in json.loads((HELD / "list_b_expected.json").read_text()).items():
+        if r["status"] == "REFUSED":
+            assert results[name]["reason"].startswith(WHY[r["why"]]), name
+        elif r["limit"] is None:
+            assert r["minpoly"] == "256*r**3 - 352*r**2 - 1381*r + 1445"
+            assert results[name]["limit"]["minimal_polynomial"] == [1445, -1381, -352, 256]
+
+
+@pytest.mark.parametrize("x", ["a", "b"])
+def test_the_held_out_lists_give_the_recorded_answers_and_files_again(x, tmp_path):
+    then, now = held(x)[1], tool(HELD / f"list_{x}.json", tmp_path)
+    assert now["input_sha256"] == then["input_sha256"] and set(now["limiters"]) == set(then["limiters"])
+    for name, r in then["limiters"].items():
+        again = now["limiters"][name]
+        assert again["status"] == ("REFUSED" if r["status"] == "REFUSED" else "FOUND, NOT PROVED"), name
+        for key in ("limit", "lean_sha256", "kind") + (("reason",) if r["status"] == "REFUSED" else ()):
+            assert again.get(key) == r.get(key), (name, key)
