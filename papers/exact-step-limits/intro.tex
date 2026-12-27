@@ -29,7 +29,9 @@ proved, checked, argued or cited (Section~\ref{sec:burgers}).
 \item For PyClaw's second-order step on Burgers' equation, a formula in the limiter alone gives the largest
 $\lambda\max|u|$ up to which one step keeps the range of the data. The same limit is exact for not raising the total variation. With the default limiter it is $7/8$, and with the textbook superbee formula $3/4$. PyClaw's
 default target of $0.9$ is a different measure, taken from interface speeds, so it does not compare directly with $7/8$. All
-this is proved in Lean, for our transcription of the step. A second program takes a piecewise rational limiter and returns its
+this is proved in Lean, for our transcription of the step. If the flux can be any function and $\lambda$ times its slope is
+bounded, with the entropy fix off, the default limiter has the limit $\sqrt3/2=0.8660\ldots$ for the total variation, or $7/8$ if
+the flux must be convex (both in Lean), and $7/8$ for the range (by hand from a condition proved in Lean). A second program takes a piecewise rational limiter and returns its
 exact limit with a Lean proof for the range (Section~\ref{sec:order2}).
 \item For Roe's scheme we prove the statements above, and for the HLL scheme with Einfeldt's speeds that depths stay
 positive for a whole run at CFL numbers up to $1$ (Section~\ref{sec:roe}).
