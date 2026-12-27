@@ -83,21 +83,21 @@ Burgers' equation comes from the wave speed changing between faces.
 
 \paragraph{Any flux.} Take the same step for $u_t+f(u)_x=0$, with the entropy fix off, a limiter of the same class, and data with
 $\lambda|f(u_i)-f(u_j)|\le C\,|u_i-u_j|$ for any two cell values. Which $C\ge0$ are safe for all $f$ and
-all such data at once? (One fixed flux can have a larger limit.) The range is kept exactly when $C+\varphi(r)/(8r)\le1$ for every $r>0$, so its limit
+all such data at once (one fixed flux can have a larger limit)? The range is kept exactly when $C+\varphi(r)/(8r)\le1$ for every $r>0$, so its limit
 is $1-\frac18\sup_{r>0}\varphi(r)/r$. The total variation does not rise exactly when this holds and also
 \begin{equation}\label{eq:anyflux}
   C+\frac{r\,\varphi(1/r)}8+\frac{\varphi(s)}{8s}-C(1-C)\,\varphi(r)\;\le\;1\qquad\text{for all }r,s>0 .
 \end{equation}
 Both conditions are proved in Lean. With minmod the limit is $7/8$ for the range (by hand from the condition) but
 $\sqrt3/2=0.8660\ldots$ for the total variation (in Lean), because one jump can be the upwind neighbour of both faces
-next to it, while its own speed, times $\lambda$, is $C$. That needs $-\frac12,C,\frac12$ for $\lambda$ times the speeds of three
-jumps of one sign in a row, which a convex flux does not allow. For $f$ convex on the whole line the range condition stays,
-$\varphi(s)/(8s)$ in~\eqref{eq:anyflux} gets the factor $4C(1-C)$, and minmod has $7/8$ for both. Any limiter of the
+next to it, while its own speed, times $\lambda$, is $C$. In the worst case, which sets this limit, $\lambda$ times the speeds
+of three jumps of one sign in a row are $-\frac12,C,\frac12$; for $C>\frac12$ a convex flux does not allow this. For $f$ convex on
+the whole line the range condition is unchanged, only the term in $s$ in~\eqref{eq:anyflux} gets the factor $4C(1-C)$, and minmod has $7/8$ for both. Any limiter of the
 class with $\varphi(r)/r=\varphi(1/r)$ for $r>0$ then has one limit for both. The whole class does not: with $\varphi(r)=r$ on
 $(0,1]$ and $0$ elsewhere, $C=7/8$ keeps the range, yet the total variation rises for some convex flux (all in Lean, but
 minmod's range by hand). Over all fluxes $\min(r^2,1)$ has $7/8$ for the range and $0.8451\ldots$ for the total variation (both by
-hand), against $47/48$ on Burgers' equation, which is a case because $\lambda|u_j|\le C$ gives the bound; there these conditions
-are only enough.
+hand). On Burgers' equation $\lambda|u_j|\le C$ gives the bound, so the conditions are enough there, but they miss its exact
+limit $47/48$.
 
 \paragraph{Limiters that are not cut at $r\le0$.} If $\varphi(r_0)>0$ at one $r_0<-1$ and the entropy fix is off, both
 properties fail for some data at every $C$ in $(0,1]$ (proved in Lean). Entries~7 (van Albada's formula as usually printed)
