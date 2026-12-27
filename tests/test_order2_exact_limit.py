@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import random
 import re
 from fractions import Fraction as Fr
 from pathlib import Path
@@ -57,6 +58,77 @@ def test_excess_at_nine_tenths():
     assert Fr(1, 80) == (Fr(9, 10) - Fr(3, 4)) ** 2 / (2 * Fr(9, 10))
     assert X.excess_at_nine_tenths() == {"MC": Fr(1, 80), "PyClaw's Python superbee": Fr(1, 80),
                                          "textbook superbee": Fr(1, 80), "van Leer": Fr(3, 1040)}
+
+
+FULL = {  # name: (phi for r > 0, exact limit, (r, c) at which the condition fails `d` above the limit)
+    "van Albada": (lambda r: (r * r + r) / (1 + r * r), Fr(7, 8), lambda d: (d, Fr(1, 2))),
+    "steep": (lambda r: min(r + 8 * r * r, 2 * r, Fr(2)), Fr(31, 40), lambda d: (Fr(1, 8), Fr(11, 20))),
+}
+
+
+def fail_data(lam, r, c):
+    """`failData` of ClassLimitFull.lean: the inner interface has Courant number c and jump ratio r at nu = 1."""
+    t = (lam - c) / (1 + 2 * r)
+    return [lam, lam, lam - 2 * r * t] + [lam - 2 * (1 + r) * t] * 3
+
+
+@pytest.mark.parametrize("name", FULL)
+def test_whole_class_fails_just_above_the_limit(name):
+    """TESTED: (R) and (T) both fail on six cells just above the limit, with the fix off and on."""
+    phi, limit, worst = FULL[name]
+    for d in (Fr(1, 10**9), Fr(1, 10**6), Fr(1, 1000), Fr(1, 100)):
+        lam = limit + d
+        u = fail_data(lam, *worst(d))
+        assert max(map(abs, u)) == lam
+        for efix in (False, True):
+            v = X.step(u, Fr(1), phi, efix)
+            assert v[2] > lam and v[4] == u[4] and not X.in_range(u, v) and X.tv(v) > X.tv(u), (name, d, efix)
+    if name == "van Albada":        # the data of `vanAlbada_876`
+        u = fail_data(Fr(219, 250), Fr(1, 1000), Fr(1, 2))
+        assert u == [Fr(219, 250)] * 2 + [Fr(877, 1002)] + [Fr(125, 1002)] * 3
+        assert Fr(55, 10**8) < X.step(u, Fr(1), phi, False)[2] - u[0] < Fr(57, 10**8)
+
+
+def full_sample(rng, top):
+    """4 to 6 periodic cells with max|u| = top: whole numbers, near-flat pieces, or `fail_data` moved a little."""
+    n, kind = rng.randint(4, 6), rng.randrange(3)
+    if kind == 0:
+        u = [Fr(rng.randint(-9, 9)) for _ in range(n)]
+    elif kind == 1:
+        base = [rng.choice((-20, -5, 5, 20)) for _ in range(2)]
+        u = [base[i * 2 // n] + Fr(rng.randint(-10, 10), 10) for i in range(n)]
+    else:
+        u = fail_data(top, Fr(rng.randint(1, 60), 40), top * Fr(rng.randint(1, 39), 40))[:n]
+        u[rng.randrange(n)] += Fr(rng.randint(-2, 2), 200)
+        if rng.random() < 0.5:
+            u = [-x for x in reversed(u)]
+    m = max(map(abs, u))
+    return [x * top / m for x in u] if m else full_sample(rng, top)
+
+
+@pytest.mark.parametrize("name", FULL)
+def test_whole_class_search_at_the_limit(name):
+    """SEARCHED: 3000 seeded data sets at the limit, fix off and on, no failure. The same data scaled to lam = 1 fail."""
+    phi, limit, _ = FULL[name]
+    rng, broken = random.Random(27), [0, 0]
+    for _ in range(3000):
+        u = full_sample(rng, limit)
+        for efix in (False, True):
+            v = X.step(u, Fr(1), phi, efix)
+            assert X.in_range(u, v) and X.tv(v) <= X.tv(u), (name, efix, u)
+        w = [x / limit for x in u]
+        v = X.step(w, Fr(1), phi, False)
+        broken = [broken[0] + (not X.in_range(w, v)), broken[1] + (X.tv(v) > X.tv(w))]
+    assert min(broken) > 50, broken
+
+
+def test_pyclaw_entry_7_is_the_printed_formula_without_the_cut():
+    """PyClaw's Python table evaluates (r^2 + r)/(1 + r^2) at every r. Below r = -1 that is positive, so entry 7 is
+    outside the class, and the van Albada theorems are not about it."""
+    table = (ROOT / "physverify/solvers/vendor/clawpack/pyclaw/limiters/tvd.py").read_text()
+    assert "7:lambda r,cfl:(r**2 + r) / (1.0 + r**2)," in table
+    r = Fr(-2)
+    assert (r**2 + r) / (1 + r**2) == Fr(2, 5) > 0
 
 
 def lean_theorems(text):

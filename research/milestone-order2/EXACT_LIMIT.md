@@ -1,6 +1,6 @@
 # The exact step limit of PyClaw's order-2 Burgers step
 
-2026-12-24. Script: `exact_limit.py` in this directory. Test: `tests/test_order2_exact_limit.py`.
+2026-12-24, section "The whole class" added 2026-12-27. Script: `exact_limit.py` in this directory. Test: `tests/test_order2_exact_limit.py`.
 
 ## Result
 
@@ -19,6 +19,9 @@ or off. So L cannot be raised in any of the four statements. PROVED BY HAND belo
 exact rational data (EXACT CHECK). For one step on periodic cells also proved in Lean, both directions, fix off and on,
 for the five limiters below and for every limiter of the class under "Limiters covered" whose phi(r)/r comes arbitrarily
 close to P near 0+: [exact-limit-lean/RESULTS.md](exact-limit-lean/RESULTS.md).
+
+For the other limiters of the class the exact limit is given by one inequality in r and c, see "The whole class". It gives
+7/8 for van Albada's formula set to 0 for r <= 0. PROVED BY HAND and IN LEAN.
 
 **What the Lean proof is about.** For PyClaw's four limiters the theorems are about a transcription of the Python step, made
 by hand. That the Python file means that transcription is tested on 6312 cells, not proved. For textbook superbee, which is not
@@ -71,10 +74,11 @@ there, both (R) and (T) fail for every nu in (1 - Q/8, 1], so for Q = P the limi
 (`class_not_above`, `class_range_iff`, `class_tv_iff`). Koren's limiter, max(0, min(2r, (1 + 2r)/3, 2)), is a sixth example,
 with P = 2 and limit 3/4 (Lean: `koren_inClass`, `koren_slopeNearZero`).
 
-**A gap: van Albada.** For (r^2 + r)/(1 + r^2), r > 0, the largest value of phi(r)/r = (1 + r)/(1 + r^2) is
-(1 + sqrt 2)/2, at r = sqrt 2 - 1, but phi(r)/r tends to 1 at 0. So lam <= 1 - (1 + sqrt 2)/16, about 0.849, is enough,
-and (R) and (T) can fail just above 7/8. The exact limit between the two is NOT KNOWN. These numbers are derived BY HAND from
-the two halves.
+**Van Albada.** We take his formula **set to 0 for r <= 0**: phi(r) = (r^2 + r)/(1 + r^2) for r > 0. It is in the class,
+but phi(r)/r = (1 + r)/(1 + r^2) is largest at r = sqrt 2 - 1 and tends only to 1 at 0. So 1 - P/8 with the best P,
+(1 + sqrt 2)/2, is about 0.849 and is not the exact limit. The exact limit is 7/8: see "The whole class". As usually printed,
+the formula has no cut and is positive for r < -1, which puts it outside the class. Entry 7 of PyClaw 5.15.0's Python limiter
+table computes that printed formula at every r, so our result is not about entry 7, nor about any other code.
 
 **Two Courant numbers.** lam = nu max|u| uses the cell values. The *wave Courant number* nu max|s_j| uses the averages
 of neighbours, so it is at most lam. PyClaw measures and controls the wave Courant number. Unless stated otherwise the
@@ -178,6 +182,114 @@ At nu = L + 1/100, so e = 1/100, the script gives (EXACT CHECK; rounded for prin
 | minmod | 177/200 | 5.57e-5 | 1.11e-4 |
 | MC, both superbees | 19/25 | 6.19e-5 | 1.24e-4 |
 | van Leer | 19/25 | 2.53e-5 | 5.06e-5 |
+
+## The whole class: one condition
+
+Here phi is any limiter of the class; phi(r)/r need not come close to P near 0. Write p(r) = phi(r)/r and
+q(r) = r/(1 + 2r). For a number lam, consider the condition
+
+    (*)   p(r) c (1 - c)/2  <=  1 - lam + q(r) (lam - c)      for all r > 0 and 0 < c < lam.
+
+**Theorem.** One step, periodic cells, entropy fix off or on. "All data" means all nu > 0 and u with nu |u_j| <= lam.
+
+- (R) holds for all data exactly when (*) holds. This is for every lam (`full_range_iff`).
+- (T) holds for all data exactly when (*) holds, if lam <= 7/8 (`full_tv_iff`). The same is true for every lam if phi(r)/r
+  comes arbitrarily close to some Q >= 1 at arbitrarily small r > 0 (`full_tv_iff_of_slope`).
+- If (*) fails, there are six cells on which (R) and (T) both fail, with the fix off and on (`full_fails`).
+- If (*) holds at lam, it holds at every smaller lam (`StepCondition.mono`).
+
+PROVED BY HAND below and PROVED IN LEAN (`exact-limit-lean/ClassLimitFull.lean`).
+
+**What stays open.** If phi(r)/r does not come close to any Q >= 1 near 0+, and (*) holds at some lam between 7/8 and 1,
+then (R) holds there, but we do not know whether (T) does.
+
+**What (*) says.** Take an interface with Courant number c and jump ratio r. The left side is the most that its correction
+can add to the coefficient. The right side is what the first-order part leaves of 1. A large phi(r)/r at a ratio r away
+from 0 costs less than the same value near 0: the jump upwind is then r times the jump at the interface, and this lowers
+the first-order part by q(r) (lam - c). As r -> 0 that gain disappears, and c = 1/2 gives 1 - Q/8 again.
+
+### (*) is enough for (R)
+
+(*) implies lam <= 1: for lam > 1 take c = 1/2 and r -> 0. The left side is >= 0 and the right side tends to 1 - lam < 0. For
+lam <= 1 and P <= 2, step 1 above and every case of step 2 except "two speeds of one sign" still hold. In that case take
+both speeds > 0; the other sign is the mirror image. If phi_i = 0 the coefficient is at most c_{i-1} <= lam. Otherwise
+r = r_i > 0, and with c = c_i and x_j = nu u_j the definitions of r and c give, for increasing and decreasing data alike,
+
+    c_{i-1} = (1 - q) x_{i-1} + q c  <=  (1 - q) lam + q c  =  lam - q (lam - c).
+
+(Put d = x_{i+1} - x_i. Then x_{i-1} = x_i - r d and c = x_i + d/2, and both sides are x_i - r d/2.) Here c < lam, since
+the two cells differ. So the coefficient is at most lam - q (lam - c) + p c (1 - c)/2, which is at most 1 by (*).
+
+### If (*) fails, both properties fail
+
+Let (*) fail at (r, c). Put t = (lam - c)/(1 + 2r), x = lam - 2 r t, B = x - 2 t, nu = 1, and take the cells
+
+    lam, lam, x, B, B, B.
+
+The mean of x and B is c > 0. So x > 0, and B = 2c - x > -lam; B may be negative. The interface left of x has phi = 0, as
+the jump upwind of it is 0, and its Courant number is lam - r t = lam - q (lam - c). The interface right of x has Courant
+number c and ratio r. So the new value of the cell x is
+
+    x + 2 r t [ lam - q (lam - c) + p c (1 - c)/2 ],      with [ ] > 1 because (*) fails,
+
+which is above x + 2 r t = lam. (R) fails. The middle one of the three cells B has no jump on either side and keeps its
+value. The new data contain B and a value above lam, so their total variation exceeds 2 (lam - B), the old one. (T) fails.
+The entropy fix can act only at the wrap from B to lam, which touches neither of these two cells.
+
+### (*) is enough for (T) when lam <= 7/8
+
+Use step 3 and take s_j > 0; s_j < 0 is the mirror image.
+
+- The neighbour j-1 does not contribute: the sum is at most c_j + k_{j+1} p_{j+1}, which is at most 1 as for (R).
+- The neighbour j-1 contributes, alone or with j+1, and u_j >= 0. The data increase at each interface that contributes.
+  Put a = x_j, x = x_{j+1} >= a and c' = c_{j+1}, which lies between x and (x + lam)/2. As in step 3,
+  c_{j-1} <= (lam - a)/2, so the sum is at most (a + x)/2 + (lam - a) P/4 + P c' (1 - c')/2. This does not fall when a or P
+  grows, so put a = x and P = 2: at most (x + lam)/2 + c' (1 - c').
+  If x >= 1/2, this is at most (x + lam)/2 + x (1 - x) <= 9/16 + lam/2 <= 1. **This is where lam <= 7/8 is used.**
+  If x < 1/2, it is at most 1/2 + lam/2 < 1.
+- u_j < 0, or a transonic interface with the fix: lam/2 + P/4 <= 7/16 + 1/2 = 15/16.
+- s_j = 0 without the fix: only the k p terms remain, at most P/4.
+
+For lam > 7/8, let phi(r)/r come arbitrarily close to some Q >= 1 near 0+. Then (*) fails, with c = 1/2 and r -> 0, since it
+would give lam <= 1 - Q/8 <= 7/8. So (T) fails too, and the equivalence holds at every lam.
+
+### Examples
+
+Each limit is exact for (R) and for (T), at every lam, with the fix off and on. PROVED BY HAND here and IN LEAN.
+
+| phi(r), r > 0 (0 for r <= 0) | least P | limit near 0+, Q | 1 - P/8 | 1 - Q/8 | exact limit |
+|---|---|---|---|---|---|
+| van Albada, (r^2 + r)/(1 + r^2) | (1 + sqrt 2)/2 | 1 | about 0.849 | 7/8 | 7/8 |
+| "steep", min(r + 8 r^2, 2r, 2) | 2 | 1 | 3/4 | 7/8 | 31/40 |
+| minmod, min(1, r) | 1 | 1 | 7/8 | 7/8 | 7/8 |
+| van Leer, 2r/(1 + r) | 2 | 2 | 3/4 | 3/4 | 3/4 |
+
+If Q = P, (*) is the same as lam <= 1 - P/8 (`stepCondition_iff`). That gives the last two rows. We made up "steep" to have a
+case that neither older bound decides.
+
+**Van Albada at 7/8.** As a function of c, the right side of (*) minus the left side is
+
+    (p/2) c^2 - (p/2 + q) c + 1/8 + (7/8) q.
+
+- r <= 2: it is >= 0 for every c if (p/2 + q)^2 <= 2 p (1/8 + 7q/8). The difference of the two sides of this is a positive
+  factor times r (2 + r + 6 r^2 + 5 r^3 + 10 r^4 - 4 r^5), and 4 r^5 <= 8 r^4.
+- r > 2: then p <= 3/5 and q >= 2/5, so for c <= 7/8 it is at least 19/40 - 7c/10 + 3c^2/10. This falls on [0, 7/8] and is
+  positive at 7/8.
+
+Above 7/8, (*) fails with c = 1/2 and r -> 0, since Q = 1. In Lean, `vanAlbada_876` gives the data at lam = 0.876 from
+r = 1/1000 and c = 1/2: a cell ends above the largest old value by about 5.6e-7.
+
+**"Steep" at 31/40.** Here 1 - lam = 9/40.
+
+- r >= 1/8: p <= 2 and 1/10 <= q < 1/2. With p = 2 the least value over c of the right side minus the left side is
+  9/40 + 31q/40 - (1 + q)^2/4 = (q - 1/10)(1 - q)/4 >= 0.
+- r < 1/8: p = 1 + 8r, and 2 p (9/40 + 31q/40) - (p/2 + q)^2 equals
+  (1 - 8r)(4 + 51 r + 162 r^2 + 160 r^3)/(20 (1 + 2r)^2) > 0.
+- Above 31/40, (*) fails at r = 1/8, c = 11/20, where it reads 99/400 <= 189/200 - 9 lam/10.
+
+`tests/test_order2_exact_limit.py` runs the step in fractions. TESTED: the six cells above, for van Albada and "steep" from
+1e-9 to 1/100 above the limit, break (R) and (T), fix off and on. SEARCHED: at the limit, 3000 seeded data sets of 4 to 6
+cells for each of the two, fix off and on, gave no failure.
 
 ## How large is the violation?
 
@@ -292,8 +404,9 @@ whatever the speed at the interface itself. That is the P/8 in L.
 - Other equations, systems, source terms, non-uniform grids, other PyClaw limiters, and the Fortran kernel (we ran only
   the Python one).
 - Floating-point rounding. All checks and Lean theorems are in exact arithmetic.
-- The exact limit for limiters whose phi(r)/r stays away from P near 0, such as van Albada's.
-- In Lean: the line with finite total variation, many steps, the van Albada numbers, the bound
+- (T) for lam between 7/8 and 1 when (*) holds and phi(r)/r does not come close to any Q >= 1 near 0+: OPEN.
+- Van Albada's formula without the cut at r <= 0, which is what entry 7 of PyClaw's Python table computes.
+- In Lean: the line with finite total variation, many steps, the bound
   attained by limiters other than minmod, the exact limit in the wave Courant number, the other examples of that
   section and the rarefaction argument. These rest on the hand proofs and exact checks here. (`SCOPE.md`'s sufficient
   bound, fix off, is in `lean/PhysVerify/BurgersOrder2.lean`.)
