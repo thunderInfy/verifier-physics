@@ -1,0 +1,751 @@
+{
+ "input_sha256": "2a7a1c49eea6fa569d46bb128d13c93e17a5c11f65403cdd2d8ce3ba66ccfdf9",
+ "tool": {
+  "limit_tool.py": "edf0d0245d7c10bb131937a5ffd00ca7720ad9a890d137c9ae02ff0e01403fa3",
+  "limit_search.py": "6651b179d04c3b8ec993acef51f7940aab6941c9d3d0d9158bd9589b72f80688",
+  "limit_poly.py": "f37f0c7a38fa814d4440519356039d5947fd606c46ee558911a56bad4629c9ad",
+  "limit_certs.py": "feb1c0f798622f2eb0bbb821a030de36fe0aa987dd75a414a0ac48dcaf05b16c",
+  "limit_write.py": "0e6ddb415c634c1e26290bbca6ac97c2b36c576cf4ce8e1fa6b9f8bf60c895fc",
+  "limit_lean.py": "e8c488609029b69da6c8e94d6d4ef2477da1be6fc88d793200e460672c3d229f",
+  "check_definition.py": "688dc68ef80b1b3fc3d3c63ecde1b23f054cd4b9d7025283677914324f67ac94"
+ },
+ "lean_modules": {
+  "lean/PhysVerify/Harten.lean": "ecb9f27c2aeb1d0ae24f52c1d7de6c13ee2f1d72d0b537dd91e71712ec49ab4a",
+  "lean/PhysVerify/BurgersOrder2.lean": "170291398f224a2cfabb68ba91cb65b9125d03b1b4f5ff7b3700741e744c07df",
+  "research/milestone-order2/exact-limit-lean/PyClawStep.lean": "0dc689b2b1815a439fbffa05f45e4f77e378a46360d8afa6648c06d01e243cb0",
+  "research/milestone-order2/exact-limit-lean/Enough.lean": "f5f4796ea864c1b90b42033ff6a3151927b687dc6c36ce88c48b73ebc77b1cf0",
+  "research/milestone-order2/exact-limit-lean/NotAbove.lean": "297a0c0557ea6677b80f8d9b2453e6237c8dec459c9ab6f7de2f0233da400b4a",
+  "research/milestone-order2/exact-limit-lean/ClassLimit.lean": "da3c7a106ea99fc5bbfbe202e3cbf5aac88481d08f152a1d8bfa5b565d4feb5b",
+  "research/milestone-order2/exact-limit-lean/ClassLimitFull.lean": "7b9a37d748fee4ef9366e51ccf4f5ed8865ca5eba1ed273ab711696f34790777",
+  "research/milestone-order2/exact-limit-lean/LimitFormula.lean": "e5b633f51b6a95863f1c11e1c3cabc59d09a45226a7ef70ab12e2fcc5f3529f8",
+  "research/milestone-order2/limit-tool/LimitCert.lean": "01a8ab55a3b46806c094e2ea6f5110cc13186d5da8d6d6b467cf1a8e45a51d77",
+  "lean/lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+  "lean/lake-manifest.json": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97"
+ },
+ "limiters": {
+  "minmod": {
+   "status": "PROVED",
+   "limit": {
+    "value": "7/8"
+   },
+   "P": "1",
+   "supremum_attained": false,
+   "supremum_at": [
+    {
+     "kind": "limit at 0",
+     "attained": false,
+     "piece": "(0, 1]",
+     "r": "0"
+    }
+   ],
+   "lean_file": "Minmod.lean",
+   "lean_sha256": "05ed8596f92c108fec4427eb057f291a9c3bcbed6dd400ae6388f23b7a2a0487",
+   "field": "every linearly ordered field",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= 7/8",
+    "total_variation": "total variation never grows exactly for lam <= 7/8",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 55.6,
+   "axioms": {
+    "LimitTool.Minmod.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.Minmod.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.Minmod.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.Minmod.phi_tv_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 56.6,
+   "definition_check": {
+    "points": 20,
+    "complaints": []
+   }
+  },
+  "van Leer": {
+   "status": "PROVED",
+   "limit": {
+    "value": "3/4"
+   },
+   "P": "2",
+   "supremum_attained": false,
+   "supremum_at": [
+    {
+     "kind": "limit at 0",
+     "attained": false,
+     "piece": "(0, inf)",
+     "r": "0"
+    }
+   ],
+   "lean_file": "VanLeer.lean",
+   "lean_sha256": "9112b232bf06a2de9900180130bde11c2f1eb73d61d2f77e843b138ed45fe4bd",
+   "field": "every linearly ordered field",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= 3/4",
+    "total_variation": "total variation never grows exactly for lam <= 3/4",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 31.9,
+   "axioms": {
+    "LimitTool.VanLeer.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.VanLeer.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.VanLeer.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.VanLeer.phi_tv_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 32.1,
+   "definition_check": {
+    "points": 14,
+    "complaints": []
+   }
+  },
+  "van Albada, 0 for r <= 0": {
+   "status": "PROVED",
+   "limit": {
+    "value": "7/8"
+   },
+   "P": "2",
+   "supremum_attained": false,
+   "supremum_at": [
+    {
+     "kind": "limit at 0",
+     "attained": false,
+     "piece": "(0, inf)",
+     "r": "0"
+    }
+   ],
+   "lean_file": "VanAlbada0ForR0.lean",
+   "lean_sha256": "e6a8b8d3f2f2a6b91f969013ea52762a4ec9f0d74f546da2067c7611559bcabc",
+   "field": "every linearly ordered field",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= 7/8",
+    "total_variation": "total variation never grows exactly for lam <= 7/8",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 10.7,
+   "axioms": {
+    "LimitTool.VanAlbada0ForR0.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.VanAlbada0ForR0.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.VanAlbada0ForR0.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.VanAlbada0ForR0.phi_tv_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 11.2,
+   "definition_check": {
+    "points": 18,
+    "complaints": []
+   }
+  },
+  "min(r + 8r^2, 2r, 2)": {
+   "status": "PROVED",
+   "limit": {
+    "value": "31/40"
+   },
+   "P": "2",
+   "supremum_attained": true,
+   "supremum_at": [
+    {
+     "kind": "breakpoint",
+     "attained": true,
+     "piece": "(0, 1/8]",
+     "r": "1/8"
+    },
+    {
+     "kind": "limit from the right",
+     "attained": false,
+     "piece": "(1/8, 1]",
+     "r": "1/8"
+    }
+   ],
+   "lean_file": "MinR8r22r2.lean",
+   "lean_sha256": "1cfd2a15d3651cb59829e173e33ace52fa62fab0de5df221de17c3801bb2612d",
+   "field": "every linearly ordered field",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= 31/40",
+    "total_variation": "total variation never grows exactly for lam <= 31/40",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 15.2,
+   "axioms": {
+    "LimitTool.MinR8r22r2.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.MinR8r22r2.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.MinR8r22r2.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.MinR8r22r2.phi_tv_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 15.5,
+   "definition_check": {
+    "points": 32,
+    "complaints": []
+   }
+  },
+  "min(r^2, 1)": {
+   "status": "PROVED",
+   "limit": {
+    "value": "47/48"
+   },
+   "P": "1",
+   "supremum_attained": true,
+   "supremum_at": [
+    {
+     "kind": "breakpoint",
+     "attained": true,
+     "piece": "(0, 1]",
+     "r": "1"
+    },
+    {
+     "kind": "limit from the right",
+     "attained": false,
+     "piece": "(1, inf)",
+     "r": "1"
+    }
+   ],
+   "lean_file": "MinR21.lean",
+   "lean_sha256": "93d1c34ea579acd75190803787970470e124f88b8cf5796c3302496595f9378f",
+   "field": "every linearly ordered field",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= 47/48",
+    "total_variation": "total variation: kept up to 7/8, fails above 47/48, open between",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 10.0,
+   "axioms": {
+    "LimitTool.MinR21.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.MinR21.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.MinR21.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.MinR21.phi_tv_kept": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.MinR21.phi_tv_fails": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 10.2,
+   "definition_check": {
+    "points": 22,
+    "complaints": []
+   }
+  },
+  "superbee": {
+   "status": "PROVED",
+   "limit": {
+    "value": "3/4"
+   },
+   "P": "2",
+   "supremum_attained": false,
+   "supremum_at": [
+    {
+     "kind": "limit at 0",
+     "attained": false,
+     "piece": "(0, 1/2]",
+     "r": "0"
+    }
+   ],
+   "lean_file": "Superbee.lean",
+   "lean_sha256": "9ac5b04244bc54856733a7120ba9d5d5c8d18e7e1cbcffc742ee10e87284f166",
+   "field": "every linearly ordered field",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= 3/4",
+    "total_variation": "total variation never grows exactly for lam <= 3/4",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 19.9,
+   "axioms": {
+    "LimitTool.Superbee.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.Superbee.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.Superbee.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.Superbee.phi_tv_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 20.1,
+   "definition_check": {
+    "points": 38,
+    "complaints": []
+   }
+  },
+  "ospre": {
+   "status": "PROVED",
+   "limit": {
+    "value": "13/16"
+   },
+   "P": "2",
+   "supremum_attained": false,
+   "supremum_at": [
+    {
+     "kind": "limit at 0",
+     "attained": false,
+     "piece": "(0, inf)",
+     "r": "0"
+    }
+   ],
+   "lean_file": "Ospre.lean",
+   "lean_sha256": "593cb5874ae4a7f7aa21baedd9adcdf50bccdeabe8d77ee1721eec255ec29676",
+   "field": "every linearly ordered field",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= 13/16",
+    "total_variation": "total variation never grows exactly for lam <= 13/16",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 8.1,
+   "axioms": {
+    "LimitTool.Ospre.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.Ospre.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.Ospre.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.Ospre.phi_tv_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 8.9,
+   "definition_check": {
+    "points": 18,
+    "complaints": []
+   }
+  },
+  "rational peak": {
+   "status": "PROVED",
+   "limit": {
+    "value": "44/45"
+   },
+   "P": "1",
+   "supremum_attained": true,
+   "supremum_at": [
+    {
+     "kind": "inside",
+     "attained": true,
+     "piece": "(0, inf)",
+     "r": "1/2"
+    }
+   ],
+   "lean_file": "RationalPeak.lean",
+   "lean_sha256": "088d403d1e4c3ac334c5f967d5f3c082dffa81f6af7b9d16cb0602221b57e2d8",
+   "field": "every linearly ordered field",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= 44/45",
+    "total_variation": "total variation: kept up to 7/8, fails above 44/45, open between",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 6.4,
+   "axioms": {
+    "LimitTool.RationalPeak.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.RationalPeak.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.RationalPeak.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.RationalPeak.phi_tv_kept": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.RationalPeak.phi_tv_fails": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 6.6,
+   "definition_check": {
+    "points": 18,
+    "complaints": []
+   }
+  },
+  "irrational above 7/8": {
+   "status": "PROVED",
+   "limit": {
+    "minimal_polynomial": [
+     1445,
+     -1381,
+     -352,
+     256
+    ],
+    "interval": [
+     "40/41",
+     "41/42"
+    ],
+    "text": "the root of 256 C^3 - 352 C^2 - 1381 C + 1445 in (40/41, 41/42)",
+    "decimal": "0.9758833411..."
+   },
+   "P": "1",
+   "supremum_attained": true,
+   "supremum_at": [
+    {
+     "kind": "inside",
+     "attained": true,
+     "piece": "(0, 2]",
+     "r_minimal_polynomial": [
+      -2,
+      -1,
+      4,
+      1
+     ],
+     "r_interval": [
+      "3229/4240",
+      "3657/4802"
+     ]
+    }
+   ],
+   "lean_file": "IrrationalAbove78.lean",
+   "lean_sha256": "9ea5211d902597fb308f152906135bb6c44d36b8dafdd77ab4af3160a7357765",
+   "field": "the real numbers",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= C*",
+    "total_variation": "total variation: kept up to 7/8, fails above C*, open between",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 12.7,
+   "axioms": {
+    "LimitTool.IrrationalAbove78.limit_exists_unique": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.IrrationalAbove78.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.IrrationalAbove78.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.IrrationalAbove78.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.IrrationalAbove78.phi_tv_kept": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.IrrationalAbove78.phi_tv_fails": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 13.5,
+   "definition_check": {
+    "points": 26,
+    "complaints": []
+   }
+  },
+  "irrational below 7/8": {
+   "status": "PROVED",
+   "limit": {
+    "minimal_polynomial": [
+     115581501,
+     -566915736,
+     1152432746,
+     -1207435696,
+     621041041,
+     -72323680,
+     -60650496,
+     18579456
+    ],
+    "interval": [
+     "11/13",
+     "72/85"
+    ],
+    "text": "the root of 18579456 C^7 - 60650496 C^6 - 72323680 C^5 + 621041041 C^4 - 1207435696 C^3 + 1152432746 C^2 - 566915736 C + 115581501 in (11/13, 72/85)",
+    "decimal": "0.8465765951..."
+   },
+   "P": "2",
+   "supremum_attained": true,
+   "supremum_at": [
+    {
+     "kind": "inside",
+     "attained": true,
+     "piece": "(0, inf)",
+     "r_minimal_polynomial": [
+      1,
+      -13,
+      -8,
+      32,
+      30,
+      14,
+      12,
+      8
+     ],
+     "r_interval": [
+      "677/1273",
+      "794/1493"
+     ]
+    }
+   ],
+   "lean_file": "IrrationalBelow78.lean",
+   "lean_sha256": "6468c1a344259822e9ff0c105041b255063d62c099b8d03b23e0dd0d73d19cac",
+   "field": "the real numbers",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= C*",
+    "total_variation": "total variation never grows exactly for lam <= C*",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 16.6,
+   "axioms": {
+    "LimitTool.IrrationalBelow78.limit_exists_unique": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.IrrationalBelow78.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.IrrationalBelow78.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.IrrationalBelow78.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.IrrationalBelow78.phi_tv_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 18.6,
+   "definition_check": {
+    "points": 20,
+    "complaints": []
+   }
+  },
+  "jump, not attained": {
+   "status": "PROVED",
+   "limit": {
+    "value": "8/9"
+   },
+   "P": "2",
+   "supremum_attained": false,
+   "supremum_at": [
+    {
+     "kind": "limit from the left",
+     "attained": false,
+     "piece": "(0, 1/2)",
+     "r": "1/2"
+    }
+   ],
+   "lean_file": "JumpNotAttained.lean",
+   "lean_sha256": "449ffaa66b15f331cff144362bfc32c51ad29778d8a4541abe1e1d16ee90aed7",
+   "field": "every linearly ordered field",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= 8/9",
+    "total_variation": "total variation: kept up to 7/8, fails above 8/9, open between",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 11.0,
+   "axioms": {
+    "LimitTool.JumpNotAttained.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.JumpNotAttained.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.JumpNotAttained.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.JumpNotAttained.phi_tv_kept": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.JumpNotAttained.phi_tv_fails": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 11.2,
+   "definition_check": {
+    "points": 22,
+    "complaints": []
+   }
+  },
+  "no loss": {
+   "status": "PROVED",
+   "limit": {
+    "value": "1"
+   },
+   "P": "1",
+   "supremum_attained": null,
+   "supremum_at": [],
+   "lean_file": "NoLoss.lean",
+   "lean_sha256": "1e837ff147b78055762205999f12494226a5326ec93451b3348f4ba4a8c25ab1",
+   "field": "every linearly ordered field",
+   "claims": {
+    "range": "the step keeps the range exactly for lam <= 1",
+    "total_variation": "total variation: kept up to 7/8, fails above 1, open between",
+    "entropy_fix": "all of it with and without the entropy fix"
+   },
+   "lean_exit": 0,
+   "lean_seconds": 7.2,
+   "axioms": {
+    "LimitTool.NoLoss.phi_inClass": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.NoLoss.phi_condition_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.NoLoss.phi_range_iff": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.NoLoss.phi_tv_kept": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ],
+    "LimitTool.NoLoss.phi_tv_fails": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "seconds": 7.3,
+   "definition_check": {
+    "points": 24,
+    "complaints": []
+   }
+  }
+ }
+}
