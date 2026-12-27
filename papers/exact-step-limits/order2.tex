@@ -1,11 +1,18 @@
 \section{Second order: the exact limit of a step people run}
 \label{sec:order2}
 
-This section is about one step of PyClaw's classic second-order scheme~\cite{clawpack}, in its Python version, for
-Burgers' equation $u_t+(u^2/2)_x=0$. The step is a first-order step plus a correction. A \emph{limiter} $\varphi(r)$ scales
-the correction by the ratio $r$ of neighbouring jumps. As before, $\lambda=\Delta t/\Delta x$. We ask for two properties of
-one step: every new cell stays between the smallest and largest of its three old cells, and the total variation does not
-rise.
+This section is about three schemes with a limiter for Burgers' equation $u_t+(u^2/2)_x=0$: a step of PyClaw that people run
+(Section~\ref{sec:pyclaw}) and two MUSCL schemes (Section~\ref{sec:muscl}). Language-model sessions derived the limits in both
+parts, though the constant $2/3$ in the second was known. The tool in the first part only applies their
+formula. The program of Section~\ref{sec:sharp} found none of these limits.
+
+\subsection{PyClaw's second-order step}
+\label{sec:pyclaw}
+
+We take one step of PyClaw's classic second-order scheme~\cite{clawpack}, in its Python version. It is a first-order step plus a
+correction. A \emph{limiter} $\varphi(r)$ scales the correction by the ratio $r$ of neighbouring jumps. As before,
+$\lambda=\Delta t/\Delta x$. We ask for two properties of one step: every new cell stays between the smallest and largest of
+its three old cells, and the total variation does not rise.
 
 \paragraph{The limit as a formula.} We take any limiter with $0\le\varphi\le2$, with $\varphi(r)=0$ for $r\le0$, and with
 $\varphi(r)\le P\,r$ for $r>0$ and some $0<P\le2$. Write $p=\varphi(r)/r$ and $q=r/(1+2r)$. Then our step with this $\varphi$,
@@ -14,29 +21,35 @@ with the entropy fix off or on, keeps the range for all periodic data with $\lam
   C\;\le\;1-\frac{(p-2q)^2}{8\,p\,(1-q)}\qquad\text{for every }r>0\text{ with }p>2q .
 \end{equation}
 So the limit can be computed from the limiter alone. Call the largest such $C$ the range limit $C^*$. If $C^*\le7/8$, the same
-limit is exact for the total variation. If $C^*>7/8$, the total variation does not rise for $C\le7/8$ and rises for some
-data at every $C>C^*$; between the two the question is open.
+limit is exact for the total variation. If $C^*>7/8$, the total variation does not rise for $C\le\max(7/8,\,1-P/8)$ and rises
+for some data at every $C>C^*$; in between it is open.
 
 If $\varphi(r)/r$ comes arbitrarily close to the bound $P$ at arbitrarily small $r>0$, the limit for both properties is
-$1-P/8$. This follows from~\eqref{eq:formula}: since $p\le2$, the fraction there is at most $(p-2q)/8\le P/8$, and as $r\to0$ we have
-$q\to0$, so it comes as close to $P/8$ as we like. Of the four limiters we transcribed from PyClaw's Python table, minmod has
+$1-P/8$. For the range this follows from~\eqref{eq:formula}: since $p\le2$, the fraction there is at most $(p-2q)/8\le P/8$, and
+as $r\to0$ we have $q\to0$, so it comes as close to $P/8$ as we like. For the total variation it is a separate theorem. Of the four limiters we transcribed from PyClaw's Python table, minmod has
 $P=1$ and limit $7/8$. Van Leer, MC and the table's second entry, which in version 5.15.0 computes $\min(1,2r)$ for $r>0$, have
 $P=2$ and limit $3/4$. So do Koren's limiter and the textbook superbee formula, to which PyClaw
 has since corrected the second entry, named superbee~\cite{pyclaw796}. Van Albada's formula $(r^2+r)/(1+r^2)$, set to $0$ for
-$r\le0$, needs~\eqref{eq:formula} itself, which gives $7/8$.
+$r\le0$, needs~\eqref{eq:formula} itself: $7/8$.
 
-The reason for~\eqref{eq:formula} is short. Let $\Delta$ be the jump at an interface, right value minus left, let $s$ be the
-mean of the two values, and let $c=\lambda|s|$ be the Courant number there. The correction to $\lambda$ times the flux is
-$\varphi(r)\,\Delta\,c(1-c)/2=p\,\Delta_{\rm up}\,c(1-c)/2$ with $r=\Delta_{\rm up}/\Delta$, where $\Delta_{\rm up}$ is the jump at the next interface on the side the wave comes from: on the left if $s>0$, otherwise on
-the right. Take data of one sign. The first-order step alone moves the cell between the two interfaces by $\Delta_{\rm up}$
-times the Courant number of the upwind interface. For Burgers' equation that number is $(1-q)x+q\,c$, where $x$ is
-$\lambda|u|$ in the cell beyond that interface, so $q$ is the weight of $c$ in it. As $x\le C$, the first-order step
-leaves at least $1-C+q\,(C-c)$ of $\Delta_{\rm up}$ unused, and the correction must fit into that:
-$p\,c(1-c)/2\le1-C+q\,(C-c)$ for $0<c<C$. For one $r$ with $p>2q$ the worst $c$ is $1/2+q/p$, and putting it in
-gives~\eqref{eq:formula}.
+Here is a sketch of where~\eqref{eq:formula} comes from. Take three neighbouring cells with positive values $a,b,d$. The wave
+comes from the left, so the interface between $a$ and $b$ is the upwind one, and that between $b$ and $d$ the downwind one. Their
+Courant numbers are $h=\lambda(a+b)/2$ and $c=\lambda(b+d)/2$. With $r=(b-a)/(d-b)$, and $r_-$ the
+same ratio one interface to the left, the new middle value is
+\[
+  b-\Bigl[\,h+p\,\frac{c(1-c)}2-\varphi(r_-)\,\frac{h(1-h)}2\,\Bigr](b-a).
+\]
+For $r>0$ it stays in the range exactly when the bracket is at most $1$. The last term, the correction at the left interface,
+can only make the bracket smaller, and it is zero if the cell to the left of $a$ also has the value $a$. Since
+$h=(1-q)\lambda a+q\,c$, the bracket is largest at $\lambda a=C$ with that term zero, and the condition becomes
+$p\,c(1-c)/2\le1-C+q\,(C-c)$ for $0<c<C$. Let $v=1/2+q/p$. If $v<C$, the worst $c$ is $v$, and putting it in
+gives~\eqref{eq:formula}. If $v\ge C$ or $p\le2q$, the condition holds for $C\le1$, since the right side exceeds the left by at least
+$(1-C)(1-pC/2)\ge0$, the difference at $c=C$; and where~\eqref{eq:formula} applies ($p>2q$), its right side is at least
+$v\ge C$. Cells with $\lambda a=C$, $c=v$ and a repeated $a$ exist with $a,b,d>0$, so~\eqref{eq:formula} is necessary
+already for data of one sign.
 
-The formula, both directions of the statements on the range and the total variation, and all the limits named above are proved
-in Lean, in exact arithmetic. The bound holds for any number of cells, and six cells are enough to break it above the limit.
+The full proof, with sign changes, the entropy fix and the total variation, is in Lean, in exact arithmetic. It covers the
+formula, both directions of the statements above and all the limits named there. The bound holds for any number of cells, and six cells are enough to break it above the limit.
 We transcribed the step from the Python source, and that the source means our Lean definition is tested ($6312$ cells in
 rational arithmetic, all equal), not proved. Keeping the range asks less than being monotone, and for one flux the two limits can
 differ (by hand), so these numbers do not compare with those of Section~\ref{sec:sharp}.
@@ -44,13 +57,14 @@ differ (by hand), so these numbers do not compare with those of Section~\ref{sec
 \paragraph{Two consequences.} Both are proved in Lean. If $\varphi(r)\ge r$ for all small $r>0$, the limit is at most $7/8$,
 and minmod reaches it. If $\varphi(1)=1$, both properties fail for some data at every $C>47/48$. The limiter $\min(r^2,1)$, set
 to $0$ for $r\le0$, keeps the range exactly up to $47/48$. Whether it keeps the total variation between $7/8$ and $47/48$ is
-open. We do not recommend it. On the one smooth example we ran, each limiter just below its own limit, its $L^1$ error (the
+open. On the one smooth example we ran, with each limiter just below its own limit, the $L^1$ error of this limiter (the
 average over cells) was the largest of three limiters on every grid, and $9.1$ times minmod's on $2048$ cells (measured).
 
 \paragraph{A tool that computes the limit.} A second program takes a piecewise rational limiter. It returns the exact limit
 $C^*$, a rational or an algebraic number, with a Lean proof. It refuses input that leaves a gap, overlaps, has a pole or is
 outside the class, and its format cannot express a limiter that is nonzero at some $r<0$. The answer PROVED means that Lean
-accepted the exact limit for the range, and for the total variation what is said below~\eqref{eq:formula}. The search is not
+accepted $C^*$ as the exact limit for the range. For the total variation Lean then has the same limit if $C^*\le7/8$, and
+otherwise that it does not rise up to $7/8$ and rises for some data above $C^*$. The search is not
 trusted. Lean's kernel and Mathlib are, and so are our Lean definitions and the code that reads Lean's output.
 
 We tested it on two lists that we wrote ourselves. Inputs and expected answers were fixed by hash before the frozen tool ran on
@@ -61,10 +75,8 @@ frozen answer: we had expected the limit $1$ for $r^2/(1+r)$, but this function 
 tool was right to refuse it. The evidence rests on the four unseen limits. The refusals are weak evidence, and the seen cases
 are only a regression check. Our marks do not cover random runs of the search that the author did not record.
 
-We also counted by function alone, after the results. Of the $29$ functions, $23$ are in none of the author's recorded files,
-and $22$ of these came out as expected ($16$ limits proved, $6$ refusals; the miss is $r^2/(1+r)$). Two of the $23$ are the
-same function, with limit $0.97588334\ldots$, so this is $21$ of $22$ distinct ones. Several share a limit, such as $3/4$ or
-$13/16$, with a case the author ran, so our rule left them out.
+Counted by function alone, after the results, $21$ of the $22$ distinct functions absent from the author's recorded files came out
+as expected; several share a limit with a case the author ran.
 
 \paragraph{Linear advection loses nothing.} For $u_t+u_x=0$ the same limited step, with any limiter of the class, keeps both
 properties up to Courant number $\nu=1$. This is classical~\cite{harten1983,sweby1984}; we claim nothing here. By hand, not in
@@ -78,7 +90,7 @@ properties fail for some data at every $C$ in $(0,1]$ (proved in Lean). Entries~
 and~8 of PyClaw's table are of this kind. With entry~7 and $\lambda=1$, the three periodic cells $-\frac12,\frac12,0$ become
 $-\frac12-\frac3{160},\,\frac12+\frac3{160},\,0$. This is not a bug: a user has to turn the fix off and choose one of these
 entries. With the fix on, entry~7 fails at $C=0.87$ (exact computation in PyClaw's own code), below the $7/8$ of the cut
-formula; its limit is open.
+formula; its exact limit is open for both properties.
 
 \paragraph{How much it matters.} By default PyClaw uses minmod and aims at Courant number $0.9$. That is its own measure, taken
 from the interface speeds $s$ and not from the cell values, so it is not directly comparable with $7/8$. Since $|s|\le\max|u|$,
@@ -86,7 +98,8 @@ though, a step that reaches $0.9$ by it has $\lambda\max|u|\ge0.9$, which is abo
 so this is not a bug.
 
 The damage from the correction is small. If $\lambda\max|u|\le0.9$, a cell leaves the range by at most $1/2880$ of $\max|u|$
-with minmod, which reaches this value, and by at most $1/80$ with the other limiters (proved in Lean). MC, the second entry and
+with minmod, which reaches this value, and by at most $1/80$ with any limiter of the class (proved in Lean),
+which leaves out entries~7 and~8 as they stand. MC, the second entry and
 textbook superbee reach $1/80$ on an example we computed exactly. For van Leer we do not know the largest value. At $0.9$ by
 PyClaw's own measure, the largest excess we found with minmod on data of one sign was about $1\%$ of $\max|u|$ (a numerical
 search, so larger ones may exist). Data of both signs can do worse for a reason that has nothing to do with the correction
@@ -98,6 +111,9 @@ this step does not raise the total variation of monotone data at Courant numbers
 sign. We searched for an exact step limit over a class of limiters for a nonlinear equation, and found none in what we could
 read. Some relevant papers we have not read, among others Jiang~\cite{jiang2009}, who treats van Leer's limiter, and a
 comparison of limiters by Kemm~\cite{kemm2011}. Of a review of TVD schemes~\cite{zhang2015} we have read only the first part.
+
+\subsection{Two MUSCL schemes}
+\label{sec:muscl}
 
 \paragraph{MUSCL-Hancock.} The same question has an exact answer for a second scheme on Burgers' equation. Its limited slope
 is the smallest in size of $\theta$ times the left jump, $\theta$ times the right jump and their average, or zero if the
@@ -136,6 +152,3 @@ The closest work we read is by Fekete, Ketcheson and L{\'o}czi~\cite{feketeketch
 to~2.3). Their limits are sharp over a class of problems, and a given problem need not fail above them. Giuliani and
 Krivodonova~\cite{giulianikrivodonova2019} treat linear problems and give sufficient limits only. Of some other papers on
 necessary limits for Runge--Kutta methods we have read only the abstract or the opening pages.
-
-Language-model sessions derived~\eqref{eq:formula} and the other limits in this section, though the constant $2/3$ was known.
-The tool only applies the formula. The program of Section~\ref{sec:sharp} found none of them.
