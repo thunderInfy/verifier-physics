@@ -20,9 +20,9 @@ with the entropy fix off or on, keeps the range for all periodic data with $\lam
 \begin{equation}\label{eq:formula}
   C\;\le\;1-\frac{(p-2q)^2}{8\,p\,(1-q)}\qquad\text{for every }r>0\text{ with }p>2q .
 \end{equation}
-So the limit can be computed from the limiter alone. Call the largest such $C$ the range limit $C^*$. If $C^*\le7/8$, the same
-limit is exact for the total variation. If $C^*>7/8$, the total variation does not rise for $C\le\max(7/8,\,1-P/8)$ and rises
-for some data at every $C>C^*$; in between it is open.
+The same condition is exact for the total variation not to rise for all such data. So the limiter alone gives one limit for both
+properties, the largest such $C$, which we call $C^*$. Both statements are about all data at a given $C$. We do not claim that
+one property implies the other for a single data set.
 
 If $\varphi(r)/r$ comes arbitrarily close to the bound $P$ at arbitrarily small $r>0$, the limit for both properties is
 $1-P/8$. For the range this follows from~\eqref{eq:formula}: since $p\le2$, the fraction there is at most $(p-2q)/8\le P/8$, and
