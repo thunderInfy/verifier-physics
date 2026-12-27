@@ -7,8 +7,10 @@ Section~\ref{sec:roe} has an example where a depth that is positive in real arit
 \item \emph{Running code.} The link in Section~\ref{sec:burgers} reads the source of a setup and does not observe its run. In
 Section~\ref{sec:order2} we transcribed the step and compared it with the source by tests.
 \item \emph{Other equations and orders.} The program of Section~\ref{sec:sharp} is for three-point fluxes on Burgers' equation.
-Our second-order limits are for Burgers' equation only, and our results for systems are for shallow water in one dimension, over
-a flat bottom.
+Our second-order limits for any flux are for PyClaw's step with the entropy fix off and a limiter that is $0$ for $r\le0$. They
+are about all fluxes at once and do not give the limit of one given flux; the other second-order limits are for Burgers' equation.
+We have no second-order limit for a system, and our results for systems are for shallow water in one dimension, over a flat
+bottom.
 \item \emph{Fluxes without an answer.} The program cannot read a flux that uses $\Delta t/\Delta x$ or \texttt{if}. This leaves
 out the Lax--Friedrichs scheme. Some fluxes that it can read get no number either.
 \item \emph{The Python parts.} The command around the verified program, with its fallback, is ordinary code. No proof covers it.
