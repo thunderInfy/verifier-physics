@@ -16,7 +16,7 @@
   "physverify/expr.py": "54952e96e7e09cfa26b6fea550403f76f05213ee47eb66b1e3a89e040a1b39e4",
   "physverify/kernel_c.py": "d3d10c95e0fd1146f590a351dab8aac6afb498a5295655fc992382f5d707d62b",
   "physverify/lean_backend.py": "f17b3d4a9624d69485022974e42a7896155651acff9616aa526951403ebdbb87",
-  "physverify/pipeline.py": "9788eca24369c80b8a4dfb780091006157d566d94793b9d403e0435cf49a4ef9",
+  "physverify/pipeline.py": "1de6e92c06f725033b4aca854896bea546d460a0a9b97227de2a54b100d56705",
   "physverify/pipeline_chain.py": "f53e7e296e742097bcd9f298063380c4b00e5b9fca82c5b4380f0945a9906ddc",
   "physverify/pipeline_family.py": "f286dc73000f531b6c63fe6d1e396e92513169bce8add0d7527dfd0b843d7168",
   "physverify/variational.py": "63dda97f79ead9f9af5bf307e0cf85ed7df1f44905c501f34df9a637dda0a9b3",
@@ -81,118 +81,118 @@
  "runs": {
   "StepBoundEval": {
    "exit": 0,
-   "wall_s": 10.34,
-   "peak_kb": 3024988
+   "wall_s": 11.6,
+   "peak_kb": 3037540
   },
   "StepBoundIterate": {
    "exit": 0,
-   "wall_s": 9.97,
-   "peak_kb": 3000752
+   "wall_s": 11.92,
+   "peak_kb": 3013196
   },
   "ChainProgram": {
    "exit": 0,
-   "wall_s": 7.61,
-   "peak_kb": 3037704
+   "wall_s": 8.52,
+   "peak_kb": 3043760
   },
   "CoupledExact": {
    "exit": 0,
-   "wall_s": 7.93,
-   "peak_kb": 2994112
+   "wall_s": 9.66,
+   "peak_kb": 3003088
   },
   "ChainBoundExact": {
    "exit": 0,
-   "wall_s": 7.96,
-   "peak_kb": 3000472
+   "wall_s": 8.92,
+   "peak_kb": 3010400
   },
   "ChainBoundWindow": {
    "exit": 0,
-   "wall_s": 4.93,
-   "peak_kb": 2982416
+   "wall_s": 5.39,
+   "peak_kb": 2995688
   },
   "ChainBoundRound": {
    "exit": 0,
-   "wall_s": 6.02,
-   "peak_kb": 2974900
+   "wall_s": 6.15,
+   "peak_kb": 2981488
   },
   "ChainBoundSound": {
    "exit": 0,
-   "wall_s": 19.1,
-   "peak_kb": 3063852
+   "wall_s": 20.14,
+   "peak_kb": 3067900
   },
   "ChainBoundIterate": {
    "exit": 0,
-   "wall_s": 7.07,
-   "peak_kb": 3003120
+   "wall_s": 7.18,
+   "peak_kb": 3012348
   },
   "ChainBoundEnergy": {
    "exit": 0,
-   "wall_s": 25.67,
-   "peak_kb": 3027224
+   "wall_s": 42.35,
+   "peak_kb": 3035372
   },
   "ChainBound": {
    "exit": 0,
-   "wall_s": 8.0,
-   "peak_kb": 3000748
+   "wall_s": 28.38,
+   "peak_kb": 3003644
   },
   "ChainBoundS": {
    "exit": 0,
-   "wall_s": 17.69,
-   "peak_kb": 3208188
+   "wall_s": 37.61,
+   "peak_kb": 3234728
   },
   "ChainBoundS1": {
    "exit": 0,
-   "wall_s": 11.74,
-   "peak_kb": 3172164
+   "wall_s": 17.02,
+   "peak_kb": 3181260
   },
   "CReader": {
    "exit": 0,
-   "wall_s": 3.92,
-   "peak_kb": 2940752
+   "wall_s": 4.41,
+   "peak_kb": 2948920
   },
   "CReaderProof": {
    "exit": 0,
-   "wall_s": 4.25,
-   "peak_kb": 2952736
+   "wall_s": 4.59,
+   "peak_kb": 2959148
   },
   "CLoopReader": {
    "exit": 0,
-   "wall_s": 4.43,
-   "peak_kb": 2959256
+   "wall_s": 6.34,
+   "peak_kb": 2965212
   },
   "CLoopReaderProof": {
    "exit": 0,
-   "wall_s": 5.61,
-   "peak_kb": 2982004
+   "wall_s": 7.38,
+   "peak_kb": 2987092
   },
   "CLoopReaderDefined": {
    "exit": 0,
-   "wall_s": 7.97,
-   "peak_kb": 3027832
+   "wall_s": 11.24,
+   "peak_kb": 3040248
   },
   "LinksChain": {
    "exit": 0,
-   "wall_s": 3.72,
-   "peak_kb": 2946476
+   "wall_s": 4.69,
+   "peak_kb": 2955540
   },
   "LinksChainExec": {
    "exit": 0,
-   "wall_s": 6.22,
-   "peak_kb": 3033196
+   "wall_s": 9.47,
+   "peak_kb": 3041348
   },
   "LinksChainStep": {
    "exit": 0,
-   "wall_s": 10.27,
-   "peak_kb": 3085816
+   "wall_s": 15.85,
+   "peak_kb": 3091696
   },
   "LinksChainS": {
    "exit": 0,
-   "wall_s": 12.0,
-   "peak_kb": 3235644
+   "wall_s": 17.43,
+   "peak_kb": 3245116
   },
   "LinksChainGeneral": {
    "exit": 0,
-   "wall_s": 12.56,
-   "peak_kb": 3114872
+   "wall_s": 16.46,
+   "peak_kb": 3127684
   }
  },
  "axioms": {
@@ -381,8 +381,8 @@
  "commands": {
   "chain-sextic.json": {
    "exit": 0,
-   "wall_s": 37.58,
-   "peak_kb": 3151724,
+   "wall_s": 71.96,
+   "peak_kb": 3214848,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -447,8 +447,8 @@
   },
   "chain-sextic.json, H_max = 2": {
    "exit": 0,
-   "wall_s": 37.54,
-   "peak_kb": 3168680,
+   "wall_s": 74.48,
+   "peak_kb": 3238620,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -513,8 +513,8 @@
   },
   "chain-stiff.json": {
    "exit": 0,
-   "wall_s": 17.53,
-   "peak_kb": 3209816,
+   "wall_s": 21.84,
+   "peak_kb": 3223164,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -579,8 +579,8 @@
   },
   "chain-harmonic.json": {
    "exit": 0,
-   "wall_s": 15.33,
-   "peak_kb": 3221328,
+   "wall_s": 20.39,
+   "peak_kb": 3218592,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -645,8 +645,8 @@
   },
   "chain-stiff.json, a2 = 7/8, a3 = 11/8": {
    "exit": 0,
-   "wall_s": 22.57,
-   "peak_kb": 3161764,
+   "wall_s": 17.57,
+   "peak_kb": 3220604,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -711,8 +711,8 @@
   },
   "chain-sextic.json, h = 1/16, H_max = 2": {
    "exit": 0,
-   "wall_s": 18.29,
-   "peak_kb": 3162576,
+   "wall_s": 15.59,
+   "peak_kb": 3239932,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -777,8 +777,8 @@
   },
   "chain-sextic.json, a2 = 0": {
    "exit": 0,
-   "wall_s": 15.55,
-   "peak_kb": 3203800,
+   "wall_s": 14.98,
+   "peak_kb": 3212820,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -843,8 +843,8 @@
   },
   "chain-harmonic.json, a1 = 8, h = 1/8": {
    "exit": 0,
-   "wall_s": 14.78,
-   "peak_kb": 3190144,
+   "wall_s": 13.75,
+   "peak_kb": 3204392,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -909,8 +909,8 @@
   },
   "chain-stiff.json, n = 32": {
    "exit": 0,
-   "wall_s": 32.24,
-   "peak_kb": 3329580,
+   "wall_s": 32.26,
+   "peak_kb": 3355928,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
@@ -975,8 +975,8 @@
   },
   "chain-stiff.json, n = 128": {
    "exit": 0,
-   "wall_s": 247.24,
-   "peak_kb": 3690960,
+   "wall_s": 186.51,
+   "peak_kb": 3742968,
    "verdicts": {
     "1": "VERIFIED",
     "2": "VERIFIED",
