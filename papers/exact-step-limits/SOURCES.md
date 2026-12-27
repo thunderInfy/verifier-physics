@@ -100,6 +100,11 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | MUSCL-Hancock with Godunov: min(D(t₀), 4 − 2θ), and t₀ exists and is unique | Lean | `research/muscl-hancock/lean/GodunovLimit.lean` `exact_limit`, `exists_t0`, `t0_unique` |
 | Value 0.960 at θ = 1.5 | computed from the formula | `research/muscl-hancock/GODUNOV_LIMIT.md` |
 | Tong, Yan and Chen: a sufficient condition on the Rusanov curve at (√3 − 1)/2 | source, preview only | `research/muscl-hancock/RUSANOV_LIMIT.md` |
+| MUSCL with half minmod slopes and the Rusanov flux: 2/3 is the largest limit on λ max\|u\| that keeps the final value of a step in the interval of the data, for Euler and SSP-RK2 (5 or more cells) and SSP-RK3 (7 or more) | Lean | `lean/PhysVerify/BurgersRange.lean` `euler_step_limit`, `rk2_step_limit`, `rk3_step_limit` |
+| Failing data at every ν in (2/3, 1) for SSP-RK2, and in (2/3, 2/3 + 1/384] for SSP-RK3 | Lean | same file, `rk2_fails`, `rk3_fails` |
+| SSP-RK3 fails at every other ν in (2/3, 1) | conjecture | `research/burgers-muscl-range/RESULT.md` |
+| Overshoot about 1.5e-17 for SSP-RK3 at ν = 2/3 + 1/15000 | by hand, from the formula there | `research/burgers-muscl-range/ABOVE_TWO_THIRDS.md` |
+| The constant 2/3 was known; what the four cited works give and how far we read them | source | `research/burgers-muscl-range/RESULT.md`, "What is known already" |
 
 ## 6 Roe
 

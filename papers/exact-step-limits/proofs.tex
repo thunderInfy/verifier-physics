@@ -2,11 +2,13 @@
 \label{sec:proofs}
 
 The proofs, programs and records are in the public repository \url{https://github.com/thunderInfy/verifier-physics}. The paths
-in Table~\ref{tab:proofs} are those of commit \texttt{b5fa56c7}. The Lean version is 4.30.0-rc1.
+in Table~\ref{tab:proofs} are those of commit \texttt{b5fa56c7}, except in the row on MUSCL with Euler, RK2 and RK3, which is newer: its path is that of
+commit \texttt{5d3be145}. The Lean version is 4.30.0-rc1.
 
 \begin{table}[!htb]
 \centering\footnotesize
-\caption{The main theorems. Paths are under \texttt{research/}.}\label{tab:proofs}
+\caption{The main theorems. Paths are under \texttt{research/}, except the one that starts with \texttt{lean/}, which is from
+the root of the repository.}\label{tab:proofs}
 \begin{tabular}{@{}>{\raggedright}p{0.23\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
 \toprule
 Statement & File & Theorem\\
@@ -27,6 +29,8 @@ Excess at $0.9$ & \path{milestone-order2/exact-limit-lean/Excess.lean} & \path{e
 \path{excess_attained}\\
 MUSCL-Hancock & \path{muscl-hancock/lean/RusanovLimit.lean}, \path{muscl-hancock/lean/GodunovLimit.lean} &
 \path{exact_limit} in each\\
+MUSCL, Euler, RK2 and RK3, $2/3$ & \path{lean/PhysVerify/BurgersRange.lean} & \path{euler_step_limit},
+\path{rk2_step_limit}, \path{rk3_step_limit}; failure: \path{rk2_fails}, \path{rk3_fails}\\
 \addlinespace
 Roe, one step & \path{next-paper/roe-limit-lean/Limit.lean} & \path{result}\\
 Roe, whole run & \path{next-paper/roe-run-lean/Run.lean} & \path{run_ends}, \path{no_cfl_limit_for_a_run}\\
