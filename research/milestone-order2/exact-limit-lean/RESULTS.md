@@ -10,7 +10,8 @@ lam <= 1 - P/8, where nu = dt/dx, P = 1 for minmod (limit 7/8) and P = 2 for the
 
 The same limit 1 - P/8 is proved for our step with any limiter of a class ("The limit is exact for a class of limiters").
 For limiters of the class whose phi(r)/r is not largest near r = 0, one inequality gives the exact limit ("The exact limit
-for the whole class"). For van Albada's formula, set to 0 for r <= 0, the limit is 7/8.
+for the whole class"). For van Albada's formula, set to 0 for r <= 0, the limit is 7/8. The inequality can be solved for lam,
+which gives the limit as a formula in phi, and the bound 47/48 for (R) if phi(1) = 1 ("The limit as a formula in phi").
 
 The hand proof, its sources and the prior art are in [EXACT_LIMIT.md](../EXACT_LIMIT.md). Lean 4.30.0-rc1, 2026-12-27.
 
@@ -355,6 +356,76 @@ theorem vanLeer_full_tv_iff (efix : Bool) (lam : α) :
 **Open:** (T) for lam between 7/8 and 1, when the condition holds at lam and phi(r)/r does not come arbitrarily close to any
 Q >= 1 near 0. There (R) holds, by `full_range_iff`, but we do not know whether the total variation can rise.
 
+## The limit as a formula in phi
+
+From `LimitFormula.lean`. `StepCondition` asks for an inequality at every r and c. For each r the worst c can be computed,
+and a condition on phi alone remains. It is for every limiter in the class and every `lam`:
+
+```lean
+theorem stepCondition_iff_formula {φ : α → α} {P : α} (h : LimiterClass φ P) (lam : α) :
+    StepCondition φ lam ↔ lam ≤ 1 ∧ ∀ r, 0 < r → 2 * (r / (1 + 2 * r)) < φ r / r →
+      lam ≤ 1 - (φ r / r - 2 * (r / (1 + 2 * r))) ^ 2 / (8 * (φ r / r) * (1 - r / (1 + 2 * r)))
+```
+
+**If phi(1) = 1, the limit is at most 47/48.** That is the formula at r = 1. Above 47/48 both properties fail on some six
+cells, with the fix off and on:
+
+```lean
+theorem StepCondition.le_of_one {φ : α → α} {P lam : α} (h : LimiterClass φ P) (h1 : φ 1 = 1)
+    (hs : StepCondition φ lam) : lam ≤ 47 / 48
+
+theorem one_fails {φ : α → α} {P lam : α} (h : LimiterClass φ P) (h1 : φ 1 = 1) (hl : 47 / 48 < lam) :
+    ∃ (nu : α) (u : ZMod 6 → α), 0 < nu ∧ (∀ j, nu * |u j| ≤ lam) ∧ ∀ efix,
+      ¬ InRange u (classStep φ efix nu u) ∧ ¬ TV (classStep φ efix nu u) ≤ TV u
+```
+
+**min(r^2, 1), set to 0 for r <= 0, reaches 47/48 for (R).** For (T) we prove less: it holds for lam <= 7/8, and by `one_fails`
+it can fail above 47/48.
+
+```lean
+def quad (r : α) : α := if r ≤ 0 then 0 else min (r ^ 2) 1
+
+theorem quad_inClass : LimiterClass (quad : α → α) 1
+
+theorem quad_condition_iff (lam : α) : StepCondition quad lam ↔ lam ≤ 47 / 48
+
+theorem quad_range_iff (efix : Bool) (lam : α) :
+    (∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      InRange u (classStep quad efix nu u)) ↔ lam ≤ 47 / 48
+
+theorem quad_tv (efix : Bool) {lam : α} (hl : lam ≤ 7 / 8) :
+    ∀ (N : ℕ) [NeZero N] (nu : α) (u : ZMod N → α), 0 < nu → (∀ j, nu * |u j| ≤ lam) →
+      TV (classStep quad efix nu u) ≤ TV u
+```
+
+**Open:** (T) for this limiter with lam above 7/8 and at most 47/48. Searches found no rise there (SEARCHED, see
+[EXACT_LIMIT.md](../EXACT_LIMIT.md)). In our measurements it was less accurate than minmod (TESTED, same place). PyClaw has no
+such limiter; `limit_formula.py` runs the vendored step with it as an extra table entry.
+
+**A limiter with phi(r) >= r for 0 < r <= 1 has a limit of at most 7/8**, and a larger limiter cannot have a larger limit:
+
+```lean
+theorem StepCondition.le_of_sweby {φ : α → α} {P lam : α} (h : LimiterClass φ P)
+    (hS : ∀ r, 0 < r → r ≤ 1 → r ≤ φ r) (hs : StepCondition φ lam) : lam ≤ 7 / 8
+
+theorem StepCondition.anti {φ ψ : α → α} {P lam : α} (h : LimiterClass ψ P) (hle : ∀ r, 0 < r → φ r ≤ ψ r)
+    (hs : StepCondition ψ lam) : StepCondition φ lam
+```
+
+As a check of the formula, the four limits known from the sections above are derived from it again:
+
+```lean
+theorem minmod_formula (lam : α) : StepCondition PhysVerify.BurgersOrder2.minmod lam ↔ lam ≤ 7 / 8
+
+theorem vanLeer_formula (lam : α) : StepCondition vanLeer lam ↔ lam ≤ 3 / 4
+
+theorem vanAlbada_formula (lam : α) : StepCondition vanAlbada lam ↔ lam ≤ 7 / 8
+
+theorem steep_formula (lam : α) : StepCondition steep lam ↔ lam ≤ 31 / 40
+```
+
+All of this is for one step of this scheme on Burgers' equation, with periodic cells and exact arithmetic.
+
 ## How far a cell can leave the range
 
 From `Excess.lean`, for the whole class. Below the limit `enough` says more. Between the limit and 1 a cell leaves the
@@ -397,14 +468,16 @@ The proof follows the note, with these differences.
   with an e read off from a small enough r.
 - For the whole class, one lemma, `two_speeds`, covers rising and falling data together. The van Albada inequality is split
   at r = 2.
+- For the formula, `lam <= 0` is not a separate case. If the worst c is not below `lam`, one inequality,
+  p - 2q <= 4(1 - q), shows that the formula holds.
 
 ## The recorded run
 
-`check.json`: nine modules, one Lean process at a time, 205.2 s in all, peak 2.22 GiB. That includes `Harten.lean` and
+`check.json`: ten modules, one Lean process at a time, 217.8 s in all, peak 2.28 GiB. That includes `Harten.lean` and
 `BurgersOrder2.lean`, compiled from source and unchanged.
 
-Each change below is made in the Lean source, and the proof is kept. The first three are in `Enough.lean`, the last two in
-`ClassLimitFull.lean`. Lean rejects all five.
+Each change below is made in the Lean source, and the proof is kept. The first three are in `Enough.lean`, the next two in
+`ClassLimitFull.lean`, the last two in `LimitFormula.lean`. Lean rejects all seven.
 
 | change | errors in |
 |---|---|
@@ -413,10 +486,12 @@ Each change below is made in the Lean source, and the proof is kept. The first t
 | nu \|s_j\| for nu \|u j\| in (R) | `extraStep_inRange`, `enough`, `enough_fix` |
 | 9/10 for 7/8 in (T), whole class | `both_neighbours` |
 | first-order term of StepCondition doubled | `StepCondition.mono`, `StepCondition.le_one`, `StepCondition.le_of_slope`, `two_speeds`, `full_fails`, `vanAlbada_stepCondition`, `steep_stepCondition`, `steep_condition_iff` |
+| 23/24 for 47/48 | `StepCondition.le_of_one`, `one_fails`, `quad_condition_iff` |
+| 16 for 8 in the formula | `stepCondition_iff_formula`, `StepCondition.le_of_one`, `quad_condition_iff`, `formula_enough`, `formula_not_above`, `steep_formula` |
 
-A failing proof does not show that the changed statement is false. `Changed.lean` proves that for (R) with the fix off,
-in four of the five cases. For 9/10 in place of 7/8 we know only that the proof fails; whether the changed statement is
-false is not known. The cell shown is the third one, counted from 1:
+A failing proof does not show that the changed statement is false. `Changed.lean` proves that it is false in
+six of the seven cases. For 9/10 in place of 7/8 we know only that the proof fails; whether the changed statement is
+false is not known. Four are refuted for (R) with the fix off, on the data below. The cell shown is the third one, counted from 1:
 
 | change | theorem | limiter | nu | data | that cell becomes |
 |---|---|---|---|---|---|
@@ -425,12 +500,18 @@ false is not known. The cell shown is the third one, counted from 1:
 | nu \|s_j\| for nu \|u j\| in (R) | `changed_speed` | minmod | 7/4 | [-1, 2, -1, 0] | 5/2 |
 | first-order term of StepCondition doubled | `changed_step` | 2 at r = 1, 0 elsewhere | 1 | [9/10, 9/10, 67/90, 53/90, 53/90, 53/90] | 9/10 + 14/2025 |
 
+The last two are statements about `StepCondition`, and min(r^2, 1) refutes both:
+
+- 23/24 for 47/48 (`changed_bound`): the condition holds at lam = 47/48, which is above 23/24.
+- 16 for 8 in the formula (`changed_formula`): at lam = 95/96 the changed formula holds and the condition does not.
+
 ## Not covered
 
 - Floating-point arithmetic.
 - The infinite line, or other boundary conditions.
 - Other equations, other PyClaw limiters and the Fortran kernel.
 - (T) for lam between 7/8 and 1, when the condition holds and phi(r)/r does not come close to any Q >= 1 near 0.
+  This includes min(r^2, 1) for lam above 7/8 and at most 47/48.
 - Whether van Leer attains the excess bound.
 - A bound on the rise of the total variation above the limit.
 - Convergence to the entropy solution.

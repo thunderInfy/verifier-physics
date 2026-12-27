@@ -7,65 +7,71 @@
   "research/milestone-order2/exact-limit-lean/NotAbove.lean": "297a0c0557ea6677b80f8d9b2453e6237c8dec459c9ab6f7de2f0233da400b4a",
   "research/milestone-order2/exact-limit-lean/ClassLimit.lean": "da3c7a106ea99fc5bbfbe202e3cbf5aac88481d08f152a1d8bfa5b565d4feb5b",
   "research/milestone-order2/exact-limit-lean/ClassLimitFull.lean": "7b9a37d748fee4ef9366e51ccf4f5ed8865ca5eba1ed273ab711696f34790777",
+  "research/milestone-order2/exact-limit-lean/LimitFormula.lean": "e5b633f51b6a95863f1c11e1c3cabc59d09a45226a7ef70ab12e2fcc5f3529f8",
   "research/milestone-order2/exact-limit-lean/Excess.lean": "9cf3d932fed482c9743aa10c7ab2c7b175d05b900dd616f899a0448bbd36a406",
-  "research/milestone-order2/exact-limit-lean/Changed.lean": "a308b09f01c858afca60a6a1a1f7b9fdf03f68de1a726dee767e7781a1f8bc2b",
+  "research/milestone-order2/exact-limit-lean/Changed.lean": "10b8a77ae5e12b42aeba46b68136a33b0cececa73d0d1b02d5bc21299cc5d90b",
   "physverify/solvers/vendor/clawpack/riemann/burgers_1D_py.py": "ca41bc4e29bfd911733e3ea85c6458e3e9411f2b2041b94f1f08c89d95cd2d42",
   "physverify/solvers/vendor/clawpack/pyclaw/limiters/tvd.py": "58d51bc57363921884265d071a75683bda0a9c32e44dc14a41fd15cd7409cb87",
   "physverify/solvers/vendor/clawpack/pyclaw/classic/solver.py": "a1e890b919f300726d2556aeef5724b0bbc7c063b48bb5744104c8e74d3bf0e2"
  },
- "check_py_sha256": "213fbd8484305542c1a5123a4802a81f68babdcb94c77c21cf3f96394da6794f",
+ "check_py_sha256": "09eb5256d4b34929315d96afcd0d770b3a1d1c0d40676ce0114b18e90835f051",
  "toolchain": "leanprover/lean4:v4.30.0-rc1",
  "lake_manifest_sha256": "72cebb5c36c7669cb75a20c2f522d97a7aa26f01743c1c4b378a671ee4717a97",
  "command": "lean -j2 [-DwarningAsError=true, own modules] --root=DIR SOURCE -o OLEAN",
  "runs": {
   "PhysVerify/Harten": {
    "exit": 0,
-   "wall_s": 13.96,
-   "peak_kb": 2157008
+   "wall_s": 14.28,
+   "peak_kb": 2160516
   },
   "PhysVerify/BurgersOrder2": {
    "exit": 0,
-   "wall_s": 28.02,
-   "peak_kb": 2227716
+   "wall_s": 28.54,
+   "peak_kb": 2227860
   },
   "PyClawStep": {
    "exit": 0,
-   "wall_s": 3.99,
-   "peak_kb": 2159328
+   "wall_s": 3.9,
+   "peak_kb": 2161552
   },
   "Enough": {
    "exit": 0,
-   "wall_s": 24.31,
-   "peak_kb": 2236280
+   "wall_s": 52.67,
+   "peak_kb": 2239328
   },
   "NotAbove": {
    "exit": 0,
    "wall_s": 25.97,
-   "peak_kb": 2238648
+   "peak_kb": 2208572
   },
   "ClassLimit": {
    "exit": 0,
-   "wall_s": 22.23,
-   "peak_kb": 2181828
+   "wall_s": 12.78,
+   "peak_kb": 2171448
   },
   "ClassLimitFull": {
    "exit": 0,
-   "wall_s": 75.52,
-   "peak_kb": 2323580
+   "wall_s": 49.88,
+   "peak_kb": 2391680
+  },
+  "LimitFormula": {
+   "exit": 0,
+   "wall_s": 18.68,
+   "peak_kb": 2227972
   },
   "Excess": {
    "exit": 0,
-   "wall_s": 7.11,
-   "peak_kb": 2164304
+   "wall_s": 6.98,
+   "peak_kb": 2165028
   },
   "Changed": {
    "exit": 0,
    "wall_s": 4.13,
-   "peak_kb": 2147492
+   "peak_kb": 2150588
   }
  },
- "wall_s": 205.2,
- "peak_kb": 2323580,
+ "wall_s": 217.8,
+ "peak_kb": 2391680,
  "axioms": {
   "pyclawStep_false": [
    "Classical.choice",
@@ -252,6 +258,71 @@
    "Quot.sound",
    "propext"
   ],
+  "stepCondition_iff_formula": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "StepCondition.le_of_one": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "one_fails": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "quad_inClass": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "quad_condition_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "quad_range_iff": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "quad_tv": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "StepCondition.le_of_sweby": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "StepCondition.anti": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "minmod_formula": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "vanLeer_formula": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "vanAlbada_formula": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "steep_formula": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
   "excess": [
    "Classical.choice",
    "Quot.sound",
@@ -283,6 +354,16 @@
    "propext"
   ],
   "changed_step": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed_bound": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "changed_formula": [
    "Classical.choice",
    "Quot.sound",
    "propext"
@@ -366,6 +447,27 @@
     "vanAlbada_stepCondition",
     "steep_stepCondition",
     "steep_condition_iff"
+   ]
+  },
+  "23/24 for 47/48": {
+   "module": "LimitFormula",
+   "exit": 1,
+   "errors_in": [
+    "StepCondition.le_of_one",
+    "one_fails",
+    "quad_condition_iff"
+   ]
+  },
+  "16 for 8 in the formula": {
+   "module": "LimitFormula",
+   "exit": 1,
+   "errors_in": [
+    "stepCondition_iff_formula",
+    "StepCondition.le_of_one",
+    "quad_condition_iff",
+    "formula_enough",
+    "formula_not_above",
+    "steep_formula"
    ]
   }
  }
