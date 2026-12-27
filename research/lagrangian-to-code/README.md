@@ -28,7 +28,9 @@ With this rule any other Lagrangian, except this one with the potential's sign f
 
 Links 4 and 5 hold for all `h > 0` and `w > 0`; link 6 only on its range. There `eps(10^6)` is 7.2e-9, rounded up.
 The energy in link 6 is evaluated exactly on the computed `q` and `p`. How the bound is proved is in
-[ROUNDING.md](ROUNDING.md). Its second part proves the same kind of bound for a nonlinear oscillator.
+[ROUNDING.md](ROUNDING.md). That note also bounds the distance of the computed state from the true solution, for this
+oscillator; the command does not print or check that bound. Its second part proves the same kind of energy bound for a
+nonlinear oscillator.
 
 ## Output
 
@@ -302,8 +304,11 @@ is absolute, c u E per step, so for H far below E it is weak relative to H.
 
 ## What is not claimed
 
-- That the computed `q` is close to the true solution. Link 5 is about the energy only: the midpoint rule keeps the
-  energy and still gets the phase wrong.
+- That the links show the computed `q` to be close to the true solution. Links 5 and 6 are about the energy only: the
+  midpoint rule keeps the energy and still gets the phase wrong. For the harmonic oscillator, on the range of link 6, a
+  separate Lean theorem gives the distance: `2 |sin(N d/2)|` times the size of the start, with `d = h w - 2 arctan(h w/2)`,
+  up to `20 N 2^-53` times that size for rounding ([ROUNDING.md](ROUNDING.md), "Distance from the true solution"). It is
+  not a link of the chain. For the other systems we prove nothing of the kind.
 - Anything about doubles outside the range of link 6, or about an energy the program itself would print.
 - Any other system or rule. The Lagrangians of the three sections, each with its own rule, are the only ones handled; the
   quartic with `midpoint` is refused.
@@ -316,10 +321,12 @@ is absolute, c u E per step, so for H far below E it is weak relative to H.
 Kellison and Appel (2022) verify a C program for the same oscillator in Coq, with the leapfrog rule in single
 precision ([VerifiedLeapfrog](https://github.com/VeriNum/VerifiedLeapfrog)). They start from the differential
 equation and prove that the C program's result stays within a stated distance of the true solution, counting
-both the rule's error and rounding, for one step size and 1000 steps. We prove neither of those things. We start from the
-Lagrangian, and what we prove is about the energy only: it is conserved in exact arithmetic, for every step size and
-number of steps, and in double precision it drifts by at most `N * 2^-47` of its starting value, on the range above. We
-read the start of the paper and the main files of the repository, not all of either.
+both the rule's error and rounding, for one step size and 1000 steps. We start from the Lagrangian, and our chain is
+about the energy: it is conserved in exact arithmetic, for every step size and number of steps, and in double precision
+it drifts by at most `N * 2^-47` of its starting value, on the range above. For the midpoint rule on this oscillator we
+also prove a distance from the true solution, rounding included, on the same range ([ROUNDING.md](ROUNDING.md)). That
+theorem is about the rounded program, not about compiled C. We read the start of the paper and the main files of the
+repository, not all of either.
 
 - A. E. Kellison and A. W. Appel, "Verified Numerical Methods for Ordinary Differential Equations", 15th
   International Workshop on Numerical Software Verification (NSV 2022), LNCS 13466, pp. 147–163, 2022,

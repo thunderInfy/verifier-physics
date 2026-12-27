@@ -70,6 +70,78 @@ times too large in this case.
 - each operation of `kernel.run_float` returns a nearest number, including a subnormal case;
 - the compiled C equals `run_float` bit for bit over 5000 steps.
 
+## Distance from the true solution
+
+The energy bound says that the computed state stays near the right circle, not where on the circle it is. This section
+is about where. The proof is in `lean/MidpointAccuracy.lean`, in this directory.
+
+Take the assumptions above, and let `(x, v)` be any solution of `x' = v`, `v' = -w² x` that starts at `z₀ = (q₀, p₀)`.
+Measure distances with `‖(a, b)‖ = √((w a)² + b²)`, so that `‖z₀‖ = √(2 H₀)`. Let `δ = h w - 2 arctan(h w / 2)`.
+Then for every `N ≤ 2^45`, at the time `t_N = N h`,
+
+    | ‖z_N - (x(t_N), v(t_N))‖ - 2 |sin(N δ / 2)| ‖z₀‖ |  ≤  20 N u ‖z₀‖ ,     u = 2^-53.
+
+The first term is the error of the midpoint rule, the right-hand side is all that rounding can add or take away. The
+bound is two-sided: it also says that the distance is no smaller. `h` is the double itself, so `t_N` is `N` times that
+double and not a decimal step such as `N/10`.
+
+| Lean theorem | what it says |
+|---|---|
+| `midpoint_trajectory_error` | the statement above |
+| `oscillation_exists` | for `w ≠ 0` there is a solution from every start; with `midpoint_run_exists`, the statement is not empty |
+| `phaseLag_bounds` | for `x = h w ≥ 0`: `x³/12 - x⁵/80 ≤ δ ≤ x³/12 - x⁵/80 + x⁷/448`, and `δ ≤ x³/12` |
+| `trajectory_error_le` | the distance is at most `N ((h w)³/12 + 20 u) ‖z₀‖` |
+| `tenth_nearest` | `3602879701896397 / 2^55` is a nearest double to `1/10` |
+| `demo_within` | for that `h`, `w = 1`, `q₀ = 1`, `p₀ = 0`: every rounded run is within 1 % of `‖z₀‖` at every step up to 120 |
+| `demo_exceeds` | and it is more than 1 % away at step 121 |
+| `no_phase_term_false` | the statement without the term `2 abs(sin(N δ / 2)) ‖z₀‖` is false |
+| `demo_within_121_false` | the 1 % bound at step 121 is false |
+
+### How it arises
+
+Read the state as the complex number `p + i w q`. The true solution turns it by the angle `h w` in the time `h`. An exact
+midpoint step turns it by `2 arctan(h w / 2)`. This is the Cayley transform, and the resulting phase error is textbook.
+After `N` steps the two angles differ by `N δ`, so the two states are `2 |sin(N δ / 2)| ‖z₀‖` apart.
+
+One rounded step is within `11.25 u R` of the exact one in `w q` and within `12.75 u R` in `p`, so within `17.01 u R`,
+where `R` is the norm of the current state. By `midpoint_energy_drift`, `R` is at most `√(5/4) ‖z₀‖`. That makes
+`19.02 u ‖z₀‖` per step; the theorem uses 20. An exact step does not change distances, so the errors of the steps add up.
+
+In the demonstration `x³/12` alone gives 1 % at step 120 and leaves nothing for rounding. The proof uses the term `x⁵/80`.
+
+### Measured (tests, not proof)
+
+With Python's `kernel.run_float` and the true solution to 50 digits, the demonstration is 0.99850 % away at step 120 and
+1.00682 % at step 121. For six starts, 1000 steps each, "rounding" is the distance between the computed state and exact
+midpoint steps, divided by `N u ‖z₀‖`. The theorem allows 20.
+
+| h | w | q₀, p₀ | distance at step 1000, over ‖z₀‖ | rounding at step 1000 | largest rounding at any step |
+|---|---|---|---|---|---|
+| 0.1 | 1 | 1, 0 | 0.0832 | 0.96 | 1.13 |
+| 0.5243195694118027 | 3.890329528554307 | 1, 0 | 1.9996 | 2.16 | 2.99 |
+| 1 | 4 | 1, 0.5 | 1.193 | 0.02 | 0.30 |
+| 2^-10 | 0.25 | 1, -0.5 | 1.21e-9 | 0.05 | 0.52 |
+| 0.3 | 3.3 | 0.001, 0.001 | 1.439 | 0.67 | 1.21 |
+| 0.7 | 1.1 | 200, 1300 | 1.955 | 0.65 | 1.45 |
+
+A distance near 2 means that the computed state is on the other side of the circle: the energy is right and the phase
+is lost. `tests/test_midpoint_accuracy.py` repeats these runs and checks them against the bounds.
+
+`lean/check_midpoint_accuracy.py` compiles the file, prints the axioms and gives Lean three changed statements with the
+same proof: 10 instead of 20, a program that turns by `h w`, and `t_N = N/10`. Lean rejects all three. A rejected proof
+does not show that a statement is false, and we do not know whether 10 is enough. The two statements that end in `_false`
+in the table are proved false.
+
+### What is trusted, and what is not claimed
+
+Trusted: the same as for the energy bound, listed below. The definition of the true solution, `IsOscillation`, is part of
+the statement and has to be read.
+
+Not claimed: anything about times between the steps; anything about the quartic or the other potentials below; that the
+compiler and the hardware round as assumed (tested only). For large `N` the bound can be of no use: once `N δ` is near π the
+distance is near `2 ‖z₀‖`. Kellison and Appel (2022) proved closeness to the true solution, rounding included, for a
+leapfrog C program for this oscillator.
+
 ## What is trusted
 
 - The C printer (`physverify/kernel_c.py`): that its C does the operations of the kernel in the order
@@ -81,7 +153,8 @@ times too large in this case.
 
 ## What is not claimed
 
-- Closeness to the true oscillator. Midpoint has a phase error, and this bound says nothing about it.
+- That the energy bound gives closeness to the true oscillator. Midpoint has a phase error, and the energy says nothing
+  about it. The distance is bounded separately, in "Distance from the true solution" above.
 - Anything about an energy value printed by the program. That computation has its own rounding.
 - Other flags, fused multiply-add, single precision, or parameters outside the ranges above.
 - Novelty. Kellison and Appel (2022) verified a leapfrog program for this oscillator, including its
