@@ -101,8 +101,10 @@ We did not find these limits in the works we read. The three closest are:
 
 - Jameson and Lax (1986), "Conditions for the construction of multi-point total variation diminishing difference schemes",
   Appl. Numer. Math. 2, 335-345, Theorem E. The "enough" half of (T) uses this kind of condition: write the new differences in
-  terms of the old ones and ask for non-negative coefficients. The method is not ours. The theorem as printed says "if". There
-  is a Corrigendum (Appl. Numer. Math. 3, 1987, p. 289), which we have not seen.
+  terms of the old ones and ask for non-negative coefficients. The method is not ours. The theorem as printed says "if". The
+  Corrigendum (Appl. Numer. Math. 3, 1987, p. 289) says that the conditions in Theorems A and C of that paper are necessary
+  only in the linear case, not in the nonlinear case. Our use of Theorem E is unaffected: it follows from the "enough" half of
+  Theorem A, and our own "not above" half comes from data on which the step fails, not from their necessity.
 - Tadmor (1984), "The large-time behavior of the scalar, genuinely nonlinear Lax-Friedrichs scheme", Math. Comp. 43, 353-368,
   Lemma 2.2 and Corollary 2.3. This is the closest of the works we read. It has an exact condition for three-point conservative
   schemes: keeping monotone data monotone, not raising the total variation, and lam |df/dv| <= Q <= 1 are equivalent (in
