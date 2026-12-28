@@ -1,17 +1,17 @@
-# A cold run of the Burgers milestone
+# The Burgers milestone, run in a fresh worktree with empty package and Mathlib caches
 
 2026-12-28, at commit 989bef0c7c7c237686875bdc7e005c6679de6c2b of main. We ran this ourselves, from the root README and the folder's own
 documents, before [README.md](README.md) existed. It is not an independent reproduction.
 
 **Result.** All ten commands ended with exit code 0, and every verdict, printed bound and axiom list we compared agrees with what is
-committed. Only times differ. No tracked file changed in the checkout.
+committed. Only times differ. No tracked file changed in the worktree.
 
-## How cold it was
-- **It was not a `git clone`.** In our session a local clone and `git archive` were both refused by permissions. We used a fresh checkout of
+## What was fresh and what was not
+- **It was not a `git clone`.** In our session a local clone and `git archive` were both refused by permissions. We used a fresh worktree at
   the commit in an empty folder under /tmp, made with `git worktree add --detach`. It holds the tracked files only, but it shares the
-  object store of the repository it came from. So cloning from the public address was not tested.
-- Cold: the package cache, the general cache folder and the Mathlib cache were empty folders of our own. There was no `.venv` and no `lean/.lake`.
-- Not cold: uv, elan, the Lean toolchain and a CPython 3.12.15 were already installed.
+  object store of the repository it came from. So cloning from the public address is untested.
+- Empty at the start: the package cache, the general cache folder and the Mathlib cache were new folders of our own. There was no `.venv` and no `lean/.lake`.
+- Not fresh: uv, elan, the Lean toolchain and a CPython 3.12.15 were already installed.
 
 **Machine.** 4 CPUs, 15 GB RAM, Linux 7.0.0 on a cloud VM (we did not record the CPU model). 62 GB of disk were free at the start.
 **Versions.** uv 0.13.4, Python 3.12.15, numpy 2.5.5, mpmath 1.4.1, z3-solver 5.4.1.0, cvc5 1.4.2, pytest 9.2.0, Lean 4.30.0-rc1, Mathlib as
@@ -60,8 +60,8 @@ so its time probably includes reading Mathlib from disk for the first time. The 
 7. The root README gives no clone command. It starts at `uv sync`.
 
 ## Not run
-- `git clone` from the public address, for the reason above.
-- `lake build` and the test suite in the cold checkout: the milestone's commands do not need them.
+- `git clone` from the public address: untested, for the reason above.
+- `lake build` and the test suite in the fresh worktree: the milestone's commands do not need them.
 - `check_variable_dt.py`, `check_notebook_runs.py`, `check_notebook_cfl.py`, `check_fan_rate.py`, `check_shock_rate.py` and `check_jump_run.py`: their
   Lean files were compiled by `check_jump_time.py`, but the scripts themselves were not run.
 - `MaxPrinciple.lean` and `MonotoneEstimates.lean` were **not** recompiled. For them we have only the committed records.

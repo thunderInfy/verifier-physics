@@ -6,7 +6,10 @@ monotonicity (H2 to H5). It also proves that the CFL condition on the data carri
 PyClaw runs that start from one jump (order 1, entropy fix on), a second result bounds the L1 error on the window by
 |a − b|(√(MτΔx) + (3/2)Δx + M|T − τ|). Here a and b are the values left and right of the jump, M = max(|a|, |b|), T is the time asked
 for and τ the sum of the accepted steps. It is proved in Lean, in real arithmetic, for PyClaw's step as we transcribed it, with
-Δt ≥ 0 and Courant number at most 1. It covers the notebook's three data, (2, 1), (1, 2) and (−1, 2), whose steps vary.
+Δt ≥ 0 and Courant number at most 1. The setup: equal cells, first order, entropy fix on, and the end cells copied outward (`extrap`) at
+both ends; a ≠ b, and a ≤ 0 or b ≥ 0. Each cell starts at exactly a if its centre is left of the jump and exactly b if it is right of
+it (either value if the centre is on the jump), with at least one cell on each side; the jump may be anywhere in its cell.
+The bound covers the notebook's three data, (2, 1), (1, 2) and (−1, 2), whose steps vary.
 
 **What it does not show.**
 - The general convergence theorem is cited (Şabac 1997; Crandall and Majda 1980), not proved here. Our bound for one jump does not use it.
@@ -17,9 +20,12 @@ for and τ the sum of the accepted steps. It is proved in Lean, in real arithmet
 - Data with a > 0 > b are not covered. The bound is not sharp, and each report checks one grid. The verdict is "covered", not VERIFIED.
 
 ## Commands
+First clone the repository, https://github.com/thunderInfy/verifier-physics; we ran the commands from a checkout, a fresh worktree with
+empty package and Mathlib caches, not from a clone, so cloning from the public address is untested.
+
 Run each from the root of the repository, in this order. You need [uv](https://docs.astral.sh/uv/); steps 5 to 8 also need
-[elan](https://github.com/leanprover/elan) and about 8 GB of disk. Times: 4 CPUs, 15 GB RAM, empty package and Mathlib caches, on
-2026-12-28; Python 3.12 and the Lean toolchain were already installed, so their downloads are not in the times. Step 5 changes directory:
+[elan](https://github.com/leanprover/elan) and about 8 GB of disk. Times: 4 CPUs, 15 GB RAM, on 2026-12-28, in that
+worktree; uv, elan, the Lean toolchain and Python 3.12 were already installed, so their downloads are not in the times. Step 5 changes directory:
 go back to the root after it. `lake build` is not needed here.
 
 | | Command | Time | A correct result |
