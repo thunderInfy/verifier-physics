@@ -69,6 +69,10 @@ class Dual:
     def __gt__(self, o):
         return self.x > self._of(o).x
 
+    def __pow__(self, n):
+        """Whole exponents n >= 1 only."""
+        return self if n == 1 else self * self ** (n - 1)
+
     __radd__, __rmul__ = __add__, __mul__
 
 
@@ -720,21 +724,389 @@ def example_shock_outside():
     return res, S, T.speeds(WL, WR, g)[0]
 
 
-def float_probe(k):
-    """The common speeds and the textbook flux at a/|u| = 10^-k on the left, in doubles and exactly.
+def float_probe(k, real=np.float64, g=Q(7, 5)):
+    """The common speeds and the textbook flux at a/|u| = 10^-k on the left, in `real` numbers and exactly.
 
-    g = 7/5, WL = (1, -1, 0, 10^-2k / g), WR = (1, 1, 0, 1/g), so aL = 10^-k and aR = 1.
-    Returns ((mL, flux) in numpy doubles, (mL, flux) as fractions). Python only: no C code is run here.
+    WL = (1, -1, 0, 10^-2k / g), WR = (1, 1, 0, 1/g), so aL = 10^-k and aR = 1.
+    Returns ((mL, flux) in numpy, (mL, flux) as fractions). Python only: no C code is run here.
     """
-    g = Q(7, 5)
     WL, WR = (Q(1), Q(-1), Q(0), Q(1, 100**k) / g), (Q(1), Q(1), Q(0), 1 / g)
     SL, SR = T.speeds(WL, WR, g)
     exact = WL[0] * (SL - WL[1]), T.F(WL, WR, SL, SR, g)
-    g, WL, WR = np.float64(7) / 5, tuple(map(np.float64, WL)), tuple(map(np.float64, WR))
+    g, WL, WR = real(g.numerator) / g.denominator, *(tuple(real(float(x)) for x in W) for W in (WL, WR))
     aL, aR = (np.sqrt(g * W[3] / W[0]) for W in (WL, WR))
     SL, SR = min(WL[1] - aL, WR[1] - aR), max(WL[1] + aL, WR[1] + aR)
     with np.errstate(all="ignore"):
         return (WL[0] * (SL - WL[1]), T.F(WL, WR, SL, SR, g)), exact
+
+
+# ---------------------------------------------------------------- free symbols for the speeds (rule 2 of the dated section)
+
+def free_sstar():
+    """What is left of each property when S* is a free symbol s instead of its formula in SL and SR.
+
+    {property: expressions}. A correct solver needs them all to be 0. H12 and H15 stay 0, and H7 if the two free S* are tied.
+    """
+    s, t, k, d = sp.symbols("s t k d", real=True)
+    A, B = T.star(WLs, SL_, s, g_, None), T.star(WRs, SR_, s, g_, None)
+    FA, FB = T.star_flux(WLs, SL_, s, g_, None), T.star_flux(WRs, SR_, s, g_, None)
+    turned = minus(T.star_flux(mirror(WLs), -SL_, t, g_, None),          # t: the free S* of the mirrored call
+                   (-FA[0], FA[1], -FA[2], -FA[3]))
+    scaled = T.star_flux((rL, k * uL, k * vL, k * k * pL), k * SL_, k * s, g_, None)
+    shifted = T.star_flux((rL, uL, vL + d, pL), SL_, s, g_, None)
+    return {
+        "H2": minus(FA, T.flux(WLs, g_)),                                # also H6: the path sees only its own side
+        "H3": minus(FA, T.path("L*", WLs, WRs, SL_, SR_, g_)),
+        "H4": [fb - fa - s * (y - x) for x, y, fa, fb in zip(A, B, FA, FB)],
+        "H5": [(y - x).subs(s, 0) for x, y in zip(FA, FB)],
+        "H7": turned,
+        "H7, second S* set to minus the first": [e.subs(t, -s) for e in turned],
+        "H12": minus(scaled, [k**i * f for i, f in zip((1, 2, 2, 3), FA)]),
+        "H15": minus(shifted, (FA[0], FA[1], FA[2] + d * FA[0], FA[3] + d * FA[2] + d * d * FA[0] / 2)),
+    }
+
+
+def small_wave_error(path, W, g, dL, dR, e, speeds):
+    """|flux(UL,UR) - F(U) - A_L hL - A_R hR| / e^2 (largest row) for hL = e^2 dL, hR = e^2 dR, exact.
+
+    A_L and A_R are taken with the speeds fixed at speeds(0). The flux uses speeds(e). So a speed that moves by e moves
+    like the square root of the size of the wave: continuous, but with no Lipschitz bound.
+    """
+    U0, lo, hi = T.cons(W, g), *speeds(0)
+    h = [[e * e * x for x in d] for d in (dL, dR)]
+    WL, WR = (from_cons([a + b for a, b in zip(U0, x)], g) for x in h)
+    AL = jacobian(lambda V: T.path(path, V, W, lo, hi, g), W, g)
+    AR = jacobian(lambda V: T.path(path, W, V, lo, hi, g), W, g)
+    line = AL * sp.Matrix(h[0]) + AR * sp.Matrix(h[1])
+    F = T.path(path, WL, WR, *speeds(e), g)
+    return max(abs(f - f0 - Q(int(x.p), int(x.q))) for f, f0, x in zip(F, T.flux(W, g), line)) / (e * e)
+
+
+def prove_h10_ties():
+    """Where SL = 0 (SR = 0) at equal states, the star path has the derivatives of the outer path."""
+    u, A, AL, AR = d_matrix("L*")
+    w, A2, BL, BR = d_matrix("R*")
+    return ([x.subs(u, b_) for M in (AL - A, AR) for x in M] + [x.subs(w, -c_) for M in (BR - A2, BL) for x in M])
+
+
+PROOFS["H10 (SL = 0, SR = 0)"] = prove_h10_ties
+
+
+# ---------------------------------------------------------------- vacuum: exact solution (derivation in PROPERTIES.md)
+
+EMPTY = (Q(0), Q(0), Q(0), Q(0))          # a side with rho = 0. Its velocities have no meaning; its flux is 0.
+
+
+def power(x, e):
+    """x^e: exact for a whole exponent, otherwise only for floats and symbols (never rounded silently)."""
+    if isinstance(e, (int, Q)) and Q(e).denominator == 1:
+        return x ** int(e)
+    if isinstance(x, (int, Q)):
+        raise Irrational(x, e)
+    return x**e
+
+
+class Vacuum:
+    """Euler Riemann problem with vacuum, at x/t = xi. The sound speeds are given, so g = 5/3 is exact.
+
+    Left and right are written out separately, so that the mirror test compares two formulas.
+    """
+
+    name = "vacuum"
+
+    def forms(self, WL, WR, g, aL, aR):
+        """Vacuum forms between two gases."""
+        return WR[1] - WL[1] >= 2 * (aL + aR) / (g - 1)
+
+    def edge_left(self, W, a, g):
+        return W[1] + 2 * a / (g - 1)
+
+    def edge_right(self, W, a, g):
+        return W[1] - 2 * a / (g - 1)
+
+    def thin(self, W, q, u, v, g):
+        """The gas W after its sound speed has dropped by the factor q at constant entropy."""
+        return (W[0] * power(q, 2 / (g - 1)), u, v, W[3] * power(q, 2 * g / (g - 1)))
+
+    def fan_left(self, W, a, g, xi, other):
+        c = (2 * a + (g - 1) * (W[1] - xi)) / (g + 1)
+        return self.thin(W, c / a, xi + c, W[2], g)
+
+    def fan_right(self, W, a, g, xi, other):
+        c = (2 * a - (g - 1) * (W[1] - xi)) / (g + 1)
+        return self.thin(W, c / a, xi - c, W[2], g)
+
+    def left(self, W, a, g, xi, other):
+        """Gas on the left, vacuum on its right. `other` is the far state (unused; mistakes use it)."""
+        if xi <= W[1] - a:
+            return W
+        return self.fan_left(W, a, g, xi, other) if xi < self.edge_left(W, a, g) else EMPTY
+
+    def right(self, W, a, g, xi, other):
+        if xi >= W[1] + a:
+            return W
+        return self.fan_right(W, a, g, xi, other) if xi > self.edge_right(W, a, g) else EMPTY
+
+    def state(self, WL, WR, g, aL, aR, xi=Q(0)):
+        """Only for rho = 0 on a side, or two gases that form vacuum."""
+        if WL[0] == 0:
+            return EMPTY if WR[0] == 0 else self.right(WR, aR, g, xi, WL)
+        if WR[0] == 0 or xi <= self.edge_left(WL, aL, g):
+            return self.left(WL, aL, g, xi, WR)
+        return self.right(WR, aR, g, xi, WL)
+
+    def F(self, WL, WR, g, aL, aR):
+        """Flux at x/t = 0. Without vacuum: the textbook HLLC flux, as a code with a vacuum test would do."""
+        if WL[0] == 0 or WR[0] == 0 or self.forms(WL, WR, g, aL, aR):
+            return T.flux(self.state(WL, WR, g, aL, aR), g)
+        return T.F(WL, WR, *T.speeds(WL, WR, g), g)
+
+
+V = Vacuum()
+
+
+def prove_vacuum():
+    """Inside each fan, for every g: F(U)' = xi U' (each row over rho). Exponents: n = 2/(g-1), so g = 1 + 2/n.
+
+    Before that, rho = rho0 (c/a)^n and p = rho c^2/g are checked on the output, with c = |u - xi|.
+    """
+    n, a = sp.symbols("n a", positive=True)
+    xi = sp.Symbol("xi", real=True)
+    g, out = 1 + 2 / n, []
+    W0 = (rL, uL, vL, rL * a**2 / g)
+    for fan, s in ((V.fan_left, 1), (V.fan_right, -1)):
+        W = fan(W0, a, g, xi, None)
+        c = sp.Symbol("c", positive=True)                  # at xi(c), so that c is a plain positive symbol
+        at = {xi: uL + s * (n * a - (n + 1) * c)}
+        r, u, v, p = (sp.powsimp(sp.expand_power_base(sp.simplify(x.subs(at)), force=True)) for x in W)
+        rho = rL * (c / a) ** n
+        out += [sp.simplify(r / rho) - 1, sp.simplify(p / (rho * c**2)) - 1 / g, u - at[xi] - s * c, v - vL,
+                u + s * n * c - (uL + s * n * a)]
+        w = (rho, u, v, rho * c**2 / g)                    # d/dxi = (d/dc) / (dxi/dc); the factor drops out
+        out += [sp.simplify((sp.diff(f, c) - at[xi] * sp.diff(q, c)) / rho)
+                for f, q in zip(T.flux(w, g), T.cons(w, g))]
+    return out
+
+
+PROOFS["vacuum fans, every g"] = prove_vacuum
+
+GASES = ("forms", "border")               # both admissible, vacuum between them; at the border it is one point
+EMPTIES = ("right empty", "left empty")
+
+
+def vacuum_states(n, seed, kinds=(*GASES, "apart", *EMPTIES)):
+    """(kind, WL, WR, g, aL, aR). `apart`: two gases, uR - uL just too small for vacuum."""
+    rnd = random.Random(seed)
+    for _ in range(n):
+        g, kind = rnd.choice(GAMMAS[:2]), rnd.choice(kinds)
+        (rl, al), (rr, ar) = ((Q(rnd.randint(1, 12), 4), Q(rnd.randint(1, 12), 4)) for _ in "LR")
+        ul, vl = Q(rnd.randint(-60, 16), 4), Q(rnd.randint(-8, 8), 4)
+        gap = {"border": 0, "apart": -Q(rnd.randint(1, 8), 8)}.get(kind, Q(rnd.randint(1, 40), 4))
+        ur = -ul if kind == "left empty" else ul + 2 * (al + ar) / (g - 1) + gap
+        WL, WR = (rl, ul, vl, rl * al * al / g), (rr, ur, vl + rnd.randint(1, 3), rr * ar * ar / g)
+        yield (kind, EMPTY if kind == "left empty" else WL, EMPTY if kind == "right empty" else WR, g, al, ar)
+
+
+VACUUM_CHECKS = {}
+
+
+def vacuum_check(name, kinds, n=150):
+    def deco(f):
+        VACUUM_CHECKS[name] = (f, kinds, n)
+        return f
+    return deco
+
+
+def run_vacuum(name, c, stop=False):
+    """As run(): (checked, failed, first failing state)."""
+    f, kinds, n = VACUUM_CHECKS[name]
+    done, bad, first = 0, 0, None
+    for case in vacuum_states(n, 20, kinds):
+        try:
+            ok = f(c, *case)
+        except ZeroDivisionError:
+            ok = False
+        done += 1
+        if not ok:
+            bad, first = bad + 1, first or case
+            if stop:
+                break
+    return done, bad, first
+
+
+@vacuum_check("V1", GASES)
+def v1(c, kind, WL, WR, g, aL, aR):
+    return c.F(WL, WR, g, aL, aR) == V.F(WL, WR, g, aL, aR)
+
+
+@vacuum_check("V1 at rho = 0", EMPTIES)
+def v1_empty(c, *case):
+    return v1(c, *case)
+
+
+@vacuum_check("V2", GASES)
+def v2(c, kind, WL, WR, g, aL, aR):
+    F, M = c.F(WL, WR, g, aL, aR), c.F(mirror(WR), mirror(WL), g, aR, aL)
+    return M == (-F[0], F[1], -F[2], -F[3])
+
+
+@vacuum_check("V3", GASES)
+def v3(c, kind, WL, WR, g, aL, aR):
+    c.F(WL, WR, g, aL, aR)                # run_vacuum counts a division by zero. Samples only: TESTED, not VERIFIED.
+    return True
+
+
+@vacuum_check("V5", (*GASES, "apart"))
+def v5(c, kind, WL, WR, g, aL, aR):
+    return c.forms(WL, WR, g, aL, aR) == (kind != "apart")
+
+
+# The next checks know the equations, not the solution: they would find a mistake in Vacuum itself.
+
+def gases(WL, WR, aL, aR):
+    """(gas, its sound speed, +1 left or -1 right, the other side)"""
+    return [x for x in ((WL, aL, 1, WR), (WR, aR, -1, WL)) if x[0][0] != 0]
+
+
+def fan_points(W, a, s, g):
+    """Three places inside the fan, from the speed of its head to the speed of the vacuum edge."""
+    return [W[1] + s * (-a + t * (a + 2 * a / (g - 1))) for t in (Q(1, 5), Q(1, 2), Q(6, 7))]
+
+
+@vacuum_check("equations", ("forms", *EMPTIES), 60)
+def fan_equations(c, kind, WL, WR, g, aL, aR):
+    """F(U)' = xi U' inside each fan, with exact derivatives of the output. The output must not be constant."""
+    for W, a, s, other in gases(WL, WR, aL, aR):
+        for x in fan_points(W, a, s, g):
+            w = c.state(WL, WR, g, aL, aR, x)
+            if w == W or w == EMPTY:
+                return False
+            w = (c.fan_left if s == 1 else c.fan_right)(W, a, g, Dual(x, [Q(1)]), other)
+            slope = [[getattr(y, "d", [0])[0] for y in f(w, g)] for f in (T.flux, T.cons)]
+            if any(f != x * q for f, q in zip(*slope)):
+                return False
+    return True
+
+
+@vacuum_check("invariants", ("forms", *EMPTIES), 60)
+def fan_invariants(c, kind, WL, WR, g, aL, aR):
+    """Entropy, Riemann invariant and v of the output. The sound speed comes from its p and rho."""
+    num, den = g.numerator, g.denominator
+    for W, a, s, _ in gases(WL, WR, aL, aR):
+        for x in fan_points(W, a, s, g):
+            r, u, v, p = c.state(WL, WR, g, aL, aR, x)
+            b = s * (W[1] - u) * (g - 1) / 2 + a                         # the sound speed the invariant asks for
+            if not (r > 0 and b > 0 and b * b == g * p / r and v == W[2]
+                    and p**den * W[0]**num == W[3]**den * r**num):
+                return False
+    return True
+
+
+@vacuum_check("continuity", ("forms", *EMPTIES), 60)
+def fan_ends(c, kind, WL, WR, g, aL, aR):
+    """The gas up to the head, a small change across it; rho and p tiny inside the vacuum edge, 0 outside."""
+    e = Q(1, 10**6)
+    for W, a, s, _ in gases(WL, WR, aL, aR):
+        head, edge = W[1] - s * a, W[1] + s * 2 * a / (g - 1)
+        out, inn, thin, none = (c.state(WL, WR, g, aL, aR, x)
+                                for x in (head - s * e, head + s * e, edge - s * e, edge + s * e / 2))
+        if out != W or none[0] or none[3] or max(abs(x - y) for x, y in zip(inn, W)) > 10**3 * e:
+            return False
+        if not 0 < thin[0] < W[0] * e or not 0 < thin[3] < W[3] * e:
+            return False
+    return True
+
+
+def integral(f, x, y):
+    """Exact for polynomials of degree <= 7: seven-point Newton-Cotes rule."""
+    rows = zip(*(f(x + (y - x) * Q(i, 6)) for i in range(7)))
+    return [(y - x) * sum(k * r for k, r in zip((41, 216, 27, 272, 27, 216, 41), row)) / 840 for row in rows]
+
+
+@vacuum_check("box", ("forms", *EMPTIES), 60)
+def conservation(c, kind, WL, WR, g, aL, aR):
+    """Contents of [-X, 0] and [0, X] at t = 1 against what flowed in. This tests the flux at x/t = 0 itself.
+
+    For g = 5/3 and 7/5, U is a polynomial in xi of degree <= 7 on each piece, so the integral is exact.
+    """
+    cuts = {Q(0)}
+    for W, a, s, _ in gases(WL, WR, aL, aR):
+        cuts |= {W[1] - s * a, W[1] + s * 2 * a / (g - 1)}
+    X = max(map(abs, cuts)) + 1
+    cuts = sorted(cuts | {-X, X})
+    left, right = [Q(0)] * 4, [Q(0)] * 4
+    for x, y in zip(cuts, cuts[1:]):
+        for i, q in enumerate(integral(lambda z: T.cons(c.state(WL, WR, g, aL, aR, z), g), x, y)):
+            (left if y <= 0 else right)[i] += q
+    F0 = c.F(WL, WR, g, aL, aR)
+    return (left == [X * q + f - f0 for q, f, f0 in zip(T.cons(WL, g), T.flux(WL, g), F0)]
+            and right == [X * q + f0 - f for q, f, f0 in zip(T.cons(WR, g), T.flux(WR, g), F0)])
+
+
+def vacuum_mistake(name, **methods):
+    return type("VacuumMistake", (Vacuum,), {"name": name, **methods})()
+
+
+def _fans(c=lambda a, u, g: (2 * a + (g - 1) * u) / (g + 1), velocity=lambda xi, s, b: xi + s * b,
+          v=lambda W, other: W[2]):
+    """Both fans from one formula: s = +1 left, -1 right. c(a, s (u - xi), g) is the sound speed in the fan."""
+    def side(s):
+        def fan(self, W, a, g, xi, other):
+            b = c(a, s * (W[1] - xi), g)
+            return self.thin(W, b / a, velocity(xi, s, b), v(W, other), g)
+        return fan
+    return {"fan_left": side(1), "fan_right": side(-1)}
+
+
+def _until_edge(inside):
+    """No test for the head: inside(solver, W, a, g, xi, other, side) up to the vacuum edge."""
+    return {
+        "left": lambda self, W, a, g, xi, o: inside(self, W, a, g, xi, o, "left")
+        if xi < self.edge_left(W, a, g) else EMPTY,
+        "right": lambda self, W, a, g, xi, o: inside(self, W, a, g, xi, o, "right")
+        if xi > self.edge_right(W, a, g) else EMPTY}
+
+
+def _forms(test):
+    return lambda self, WL, WR, g, aL, aR: test(WR[1] - WL[1], (aL + aR) / (g - 1))
+
+
+_BACK = _fans(velocity=lambda xi, s, b: xi - s * b)
+
+VACUUM_MISTAKES = [
+    vacuum_mistake("fan: formula of the other side", fan_left=Vacuum.fan_right, fan_right=Vacuum.fan_left),
+    vacuum_mistake("fan: wrong sign of a in the sound speed", **_fans(c=lambda a, u, g: (-2 * a + (g - 1) * u) / (g + 1))),
+    vacuum_mistake("fan: wrong sign of a in the velocity", **_BACK),
+    vacuum_mistake("fan: wrong sign of a in the velocity, right side only", fan_right=_BACK["fan_right"]),
+    vacuum_mistake("fan: g-1 for g+1", **_fans(c=lambda a, u, g: (2 * a + (g - 1) * u) / (g - 1))),
+    vacuum_mistake("fan: transverse velocity of the other side", **_fans(v=lambda W, other: other[2])),
+    vacuum_mistake("fan: exponent of rho used for p", thin=lambda self, W, q, u, v, g: (
+        W[0] * power(q, 2 / (g - 1)), u, v, W[3] * power(q, 2 / (g - 1)))),
+    vacuum_mistake("edge: factor 2 missing", edge_left=lambda self, W, a, g: W[1] + a / (g - 1),
+                   edge_right=lambda self, W, a, g: W[1] - a / (g - 1)),
+    vacuum_mistake("fan test missing: the gas up to the vacuum edge",
+                   **_until_edge(lambda self, W, a, g, xi, o, side: W)),
+    vacuum_mistake("head test missing: the fan beyond its head", **_until_edge(
+        lambda self, W, a, g, xi, o, side: getattr(self, "fan_" + side)(W, a, g, xi, o))),
+    vacuum_mistake("vacuum test: factor 2 missing", forms=_forms(lambda du, q: du >= q)),
+    vacuum_mistake("vacuum test: > for >=", forms=_forms(lambda du, q: du > 2 * q)),
+]
+
+
+def vacuum_mutation_table():
+    """[(name, V properties that fail, independent checks that fail)]"""
+    out = []
+    for c in VACUUM_MISTAKES:
+        hit = [k for k in VACUUM_CHECKS if run_vacuum(k, c, stop=True)[1]]
+        out.append((c.name, [k for k in hit if k[0] == "V"], [k for k in hit if k[0] != "V"]))
+    return out
+
+
+def example_vacuum_border():
+    """V4: vacuum just forms at x/t = 0, where the exact flux is 0. Returns (exact flux, HLLC flux, common speeds)."""
+    g = Q(5, 3)
+    WL, WR = (Q(1), Q(-3), Q(0), Q(3, 5)), (Q(1), Q(3), Q(0), Q(3, 5))
+    return V.F(WL, WR, g, Q(1), Q(1)), T.F(WL, WR, *T.speeds(WL, WR, g), g)
 
 
 if __name__ == "__main__":
@@ -753,3 +1125,10 @@ if __name__ == "__main__":
     print("Planted mistakes | FAULT | FACT")
     for name, fault, fact in mutation_table():
         print(f"| {name} | {', '.join(fault) or 'none'} | {', '.join(fact) or 'none'} |")
+    print("Vacuum solution at exact states")
+    for k in VACUUM_CHECKS:
+        n, bad, first = run_vacuum(k, V)
+        print(f"  {k}: {n} checked, {bad} failed", first or "")
+    print("Planted vacuum mistakes | V properties | independent checks")
+    for name, prop, other in vacuum_mutation_table():
+        print(f"| {name} | {', '.join(prop) or 'none'} | {', '.join(other) or 'none'} |")
