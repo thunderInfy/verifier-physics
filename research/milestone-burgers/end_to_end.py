@@ -16,6 +16,7 @@ most of it the spec regeneration check.
 """
 
 import contextlib
+import decimal
 import hashlib
 import io
 import json
@@ -25,7 +26,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-from physverify.solvers.clawpack import jump_labels
+from physverify.solvers.clawpack import jump_labels, rounded
 from physverify.spec import convergence as C
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -513,7 +514,8 @@ def render(res: dict) -> str:
     fixed = S[f"{FIX}/setup_fixed_step.py"]
     frun = fixed["conv"]["schemes"][0]["run"]
     froute = frun["route"]
-    foff = float(Fraction(froute["numbers"]["sum_dt_minus_T"]))
+    foff = Fraction(froute["numbers"]["sum_dt_minus_T"])
+    fgap = rounded(abs(foff), 2, decimal.ROUND_FLOOR if foff > 0 else decimal.ROUND_CEILING)     # as the report prints it
     w(f"- The convergence report also decides our L1 bound for one jump (NOTEBOOK_RUNS_STATEMENT.md, Statement N), which cites no "
       f"convergence theorem. When the bound holds it decides the verdict and the exit code, for a fixed and a variable step, and the cited "
       f"theorem's result is printed beside it. One exception, for a fixed step: if the accepted steps add up to less than T, by more "
@@ -523,7 +525,7 @@ def render(res: dict) -> str:
       f"`{FIX}/setup_fixed_step.py` our bound says {froute['verdict']} (at most {froute['numbers']['bound_printed']}, "
       f"{'against the exact solution at T' if froute['bound_at'] == '1/2' else 'at the sum of the accepted steps'}; measured on this "
       f"run's last cells at the sum of the accepted steps: {froute['numbers']['error_printed']}, rounded up); its accepted steps add up to "
-      f"T {'+' if foff >= 0 else '-'} {abs(foff):.1e}, "
+      f"T {'+' if foff >= 0 else '-'} {fgap}, "
       f"our bound {'covers' if froute['reached_T'] else 'does not cover'} T, "
       f"and the report is decided by {frun['decided_by']}, exit "
       f"{fixed['conv_exit']}. For a variable step our bound is the only one that can cover the run. For `{VARIABLE}` it says {vrun['route']['verdict']}, report "

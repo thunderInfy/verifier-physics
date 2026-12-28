@@ -27,7 +27,7 @@ OUTSIDE = "a > 0 > b is outside our statement. This is a limit of our proof, not
 PROVED = ("Proved in Lean (jumpSolution_shift_isEntropySolution, research/milestone-burgers/EntropySolution.lean): the {} of Burgers' "
           "equation with these initial data, in the sense of Kruzkov (1970), on the whole line. Cited, not proved: {} is the only one (Kruzkov 1970)")
 AT_T = ("Proved in Lean (pyclaw_jump_bound_near_at, research/milestone-burgers/JumpTime.lean): the bound against the exact solution at the "
-        "requested time T, for a sum of accepted steps below, at or above T, with the term M |T - tau|")
+        "requested time T, for a sum of accepted steps below, at or above T, with the term |a-b| M |T - tau|")
 TOLERANCE = ("We count a sum below T by at most T/10^9 as T. That tolerance is our choice: the theorem holds for any sum of steps, and what "
              "the difference costs, |a-b| M |T - tau|, is already in the bound")
 NO_RECORD = ("The record research/milestone-burgers/JumpTime.check.json does not match: it is not of a clean Lean run of "

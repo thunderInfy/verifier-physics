@@ -1676,7 +1676,7 @@ def jump_time_label() -> str:
         return (f"The record {ENTROPY_DIR}/JumpTime.check.json does not match: it is not of a clean Lean run of {JUMP_TIME_THEOREM} on "
                 "the current sources. So nothing here carries the bound from the sum of the accepted steps to a later T")
     return (f"Proved in Lean ({JUMP_TIME_THEOREM}, {ENTROPY_DIR}/JumpTime.lean): the bound against the exact solution at the requested "
-            "time T, for a sum of accepted steps below, at or above T, with the term M |T - tau|")
+            "time T, for a sum of accepted steps below, at or above T, with the term |a-b| M |T - tau|")
 
 
 def entropy_label(which: str) -> str:
