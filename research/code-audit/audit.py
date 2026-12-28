@@ -470,7 +470,7 @@ def matrix(model, both):
 
 
 def find_b(model, comp, limit, tries):
-    n = 0
+    n, fallback = 0, None
     for env, both in nice_states(model, comp, limit, tries):
         n += 1
         p = ws.characteristic(matrix(model, both))
@@ -478,14 +478,18 @@ def find_b(model, comp, limit, tries):
         want = poly(mu)
         if p != want:
             # a point where exactly one of the two polynomials is 0; if only a multiplicity is wrong there is none,
-            # and any point where the values differ is the witness
+            # and any point where the values differ is a witness, used if no state gives the first kind
             roots = [r.value for r in ws.real_roots(ws.U.squarefree(p)[1]) if r.value is not None]
             points = sorted(set(mu) | set(roots), key=lambda v: (abs(v), v))
             for x in points + [F(k) for k in range(-model.n, model.n + 1)]:
-                if ev(p, x) != ev(want, x) and (x not in points or (ev(p, x) == 0) != (ev(want, x) == 0)):
-                    return n, {"state": env, "stated": mu, "x": x, "det(xI-A)": ev(p, x), "product": ev(want, x),
-                               "true speeds": [r.show() for r in ws.real_roots(ws.U.squarefree(p)[1])]}
-    return n, None
+                apart = (ev(p, x) == 0) != (ev(want, x) == 0)
+                if apart or (not fallback and x not in points and ev(p, x) != ev(want, x)):
+                    hit = {"state": env, "stated": mu, "x": x, "det(xI-A)": ev(p, x), "product": ev(want, x),
+                           "true speeds": [r.show() for r in ws.real_roots(ws.U.squarefree(p)[1])]}
+                    if apart:
+                        return n, hit
+                    fallback = hit
+    return n, fallback
 
 
 def find_c(model, comp, limit, tries):

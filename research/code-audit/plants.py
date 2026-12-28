@@ -48,7 +48,8 @@ def run(job) -> dict:
     by = [k for k, v in verdict.items() if v == "REFUTED"]
     open_ = [k for k, v in verdict.items() if v == "UNKNOWN"]
     return {"name": item["name"], "kind": item["kind"], "verdicts": verdict, "caught by": by, "not decided": open_,
-            "result": "caught" if by else "not verified" if open_ else "missed",
+            "result": "caught" if by else "not verified" if open_ else
+            "no alarm" if item["kind"].startswith("harmless") else "missed",
             "extraction agrees": r["extraction test"]["agrees"], "properties": r["properties"]}
 
 
