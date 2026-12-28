@@ -30,14 +30,14 @@ uv run pytest -q tests/ --ignore=tests/test_lean.py                             
 Lean is optional. Without it the theory, derivation and variational layers answer `UNKNOWN` where they need a
 proof (the variational runner counts such rows as "not as expected"), and scheme verdicts keep the label
 `exact (Python Fraction arithmetic; not replayed in Lean)`, or `exact (cited Lean theorem; ...)`. With it ([elan](https://github.com/leanprover/elan),
-Lean v4.30.0-rc1, Mathlib pinned in `lean/lakefile.toml`; the prebuilt cache needs several GB of disk):
+Lean v4.30.0-rc1, Mathlib pinned in `lean/lakefile.toml`; the prebuilt cache needs about 8 GB of disk):
 
 ```
 cd lean && lake exe cache get && lake build && cd ..
 uv run pytest tests/test_lean.py
 ```
 
-Build and run times are in [docs/lean-certificates.md](docs/lean-certificates.md#costs).
+Build and run times are in [docs/lean-certificates.md](docs/lean-certificates.md#costs). To reproduce the Burgers milestone (which needs the cache but no `lake build`), follow [its page](research/milestone-burgers/README.md).
 
 ## One run
 
