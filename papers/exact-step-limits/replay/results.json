@@ -1,0 +1,285 @@
+{
+ "controls": {
+  "setup": {
+   "limits": {
+    "address_space_gib": 10,
+    "seconds": 3600
+   },
+   "checker_settings": {
+    "num_threads": 1,
+    "stack_size_bytes": 1073741824,
+    "permitted_axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "print_success_message": true,
+    "print_axioms": false
+   },
+   "programs": {
+    "exporter": {
+     "sha256": "b5ea190f494ca15325b438f9b134830e72d2fc10ee7817f74954a137b8b25280",
+     "source": "https://github.com/leanprover/lean4export",
+     "revision": "fb517af7d71065b28c256348afdf764308acc369",
+     "changed_files": ""
+    },
+    "checker": {
+     "sha256": "80652d8ba4ca5c882393c82b199b27882b8e6f0b2d62cc2e35d85a88643322f4",
+     "source": "https://github.com/ammkrn/nanoda_lib",
+     "revision": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+     "changed_files": ""
+    }
+   },
+   "lean": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, build 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+   "machine": {
+    "cpu": "AMD EPYC 7B12",
+    "cpus": 4,
+    "ram_gb": 16.8
+   },
+   "date": "2026-12-28"
+  },
+  "cases": {
+   "a small true theorem": {
+    "expected": "accepted: ...no errors...",
+    "outcome": "accepted",
+    "reason": "Checked 3478 declarations with no errors",
+    "as_expected": true
+   },
+   "a: False, added without Lean's kernel": {
+    "expected": "rejected: ...src/tc.rs...",
+    "outcome": "rejected",
+    "reason": "panicked at src/tc.rs:1006:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+    "as_expected": true
+   },
+   "a: 2 + 2 = 5, added without Lean's kernel": {
+    "expected": "rejected: ...src/tc.rs...",
+    "outcome": "rejected",
+    "reason": "panicked at src/tc.rs:1006:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+    "as_expected": true
+   },
+   "c: sorry": {
+    "expected": "rejected: ...unpermitted axiom \"sorryAx\"...",
+    "outcome": "rejected",
+    "reason": "export file declares unpermitted axiom \"sorryAx\"",
+    "as_expected": true
+   },
+   "native_decide": {
+    "expected": "rejected: ...unpermitted axiom...",
+    "outcome": "rejected",
+    "reason": "export file declares unpermitted axiom \"Control.native._native.native_decide.ax_1_1\"",
+    "as_expected": true
+   },
+   "d: a name that does not exist": {
+    "expected": "error: ...not in the export...",
+    "outcome": "error",
+    "reason": "Control.none: not in the export",
+    "as_expected": true
+   },
+   "b: the export before the change": {
+    "expected": "accepted: ...no errors...",
+    "outcome": "accepted",
+    "reason": "Checked 12984 declarations with no errors",
+    "as_expected": true
+   },
+   "too little memory": {
+    "expected": "ran out: ...memory allocation...",
+    "outcome": "ran out",
+    "reason": "memory allocation of 33366040 bytes failed",
+    "as_expected": true
+   },
+   "too little time": {
+    "expected": "ran out: ...time...",
+    "outcome": "ran out",
+    "reason": "time",
+    "as_expected": true
+   },
+   "b: one proof replaced by the proof of another theorem": {
+    "expected": "rejected: ...src/tc.rs...",
+    "outcome": "rejected",
+    "reason": "panicked at src/tc.rs:1006:71:\nassertion failed: self.def_eq(u, v)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+    "as_expected": true
+   }
+  }
+ },
+ "groups": {
+  "milestone-burgers": {
+   "setup": {
+    "limits": {
+     "address_space_gib": 10,
+     "seconds": 3600
+    },
+    "checker_settings": {
+     "num_threads": 1,
+     "stack_size_bytes": 1073741824,
+     "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+     ],
+     "unpermitted_axiom_hard_error": true,
+     "nat_extension": true,
+     "string_extension": true,
+     "print_success_message": true,
+     "print_axioms": false
+    },
+    "programs": {
+     "exporter": {
+      "sha256": "b5ea190f494ca15325b438f9b134830e72d2fc10ee7817f74954a137b8b25280",
+      "source": "https://github.com/leanprover/lean4export",
+      "revision": "fb517af7d71065b28c256348afdf764308acc369",
+      "changed_files": ""
+     },
+     "checker": {
+      "sha256": "80652d8ba4ca5c882393c82b199b27882b8e6f0b2d62cc2e35d85a88643322f4",
+      "source": "https://github.com/ammkrn/nanoda_lib",
+      "revision": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+      "changed_files": ""
+     }
+    },
+    "lean": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, build 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+    "machine": {
+     "cpu": "AMD EPYC 7B12",
+     "cpus": 4,
+     "ram_gb": 16.8
+    },
+    "date": "2026-12-28"
+   },
+   "runs": [
+    {
+     "label": "burgers-jump",
+     "names": 10,
+     "export": {
+      "code": 0,
+      "timed_out": false,
+      "seconds": 115.9,
+      "peak_gb": 3.48,
+      "bytes": 309138750,
+      "sha256": "8a01791a8af3259c3ab5fffcf40559ed87cc935845861c158950162e5c869cd7",
+      "declarations": 47263,
+      "axioms": [
+       "propext",
+       "Quot.sound",
+       "Classical.choice"
+      ],
+      "theorems": 35064
+     },
+     "check": {
+      "code": 0,
+      "timed_out": false,
+      "seconds": 179.8,
+      "peak_gb": 0.35
+     },
+     "outcome": "accepted",
+     "reason": "Checked 47263 declarations with no errors"
+    },
+    {
+     "label": "burgers-spec",
+     "names": 3,
+     "export": {
+      "code": 0,
+      "timed_out": false,
+      "seconds": 17.4,
+      "peak_gb": 2.42,
+      "bytes": 57311154,
+      "sha256": "68244d6829558741078c01d419db721fa6904db758827376f71f5e223c2ff7cf",
+      "declarations": 12984,
+      "axioms": [
+       "propext",
+       "Quot.sound",
+       "Classical.choice"
+      ],
+      "theorems": 8050
+     },
+     "check": {
+      "code": 0,
+      "timed_out": false,
+      "seconds": 38.2,
+      "peak_gb": 0.63
+     },
+     "outcome": "accepted",
+     "reason": "Checked 12984 declarations with no errors"
+    }
+   ],
+   "names": {
+    "research/milestone-burgers/Godunov.lean": {
+     "BurgersGodunov.godunov_H2_to_H6": {
+      "outcome": "accepted",
+      "reason": "Checked 47263 declarations with no errors",
+      "label": "burgers-jump"
+     },
+     "BurgersGodunov.F_eq_max": {
+      "outcome": "accepted",
+      "reason": "Checked 47263 declarations with no errors",
+      "label": "burgers-jump"
+     }
+    },
+    "research/milestone-burgers/GodunovSpec.lean.in": {
+     "BurgersGodunov.Spec.spec_godunov_H2_to_H6": {
+      "outcome": "accepted",
+      "reason": "Checked 12984 declarations with no errors",
+      "label": "burgers-spec"
+     },
+     "BurgersGodunov.Spec.reads_fluxes": {
+      "outcome": "accepted",
+      "reason": "Checked 12984 declarations with no errors",
+      "label": "burgers-spec"
+     },
+     "BurgersGodunov.Spec.tree_flux": {
+      "outcome": "accepted",
+      "reason": "Checked 12984 declarations with no errors",
+      "label": "burgers-spec"
+     }
+    },
+    "research/milestone-burgers/JumpRun.lean": {
+     "BurgersGodunov.pyclaw_jump_bound": {
+      "outcome": "accepted",
+      "reason": "Checked 47263 declarations with no errors",
+      "label": "burgers-jump"
+     },
+     "BurgersGodunov.accepted_of_pyAccepted": {
+      "outcome": "accepted",
+      "reason": "Checked 47263 declarations with no errors",
+      "label": "burgers-jump"
+     },
+     "BurgersGodunov.cells_of_pyCfl": {
+      "outcome": "accepted",
+      "reason": "Checked 47263 declarations with no errors",
+      "label": "burgers-jump"
+     },
+     "BurgersGodunov.JumpData": {
+      "outcome": "accepted",
+      "reason": "Checked 47263 declarations with no errors",
+      "label": "burgers-jump"
+     },
+     "BurgersGodunov.PyAccepted": {
+      "outcome": "accepted",
+      "reason": "Checked 47263 declarations with no errors",
+      "label": "burgers-jump"
+     },
+     "BurgersGodunov.pyCfl": {
+      "outcome": "accepted",
+      "reason": "Checked 47263 declarations with no errors",
+      "label": "burgers-jump"
+     }
+    },
+    "research/milestone-burgers/JumpTime.lean": {
+     "BurgersGodunov.pyclaw_jump_bound_at": {
+      "outcome": "accepted",
+      "reason": "Checked 47263 declarations with no errors",
+      "label": "burgers-jump"
+     }
+    },
+    "research/milestone-burgers/EntropySolution.lean": {
+     "BurgersGodunov.jumpSolution_shift_isEntropySolution": {
+      "outcome": "accepted",
+      "reason": "Checked 47263 declarations with no errors",
+      "label": "burgers-jump"
+     }
+    }
+   }
+  }
+ }
+}
