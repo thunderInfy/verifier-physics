@@ -1,0 +1,13 @@
+MonotoneEstimates.lean, checked 2026-12-28 from lean/ with: lean -j1 -DwarningAsError=true ../research/milestone-burgers/MonotoneEstimates.lean
+(LEAN_PATH = the lib folders of lean/.lake/packages; the run read a byte-identical copy in /tmp)
+file sha256: a276afd76f3b6bd428b9542e1e1d93c16770bcec896a3da5011d3684c1a56595
+toolchain: leanprover/lean4:v4.30.0-rc1 (lean/lean-toolchain); Mathlib as pinned in lean/lake-manifest.json
+exit status 0; no errors, no warnings; full output:
+
+'MonotoneEstimates.entropy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneEstimates.entFlux_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneEstimates.run_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneEstimates.run_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonotoneEstimates.step_sub_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Not part of the PhysVerify library and not in the measured Lean store: no lakefile entry, so the Lean key is unchanged.
