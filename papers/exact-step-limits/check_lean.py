@@ -20,6 +20,10 @@ list gives, and its axioms are among propext, Classical.choice and Quot.sound.
 This is our own script. A green run on another machine says that a clean checkout compiles there. It is not an
 independent reproduction. The scripts beside the Lean files check more (altered statements that must fail, comparisons
 with the Python code); that is not repeated here.
+
+A green run checks that each named theorem compiles and uses only the standard axioms. It does NOT check that the
+theorem's statement is what the paper says: a theorem weakened under the same name would stay green. Comparing the
+statements with the paper is still done by reading.
 """
 import argparse
 import contextlib

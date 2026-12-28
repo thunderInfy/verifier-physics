@@ -156,5 +156,5 @@ def test_a_change_of_a_listed_file_starts_the_workflow():
     paths = re.findall(r'^      - "([^"]+)"$', WORKFLOW.split("paths:")[1].split("\npermissions:")[0], re.M)
     ours = ["papers/exact-step-limits/check_lean.py", "papers/exact-step-limits/lean_files.json",
             ".github/workflows/lean-paper.yml", "specs/burgers.json", "papers/sclit-2027/local.json",
-            "tools/sharp_bound.py"]
+            "tools/sharp_bound.py", "pyproject.toml", "uv.lock"]
     assert not [f for f in FILES + ours if not any(fnmatchcase(f, p.replace("**", "*")) for p in paths)]

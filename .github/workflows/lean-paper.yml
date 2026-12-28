@@ -2,6 +2,9 @@
 # of every listed theorem. The log of each `lean` job ends with a table.
 #
 # What a green run means: our own script accepted these files on a GitHub machine. It is not an independent reproduction.
+# It checks that each named theorem compiles and uses only the standard axioms (propext, Classical.choice, Quot.sound).
+# It does NOT check that the theorem's statement is what the paper says: a theorem weakened under the same name would
+# stay green. Comparing the statements with the paper is still done by reading.
 #
 # The `paths` filter means that most commits have no run. No run on a commit means "not checked", not "passed". The log
 # prints the commit it checked. A run counts only if the job `complete` is green: it fails if a group is missing or failed.
@@ -24,6 +27,8 @@ on:
       - "specs/burgers.json"
       - "papers/sclit-2027/local.json"
       - "tools/sharp_bound.py"
+      - "pyproject.toml"
+      - "uv.lock"
       - "research/milestone-burgers/**"
       - "research/milestone-order2/exact-limit-lean/**"
       - "research/milestone-order2/limit-tool/**"
@@ -75,6 +80,8 @@ jobs:
           mkdir "$RUNNER_TEMP/elan"
           curl -sSfL -o "$RUNNER_TEMP/elan/elan.tar.gz" \
             https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan/elan.tar.gz" \
+            | sha256sum -c -  # the hash on the release page of v4.5.0
           tar -xzf "$RUNNER_TEMP/elan/elan.tar.gz" -C "$RUNNER_TEMP/elan"
           "$RUNNER_TEMP/elan/elan-init" -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
