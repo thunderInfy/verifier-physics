@@ -36,21 +36,20 @@ def defined(ring, table, nodes) -> bool:
 
 
 def _cleared(ring, table, c, p):
-    """p times the atoms it is divided by. They are positive where c can be evaluated, so the sign is kept, and the
-    result stays meaningful where they reach 0. None if a divisor has no sign or sits inside a root or a minimum."""
-    for i in table.reach([c.left, c.right]):
-        op, *a = table.nodes[i]
-        if op in ("sqrt", "fmin", "fmax", "fabs"):
-            return None
-        if op == "/":
-            num, den = value(ring, table, a[1])
-            if den != ONE or len(num) != 1 or not ring.nonneg(num):
-                return None
+    """p times a monomial M that removes every negative power, or None if an operand has a root or a kink.
+
+    M has the least powers that do this, but an odd power of an atom of unknown sign is raised by one. So every factor of
+    M is an atom that is not negative or an even power: M >= 0 for all inputs, whatever the divisors looked like before
+    they were cancelled. Hence p >= 0 gives p M >= 0 and p = 0 gives p M = 0 wherever c can be evaluated. p M has no
+    divisor and only variables as atoms, so it is continuous, and both statements also hold at every limit."""
+    if any(table.nodes[i][0] in ("sqrt", "fmin", "fmax", "fabs") for i in table.reach([c.left, c.right])):
+        return None
     low: dict = {}
     for m in p:
         for a, e in m:
             low[a] = min(low.get(a, 0), e)
-    return ring.mul(p, {tuple(sorted((a, -e) for a, e in low.items() if e)): Fraction(1)})
+    M = tuple(sorted((a, -e + (e % 2 if ring.sign[a] == "real" else 0)) for a, e in low.items() if e))
+    return ring.mul(p, {M: Fraction(1)}) if ring._msign(M, 1) else None
 
 
 def fact(ring, table, comparison, taken: bool, closed=False):

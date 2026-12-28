@@ -285,15 +285,24 @@ def not_hit(table, paths, signs, report) -> list[dict]:
 
 # where paths meet --------------------------------------------------------------------------------------------------
 def search(table, code, function, paths, i, j, k, envs, names, signs):
-    """An exact state on the surface where the outputs differ, seen in the compiled code just beside it, or None."""
+    """(witness or None, limit or None). Both are exact states on the surface where both outputs are defined and differ,
+    seen in the compiled code just beside it. At a witness every condition the paths share is defined and holds, or is
+    a tie. At a limit one of them is undefined, or has an irrational root and is not decided exactly.
+
+    A later condition belongs to one path only and may be undefined at a witness: the value of that path is then the
+    value of its formula, which the compiled code takes beside the state, not at it. "undefined there" names it."""
     a, b = paths[i], paths[j]
     c = a.conditions[k][0]
-    rest = a.conditions[:k] + a.conditions[k + 1:] + b.conditions[k + 1:]
-    tried = 0
+    later = a.conditions[k + 1:] + b.conditions[k + 1:]
+    tried, limit = 0, None
     for env in envs:
         try:
             left, right = exact(table, [c.left, c.right], env)
-            if left != right or any(against(table, d, taken, env) for d, taken in rest):
+            if left != right:
+                continue
+            shared = [holds(table, d, taken, env) for d, taken in a.conditions[:k]]
+            own = [holds(table, d, taken, env) for d, taken in later]
+            if False in shared + own or (limit and None in shared):
                 continue
             one, two = exact(table, a.out, env), exact(table, b.out, env)
         except (ZeroDivisionError, Irrational):
@@ -303,22 +312,38 @@ def search(table, code, function, paths, i, j, k, envs, names, signs):
             continue
         beside = [near(table, code, function, paths, n, env, want, names, signs) for n, want in ((i, one), (j, two))]
         if all(beside):
-            return {"state": {v: str(env[v]) for v in names}, "one side": [str(x) for x in one],
-                    "other side": [str(x) for x in two], "jump": str(jump),
-                    "compiled": [y for _, y in beside], "compiled at": [x for x, _ in beside]}
+            found = {"state": {v: str(env[v]) for v in names}, "one side": [str(x) for x in one],
+                     "other side": [str(x) for x in two], "jump": str(jump),
+                     "compiled": [y for _, y in beside], "compiled at": [x for x, _ in beside]}
+            missing = sorted({f"line {d.line}: {d.text}" for d, _ in a.conditions[:k] + later if undefined(table, d, env)})
+            if missing:
+                found["undefined there"] = missing
+            if None not in shared:
+                return found, limit
+            limit = found
         tried += 1
         if tried == 200:
             break
-    return None
+    return None, limit
 
 
-def against(table, c, taken, env) -> bool:
-    """True if the comparison is decided the other way at env, and not by a tie. Undefined there: not known, False."""
+def holds(table, c, taken, env) -> bool | None:
+    """False if the comparison is decided the other way at env, True if it is decided this way or a tie. None if it is
+    undefined there or has an irrational root."""
     try:
         x, y = exact(table, [c.left, c.right], env)
     except (ZeroDivisionError, Irrational):
-        return False
-    return x != y and ((0 if x < y else 2) in TRUE[c.op]) != taken
+        return None
+    return x == y or ((0 if x < y else 2) in TRUE[c.op]) == taken
+
+
+def undefined(table, c, env) -> bool:
+    """True if a side divides by 0 or has the root of a negative number at env. Irrational roots are rounded."""
+    try:
+        numbers(table, [c.left, c.right], {v: float(x) for v, x in env.items()}, {})
+    except NotFinite:
+        return True
+    return False
 
 
 def near(table, code, function, paths, n, env, want, names, signs):
@@ -340,7 +365,11 @@ def near(table, code, function, paths, n, env, want, names, signs):
 
 def meet(original: CFile, function, table, paths, names, signs, envs) -> list[dict]:
     """One verdict for every pair of paths, about the states where the first comparison they decide differently is
-    defined and a tie, inside the closed conditions of both. Paths shown impossible are left out."""
+    defined and a tie, inside the closed conditions of both. Paths shown impossible are left out.
+
+    Where another condition is undefined, only what holds at every limit of states with its outcome is used. So the
+    proofs (VERIFIED, DO NOT MEET) cover these limits too, and a jump at one contradicts them. REFUTED is stricter: the
+    conditions both paths share must be defined at the witness. A jump seen only at a limit is UNKNOWN, with the state."""
     ring, rows = Ring(signs), []
     simple = {tuple(e[v] for v in names) for e in envs if all(x * 2**20 % 1 == 0 for x in e.values())}
     points = [{v: Fraction(x) for v, x in zip(names, s)} for s in sorted(simple)]
@@ -363,17 +392,18 @@ def meet(original: CFile, function, table, paths, names, signs, envs) -> list[di
                 except Unsupported as e:
                     reason = f"the surface is outside the algebra: {e}"
                 row = {"paths": (i + 1, j + 1), "surface": f"line {c.line}: {c.text}"}
-                found = search(table, code, function, paths, i, j, k, points, names, signs)
-                if found and why:
-                    raise AssertionError(f"{row}: shown not to meet, but they do at {found}")
+                found, limit = search(table, code, function, paths, i, j, k, points, names, signs)
+                if (found or limit) and why:
+                    raise AssertionError(f"{row}: shown not to meet, but they do at {found or limit}")
                 if why:
                     rows.append({**row, "verdict": "DO NOT MEET", "why": why})
                     continue
                 reason = reason or surfaces.agree(ring, table, parts, [f for _, f in named if f], list(zip(a.out, b.out)))
-                if found and not reason:
-                    raise AssertionError(f"{row}: shown equal, but they differ at {found}")
+                if (found or limit) and not reason:
+                    raise AssertionError(f"{row}: shown equal, but they differ at {found or limit}")
                 rows.append({**row, "verdict": "REFUTED", "witness": found} if found else
-                            {**row, "verdict": "UNKNOWN", "why": reason} if reason else {**row, "verdict": "VERIFIED"})
+                            {**row, "verdict": "UNKNOWN", "why": reason, **({"jump at a limit": limit} if limit else {})}
+                            if reason else {**row, "verdict": "VERIFIED"})
     return rows
 
 

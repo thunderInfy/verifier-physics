@@ -1,6 +1,7 @@
 """Tests of the branch reader. uv run --with pycparser python -m pytest -q research/code-audit/test_branches.py"""
 import dataclasses
 import json
+import math
 import os
 import random
 import sys
@@ -17,6 +18,7 @@ import branches  # noqa: E402
 import surfaces  # noqa: E402
 from algebra import Ring  # noqa: E402
 from creader import CFile, Comparison, Refused, Table  # noqa: E402
+from evaluate import root  # noqa: E402
 
 EXAMPLES = os.path.join(HERE, "examples")
 with open(os.path.join(EXAMPLES, "branches.json")) as f:
@@ -110,6 +112,40 @@ def test_a_jump_in_one_output_or_at_one_point_is_not_verified(tmp_path):
     assert row["verdict"] == "REFUTED"  # equal at x = y = 0 and 1 only
     row, = meetings(tmp_path, "if (a->x > a->y) o->f = a->x * a->y; else o->f = a->x * a->x;")
     assert row["verdict"] == "VERIFIED"
+
+
+CANCELS = ("if (a->x * a->y / (a->x * a->x) > 0.0) { if (a->y > -1.0) o->f = a->x; else o->f = a->x + %s; }"
+           " else o->f = 0.0;")
+
+
+@pytest.mark.parametrize("jump, verdict", [("1e-9", "UNKNOWN"), ("1.0", "REFUTED")])
+def test_a_divisor_that_cancels_to_a_negative_factor(tmp_path, jump, verdict):
+    """The paths meet at every x < 0, y = -1. x*y/(x*x) > 0 was once read as y >= 0, which "proved" that they do not."""
+    row = meetings(tmp_path, CANCELS % jump)[0]
+    assert row["paths"] == (1, 2) and row["verdict"] == verdict
+    if verdict == "REFUTED":
+        w = row["witness"]
+        assert Fraction(w["state"]["a.x"]) < 0 and Fraction(w["state"]["a.y"]) == -1 and w["jump"] == "1"
+        assert "undefined there" not in w
+
+
+@pytest.mark.parametrize("shared", ["(1.0 / a->x) > 0.0", "(sqrt(a->x - (a->y * a->y)) / a->x) > 0.0"])
+def test_a_jump_where_a_shared_condition_is_undefined_is_not_a_witness(tmp_path, shared):
+    """Among the tested states the outputs differ only at x = y = 0, where the shared condition divides by 0. The jump is
+    real at small x > 0, but that state does not show it."""
+    body = f"if ({shared}) {{ if (a->y > 0.0) o->f = fmax(1.0 - 100.0 * a->x, 0.0); else o->f = 0.0; }} else o->f = 0.0;"
+    row = meetings(tmp_path, body)[0]
+    assert row["paths"] == (1, 2) and row["verdict"] == "UNKNOWN"
+    limit = row["jump at a limit"]
+    assert limit["state"] == {"a.x": "0", "a.y": "0"} and limit["undefined there"] == [f"line 6: {shared}"]
+
+
+def test_a_witness_names_a_later_condition_that_is_undefined_there(tmp_path):
+    """Only path 1 evaluates y/x > 1. At x = 0 < y its value 1 is seen beside the state, not at it."""
+    rows = meetings(tmp_path, "if (a->x > 0.0) { if ((a->y / a->x) > 1.0) o->f = 1.0; else o->f = 0.0; } else o->f = 0.0;")
+    row, = (r for r in rows if r["paths"] == (1, 3))
+    assert row["verdict"] == "REFUTED" and row["witness"]["state"]["a.x"] == "0"
+    assert row["witness"]["undefined there"] == ["line 6: (a->y / a->x) > 1.0"]
 
 
 # planted faults ----------------------------------------------------------------------------------------------------
@@ -269,26 +305,136 @@ def test_a_branch_that_returns_a_value_in_a_called_function_is_refused(tmp_path)
 
 
 # exact reasoning ---------------------------------------------------------------------------------------------------
+SIGNS = {"x": "real", "y": "real", "h": "nonneg", "g": "pos"}
+
+
+def true_at(ring, fact, point) -> bool:
+    """A fact evaluated at exact numbers. ZeroDivisionError if it divides by an atom that is 0 there."""
+    def atom(i):
+        kind, *a = ring.atoms[i]
+        return (point[a[0]] if kind == "var" else root(value(dict(a[0]))) if kind == "sqrt"
+                else min(value(dict(side)) for side in a))
+
+    def value(p):
+        return sum((c * math.prod((atom(a) ** e for a, e in m), start=Fraction(1)) for m, c in p.items()), Fraction(0))
+
+    v = value(fact[0])
+    return {">": v > 0, ">=": v >= 0, "=": v == 0, "!=": v != 0}[fact[1]]
+
+
+def random_nodes(rng, t, point, ops, steps=7):
+    """Random nodes that are defined at the point. Any node that is not 0 there may be a divisor."""
+    x, y, h = (t.var(v) for v in "xyh")
+    nodes = [t.var(v) for v in SIGNS] + [t.num(0), t.num(1), t.add("*", x, x), t.add("*", x, y), t.add("*", x, h)]
+    for _ in range(steps):
+        op = rng.choice(ops)
+        new = t.add(op, *(rng.choice(nodes) for _ in range(1 if op in ("fabs", "neg", "sqrt") else 2)))
+        try:
+            branches.exact(t, [new], point)
+        except (ZeroDivisionError, branches.Irrational):
+            continue
+        nodes.append(new)
+    return nodes
+
+
+def outcome(t, l, r, point) -> str:
+    x, y = branches.exact(t, [l, r], point)
+    return "<" if x < y else "==" if x == y else ">"
+
+
+def draw_point(rng):
+    return {v: Fraction(rng.randint(0 if s != "real" else -3, 3) or (s == "pos")) for v, s in SIGNS.items()}
+
+
 def test_infeasible_never_contradicts_a_real_point():
     """Facts read off at a random rational point hold together, so no contradiction may be found."""
-    rng = random.Random(5)
-    for _ in range(300):
-        t = Table()
-        names = {"x": "real", "y": "real", "h": "nonneg", "g": "pos"}
-        env = {v: Fraction(rng.randint(0 if s != "real" else -3, 3) or (s == "pos")) for v, s in names.items()}
-        nodes = [t.var(v) for v in names] + [t.num(0), t.num(1)]
-        for _ in range(6):
-            op = rng.choice(["+", "-", "*", "fmin", "fmax", "fabs", "neg", "/"])
-            a, b = rng.choice(nodes), rng.choice(nodes)
-            nodes.append(t.add(op, a) if op in ("fabs", "neg") else t.add(op, a, t.var("g") if op == "/" else b))
-        ring, facts = Ring(names), []
+    rng, divided = random.Random(5), 0
+    for _ in range(1500):
+        t, point = Table(), draw_point(rng)
+        nodes = random_nodes(rng, t, point, ["+", "-", "*", "fmin", "fmax", "fabs", "neg", "sqrt", "/", "/", "/", "/"])
+        ring, facts = Ring(SIGNS), []
         for _ in range(4):
             l, r = rng.choice(nodes), rng.choice(nodes)
-            x, y = branches.exact(t, [l, r], env)
-            op = "<" if x < y else "==" if x == y else ">"
             for closed in (False, True):
-                facts.append(surfaces.fact(ring, t, Comparison(op, l, r, 1, 1, ""), True, closed))
-        assert not surfaces.infeasible(ring, [f for f in facts if f])
+                f = surfaces.fact(ring, t, Comparison(outcome(t, l, r, point), l, r, 1, 1, ""), True, closed)
+                if f:
+                    facts.append(f)
+                    divided += closed and not surfaces.defined(ring, t, [l, r])
+        assert not surfaces.infeasible(ring, facts), (point, facts)
+        for f in facts:
+            assert true_at(ring, f, point), (point, f)
+    assert divided > 300  # closed facts whose divisors were cleared
+
+
+def test_closed_facts_hold_at_limits():
+    """The outcome of a comparison just beside a point, as a closed fact, holds at the point, also where a side is
+    undefined there. Along a line a side is piecewise rational in the step, with small coefficients, so the outcome at a
+    step of 1e-60 is taken to be the outcome at all smaller steps."""
+    rng, limits, step = random.Random(7), 0, Fraction(1, 10**60)
+    for _ in range(1500):
+        t, tie = Table(), draw_point(rng)
+        move = {v: rng.randint(0 if s != "real" and tie[v] == 0 else -2, 2) for v, s in SIGNS.items()}
+        beside = {v: tie[v] + step * move[v] for v in tie}
+        nodes = random_nodes(rng, t, beside, ["+", "-", "*", "fmin", "fmax", "fabs", "neg", "/", "/", "/", "/"])
+        ring, facts = Ring(SIGNS), []
+        for _ in range(4):
+            l, r = rng.choice(nodes), rng.choice(nodes)
+            f = surfaces.fact(ring, t, Comparison(outcome(t, l, r, beside), l, r, 1, 1, ""), True, True)
+            if f:
+                facts.append(f)
+                try:
+                    branches.exact(t, [l, r], tie)
+                except ZeroDivisionError:
+                    limits += 1
+        assert not surfaces.infeasible(ring, facts), (tie, move, facts)
+        for f in facts:
+            assert true_at(ring, f, tie), (tie, move, f)
+    assert limits > 100  # facts about a comparison that is undefined at the tie
+
+
+def test_vanishes_only_where_the_difference_is_zero():
+    """Facts that hold at a point, mostly equations, never show that a difference is 0 if it is not 0 at the point."""
+    rng, shown = random.Random(9), 0
+    for _ in range(1500):
+        t, point = Table(), draw_point(rng)
+        nodes = random_nodes(rng, t, point, ["+", "-", "*", "fmin", "fmax", "neg", "/", "/"], 5)
+        ring, facts = Ring(SIGNS), []
+        for _ in range(12):
+            l, r = rng.choice(nodes), rng.choice(nodes)
+            op = outcome(t, l, r, point)
+            if l != r and len(facts) < 3 and (op == "==" or rng.random() < 0.2):
+                facts.append(surfaces.fact(ring, t, Comparison(op, l, r, 1, 1, ""), True))
+        facts = [f for f in facts if f]
+        l, r = rng.choice(nodes), rng.choice(nodes)
+        try:
+            d = ring.fadd(surfaces.value(ring, t, l), surfaces.value(ring, t, r), -1)[0]
+        except surfaces.Unsupported:
+            continue
+        if d and surfaces.vanishes(ring, d, facts):
+            assert outcome(t, l, r, point) == "==", (point, facts, d)
+            shown += 1
+    assert shown > 30
+
+
+@pytest.mark.parametrize("top, bottom, sign, want", [
+    ("xy", "xx", "real", "xy"),  # y/x > 0 gives x y >= 0, not y >= 0
+    ("y", "x", "real", "xy"), ("y", "xx", "real", "y"), ("y", "x", "nonneg", "y"), ("xy", "xx", "nonneg", "y"),
+])
+def test_a_cleared_divisor_is_not_negative(top, bottom, sign, want):
+    t, ring = Table(), Ring({"x": sign})
+
+    def product(s):
+        return t.var(s) if len(s) == 1 else t.add("*", t.var(s[0]), t.var(s[1]))
+
+    c = Comparison(">", t.add("/", product(top), product(bottom)), t.num(0), 1, 1, "")
+    assert surfaces.fact(ring, t, c, True, True) == (surfaces.value(ring, t, product(want))[0], ">=")
+
+
+def test_no_closed_fact_through_a_kink_or_a_root():
+    t, ring = Table(), Ring({})
+    q = t.add("/", t.num(1), t.var("x"))
+    for node in (t.add("fmin", q, t.num(1)), t.add("fabs", q), t.add("sqrt", q)):
+        assert surfaces.fact(ring, t, Comparison(">", node, t.num(0), 1, 1, ""), True, True) is None
 
 
 @pytest.mark.parametrize("facts, impossible", [

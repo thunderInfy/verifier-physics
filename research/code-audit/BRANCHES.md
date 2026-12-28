@@ -36,6 +36,11 @@ For each pair: the states where the first comparison they decide differently is 
 conditions of both hold, equality allowed. VERIFIED (**proved**, for real arithmetic): the outputs agree on all of them.
 REFUTED (exact witness, seen again in the compiled code at most 2^-29 away in each input): they differ. UNKNOWN: neither.
 
+At a witness both outputs and every condition the two paths share are defined. A condition that only one of them evaluates
+may be undefined there; the value of that path is then its formula at the witness, which the code takes beside it, and
+the report lists the condition under "undefined there". A jump found only where a shared condition is undefined (or has an
+irrational root) is UNKNOWN, with the state under "jump at a limit". The two proved verdicts cover such limits too.
+
 | file | VERIFIED | REFUTED | never meet (proved) | UNKNOWN |
 |---|---|---|---|---|
 | `burgers_flux.c` | 10 | 0 | 0 | 0 |
@@ -45,7 +50,13 @@ REFUTED (exact witness, seen again in the compiled code at most 2^-29 away in ea
 | `donor_cell.c` | 13 | 8 | 0 | 0 |
 
 A jump is a fact, not a bug. The Burgers state jumps by 1/2 at `l.u = 1/4, r.u = -1/4` (a shock standing still); the
-flux does not. `donor_cell.c` jumps at `l.m = 0, r.m = -1/4`, and at dry cells (`h = 0`) that still have momentum.
+flux does not. `donor_cell.c` jumps at `l.m = 0, r.m = -1/4`, and at dry cells (`h = 0`) that still have momentum. Seven of
+its eight witnesses are of the second kind: `m / h`, which only one of the paths evaluates there, is undefined at them.
+
+**A fault we fixed.** "Never meet" could be wrong: `x*y/(x*x) > 0` was simplified to `y/x > 0` and multiplied by `x` as if
+`x` were positive, giving `y >= 0`, false at `x = y = -1`. Now the factor itself must be known not to be negative, and an
+odd power of an input of unknown sign is raised to an even one (here `x*y >= 0`). No verdict in the table changed; random
+tests that divide by any nonzero expression, and tests of the facts at limits, fail on the old code and pass on the new.
 
 ## Planted faults (tested)
 Twelve formulas read from a changed file, against the unchanged original: all caught. Nine give wrong values. Three give
