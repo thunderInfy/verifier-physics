@@ -6,6 +6,8 @@
 # The `paths` filter means that most commits have no run. No run on a commit means "not checked", not "passed". The log
 # prints the commit it checked. A run counts only if the job `complete` is green: it fails if a group is missing or failed.
 #
+# The filter leaves out physverify/, which tools/sharp_bound.py imports: none of its text goes into a compiled file.
+#
 # Nothing we compile is kept between runs. Mathlib itself is not compiled here: `lake exe cache get` downloads its
 # compiled files from Mathlib's own cache.
 name: lean-paper
