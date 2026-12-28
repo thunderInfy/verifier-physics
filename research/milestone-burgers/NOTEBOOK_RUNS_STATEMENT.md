@@ -74,14 +74,14 @@ entropy solutions. CITED: each is the only one. Floats not modelled. In detail:
 - *Not covered*: floating-point numbers, and a > 0 > b.
 
 So on any grids Δx → 0 with a, b, T fixed, the error up to τ tends to 0, uniformly in t ≤ τ, with this rate. The steps, κ, `max_steps` and
-the window may change with the grid. If a run stops at τ < T, nothing is said about (τ, T]. That a run reaches T is a separate fact, read
+the window may change with the grid. If a run stops at τ < T, Statement N alone says nothing about (τ, T]; `JumpTime.lean`, next, does. That a run reaches T is a separate fact, read
 from the log of that run.
 
 **At T itself, when the steps add up to a time beside it** (proved in Lean: `JumpTime.lean`). Let t be a time the bound covers and T ≥ 0, before
 or after t. The exact solution changes by at most |a − b|·M·|T − t| in L1 between t and T, over any window (`jumpSolution_time`). So the values
 of the run at t are within |a − b|·(√(M t Δx) + (3/2)Δx + M|T − t|) of the exact solution at T (`pyclaw_jump_bound_at`; with a
 doubt e about the side of a cell centre, `pyclaw_jump_bound_near_at`). This is for a gap of rounding size. For a run that really stops early it is
-still true, but the last term is large and it says little. The report does not use it yet.
+still true, but the last term is large and it says little. The report uses it when the run reached T ("The time reached", below).
 
 **PyClaw's accepted steps satisfy (A), if `cfl_max` ≤ 1 and Δt ≥ 0.** PyClaw compares with `cfl_max` its own number p_n = λ_n·(largest |mean of two neighbours| over all
 interfaces, the two ends with their ghost copies). The cells are monotone in i (Proposition B), so the largest mean is at an end, where
@@ -428,12 +428,16 @@ The code (`jump_route`) decides the hypotheses of Statement N on one run and pri
 
 The report also asks for the flux hypotheses H1–H5, H8 and H9, as for a fixed step. The proof of Statement N does not need all of them.
 
-**The time reached.** τ is the exact sum of the logged Δt_n, and the bound is taken at τ. For a variable step, if the run stopped before T, the report says COVERED up
-to τ, says that nothing is claimed after τ, and the command exits with 3 and not 0. If the run is complete, τ can differ from T by the rounding of
-PyClaw's clock, and the report prints the gap. For a fixed step the exit code stays that of the cited theorem. PyClaw's fixed-step clock can end just
-before T by rounding (for `setup_fixed_step.py` τ = T − 6.4e-15); then the bound is stated up to τ, and the report says so.
+**The time reached.** τ is the exact sum of the logged Δt_n, for a fixed and a variable step; PyClaw's float clock is not used. The run reached T
+if τ ≥ T, or if τ is below T by at most T/10⁹. `JumpTime.lean` holds for any τ, so the tolerance is our choice, and its cost M|T − τ| is in the
+bound. For `setup_fixed_step.py` τ = T − 6.4e-15: reached, and the bound is the one at T. Otherwise the run stopped early: the bound is the one at
+τ, and nothing is claimed after τ. Then the command exits with 3, except that a fixed-step run that the cited theorem covers keeps that
+result and its exit 0. If `JumpTime.check.json` does not record a clean Lean run of `pyclaw_jump_bound_near_at` on the current sources, nothing
+backs the stretch from τ to T: only τ ≥ T counts as reached, the bound is the one at τ, and the report says that the record does not match.
+The error measured on the run's last cells is always taken at τ.
 
-**The number.** |a − b|(√(MτΔx) + (3/2)Δx) as a rational upper bound, printed rounded up. If x0 is within 1e-12 of a cell centre but not on it, the
+**The number.** |a − b|(√(MτΔx) + (3/2)Δx + M|T − τ|) if the run reached T, and the same without the last term if it stopped early, as a rational
+upper bound, printed rounded up. If x0 is within 1e-12 of a cell centre but not on it, the
 face can be Δx/2 plus that distance away, and |a − b| times the distance is added.
 
 **Constant data, a = b.** The bound is 0: a constant stays constant under the scheme and is the exact solution (ARGUED). Neither (D) nor (E) is needed.
@@ -444,8 +448,8 @@ in our copy. The output-time controller is
 not in our copy. We assume that it starts at `dt_initial` and visits K evenly spaced output times. The 12 runs above follow the rules up to rounding
 (TESTED), which proves nothing about others.
 
-**Other grids.** The same formula, with that grid's Δx, holds for any other run of the same data that meets the same conditions, up to the time
-that run reaches (plus the term above, if x0 is that near a cell centre there). The number printed belongs to this grid's Δx. The code checks one run. With PyClaw's default `max_steps` = 10000 per output interval, a run stops short of an output near N = 180,000 (ESTIMATE, not run; see
+**Other grids.** The same formula, with that grid's Δx, holds for any other run of the same data that meets the same conditions, with
+that run's own τ (plus the term above, if x0 is that near a cell centre there). The number printed belongs to this grid's Δx. The code checks one run. With PyClaw's default `max_steps` = 10000 per output interval, a run stops short of an output near N = 180,000 (ESTIMATE, not run; see
 "The step rule at an output time").
 
 **Told by the caller.** `setup` leaves q_l and q_r without values, so they must be passed. N and `efix` have defaults (500, False)
@@ -466,7 +470,7 @@ printed as "default of setup(), not given". An unknown name is an error.
 
 ## Built, for all three data
 1. `jump_route`: Statement N decided on one run, with the bound in the report. It is the only route for a variable step; for a fixed step it
-   decides when it holds and PyClaw's clock reached T, with the cited theorem's result beside it (`with_jump_route` has the full rule).
+   decides when it holds and the run reached T, with the cited theorem's result beside it (`with_jump_route` has the full rule).
 2. Explicit arguments for q_l, q_r, N, `efix`, as above.
 3. `efix=False` with a, b ≥ 0 (or both ≤ 0) gives the same run on any grid, by Proposition B. The route accepts it then, and only then.
 

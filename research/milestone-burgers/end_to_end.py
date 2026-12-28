@@ -187,7 +187,7 @@ FLUX_CLAIMS = [
 BOUND_LABELS = jump_labels() + ". Floating-point numbers are not covered"
 MAX_STEPS = ("with PyClaw's default max_steps very fine grids may stop short of an output (NOTEBOOK_RUNS_STATEMENT.md, \"The step rule "
              "at an output time\")")
-BOUND_THEOREMS = ("`pyclaw_jump_bound` in JumpRun.lean, from `fan_rate`, `fan_rate_between` (FanRate.lean) and `shock_rate`, "
+BOUND_THEOREMS = ("`pyclaw_jump_bound` in JumpRun.lean (at T itself: `pyclaw_jump_bound_near_at` in JumpTime.lean), from `fan_rate`, `fan_rate_between` (FanRate.lean) and `shock_rate`, "
                   "`shock_rate_between` (ShockRate.lean); in the limit `fan_limit`, `shock_limit`")
 
 # Parts no row states or that are decided only in part, with the reason (FLUX_EQUALITY.md, "Not stated, and why", and claims.json's checker field).
@@ -516,13 +516,15 @@ def render(res: dict) -> str:
     foff = float(Fraction(froute["numbers"]["sum_dt_minus_T"]))
     w(f"- The convergence report also decides our L1 bound for one jump (NOTEBOOK_RUNS_STATEMENT.md, Statement N), which cites no "
       f"convergence theorem. When the bound holds it decides the verdict and the exit code, for a fixed and a variable step, and the cited "
-      f"theorem's result is printed beside it. One exception, for a fixed step: if PyClaw's clock ended before T and the cited theorem covers "
-      f"the run, the cited theorem decides. The two say different things: the cited theorem that the scheme converges as dx -> 0, our bound "
-      f"how large the error on this grid can be, in real arithmetic, up to the time reached. For "
-      f"`{FIX}/setup_fixed_step.py` our bound says {froute['verdict']} (at most {froute['numbers']['bound_printed']}; measured on this "
-      f"run's last cells: {froute['numbers']['error_printed']}, rounded up); its accepted steps add up to "
+      f"theorem's result is printed beside it. One exception, for a fixed step: if the accepted steps add up to less than T, by more "
+      f"than the tolerance T/10^9, and the cited theorem covers the run, the cited theorem decides. The two say different things: the cited "
+      f"theorem that the scheme converges as dx -> 0, our bound how large the error on this grid can be, in real arithmetic, up to T, or "
+      f"up to the sum of the accepted steps if the run stopped earlier. For "
+      f"`{FIX}/setup_fixed_step.py` our bound says {froute['verdict']} (at most {froute['numbers']['bound_printed']}, "
+      f"{'against the exact solution at T' if froute['bound_at'] == '1/2' else 'at the sum of the accepted steps'}; measured on this "
+      f"run's last cells at the sum of the accepted steps: {froute['numbers']['error_printed']}, rounded up); its accepted steps add up to "
       f"T {'+' if foff >= 0 else '-'} {abs(foff):.1e}, "
-      f"PyClaw's clock {'reached' if froute['reached_T'] else 'ended just below'} T, "
+      f"our bound {'covers' if froute['reached_T'] else 'does not cover'} T, "
       f"and the report is decided by {frun['decided_by']}, exit "
       f"{fixed['conv_exit']}. For a variable step our bound is the only one that can cover the run. For `{VARIABLE}` it says {vrun['route']['verdict']}, report "
       f"exit {var['conv_exit']}; the link on its own still prints exit {var['exit']}, as H7 is about the fixed-step theorem. The "
@@ -534,7 +536,10 @@ def render(res: dict) -> str:
       f"With the caller's values given it says {res['notebook']['route']}, report exit {res['notebook']['exit']}: `uv run python -m "
       f"physverify.spec.convergence {SPEC} --scheme {SCHEME} --run {NOTEBOOK} {' '.join(NOTEBOOK_ARGS)}` "
       "(NOTEBOOK_RUNS_STATEMENT.md, which also has (1, 2) and (-1, 2)).")
-    w("- It bounds the L1 error of the scheme, |a - b| (sqrt(M t dx) + (3/2) dx), up to the time the run reaches (step 6, BA-12). "
+    w("- It bounds the L1 error of the scheme. When the run reached T it is |a - b| (sqrt(M tau dx) + (3/2) dx + M |T - tau|), against the "
+      "exact solution at T, with tau the exact sum of the accepted steps. The theorem holds for any tau; that a sum below T by at most "
+      "T/10^9 counts as T is our choice, and its cost is in the last term. When the run stopped earlier it is |a - b| (sqrt(M tau dx) + "
+      "(3/2) dx), up to tau (step 6, BA-12). "
       "The bound does not measure the floating-point run. The report measures it separately: the L1 distance of the run's last "
       "cells from the exact solution at the sum of the accepted steps, in exact rationals. That is a number about one run, not a theorem, and "
       "it decides nothing. " + BOUND_LABELS + ".")

@@ -388,21 +388,28 @@ Outcome (2026-12-17; items 1, 3 and 5 are about the fixed-step link and [V], see
    At that date the adaptive run stayed NOT COVERED.
 
 **Our bound for one jump in the report.** The convergence report (`--run`) also decides Statement N of NOTEBOOK_RUNS_STATEMENT.md: the L1 error is
-at most |a − b|(√(MτΔx) + (3/2)Δx) at every time up to τ, the time the run reaches. It cites no convergence theorem and does not need H10. It
-is proved in Lean for PyClaw's step and Courant number as we transcribed them, for steps with a Courant number of at most 1, with the jump
+at most |a − b|(√(MτΔx) + (3/2)Δx) at every time up to τ, the exact sum of the accepted steps. JumpTime.lean carries it to the requested
+time T: the state the run returns at τ is within |a − b|(√(MτΔx) + (3/2)Δx + M|T − τ|) of the exact solution at T, for τ below, at or above T
+(`pyclaw_jump_bound_near_at`). Both have the same extra term when x0 is within rounding of a cell centre. The bound cites no convergence
+theorem and does not need H10. It is proved in Lean for PyClaw's step and Courant number as we transcribed them, for steps with a Courant number of at most 1, with the jump
 anywhere in its cell (`pyclaw_jump_bound`, JumpRun.lean). Steps that PyClaw accepts are such steps if `cfl_max` ≤ 1; the route refuses a larger
 `cfl_max`. Read and tested, not proved: the transcription matches PyClaw's source. The test is 5,120 cases in exact fractions with 0
 differences, on a stand-in for NumPy arrays and without PyClaw's full driver (NOTEBOOK_RUNS_STATEMENT.md, "The test of the transcription"). The fan and the shock are
 entropy solutions of Burgers' equation with these data, in the sense of Kruzkov (1970): proved in Lean (`jumpSolution_shift_isEntropySolution`,
 EntropySolution.lean). Cited, not proved: each is the only one (Kruzkov 1970). The conditions are decided exactly on
 the run's settings and step log. Float rounding is not modelled.
-- *Fixed step.* When our bound holds and PyClaw's clock reached T, our bound decides the verdict and the exit code, also where the cited theorem
-  does not cover the run or leaves it undecided. The cited theorem's result is printed beside it, with H10 still ARGUED there. When the clock
-  ended before T, even by rounding only, our bound covers less than was asked: if the cited theorem covers the run, that result stays (exit 0),
-  else the run is COVERED up to the earlier time, with exit 3. `setup_fixed_step.py` ends 6.4e-15 before T, so the cited theorem still decides it.
+- *The time reached.* The run reached T if τ ≥ T, or if τ is below T by at most T/10⁹. The theorem holds for any τ; the tolerance is our choice,
+  and its cost, |a − b|M|T − τ|, is in the bound. PyClaw's float clock is not used. The bound is then the one at T. Otherwise the run stopped
+  early: the bound is the one at τ, without the last term, and nothing is claimed after τ. If JumpTime.check.json does not record the theorem
+  for the current sources, only τ ≥ T counts as reached, and the bound is the one at τ.
+- *Fixed step.* When our bound holds and the run reached T, our bound decides the verdict and the exit code, also where the cited theorem
+  does not cover the run or leaves it undecided. The cited theorem's result is printed beside it, with H10 still ARGUED there. When the run
+  stopped early, our bound covers less than was asked: if the cited theorem covers the run, that result stays (exit 0), else the run is
+  COVERED up to τ, with exit 3. `setup_fixed_step.py` ends 6.4e-15 before T, inside the tolerance, so our bound decides it.
 - *What the two say.* The cited theorem: the scheme converges as Δx → 0. Our bound: how large the error on this grid can be, in real
-  arithmetic, up to the time reached. The report says which one decided (`decided_by`).
-- *Variable step.* Only our bound can cover the run. The report exits 0 if the run reached T, and 3 if it is covered only up to an earlier time.
+  arithmetic, up to T, or up to τ if the run stopped early. The check is of this grid only: the same formula holds on any other grid whose
+  run meets the same conditions, and those runs were not checked. The report says which one decided (`decided_by`).
+- *Variable step.* Only our bound can cover the run. The report exits 0 if the run reached T, and 3 if it is covered only up to τ.
 
  The route is for one jump a | b with a ≤ 0 or b ≥ 0, and for constant data. An older proof through [OS]
 Theorem 3 is in VARIABLE_DT_STATEMENT.md; the code does not use it. Nothing changes for [V], which still does not cover the run, or for the rows
