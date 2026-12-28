@@ -1,4 +1,4 @@
-"""A strict reader for straight-line C over doubles.
+"""A strict reader for C over doubles: straight-line code, and code with branches as a finite list of paths.
 
 The C text goes through `gcc -E` (with the three tiny headers written here, so no system header is parsed) and
 pycparser. Function bodies are then executed on symbols. The result is a table of expression nodes, one node per
@@ -8,6 +8,12 @@ Accepted: `double` locals, structs of doubles (nested structs too), pointers to 
 minus, `sqrt`, `fabs`, `fmin`, `fmax`, calls to other functions of the file, `return` as the last statement. One
 restriction: two pointer arguments of a call may not refer to the same struct if one of them is written to.
 
+`extract` accepts nothing else. `extract_paths` also accepts `if`, `else`, `?:`, blocks with C scope, and `return;`
+inside a void function. It runs the function once per path. A condition is built from `< <= > >= == !=` between double
+expressions with `&& || !`; only the comparisons C would evaluate are recorded, in order. All paths are kept, also
+impossible ones. The formulas are over the reals, where "not a < b" is "a >= b". With NaN that is false in C (both are
+false), so inputs that produce NaN or infinity are outside what the paths describe.
+
 pycparser is a development-only package: `uv run --with pycparser python ...`.
 """
 from __future__ import annotations
@@ -15,10 +21,11 @@ from __future__ import annotations
 import os
 import subprocess
 import tempfile
+from collections import ChainMap
 from dataclasses import dataclass
 from fractions import Fraction
 
-from pycparser import c_ast, c_parser
+from pycparser import c_ast, c_generator, c_parser
 
 HEADERS = {
     "math.h": "double sqrt(double); double fabs(double); double fmin(double, double); double fmax(double, double);\n",
@@ -27,6 +34,9 @@ HEADERS = {
 }
 MATH = {"sqrt": 1, "fabs": 1, "fmin": 2, "fmax": 2}
 KINKS = ("fabs", "fmin", "fmax")
+COMPARE = ("<", "<=", ">", ">=", "==", "!=")
+MAX_PATHS = 256
+STOP_COUNTING = 4096
 
 
 class Refused(Exception):
@@ -93,6 +103,32 @@ class Param:
     const: bool
 
 
+@dataclass(frozen=True)
+class Comparison:
+    """left op right, both table nodes, with the place and the text in the C file."""
+    op: str
+    left: int
+    right: int
+    line: int
+    column: int
+    text: str
+
+
+@dataclass
+class Path:
+    conditions: list  # (Comparison, taken: bool), in the order C evaluates them
+    needs: list  # ("nonzero" | "nonneg", node): denominators and radicands evaluated on this path
+    lines: list  # (line, column) of every plain statement executed on this path, with repetitions
+    out: list  # output nodes
+
+    def name(self) -> str:
+        return describe(self.conditions)
+
+
+def describe(conditions) -> str:
+    return ", ".join(f"line {c.line}: {c.text} is {str(t).lower()}" for c, t in conditions) or "the only path"
+
+
 def leaves(s: Struct, prefix: str = "") -> list[str]:
     out = []
     for name, kind in s.fields:
@@ -132,6 +168,9 @@ def _where(node) -> str:
 
 
 class CFile:
+    path_now: Path | None = None  # the path being read; None while reading straight-line code
+    plan: list = []  # outcomes of its first comparisons; every later one is taken as true
+
     def __init__(self, path: str, table: Table | None = None):
         self.path = os.path.abspath(path)
         self.table = table or Table()
@@ -188,7 +227,41 @@ class CFile:
 
     # execution -------------------------------------------------------------------------------------------------
     def extract(self, name: str) -> dict:
-        """Run the function on symbols named `<parameter>.<member>`."""
+        """Run the function on symbols named `<parameter>.<member>`. Refuses every branch."""
+        self.path_now = None
+        return self._run(name)
+
+    def extract_paths(self, name: str) -> dict:
+        """Like extract, with "paths" (a list of Path) in place of "out". Refuses if any path is refused."""
+        paths, count, self.plan, self.blocks, self.done = [], 0, [], {}, set()
+        try:
+            while self.plan is not None:
+                self.path_now = now = Path([], [], [], [])
+                try:
+                    result = self._run(name)
+                except Refused as e:
+                    raise Refused(f"{e} [path: {now.name()}]" if now.conditions else str(e)) from None
+                now.out = result.pop("out")
+                count += 1
+                if count <= MAX_PATHS:
+                    paths.append(now)
+                if count == STOP_COUNTING:
+                    raise Refused(f"{name} has at least {count} paths; the limit is {MAX_PATHS}")
+                taken = [t for _, t in now.conditions]
+                while taken and not taken[-1]:
+                    taken.pop()
+                self.plan = taken[:-1] + [False] if taken else None
+        finally:
+            self.path_now = None
+        if count > MAX_PATHS:
+            raise Refused(f"{name} has {count} paths; the limit is {MAX_PATHS}")
+        for st in (st for items in self.blocks.values() for st in items):
+            if id(st) not in self.done:
+                raise Refused(f"{_where(st)}: statement of kind {type(st).__name__} is not reached on any path")
+        return {**result, "paths": paths}
+
+    def _run(self, name: str) -> dict:
+        self.depth = 0
         ps = self.params(name)
         refs = [Ref(_fresh(p.struct, p.name if p.const else None, self.table), p.const) for p in ps]
         value = self._call(name, refs, None)
@@ -212,31 +285,58 @@ class CFile:
         for i, r in enumerate(refs):
             if not r.const and sum(s is r.store for s in stores) > 1:
                 raise Refused(f"{name}: a struct that is written to is passed twice")
-        self.depth = getattr(self, "depth", 0) + 1
+        self.depth += 1
         if self.depth > 20:
             raise Refused(f"{name}: calls nested more than 20 deep")
-        env = {p.name: r for p, r in zip(self.params(name), refs)}
+        env = ChainMap({p.name: r for p, r in zip(self.params(name), refs)})
         body = self.functions[name].body.block_items or []
         result = None
+        if self.path_now:
+            self.blocks[name] = body
         for k, st in enumerate(body):
             if isinstance(st, c_ast.Return):
                 if k != len(body) - 1:
                     raise Refused(f"{_where(st)}: return before the end of {name}")
+                if self.path_now:
+                    self.done.add(id(st))
                 result = self._double(st.expr, env) if st.expr is not None else None
-            else:
-                self._statement(st, env)
+            elif self._statement(st, env, name):
+                break
         self.depth -= 1
         return result
 
-    def _statement(self, st, env):
+    def _block(self, st, env, name) -> bool:
+        """A block, or the single statement of an arm, in its own scope. True if it returned from the function."""
+        items = (st.block_items or []) if isinstance(st, c_ast.Compound) else [st]
+        self.blocks[id(st)] = items
+        inner = env.new_child()
+        return any(self._statement(s, inner, name) for s in items)  # any() stops at the first return
+
+    def _statement(self, st, env, name) -> bool:
+        """Execute one statement. True if it returned from the function."""
+        if self.path_now:
+            self.done.add(id(st))
+            if isinstance(st, c_ast.If):
+                arm = st.iftrue if self._condition(st.cond, env) else st.iffalse
+                return arm is not None and self._block(arm, env, name)
+            if isinstance(st, c_ast.Compound):
+                return self._block(st, env, name)
+            if isinstance(st, c_ast.Return):
+                kind = self.functions[name].decl.type.type
+                if st.expr is not None or getattr(kind.type, "names", None) != ["void"]:
+                    raise Refused(f"{_where(st)}: return with a value, or from a function that is not void, in a branch")
+                return True
+            self.path_now.lines.append((st.coord.line, st.coord.column))
         if isinstance(st, c_ast.Decl):
             kind = self._plain(st.type)
             if kind is None or st.storage:
                 raise Refused(f"{_where(st)}: declaration of {st.name} is not a plain double or struct of doubles")
-            if st.name in env:
+            if st.name in env.maps[0]:
                 raise Refused(f"{_where(st)}: {st.name} is declared twice")
             if kind == "double":
-                env[st.name] = [None if st.init is None else self._double(st.init, env)]
+                env[st.name] = [None]  # in scope, and not set, inside its own initial value
+                if st.init is not None:
+                    env[st.name] = [self._double(st.init, env)]
             elif st.init is None:
                 env[st.name] = _fresh(kind, None, self.table)
             else:
@@ -256,6 +356,34 @@ class CFile:
             self._call(fn, [self._pointer(a, env) for a in args], st)
         else:
             raise Refused(f"{_where(st)}: statement of kind {type(st).__name__}")
+        return False
+
+    def _condition(self, node, env) -> bool:
+        """The outcome of a condition on the current path. Records each comparison that C evaluates."""
+        if isinstance(node, c_ast.UnaryOp) and node.op == "!":
+            return not self._condition(node.expr, env)
+        if isinstance(node, c_ast.BinaryOp) and node.op in ("&&", "||"):
+            left = self._condition(node.left, env)
+            return left if left == (node.op == "||") else self._condition(node.right, env)
+        if isinstance(node, c_ast.BinaryOp) and node.op in COMPARE:
+            (li, l), (ri, r) = self._expr(node.left, env), self._expr(node.right, env)
+            if li and ri:
+                raise Refused(f"{_where(node)}: comparison of integers")
+            seen = self.path_now.conditions
+            taken = self.plan[len(seen)] if len(seen) < len(self.plan) else True
+            seen.append((Comparison(node.op, l, r, node.coord.line, node.coord.column,
+                                    c_generator.CGenerator().visit(node)), taken))
+            return taken
+        what = f"operator {node.op}" if hasattr(node, "op") else f"expression of kind {type(node).__name__}"
+        raise Refused(f"{_where(node)}: {what} used as a condition; only comparisons of doubles are read")
+
+    def _is_int(self, node) -> bool:
+        """The C type of a number expression, which for ?: depends on both arms."""
+        if isinstance(node, c_ast.TernaryOp):
+            return self._is_int(node.iftrue) and self._is_int(node.iffalse)
+        if isinstance(node, c_ast.UnaryOp):
+            return self._is_int(node.expr)
+        return isinstance(node, c_ast.Constant) and node.type == "int"
 
     def _fn(self, node):
         if not isinstance(node.name, c_ast.ID):
@@ -323,19 +451,29 @@ class CFile:
             return False, store[key]
         if isinstance(node, c_ast.UnaryOp) and node.op in ("-", "+"):
             is_int, v = self._expr(node.expr, env)
+            if is_int and T.nodes[v] == ("num", 0):
+                return True, v  # the integer -0 is 0, not the double -0.0
             return is_int, (T.add("neg", v) if node.op == "-" else v)
         if isinstance(node, c_ast.BinaryOp) and node.op in ("+", "-", "*", "/"):
             (li, l), (ri, r) = self._expr(node.left, env), self._expr(node.right, env)
             if li and ri:
                 raise Refused(f"{_where(node)}: integer arithmetic")
+            if node.op == "/" and self.path_now:
+                self.path_now.needs.append(("nonzero", r))
             return False, T.add(node.op, l, r)
         if isinstance(node, c_ast.FuncCall):
             fn, args = self._fn(node)
             if fn in MATH:
                 if len(args) != MATH[fn]:
                     raise Refused(f"{_where(node)}: {fn} with {len(args)} arguments")
-                return False, T.add(fn, *(self._double(a, env) for a in args))
+                values = [self._double(a, env) for a in args]
+                if fn == "sqrt" and self.path_now:
+                    self.path_now.needs.append(("nonneg", values[0]))
+                return False, T.add(fn, *values)
             raise Refused(f"{_where(node)}: call of {fn} inside an expression")
+        if isinstance(node, c_ast.TernaryOp) and self.path_now:
+            taken = self._condition(node.cond, env)
+            return self._is_int(node), self._double(node.iftrue if taken else node.iffalse, env)
         what = f"operator {node.op}" if hasattr(node, "op") else f"expression of kind {type(node).__name__}"
         raise Refused(f"{_where(node)}: {what}")
 

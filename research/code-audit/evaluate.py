@@ -74,7 +74,7 @@ FLAGS = ["-O2", "-ffp-contract=off", "-fno-strict-aliasing", "-w"]
 class Compiled:
     """The original file, unchanged, behind a wrapper that passes structs as arrays of doubles."""
 
-    def __init__(self, cfile: CFile, functions: list[str], checks: list[str], build_dir: str):
+    def __init__(self, cfile: CFile, functions: list[str], checks: list[str], build_dir: str, extra=()):
         self.cfile, lines = cfile, []
         lines += ["#define main original_main", f'#include "{cfile.path}"', "#undef main", "#include <string.h>"]
         self.sizes = {}
@@ -102,7 +102,7 @@ class Compiled:
         base = os.path.join(build_dir, os.path.splitext(os.path.basename(cfile.path))[0])
         with open(base + "_wrap.c", "w") as f:
             f.write("\n".join(lines) + "\n")
-        subprocess.run(["gcc", *FLAGS, "-shared", "-fPIC", base + "_wrap.c", "-o", base + ".so", "-lm"], check=True)
+        subprocess.run(["gcc", *FLAGS, *extra, "-shared", "-fPIC", base + "_wrap.c", "-o", base + ".so", "-lm"], check=True)
         self.lib = ctypes.CDLL(base + ".so")
 
     def _in(self, fn, env):
