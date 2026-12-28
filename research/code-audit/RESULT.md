@@ -37,10 +37,20 @@ hyperbolicity shows only as a failure of (b), never as a failure of (c), and pro
 The present tool is stricter than the property: it gives VERIFIED for (c) only after it has written all true speeds as
 real expressions, and otherwise (c) stays UNKNOWN unless a real speed or the form of the update fails.
 
+**Missing eigenvectors are not checked.** No property asks whether the Jacobian has a full set of eigenvectors. (b) looks
+only at the characteristic polynomial, so it would not catch a file with real, correctly stated speeds and missing
+eigenvectors. Such a system is only weakly hyperbolic, and its solutions can grow even at an allowed time step.
+It happens at the S1 (b) state below (lapse 1, transverse shift 1, zero fields): speed 0 is counted 8 times but has only
+6 independent eigenvectors. Correcting the stated speeds would not repair that state. It is an edge case: there the
+transverse shift equals the lapse. At transverse shift 1/2, and at the other four states in the failures table, all
+eigenvectors are there. We computed this exactly at these single states, with a separate script that is not part of the
+tool. It is not proved in Lean and says nothing about other states.
+
 ## Failures
 
 Every state is exact in double, passes the file's own validity functions and meets our admissibility condition.
 Unlisted fields are 0; c = chi = gamma = 1 in S1.
+A REFUTED (b) shows that the flux and the stated speeds disagree; the tool cannot say which of the two is the mistake.
 
 | case | state | what is wrong | our time-stepping run |
 |---|---|---|---|
