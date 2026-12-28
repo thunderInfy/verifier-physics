@@ -1,0 +1,99 @@
+# Compiles the Lean files listed in papers/exact-step-limits/lean_files.json from a clean checkout and prints the axioms
+# of every listed theorem. The log of each `lean` job ends with a table.
+#
+# What a green run means: our own script accepted these files on a GitHub machine. It is not an independent reproduction.
+#
+# The `paths` filter means that most commits have no run. No run on a commit means "not checked", not "passed". The log
+# prints the commit it checked. A run counts only if the job `complete` is green: it fails if a group is missing or failed.
+#
+# Nothing we compile is kept between runs. Mathlib itself is not compiled here: `lake exe cache get` downloads its
+# compiled files from Mathlib's own cache.
+name: lean-paper
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "gate/**"]
+    paths:
+      - ".github/workflows/lean-paper.yml"
+      - "papers/exact-step-limits/check_lean.py"
+      - "papers/exact-step-limits/lean_files.json"
+      - "lean/**"
+      - "specs/burgers.json"
+      - "papers/sclit-2027/local.json"
+      - "tools/sharp_bound.py"
+      - "research/milestone-burgers/**"
+      - "research/milestone-order2/exact-limit-lean/**"
+      - "research/milestone-order2/limit-tool/**"
+      - "research/muscl-hancock/lean/**"
+      - "research/next-paper/derived-cfl/**"
+      - "research/next-paper/hh1-run-lean/**"
+      - "research/next-paper/hh2-run-lean/**"
+      - "research/next-paper/hll-run-lean/**"
+      - "research/next-paper/roe-lean/**"
+      - "research/next-paper/roe-limit-lean/**"
+      - "research/next-paper/roe-run-lean/**"
+      - "research/next-paper/spec-to-bound/**"
+      - "research/numspec-semantics/**"
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash  # GitHub runs this as `bash -e -o pipefail`
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      groups: ${{ steps.groups.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: groups
+        run: |
+          groups=$(python3 papers/exact-step-limits/check_lean.py --matrix)
+          echo "groups=$groups" >> "$GITHUB_OUTPUT"
+
+  lean:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.list.outputs.groups) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync
+      - name: Install elan v4.5.0 from its GitHub release
+        run: |
+          mkdir "$RUNNER_TEMP/elan"
+          curl -sSfL -o "$RUNNER_TEMP/elan/elan.tar.gz" \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          tar -xzf "$RUNNER_TEMP/elan/elan.tar.gz" -C "$RUNNER_TEMP/elan"
+          "$RUNNER_TEMP/elan/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download Mathlib's compiled files (toolchain from lean/lean-toolchain)
+        working-directory: lean
+        run: lake exe cache get
+      - name: Compile the files of this group and print the axioms
+        run: uv run python papers/exact-step-limits/check_lean.py --group "${{ matrix.group }}"
+
+  complete:
+    needs: [list, lean]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every group passed, and together the groups are the whole list
+        env:
+          RESULT: ${{ needs.lean.result }}
+          GROUPS_RUN: ${{ needs.list.outputs.groups }}
+        run: |
+          test "$RESULT" = success
+          python3 papers/exact-step-limits/check_lean.py --covers "$GROUPS_RUN"
+          echo "commit $(git rev-parse HEAD)"
