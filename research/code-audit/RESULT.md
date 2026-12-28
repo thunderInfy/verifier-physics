@@ -8,6 +8,10 @@ S1 to S4 are four generated solver files from public repositories (1D finite vol
 studied them before, so they are **development cases** and nothing here is a discovery by the tool. Their functions
 are straight-line, without branches or loops: an easy case for scientific C.
 
+The failures found are **re-detections**. People outside the team had already compared, symbolically, the Jacobian of the
+published flux with the stated speeds on these solvers, and had reported such faults publicly. So neither the faults nor
+that comparison is new here. We do not claim that any other part is new either.
+
 ## Verdicts
 
 The properties are in `PROPERTIES.md`, committed before the tool existed and unchanged since. (a), the Jacobian and its
@@ -22,6 +26,11 @@ characteristic polynomial, is DERIVED for all files.
 
 VERIFIED: for all admissible states of the extracted formulas, over the reals, rounding excluded. (c) concerns small
 waves on a constant state.
+
+(c) is checked only on **real** true speeds. If the Jacobian has non-real speeds, (c) skips them. So this loss of
+hyperbolicity shows only as a failure of (b), never as a failure of (c), and property (c) by itself says nothing about it.
+The present tool is stricter than the property: it gives VERIFIED for (c) only after it has written all true speeds as
+real expressions, and otherwise (c) stays UNKNOWN unless a real speed or the form of the update fails.
 
 ## Failures
 
@@ -59,6 +68,8 @@ The good files S3, S4 and our `examples/shallow.c` give no false alarm. Faults p
 - After the first run left two of the faults UNKNOWN, we widened the witness search, not the properties.
 - REFUTED also needs a second computation from the compiled functions. VERIFIED also needs the compiled code to agree
   at random states.
+- The tool's own tests (`test_audit.py`) are outside `tests/`, so the merge gate does not run them; run them with
+  `uv run --with pycparser python -m pytest -q research/code-audit/test_audit.py`.
 
 ## Trust and cost
 
