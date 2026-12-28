@@ -74,6 +74,12 @@ So on any grids Δx → 0 with a, b, T fixed, the error up to τ tends to 0, uni
 the window may change with the grid. If a run stops at τ < T, nothing is said about (τ, T]. That a run reaches T is a separate fact, read
 from the log of that run.
 
+**At T itself, when the steps add up to a time beside it** (proved in Lean: `JumpTime.lean`). Let t be a time the bound covers and T ≥ 0, before
+or after t. The exact solution changes by at most |a − b|·M·|T − t| in L1 between t and T, over any window (`jumpSolution_time`). So the values
+of the run at t are within |a − b|·(√(M t Δx) + (3/2)Δx + M|T − t|) of the exact solution at T (`pyclaw_jump_bound_at`; with a
+doubt e about the side of a cell centre, `pyclaw_jump_bound_near_at`). This is for a gap of rounding size. For a run that really stops early it is
+still true, but the last term is large and it says little. The report does not use it yet.
+
 **PyClaw's accepted steps satisfy (A), if `cfl_max` ≤ 1 and Δt ≥ 0.** PyClaw compares with `cfl_max` its own number p_n = λ_n·(largest |mean of two neighbours| over all
 interfaces, the two ends with their ghost copies). The cells are monotone in i (Proposition B), so the largest mean is at an end, where
 the ghost copies the cell. There the mean is the end cell itself. So p_n = λ_n s_n, and an accepted step has λ_n s_n ≤ `cfl_max` ≤ 1.
