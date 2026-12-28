@@ -27,17 +27,23 @@ Exit codes. Without --run: 0 when the report is printed, whatever it says. With 
     1  NOT COVERED: a hypothesis of the cited theorem fails, and our bound does not cover the run either
     2  bad usage or invalid input: an error message and no report
     3  one of two things: UNDETERMINED (something needed is not decided), or COVERED by our bound only up to a time
-       before T, because the run stopped early or because rounding left its clock just below T
+       before T, because the accepted steps add up to less than T
+
+For our bound the time reached is tau, the exact sum of the accepted steps, not PyClaw's float clock. It counts as T when
+tau >= T or tau is below T by at most T/10^9. The bound is then against the exact solution at T, and it includes what the
+difference costs, |a-b| M |T - tau| (Lean: pyclaw_jump_bound_near_at, for any tau; the tolerance is our choice). When
+research/milestone-burgers/JumpTime.check.json does not record that theorem for the current sources, only tau >= T counts,
+and the bound is at tau.
 
 The two ways to 0 say different things, for a fixed step too: `decided_by` in the --json output, in schemes[0].run, says
 which one it is. "our bound": an explicit bound on this grid's error holds up to T, in real arithmetic. "the cited
 theorem": that theorem covers the run, so the scheme converges as dx -> 0; it bounds no error on this grid. When our bound
 decides, `fixed_step` keeps the cited theorem's summary, verdict and exit. When it holds and does not decide (a fixed step
-whose clock ended below T, where the cited theorem covers the run), it is in `route`.
+whose accepted steps add up to less than T, where the cited theorem covers the run), it is in `route`.
 
 A script tells the two cases of 3 apart by `verdict`: "UNDETERMINED" in the first; in the second it is "COVERED", with
-`reached_T` false and `covered_to` the time reached, an exact fraction. Only a run that our bound decides has these two
-fields. An uncaught Python error, such as a SPEC file that does not exist, also exits 1; then there is a traceback and
+`reached_T` false and `covered_to` = tau, an exact fraction; with exit 0, `reached_T` is true and `covered_to` is T. Only a
+run that our bound decides has these two fields. An uncaught Python error, such as a SPEC file that does not exist, also exits 1; then there is a traceback and
 no report.
 
 Two functions here read files: `lean_evidence` (the measured Lean store, the schemes/*.json files it ran and, for the
@@ -826,12 +832,12 @@ def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple, supplied: dict)
     """The report of a run, with our bound for one jump in run["route"] (clawpack.jump_route, on the H7v row's step log)
     once H1-H5, H8 and H9 hold as for the fixed step and the link found the flux to be Godunov's for Burgers. When the route
     holds it decides, for a fixed and a variable step: the run's summary and verdict are the route's, run["fixed_step"]
-    keeps the link's, and run["covered_to"] and run["reached_T"] say how far. The exit code is 0 only when the run
-    reached T, and 3 (undecided, for the run as asked) when it is covered up to an earlier time. One exception: a fixed-step
-    run that did not reach T and that the cited theorem covers (exit 0) keeps the link's summary, verdict and exit, with the
-    route beside them, because the route covers less than was asked. run["decided_by"] is BY_OURS or BY_CITED. When the route is
-    refused nothing changes. `reached_T` is PyClaw's clock against T. A run whose clock ends just below T by rounding has not
-    reached it, so its exit is 3, or the link's 0 for a fixed step. This is deliberate: it errs on the careful side. No row
+    keeps the link's, and run["covered_to"] and run["reached_T"] say how far. `reached_T` is the route's: whether our bound
+    covers the requested T. It rests on the exact sum of the accepted steps and one tolerance (clawpack.jump_route), never
+    on PyClaw's float clock. The exit code is 0 if reached_T, and 3 (undecided, for the run as asked) when the run is covered
+    up to an earlier time. One exception: a fixed-step run whose steps end before T and that the cited theorem covers (exit
+    0) keeps the link's summary, verdict and exit, with the route beside them, because the route covers less than was asked.
+    run["decided_by"] is BY_OURS or BY_CITED. When the route is refused nothing changes. No row
     changes: H6, H7, H10 and H11 are the cited theorem's. dt_variable not read: unchanged. H9 with efix=False: the route
     takes the run for data of one sign, where it is the run with the fix (clawpack.same_run_without_fix), and only if
     the flux with the fix is the spec's. H2, H3 and H4 are read by H6's rule (_premise) from `supplied`, the spec-level
@@ -861,7 +867,7 @@ def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple, supplied: dict)
     if not variable and not route["reached_T"] and old["exit"] == 0:
         return dict(scheme, run=dict(old, route=route))
     return dict(scheme, run=dict(old, summary=route["text"], verdict="COVERED", exit=0 if route["reached_T"] else 3,
-                                 decided_by=BY_OURS, covered_to=route["tau"], reached_T=route["reached_T"], route=route,
+                                 decided_by=BY_OURS, covered_to=route["covered_to"], reached_T=route["reached_T"], route=route,
                                  fixed_step={k: old[k] for k in ("summary", "verdict", "exit")}))
 
 
@@ -874,12 +880,14 @@ def _cell(x) -> str:
 def _decided(run: dict, holds: bool) -> str:
     """Which of the two results gave the run's verdict and exit code, and what that one says."""
     if run.get("decided_by") == BY_OURS:
-        return ("**Decided by our bound.** It bounds the error on this grid by an explicit number, in real arithmetic, up to the time the "
-                "accepted steps reach; it does not say what happens as Δx → 0. " +
-                ("The run reached T, so the exit code is 0." if run["reached_T"] else
-                 "PyClaw's clock ended before T, so the exit code is 3."))
+        at_T = run["reached_T"]
+        return ("**Decided by our bound.** It bounds the error on this grid by an explicit number, in real arithmetic, up to " +
+                ("the requested time T" if at_T else "the time the accepted steps reach") + ". This check is of this grid only. The same "
+                "formula holds on any other grid whose run meets the same conditions; those runs were not checked. " +
+                ("The bound covers T, so the exit code is 0." if at_T else
+                 "The accepted steps add up to less than T and the bound does not cover T, so the exit code is 3."))
     return ("**Decided by the cited theorem.** Where its hypotheses hold it says that the scheme converges as Δx → 0; it bounds no "
-            "error on this grid." + (" Our bound holds, but PyClaw's clock ended before T, so it does not take the place of the "
+            "error on this grid." + (" Our bound holds, but only up to a time before T, so it does not take the place of the "
                                      "cited result." if holds else ""))
 
 
