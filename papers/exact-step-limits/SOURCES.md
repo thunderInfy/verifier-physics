@@ -121,7 +121,7 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Enough for any number of cells | Lean | `research/milestone-order2/exact-limit-lean/Enough.lean` `enough`, `enough_fix` |
 | Six cells break it above the limit | Lean | `research/milestone-order2/exact-limit-lean/NotAbove.lean` `not_above`; `ClassLimitFull.lean` `full_fails` |
 | The Python source means the Lean definition | tested, 6312 cells | `research/milestone-order2/exact-limit-lean/RESULTS.md` |
-| Continuous integration compares the files with the recorded run and does not run Lean on this proof (stated in Section 9) | description | `tests/test_order2_exact_limit_lean.py` |
+| The tests compare the files with the recorded run and do not run Lean on this proof; a separate workflow compiles the listed files again when they change (stated in Section 9) | description | `tests/test_order2_exact_limit_lean.py`; `.github/workflows/lean-paper.yml` |
 | A monotone step with a consistent flux keeps the range, and the two limits can differ for one flux | by hand; the paper gives no number | this row. Rusanov is monotone only up to 1/3 (Section 3). With cells t, u, w its new value is u + λ(w − u)(a/2 − (u + w)/4) + λ(t − u)(b/2 + (t + u)/4), a = max(\|u\|, \|w\|), b = max(\|t\|, \|u\|). Both factors are ≥ 0 and add up to at most 3 max\|u\|/2, so the range is kept at least up to λ max\|u\| = 2/3 |
 | A step at 0.9 by PyClaw's measure has λ max\|u\| ≥ 0.9, since a mean of two values is at most the largest | by hand, one line | this row |
 | At 0.9 the excess is at most 1/2880 (minmod) and 1/80 (any limiter of the class, P ≤ 2; not entries 7 and 8 as PyClaw has them) | Lean | `research/milestone-order2/exact-limit-lean/Excess.lean` `excess`, `excess_fix` |
@@ -165,7 +165,8 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | None of the four papers states one CFL number for all wet data | source | same file, sections 7, 8, 11 and 12 |
 | The 2007 paper gives the Courant condition in Roe speeds, (101) | source, published version | same file, section 9 |
 | It allows Δt/Δx = 4/7 for depths 1, 1, 1 and velocities −1, 5/2, −1 with g = 1, both pairs wet, and the middle depth becomes −1/2 | exact check | `research/next-paper/derived-cfl/roe_murillo2009_check.py`; `tests/test_roe_murillo2009.py` `test_courant_condition_101_allows_a_negative_depth` |
-| No earlier statement of the constant as a CFL number found | source, with the limits stated there | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` sections 6 to 12 |
+| Murillo, García-Navarro, Brufau and Burguete 2006 (volume 50), (7), (18), (19), (43), (59), (71): Courant conditions for Roe's scheme and its extension to larger steps; no statement on positive depth found. Read, not cited in the paper | source, published version (read, whole text) | same file, section 13 |
+| No earlier statement of the constant as a CFL number found | source, with the limits stated there | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` sections 6 to 13 |
 | A few lines from (48) give the limit 1/5 | by hand | `research/milestone-sw/ROE_PRIOR_WORK.md`; `research/milestone-sw/ROE_WET.md`, "Audit of the 1/5 bound" |
 | Run, statements 1 and 2 (two cells); in 2 the run continues as long as the first depth is positive | Lean | `research/next-paper/roe-run-lean/Run.lean` `run_ends`, `no_cfl_limit_for_a_run` |
 | Run, statement 3 (longer rows) | Lean | `research/next-paper/roe-run-lean/LongRun.lean` `long_run_ends`, `no_cfl_limit_on_a_row` |
@@ -213,8 +214,10 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 
 ## 9 What is not shown
 
-This section repeats limits stated in the files above. The replay limits are in `research/milestone-order2/exact-limit-lean/RESULTS.md`
-and `research/next-paper/roe-limit-lean/RESULTS.md`, those of the limiter tool in `research/milestone-order2/limit-tool/README.md`.
+This section repeats limits stated in the files above. What the workflow compiles and does not check is in
+`.github/workflows/lean-paper.yml`, with the list in `papers/exact-step-limits/lean_files.json`. The recorded runs are in
+`research/milestone-order2/exact-limit-lean/RESULTS.md` and `research/next-paper/roe-limit-lean/RESULTS.md`, the limits of the limiter
+tool in `research/milestone-order2/limit-tool/README.md`.
 
 ## 10 Where the proofs are
 

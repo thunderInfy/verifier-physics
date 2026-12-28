@@ -1,4 +1,7 @@
-# Does an earlier paper already give our Roe depth bound? Eleven sources checked
+# Does an earlier paper already give our Roe depth bound? Twelve sources checked
+
+**Update, 2026-12-28.** One more paper by Murillo et al. is read (section 13: 2006, volume 50, on steps above CFL 1). It states none
+of our limits, and we found nothing in it on positive depth.
 
 **Update, 2026-12-25.** Four more papers by Murillo et al. are read (sections 9–12: one of 2007, two of 2009, one of 2006). None
 states our limit. The 2006 paper (section 12) has a whole-cell time step for positive depth, (73). It is the earliest source we found
@@ -23,7 +26,7 @@ Read literally for one step at a fixed CFL number and carried over to depth in s
 wet pairs can have a negative Roe middle depth. Section 1 explains why we see no conflict, and Gallice 2003
 (pp. 695, 700) says outright that positive intermediate states are not necessary.
 
-Limits: this is a check of eleven sources, not a literature search. Einfeldt et al. and the papers of sections 8–12 were read in full. Gallice
+Limits: this is a check of twelve sources, not a literature search. Einfeldt et al. and the papers of sections 8–13 were read in full. Gallice
 was read except for the MHD algebra, which was skimmed. The others were read in part, as listed below. Formulas quoted here were
 checked on the page images; for section 7 these are the pages of the author copy.
 
@@ -35,8 +38,8 @@ sharp. The exact state limit, about 0.885433, is a limit we proved by hand on 18
 (`../roe-limit-lean/RESULTS.md`): it is the one real root of 864c³ − 1161c² + 738c − 343, it is itself safe, and every
 larger c has a failing case. The program did not find it: its number stays 0.8325. We claim no novelty for any of these.
 Update, 2026-12-25: the Murillo papers of 2006 and 2007 and the two of 2009 are now read (sections 9–12). The prior-art question
-stays open: the rest of the 2012 paper (section 4) and the works listed as not looked at at the ends of sections 8–12 are unread,
-among them the source the 2006 paper gives for the stability of its step (57), its [31]. On the 2007 passage (97)–(98) we claim no
+stays open: the rest of the 2012 paper (section 4) and the works listed as not looked at at the ends of sections 8–13 are unread.
+The source the paper of section 12 gives for the stability of its step (57), its [31], is read since 2026-12-28 (section 13). On the 2007 passage (97)–(98) we claim no
 conflict (section 9), and on (70) of the 2006 paper no error (section 12).
 
 ## 1. Einfeldt, Munz, Roe, Sjögreen 1991, "On Godunov-type methods near low densities", J. Comput. Phys. 92, 273–295
@@ -385,7 +388,8 @@ with several draining edges for systems.
 **Works it cites on time steps or positive depth, not looked at by us** (its numbers): [8] Murillo, García-Navarro, Burguete, Brufau, "A
 conservative 2D model of inundation flow with solute transport over dry bed", same journal 52 (2006) 1059–1092 (*update 2026-12-25: read, see
 section 12; its (73) is (49) of section 11*); [9] Murillo, García-Navarro, Brufau, Burguete, "Extension of an explicit finite volume method to large time
-steps (CFL>1): application to shallow water flows", same journal 50(1) (2006) 63–102, doi 10.1002/fld.1036 (online 2005; checked on Crossref); [6] Audusse,
+steps (CFL>1): application to shallow water flows", same journal 50(1) (2006) 63–102, doi 10.1002/fld.1036 (online 2005; checked on Crossref; *update 2026-12-28:
+read, see section 13*); [6] Audusse,
 Bristeau, J. Comput. Phys. 206 (2005) 311–333; [17] Batten, Lambert, Causon, Int. J. Numer. Meth. Eng. 39 (1996) 1821–1838.
 
 ## 10. Added 2026-12-25: Murillo, García-Navarro, Burguete (2009), "Time step restrictions for well-balanced shallow water solutions in non-zero velocity steady states", Int. J. Numer. Meth. Fluids 60, 1351–1377, doi 10.1002/fld.1939
@@ -499,3 +503,47 @@ speed λ_i(λ_j − λ̃)/(λ_j − λ_i): the split of section 7, neither of ou
 
 **Works it cites on time steps or positive depth, not looked at by us** (its numbers): [19] Brufau, García-Navarro, Vázquez-Cendón, Int. J. Numer. Meth. Fluids 45 (2004) 1047–1082 (wetting/drying);
 [20] Vázquez-Cendón, J. Comput. Phys. 148 (1999) 497–526 (stability with source terms); [18], [23] and [31], listed in sections 8, 11 and 9. [31] is its source for (51), (55) and the stability of (57).
+*Update 2026-12-28: [31] is read, section 13.*
+
+## 13. Added 2026-12-28: Murillo, García-Navarro, Brufau, Burguete (2006), "Extension of an explicit finite volume method to large time steps (CFL>1): application to shallow water flows", Int. J. Numer. Meth. Fluids 50, 63–102, doi 10.1002/fld.1036
+
+**What was read.** The published PDF, all pages, on the page images. This is [9] of section 9 and [31] of section 12. It extends the first-order
+upwind scheme with Roe's linearisation to steps above CFL 1, following an idea of LeVeque (its [7], [8]): each wave of an interface is spread over
+up to |μ| + 1 cells, μ = int(ν) (p. 66).
+
+**Result.** It states none of our four limits, and no CFL number for positive depth. We found no statement on positive depth, on a maximum principle
+or on the sharpness of a limit. We claim no error in the paper.
+
+| Our statement | In the paper |
+|---|---|
+| 1. one step from wet data, exact limit 0.885433 | not stated |
+| 2. no CFL limit protects every whole run | not stated |
+| 3. two Harten-Hyman fixes, whole-run limits 2/3 and about 0.88856 | not stated; an entropy fix is mentioned, with no CFL number |
+| 4. HLL with Einfeldt speeds, positive up to 1 | not treated |
+
+**The time-step passages.**
+- *Scalar equation, 1D:* Δt = CFL·Δt_max, Δt_max = min Δx/|λ̃_{i+1/2}| (7), p. 65, called a stability condition. p. 66: at CFL ≤ 1 "the basic scheme is
+  recovered", and the coefficients in (8) and (9) "are all smaller or equal to 1 hence ensuring that the solution will not be amplified". This is said
+  wave by wave; no theorem and no proof follows.
+- *Irregular 1D meshes:* (17), p. 68, uses the cell sizes next to the interface and "does not ensure the stability required" at larger steps. (18)–(19),
+  p. 69, replace it with the least value over the cells the wave reaches.
+- *2D, scalar:* Δt_max = min_k A_min,k/(|λn|_k l_k), A_min,k = min{A_i, A_k}, CFL ≤ 1 (43), p. 78, the "classical CFL condition". For larger steps A_min,k is the
+  least area over all cells of the stencil (59), p. 82.
+- *Triangles, scalar:* the distribution coefficients are bounded by (60), and by the stricter (61) where (60) is not enough against oscillations, p. 82. If
+  (61) is violated for a target CFL, the CFL is reduced.
+- *2D systems:* (71), p. 84, is the same step with all eigenvalues. (72) and (73), pp. 84–85, are the bounds for each wave; the step is reduced
+  if one is violated. No proof is given. p. 89: at CFL > 3, (72) "is not strong enough to guarantee stability".
+
+**Entropy fix, positive depth.** p. 72: the scheme "requires some kind of correction called entropy fix" near sonic points, applied once per interface before
+the signals are distributed. No formula and no step limit goes with it. We found no discussion of wetting and drying; the flooding and drying paper [2] is
+only cited. The dam breaks have water downstream.
+
+**Tests.** 1D dam break, 5 m to 1 m, p. 73: differences are negligible for CFL < 5 and the computation fails when the CFL number goes over 8. This is about that
+test only: a steady flow is shown at CFL 9 (p. 77). The 2D tests go up to a CFL number of about 4.
+
+**Our remark, not theirs.** With Roe speeds of all waves, (7) is the same kind of condition as (101) of section 9. On section 7's row (depths 1, 1, 1,
+velocities −1, 5/2, −1, g = 1) that condition allows Δt/Δx = 4/7, and the middle depth of unmodified Roe becomes −1/2 (`roe_murillo2009_check.py`). A wave speed
+passes through zero at a face of that row, where the paper asks for an entropy fix, so this is not a statement about the paper's own scheme.
+
+**Works it cites on time steps or positive depth, not looked at by us** (its numbers): [7] LeVeque, report NA-81-13, 1981; [8] LeVeque, SIAM J. Numer. Anal. 33,
+1051–1073 (the list prints 1985), both on large time steps; [2] Brufau et al. 2002, already listed in section 8.
