@@ -1,0 +1,56 @@
+"""What does dt from the face states buy on the notch?  Our own plain scheme, floating point, no guards.
+
+    uv run --no-project --with numpy python stall.py
+
+Forward Euler, minmod slopes, HLL with Davis speeds, g = 1, dx = 1, 81 cells, notch M = 16 (middle depth 1).
+"cons": slopes of (h, hu).  "prim": slopes of (h, u).  dt from cells or from faces, nu = 0.45.
+"""
+import numpy as np
+
+I = np.arange(81) - 40
+
+
+def mm(w):
+    a, b, s = np.diff(w)[:-1], np.diff(w)[1:], np.zeros_like(w)
+    s[1:-1] = np.where(a * b > 0, np.sign(a) * np.minimum(abs(a), abs(b)), 0)
+    return s
+
+
+def step(h, q, slopes, rule, nu):
+    u, sh = q / h, mm(h)
+    hf = [h + e * sh / 2 for e in (-1, 1)]
+    if slopes == "cons":
+        sq = mm(q)
+        uf = [(q + e * sq / 2) / hh for e, hh in zip((-1, 1), hf)]
+    else:
+        su = mm(u)
+        uf = [u + e * su / 2 for e in (-1, 1)]
+    a = max((abs(x) + np.sqrt(y)).max() for x, y in ([(u, h)] if rule == "cell" else zip(uf, hf)))
+    hl, ul, hr, ur = hf[1][:-1], uf[1][:-1], hf[0][1:], uf[0][1:]
+    sl, sr = np.minimum(ul - hl ** .5, ur - hr ** .5), np.maximum(ul + hl ** .5, ur + hr ** .5)
+    sl, sr = np.minimum(sl, 0), np.maximum(sr, 0)
+    fl = lambda h, u: np.array([h * u, h * u * u + h * h / 2])
+    f = (sr * fl(hl, ul) - sl * fl(hr, ur) + sl * sr * np.array([hr - hl, hr * ur - hl * ul])) / (sr - sl)
+    dt = nu / a
+    h, q = h.copy(), q.copy()
+    h[1:-1] -= dt * np.diff(f[0])
+    q[1:-1] -= dt * np.diff(f[1])
+    return h, q, dt
+
+
+for F in (1.0, 2.0):
+    for slopes, rule in (("cons", "cell"), ("cons", "face"), ("prim", "cell"), ("prim", "face")):
+        h = np.where(I == 0, 1.0, 16.0)
+        q, t, note = h * np.sign(I) * F * 4, 0.0, "no failure"
+        ref = 0.45 / (4 * (1 + F))              # first step of the cell rule
+        log = []
+        for k in range(1, 61):
+            h, q, dt = step(h, q, slopes, rule, 0.45)
+            t += dt
+            if k in (1, 2, 3, 5, 10, 20, 60):
+                log.append(f"{k}: {h[40]:.2g} at t/dt_cell {t / ref:.3g}")
+            if not h.min() > 0:
+                note = f"depth {h.min():.3g} at step {k}"
+                break
+        print(f"F {F:g}, slopes {slopes}, dt from {rule}: {note}; middle depth by step  " + ", ".join(log))
+    print(f"   time at which the semi-discrete middle depth 1 - M^1.5 F t reaches 0: t/dt_cell = {1 / (64 * F) / ref:.4g}")
