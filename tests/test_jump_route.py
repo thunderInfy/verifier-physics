@@ -26,6 +26,12 @@ LINK = "NOT COVERED: H7 not met (dt_variable=True)"
 OUTSIDE = "a > 0 > b is outside our statement. This is a limit of our proof, not a finding against the run"
 PROVED = ("Proved in Lean (jumpSolution_shift_isEntropySolution, research/milestone-burgers/EntropySolution.lean): the {} of Burgers' "
           "equation with these initial data, in the sense of Kruzkov (1970), on the whole line. Cited, not proved: {} is the only one (Kruzkov 1970)")
+AT_T = ("Proved in Lean (pyclaw_jump_bound_near_at, research/milestone-burgers/JumpTime.lean): the bound against the exact solution at the "
+        "requested time T, for a sum of accepted steps below, at or above T, with the term M |T - tau|")
+TOLERANCE = ("We count a sum below T by at most T/10^9 as T. That tolerance is our choice: the theorem holds for any sum of steps, and what "
+             "the difference costs, |a-b| M |T - tau|, is already in the bound")
+NO_RECORD = ("The record research/milestone-burgers/JumpTime.check.json does not match: it is not of a clean Lean run of "
+             "pyclaw_jump_bound_near_at on the current sources. So nothing here carries the bound from the sum of the accepted steps to a later T")
 GODUNOV = {"check": "implied flux", "verdict": "PASS"}       # the link's line that the flux is Godunov's
 
 
@@ -61,10 +67,13 @@ def refused(scheme):
     return r["route"]["reasons"]
 
 
-def is_tight_upper_bound(bound, a, b, tau, dx):
-    """|a-b| (sqrt(M tau dx) + 1.5 dx) <= bound, and by little: compared through squares, without rounding a root."""
+def is_tight_upper_bound(bound, a, b, tau, dx, T=None, gap=0):
+    """|a-b| (sqrt(M tau dx) + 1.5 dx + gap) <= bound, with M |T - tau| added when T is given, and by little: compared through
+    squares, without rounding a root."""
     a, b = Fr(a), Fr(b)
-    rest, square = abs(a - b) * Fr(3, 2) * dx, (a - b) ** 2 * max(abs(a), abs(b)) * tau * dx
+    M = max(abs(a), abs(b))
+    rest = abs(a - b) * (Fr(3, 2) * dx + gap + (0 if T is None else M * abs(T - tau)))
+    square = (a - b) ** 2 * M * tau * dx
     return bound >= rest and square <= (bound - rest) ** 2 <= square + Fr(1, 10**12)
 
 
@@ -80,22 +89,26 @@ def test_the_variable_fixture_is_covered_with_a_bound(run):
     route, n = r["route"], r["route"]["numbers"]
     assert (r["verdict"], r["exit"], r["reached_T"], route["verdict"]) == ("COVERED", 0, True, "HOLDS")
     assert r["decided_by"] == V.BY_OURS
-    # PyClaw's clock reached T, but the exact sum of the steps is just below it: the text claims nothing after that sum
+    # the exact sum of the steps is just below T: the bound is at T, and says what the difference costs
     assert Fr(n["sum_dt_minus_T"]) < 0 and Fr(29, 10**17) >= -Fr(n["sum_dt_minus_T"])
-    assert "t <= 1/2," not in r["summary"] and "at t = 1/2," not in r["summary"]
-    assert r["summary"].startswith("COVERED up to t = 1/2 - 2.9E-16 by our bound for one jump (Statement N, research/milestone-burgers/")
-    for part in ("At every t <= 1/2 - 2.9E-16, the scheme's L1 error on the window [-1, 1] is at most 0.1715. That is |a-b| (sqrt(M t dx) "
-                 "+ 1.5 dx) at t = 1/2 - 2.9E-16, rounded up, with a = -1, b = 1, M = max(|a|, |b|) = 1, dx = 0.01",
+    assert r["summary"].startswith("COVERED up to t = 1/2 by our bound for one jump (Statement N, research/milestone-burgers/"
+                                   "NOTEBOOK_RUNS_STATEMENT.md), taken at T itself. ")
+    for part in ("The state the scheme returns after the accepted steps, which add up to tau = T - 2.9E-16, is at L1 distance at most 0.1715 "
+                 "on the window [-1, 1] from the exact solution at the requested time T = 1/2. That is |a-b| (sqrt(M tau dx) + 1.5 dx + "
+                 "M |T - tau|), rounded up, with a = -1, b = 1, M = max(|a|, |b|) = 1, dx = 0.01",
+                 "from the exact fan, at tau, the sum of the accepted steps, and on the same cells as the bound. The bound is against the "
+                 "exact solution at T, not at tau; it is no smaller than our bound at tau, so the two numbers can be compared",
+                 AT_T,
                  "not a measurement of the floating-point run", "we print both numbers and judge neither",
                  "Proved in Lean, in real arithmetic: the bound for PyClaw's step as we transcribed it, for steps with a Courant "
                  "number of at most 1 (accepted steps, if cfl_max <= 1), with the jump anywhere in its cell",
                  "Read and tested, not proved: the transcription matches PyClaw's source (5,120 exact cases, 0 differences, on a "
                  "stand-in for NumPy arrays)",
                  PROVED.format("fan is an entropy solution", "it"),
-                 "The accepted steps add up to T - 2.9E-16, by the rounding of PyClaw's clock; the bound is taken at that sum and holds up to it",
+                 "The accepted steps add up to T - 2.9E-16, by rounding. " + TOLERANCE,
                  "Checked exactly on this log: dt_n/dx * max|u^n| <= 1 at all 60 accepted steps (largest about 0.9)",
-                 "by the rounding of PyClaw's clock", "The same formula, with that grid's dx, holds for any other run of the same data "
-                 "that meets the same conditions, up to the time that run reaches. Those runs were not checked"):
+                 "The same formula, with that grid's dx, holds for any other run of the same data that meets the same conditions, with "
+                 "the sum of that run's own accepted steps as tau. Those runs were not checked"):
         assert part in r["summary"], part
     assert "VERIFIED" not in r["summary"] and "Nothing is claimed after" not in r["summary"] and "rgued" not in r["summary"]
     # the fixed-step result stays beside it, and H7 stays a true statement about the fixed-step theorem
@@ -105,18 +118,19 @@ def test_the_variable_fixture_is_covered_with_a_bound(run):
     # every number comes from the log and the setup, and the printed bound is not below the exact one
     steps = rows["H7v"]["step_log"]
     tau = sum(Fr(d) for d, _ in steps["steps"])
-    assert n["N"] == steps["accepted"] == 60 and Fr(route["tau"]) == Fr(r["covered_to"]) == tau
+    assert n["N"] == steps["accepted"] == 60 and Fr(route["tau"]) == tau and r["covered_to"] == route["bound_at"] == "1/2"
     assert abs(Fr(n["sum_dt_minus_T"])) < Fr(1, 10**12) and Fr(n["max_c"]) <= 1 and n["gap"] == "0"
-    assert is_tight_upper_bound(Fr(n["bound"]), -1, 1, tau, Fr(steps["dx"])) and Fr(n["bound"]) <= Fr(n["bound_printed"])
+    assert is_tight_upper_bound(Fr(n["bound"]), -1, 1, tau, Fr(steps["dx"]), Fr(1, 2)) and Fr(n["bound"]) <= Fr(n["bound_printed"])
 
 
 def test_markdown_shows_both_results():
     code, out = report(FIX / "setup_variable_step.py")
     assert code == 0
     cited = f"**Run, the cited theorem (the solver link's summary, unchanged):** {LINK}"
-    assert 0 < out.index("**Run, our bound for one jump:** COVERED up to t = 1/2 - 2.9E-16 by our bound for one jump") < out.index(cited)
+    assert 0 < out.index("**Run, our bound for one jump:** COVERED up to t = 1/2 by our bound for one jump") < out.index(cited)
     assert out.count("**Decided by ") == 1 and out.index(cited) < out.index("**Decided by our bound.** It bounds the error on this grid by an explicit number")
-    assert "it does not say what happens as Δx → 0. The run reached T, so the exit code is 0." in out
+    assert ("up to the requested time T. This check is of this grid only. The same formula holds on any other grid whose run meets the same "
+            "conditions; those runs were not checked. The bound covers T, so the exit code is 0.") in out
 
 
 def test_the_printed_bound_is_never_below_the_exact_one():
@@ -131,30 +145,39 @@ def test_the_printed_bound_is_never_below_the_exact_one():
     assert K.jump_bound(Fr(1), Fr(1), Fr(1), Fr(1)) == 0
 
 
-def test_a_fixed_step_run_that_ends_just_below_T_keeps_the_cited_result():
-    """The clock of the committed setup ends 6.4e-15 below T, by rounding: our bound holds, for less than was asked, and the
-    cited theorem covers the run."""
+def test_the_bound_in_both_cases_by_hand():
+    """a = 1, b = 3: |a-b| = 2, M = 3. tau = 1/3, dx = 1/4: the root is exactly 1/2, and 3/2 dx = 3/8."""
+    go = lambda *more: K.jump_bound(Fr(1), Fr(3), Fr(1, 3), Fr(1, 4), *more)
+    assert go() == go(Fr(0), None) == go(Fr(0), Fr(1, 3)) == Fr(7, 4)            # 2 (1/2 + 3/8)
+    assert go(Fr(1, 8)) == 2                                                    # 2 (1/2 + 3/8 + 1/8)
+    assert go(Fr(1, 8), Fr(1, 2)) == 3                                          # and 3 * 1/6 for T = 1/2, above tau
+    assert go(Fr(1, 8), Fr(1, 4)) == Fr(5, 2)                                   # and 3 * 1/12 for T = 1/4, below tau
+    assert go(Fr(0), Fr(1, 2)) == Fr(11, 4)
+    # an irrational root: only it is rounded, so the term for T is added exactly
+    x = Fr(-3), Fr(1), Fr(1, 7), Fr(1, 11), Fr(1, 13)
+    assert K.jump_bound(*x, Fr(1, 5)) - K.jump_bound(*x) == 4 * 3 * (Fr(1, 5) - Fr(1, 7))
+    assert is_tight_upper_bound(K.jump_bound(*x, Fr(1, 5)), *x[:4], T=Fr(1, 5), gap=Fr(1, 13))
+
+
+def test_our_bound_decides_the_fixed_step_run_that_ends_just_below_T():
+    """The steps of the committed setup add up to 6.4e-15 less than T, by rounding: our bound is taken at T and decides."""
     code, out = report(FIX / "setup_fixed_step.py", "--json")
     s, = json.loads(out)["schemes"]
     r, rows = s["run"], {h["id"]: h for h in s["hypotheses"]}
     route, linked = r["route"], K.link(FIX / "setup_fixed_step.py", *K.spec_binding(ROOT / "specs/burgers.json")[:1])["summary"]
-    # verdict, exit and summary are the cited theorem's, as the link gives them, with H10 argued there
-    assert r["decided_by"] == V.BY_CITED
-    assert (code, r["verdict"], r["exit"], r["summary"]) == (0, "COVERED", 0, linked["text"])
-    assert r["summary"].startswith("COVERED (argued: H10") and rows["H10"]["status"] == V.ARGUED and rows["H7"]["status"] == V.CERTIFIED
-    assert not {"fixed_step", "covered_to", "reached_T"} & set(r)
-    # ours: PyClaw's fixed-step steps add up to 6.4e-15 less than T here, and the text says so instead of claiming T
+    assert (code, r["verdict"], r["exit"], r["decided_by"], r["reached_T"], r["covered_to"]) == (0, "COVERED", 0, V.BY_OURS, True, "1/2")
+    # the cited theorem's result stays beside it, as the link gives it, with H10 argued there
+    assert r["fixed_step"] == {"summary": linked["text"], "verdict": "COVERED", "exit": 0}
+    assert linked["text"].startswith("COVERED (argued: H10") and rows["H10"]["status"] == V.ARGUED and rows["H7"]["status"] == V.CERTIFIED
     steps, tau = rows["H7v"]["step_log"], Fr(route["tau"])
-    assert route["verdict"] == "HOLDS" and route["argued"] == [] and route["numbers"]["N"] == 100
-    assert tau == sum(Fr(d) for d, _ in steps["steps"]) and 0 < Fr(1, 2) - tau < Fr(1, 10**14) and not route["reached_T"]
-    assert route["text"].startswith("COVERED up to t = 1/2 - 6.")
-    assert "not exactly to T = 1/2, by rounding in PyClaw's clock. Nothing is claimed after it" in route["text"]
-    assert is_tight_upper_bound(Fr(route["numbers"]["bound"]), -1, 1, tau, Fr(steps["dx"]))
+    assert route["verdict"] == "HOLDS" and route["argued"] == [] and route["numbers"]["N"] == 100 and route["bound_at"] == "1/2"
+    assert tau == sum(Fr(d) for d, _ in steps["steps"]) and 0 < Fr(1, 2) - tau < Fr(1, 10**14)
+    assert r["summary"] == route["text"] and r["summary"].startswith("COVERED up to t = 1/2 by our bound for one jump")
+    assert "The accepted steps add up to T - 6.4E-15, by rounding. " + TOLERANCE in r["summary"] and AT_T in r["summary"]
+    assert is_tight_upper_bound(Fr(route["numbers"]["bound"]), -1, 1, tau, Fr(steps["dx"]), Fr(1, 2))
     _, text = report(FIX / "setup_fixed_step.py")
-    assert 0 < text.index("**Run, our bound for one jump:** COVERED up to t = 1/2 - 6.") < text.index(
-        "**Run, the cited theorem (the solver link's summary, unchanged):** COVERED (argued: H10") < text.index(
-        "**Decided by the cited theorem.** Where its hypotheses hold it says that the scheme converges as Δx → 0; it bounds no error on this "
-        "grid. Our bound holds, but PyClaw's clock ended before T, so it does not take the place of the cited result.")
+    assert 0 < text.index("**Run, our bound for one jump:** COVERED up to t = 1/2 by") < text.index(
+        "**Run, the cited theorem (the solver link's summary, unchanged):** COVERED (argued: H10") < text.index("**Decided by our bound.**")
     assert text.count("**Decided by ") == 1
 
 
@@ -191,12 +214,12 @@ ONE = "num_output_times = 1"
 def test_our_bound_decides_a_fixed_step_run_that_reached_T(tmp_path):
     r, text, cited = fixed(tmp_path, to(0.5, ONE))
     assert (r["verdict"], r["exit"], r["decided_by"], r["reached_T"]) == ("COVERED", 0, V.BY_OURS, True)
-    assert r["summary"] == r["route"]["text"] and r["covered_to"] == r["route"]["tau"] and Fr(r["covered_to"]) >= Fr(1, 2)
-    assert r["summary"].startswith("COVERED up to t = 1/2 by our bound") and "At every t <= 1/2, the scheme's" in r["summary"]
+    assert r["summary"] == r["route"]["text"] and r["covered_to"] == "1/2" and Fr(r["route"]["tau"]) >= Fr(1, 2)
+    assert r["summary"].startswith("COVERED up to t = 1/2 by our bound") and "exact solution at the requested time T = 1/2. That is" in r["summary"]
     assert cited["exit"] == 0 and r["fixed_step"]["summary"].startswith("COVERED (argued: H10")
     assert text.index("**Run, our bound for one jump:** COVERED up to t = 1/2 by") < text.index(
         "**Run, the cited theorem") < text.index("**Decided by our bound.**")
-    assert "The run reached T, so the exit code is 0." in text
+    assert "The bound covers T, so the exit code is 0." in text
 
 
 @pytest.mark.parametrize("t_end", ["0.5", "2.0"])
@@ -209,13 +232,27 @@ def test_our_bound_decides_a_fixed_step_run_that_the_cited_theorem_leaves_open(t
     assert Fr(r["covered_to"]) == Fr(t_end) and "Decided by our bound." in text
 
 
-def test_a_fixed_step_run_just_below_T_that_the_cited_theorem_leaves_open_exits_3(tmp_path):
+def test_a_fixed_step_run_just_below_T_that_the_cited_theorem_leaves_open_is_decided_by_our_bound(tmp_path):
     r, text, cited = fixed(tmp_path, to("2.0"))
-    gap = 2 - Fr(r["covered_to"])
-    assert cited["exit"] == 3 and 0 < gap < Fr(1, 10**12)
-    assert (r["verdict"], r["exit"], r["decided_by"], r["reached_T"]) == ("COVERED", 3, V.BY_OURS, False)
-    assert r["summary"].startswith("COVERED up to t = 2 - 1.") and "t <= 2," not in r["summary"]
-    assert "Nothing is claimed after it" in r["summary"] and "PyClaw's clock ended before T, so the exit code is 3." in text
+    assert cited["exit"] == 3 and 0 < 2 - Fr(r["route"]["tau"]) < Fr(1, 10**12)
+    assert (r["verdict"], r["exit"], r["decided_by"], r["reached_T"], r["covered_to"]) == ("COVERED", 0, V.BY_OURS, True, "2")
+    assert r["summary"].startswith("COVERED up to t = 2 by our bound") and "The bound covers T, so the exit code is 0." in text
+
+
+def test_a_fixed_step_run_stopped_early_keeps_the_cited_exit_or_gets_3(tmp_path, monkeypatch):
+    """No real fixed-step run here stops early, so the tolerance is made 0: the sum just below T then counts as short."""
+    monkeypatch.setattr(K, "_beside", lambda tau, T: tau == T)
+    for t_end, decided, code, verdict in (("0.5", V.BY_CITED, 0, "COVERED"), ("2.0", V.BY_OURS, 3, "COVERED")):
+        r, text, cited = fixed(tmp_path, *([to(t_end)] if t_end != "0.5" else []))
+        route = r["route"]
+        assert (r["verdict"], r["exit"], r["decided_by"], route["reached_T"]) == (verdict, code, decided, False)
+        assert route["covered_to"] == route["bound_at"] == route["tau"] and f"short of the requested T = {Fr(t_end)}," in route["text"]
+        if decided == V.BY_CITED:
+            assert r["summary"] == cited["summary"] and not {"fixed_step", "covered_to", "reached_T"} & set(r)
+            assert "Our bound holds, but only up to a time before T, so it does not take the place of the cited result." in text
+        else:
+            assert r["covered_to"] == route["tau"] and r["reached_T"] is False
+            assert "The accepted steps add up to less than T and the bound does not cover T, so the exit code is 3." in text
 
 
 @pytest.mark.parametrize("edit,hid", [
@@ -261,42 +298,89 @@ NOTES = ROOT / "research/milestone-burgers"
 
 
 @pytest.fixture
-def lean_copy(tmp_path):
-    """A copy of the files entropy_theorem reads, and the record as a dict to change."""
-    rec = json.loads((NOTES / "EntropySolution.check.json").read_text())
-    for name in [f"research/milestone-burgers/{n}" for n in ("EntropySolution.check.json", *rec["sources"])] + [
+def lean_copy(tmp_path, stem):
+    """A copy of the files entropy_theorem or jump_time_theorem reads, and the record as a dict to change."""
+    rec = json.loads((NOTES / f"{stem}.check.json").read_text())
+    for name in [f"research/milestone-burgers/{n}" for n in (f"{stem}.check.json", *rec["sources"])] + [
             "lean/lean-toolchain", "lean/lake-manifest.json"]:
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / name).write_bytes((ROOT / name).read_bytes())
     return tmp_path, rec
 
 
-def test_the_lean_theorem_is_named_only_on_a_clean_record(lean_copy):
+@pytest.mark.parametrize("stem,theorem,holds", [("EntropySolution", K.ENTROPY_THEOREM, K.entropy_theorem),
+                                                ("JumpTime", K.JUMP_TIME_THEOREM, K.jump_time_theorem)], ids=["entropy", "time"])
+def test_a_lean_theorem_is_named_only_on_a_clean_record(lean_copy, stem, theorem, holds):
     root, rec = lean_copy
-    path, name = root / "research/milestone-burgers/EntropySolution.check.json", f"BurgersGodunov.{K.ENTROPY_THEOREM}"
-    assert K.entropy_theorem() and K.entropy_theorem(root)
+    path, name = root / f"research/milestone-burgers/{stem}.check.json", f"BurgersGodunov.{theorem}"
+    assert holds() and holds(root)
 
     def recorded(change):
         new = json.loads(json.dumps(rec))
         change(new)
         path.write_text(json.dumps(new))
-        return K.entropy_theorem(root)
-    main = "EntropySolution.lean"
+        return holds(root)
+    main = f"{stem}.lean"
     assert recorded(lambda r: None)
     assert not recorded(lambda r: r["runs"][main].update(exit=1))
     assert not recorded(lambda r: r["runs"]["ShockRate.lean"].update(exit=1))
     assert not recorded(lambda r: r["runs"].pop("ShockRate.lean"))
     assert not recorded(lambda r: r["runs"].pop(main))
-    assert not recorded(lambda r: r["runs"][main]["axioms"].pop(name))
+    assert not recorded(lambda r: r["runs"][main]["axioms"].pop(name))        # clean, but the theorem is not named
+    # named, but in the entry of another file
+    assert not recorded(lambda r: r["runs"]["ShockRate.lean"]["axioms"].update({name: r["runs"][main]["axioms"].pop(name)}))
     assert not recorded(lambda r: r["runs"][main]["axioms"].update({name: "[propext, sorryAx, Quot.sound]"}))
     assert not recorded(lambda r: r.update(toolchain="leanprover/lean4:v4.0.0"))
     assert not recorded(lambda r: r.update(lake_manifest_sha256="0" * 64))
     assert recorded(lambda r: None)
     source = path.parent / main
     source.write_text(source.read_text() + "\n")
-    assert not K.entropy_theorem(root)
+    assert not holds(root)
     path.unlink()
-    assert not K.entropy_theorem(root)
+    assert not holds(root)
+
+
+def _stale(rec, main):
+    rec["sources"][main] = "0" * 64
+
+
+def _unnamed(rec, main):
+    del rec["runs"][main]["axioms"][f"BurgersGodunov.{K.JUMP_TIME_THEOREM}"]
+
+
+@pytest.mark.parametrize("stem", ["JumpTime"])
+@pytest.mark.parametrize("damage", [_stale, _unnamed], ids=["does not match", "theorem not named"])
+def test_without_the_record_of_JumpTime_nothing_carries_the_bound_to_T(lean_copy, monkeypatch, config, damage):
+    root, rec = lean_copy
+    damage(rec, "JumpTime.lean")
+    assert all(r["exit"] == 0 for r in rec["runs"].values())
+    (root / "research/milestone-burgers/JumpTime.check.json").write_text(json.dumps(rec))
+    real = K.jump_time_theorem
+    assert real(ROOT) and not real(root)
+    monkeypatch.setattr(K, "jump_time_theorem", lambda: real(root))
+    # 2.9e-16 before T, no cited result: exit 3, although PyClaw's clock says T
+    code, out = report(FIX / "setup_variable_step.py", "--json")
+    s, = json.loads(out)["schemes"]
+    r = s["run"]
+    assert next(h for h in s["hypotheses"] if h["id"] == "H7v")["step_log"]["clock"] == 0.5
+    assert (code, r["verdict"], r["decided_by"], r["reached_T"], r["covered_to"]) == (3, "COVERED", V.BY_OURS, False, r["route"]["tau"])
+    assert r["summary"].startswith("COVERED up to t = 1/2 - 2.9E-16, short of the requested T = 1/2, by our bound for one jump")
+    assert NO_RECORD in r["summary"] and "JumpTime.lean" not in r["summary"] and "Nothing is claimed after 1/2 - 2.9E-16" in r["summary"]
+    # 6.4e-15 before T, and the cited theorem covers the run: its exit 0 is back
+    code, out = report(FIX / "setup_fixed_step.py", "--json")
+    r = json.loads(out)["schemes"][0]["run"]
+    assert (code, r["verdict"], r["decided_by"], r["route"]["reached_T"]) == (0, "COVERED", V.BY_CITED, False)
+    assert r["summary"].startswith("COVERED (argued: H10") and not {"fixed_step", "covered_to", "reached_T"} & set(r)
+    # a sum at T or above it needs no theorem about T: the bound at tau holds at every earlier time
+    for more in ([], [(Fr(1, 128), 1)]):
+        r = K.jump_route(config, log(*HALF, *more))
+        tau = Fr(r["tau"])
+        assert r["reached_T"] and r["covered_to"] == "1/2" and Fr(r["bound_at"]) == tau == Fr(1, 2) + sum(d for d, _ in more)
+        assert is_tight_upper_bound(Fr(r["numbers"]["bound"]), -1, 1, tau, DX) and NO_RECORD in r["text"]
+        assert r["text"].startswith("COVERED up to t = 1/2 by our bound") and "At every t <= 1/2, the scheme's" in r["text"]
+    assert NO_RECORD in K.jump_labels()
+    # constant data do not change in time, so they need no such theorem
+    assert K.jump_route(edited(config, 1, 1), log(*HALF[:-1], (Fr(1, 128) - Fr(1, 2**40), 1)))["reached_T"]
 
 
 def test_without_a_clean_record_the_exact_solution_is_cited(monkeypatch):
@@ -513,6 +597,70 @@ def test_cfl_is_exact_and_uses_the_step_s_own_speed(config):
     assert K.jump_route(config, log((DX, 1), (Fr(0.015), Fr(1, 2))))["verdict"] == "HOLDS"
 
 
+HALF = [(Fr(1, 128), 1)] * 64        # adds up to T = 1/2 exactly
+
+
+@pytest.mark.parametrize("off,reached", [
+    (-Fr(1, 2**30), False), (-Fr(1, 2**31), True), (-Fr(1, 2**50), True), (Fr(0), True),
+    (Fr(1, 2**31), True), (Fr(1, 2**30), True), (Fr(1, 2), True)],
+    ids=["below, just outside", "below, just inside", "below, by rounding", "at T", "above, just inside", "above, just outside", "far above"])
+def test_the_tolerance_is_only_below_T(config, off, reached):
+    """T/10^9 = 5e-10 lies between 2^-31 (4.7e-10) and 2^-30 (9.3e-10)."""
+    T, end = Fr(1, 2), Fr(1, 128) + off
+    steps = HALF[:-1] + ([(end, 1)] if off < Fr(1, 128) else [HALF[-1]] * 65)
+    r = K.jump_route(config, log(*steps))
+    tau, text = Fr(r["tau"]), r["text"]
+    assert r["verdict"] == "HOLDS" and tau == T + off and r["reached_T"] is reached
+    assert K._beside(tau, T) == (abs(off) <= T / 10**9)
+    assert is_tight_upper_bound(Fr(r["numbers"]["bound"]), -1, 1, tau, DX, T if reached else None)
+    assert Fr(r["covered_to"]) == Fr(r["bound_at"]) == (T if reached else tau)
+    assert text.startswith("COVERED up to t = 1/2 by our bound") == reached and ("M |T - tau|), rounded up" in text) == reached
+    assert ("short of the requested T = 1/2," in text) == ("Nothing is claimed after" in text) == (not reached)
+    assert (TOLERANCE in text) == (reached and off < 0) and ("which is past T; what the difference costs" in text) == (off > 0)
+    run = decided(config, log(*steps))
+    assert (run["verdict"], run["exit"], run["reached_T"]) == ("COVERED", 0 if reached else 3, reached)
+    assert run["summary"] == text and run["covered_to"] == r["covered_to"]
+
+
+def decided(config, steps, variable=True):
+    """with_jump_route's run on this log. The link's result is that of a variable step, or COVERED for a fixed one."""
+    rows = [{"id": h, "level": "spec", "status": V.CERTIFIED} for h in ("H2", "H3", "H4", "H5")] + [
+        {"id": "H7v", "status": V.CERTIFIED, "step_log": steps}]
+    old = {"summary": "x", "verdict": "NOT COVERED" if variable else "COVERED", "exit": int(variable), "decided_by": V.BY_CITED}
+    res = {"config": config, "summary": {"not met": {"H7": ["dt_variable=True"]} if variable else {}, "not decided": {}}, "flux": [GODUNOV]}
+    scheme = {"hypotheses": rows, "run": old}
+    return V.with_jump_route(scheme, res, ((Fr(1), None), None), scheme)["run"]
+
+
+def test_a_run_stopped_one_step_early_never_exits_0_through_our_bound(config):
+    run = decided(config, log(*HALF[:-1]))
+    assert (run["exit"], run["decided_by"], run["reached_T"], run["covered_to"]) == (3, V.BY_OURS, False, "63/128")
+    # a fixed step: one step short of the setup's outputs, as if PyClaw had returned there
+    fixed_config = K.read_setup(FIX / "setup_fixed_step.py")
+    whole = S.logged_run(S.step_log_params(fixed_config)[0])
+    short = log(*whole["log"][:-1], dx=whole["dx"])
+    run = decided(fixed_config, short, variable=False)          # the log is not the one of the settings: refused
+    assert (run["exit"], run["decided_by"], run["route"]["verdict"]) == (0, V.BY_CITED, "REFUSED")
+    with pytest.MonkeyPatch.context() as m:                     # and if it were theirs, the cited result would stay
+        m.setattr(K, "_fixed_steps", lambda p: ([Fr(d) for d, _ in short["steps"]], short["clock"]))
+        run = decided(fixed_config, short, variable=False)
+    assert (run["exit"], run["decided_by"], run["route"]["verdict"], run["route"]["reached_T"]) == (0, V.BY_CITED, "HOLDS", False)
+    assert run["summary"] == "x" and Fr(run["route"]["covered_to"]) == Fr(run["route"]["tau"]) < Fr(1, 2) - Fr(1, 250)
+
+
+def test_pyclaw_s_clock_at_T_does_not_count(config, monkeypatch):
+    """The clock says T and the exact sum is below T by more than the tolerance. The log's own check (the clock is the
+    binary64 sum of the steps) refuses such a log, so it is switched off here to reach the decision."""
+    steps = [(Fr(d), Fr(s)) for d, s in HALF[:-1]] + [(Fr(1, 128) - Fr(1, 2**30), Fr(1))]
+    bad = dict(log(*steps), clock=0.5)
+    assert decided(config, bad)["exit"] == 1 and K.jump_route(config, bad)["verdict"] == "REFUSED"
+    accepted = K._accepted_steps
+    monkeypatch.setattr(K, "_accepted_steps", lambda p, _: accepted(p, log(*steps)))
+    run = decided(config, bad)
+    assert (run["exit"], run["decided_by"], run["reached_T"]) == (3, V.BY_OURS, False)
+    assert Fr(run["covered_to"]) == Fr(1, 2) - Fr(1, 2**30) and "short of the requested T = 1/2," in run["summary"]
+
+
 def test_a_rejected_attempt_logged_as_accepted_is_refused(config):
     # PyClaw's first attempt here is dt = 0.1, c = 10, which it rejects
     why, = K.jump_route(config, log((Fr(0.1), 1), (Fr(0.009), 1)))["reasons"]
@@ -551,7 +699,7 @@ def test_a_jump_at_a_cell_centre_adds_the_gap(config):
     at["q0"]["value"]["x0"] = Fr(1, 200) + gap
     r, face = K.jump_route(at, log(*steps)), K.jump_route(edited(config, 1, 2), log(*steps))
     assert r["verdict"] == face["verdict"] == "HOLDS" and Fr(r["numbers"]["gap"]) == gap
-    assert Fr(r["numbers"]["bound"]) == Fr(face["numbers"]["bound"]) + gap and "+ 1.5 dx + gap) at t" in r["text"]
+    assert Fr(r["numbers"]["bound"]) == Fr(face["numbers"]["bound"]) + gap and "+ 1.5 dx + gap) at tau" in r["text"]
     assert "with that grid's dx and gap, holds" in r["text"] and "with that grid's dx, holds" in face["text"]
 
 
@@ -650,13 +798,14 @@ def book(a, b, *more, n="200", efix="True"):
     return code, scheme["run"], next(h for h in scheme["hypotheses"] if h["id"] == "H7"), rep["run"]
 
 
-@pytest.mark.parametrize("a,b,printed,short", [("2", "1", "0.1150", "3.7E-16"), ("1", "2", "0.1150", "2.1E-16"), ("-1", "2", "0.3450", "2.9E-16")])
+@pytest.mark.parametrize("a,b,printed,short", [("2", "1", "0.1151", "3.7E-16"), ("1", "2", "0.1151", "2.1E-16"), ("-1", "2", "0.3451", "2.9E-16")])
 def test_the_notebook_runs_are_covered_with_a_bound(a, b, printed, short):
     code, r, h7, _ = book(a, b)
     route, text = r["route"], r["summary"]
     assert (code, r["verdict"], route["verdict"], route["reached_T"]) == (0, "COVERED", "HOLDS", True)
     assert h7["status"] == V.REFUTED and r["fixed_step"]["summary"].startswith(LINK) and "VERIFIED" not in text
-    assert route["numbers"]["bound_printed"] == printed and f"is at most {printed}. That is |a-b| (sqrt(M t dx) + 1.5 dx) at t = 1/2 - {short}, rounded up, with a = {a}, b = {b}" in text
+    assert route["numbers"]["bound_printed"] == printed and f"tau = T - {short}, is at L1 distance at most {printed} on the window" in text
+    assert f"|a-b| (sqrt(M tau dx) + 1.5 dx + M |T - tau|), rounded up, with a = {a}, b = {b}" in text
     assert r["decided_by"] == V.BY_OURS and text.count("Cited, not proved: ") == 1
     assert PROVED.format(f"{'shock' if float(a) > float(b) else 'fan'} is an entropy solution", "it") + ". " in text
     assert abs(float(Fr(route["numbers"]["max_c"])) - 0.9) < 1e-5
@@ -700,7 +849,8 @@ def test_the_report_measures_the_run_s_last_cells(setup):
     assert 0 < abs(Fr(n["error_exact_dx_change"])) < Fr(1, 10**15)
     assert 0 < error < Fr(n["bound"]) and error <= Fr(n["error_printed"]) < error * (1 + Fr(1, 900))
     assert n["final_sha256"] == hashlib.sha256("".join(float(v).hex() + "\n" for v in final).encode()).hexdigest()
-    for part in (f"its last cells are at L1 distance {n['error_printed']} (rounded up) from the exact fan, at the sum of the accepted steps",
+    for part in (f"its last cells are at L1 distance {n['error_printed']} (rounded up) from the exact fan, at tau, the sum of the accepted steps, "
+                 "and on the same cells as the bound. The bound is against the exact solution at T, not at tau",
                  "is not a theorem and decides nothing", "we print both numbers and judge neither", "with our stand-ins for"):
         assert part in route["text"], part
     assert "ABOVE" not in route["text"]

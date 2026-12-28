@@ -59,7 +59,7 @@ def without_route(scheme):
     run = dict(scheme["run"])
     route = run.pop("route")
     if run["decided_by"] == V.BY_OURS:
-        assert route["verdict"] == "HOLDS" and run.pop("covered_to") == route["tau"] and run.pop("reached_T") is True
+        assert route["verdict"] == "HOLDS" and run.pop("covered_to") == route["covered_to"] == route["bound_at"] and run.pop("reached_T") is True
         run.update(run.pop("fixed_step"), decided_by=V.BY_CITED)
     return dict(scheme, run=run), route
 
