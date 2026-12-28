@@ -1,0 +1,19 @@
+[
+ {"name": "pressure with the wrong sign in the flux", "kind": "sign", "file": "shallow.c", "mapping": "shallow.json",
+  "replace": [["u->m * v + 0.5 * p->g", "u->m * v - 0.5 * p->g", 1]]},
+ {"name": "pressure left out of the flux", "kind": "dropped term", "file": "shallow.c", "mapping": "shallow.json",
+  "replace": [["u->m * v + 0.5 * p->g * u->h * u->h", "u->m * v", 1]]},
+ {"name": "outer speeds exchanged", "kind": "swapped speed", "file": "shallow.c", "mapping": "shallow.json",
+  "replace": [["out->lo = fmin(sl.lo, sr.lo)", "out->hi = fmin(sl.lo, sr.lo)", 1],
+              ["out->hi = fmax(sl.hi, sr.hi)", "out->lo = fmax(sl.hi, sr.hi)", 1]]},
+ {"name": "sound speed with a factor 1/2 under the root", "kind": "wrong factor", "file": "shallow.c", "mapping": "shallow.json",
+  "replace": [["sqrt(p->g * u->h)", "sqrt(0.5 * p->g * u->h)", 1]]},
+ {"name": "the lower speed stated twice", "kind": "repeated eigenvalue", "file": "shallow.c", "mapping": "shallow.json",
+  "replace": [["out->hi = v + c", "out->hi = v - c", 1]]},
+ {"name": "right update without its second wave clipped", "kind": "wrong fluctuation", "file": "shallow.c", "mapping": "shallow.json",
+  "replace": [["w.two.fm * fmax(s.hi, 0.0)", "w.two.fm * s.hi", 1]]},
+ {"name": "left update uses the right clip", "kind": "wrong fluctuation", "file": "shallow.c", "mapping": "shallow.json",
+  "replace": [["w.one.fm * fmin(s.lo, 0.0)", "w.one.fm * fmax(s.lo, 0.0)", 1]]},
+ {"name": "0 added to the sound speed", "kind": "harmless change", "file": "shallow.c", "mapping": "shallow.json",
+  "replace": [["double c = sqrt(p->g * u->h)", "double c = 0.0 + sqrt(p->g * u->h)", 1]]}
+]

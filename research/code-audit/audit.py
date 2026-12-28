@@ -379,6 +379,7 @@ def prove_e(model) -> tuple[bool, str]:
 
 # ------------------------------------------------------------------------------------------ witnesses
 
+PAIRS = 6000  # pairs of simple states tried for (d), (e) and the form in (c)
 GRID1 = [GRID[1], GRID[0], *GRID[2:]]  # for parameters 1 is the simplest value: 0 switches terms off
 
 
@@ -476,10 +477,12 @@ def find_b(model, comp, limit, tries):
         mu = evaluate.exact(model.T, model.mu, both)
         want = poly(mu)
         if p != want:
-            # a point where exactly one of the two polynomials is 0
+            # a point where exactly one of the two polynomials is 0; if only a multiplicity is wrong there is none,
+            # and any point where the values differ is the witness
             roots = [r.value for r in ws.real_roots(ws.U.squarefree(p)[1]) if r.value is not None]
-            for x in sorted(set(mu) | set(roots), key=lambda v: (abs(v), v)):
-                if (ev(p, x) == 0) != (ev(want, x) == 0):
+            points = sorted(set(mu) | set(roots), key=lambda v: (abs(v), v))
+            for x in points + [F(k) for k in range(-model.n, model.n + 1)]:
+                if ev(p, x) != ev(want, x) and (x not in points or (ev(p, x) == 0) != (ev(want, x) == 0)):
                     return n, {"state": env, "stated": mu, "x": x, "det(xI-A)": ev(p, x), "product": ev(want, x),
                                "true speeds": [r.show() for r in ws.real_roots(ws.U.squarefree(p)[1])]}
     return n, None
@@ -512,11 +515,12 @@ def find_interface(model, comp, limit, tries):
     """First failures of (d) and (e) over pairs of simple states, and of the two-wave form in (c)."""
     states = [e for e, _ in nice_states(model, comp, limit, tries, every=True)]
     pairs = sorted(((i + j, i, j) for i in range(len(states)) for j in range(len(states))))
+    pairs = [(i, j) for _, i, j in pairs if all(states[i][p] == states[j][p] for p in model.params)]
     out, n = {}, {"d": 0, "e": 0}
-    for _, i, j in pairs:
+    for i, j in pairs[:PAIRS]:
         U, V = states[i], states[j]
-        if any(U[p] != V[p] for p in model.params):
-            continue
+        if len(out) == 3:
+            break
         env = {**U, **{q + "@L": U[q] for q in model.state}, **{q + "@R": V[q] for q in model.state}}
         try:
             v = evaluate.exact(model.T, model.left + model.right + model.fluxL + model.fluxR + model.s, env)
@@ -590,7 +594,7 @@ def audit(path: str, mapping: dict, samples=1000, limit=400, tries=200000, seed=
         if not proofs["c"][0]:
             found["c"] = find_c(model, comp, limit, tries)
         if not (proofs["d"][0] and proofs["e"][0] and (proofs["c"][0] or proofs["c"][1].startswith("form shown"))):
-            n, hits = find_interface(model, comp, min(limit, 60), tries)
+            n, hits = find_interface(model, comp, limit, tries)
             found["d"], found["e"] = (n["d"], hits.get("d")), (n["e"], hits.get("e"))
             if "form" in hits:
                 found["c"] = (n["e"], {**hits["form"], "what": "the update is not the two-wave scheme"})
