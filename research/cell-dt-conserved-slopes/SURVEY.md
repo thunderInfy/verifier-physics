@@ -50,9 +50,17 @@ g = dx = 1. Depths M, M, **1**, M, M with M = r²; velocities F·r·(-1, -1, 0, 
 
 ### A face-speed time step is not a full cure
 
-On this data it keeps the depth positive but **the run stalls**. The middle cell drains at a constant rate and is empty after a finite time, so the time step shrinks tenfold per step. At M = 16, F = 1, nu = 0.45 the middle depth is 1.3e-60 after 60 steps, and time never passes 0.273 of one cell-based step. (*Tested in our own scheme, `stall.py`.*) FUNWAVE does the same, below.
+On this data it keeps the depth positive but **the run stalls**. The middle cell is empty after a finite time, so the time step shrinks towards zero, tenfold per step at nu = 0.45. At M = 16, F = 1, nu = 0.45 the middle depth is 1.3e-60 after 60 steps, and time never passes 0.273 of one cell-based step. (*Tested in our own scheme, `stall.py`.*) FUNWAVE does the same, below.
 
-**Slopes on (h, u) fix the cause.** Same data, no negative depth and no stall with either time step (*tested*). Reason (*proved, by hand only, 1D shallow water with Davis speeds*): limited face values of h and u stay between neighbouring cell averages, so no face wave speed exceeds twice the largest cell speed, and a cell-average time step is safe for nu ≤ 1/4. With slopes on hu, the face velocity (hu)/h has no such bound. This is why the primitive-slope codes above are not hits.
+**It is not a time-step problem.** With slopes on (h, hu) the face discharge does not go to zero with the depth: in our runs the net outflow of the middle cell never falls below its starting value of 64. So the scheme with continuous time already empties the cell at a finite time, and a smaller nu cannot pass it. (*Tested, not proved: the stall time settles as nu goes down.*) Stall times at M = 16, F = 1, in units g = dx = 1, stopping when the middle depth is below 1e-100 (*tested*, `stall.py`):
+
+| nu | 0.01 | 0.05 | 0.25 | 0.45 |
+|---|---|---|---|---|
+| time of stall | 0.01307 | 0.01329 | 0.01438 | 0.01535 |
+
+A separately written scheme of ours on 41 cells gives the same four times to all digits shown (its code is not in this folder). The estimate 1/(M r) = 1/64 = 0.015625 assumes the face discharge stays constant. It does not: at nu = 0.01 the net outflow has grown from 64 to 105 by the time the depth is 0.1. So the gap at small nu (0.01307 against 0.015625) is real; we have not derived its size.
+
+**Slopes on (h, u) fix the cause.** Same data, no negative depth and no stall with either time step: at all four nu the run reaches t = 1, which is 64 times 1/64, and the depth stays above 0.68 (*tested on this data only, not proved*). Reason (*proved, by hand only, 1D shallow water with Davis speeds*): limited face values of h and u stay between neighbouring cell averages, so no face wave speed exceeds twice the largest cell speed, and a cell-average time step is safe for nu ≤ 1/4. With slopes on hu, the face velocity (hu)/h has no such bound. This is why the primitive-slope codes above are not hits.
 
 ## Runs of unmodified code
 
@@ -101,7 +109,9 @@ The notch is extreme: a one-cell minimum, a depth jump, and flow leaving at abou
 
 ## What we would do
 
-Keep it as a short remark, not a headline. The exact statement is sharp (no positive CFL limit), but most of the established codes surveyed avoid the pairing, and FUNWAVE failed this way only on contrived data. The more useful form is a design rule: **with a cell-average time step, slope the velocity, not the momentum.** Face speeds alone trade the negative depth for a stalled run.
+Keep it as a short remark, not a headline. The exact statement is sharp (no positive CFL limit), but most of the established codes surveyed avoid the pairing, and FUNWAVE failed this way only on contrived data. The more useful form is a design rule: **slope the velocity, not the momentum, whichever time step you use.** Face speeds alone trade the negative depth for a stalled run. "Depth stays nonnegative" is a safety statement: it says nothing about whether the run finishes.
+
+We do not claim the stall is new, and related remedies are in print (*read*). [Bollermann, Chen, Kurganov and Noelle](https://arxiv.org/abs/1412.3580) limit the outflow of a cell by its draining time (Sec. 4), so that nearly empty cells do not force a smaller global time step. [Skevington](https://arxiv.org/abs/2106.11273) reduces the slope of the discharge in cells much shallower than their neighbours, which bounds the face velocities (Theorem 4.2). We ran neither on this data.
 
 ## Repeating the runs
 

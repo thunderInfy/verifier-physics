@@ -4,6 +4,7 @@
 
 Forward Euler, minmod slopes, HLL with Davis speeds, g = 1, dx = 1, 81 cells, notch M = 16 (middle depth 1).
 "cons": slopes of (h, hu).  "prim": slopes of (h, u).  dt from cells or from faces, nu = 0.45.
+The second part (M = 16, F = 1) varies nu and prints when the run stalls.
 """
 import numpy as np
 
@@ -54,3 +55,39 @@ for F in (1.0, 2.0):
                 break
         print(f"F {F:g}, slopes {slopes}, dt from {rule}: {note}; middle depth by step  " + ", ".join(log))
     print(f"   time at which the semi-discrete middle depth 1 - M^1.5 F t reaches 0: t/dt_cell = {1 / (64 * F) / ref:.4g}")
+
+# Is the stall a matter of nu?  M = 16, F = 1; times in units g = dx = 1.
+print("\nM = 16, F = 1: slopes of (h, hu), dt from faces, until the middle depth is below 1e-100 (at most 100000 steps)")
+print(f"   constant face discharge would empty the middle cell at 1/(M r) = 1/64 = {1 / 64:.6f}")
+NUS, END = (0.01, 0.05, 0.25, 0.45), 1.0
+
+
+def notch():
+    h = np.where(I == 0, 1.0, 16.0)
+    return h, h * np.sign(I) * 4, 0.0
+
+
+for nu in NUS:
+    h, q, t = notch()
+    k, out = 0, []                              # out: (middle depth, net outflow of the middle cell)
+    while h[40] >= 1e-100 and h.min() > 0 and k < 100000:
+        old = h[40]
+        h, q, dt = step(h, q, "cons", "face", nu)
+        out.append((old, (old - h[40]) / dt))
+        t, k = t + dt, k + 1
+    at = lambda d: next(f for x, f in out if x <= d)
+    end = "stalls" if 0 < h[40] < 1e-100 else "NO STALL"
+    print(f"   nu {nu:<4}: {end} at t = {t:.5f} (step {k}, middle depth {h[40]:.1e}, smallest depth elsewhere "
+          f"{np.delete(h, 40).min():.3g}); net outflow {out[0][1]:.4g} at the start, {at(0.1):.4g} once depth <= 0.1, "
+          f"{at(1e-3):.4g} once <= 1e-3, never below {min(f for _, f in out):.4g}")
+
+print(f"M = 16, F = 1: slopes of (h, u), run to t = {END:g}, {64 * END:g} times 1/64 (at most 100000 steps)")
+for rule in ("face", "cell"):
+    for nu in NUS:
+        h, q, t = notch()
+        k, low = 0, h.min()
+        while t < END and low > 0 and k < 100000:
+            h, q, dt = step(h, q, "prim", rule, nu)
+            t, k, low = t + dt, k + 1, min(low, h.min())
+        print(f"   dt from {rule}, nu {nu:<4}: {'reaches the end' if t >= END and low > 0 else 'DOES NOT REACH THE END'}"
+              f", t = {t:.4f} after {k} steps; smallest depth on the way {low:.3g}")
