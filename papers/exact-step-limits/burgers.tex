@@ -50,13 +50,17 @@ steps. In the last, the entropy fix is off, and then the solver's flux differs f
 $-1$ and $2$. Not covered means that a link is missing. It does not make the run or its results wrong. PyClaw's
 default settings, which are second order with variable steps, are not covered either.
 
-For variable steps there is a second route that does not use the cited convergence theorems. Let the initial data be a single
-jump from $a$ to $b$ at a cell face, with $a\le0$ or $b\ge0$, and let every step satisfy the CFL condition on its own input.
-Then the $L^1$ error of the scheme at time $t$ is at most $|a-b|\bigl(\sqrt{Mt\Delta x}+\Delta x\bigr)$ on the computed
-window, where $M=\max(|a|,|b|)$. This is proved in Lean for the scheme in exact arithmetic, with the error measured against the
-explicit rarefaction or shock. A jump inside a cell adds at most $|a-b|\Delta x/2$. That addition, and that PyClaw's accepted
-steps meet the condition, are argued. This route applies to three runs of the notebook setup above, the ones the notebook itself
-makes. They have the entropy fix on.
+A second route, for fixed and variable steps, does not use the cited convergence theorems. Take PyClaw's first-order step with
+the entropy fix on and ghost cells that copy the end cells. Let the initial data be a single jump from $a$ to $b$, anywhere in
+its cell, with at least one cell on each side and with $a\le0$ or $b\ge0$. If PyClaw's Courant number is at most $1$ at every
+accepted step, then at every time $t$ up to the end of the last step the $L^1$ error on the computed window is at most
+$|a-b|\bigl(\sqrt{Mt\Delta x}+\frac32\Delta x\bigr)$, where $M=\max(|a|,|b|)$. This is proved in Lean in exact arithmetic for
+the step as we transcribed it. That the transcription matches PyClaw's source is read and tested, not proved. The error is
+measured against the explicit rarefaction or shock. Lean proves that these are entropy solutions; that each is the only one is
+cited~\cite{kruzkov1970}. The route applies to the covered setup above and to the three runs that the notebook itself makes,
+which have the entropy fix on. PyClaw's own Courant number can be too small in general, as the next paragraph shows, but here it
+is enough. From one jump the cells stay sorted, so the largest $|u|$ is in an end cell. The ghost cell there is a copy, so the
+mean speed at that interface is the end cell's value. The data in the next paragraph are periodic and not sorted.
 
 \paragraph{Which speed goes into the CFL number.} Godunov's scheme keeps the range and the total variation exactly up to
 $\lambda\max|u|=1$ (by hand). A Courant number computed from the mean speed $(l+r)/2$, as PyClaw does, misses how fast the

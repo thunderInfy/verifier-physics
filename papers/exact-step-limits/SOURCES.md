@@ -67,9 +67,12 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Convergence, and error of order √Δx | source | `research/milestone-burgers/CONVERGENCE_SCOPE.md` |
 | Kuznetsov's proof is for the Lax scheme only | source | same note |
 | One setup is covered; three others and PyClaw's defaults are not | exact check and argued | `research/milestone-burgers/END_TO_END.md` |
-| Variable steps: L¹ error at most \|a − b\|(√(MtΔx) + Δx), rarefaction | Lean | `research/milestone-burgers/FanRate.lean` `fan_rate`, `fan_rate_between` |
-| The same for a shock, and for either jump | Lean | `research/milestone-burgers/ShockRate.lean` `shock_rate`, `shock_rate_between`, `jump_rate` |
-| A jump inside a cell adds at most \|a − b\|Δx/2; PyClaw's accepted steps meet the condition; the route applies to the notebook's three runs | argued | `research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md` |
+| Fixed and variable steps, one jump anywhere in its cell: L¹ error at most \|a − b\|(√(MtΔx) + (3/2)Δx), for PyClaw's step as transcribed | Lean | `research/milestone-burgers/JumpRun.lean` `pyclaw_jump_bound` |
+| PyClaw's own Courant number at most 1 is enough: from one jump the cells stay sorted | Lean | same file, `cells_of_pyCfl`, `accepted_of_pyAccepted` |
+| The transcription matches PyClaw's source | read and tested | `research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md` |
+| The explicit rarefaction and shock are entropy solutions | Lean | `research/milestone-burgers/EntropySolution.lean` `jumpSolution_shift_isEntropySolution` |
+| Each is the only one | source: Kruzkov 1970 | `research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md` |
+| The route applies to the covered fixed-step setup and to the notebook's three runs | exact check of the step logs | `research/milestone-burgers/END_TO_END.md`; `research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md` |
 | Godunov keeps range and total variation exactly up to λ max\|u\| = 1 | by hand | `research/milestone-order2/FIRST_ORDER_LIMIT.md` |
 | Data −1, 2, −1, 0 at λ = 7/4: mean-speed Courant number 7/8, a cell reaches 5/2 | exact check | same note |
 | With edge speeds the Courant number of non-constant periodic data is λ max\|u\| | by hand | same note |

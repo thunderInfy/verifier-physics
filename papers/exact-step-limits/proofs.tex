@@ -2,8 +2,8 @@
 \label{sec:proofs}
 
 The proofs, programs and records are in the public repository \url{https://github.com/thunderInfy/verifier-physics}. The paths
-in Table~\ref{tab:proofs} are those of commit \texttt{b5fa56c7}, with four exceptions:
-\texttt{040c6d0d} for the row on MUSCL with Euler, RK2 and RK3; \texttt{da418679} for \texttt{ClassLimitFull.lean},
+in Table~\ref{tab:proofs} are those of commit \texttt{b5fa56c7}, with five exceptions:
+\texttt{b2656f35} for \texttt{EntropySolution.lean}; \texttt{040c6d0d} for the row on MUSCL with Euler, RK2 and RK3; \texttt{da418679} for \texttt{ClassLimitFull.lean},
 \texttt{LimitFormula.lean}, \texttt{Uncut.lean} and the limiter tool; \texttt{d5ba77cf} for \texttt{ClassLimitTV.lean}; and
 \texttt{6a75844b} for \texttt{AnyFlux.lean}. The sha256 of the
 tool's files is recorded with the results in \path{limit-tool/heldout/}; that of \texttt{limit\_tool.py} begins with
@@ -21,7 +21,10 @@ The program's answer is right (Section~\ref{sec:sharp}) & \path{next-paper/spec-
 \path{sound}, \path{sound_inconsistent}, \path{sound_pde}\\
 \addlinespace
 Godunov, Lean rows of Table~\ref{tab:links} & \path{milestone-burgers/Godunov.lean} & \path{godunov_H2_to_H6}\\
-Error for one jump, variable steps & \path{milestone-burgers/ShockRate.lean} & \path{jump_rate}\\
+Error for one jump, any accepted steps & \path{milestone-burgers/JumpRun.lean} & \path{pyclaw_jump_bound},
+\path{accepted_of_pyAccepted}\\
+The rarefaction and the shock are entropy solutions & \path{milestone-burgers/EntropySolution.lean} &
+\path{jumpSolution_shift_isEntropySolution}\\
 \addlinespace
 Any limiter of the class, $1-P/8$ & \path{milestone-order2/exact-limit-lean/ClassLimit.lean} & \path{class_range_iff},
 \path{class_tv_iff}, \path{class_enough}\\
