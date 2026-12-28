@@ -1,0 +1,534 @@
+{
+ "about": "The Lean files that this paper and the Burgers milestone rely on, with full theorem names. check_lean.py compiles them and prints the axioms; tests/test_lean_paper_list.py compares this list with the paper. 'definitions' are names the paper cites that are not theorems. 'excluded' is what the paper names and the runner does not compile, with the reason.",
+ "files": [
+  {
+   "file": "research/milestone-burgers/Godunov.lean",
+   "group": "milestone-burgers",
+   "chain": "burgers-jump",
+   "module": "Godunov",
+   "theorems": [
+    "BurgersGodunov.godunov_H2_to_H6",
+    "BurgersGodunov.F_eq_max"
+   ]
+  },
+  {
+   "file": "research/milestone-burgers/GodunovSpec.lean.in",
+   "group": "milestone-burgers",
+   "chain": "burgers-spec",
+   "module": "GodunovSpec",
+   "theorems": [
+    "BurgersGodunov.Spec.spec_godunov_H2_to_H6",
+    "BurgersGodunov.Spec.reads_fluxes",
+    "BurgersGodunov.Spec.tree_flux"
+   ]
+  },
+  {
+   "file": "research/milestone-burgers/JumpRun.lean",
+   "group": "milestone-burgers",
+   "chain": "burgers-jump",
+   "module": "JumpRun",
+   "theorems": [
+    "BurgersGodunov.pyclaw_jump_bound",
+    "BurgersGodunov.accepted_of_pyAccepted",
+    "BurgersGodunov.cells_of_pyCfl"
+   ],
+   "definitions": [
+    "BurgersGodunov.JumpData",
+    "BurgersGodunov.PyAccepted",
+    "BurgersGodunov.pyCfl"
+   ]
+  },
+  {
+   "file": "research/milestone-burgers/JumpTime.lean",
+   "group": "milestone-burgers",
+   "chain": "burgers-jump",
+   "module": "JumpTime",
+   "theorems": [
+    "BurgersGodunov.pyclaw_jump_bound_at"
+   ]
+  },
+  {
+   "file": "research/milestone-burgers/EntropySolution.lean",
+   "group": "milestone-burgers",
+   "chain": "burgers-jump",
+   "module": "EntropySolution",
+   "theorems": [
+    "BurgersGodunov.jumpSolution_shift_isEntropySolution"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/exact-limit-lean/NotAbove.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "NotAbove",
+   "theorems": [
+    "OrderTwoLimit.pyclaw_range_iff",
+    "OrderTwoLimit.pyclaw_tv_iff",
+    "OrderTwoLimit.superbee_range_iff",
+    "OrderTwoLimit.superbee_tv_iff",
+    "OrderTwoLimit.superbee_fix_range_iff",
+    "OrderTwoLimit.superbee_fix_tv_iff",
+    "OrderTwoLimit.not_above"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/exact-limit-lean/ClassLimit.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "ClassLimit",
+   "theorems": [
+    "OrderTwoLimit.class_not_above",
+    "OrderTwoLimit.class_range_iff",
+    "OrderTwoLimit.class_tv_iff",
+    "OrderTwoLimit.class_enough",
+    "OrderTwoLimit.koren_inClass",
+    "OrderTwoLimit.koren_slopeNearZero"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/exact-limit-lean/ClassLimitFull.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "ClassLimitFull",
+   "theorems": [
+    "OrderTwoLimit.full_range_iff",
+    "OrderTwoLimit.full_fails",
+    "OrderTwoLimit.full_tv_iff",
+    "OrderTwoLimit.vanAlbada_range_iff",
+    "OrderTwoLimit.vanAlbada_tv_iff"
+   ],
+   "definitions": [
+    "OrderTwoLimit.failData"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/exact-limit-lean/ClassLimitTV.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "ClassLimitTV",
+   "theorems": [
+    "OrderTwoLimit.full_tv_iff_all",
+    "OrderTwoLimit.full_range_iff_tv",
+    "OrderTwoLimit.quad_tv_iff"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/exact-limit-lean/LimitFormula.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "LimitFormula",
+   "theorems": [
+    "OrderTwoLimit.stepCondition_iff_formula",
+    "OrderTwoLimit.StepCondition.le_of_ge_near_zero",
+    "OrderTwoLimit.minmod_formula",
+    "OrderTwoLimit.StepCondition.le_of_one",
+    "OrderTwoLimit.one_fails",
+    "OrderTwoLimit.quad_inClass",
+    "OrderTwoLimit.quad_range_iff"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/exact-limit-lean/AnyFlux.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "AnyFlux",
+   "theorems": [
+    "OrderTwoLimit.data_range_iff",
+    "OrderTwoLimit.data_tv_iff",
+    "OrderTwoLimit.anyflux_minmod_gap",
+    "OrderTwoLimit.anyflux_minmod_tv_iff",
+    "OrderTwoLimit.fluxSpeed_up",
+    "OrderTwoLimit.data_convex_range_iff",
+    "OrderTwoLimit.data_convex_tv_iff",
+    "OrderTwoLimit.convex_minmod_tv_iff",
+    "OrderTwoLimit.convex_symmetric_tv_iff",
+    "OrderTwoLimit.convex_range_iff",
+    "OrderTwoLimit.symmetric_limiters",
+    "OrderTwoLimit.convex_limits_differ",
+    "OrderTwoLimit.burgers_dataBound",
+    "OrderTwoLimit.burgers_convex",
+    "OrderTwoLimit.burgers_range",
+    "OrderTwoLimit.burgers_tv",
+    "OrderTwoLimit.burgers_minmod"
+   ],
+   "definitions": [
+    "OrderTwoLimit.DataBound",
+    "OrderTwoLimit.RangeCond",
+    "OrderTwoLimit.TVCond",
+    "OrderTwoLimit.ConvexTVCond",
+    "OrderTwoLimit.cutLimiter"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/exact-limit-lean/Uncut.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "Uncut",
+   "theorems": [
+    "OrderTwoLimit.uncut_fails",
+    "OrderTwoLimit.entry7_no_limit",
+    "OrderTwoLimit.entry8_no_limit",
+    "OrderTwoLimit.entry7_three"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/exact-limit-lean/Enough.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "Enough",
+   "theorems": [
+    "OrderTwoLimit.enough",
+    "OrderTwoLimit.enough_fix"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/exact-limit-lean/Excess.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "Excess",
+   "theorems": [
+    "OrderTwoLimit.excess",
+    "OrderTwoLimit.excess_fix",
+    "OrderTwoLimit.excess_attained"
+   ]
+  },
+  {
+   "file": "research/muscl-hancock/lean/RusanovLimit.lean",
+   "group": "second-order",
+   "chain": "muscl-hancock",
+   "module": "RusanovLimit",
+   "theorems": [
+    "MusclHancockRusanov.exact_limit"
+   ]
+  },
+  {
+   "file": "research/muscl-hancock/lean/GodunovLimit.lean",
+   "group": "second-order",
+   "chain": "muscl-hancock",
+   "module": "GodunovLimit",
+   "theorems": [
+    "MusclHancock.exact_limit",
+    "MusclHancock.exists_t0",
+    "MusclHancock.t0_unique"
+   ]
+  },
+  {
+   "file": "lean/PhysVerify/BurgersRange.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "PhysVerify.BurgersRange",
+   "theorems": [
+    "BurgersRange.euler_step_limit",
+    "BurgersRange.rk2_step_limit",
+    "BurgersRange.rk3_step_limit",
+    "BurgersRange.rk2_fails",
+    "BurgersRange.rk3_fails",
+    "BurgersRange.rk3_range_iff"
+   ]
+  },
+  {
+   "file": "lean/PhysVerify/BurgersOrder2.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "PhysVerify.BurgersOrder2",
+   "theorems": [],
+   "definitions": [
+    "PhysVerify.BurgersOrder2.burgersStep",
+    "PhysVerify.BurgersOrder2.bCorr",
+    "PhysVerify.BurgersOrder2.bRatio"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/IrrationalAbove78.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "IrrationalAbove78",
+   "theorems": [
+    "LimitTool.IrrationalAbove78.phi_range_iff",
+    "LimitTool.IrrationalAbove78.phi_tv_kept",
+    "LimitTool.IrrationalAbove78.phi_tv_fails"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/IrrationalBelow78.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "IrrationalBelow78",
+   "theorems": [
+    "LimitTool.IrrationalBelow78.phi_range_iff",
+    "LimitTool.IrrationalBelow78.phi_tv_iff"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/JumpNotAttained.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "JumpNotAttained",
+   "theorems": [
+    "LimitTool.JumpNotAttained.phi_range_iff",
+    "LimitTool.JumpNotAttained.phi_tv_kept",
+    "LimitTool.JumpNotAttained.phi_tv_fails"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/MinR21.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "MinR21",
+   "theorems": [
+    "LimitTool.MinR21.phi_range_iff",
+    "LimitTool.MinR21.phi_tv_kept",
+    "LimitTool.MinR21.phi_tv_fails"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/MinR8r22r2.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "MinR8r22r2",
+   "theorems": [
+    "LimitTool.MinR8r22r2.phi_range_iff",
+    "LimitTool.MinR8r22r2.phi_tv_iff"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/Minmod.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "Minmod",
+   "theorems": [
+    "LimitTool.Minmod.phi_range_iff",
+    "LimitTool.Minmod.phi_tv_iff"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/NoLoss.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "NoLoss",
+   "theorems": [
+    "LimitTool.NoLoss.phi_range_iff",
+    "LimitTool.NoLoss.phi_tv_kept",
+    "LimitTool.NoLoss.phi_tv_fails"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/Ospre.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "Ospre",
+   "theorems": [
+    "LimitTool.Ospre.phi_range_iff",
+    "LimitTool.Ospre.phi_tv_iff"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/RationalPeak.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "RationalPeak",
+   "theorems": [
+    "LimitTool.RationalPeak.phi_range_iff",
+    "LimitTool.RationalPeak.phi_tv_kept",
+    "LimitTool.RationalPeak.phi_tv_fails"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/Superbee.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "Superbee",
+   "theorems": [
+    "LimitTool.Superbee.phi_range_iff",
+    "LimitTool.Superbee.phi_tv_iff"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/VanAlbada0ForR0.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "VanAlbada0ForR0",
+   "theorems": [
+    "LimitTool.VanAlbada0ForR0.phi_range_iff",
+    "LimitTool.VanAlbada0ForR0.phi_tv_iff"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/examples/VanLeer.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "VanLeer",
+   "theorems": [
+    "LimitTool.VanLeer.phi_range_iff",
+    "LimitTool.VanLeer.phi_tv_iff"
+   ]
+  },
+  {
+   "file": "research/milestone-order2/limit-tool/LimitCert.lean",
+   "group": "second-order",
+   "chain": "second-order",
+   "module": "LimitCert",
+   "theorems": [
+    "LimitTool.range_iff",
+    "LimitTool.tv_iff",
+    "LimitTool.tv_kept",
+    "LimitTool.tv_fails"
+   ]
+  },
+  {
+   "file": "research/next-paper/roe-lean/Lower.lean",
+   "group": "roe-lower",
+   "chain": "roe-lower",
+   "module": "Lower",
+   "theorems": [
+    "OneStep.lower",
+    "OneStep.result"
+   ]
+  },
+  {
+   "file": "research/next-paper/roe-limit-lean/Limit.lean",
+   "group": "one-step-schemes",
+   "chain": "roe-limit",
+   "module": "Limit",
+   "theorems": [
+    "OneStep.lowerBound_iff_cubic",
+    "OneStep.failingCase_iff_cubic",
+    "OneStep.result"
+   ]
+  },
+  {
+   "file": "research/next-paper/roe-run-lean/Run.lean",
+   "group": "one-step-schemes",
+   "chain": "roe-run",
+   "module": "Run",
+   "theorems": [
+    "OneStep.run_ends",
+    "OneStep.no_cfl_limit_for_a_run"
+   ]
+  },
+  {
+   "file": "research/next-paper/roe-run-lean/LongRun.lean",
+   "group": "one-step-schemes",
+   "chain": "roe-run",
+   "module": "LongRun",
+   "theorems": [
+    "OneStep.long_run_ends",
+    "OneStep.no_cfl_limit_on_a_row"
+   ]
+  },
+  {
+   "file": "research/next-paper/hh1-run-lean/Hh1Run.lean",
+   "group": "one-step-schemes",
+   "chain": "hh1-run",
+   "module": "Hh1Run",
+   "theorems": [
+    "OneStep.hh1_run_positive"
+   ]
+  },
+  {
+   "file": "research/next-paper/hh1-run-lean/Limit.lean",
+   "group": "one-step-schemes",
+   "chain": "hh1-run",
+   "module": "Limit",
+   "theorems": [
+    "OneStep.hh1_limit"
+   ]
+  },
+  {
+   "file": "research/next-paper/hh2-run-lean/Hh2Run.lean",
+   "group": "one-step-schemes",
+   "chain": "hh2-run",
+   "module": "Hh2Run",
+   "theorems": [
+    "OneStep.hh2_scheme_run_positive"
+   ]
+  },
+  {
+   "file": "research/next-paper/hh2-run-lean/Hh2Limit.lean",
+   "group": "one-step-schemes",
+   "chain": "hh2-run",
+   "module": "Hh2Limit",
+   "theorems": [
+    "OneStep.hh2_limit"
+   ]
+  },
+  {
+   "file": "research/next-paper/hh2-run-lean/Kappa.lean",
+   "group": "one-step-schemes",
+   "chain": "hh2-run",
+   "module": "Kappa",
+   "theorems": [
+    "OneStep.one_div_kappa2",
+    "OneStep.kappa2_attained"
+   ]
+  },
+  {
+   "file": "research/next-paper/hh2-run-lean/Hh2Stall.lean",
+   "group": "one-step-schemes",
+   "chain": "hh2-run",
+   "module": "Hh2Stall",
+   "theorems": [
+    "OneStep.hh2_run_stalls",
+    "OneStep.hh2_stalls_at_every_cfl"
+   ]
+  },
+  {
+   "file": "research/next-paper/hll-run-lean/HllRun.lean",
+   "group": "one-step-schemes",
+   "chain": "hll-run",
+   "module": "HllRun",
+   "theorems": [
+    "OneStep.hll_run_positive",
+    "OneStep.hll_run_from_the_roe_start",
+    "OneStep.hll_run_from_rowStart"
+   ]
+  },
+  {
+   "file": "research/next-paper/spec-to-bound/SpecToBound.lean",
+   "group": "spec-files",
+   "chain": "spec-to-bound",
+   "module": "SpecToBound",
+   "theorems": [
+    "SpecToBound.sound",
+    "SpecToBound.sound_inconsistent",
+    "SpecToBound.sound_pde"
+   ],
+   "definitions": [
+    "SpecToBound.SharpRadius"
+   ]
+  },
+  {
+   "file": "research/numspec-semantics/pipeline/Pipeline.lean",
+   "group": "spec-files",
+   "chain": "pipeline",
+   "module": "Pipeline",
+   "theorems": [
+    "NumSpec.Pipeline.sound",
+    "NumSpec.Pipeline.success_iff",
+    "NumSpec.Pipeline.certified_iff"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "KineticFlux.lean",
+   "where": "SOURCES.md, section on related work",
+   "reason": "Prior work in another library, only mentioned. No statement of the paper rests on it."
+  },
+  {
+   "name": "threePointStep_cfl_sharp_counterexample",
+   "where": "research/next-paper/spec-to-bound/GENERAL_THEOREM.md",
+   "reason": "A theorem of another library. We read it as text and never compiled it, and SOURCES.md says so."
+  },
+  {
+   "name": "the answers for single formulas: the 17 development formulas and Table 4 (sets A, B and I)",
+   "where": "research/next-paper/spec-to-bound/RESULTS.md, research/next-paper/unseen-fluxes/",
+   "reason": "Not Lean files in the repository: the tool writes a Lean question for each formula when it runs. The theorems that turn an answer into a statement (SpecToBound.sound, sound_inconsistent, sound_pde) are compiled here; the single answers are not repeated."
+  },
+  {
+   "name": "the answers of the limiter tool on the two held-out lists",
+   "where": "research/milestone-order2/limit-tool/heldout/",
+   "reason": "The Lean texts the tool wrote for these lists are not in the repository, only the results. The 12 files in limit-tool/examples/ that the tool wrote, and LimitCert.lean, are compiled here."
+  }
+ ]
+}
