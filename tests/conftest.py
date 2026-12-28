@@ -5,6 +5,7 @@ import functools
 import io
 import json
 import subprocess
+import sys
 import tarfile
 from pathlib import Path
 
@@ -22,6 +23,28 @@ SCORE_COMMIT = "369ed42c494468b629f8e319c7f9ba71dfd9feab"
 def pytest_configure(config):
     # Registered here, not in pyproject.toml: pyproject.toml is an input of paper_numbers.py's lean_replay hash.
     config.addinivalue_line("markers", "slow: tests that take about a minute (deselect with -m 'not slow')")
+
+
+@pytest.fixture(autouse=True)
+def recursion_limit_kept(request):
+    """An error for a test that leaves Python's recursion limit changed; the limit is put back for the next test.
+    A sum that is too deep is refused by that limit, so a later test may see no refusal. Not covered: a change made
+    while a file is collected or by a fixture with a wider scope than one test."""
+    before = sys.getrecursionlimit()
+    yield
+    after = sys.getrecursionlimit()
+    if after != before:
+        sys.setrecursionlimit(before)
+        pytest.fail(f"{request.node.nodeid} changed the recursion limit from {before} to {after}", pytrace=False)
+
+
+@pytest.fixture
+def limit_1000():
+    """Python's default recursion limit, whatever it was before. Yields a function that sets it again."""
+    before = sys.getrecursionlimit()
+    sys.setrecursionlimit(1000)
+    yield lambda: sys.setrecursionlimit(1000)
+    sys.setrecursionlimit(before)
 
 
 def _git(*args) -> subprocess.CompletedProcess:
@@ -85,7 +108,6 @@ def prereg_index():
     """benchmark/prereg/index.py as a module: `entries()`, `lines()` and `text()` give the dated entries of the
     preregistration in order (the frozen ARTIFACT_PREREG.md's dated lines, then the files of benchmark/prereg/)."""
     import importlib.util
-    import sys
     if "prereg_index" not in sys.modules:
         spec = importlib.util.spec_from_file_location("prereg_index", ROOT / "benchmark" / "prereg" / "index.py")
         mod = importlib.util.module_from_spec(spec)

@@ -174,7 +174,7 @@ def test_audit_the_reader_trees(monkeypatch):
     assert _statuses(spec) == NEITHER
 
 
-def test_limits(monkeypatch):
+def test_limits(monkeypatch, limit_1000):
     spec = schemes.load(ROE)
     nf = spec["scheme"]["numerical_flux"]
     original = nf[1]

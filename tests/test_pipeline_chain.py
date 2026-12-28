@@ -114,15 +114,6 @@ def test_lagrangian_equations_and_discrete_lagrangian_by_hand(n):
 
 # --- the recursion limit ---
 
-@pytest.fixture
-def limit_1000():
-    """Python's default limit, whatever an earlier test left. Yields a function that sets it again."""
-    before = sys.getrecursionlimit()
-    sys.setrecursionlimit(1000)
-    yield lambda: sys.setrecursionlimit(1000)
-    sys.setrecursionlimit(before)
-
-
 def test_the_recursion_limit_is_as_before_after_each_deep_function(limit_1000):
     d = derived()
     assert sys.getrecursionlimit() == 1000
