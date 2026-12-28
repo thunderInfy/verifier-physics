@@ -1,0 +1,15 @@
+{
+ "flux": "sw_flux",
+ "speeds": "sw_speeds",
+ "interface_speeds": "outer",
+ "left": "to_left",
+ "right": "to_right",
+ "state_valid": "state_ok",
+ "parameters_valid": "params_ok",
+ "roles": {"u": "state", "p": "parameters", "l": "left", "r": "right"},
+ "admissible": {
+  "positive": {"h": "h", "g": "g"},
+  "free": {"v": "m / h"},
+  "back": {"m": "h * v"}
+ }
+}
