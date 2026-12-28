@@ -10,6 +10,10 @@ committed. Only times differ. No tracked file changed in the worktree.
 - **It was not a `git clone`.** In our session a local clone and `git archive` were both refused by permissions. We used a fresh worktree at
   the commit in an empty folder under /tmp, made with `git worktree add --detach`. It holds the tracked files only, but it shares the
   object store of the repository it came from. So cloning from the public address is untested.
+  Later the same day: a [GitHub run](https://github.com/thunderInfy/verifier-physics/actions/runs/52311014425) fetched commit da3605fa
+  from the public address with GitHub's checkout action (that one commit, not a full `git clone`) onto a new machine. Our script
+  `papers/exact-step-limits/check_lean.py` compiled the Lean files of the last three commands below there. Of the ten
+  commands it ran only `uv sync` and `lake exe cache get`. It is not an independent reproduction, and we have still not run a plain `git clone`.
 - Empty at the start: the package cache, the general cache folder and the Mathlib cache were new folders of our own. There was no `.venv` and no `lean/.lake`.
 - Not fresh: uv, elan, the Lean toolchain and a CPython 3.12.15 were already installed.
 
@@ -60,7 +64,8 @@ so its time probably includes reading Mathlib from disk for the first time. The 
 7. The root README gives no clone command. It starts at `uv sync`.
 
 ## Not run
-- `git clone` from the public address: untested, for the reason above.
+- `git clone` from the public address: untested, for the reason above. Later the same day: GitHub fetched one commit from there; see the note in
+  "What was fresh and what was not".
 - `lake build` and the test suite in the fresh worktree: the milestone's commands do not need them.
 - `check_variable_dt.py`, `check_notebook_runs.py`, `check_notebook_cfl.py`, `check_fan_rate.py`, `check_shock_rate.py` and `check_jump_run.py`: their
   Lean files were compiled by `check_jump_time.py`, but the scripts themselves were not run.

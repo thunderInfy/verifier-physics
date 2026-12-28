@@ -21,7 +21,9 @@ The bound covers the notebook's three data, (2, 1), (1, 2) and (−1, 2), whose 
 
 ## Commands
 First clone the repository, https://github.com/thunderInfy/verifier-physics; we ran the commands from a checkout, a fresh worktree with
-empty package and Mathlib caches, not from a clone, so cloning from the public address is untested.
+empty package and Mathlib caches, not from a clone. On 2026-12-28 a [GitHub run](https://github.com/thunderInfy/verifier-physics/actions/runs/52311014425)
+fetched commit da3605fa from the public address onto a new machine and compiled the Lean files of steps 6 to 8 with another script of ours,
+`papers/exact-step-limits/check_lean.py`. Of the eight commands below it ran only steps 1 and 5. We have not run a plain `git clone`.
 
 Run each from the root of the repository, in this order. You need [uv](https://docs.astral.sh/uv/); steps 5 to 8 also need
 [elan](https://github.com/leanprover/elan) and about 8 GB of disk. Times: 4 CPUs, 15 GB RAM, on 2026-12-28, in that
