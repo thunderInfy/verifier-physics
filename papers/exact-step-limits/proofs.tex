@@ -3,7 +3,7 @@
 
 The proofs, programs and records are in the public repository \url{https://github.com/thunderInfy/verifier-physics}. The paths
 in Table~\ref{tab:proofs} are those of commit \texttt{b5fa56c7}, with four exceptions:
-\texttt{5d3be145} for the row on MUSCL with Euler, RK2 and RK3; \texttt{da418679} for \texttt{ClassLimitFull.lean},
+\texttt{040c6d0d} for the row on MUSCL with Euler, RK2 and RK3; \texttt{da418679} for \texttt{ClassLimitFull.lean},
 \texttt{LimitFormula.lean}, \texttt{Uncut.lean} and the limiter tool; \texttt{d5ba77cf} for \texttt{ClassLimitTV.lean}; and
 \texttt{6a75844b} for \texttt{AnyFlux.lean}. The sha256 of the
 tool's files is recorded with the results in \path{limit-tool/heldout/}; that of \texttt{limit\_tool.py} begins with
@@ -50,7 +50,7 @@ Excess at $0.9$ & \path{milestone-order2/exact-limit-lean/Excess.lean} & \path{e
 MUSCL-Hancock & \path{muscl-hancock/lean/RusanovLimit.lean}, \path{muscl-hancock/lean/GodunovLimit.lean} &
 \path{exact_limit} in each\\
 MUSCL, Euler, RK2 and RK3, $2/3$ & \path{lean/PhysVerify/BurgersRange.lean} & \path{euler_step_limit},
-\path{rk2_step_limit}, \path{rk3_step_limit}; failure: \path{rk2_fails}, \path{rk3_fails}\\
+\path{rk2_step_limit}, \path{rk3_step_limit}; failure: \path{rk2_fails}, \path{rk3_fails}; \path{rk3_range_iff}\\
 \addlinespace
 Roe, one step & \path{next-paper/roe-limit-lean/Limit.lean} & \path{result}\\
 Roe, whole run & \path{next-paper/roe-run-lean/Run.lean} & \path{run_ends}, \path{no_cfl_limit_for_a_run}\\
