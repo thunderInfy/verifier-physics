@@ -82,7 +82,7 @@ HEAD = """import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.SpecialFunctions.Pow.NNRpow
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic
 
 /-! Written by research/code-audit/lean_witness.py. Source file sha256: {sha}
@@ -99,10 +99,11 @@ noncomputable section
 """
 
 HELP = """
-theorem deriv_poly {f : ℝ → ℝ} {t0 : ℝ} (a b c : ℝ) (h : ∀ t, f t = a + b * t + c * t ^ 2) :
-    deriv f t0 = b + 2 * c * t0 := by
-  rw [show f = fun t => a + b * t + c * t ^ 2 from funext h]
-  have := (((hasDerivAt_id t0).const_mul b).const_add a).add (((hasDerivAt_id t0).pow 2).const_mul c)
+theorem deriv_poly {f : ℝ → ℝ} {t0 : ℝ} (a b c g : ℝ) (h : ∀ t, f t = a + b * t + c * t ^ 2 + g * t ^ 3) :
+    deriv f t0 = b + 2 * c * t0 + 3 * g * t0 ^ 2 := by
+  rw [show f = fun t => a + b * t + c * t ^ 2 + g * t ^ 3 from funext h]
+  have := ((((hasDerivAt_id t0).const_mul b).const_add a).add (((hasDerivAt_id t0).pow 2).const_mul c)).add
+    (((hasDerivAt_id t0).pow 3).const_mul g)
   refine (this.congr_deriv ?_).deriv
   simp; ring
 
@@ -158,23 +159,28 @@ def write(model, hit: dict, prop: str, sha: str) -> str:
     out.append(HELP)
     out.append(f"def P : Fin {m} → ℝ := {vec(st[q] for q in model.params)}\n"
                f"def U : Fin {n} → ℝ := {vec(st[q] for q in model.state)}\n")
+    entries = [("P", i, st[q]) for i, q in enumerate(model.params)] + [("U", i, st[q]) for i, q in enumerate(model.state)]
+    out.append("\n".join(f"theorem {v}_{i} : {v} {i} = {num(x)} := rfl" for v, i, x in entries) + "\n")
+    at = ", ".join(f"{v}_{i}" for v, i, _ in entries)  # simp does not evaluate ![..] at a numeral in every position
     J = [[None] * n for _ in range(n)]
     for j, q in enumerate(model.state):
         lines = []
         for i, f in enumerate(model.flux):
             g, t0 = laurent(T, f, {**st, q: None}), st[q]
-            if not set(g) <= {-2, -1, 0, 1, 2}:
-                raise SystemExit(f"power outside -2..2 in the flux: {sorted(g)}")
-            c = [num(g.get(k, 0)) for k in (0, 1, 2, -1, -2)]
+            if not set(g) <= {-2, -1, 0, 1, 2, 3}:
+                raise SystemExit(f"power outside -2..3 in the flux: {sorted(g)}")
+            c = [num(g.get(k, 0)) for k in (0, 1, 2, 3, -1, -2)]
             J[i][j] = sum(k * v * t0 ** (k - 1) for k, v in g.items() if k)
-            unfold = "simp [flux, P, U, Function.update_apply]"
+            unfold = f"simp [flux, {at}, Function.update_apply]"
             if g.keys() & {-1, -2} or any(T.nodes[k][0] == "/" and q in T.variables([T.nodes[k][2]])
                                           for k in T.reach([f])):
-                call = (f"deriv_laurent (by norm_num [U]) {' '.join(c)} (fun t ht => by "
+                if 3 in g:
+                    raise SystemExit("a cube and a quotient in one variable")
+                call = (f"deriv_laurent (by norm_num [{at}]) {' '.join(c[:3] + c[4:])} (fun t ht => by "
                         f"{unfold} <;> field_simp <;> ring)")
             else:
-                call = f"deriv_poly {' '.join(c[:3])} (fun t => by {unfold} <;> ring)"
-            lines.append(f"  · exact ({call}).trans\n      (by norm_num [U])")
+                call = f"deriv_poly {' '.join(c[:4])} (fun t => by {unfold} <;> ring)"
+            lines.append(f"  · exact ({call}).trans\n      (by norm_num [{at}])")
         out.append(f"theorem col{j} (i : Fin {n}) : jac P U i {j} = "
                    f"({vec(J[i][j] for i in range(n))} : Fin {n} → ℝ) i := by\n  fin_cases i\n" + "\n".join(lines) + "\n")
     rows = ",\n    ".join(vec(r) for r in J)
@@ -182,13 +188,13 @@ def write(model, hit: dict, prop: str, sha: str) -> str:
     out.append("theorem jac_eq : jac P U = J := by\n  ext i j\n  fin_cases j\n" + "\n".join(
         f"  · exact (col{j} i).trans (by fin_cases i <;> rfl)" for j in range(n)) + "\n")
     out.append("theorem admissible : Admissible P U := by\n  unfold Admissible\n"
-               "  refine ⟨" + ", ".join(["?_"] * len(cond)) + "⟩ <;> norm_num [P, U]\n")
+               "  refine ⟨" + ", ".join(["?_"] * len(cond)) + "⟩ <;> norm_num [" + at + "]\n")
     x = F(hit["x"])
     M = recheck.shifted(J, x)
     if prop == "b":
         mu = [F(v) for v in hit["stated"]]
         out.append(f"theorem mu_eq : mu P U = {vec(mu)} := by\n  ext i\n  fin_cases i <;> "
-                   "norm_num [mu, P, U, min_def, max_def]\n")
+                   f"norm_num [mu, {at}, min_def, max_def]\n")
         out.append("theorem not_b : ¬ ∀ p u, Admissible p u → (jac p u).charpoly = ∏ i, (X - C (mu p u i)) := by\n"
                    f"  intro H\n  have h := congrArg (Polynomial.eval {num(x)}) (H P U admissible)\n"
                    "  rw [Matrix.eval_charpoly, jac_eq, mu_eq, Polynomial.eval_prod] at h\n"
@@ -201,10 +207,16 @@ def write(model, hit: dict, prop: str, sha: str) -> str:
             k = mu.index(x)
             out[-1] += (f"\n  rw [Finset.prod_eq_zero (Finset.mem_univ ({k} : Fin {n})) (by norm_num)] at h\n"
                         "  exact Matrix.det_ne_zero_of_left_inverse inverse h\n")
-            out.insert(-1, f"def B : Matrix (Fin {n}) (Fin {n}) ℝ := ![\n    {rows}]\n")
-            out.insert(-1, f"theorem inverse : B * (Matrix.scalar (Fin {n}) {num(x)} - J) = 1 := by\n  ext i j\n"
-                       "  fin_cases i <;> fin_cases j <;>\n"
-                       "    norm_num [B, J, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply, Matrix.diagonal_apply]\n")
+            rational = f"Matrix (Fin {n}) (Fin {n}) ℚ"
+            shifted = ",\n    ".join(vec(r) for r in M)
+            # The product is checked over ℚ by evaluation in the kernel, then carried to ℝ. Doing the n² entries of the
+            # product over ℝ with norm_num took minutes for n = 12.
+            out.insert(-1, f"def B : {rational} := ![\n    {rows}]\n\ndef M : {rational} := ![\n    {shifted}]\n")
+            out.insert(-1, "theorem inverse_rat : B * M = 1 := by decide +kernel\n")
+            out.insert(-1, f"theorem shifted : Matrix.scalar (Fin {n}) {num(x)} - J = M.map (Rat.castHom ℝ) := by\n"
+                       "  ext i j\n  fin_cases i <;> fin_cases j <;> norm_num [J, M, Matrix.diagonal_apply]\n")
+            out.insert(-1, f"theorem inverse : B.map (Rat.castHom ℝ) * (Matrix.scalar (Fin {n}) {num(x)} - J) = 1 := by\n"
+                       "  rw [shifted, ← Matrix.map_mul, inverse_rat]\n  simp\n")
         else:
             _, v = recheck.eliminate(M)
             out[-1] += ("\n  have h0 : (Matrix.scalar _ " + num(x) + " - J).det = 0 :=\n"
@@ -221,7 +233,7 @@ def write(model, hit: dict, prop: str, sha: str) -> str:
                    "    norm_num [V, J, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]\n")
         for name, val in zip(("s1", "s2"), hit["outer speeds"]):
             out.append(f"theorem {name}_eq : {name} P U U = {num(val)} := by\n"
-                       f"  norm_num [{name}, P, U, min_def, max_def, abs_of_nonneg]\n")
+                       f"  norm_num [{name}, {at}, min_def, max_def, abs_of_nonneg]\n")
         out.append(f"theorem Q_eq : Q P U {num(x)} = {num(hit['Q'])} := by\n  unfold Q\n  rw [s1_eq, s2_eq]\n"
                    "  norm_num [min_def, max_def]\n")
         out.append("theorem not_c : ¬ ∀ p u, Admissible p u → ∀ (x : ℝ) (v : Fin " + str(n) + " → ℝ), v ≠ 0 →\n"
@@ -233,8 +245,8 @@ def write(model, hit: dict, prop: str, sha: str) -> str:
 
 def vector_v(n, v) -> str:
     k = next(i for i, w in enumerate(v) if w)
-    return (f"def V : Fin {n} → ℝ := {vec(v)}\n\ntheorem V_ne : V ≠ 0 := by\n  intro h\n  have := congrFun h {k}\n"
-            "  norm_num [V] at this\n")
+    return (f"def V : Fin {n} → ℝ := {vec(v)}\n\ntheorem V_ne : V ≠ 0 := by\n  intro h\n"
+            f"  have e : V {k} = {num(v[k])} := rfl\n  rw [h] at e\n  norm_num at e\n")
 
 
 def solve(A, y) -> list:
@@ -267,8 +279,9 @@ def main():
         st = {k: F(v) for k, v in hit["state"].items()}
         hit["outer speeds"] = evaluate.exact(model.T, model.s, {
             **st, **{q + t: st[q] for q in model.state for t in ("@L", "@R")}})
+    text = write(model, hit, prop, r["sha256"])
     with open(target, "w") as f:
-        f.write(write(model, hit, prop, r["sha256"]))
+        f.write(text)
 
 
 if __name__ == "__main__":
