@@ -22,7 +22,7 @@ which prove nothing), OPEN. Two more since 2026-12-23, both over the real number
   λ_k s_{k−1} ≤ κ for k ≥ 1, and Σλ_k Δx ≤ T.
 
 **What stays trusted.** That the transcription matches the Python source (READ, line numbers in `JumpRun.lean`, and TESTED, see "The test of the
-transcription"; not proved). That the fan and the shock are *the* entropy solutions (CITED). That the logged steps are the ones PyClaw accepted (READ: the log is written after the acceptance test).
+transcription"; not proved). That the fan and the shock are the *only* entropy solutions for their data (CITED, Kruzkov 1970; that they are entropy solutions is proved in Lean, `EntropySolution.lean`). That the logged steps are the ones PyClaw accepted (READ: the log is written after the acceptance test).
 Floating point is not modelled. For the second proof only: that PyClaw's control satisfies `Control`, and steps 9 and 10. The verdict of this
 note is therefore "covered", not VERIFIED.
 
@@ -56,7 +56,8 @@ Python kernel, `extrap` at both ends. The time-step settings are PyClaw's defaul
 The error is the integral over the window of |run − entropy solution from the jump at x0|.
 
 **Labels of Statement N.** Proved in Lean for real numbers: `pyclaw_jump_bound`, one theorem with everything below inside. READ and
-TESTED, not proved: the transcription. CITED: fan and shock are the entropy solutions. Floats not modelled. In detail:
+TESTED, not proved: the transcription. Proved in Lean, in `EntropySolution.lean`: fan and shock are
+entropy solutions. CITED: each is the only one. Floats not modelled. In detail:
 - *The scheme*, a jump on a cell face, and given steps with 0 ≤ λ_k and λ_k·|cell| ≤ 1 on the window. At the end t_n
   of a step the error is at most |a − b|√(M·t_n·Δx): `fan_rate` for a < b; `shock_rate` for a > b under (E), where the shock may leave the
   window. Inside a step it is at most |a − b|(√(M·t·Δx) + Δx): `fan_rate_between`,
@@ -67,7 +68,9 @@ TESTED, not proved: the transcription. CITED: fan and shock are the entropy solu
   the wrong side, |a − b|e is added: `pyclaw_jump_bound_near`.
 - *The code's step* is (G): `pyRun_eq_windowRun`, for the step with the fix and `extrap` ghost cells as transcribed (READ and TESTED).
 - *PyClaw's accepted steps satisfy (A)* if `cfl_max` ≤ 1 and Δt ≥ 0: `accepted_of_pyAccepted` (below).
-- *CITED*: the explicit fan and the explicit shock, against which Lean measures the error, are the entropy solutions.
+- *The exact solution*: the explicit fan and the explicit shock, against which Lean measures the error, are entropy solutions of Burgers' equation
+  with these initial data, in the sense of Kruzkov (1970), on the whole line: `jumpSolution_shift_isEntropySolution` (`EntropySolution.lean`).
+- *CITED*, not proved: each is the only entropy solution for its data (Kruzkov 1970).
 - *Not covered*: floating-point numbers, and a > 0 > b.
 
 So on any grids Δx → 0 with a, b, T fixed, the error up to τ tends to 0, uniformly in t ≤ τ, with this rate. The steps, κ, `max_steps` and
@@ -462,8 +465,8 @@ printed as "default of setup(), not given". An unknown name is an error.
 | BA-05 parts 2 and 3 ((−1, 2) without the fix) | no: the flux is not Godunov's there |
 
 ## Built, for all three data
-1. `jump_route`: Statement N decided on one run, with the bound in the report. It is the only route for a variable step; for a fixed step it is
-   printed before the cited theorem's result.
+1. `jump_route`: Statement N decided on one run, with the bound in the report. It is the only route for a variable step; for a fixed step it
+   decides when it holds and PyClaw's clock reached T, with the cited theorem's result beside it (`with_jump_route` has the full rule).
 2. Explicit arguments for q_l, q_r, N, `efix`, as above.
 3. `efix=False` with a, b ≥ 0 (or both ≤ 0) gives the same run on any grid, by Proposition B. The route accepts it then, and only then.
 

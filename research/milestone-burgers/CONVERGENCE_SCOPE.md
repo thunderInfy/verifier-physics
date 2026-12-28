@@ -392,10 +392,16 @@ at most |a − b|(√(MτΔx) + (3/2)Δx) at every time up to τ, the time the r
 is proved in Lean for PyClaw's step and Courant number as we transcribed them, for steps with a Courant number of at most 1, with the jump
 anywhere in its cell (`pyclaw_jump_bound`, JumpRun.lean). Steps that PyClaw accepts are such steps if `cfl_max` ≤ 1; the route refuses a larger
 `cfl_max`. Read and tested, not proved: the transcription matches PyClaw's source. The test is 5,120 cases in exact fractions with 0
-differences, on a stand-in for NumPy arrays and without PyClaw's full driver (NOTEBOOK_RUNS_STATEMENT.md, "The test of the transcription"). Cited: the fan and the shock are the entropy solutions. The conditions are decided exactly on
+differences, on a stand-in for NumPy arrays and without PyClaw's full driver (NOTEBOOK_RUNS_STATEMENT.md, "The test of the transcription"). The fan and the shock are
+entropy solutions of Burgers' equation with these data, in the sense of Kruzkov (1970): proved in Lean (`jumpSolution_shift_isEntropySolution`,
+EntropySolution.lean). Cited, not proved: each is the only one (Kruzkov 1970). The conditions are decided exactly on
 the run's settings and step log. Float rounding is not modelled.
-- *Fixed step.* The report prints our bound first and the cited theorem beside it, with H10 still ARGUED there. The cited theorem alone decides the
-  verdict and the exit code, as before.
+- *Fixed step.* When our bound holds and PyClaw's clock reached T, our bound decides the verdict and the exit code, also where the cited theorem
+  does not cover the run or leaves it undecided. The cited theorem's result is printed beside it, with H10 still ARGUED there. When the clock
+  ended before T, even by rounding only, our bound covers less than was asked: if the cited theorem covers the run, that result stays (exit 0),
+  else the run is COVERED up to the earlier time, with exit 3. `setup_fixed_step.py` ends 6.4e-15 before T, so the cited theorem still decides it.
+- *What the two say.* The cited theorem: the scheme converges as Δx → 0. Our bound: how large the error on this grid can be, in real
+  arithmetic, up to the time reached. The report says which one decided (`decided_by`).
 - *Variable step.* Only our bound can cover the run. The report exits 0 if the run reached T, and 3 if it is covered only up to an earlier time.
 
  The route is for one jump a | b with a ≤ 0 or b ≥ 0, and for constant data. An older proof through [OS]

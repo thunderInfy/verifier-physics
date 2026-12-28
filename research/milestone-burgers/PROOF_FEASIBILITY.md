@@ -13,6 +13,8 @@ accepted it here; **[read]** we read the source, and compiled nothing; **[judgem
 - **[judgement]** The rest is one long lemma (E1), several routine ones, and a move of our Lean pin. No step looks open.
 - **The jump of setup_fixed_step.py does not need the general theorem.** `FanRate.lean` already proves convergence to the
   fan, with a rate. What stays cited there is one sentence, "the fan is the entropy solution". See "Short route".
+  (Since then, 2026-12-28: `EntropySolution.lean` proves that the fan and the shock are entropy solutions, by the direct way
+  there. That each is the only one is still cited.)
 
 **The library was not built.** Cloning it was refused in this session, so its axioms are unknown to us and every
 statement about it is [read]. Building it is the first thing to do before relying on it.
