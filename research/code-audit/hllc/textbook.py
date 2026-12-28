@@ -12,6 +12,7 @@ from fractions import Fraction as Q
 from math import isqrt
 import random
 
+import numpy as np
 import sympy as sp
 
 
@@ -373,6 +374,7 @@ def h12(c, WL, WR, g):
 
 @check(states, 600, 13)
 def h13(c, WL, WR, g):
+    """Samples only. On the C file a pass here is TESTED, never VERIFIED: see H13 in PROPERTIES.md."""
     for a, b in ((WL, WR), (WL, WL), (WL, mirror(WL))):
         SL, SR = c.speeds(a, b, g)
         c.F(a, b, SL, SR, g)                                      # run() counts a division by zero as a failure
@@ -474,6 +476,10 @@ MISTAKES = [
             speeds=_speeds(lambda uL, aL, uR, aR: (max(uL - aL, uR - aR), max(uL + aL, uR + aR)))),
     mistake("speeds: SL from the left, SR from the right only",
             speeds=_speeds(lambda uL, aL, uR, aR: (uL - aL, uR + aR))),
+    mistake("speeds: no sound speed, SL = min(uL, uR), SR = max(uL, uR)",
+            speeds=_speeds(lambda uL, aL, uR, aR: (min(uL, uR), max(uL, uR)))),
+    mistake("S*: numerator and denominator both with flipped sign",
+            sstar=_sstar(lambda pL, pR, mL, mR, uL, uR: pL - pR - mL * uL + mR * uR, lambda mL, mR: mR - mL)),
 ]
 
 
@@ -714,7 +720,28 @@ def example_shock_outside():
     return res, S, T.speeds(WL, WR, g)[0]
 
 
+def float_probe(k):
+    """The common speeds and the textbook flux at a/|u| = 10^-k on the left, in doubles and exactly.
+
+    g = 7/5, WL = (1, -1, 0, 10^-2k / g), WR = (1, 1, 0, 1/g), so aL = 10^-k and aR = 1.
+    Returns ((mL, flux) in numpy doubles, (mL, flux) as fractions). Python only: no C code is run here.
+    """
+    g = Q(7, 5)
+    WL, WR = (Q(1), Q(-1), Q(0), Q(1, 100**k) / g), (Q(1), Q(1), Q(0), 1 / g)
+    SL, SR = T.speeds(WL, WR, g)
+    exact = WL[0] * (SL - WL[1]), T.F(WL, WR, SL, SR, g)
+    g, WL, WR = np.float64(7) / 5, tuple(map(np.float64, WL)), tuple(map(np.float64, WR))
+    aL, aR = (np.sqrt(g * W[3] / W[0]) for W in (WL, WR))
+    SL, SR = min(WL[1] - aL, WR[1] - aR), max(WL[1] + aL, WR[1] + aR)
+    with np.errstate(all="ignore"):
+        return (WL[0] * (SL - WL[1]), T.F(WL, WR, SL, SR, g)), exact
+
+
 if __name__ == "__main__":
+    print("Floating point: a/|u|, mL and energy flux in doubles, then exact")
+    for k in range(2, 21):
+        (m, F), (me, Fe) = float_probe(k)
+        print(f"  1e-{k:02d}: {m:.17g} {F[3]:.17g} | {float(me):.17g} {float(Fe[3]):.17g}")
     print("Proofs (identities)")
     for k, f in PROOFS.items():
         e = f()

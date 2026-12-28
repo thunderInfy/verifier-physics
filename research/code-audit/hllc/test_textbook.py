@@ -64,6 +64,21 @@ def test_examples():
     assert not any(jump) and (S, common) == (-2, Q(-11, 8))
 
 
+def test_floating_point_example():
+    """The Floating point section of PROPERTIES.md: its table, and NaN exactly where uL-aL rounds to uL."""
+    text = (pathlib.Path(__file__).parent / "PROPERTIES.md").read_text().split("## Floating point")[1].split("\n## ")[0]
+    rows = [[x.strip() for x in line.strip("|").split("|")] for line in text.splitlines() if line.startswith("| 1e-")]
+    assert len(rows) == 6
+    for a, double, exact in rows:
+        (_, F), (m, Fe) = t.float_probe(int(a[3:]))
+        assert m == -Q(a)
+        assert float(f"{F[3]:.7e}") == float(double) or (F[3] != F[3] and double == "NaN")
+        assert float(f"{float(Fe[3]):.7e}") == float(exact)
+    for k in range(2, 21):
+        (m, F), _ = t.float_probe(k)
+        assert (m == 0) == bool(F[3] != F[3]) == (k >= 16)
+
+
 def d_at_rest(b, c):
     """D on path L* at u = 0, a = 1, with SL = -b, SR = c."""
     W, g = (Q(1), Q(0), Q(0), Q(3, 5)), Q(5, 3)
