@@ -57,13 +57,15 @@ class Failure(Exception):
 
 @contextlib.contextmanager
 def loaded(script: Path):
-    """The names of one of our check scripts. The scripts share file names (check.py), so what they import is forgotten."""
-    path, modules = list(sys.path), dict(sys.modules)
+    """The names of one of our check scripts. The scripts share file names (check.py), so what they import is forgotten.
+    A script may raise the recursion limit (roe-lean loads a program that sets 20000); the old limit is put back."""
+    path, modules, limit = list(sys.path), dict(sys.modules), sys.getrecursionlimit()
     sys.path.insert(0, str(script.parent))
     try:
         yield runpy.run_path(str(script))
     finally:
         sys.path[:] = path
+        sys.setrecursionlimit(limit)
         for name in set(sys.modules) - set(modules):
             if str(RESEARCH) in str(getattr(sys.modules[name], "__file__", None)):
                 del sys.modules[name]
