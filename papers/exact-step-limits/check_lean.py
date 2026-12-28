@@ -228,7 +228,8 @@ def lean(folder: Path, packages: Path, module: str, text: str) -> tuple[int, str
     return code, log.read_text(errors="replace"), time.monotonic() - start, used.ru_maxrss / 1e6
 
 
-def run_chain(chain: str, entries: list[dict], packages: Path) -> list[tuple[str, str, str, float]]:
+def run_chain(chain: str, entries: list[dict], packages: Path, after=None) -> list[tuple[str, str, str, float]]:
+    """One row for each listed name. after(folder) is called while the compiled files still exist (replay/replay.py)."""
     texts, rows, seconds = CHAINS[chain](), [], {}
     print(f"\n== {chain}: {len(texts)} modules", flush=True)
     for e in entries:
@@ -252,6 +253,8 @@ def run_chain(chain: str, entries: list[dict], packages: Path) -> list[tuple[str
                 raise Failure(f"{e['file']}: Lean exited {code} on the axioms question")
             for name, axioms in parse(out, e["module"], e["theorems"], e.get("definitions", [])).items():
                 rows.append((e["file"], name, ", ".join(axioms) or "none", seconds[e["module"]]))
+        if after:
+            after(Path(tmp))
     return rows
 
 
