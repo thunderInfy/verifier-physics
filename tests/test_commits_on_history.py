@@ -106,6 +106,10 @@ OFF_HISTORY = {
                 "lean_measured_key_aa0afd137c95.json: the Lean run with the SSP-RK2 range theorem and the step limits "
                 "(lean/PhysVerify/BurgersRange.lean, 2026-12-26), on a work branch that the merge gate may "
                 "rebase; its twin on main is computed (paper_numbers.measured_twin)"),
+    "bbf1d74": ("papers/scheme-claims/lean_measured_bbf1d74.json commit and file_commit and the measured commit of "
+                "lean_measured_key_1f53aa2ca44a.json: the Lean run with the SSP-RK3 range theorem on all of (2/3, 1) "
+                "(lean/PhysVerify/BurgersRange.lean, 2026-12-28), on a work branch that the merge gate may "
+                "rebase; its twin on main is computed (paper_numbers.measured_twin)"),
     "c23080f": ("benchmark/prereg/20261212T101500Z (J0 depot correction): J0 run 1's commit on its work branch, "
                 "rebased when J0 was carried onto main (now the commit 'J0 run 1 (entry 20261212T083100Z) ...'); the "
                 "J0 RECORD names run 1 by its j0_results.json sha256 instead and says why"),

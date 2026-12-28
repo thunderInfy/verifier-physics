@@ -433,10 +433,15 @@ def test_lean_stores_are_named_explicitly():
     possible): lean_measured_key_aa0afd137c95.json, in one link at the same key. The theorem files and the
     registry's meaning theorems are those of the run at 37bbfc1, on the same machine type; the citations gain four range
     theorems.
+    Since 2026-12-28 the store on main is carried from a real run at bbf1d74 (lean/PhysVerify/BurgersRange.lean, the
+    failure of the SSP-RK3 range on all of (2/3, 1), changed the Lean project, so no carry was possible):
+    lean_measured_key_1f53aa2ca44a.json, in one link at the same key. The theorem files, the registry's meaning
+    theorems and the citations are those of the run at d4c8840 (the new theorem, BurgersRange.rk3_range_iff, is not
+    cited). This run was made on a GCP e2-standard-8, as the runs before 738d619 were.
     The development pin keeps lean_measured_key_ef0b8276dd4a.json."""
     pn = _paper_numbers()
-    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_aa0afd137c95.json"
-    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_d4c8840.json"
+    assert pn.PAPER_STORE.name == "lean_measured_b2cafbe.json" and pn.MAIN_STORE.name == "lean_measured_key_1f53aa2ca44a.json"
+    assert pn.FIXED_STORE.name == "lean_measured_fee9d14.json" and pn.MAIN_MEASURED_STORE.name == "lean_measured_bbf1d74.json"
     run3, cur8 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("1fdf6d7", "key_e2316d916ce1"))
     c13 = cur8["carried"]
     assert (c13["from"], c13["measured_store"], c13["theorems_rerun"], len(c13["chain"])) == (
@@ -585,7 +590,8 @@ def test_lean_stores_are_named_explicitly():
     assert {t["status"] for t in new.values()} == {"accepted"}
     assert cur22["registry"] == run8["registry"] and cur22["theorems"] == run8["theorems"]
     assert len(cur22["theorems"]) == c27["theorems_carried"] == 688
-    run9, cur23 = (json.loads(p.read_text()) for p in (pn.MAIN_MEASURED_STORE, pn.MAIN_STORE))
+    run9, cur23 = (json.loads(p.read_text()) for p in (
+        PAPER / "lean_measured_d4c8840.json", PAPER / "lean_measured_key_aa0afd137c95.json"))
     c28 = cur23["carried"]
     assert (c28["from"], c28["measured_store"], c28["theorems_rerun"], len(c28["chain"])) == (
         "lean_measured_d4c8840.json", "lean_measured_d4c8840.json", 0, 1)
@@ -601,6 +607,20 @@ def test_lean_stores_are_named_explicitly():
     assert {t["status"] for t in new.values()} == {"accepted"}
     assert cur23["registry"] == run9["registry"] and cur23["theorems"] == run9["theorems"]
     assert len(cur23["theorems"]) == c28["theorems_carried"] == 688
+    run10, cur24 = (json.loads(p.read_text()) for p in (pn.MAIN_MEASURED_STORE, pn.MAIN_STORE))
+    c29 = cur24["carried"]
+    assert (c29["from"], c29["measured_store"], c29["theorems_rerun"], len(c29["chain"])) == (
+        "lean_measured_bbf1d74.json", "lean_measured_bbf1d74.json", 0, 1)
+    assert c29["from_key"] == run10["key"] == cur24["key"] != cur23["key"] and "carried" not in run10
+    assert (c29["claims_changed"], c29["checks_changed"], c29["theorems_dropped"]) == ([], [], 0)
+    assert set(run10["theorems"]) == set(cur23["theorems"])
+    assert {t["status"] for t in run10["theorems"].values()} == {"accepted"}
+    assert run10["registry"]["theorems"] == cur23["registry"]["theorems"]
+    new, old = run10["registry"]["citations"], cur23["registry"]["citations"]
+    assert new == old and len(new) == 22          # no citation changed: name, axioms and status of each are the same
+    assert {t["status"] for t in new.values()} == {"accepted"}
+    assert cur24["registry"] == run10["registry"] and cur24["theorems"] == run10["theorems"]
+    assert len(cur24["theorems"]) == c29["theorems_carried"] == 688
     run2, cur2 = (json.loads((PAPER / f"lean_measured_{c}.json").read_text()) for c in ("61e36eb", "key_9df7d9435cbd"))
     c7 = cur2["carried"]
     assert (c7["from"], c7["measured_store"], c7["theorems_rerun"], len(c7["chain"])) == (
@@ -1200,7 +1220,7 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     """What "the stored Lean answers belong to this code" means, in a form that a rebase of the branch cannot
     break: the key of paper_numbers.MAIN_STORE equals the Lean key computed from HEAD (the git tree ids of
     measure_lean.KEY_PATHS, the toolchain, the Mathlib rev), and the file is named after that key, not after a
-    commit. It is a carried store: no theorem re-run, its records those of the run at d4c8840, whose store is the
+    commit. It is a carried store: no theorem re-run, its records those of the run at bbf1d74, whose store is the
     one paper_numbers.MAIN_MEASURED_STORE names. Nothing the paper prints is the commit the store was carried at: lean_current
     gives no commit for it, and neither numbers.tex nor main.tex contains that id. (That the theorem files HEAD
     writes are the ones that run compiled is what `measure_lean.py carry` checked when it wrote the file; it is
@@ -1211,7 +1231,7 @@ def test_the_store_on_main_is_carried_to_the_code_at_hand():
     assert pn.MAIN_STORE == ml.carried_path(store["key"]) and pn.MAIN_STORE.name.startswith("lean_measured_key_")
     assert ml.structure_problems(store, pn.MAIN_STORE.name) == []
     c = store["carried"]
-    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "d4c8840")
+    assert (c["theorems_rerun"], c["measured_store"], c["measured_commit"][:7]) == (0, pn.MAIN_MEASURED_STORE.name, "bbf1d74")
     out = _out("lean_current")
     assert "main: commit" not in out and "main: file commit" not in out
     assert (out["main: store"], out["main: key digest"]) == (pn.MAIN_STORE.name, ml.key_digest(ml.lean_key()))
@@ -1594,15 +1614,16 @@ def test_lean_status_vocabulary():
     assert (out["main: reconstruction specs"], out["main: reconstruction theorems"]) == ("8", "84")
     assert out["main: reconstruction accepted"] == out["main: reconstruction theorems"]
     assert (out["main: reconstruction order claims labelled"], out["main: reconstruction order claims decided"]) == ("69", "70")
-    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_aa0afd137c95.json", "fee9d14")
+    assert (out["main: store"], out["fixed: file commit"]) == ("lean_measured_key_1f53aa2ca44a.json", "fee9d14")
     assert "main: file commit" not in out          # named after its key: no commit of a branch is printed
-    assert (out["main: measured commit"], out["main: carried from"]) == ("d4c8840", "d4c8840")
+    assert (out["main: measured commit"], out["main: carried from"]) == ("bbf1d74", "bbf1d74")
     assert out["main: theorems re-run since the measured commit"] == "0"
     assert (out["fixed: measured commit"], out["fixed: carried from"]) == ("fee9d14", "not carried")
-    # the run of 2026-12-26 was made on a smaller machine than the earlier ones, and the paper says so
+    # the runs of 2026-12-26 were made on a smaller machine (e2-standard-4); the pin, the run after the two planner
+    # fixes and the run of 2026-12-28 that main reads are all of an e2-standard-8
     assert out["fixed: machine"] == out["b2cafbe: machine"] == _out("lean_replay")["host machine"] == "GCP e2-standard-8"
     assert json.loads((PAPER / "lean_measured_41167ab.json").read_text())["host"]["machine"] == "GCP e2-standard-8"
-    assert out["main: machine"] == "GCP e2-standard-4"
+    assert out["main: machine"] == "GCP e2-standard-8"
 
 
 def test_lean_table_separates_a_failed_proof_from_a_statement_proved_false():
@@ -2206,7 +2227,7 @@ def test_trust_section_says_which_searches_are_replayed_today():
 # and then the commit is on main). Which case holds is asked of git (paper_numbers.on_history) where it matters.
 OFF_HISTORY = {"0a6f383": "v3.translation.recorded, a commit id as a record of outside set 3 wrote it down",
                # its twin on main is computed (paper_numbers.measured_twin), so a rebase edits nothing here
-               "d4c8840": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
+               "bbf1d74": "the commit of the Lean run that the store on main is carried from: a work-branch commit, "
                           "off main if the merge's rebase gave it a new id; its twin on main is "
                           "paper_numbers.measured_twin()"}
 
@@ -3536,8 +3557,8 @@ def test_the_v4_pin_lean_run_keeps_its_row():
                  "for each reader",
                  "The fourth row is the re-measurement after, following that pin,",
                  "The run of the fourth row was made at commit",
-                 "The runs of the first three rows are of one machine, \\rn{lean.run.host}; the run of the fourth "
-                 "row is of another, \\rn{lean.main.machine}.",
+                 "The runs of the first three rows were made on \\rn{lean.run.host}; the run of the fourth row on "
+                 "\\rn{lean.main.machine}.",
                  "The store for current main is the fifth row.",
                  "means the fourth row, whose records the fifth row holds unchanged.",
                  "and the fourth row of Table~\\ref{tab:leanruns}) as they are at the commit the PDF was built from",
