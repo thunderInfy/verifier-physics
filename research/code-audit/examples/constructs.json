@@ -1,0 +1,5 @@
+[
+ {"name": "upwind", "file": "sound_flux.c", "function": "sound_flux", "positive": ["k", "d"]},
+ {"name": "damped", "file": "sound_flux.c", "function": "sound_flux", "positive": ["k", "d"], "defines": ["DAMP=0.5"]},
+ {"name": "central", "file": "sound_flux.c", "function": "sound_flux", "positive": ["k", "d"], "defines": ["CENTRAL"]}
+]
