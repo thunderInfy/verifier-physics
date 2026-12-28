@@ -38,11 +38,16 @@ class Model:
     def __init__(self, path: str, mapping: dict):
         self.path, self.map = path, mapping
         self.c = CFile(path)
+        for fn in [mapping[role] for role in (*ROLES, "state_valid", "parameters_valid") if role in mapping]:
+            for p in self.c.params(fn):
+                if not p.struct:
+                    raise Refused(f"{fn}: parameter {p.name} is not a pointer to a struct; a mapping gives roles to structs only")
         T = self.T = self.c.table
         roles = mapping["roles"]
-        out = {}
+        out, self.assumes = {}, []
         for role in ROLES:
             got = self.c.extract(mapping[role])
+            self.assumes += [{"function": mapping[role], **x} for x in got["assumes"]]
             env = {}
             for param, members in got["inputs"]:
                 kind = roles.get(param)
@@ -620,7 +625,7 @@ def audit(path: str, mapping: dict, samples=1000, limit=400, tries=200000, seed=
     with open(path, "rb") as f:
         sha = hashlib.sha256(f.read()).hexdigest()
     return plain({"sha256": sha, "n": model.n, "nodes": len(model.T.nodes),
-                  "decimal literals not exact in double": model.c.inexact, "extraction test": test,
+                  "decimal literals not exact in double": model.c.inexact, "assumes": model.assumes, "extraction test": test,
                   "properties": rows, "seconds": times})
 
 
@@ -645,6 +650,8 @@ def main():
     t = r["extraction test"]
     print(f"sha256 {r['sha256'][:12]}  n = {r['n']}  extraction: {t['bit-equal']}/{t['numbers compared']} bit-equal, "
           f"kinks {len(t['kinks'])}, missed sides {sum(len(k.get('missed', [])) for k in t['kinks'])}")
+    for x in r["assumes"]:
+        print(f"only if {' and '.join(x['apart'])} of {x['function']} do not overlap: {x['why']}")
     for k, row in r["properties"].items():
         print(f"({k}) {row['verdict']}", json.dumps({x: y for x, y in row.items() if x != "verdict"}))
     print("seconds", r["seconds"])

@@ -162,9 +162,9 @@ def test_planted_fault_is_caught(results, name):
 def path_test(file, change):
     c = CASES[file]
     signs = {**dict.fromkeys(c.get("positive", []), "pos"), **dict.fromkeys(c.get("nonneg", []), "nonneg")}
-    f, paths, names = branches.read(os.path.join(EXAMPLES, file), c["function"])
-    change(f.table, paths)
-    return branches.test_paths(f, c["function"], f.table, paths, names, signs, 200)["bad"]
+    f, r = branches.read(os.path.join(EXAMPLES, file), c["function"])
+    change(f.table, r["paths"])
+    return branches.test_paths(f, c["function"], f.table, r["paths"], r["names"], signs, 200)["bad"]
 
 
 def test_paths_that_overlap_or_leave_a_gap_are_caught():
@@ -273,7 +273,7 @@ REFUSED = [
     ("switch", "switch (1) { default: o->f = 1.0; }", "line 6: statement of kind Switch"),
     ("goto", "o->f = 1.0; if (a->x > 0.0) goto end; end: o->f = 2.0;", "line 6: statement of kind Goto"),
     ("empty statement", "o->f = 1.0; if (a->x > 0.0) ;", "line 6: statement of kind EmptyStatement"),
-    ("compound assignment in a branch", "o->f = 1.0; if (a->x > 0.0) o->f += 1.0;", r"line 6: assignment with \+="),
+    ("compound assignment for integers in a branch", "o->f = 1.0; if (a->x > 0.0) o->f %= 2.0;", "line 6: assignment with %="),
     ("output unset on one path", "if (a->x > 0.0) o->f = 1.0;", r"never sets o->f \[path: line 6: a->x > 0.0 is false\]"),
     ("output unset on an impossible path", "if (a->x > 0.0) o->f = 1.0; if (a->x <= 0.0) o->f = 2.0;",
      r"never sets o->f \[path: line 6: a->x > 0.0 is false, line 6: a->x <= 0.0 is false\]"),
