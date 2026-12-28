@@ -15,6 +15,25 @@ such data at state CFL number $c>0$ if and only if
 The cubic has one real root, $c_*\approx0.885433$. The root itself is safe, and for every $c$ above it some wet data gives a
 depth that is not positive. We proved this by hand and then in Lean.
 
+Here is an outline. Let $H$ be the depth of the middle cell, $y$ the size of its velocity in units of $\sqrt{gH}$, and for each
+neighbour let $r$ be the square root of its depth over $H$ and $d$ the velocity jump $v_R-v_L$ over $\sqrt{gH}$. With
+$b=\sqrt{(1+r^2)/2}$, the Roe middle depth is $zH$, where $z=b^2-rd/(2b)$. A face takes from the cell, per unit of $\lambda$ and
+relative to $H$, the depth
+\[
+  L=(P-Q)(1-z)+Q(1-r^2),\qquad 0\le Q\le P,
+\]
+where $P$ and $Q$ are the sizes of the two Roe speeds, each replaced by $0$ if it points out of the cell. The pair is wet exactly when
+$d<2(1+r)$, and this gives $1-z<(1-r^2)/2+r(1+r)/b$. The two faces share the velocity of the cell, and we measure $L$ in units
+of $\sqrt{gH}$. If $y\le\sqrt2$, the two losses together are at most $1+y^2/2\le1+y$. If $y>\sqrt2$, the face towards which the
+cell moves takes nothing from it, and the other face takes less than $(1+y)/c_*$, because
+\[
+  \frac1{c_*}=\max_{r>0}\ \frac{(1-r^2)\,b+2r(1+r)}{1+b+2r}\;>\;1 .
+\]
+Since $S\ge(1+y)\sqrt{gH}$, the cell loses less than its whole depth if $\lambda S\le c_*$. The inequality is strict because the
+wet condition is, so the root itself is safe. For the other direction take $g=1$ and two periodic cells with depths $1$ and $r^2$
+and velocities $-b-2ra$ and $-b+2a$, with $r$ at the maximum. As $a\to1$ from below, the pairs stay wet and the loss of the first
+cell per unit of $\lambda S$ tends to $1/c_*$.
+
 We tried once to find this limit automatically, and failed. One AI session was given the formulas and asked to write a program
 that brackets the limit and certifies the bracket. We had set two targets beforehand: a certified lower number of at least
 $0.8$, and a gap of at most $0.01$ to an exact failing case. The program returned $0.8325$ and a failing case at $0.885706$. It
@@ -27,17 +46,19 @@ aside because ``it is not possible to analyze its positivity''. Positive interme
 for positive cell averages~\cite[pp.~695, 700]{gallice2003}. Pelanti et al.~\cite{pelanti2011} give the Roe middle depth,
 eq.~(48), and a positivity lemma (Lemma~4.2) for the case that all middle depths are nonnegative. It covers wave CFL numbers up
 to $1/2$, where the \emph{wave CFL number} is $\lambda$ times the largest Roe wave speed at the interfaces. A few routine lines
-from (48) already give some positive limit on wet data, $1/5$ (by hand).
+from (48) already give some positive limit on wet data, $1/5$ (by hand): in the notation above, $1+r\le2b$ and the wet condition
+give $z>b^2-2r=\frac12(r-2)^2-\frac32$, so $1-z<\frac52$, each face takes at most $\frac52P$, and the two together less than $5S$.
 
 Four papers come closest. Murillo et al.~\cite[(73)]{murillo2006} define a local time step for a whole cell: its depth divided
 by the total rate at which its faces drain it. Equation~(49) of~\cite{murillo2009} is the same rule; we read an extra $\Delta t$
 in its denominator as a misprint. Both papers use the rule to redistribute the fluxes at a larger step, not to limit the step.
 Used as a limit for Roe's scheme without an entropy fix, it keeps the depth of the cell nonnegative for one step (one line,
-ours), and minimised over wet data (also ours) it gives $c_*$. Murillo and
+ours), and the infimum over wet data of the state CFL number it allows is $c_*$, which no wet data attain (also ours). Murillo and
 Garc{\'i}a-Navarro~\cite[(76), (77), (83)]{murillo2010} in 2010 and Murillo and
 Navas-Montilla~\cite[(214), (224)]{murillonavas2016} in 2016 restrict the time step by the data at one face when the Roe middle
 depth is negative, the first at subcritical and the second at supercritical faces. (For the second we cite the author copy.)
-Minimised over wet data, again by us, (214) gives $c_*$ too. For a negative middle depth at a subcritical face the 2016 paper
+For (214) the infimum over wet data is $c_*$ too, again by our own calculation. We made these comparisons by hand, with
+exact checks of the algebra; they are not in Lean. For a negative middle depth at a subcritical face the 2016 paper
 asks for a smaller step but gives no formula. None of the four states one CFL number for all wet data. We add such a number, a
 proof, and that it is sharp.
 
@@ -51,14 +72,26 @@ $(h,hv)=(1/4,-7/10)$ and $(1,1/10)$, with outflow boundaries that copy the end c
 \begin{enumerate}
 \item For every $C>0$ there are finitely many steps, each at state CFL number at most $C$ on its own input, after which the
 depth of the first cell is negative. Every step's input has positive depths.
-\item If every step has state CFL number at most $1/2$, and from some step on at least some fixed $\delta>0$, the run always
+\item Continue the run as long as the depth of the first cell is positive. If every step has state CFL number at most $1/2$, and from some step on at least some fixed $\delta>0$, the run always
 reaches a depth that is zero or negative.
 \item Both statements also hold on longer rows with the same jump: extra copies of the left state on the left and of the right
 state on the right. The cell that empties is then the last one left of the jump, and the CFL number is the maximum over the
 whole row.
 \end{enumerate}
 All three are proved in Lean, for $g=\Delta x=1$ and the state CFL number. The step limit does not bound the water a cell
-loses, as a fraction of its depth, when its neighbour moves away. Table~\ref{tab:roerun} shows how long it takes at three
+loses, as a fraction of its depth, when its neighbour moves away.
+
+The outline for two cells is this. Let $x$ be the depth of the first cell and $-p$ its momentum. While
+$p\ge\sqrt x\,\bigl(\frac1{10}+(1+\sqrt x)\sqrt{(1+x)/2}\bigr)$, both Roe speeds at the middle face are at most $0$, the second
+cell does not change, and
+\[
+  x'=x-\lambda\bigl(p+\tfrac1{10}\bigr),\qquad p'=p-\lambda\bigl(p^2/x+\tfrac12x^2-\tfrac{51}{100}\bigr).
+\]
+The start satisfies this inequality, and a step with $0<x\le\frac14$, $\lambda p/x\le\frac12$ and $x'>0$ keeps it. This is the
+invariant. Suppose now that $x$ stays positive for ever. The state CFL number bounds $\lambda p/x$ from below by some
+$\varepsilon>0$ from some step on, so $x$ falls at least geometrically and tends to $0$. From $x'>0$ we get
+$p>\frac1{10}\varepsilon$ at each such step. But $\lambda\le x/(2p)$ then tends to $0$, and
+$p'\le(1-\varepsilon)p+\frac{51}{100}\lambda$ makes $p$ tend to $0$, a contradiction. Table~\ref{tab:roerun} shows how long it takes at three
 constant CFL numbers.
 \begin{table}[ht]
 \centering\small
@@ -76,7 +109,10 @@ Step that gives the first negative depth & 6 & 52 & 349\\
 
 By hand only, we extended the two-cell result to PyClaw's rule for choosing steps. At order 1, with
 $0<\texttt{cfl\_desired}\le\texttt{cfl\_max}\le1/2$, a last output time of at least $3$, and \texttt{max\_steps} and
-\texttt{dt\_max} too large to matter, the depth becomes zero or negative before time $2.7$. This assumes that PyClaw's
+\texttt{dt\_max} too large to matter, the depth becomes zero or negative before time $2.7$. The reason for the number is that the first cell
+holds $\frac14$ and loses $\lambda(p+\frac1{10})>\frac1{10}\lambda$ in each step, so the steps before the last add up to less than $\frac52$, and the last is at
+most $\frac12/S<\frac16$, since $S\ge\frac{33}{10}$ throughout. The rest of the argument, that PyClaw's rule keeps the CFL number away from $0$, is step~9 of
+\path{research/milestone-sw/ROE_RUN.md}. The result assumes that PyClaw's
 rounding of output times never lengthens a step, and it does not cover the longer rows of statement~3. PyClaw's defaults
 (order 2, $0.9$ and $1.0$) are outside it.
 
@@ -89,15 +125,43 @@ takes the square root of the negative middle depth and gets NaN (measured, versi
 and Hyman, in the form given in~\cite{pelantireview}, behave differently. Let $a$ be a Roe wave speed, let $a_L$ and $a_R$ be the
 same characteristic speed in the left and right cell, and let $\eta=\max(0,\,a-a_L,\,a_R-a)$. Where $|a|<\eta$, the first fix
 replaces $|a|$ by $\eta$, and the second replaces it by $(a^2/\eta+\eta)/2$. Both kept this start positive at the three CFL
-limits we ran, up to time $40$ (measured). For a whole run from any positive depths and any momenta they have exact limits:
-state CFL number $2/3$ for the first and about $0.88856$ for the second (both proved in Lean). The theorem for the second fix is about the flux defined by cases; the single formula in our input file divides $0$ by
-$0$ at some faces. Positive depths do not mean that a run gets to its final time. Take two cells of equal depth $h$ with
-velocities $-V$ and $V$, where $V>\sqrt{gh}$. From this start the second fix never gets past a finite time at any constant CFL
-number up to $1$ (proved in Lean).
+limits we ran, up to time $40$ (measured).
 
-\paragraph{HLL.} The HLL scheme with Einfeldt's wave speeds has no such problem. For any $g>0$, any number of cells, any
-positive starting depths and any momenta, if every step has state CFL number at most $1$, every depth stays positive for the
-whole run. This includes the start above. Results of this kind are classical: LeVeque~\cite[p.~329]{leveque2002} reports one
+For a whole run each fix has an exact limit on the state CFL number: $2/3$ for the first and $1/\kappa$ for the second, where
+\begin{equation}\label{eq:kappa}
+  \kappa=\max_{0\le t\le1}\frac{K(t)}8,\qquad
+  K(t)=9+5t^2-2t^3-\frac{t^2(1+t)(3-t)}{\sqrt{(1+t^2)/2}},\qquad 0.88856<\frac1\kappa<0.88857 .
+\end{equation}
+The statement is the same for both. Let $g>0$, take any number of cells with the end cells copied into the ghost cells, any
+positive starting depths and any momenta. If every step has $\lambda>0$ and a state CFL number, on its own input, at most the
+limit (equality is allowed), then all depths are positive after every step. The steps may differ. Conversely, for every number
+$C$ above the limit there are two cells with positive depths, for $g=1$, whose first depth is negative after one step at state
+CFL number exactly $C$. Both parts are proved in Lean, for both fixes. Periodic grids are not covered. The theorem for the second fix is about the flux defined by cases; the single formula in our input file divides $0$ by
+$0$ at some faces.
+
+The outline is as follows. Let $\bar\kappa$ be $3/2$ for the first fix and $\kappa$ for the second, let $F$ be the mass flux at a face and let $S$
+bound $|v|+\sqrt{gh}$ in both of its cells. The key inequality is
+\[
+  F<\tfrac12h_L\bigl(\bar\kappa S+(2-\bar\kappa)v_L\bigr),\qquad -F<\tfrac12h_R\bigl(\bar\kappa S-(2-\bar\kappa)v_R\bigr),
+\]
+where the second half is the mirror image of the first. In the sum over the two faces of a cell the velocity cancels, so the cell loses less than
+$\lambda\bar\kappa Sh$, and its new depth is positive if $\lambda S\le1/\bar\kappa$. It uses only that the depths are positive, so it can be repeated at every step. For the face
+inequality, let $t^2=h_R/h_L$. In the deciding case the fix changes both waves and $t<1$. For the second fix the drained mass is there a
+convex function of the two velocities. For given $S$ it is therefore largest at a corner of their range. Two kinds of corner give at most $\frac98<\kappa$ per
+unit of $S$; at the third the mass is convex in $S$, and its slope is at most its limit $K(t)/8$ as $S\to\infty$. The bound is approached for a left cell of depth $1$ and velocity $-V$ and
+a right cell of depth $t^2$ and velocity $V+1-t$, as $V\to\infty$; these are also the failing data. For the first fix
+the same case is linear, and $K(t)/8$ is replaced by $\frac32-t^2\bigl(\sqrt{2/(1+t^2)}-\frac12\bigr)$, which tends to its supremum $\frac32$ as $t\to0$.
+
+Positive depths do not mean that a run gets to its final time. Take two cells of equal depth $h>0$ with
+velocities $-V$ and $V$, where $V>\sqrt{gh}$ and $g>0$, and again copy the end cells into the ghost cells. For every $C$ with $0<C\le1$, let the second fix run
+with state CFL number exactly $C$ at every step. Then all depths stay positive for ever, but the sum of all steps
+$\Delta t/\Delta x$ stays below $2/(V-\sqrt{gh})$, so the run never reaches the time $2\Delta x/(V-\sqrt{gh})$ (proved in Lean). The copied ends matter: they let water leave at both sides, and we do not claim this on a periodic grid.
+
+\paragraph{HLL.} The HLL scheme with Einfeldt's wave speeds keeps the depth positive up to state CFL number $1$. For any $g>0$, any number of cells, any
+positive starting depths and any momenta, if every step has state CFL number at most $1$, every depth is positive after any finite number of
+steps. This includes the start above. It does not say that the steps add up to a given time. Results of this kind are classical: LeVeque~\cite[p.~329]{leveque2002} reports one
 for the Euler equations. What we add is a Lean proof for this flux. It holds for order 1, the same outflow boundaries and
 real arithmetic. In binary64 a depth can still round to zero: our example is one step on two periodic cells that PyClaw's
-kernel accepts. That our formulas match PyClaw's HLL solver is tested, not proved.
+kernel accepts. With $g=\Delta x=1$ and $U=3\cdot2^{53}-256$, the depths are $2^{-56}$ and $9$, the momenta $2^{-56}U$ and $9U$, and
+$\Delta t=6004799503160717/2^{107}$. The exact new second depth is about $1.8\cdot10^{-15}$ at a state CFL number below $1$, and
+the computed one is $0$. That our formulas match PyClaw's HLL solver is tested, not proved.

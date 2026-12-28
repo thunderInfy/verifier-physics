@@ -11,12 +11,34 @@ applies their formula. The program of Section~\ref{sec:sharp} found none of thes
 
 We take one step of PyClaw's classic second-order scheme~\cite{clawpack}, in its Python version. It is a first-order step plus a
 correction. A \emph{limiter} $\varphi(r)$ scales the correction by the ratio $r$ of neighbouring jumps. As before,
-$\lambda=\Delta t/\Delta x$. We ask for two properties of one step: every new cell stays between the smallest and largest of
-its three old cells, and the total variation does not rise.
+$\lambda=\Delta t/\Delta x$.
+
+\paragraph{The step.} The grid is periodic, with any number $N\ge1$ of cells $u_1,\dots,u_N$, and indices are taken modulo $N$.
+Interface $i$ lies between cells $i$ and $i+1$. Its jump, speed and Courant number are
+\[
+  \Delta_i=u_{i+1}-u_i,\qquad s_i=\tfrac12(u_i+u_{i+1}),\qquad c_i=\lambda|s_i| .
+\]
+The left-going and right-going updates are $A^-_i=\min(s_i,0)\,\Delta_i$ and $A^+_i=\max(s_i,0)\,\Delta_i$. The entropy fix, if it
+is on, changes them only where $u_i<0<u_{i+1}$, to $A^-_i=-u_i^2/2$ and $A^+_i=u_{i+1}^2/2$. The correction is the same with the
+fix on or off:
+\[
+  T_i=\tfrac12c_i(1-c_i)\,\varphi(r_i)\,\Delta_i,\qquad
+  r_i=\begin{cases}\Delta_{i-1}/\Delta_i&\text{if }s_i>0,\\ \Delta_{i+1}/\Delta_i&\text{if }s_i\le0,\end{cases}
+\]
+and $T_i=0$ if $\Delta_i=0$. So $r_i$ uses the neighbouring jump on the side the wave comes from, and at zero speed $T_i=0$
+because $c_i=0$. The new values are
+\begin{equation}\label{eq:pyclawstep}
+  u_i'=u_i-\lambda\bigl(A^+_{i-1}+A^-_i\bigr)-\bigl(T_i-T_{i-1}\bigr).
+\end{equation}
+
+We ask for two properties. The step \emph{keeps the range} if every $u_i'$ lies between the smallest and largest of
+$u_{i-1},u_i,u_{i+1}$. It does not raise the \emph{total variation} if $\sum_{i=1}^N|u'_{i+1}-u'_i|\le\sum_{i=1}^N|u_{i+1}-u_i|$, where
+both sums include the periodic jump from cell $N$ to cell $1$. Every range and total-variation statement in
+Section~\ref{sec:pyclaw}, for Burgers' equation and for other fluxes, is about one step on a periodic grid in real arithmetic.
 
 \paragraph{The limit as a formula.} We take any limiter with $0\le\varphi\le2$, with $\varphi(r)=0$ for $r\le0$, and with
-$\varphi(r)\le P\,r$ for $r>0$ and some $0<P\le2$. Write $p=\varphi(r)/r$ and $q=r/(1+2r)$. Then our step with this $\varphi$,
-with the entropy fix off or on, keeps the range for all periodic data with $\lambda\max|u|\le C$ exactly when $C\le1$ and
+$\varphi(r)\le P\,r$ for $r>0$ and some $0<P\le2$. Write $p=\varphi(r)/r$ and $q=r/(1+2r)$. Then the step~\eqref{eq:pyclawstep} with this $\varphi$,
+with the entropy fix off or on, keeps the range for all $N$, all $\lambda>0$ and all data with $\lambda\max|u|\le C$ exactly when $C\le1$ and
 \begin{equation}\label{eq:formula}
   C\;\le\;1-\frac{(p-2q)^2}{8\,p\,(1-q)}\qquad\text{for every }r>0\text{ with }p>2q .
 \end{equation}
@@ -26,9 +48,10 @@ one property implies the other for a single data set.
 
 If $\varphi(r)/r$ comes arbitrarily close to the bound $P$ at arbitrarily small $r>0$, the limit is $1-P/8$. This
 follows from~\eqref{eq:formula}: since $p\le2$, the fraction there is at most $(p-2q)/8\le P/8$, and as $r\to0$ we have
-$q\to0$, so it comes as close to $P/8$ as we like. Of the four limiters we transcribed from PyClaw's Python table, minmod has
-$P=1$ and limit $7/8$. Van Leer, MC and the table's second entry, which in version 5.15.0 computes $\min(1,2r)$ for $r>0$, have
-$P=2$ and limit $3/4$. So do Koren's limiter and the textbook superbee formula, to which PyClaw
+$q\to0$, so it comes as close to $P/8$ as we like. For any other limiter of the class $1-P/8$ is only sufficient. All limiters here
+are $0$ for $r\le0$; the formulas are for $r>0$. Of the four limiters we transcribed from PyClaw's Python table, minmod, $\min(1,r)$, has
+$P=1$ and limit $7/8$. Van Leer, $2r/(1+r)$, MC, $\min((1+r)/2,2,2r)$, and the table's second entry, which in version 5.15.0 computes $\min(1,2r)$, have
+$P=2$ and limit $3/4$. So do Koren's limiter, $\min(2r,(1+2r)/3,2)$, and the textbook superbee formula, $\max(\min(1,2r),\min(2,r))$, to which PyClaw
 has since corrected the second entry, named superbee~\cite{pyclaw796}. Van Albada's formula $(r^2+r)/(1+r^2)$, set to $0$ for
 $r\le0$, needs~\eqref{eq:formula} itself: $7/8$.
 
@@ -39,14 +62,41 @@ same ratio one interface to the left, the new middle value is
 \[
   b-\Bigl[\,h+p\,\frac{c(1-c)}2-\varphi(r_-)\,\frac{h(1-h)}2\,\Bigr](b-a).
 \]
-For $r>0$ it stays in the range exactly when the bracket is at most $1$. The last term, the correction at the left interface,
+Let $r>0$ and first $C\le1$. Then $h\le1$, and since $\varphi\le2$ the bracket is at least $h-h(1-h)=h^2\ge0$. So the new value lies
+between $a$ and $b$, and hence in the range, if the bracket is at most $1$; if the bracket exceeds $1$, it lies beyond $a$ and
+leaves the range. (For $C>1$ a bracket below $1$ is not enough: minmod at $\lambda=2$ sends the middle cell of $a,b,d=1,2,3$,
+with another $1$ to the left, to $9$.) The last term, the correction at the left interface,
 can only make the bracket smaller, and it is zero if the cell to the left of $a$ also has the value $a$. Since
 $h=(1-q)\lambda a+q\,c$, the bracket is largest at $\lambda a=C$ with that term zero, and the condition becomes
-$p\,c(1-c)/2\le1-C+q\,(C-c)$ for $0<c<C$. Let $v=1/2+q/p$. If $v<C$, the worst $c$ is $v$, and putting it in
+\begin{equation}\label{eq:star}
+  \tfrac12p\,c(1-c)\le1-C+q\,(C-c)\qquad\text{for all }r>0\text{ and }0<c<C .
+\end{equation}
+It also forces $C\le1$: as $r\to\infty$ we have $p\to0$, and letting $c\to C$ leaves $0\le1-C$. If $p=0$, it holds for every
+$C\le1$. If $p>0$, let $v=1/2+q/p$. If $v<C$, the worst $c$ is $v$, and putting it in
 gives~\eqref{eq:formula}. If $v\ge C$ or $p\le2q$, the condition holds for $C\le1$, since the right side exceeds the left by at least
 $(1-C)(1-pC/2)\ge0$, the difference at $c=C$; and where~\eqref{eq:formula} applies ($p>2q$), its right side is at least
-$v\ge C$. Cells with $\lambda a=C$, $c=v$ and a repeated $a$ exist with $a,b,d>0$, so~\eqref{eq:formula} is necessary
-already for data of one sign.
+$v\ge C$. When~\eqref{eq:star} fails at some $r$ and $c$, six periodic cells break both properties at $\lambda=1$. Let
+$t=(C-c)/(1+2r)$, $x=C-2rt$ and $B=x-2t$, and take the cells $C,C,x,B,B,B$. The new third value exceeds $C$ while the fifth cell keeps the
+value $B$, so the total variation rises above its old value $2(C-B)$. For $C\le1$ we may take $c=v>\frac12$, and then all six
+values are positive, so~\eqref{eq:formula} is necessary already for data of one sign.
+
+That~\eqref{eq:star} is enough when speeds change sign needs more. For the total variation, collect the terms with the jump $\Delta_i$:
+\[
+  u_i'=u_i+\beta_i\Delta_i-\gamma_{i-1}\Delta_{i-1},
+\]
+where $\beta_i$ comes from left-going waves and $\gamma_i$ from right-going ones. By Harten's lemma~\cite{harten1983} the
+variation does not rise if $\beta_i,\gamma_i\ge0$ and $\beta_i+\gamma_i\le1$ for every $i$. They are not negative because
+$\varphi\le2$ keeps the correction at an interface below its first-order part. For the sum, let the fix be off and
+$s_i>0$; the other sign is the mirror image. Put $\alpha=\lambda u_i$. Interface $i$ itself adds at most $c_i$. The correction
+ahead, at interface $i+1$, adds $\frac12p\,c(1-c)$ with $c=c_{i+1}$ and $p,q$ taken at $r_{i+1}$, if $s_{i+1}>0$ and
+$r_{i+1}>0$. Then $c_i=(1-q)\alpha+qc$, and~\eqref{eq:star} bounds the two together by
+$1-(1-q)(C-\alpha)\le1-\frac12(C-\alpha)$. Otherwise it adds nothing, and $c_i\le\frac12(\alpha+C)$ gives the same bound. The
+correction behind, at interface $i-1$, acts only if $s_{i-1}\le0$. Its Courant number is then
+$c'=-\frac12(\lambda u_{i-1}+\alpha)\le\frac12(C-\alpha)$, and since $p\le2$ it adds at most $c'(1-c')\le\frac12(C-\alpha)$. So
+the sum is at most $1$. Where the fix acts, the first-order part of
+$\beta_i+\gamma_i$ is at most $C/2$ and each of the two neighbours adds at most $P/8$, so the sum is again at most $1$.
+For the range of data with both signs we give no outline; the Lean theorem is \texttt{full\_range\_iff}
+in \texttt{ClassLimitFull.lean} (Section~\ref{sec:proofs}).
 
 The full proof, with sign changes, the entropy fix and the total variation, is in Lean, in exact arithmetic. It covers the
 formula, both directions of the statements above and all the limits named there. The bound holds for any number of cells, and six cells are enough to break it above the limit.
@@ -59,8 +109,9 @@ and minmod reaches it. If $\varphi(1)=1$, both properties fail for some data at 
 to $0$ for $r\le0$, has exactly this limit, $47/48$, for both. On the one smooth example we ran, with each limiter just below its own limit, the $L^1$ error of this limiter (the
 average over cells) was the largest of three limiters on every grid, and $9.1$ times minmod's on $2048$ cells (measured).
 
-\paragraph{A tool that computes the limit.} A second program takes a piecewise rational limiter of the class and returns the
-exact limit $C^*$, a rational or an algebraic number, with a Lean proof for the range. It refuses input that leaves a gap,
+\paragraph{A tool that computes the limit.} A second program takes a piecewise rational limiter of the class. When its
+certification succeeds, it returns the
+exact limit $C^*$, a rational or an algebraic number, with a Lean proof for the range; otherwise it says that nothing is proved. It refuses input that leaves a gap,
 overlaps, has a pole or is outside the class. For the total variation the proof gives the same limit if $C^*\le7/8$; if
 $C^*>7/8$ it shows only that the total variation does not rise up to $7/8$ and rises for some data above $C^*$.
 The search is not trusted; Lean's kernel, Mathlib, our Lean definitions and the code that reads Lean's
@@ -68,7 +119,8 @@ output are. We ran the frozen tool once on each of two lists that we wrote ourse
 fixed by hash before.
 A case counts as seen if the tool's author had already run the same function or one with the same limit, as far as the runs were
 recorded. Of the unseen cases, $10$ of $10$ came out as expected: four limits, $1175/1344$, $3000007/4000008$, $31/32$ and the
-irrational $0.97729846\ldots$, each proved in Lean, and six refusals, which are weak evidence. Of the seen cases, only a regression
+algebraic number $0.97729846\ldots$, each proved in Lean, and six refusals, which are weak evidence. (That the last number is
+irrational is computed outside Lean, not proved there.) Of the seen cases, only a regression
 check, $18$ of $19$ did. The miss is our error: we had expected the limit $1$ for $r^2/(1+r)$, but this function is $25/6$ at
 $r=5$, above $2$, so the tool rightly refused it. Counted by function alone, after the results,
 $21$ of the $22$ distinct functions absent from the author's files did; several share a limit
@@ -83,8 +135,9 @@ Kemm~\cite[(16)--(18)]{kemm2011} and Zhang et al.~\cite[(15)--(20)]{zhang2015} w
 gives for the total variation, both for linear advection only. So the loss on
 Burgers' equation comes from the wave speed changing between faces.
 
-\paragraph{Any flux.} Take the same step for $u_t+f(u)_x=0$, with the entropy fix off, a limiter of the same class, and data with
-$\lambda|f(u_i)-f(u_j)|\le C\,|u_i-u_j|$ for any two cell values. Which $C\ge0$ are safe for all $f$ and
+\paragraph{Any flux.} Take the same step~\eqref{eq:pyclawstep} for $u_t+f(u)_x=0$, with speed $s_i=(f(u_{i+1})-f(u_i))/\Delta_i$, or $0$ if
+$\Delta_i=0$. The entropy fix is off, the limiter is of the same class, the grid is periodic, and the data satisfy
+$\lambda|f(u_i)-f(u_j)|\le C\,|u_i-u_j|$ for any two cells $i,j$, neighbours or not. Which $C\ge0$ are safe for all $f$ and
 all such data at once (one fixed flux can have a larger limit)? The range is kept exactly when $C+\varphi(r)/(8r)\le1$ for every $r>0$, so its limit
 is $1-\frac18\sup_{r>0}\varphi(r)/r$. The total variation does not rise exactly when this holds and also
 \begin{equation}\label{eq:anyflux}
@@ -105,8 +158,10 @@ limiter's exact limit $47/48$.
 properties fail for some data at every $C$ in $(0,1]$ (proved in Lean). Entries~7 (van Albada's formula as usually printed)
 and~8 of PyClaw's table are of this kind. With entry~7 and $\lambda=1$, the three periodic cells $-\frac12,\frac12,0$ become
 $-\frac12-\frac3{160},\,\frac12+\frac3{160},\,0$. This is not a bug: a user has to turn the fix off and choose one of these
-entries. With the fix on, entry~7 fails at $C=0.87$ (exact computation in PyClaw's own code), below the $7/8$ of the cut
-formula.
+entries. With the fix on, entry~7 fails both properties at $C=0.87$ (exact computation in PyClaw's own code), below the $7/8$ of the cut
+formula. At $\lambda=1$, the periodic cells $0.3604,0.8636,0.87,0.8563,0.1561$ put the new fourth cell about $3.6\cdot10^{-5}$ above
+the largest of its three old cells, and $0.8688,0.87,0.8668,0,0$ raise the total variation by about $2.2\cdot10^{-5}$. We do not know the
+exact limit with the fix on.
 
 \paragraph{How much it matters.} By default PyClaw uses minmod and aims at Courant number $0.9$. That is its own measure, taken
 from the interface speeds $s$ and not from the cell values, so it is not directly comparable with $7/8$. Since $|s|\le\max|u|$,
@@ -114,7 +169,8 @@ though, a step that reaches $0.9$ by it has $\lambda\max|u|\ge0.9$, which is abo
 so this is not a bug. The damage from the correction is small. If $\lambda\max|u|\le0.9$, a cell leaves the range by at most $1/2880$ of $\max|u|$
 with minmod, which reaches this value, and by at most $1/80$ with any limiter of the class (proved in Lean),
 which leaves out entries~7 and~8. MC, the second entry and
-textbook superbee reach $1/80$ on an example we computed exactly. At $0.9$ by
+textbook superbee reach $1/80$ on an example we computed exactly: at $\lambda=0.9$ the periodic cells
+$1,1,\frac56,\frac5{18},\frac5{18},\frac5{18}$ send the third cell to $\frac{81}{80}$. At $0.9$ by
 PyClaw's own measure, the largest excess we found with minmod on data of one sign was about $1\%$ of $\max|u|$ (a numerical
 search, so larger ones may exist). Data of both signs can do worse, for a reason unrelated to the correction
 (Section~\ref{sec:burgers}).
@@ -138,10 +194,24 @@ read. Section~\ref{sec:notshown} lists papers we have not read.
 \subsection{Two MUSCL schemes}
 \label{sec:muscl}
 
-\paragraph{MUSCL-Hancock.} The same question has an exact answer for a second scheme on Burgers' equation. Its limited slope
-is the smallest in size of $\theta$ times the left jump, $\theta$ times the right jump and their average, or zero if the
-jumps have different signs, with $1\le\theta\le2$. Here the range is that of the five-cell stencil, and the data satisfy
-$|u|\le1$.
+\paragraph{MUSCL-Hancock.} The same question has an exact answer for a second scheme on Burgers' equation. Let $a,v,w,u,z$ be
+five neighbouring old values and $1\le\theta\le2$. The limited half slope in the cell with value $w$ is
+\[
+  \sigma(v,w,u)=\tfrac12\min\bigl(\theta(w-v),\,\theta(u-w),\,\tfrac12(u-v)\bigr)\quad\text{if }w-v>0\text{ and }u-w>0,
+\]
+the same with $\max$ for $\min$ if both jumps are negative, and $0$ otherwise. So $\theta$ multiplies the two jumps and not
+their average. After the half step in time, the values at the right and left ends of that cell are
+\[
+  w^+(v,w,u)=w+\sigma\,(1-\lambda w),\qquad w^-(v,w,u)=w-\sigma\,(1+\lambda w),\qquad \sigma=\sigma(v,w,u),
+\]
+and the new value of the cell is
+\[
+  w-\lambda\bigl[F\bigl(w^+(v,w,u),\,w^-(w,u,z)\bigr)-F\bigl(w^+(a,v,w),\,w^-(v,w,u)\bigr)\bigr].
+\]
+Godunov's flux is $F(u_L,u_R)=\frac12\max\bigl(\max(u_L,0)^2,\min(u_R,0)^2\bigr)$. Rusanov's is the one in
+Section~\ref{sec:claim}, so its speed is the larger $|\cdot|$ of the two end values after the half step. The table gives, for each
+$\theta\in[1,2]$, the $\lambda>0$ for which the new value lies between the least and greatest of $a,v,w,u,z$ for all
+$a,v,w,u,z\in[-1,1]$.
 \begin{center}\small
 \begin{tabular}{@{}llccc@{}}
 \toprule
@@ -153,20 +223,35 @@ Godunov & $\lambda\le\min(D(t_0),\,4-2\theta)$ & $1$ & $0.960$ & never\\
 \end{tabular}
 \end{center}
 Here $D(t)=1-4t^2/\bigl((1+2t-t^2)(1+t)\bigr)$, and $t_0$ is the one root in $[0,1/4)$ of
-$(1+2t-t^2)(1+t)^2=\theta(1+t^2)$. Both formulas are proved in Lean. Unlike the PyClaw step, this scheme is not tied to
+$(1+2t-t^2)(1+t)^2=\theta(1+t^2)$. ``Never'' means for no $\lambda>0$. Both formulas are proved in Lean. Unlike the PyClaw step, this scheme is not tied to
 code that people run. Tong, Yan and Chen~\cite{tongyanchen2023} publish a sufficient condition that lies on the Rusanov
 curve, at CFL number $(\sqrt3-1)/2$. We have read only a preview of that paper, so part of the curve may follow from
 theirs.
 
 \paragraph{MUSCL with Runge--Kutta steps.} A third scheme for Burgers' equation has face values equal to the cell value plus or
 minus half the minmod slope, and the Rusanov flux with the wave speed taken from the two face values, on a periodic grid. It
-has no half step in time, so it is not the MUSCL-Hancock scheme above. Let $\nu=\lambda\max|u|$ over the initial data. The
+has no half step in time, so it is not the MUSCL-Hancock scheme above. If $E$ is one forward Euler step of it, one whole step of
+the two Runge--Kutta methods is
+\[
+  \text{SSP-RK2: }\tfrac12u+\tfrac12E(E(u)),\qquad
+  \text{SSP-RK3: }\tfrac13u+\tfrac23E\bigl(\tfrac34u+\tfrac14E(E(u))\bigr).
+\]
+Let $\nu=\lambda\max|u|$ over the initial data. The
 largest limit on $\nu$ that keeps the final value of one whole step in the interval of the initial data, for all data, is $2/3$
 for forward Euler and SSP-RK2 on $5$ or more cells and for SSP-RK3 on $7$ or more. This is proved in Lean, in exact arithmetic.
 On these grids both Runge--Kutta methods have failing data at every $\nu$ in $(2/3,1)$, also in Lean. We do not claim this for
 each single $\nu\ge1$. SSP-RK2 on $4$ cells and SSP-RK3 on $5$ or $6$ are open.
+
+In the failing data all cells are $1$ except two neighbours, $1-e$ and then $1-e'$, and some final value exceeds $1$. For SSP-RK2 take
+$e=(3\nu-2)/4$ and $e'=(2/\nu-1)e$ if $\nu\le4/5$, and $e=e'=2(1-\nu)$ if $\nu\ge4/5$. For SSP-RK3 there are three cases.
+\begin{itemize}
+\item If $\nu=\frac23(1+g^2)$ with $0<g\le\frac1{16}$, take $e=g$ and $e'=\bigl(1+\frac{1-6g-2g^2}{1+g^2}\bigr)g$.
+\item If $\frac23+\frac1{384}\le\nu\le\frac{17}{25}$, take $e=e'=\frac1{50}$.
+\item If $\frac{17}{25}\le\nu<1$, let $\rho=1-\nu$, $m=2\nu-1$, $k=\rho/20$ and
+$l=\bigl(m-\nu k(1+\frac{\rho^2}2-\frac{3m^2}4)\bigr)k$, and take $e=\frac12(k+l)$ and $e'=\frac12(3k-l)$.
+\end{itemize}
 Just above $2/3$ the overshoot of these data can be far below the rounding of double precision, so an ordinary run
-will not show it: for SSP-RK3 at $\nu=2/3+1/15000$ it is about $1.5\cdot10^{-17}$.
+will not show it: for SSP-RK3 at $\nu=2/3+1/15000$, the first case with $g=1/100$, it is about $1.5\cdot10^{-17}$.
 
 The constant $2/3$ was known. Barth, Herbin and Ohlberger~\cite[Theorem~18]{barthherbinohlberger2017} prove that the total
 variation does not grow under such a limit, with a different measure of wave speed. We do not claim that property. For linear
