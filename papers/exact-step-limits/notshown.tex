@@ -9,6 +9,8 @@ Section~\ref{sec:order2} we transcribed the step and compared it with the source
 \item \emph{Other equations and orders.} The program of Section~\ref{sec:sharp} is for three-point fluxes on Burgers' equation.
 Our second-order limits for any flux need the entropy fix off and a limiter that is $0$ for $r\le0$, and do not give the limit of
 one given flux. We have none for systems; our results there are for shallow water in one dimension, over a flat bottom.
+\item \emph{Periodic grids with an entropy fix.} The whole-run limits for the two entropy fixes, and the run that never reaches a
+finite time, are for grids whose end cells are copied.
 \item \emph{Fluxes without an answer.} The program cannot read a flux that uses $\Delta t/\Delta x$ or \texttt{if}. This leaves
 out the Lax--Friedrichs scheme. Some fluxes that it can read get no number either.
 \item \emph{The Python parts.} The command around the verified program, with its fallback, is ordinary code. No proof covers it.

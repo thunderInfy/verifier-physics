@@ -18,13 +18,13 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 
 | Claim | How known | File |
 |---|---|---|
-| Roe without an entropy fix, one step: positive exactly up to about 0.885433 in λ max(\|v\| + √(gh)), for wet data | Lean | see Section 6 |
+| Roe without an entropy fix, one step: positive exactly up to about 0.885433 in λ max(\|v\| + √(gh)), for positive depths where each neighbouring pair meets the strict no-vacuum condition | Lean | see Section 6 |
 | Roe without an entropy fix, whole run: no CFL limit protects every run | Lean | see Section 6 |
-| Two Harten–Hyman fixes, whole run: exact limits 2/3 and about 0.88856 | Lean | see Section 6 |
+| Two Harten–Hyman fixes, whole run, copied end cells: exact limits 2/3 and about 0.88856 | Lean | see Section 6 |
 | One AI session, asked to write a program that finds the one-step limit, did not succeed | recorded run | `research/next-paper/derived-cfl/RUN_REPORT.md` |
 | Program finds the largest monotone CFL number from a file | Lean | see Section 3 |
 | 270 unseen formulas, none contradicted, no answer for 33 of 50 (set A) and 66 of 200 (set B, one reason) | measured | see Section 7 |
-| PyClaw order 2: a formula in the limiter gives the exact limit for the range, and the same limit is exact for the total variation; minmod 7/8, textbook superbee formula 3/4; a second program computes it with a Lean proof for the range | Lean | see Section 5 |
+| PyClaw order 2: a formula in the limiter gives the exact limit for the range, and the same limit is exact for the total variation; minmod 7/8, textbook superbee formula 3/4; a second program computes it with a Lean proof for the range, for inputs it accepts and when its certification succeeds | Lean | see Section 5 |
 | Over all fluxes with the same speed bound, fix off, the default limiter has √3/2 for the total variation | Lean | see Section 5 |
 | PyClaw's default target 0.9, measured with interface speeds | source code | see Section 5 |
 | HLL: positive for a whole run up to CFL number 1 | Lean | see Section 6 |
@@ -51,6 +51,7 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | The Python command around it, its fallback, and the triples it prints when it finds them | description of the tool | `research/next-paper/spec-to-bound/RESULTS.md` |
 | An earlier version of the fallback's checker answered "verified" on 12 of 30 controls; repaired since | measured | `papers/sclit-2027/evaluation.tex` |
 | The forms the program reads and refuses; a flux that is read and gets no number | description of the tool, measured | `research/next-paper/spec-to-bound/RESULTS.md`, "The accepted syntax" |
+| The test of the eight sectors, and what fails it | description of the tool; no theorem says which fluxes pass | same file, "The maximum of two squares"; `research/next-paper/unseen-fluxes/README.md`, "What the solver does not support" |
 | General theorem: monotone when λ(L₁ + L₂) ≤ 1 | source, read as text and not compiled | `research/next-paper/spec-to-bound/GENERAL_THEOREM.md` |
 | Its bound cannot be raised from L₁ and L₂ alone: some physical flux and numerical flux leave [0, 1] | source: a Lean theorem of that library, read and not compiled | `research/next-paper/spec-to-bound/GENERAL_THEOREM.md` `threePointStep_cfl_sharp_counterexample` |
 | Such a step is not monotone, because constant data do not change | by hand, one line, ours | this row |
@@ -62,18 +63,18 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Claim | How known | File |
 |---|---|---|
 | Table 2, Lean rows (difference of fluxes, consistency, Lipschitz, monotone up to 1, CFL kept) | Lean | `research/milestone-burgers/Godunov.lean` `godunov_H2_to_H6`; for the flux read from the spec, `research/milestone-burgers/GodunovSpec.lean.in` `spec_godunov_H2_to_H6` |
-| Table 2, rows on the run's data, ratio, settings, flux and boundary | exact check | `research/milestone-burgers/END_TO_END.md` |
-| Table 2, class of the initial data | argued | `research/milestone-burgers/H10_REDUCTION.md` |
-| Convergence, and error of order √Δx | source | `research/milestone-burgers/CONVERGENCE_SCOPE.md` |
+| Table 2, rows on the run's data, ratio, settings and boundary, at the listed settings; the flux row is a polynomial identity on 13 pieces of the plane | exact check | `research/milestone-burgers/END_TO_END.md` |
+| Table 2, class of the initial data: cut to 0 far outside the window; 100 constant cells on each side; the finite speed of the exact solution is standard and not checked | argued | `research/milestone-burgers/H10_REDUCTION.md` |
+| Convergence in L¹ of the line, and L¹ error at most C_T √Δx for data of bounded variation; hypotheses of both theorems; what C_T depends on is not stated; that Crandall and Majda's Theorem 1 (printed for two space dimensions) holds in one is our reading | source | `research/milestone-burgers/CONVERGENCE_SCOPE.md` |
 | Kuznetsov's proof is for the Lax scheme only | source | same note |
 | One setup is covered; three others and PyClaw's defaults are not | exact check and argued | `research/milestone-burgers/END_TO_END.md` |
-| Fixed and variable steps, one jump anywhere in its cell: L¹ error at most \|a − b\|(√(MtΔx) + (3/2)Δx), for PyClaw's step as transcribed | Lean | `research/milestone-burgers/JumpRun.lean` `pyclaw_jump_bound` |
+| Fixed and variable steps, one jump anywhere in its cell: L¹ error at most \|a − b\|(√(MtΔx) + (3/2)Δx), for PyClaw's step as transcribed. Data by the side of the cell centre; error over the cells of the grid; the computed solution is held at the earlier time | Lean | `research/milestone-burgers/JumpRun.lean` `pyclaw_jump_bound`, `JumpData`, `PyAccepted`, `pyCfl` |
 | PyClaw's own Courant number at most 1 is enough: from one jump the cells stay sorted | Lean | same file, `cells_of_pyCfl`, `accepted_of_pyAccepted` |
 | The transcription matches PyClaw's source | read and tested | `research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md` |
 | The explicit rarefaction and shock are entropy solutions | Lean | `research/milestone-burgers/EntropySolution.lean` `jumpSolution_shift_isEntropySolution` |
 | Each is the only one | source: Kruzkov 1970 | `research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md` |
 | The route applies to the covered fixed-step setup and to the notebook's three runs | exact check of the step logs | `research/milestone-burgers/END_TO_END.md`; `research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md` |
-| Godunov keeps range and total variation exactly up to λ max\|u\| = 1 | by hand | `research/milestone-order2/FIRST_ORDER_LIMIT.md` |
+| Godunov keeps range and total variation exactly up to λ max\|u\| = 1; the argument and the six failing cells in the paper | by hand | `research/milestone-order2/FIRST_ORDER_LIMIT.md` |
 | Data −1, 2, −1, 0 at λ = 7/4: mean-speed Courant number 7/8, a cell reaches 5/2 | exact check | same note |
 | With edge speeds the Courant number of non-constant periodic data is λ max\|u\| | by hand | same note |
 
@@ -110,7 +111,7 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | min(r², 1) over all fluxes: range 7/8, total variation 0.8451… | by hand from the two conditions; tested in fractions 1/1000 above and below | `research/milestone-order2/ANY_FLUX.md`; `any_flux.py` |
 | Burgers' equation is a case: λ\|uⱼ\| ≤ C gives the bound; the conditions are only enough there | Lean | `AnyFlux.lean` `burgers_dataBound`, `burgers_convex`, `burgers_range`, `burgers_tv`, `burgers_minmod` |
 | φ(r₀) > 0 at one r₀ < −1, fix off: both properties fail at every C in (0, 1]; entries 7 and 8; the three cells with 3/160 | Lean | `research/milestone-order2/exact-limit-lean/Uncut.lean` `uncut_fails`, `entry7_no_limit`, `entry8_no_limit`, `entry7_three` |
-| With the fix on, entry 7 fails at 0.87; its exact limit is open for both properties | exact check in PyClaw's own code; open | `research/milestone-order2/EXACT_LIMIT.md`, "With the entropy fix on" |
+| With the fix on, entry 7 fails at 0.87, on the data given in the paper; its exact limit is open for both properties | exact check in PyClaw's own code; open | `research/milestone-order2/EXACT_LIMIT.md`, "With the entropy fix on" |
 | Van Albada's formula, set to 0 for r ≤ 0: 7/8 for both properties | Lean, for our formula and not for any other code | `research/milestone-order2/exact-limit-lean/ClassLimitFull.lean` `vanAlbada_range_iff`, `vanAlbada_tv_iff` |
 | As usually printed, van Albada's formula is positive for r < −1 | by hand: r² + r = r(r + 1) > 0 there | `research/milestone-order2/EXACT_LIMIT.md` |
 | The correction term, the upwind side of r, and its size p c(1 − c)/2 times the upwind jump b − a | Lean definitions; the size by hand in the paper | `lean/PhysVerify/BurgersOrder2.lean` `bCorr`, `bRatio`; `research/milestone-order2/EXACT_LIMIT.md` |
@@ -132,12 +133,12 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Jiang 2009, Corollary 2.4: sufficient conditions for "extremum traceable", Courant number at most 2/(2 + Φ) and stricter bounds at an extremum, for a scheme whose ratio compares weighted flux differences | source: read in full by a language-model reader; the statements used were checked on the page images | same table |
 | Jameson and Lax 1986, Theorem E; Tadmor 1984, Lemma 2.2 and Corollary 2.3; Osher and Tadmor 1988, Sections 1 to 4 (2/3 is enough, Remarks 4.4 and 4.8 say it can be improved) | source; the corrigendum to the first (Appl. Numer. Math. 3, 1987, p. 289) read: the conditions of Theorems A and C are necessary only in the linear case. It does not mention Theorem E, and we do not use the necessity. That Tadmor's necessity gives only C ≤ 1 for our step is by hand | `research/milestone-order2/ANY_FLUX.md`, "Prior work" |
 | Kemm 2011, (16) to (18), and Zhang et al. 2015 (accepted manuscript), (15) to (20) and (62): sufficient conditions for the total variation, linear advection only | source: read in full by a language-model reader; the statements used were checked on the page images | same table |
-| MUSCL-Hancock with Rusanov: 2/θ − 1 | Lean | `research/muscl-hancock/lean/RusanovLimit.lean` `exact_limit` |
+| MUSCL-Hancock with Rusanov: 2/θ − 1; the slope, the half step and the speed as in the file | Lean | `research/muscl-hancock/lean/RusanovLimit.lean` `exact_limit` |
 | MUSCL-Hancock with Godunov: min(D(t₀), 4 − 2θ), and t₀ exists and is unique | Lean | `research/muscl-hancock/lean/GodunovLimit.lean` `exact_limit`, `exists_t0`, `t0_unique` |
 | Value 0.960 at θ = 1.5 | computed from the formula | `research/muscl-hancock/GODUNOV_LIMIT.md` |
 | Tong, Yan and Chen: a sufficient condition on the Rusanov curve at (√3 − 1)/2 | source, preview only | `research/muscl-hancock/RUSANOV_LIMIT.md` |
 | MUSCL with half minmod slopes and the Rusanov flux: 2/3 is the largest limit on λ max\|u\| that keeps the final value of a step in the interval of the data, for Euler and SSP-RK2 (5 or more cells) and SSP-RK3 (7 or more) | Lean | `lean/PhysVerify/BurgersRange.lean` `euler_step_limit`, `rk2_step_limit`, `rk3_step_limit` |
-| Failing data at every ν in (2/3, 1), for SSP-RK2 (5 or more cells) and SSP-RK3 (7 or more). Not claimed for each single ν ≥ 1 | Lean | same file, `rk2_fails`, `rk3_fails`; for SSP-RK3 also as an "if and only if" at one step with ν < 1, `rk3_range_iff` |
+| Failing data at every ν in (2/3, 1), for SSP-RK2 (5 or more cells) and SSP-RK3 (7 or more), as printed in the paper. Not claimed for each single ν ≥ 1 | Lean | same file, `rk2_fails`, `rk3_fails`; for SSP-RK3 also as an "if and only if" at one step with ν < 1, `rk3_range_iff` |
 | Overshoot about 1.5e-17 for SSP-RK3 at ν = 2/3 + 1/15000 | by hand, from the formula there | `research/burgers-muscl-range/ABOVE_TWO_THIRDS.md` |
 | The constant 2/3 was known; what the cited works give and how far we read them | source | `research/burgers-muscl-range/RESULT.md`, "What is known already"; for Zhang et al. 2015, (62), the table of sources in `research/milestone-order2/EXACT_LIMIT.md` |
 | From Euler to SSP-RK2 and SSP-RK3: each stage is a convex combination of Euler steps, so the interval is kept at the same step | standard, cited (Higueras 2005, Proposition 2.1 and Example 3, for norms and convex functionals, assuming the Euler bound for every vector; ours holds for data in the interval, so the step to our scheme is by hand). The result for our scheme is Lean, see above | `research/burgers-muscl-range/RESULT.md`, "SSP-RK3" |
@@ -149,7 +150,7 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 
 | Claim | How known | File |
 |---|---|---|
-| One step: positive for all wet data exactly when the cubic is ≤ 0 | by hand, then Lean | `research/milestone-sw/ROE_WET.md`; `research/next-paper/roe-limit-lean/Limit.lean` `lowerBound_iff_cubic`, `failingCase_iff_cubic`, `result` |
+| One step: positive for all wet data exactly when the cubic is ≤ 0; the outline of the proof | by hand, then Lean | `research/milestone-sw/ROE_WET.md`; `research/next-paper/roe-limit-lean/Limit.lean` `lowerBound_iff_cubic`, `failingCase_iff_cubic`, `result` |
 | One session, one program: 0.8325 and 0.885706; the targets 0.8 and gap 0.01, both missed; its checker accepts false certificates | recorded run | `research/next-paper/derived-cfl/RUN_REPORT.md` |
 | Both numbers proved afterwards | Lean | `research/next-paper/roe-lean/Lower.lean` `lower`, `result` |
 | Einfeldt et al., Bouchut p. 24, Gallice pp. 695 and 700 | source | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` |
@@ -157,30 +158,31 @@ The introduction repeats claims of Sections 3 to 7. The rows below only say wher
 | Murillo et al. 2006, (73): local time step for a whole cell, its depth over the total rate at which its faces drain it; used to redistribute the fluxes at a larger step, not to limit the step | source, published version (read, whole text); exact check of its value on one cell | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` section 12; `research/next-paper/derived-cfl/roe_murillo2006_check.py`, `tests/test_roe_murillo2006.py` `test_step_73_is_smaller_there` |
 | Murillo, García-Navarro and Burguete 2009 (J. Comput. Phys.), (49): the same rule, used the same way | source, published version; we read the printed extra Δt as a misprint, and (73) does not have it | same file, sections 11 and 12 |
 | Used as a limit for Roe's scheme without an entropy fix, the rule keeps the depth of the cell from turning negative in one step | by hand, one line | same sections |
-| Minimised over wet data, the rule gives the constant c_* | by hand, from the one-step theorem; exact check of a face close to the least value | same file, section 11; `research/next-paper/derived-cfl/roe_murillo2009_check.py`, `tests/test_roe_murillo2009.py` |
+| The infimum of the rule over wet data is the constant c_* | by hand, from the one-step theorem; exact check of a face close to the least value | same file, section 11; `research/next-paper/derived-cfl/roe_murillo2009_check.py`, `tests/test_roe_murillo2009.py` |
 | Murillo and Navas-Montilla 2016, (214) and (224): step restriction at one supercritical face; no formula at a subcritical one | source; the equation numbers are those of the author copy, and the journal version is unseen | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` section 7 |
-| Minimised over wet data, (214) gives the same constant | by hand | same section |
+| The infimum of (214) over wet data is the same constant | by hand | same section |
 | Murillo and García-Navarro 2010, (76), (77) and (83): step restriction at one subcritical face | source, published version | same file, section 8 |
 | None of the four papers states one CFL number for all wet data | source | same file, sections 7, 8, 11 and 12 |
 | The 2007 paper gives the Courant condition in Roe speeds, (101) | source, published version | same file, section 9 |
 | It allows Δt/Δx = 4/7 for depths 1, 1, 1 and velocities −1, 5/2, −1 with g = 1, both pairs wet, and the middle depth becomes −1/2 | exact check | `research/next-paper/derived-cfl/roe_murillo2009_check.py`; `tests/test_roe_murillo2009.py` `test_courant_condition_101_allows_a_negative_depth` |
 | No earlier statement of the constant as a CFL number found | source, with the limits stated there | `research/next-paper/derived-cfl/ROE_PRIOR_ART.md` sections 6 to 12 |
-| A few lines from (48) give the limit 1/5 | by hand | `research/milestone-sw/ROE_PRIOR_WORK.md` |
-| Run, statements 1 and 2 (two cells) | Lean | `research/next-paper/roe-run-lean/Run.lean` `run_ends`, `no_cfl_limit_for_a_run` |
+| A few lines from (48) give the limit 1/5 | by hand | `research/milestone-sw/ROE_PRIOR_WORK.md`; `research/milestone-sw/ROE_WET.md`, "Audit of the 1/5 bound" |
+| Run, statements 1 and 2 (two cells); in 2 the run continues as long as the first depth is positive | Lean | `research/next-paper/roe-run-lean/Run.lean` `run_ends`, `no_cfl_limit_for_a_run` |
 | Run, statement 3 (longer rows) | Lean | `research/next-paper/roe-run-lean/LongRun.lean` `long_run_ends`, `no_cfl_limit_on_a_row` |
 | Table 3 | outward-rounded intervals, not Lean | `research/milestone-sw/ROE_RUN.md` |
-| PyClaw's step rule: zero or negative before time 2.7 | by hand, under the stated assumption | same note |
+| PyClaw's step rule: zero or negative before time 2.7 | by hand, under the stated assumption | same note, step 9 |
 | Pelanti et al. report a crash at CFL number 0.1 | source | `research/milestone-sw/ROE_PRIOR_WORK.md` |
 | Clawpack's Fortran entropy fix changes nothing at this start | measured, one compiler | `research/milestone-sw/ROE_EFIX.md` |
 | The two Harten–Hyman fixes as described; both keep this start positive to time 40 | source for the formulas; measured | same note |
-| First fix: exact whole-run limit 2/3 | Lean | `research/next-paper/hh1-run-lean/Hh1Run.lean` `hh1_run_positive`; `research/next-paper/hh1-run-lean/Limit.lean` `hh1_limit` |
-| Second fix: exact whole-run limit about 0.88856 | Lean | `research/next-paper/hh2-run-lean/Hh2Run.lean` `hh2_scheme_run_positive`; `research/next-paper/hh2-run-lean/Hh2Limit.lean` `hh2_limit`; `research/next-paper/hh2-run-lean/Kappa.lean` `one_div_kappa2`, `kappa2_attained` |
+| First fix: exact whole-run limit 2/3, for g > 0, any number of cells and copied end cells; periodic grids are not covered | Lean | `research/next-paper/hh1-run-lean/Hh1Run.lean` `hh1_run_positive`; `research/next-paper/hh1-run-lean/Limit.lean` `hh1_limit` |
+| The outline of the proof for the two fixes | by hand, from the note; the results are Lean, next rows | `research/milestone-sw/ROE_EFIX_BOUND.md` |
+| Second fix: exact whole-run limit 1/κ, about 0.88856, under the same conditions; κ is the largest value of K(t)/8 on [0, 1] | Lean | `research/next-paper/hh2-run-lean/Hh2Run.lean` `hh2_scheme_run_positive`; `research/next-paper/hh2-run-lean/Hh2Limit.lean` `hh2_limit`; `research/next-paper/hh2-run-lean/Kappa.lean` `one_div_kappa2`, `kappa2_attained` |
 | That theorem is about the flux defined by cases; the single formula in the file divides 0 by 0 at some faces | description | `research/next-paper/hh2-run-lean/RESULTS.md` |
-| Second fix never gets past a finite time from two cells of equal depth h with velocities −V and V, V > √(gh) | Lean | `research/next-paper/hh2-run-lean/Hh2Stall.lean` `hh2_run_stalls`, `hh2_stalls_at_every_cfl` |
+| Second fix never gets past a finite time from two cells with copied ends, equal depth h and velocities −V and V, V > √(gh) | Lean | `research/next-paper/hh2-run-lean/Hh2Stall.lean` `hh2_run_stalls`, `hh2_stalls_at_every_cfl` |
 | HLL keeps every depth positive for a run up to CFL number 1 | Lean | `research/next-paper/hll-run-lean/HllRun.lean` `hll_run_positive` |
 | This includes the start of the failing Roe run | Lean | same file, `hll_run_from_the_roe_start`, `hll_run_from_rowStart` |
 | Results of this kind are classical (LeVeque p. 329) | source | `research/milestone-sw/SCOPE.md` |
-| A binary64 HLL step returns zero depth and is accepted | measured | `research/milestone-sw/HLL_FLOAT.md` |
+| A binary64 HLL step returns zero depth and is accepted; its data | measured | `research/milestone-sw/HLL_FLOAT.md` |
 | Our HLL formulas match PyClaw's solver | tested | `research/next-paper/hll-run-lean/RESULTS.md` |
 
 ## 7 Evaluation

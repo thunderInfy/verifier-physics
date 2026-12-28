@@ -27,10 +27,10 @@ such number, with a proof that it cannot be raised. On Burgers' equation we meas
 $\lambda=\Delta t/\Delta x$. For a family of three-point fluxes, a program reads the flux from a file and returns the exact
 limit for monotonicity, with a proof in the Lean proof assistant. For PyClaw's second-order step, the largest
 $\lambda\max|u|$ that keeps the range of the data is given by a formula in the limiter alone, and the same limit is
-exact for the total variation. It is $7/8$ with the default limiter. A second program turns a piecewise rational limiter into
-its exact limit with a Lean proof for the range. For shallow water we measure the step by $\lambda\max(|v|+\sqrt{gh})$.
-With Roe's scheme without an entropy fix, one step from data without a dry region keeps the depth positive exactly up to
-about $0.8854$, yet no CFL limit protects every run. With either of two entropy fixes of Harten and Hyman, whole runs do have
+exact for the total variation. It is $7/8$ with the default limiter. A second program accepts certain piecewise rational
+limiters and, when its certification succeeds, returns the exact limit with a Lean proof for the range. For shallow water we measure the step by $\lambda\max(|v|+\sqrt{gh})$.
+With Roe's scheme without an entropy fix, take positive depths for which the exact solution between each two neighbouring cells
+has no dry region. One step then keeps the depth positive exactly up to about $0.8854$, yet no CFL limit protects every run. With either of two entropy fixes of Harten and Hyman, whole runs do have
 an exact limit, $2/3$ for one and about $0.88856$ for the other. These limits are proved in Lean in real arithmetic, those for
 PyClaw's step for our transcription of it. The first program found the monotonicity limits. The second
 applies a formula that language-model sessions derived, as they did the limits for shallow water. We say how each result is

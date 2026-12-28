@@ -3,11 +3,11 @@
 
 Roe's scheme for the shallow water equations, without an entropy fix, can produce a negative water depth. How small must the
 time step be to prevent this? For one step the answer is a number. Measure the step by $\lambda\max(|v|+\sqrt{gh})$, where
-$\lambda=\Delta t/\Delta x$, $v$ is the velocity and $h$ the depth. If the exact solution between neighbouring cells has no dry
-region, the new depth is positive for all such data exactly when this CFL number is at most about $0.885433$, the root of a
+$\lambda=\Delta t/\Delta x$, $v$ is the velocity and $h$ the depth. If all depths are positive and the exact solution between
+each two neighbouring cells has no dry region, the new depth is positive for all such data exactly when this CFL number is at most about $0.885433$, the root of a
 cubic. For a whole run there is no such number. From one simple start with positive depths, and for any CFL limit, however
 small, some run that respects the limit reaches a negative depth. With an entropy fix this can change: for two fixes of Harten
-and Hyman, whole runs keep positive depths exactly up to $2/3$ and about $0.88856$. We proved these statements in Lean, a proof
+and Hyman, whole runs with copied end cells keep positive depths exactly up to $2/3$ and about $0.88856$. We proved these statements in Lean, a proof
 assistant whose kernel checks every step of a proof. Language-model sessions derived them. We also asked one AI session to
 write a program that finds the one-step limit, and the program did not find it.
 
@@ -29,10 +29,11 @@ proved, checked, argued or cited (Section~\ref{sec:burgers}).
 \item For PyClaw's second-order step on Burgers' equation, a formula in the limiter alone gives the largest
 $\lambda\max|u|$ up to which one step keeps the range of the data, and the same limit is exact for the total variation. It is
 $7/8$ with the default limiter and $3/4$ with the textbook superbee formula. PyClaw's default target of $0.9$ is measured with
-interface speeds, so it does not compare directly with $7/8$. All this is proved in Lean, for our transcription of the step.
+interface speeds, so it does not compare directly with $7/8$. The formula and these limits are proved in Lean, for our
+transcription of the step.
 Over all fluxes with the same speed bound, without the entropy fix, the default limiter has $\sqrt3/2$ for the total variation
-(in Lean). A second program returns the exact limit of a piecewise rational limiter, with a Lean proof for the range
-(Section~\ref{sec:order2}).
+(in Lean). For the piecewise rational limiters that it accepts, and when its certification succeeds, a second program returns
+the exact limit with a Lean proof for the range (Section~\ref{sec:order2}).
 \item For Roe's scheme we prove the statements above, and for the HLL scheme with Einfeldt's speeds that depths stay
 positive for a whole run at CFL numbers up to $1$ (Section~\ref{sec:roe}).
 \end{itemize}

@@ -13,7 +13,8 @@ tool's files is recorded with the results in \path{limit-tool/heldout/}; that of
 \centering\footnotesize
 \caption{The main theorems. Paths are under \texttt{research/}, but \texttt{lean/} is at the root of the
 repository.}\label{tab:proofs}
-\begin{tabular}{@{}>{\raggedright}p{0.23\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright}p{0.255\linewidth}>{\raggedright}p{0.38\linewidth}>{\raggedright\arraybackslash}p{0.33\linewidth}@{}}
 \toprule
 Statement & File & Theorem\\
 \midrule
@@ -26,7 +27,7 @@ Error for one jump, any accepted steps & \path{milestone-burgers/JumpRun.lean} &
 The rarefaction and the shock are entropy solutions & \path{milestone-burgers/EntropySolution.lean} &
 \path{jumpSolution_shift_isEntropySolution}\\
 \addlinespace
-Any limiter of the class, $1-P/8$ & \path{milestone-order2/exact-limit-lean/ClassLimit.lean} & \path{class_range_iff},
+Any limiter of the class: $1-P/8$ is enough; exact if $\varphi(r)/r$ comes arbitrarily close to $P$ at small $r$ & \path{milestone-order2/exact-limit-lean/ClassLimit.lean} & \path{class_range_iff},
 \path{class_tv_iff}, \path{class_enough}\\
 Range, any limiter of the class, condition in $r$ and $c$; van Albada's formula, $7/8$ &
 \path{milestone-order2/exact-limit-lean/ClassLimitFull.lean} & \path{full_range_iff}, \path{full_fails};
@@ -44,7 +45,7 @@ Any flux, condition~\eqref{eq:anyflux}; convex fluxes; minmod &
 \path{data_convex_tv_iff}; \path{anyflux_minmod_tv_iff}\\
 Limiter tool & \path{milestone-order2/limit-tool/limit_tool.py}, \path{milestone-order2/limit-tool/LimitCert.lean} & in each
 generated file: \path{phi_range_iff}; \path{phi_tv_iff}, or \path{phi_tv_kept} and \path{phi_tv_fails}\\
-PyClaw step, $1-P/8$ & \path{milestone-order2/exact-limit-lean/NotAbove.lean} & \path{pyclaw_range_iff},
+PyClaw step, $1-P/8$, four limiters of its table & \path{milestone-order2/exact-limit-lean/NotAbove.lean} & \path{pyclaw_range_iff},
 \path{pyclaw_tv_iff}\\
 Superbee formula, $3/4$ & same file & \path{superbee_range_iff}, \path{superbee_tv_iff}; with the fix
 \path{superbee_fix_range_iff}, \path{superbee_fix_tv_iff}\\
@@ -58,9 +59,12 @@ MUSCL, Euler, RK2 and RK3, $2/3$ & \path{lean/PhysVerify/BurgersRange.lean} & \p
 Roe, one step & \path{next-paper/roe-limit-lean/Limit.lean} & \path{result}\\
 Roe, whole run & \path{next-paper/roe-run-lean/Run.lean} & \path{run_ends}, \path{no_cfl_limit_for_a_run}\\
 Roe, longer rows & \path{next-paper/roe-run-lean/LongRun.lean} & \path{long_run_ends}, \path{no_cfl_limit_on_a_row}\\
-First entropy fix, $2/3$ & \path{next-paper/hh1-run-lean/Limit.lean} & \path{hh1_limit}\\
-Second entropy fix, $0.88856$ & \path{next-paper/hh2-run-lean/Hh2Limit.lean} & \path{hh2_limit}\\
-Second fix, finite time & \path{next-paper/hh2-run-lean/Hh2Stall.lean} & \path{hh2_stalls_at_every_cfl}\\
+First entropy fix: $2/3$ is enough; no larger limit is & \path{next-paper/hh1-run-lean/Hh1Run.lean};
+\path{next-paper/hh1-run-lean/Limit.lean} & \path{hh1_run_positive}; \path{hh1_limit}\\
+Second entropy fix: $1/\kappa$ is enough; no larger limit is; the value of $\kappa$ & \path{next-paper/hh2-run-lean/Hh2Run.lean};
+\path{next-paper/hh2-run-lean/Hh2Limit.lean}; \path{next-paper/hh2-run-lean/Kappa.lean} & \path{hh2_scheme_run_positive};
+\path{hh2_limit}; \path{one_div_kappa2}, \path{kappa2_attained}\\
+Second fix, finite time & \path{next-paper/hh2-run-lean/Hh2Stall.lean} & \path{hh2_run_stalls}, \path{hh2_stalls_at_every_cfl}\\
 HLL, whole run & \path{next-paper/hll-run-lean/HllRun.lean} & \path{hll_run_positive}\\
 \bottomrule
 \end{tabular}

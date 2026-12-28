@@ -23,23 +23,44 @@ The flux is Lipschitz on bounded sets & Lean\\
 The step is monotone up to CFL number $1$ & Lean\\
 The CFL condition at the initial data holds at every later step & Lean\\
 \addlinespace
-The run's initial data satisfy the condition & exact check\\
-The ratio $\Delta t/\Delta x$ is fixed during the run & exact check\\
-The settings select the first-order method with fixed steps & exact check\\
-The solver's flux equals the spec's flux & exact check (polynomial identity)\\
+The run's initial data satisfy the condition & exact check, at the listed settings\\
+The ratio $\Delta t/\Delta x$ is fixed during the run & exact check, at the listed settings\\
+The settings select the first-order method with fixed steps & exact check, at the listed settings\\
+The solver's flux equals the spec's flux & exact check, for all states (polynomial identities)\\
 The initial data belong to the class the convergence theorem needs & argued\\
-The boundary does not affect the part of the solution compared & exact check\\
+The boundary does not affect the part of the solution compared & exact check, at the listed settings\\
 \addlinespace
 A scheme with these properties converges to the entropy solution & cited: Crandall and Majda~\cite{crandallmajda1980}\\
-Its error is of order $\sqrt{\Delta x}$ & cited: \c{S}abac~\cite{sabac1997}, who restates an earlier result\\
+Its $L^1$ error is at most a constant times $\sqrt{\Delta x}$ & cited: \c{S}abac~\cite{sabac1997}, who restates an earlier result\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The Lean rows are one theorem about the flux read from the spec, in real arithmetic on the whole line. The files that enter
-that proof are generated from the spec, and we check that they are equal to the generated ones byte for byte. The convergence
-theorems are used as published. We did not prove them. The error rate for monotone schemes goes back to
-Kuznetsov~\cite{kuznetsov1976}, whose proof is for the Lax scheme only.
+that proof are generated from the spec, and we check that they are equal to the generated ones byte for byte. For cell values
+in $[m,M]$ and $\lambda\max(|m|,|M|)\le1$, the theorem says that the step is monotone and that the new values are again in
+$[m,M]$. The Lipschitz bound there is $|F(a,b)-F(a',b')|\le\max(|m|,|M|)\,\max(|a-a'|,|b-b'|)$. Of the exact checks, four
+are about the numbers of this one run. The one on the flux compares two formulas as polynomials on each of 13 pieces that cover
+all pairs of states.
+
+The convergence theorems are used as published. We did not prove them. Both are for a scheme in conservation form with a
+consistent, monotone and Lipschitz flux, for a fixed ratio $\lambda$, and for a computed solution that starts from cell averages and is constant on
+each cell and time step.
+\begin{itemize}
+\item Crandall and Majda, Theorem 1: if the initial data are bounded and integrable on the whole line and the step is monotone on
+their range, then as $\Delta t\to0$ the computed solution converges to the entropy solution in $L^1$ of the line, uniformly for $t$ in a bounded interval. It gives no rate. The theorem is
+printed for two space dimensions; that it holds in one is our reading.
+\item \c{S}abac, Theorem 2.1: if the initial data also have bounded variation, the $L^1$ error on the line is at most
+$C_T\sqrt{\Delta x}$ for $0\le t\le T$. The paper does not say what $C_T$ depends on, so we have no number for it. This rate for
+monotone schemes goes back to Kuznetsov~\cite{kuznetsov1976}, whose proof is for the Lax scheme only.
+\end{itemize}
+
+A jump from $-1$ to $1$ is not integrable on the line. The row on the class of the data deals with this. We compare the
+solutions on the grid window, here $[-1,1]$ with the jump at $0$. Set the data to $0$ far outside the window. They are then integrable and of
+bounded variation, and their range $[-1,1]$ is the same. In the window neither solution changes up to the final time $T=\frac12$: the exact one
+because waves move at speed at most $1$, the computed one because in $100$ steps a change travels at most $100$ cells, a
+distance of~$1$. That the exact solution has this finite speed is a standard fact that we did not check. The row on the boundary is the similar check that the copied
+end cells act as a whole line would: there are 100 constant cells on each side of the jump, one for each step.
 
 All links hold for this setup, so we call it covered. That statement has limits. One run has one $\Delta x$, and a
 convergence theorem is about a sequence of grids with the same ratio. Rounding is not modelled.
@@ -51,10 +72,25 @@ $-1$ and $2$. Not covered means that a link is missing. It does not make the run
 default settings, which are second order with variable steps, are not covered either.
 
 A second route, for fixed and variable steps, does not use the cited convergence theorems. Take PyClaw's first-order step with
-the entropy fix on and ghost cells that copy the end cells. Let the initial data be a single jump from $a$ to $b$, anywhere in
-its cell, with at least one cell on each side and with $a\le0$ or $b\ge0$. If PyClaw's Courant number is at most $1$ at every
-accepted step, then at every time $t$ up to the end of the last step the $L^1$ error on the computed window is at most
-$|a-b|\bigl(\sqrt{Mt\Delta x}+\frac32\Delta x\bigr)$, where $M=\max(|a|,|b|)$. This is proved in Lean in exact arithmetic for
+the entropy fix on and ghost cells that copy the end cells. Let the initial data be a single jump from $a$ to $b\ne a$ at a
+point $x_0$, with $a\le0$ or $b\ge0$. A cell starts with the value $a$ if its centre is left of $x_0$ and with $b$ if its centre is
+right of $x_0$; if the centre is $x_0$, either value is allowed. These are not cell averages. The first cell must hold $a$ and the last $b$. The step $\lambda_k=\Delta t_k/\Delta x\ge0$ may change from
+step to step. It is accepted if $\lambda_k|(l+r)/2|\le1$ at every interface between neighbouring values $l$ and $r$, where the
+interfaces are those between two cells, those between an end cell and its ghost cell, and the one between the two ghost cells
+on the left.
+
+Let $t_0=0,t_1,\dots,t_n$ be the times after the accepted steps and $u^m_i$ the value of cell $i$ at time $t_m$. For every $t$ with
+$t_m\le t\le t_{m+1}$, $m<n$, and for $t=t_n$ with $m=n$,
+\begin{equation}\label{eq:onejump}
+  \sum_i\int_{\text{cell }i}|u^m_i-u(t,x)|\,dx\;\le\;|a-b|\Bigl(\sqrt{Mt\Delta x}+\tfrac32\Delta x\Bigr),\qquad M=\max(|a|,|b|),
+\end{equation}
+where $u$ is the exact solution and the sum runs over the cells of the grid. So between two times the computed solution is held
+at the earlier one. The square root comes from comparing, for each level between $a$ and $b$, the place where the computed
+profile crosses that level with the exact place. The square of this distance, integrated over the levels, grows by a bounded
+amount in each step, and the Cauchy--Schwarz inequality turns it into the $L^1$ error. The other term has two parts: at most $\Delta x$
+for holding the solution between two times, and at most $\frac12\Delta x$ for moving the jump to the nearest cell face. Both are multiplied by $|a-b|$.
+
+The bound is proved in Lean in exact arithmetic for
 the step as we transcribed it. That the transcription matches PyClaw's source is read and tested, not proved. The error is
 measured against the explicit rarefaction or shock. Lean proves that these are entropy solutions; that each is the only one is
 cited~\cite{kruzkov1970}. The route applies to the covered setup above and to the three runs that the notebook itself makes,
@@ -63,7 +99,10 @@ is enough. From one jump the cells stay sorted, so the largest $|u|$ is in an en
 mean speed at that interface is the end cell's value. The data in the next paragraph are periodic and not sorted.
 
 \paragraph{Which speed goes into the CFL number.} Godunov's scheme keeps the range and the total variation exactly up to
-$\lambda\max|u|=1$ (by hand). A Courant number computed from the mean speed $(l+r)/2$, as PyClaw does, misses how fast the
+$\lambda\max|u|=1$, on periodic data and with the entropy fix on or off (by hand). Up to $1$, the new value is an average of the
+three old ones with weights that are not negative, and the total variation is kept by Harten's criterion~\cite{harten1983}. Above it, let
+$\nu=\lambda>1$ and take the periodic data $1,1,1-e,0,0,0$ with $0<e<\min(1,2(\nu-1)/\nu)$. The third cell becomes
+$1+e(\nu-1-\nu e/2)>1$, and both properties fail. The details are in \path{research/milestone-order2/FIRST_ORDER_LIMIT.md}. A Courant number computed from the mean speed $(l+r)/2$, as PyClaw does, misses how fast the
 edges of a rarefaction move. The mean is the true speed of a shock between $l$ and $r$, but the edges of a rarefaction move
 at $l$ and $r$. Take the periodic data $-1,2,-1,0$ with $\lambda=7/4$. By the mean speed the Courant number is $7/8$, and one
 step gives a cell $5/2$ although no old cell exceeds $2$. With edge speeds the Courant number of non-constant periodic data
