@@ -1,0 +1,19 @@
+[
+ {"name": "swapped arms", "file": "burgers_flux.c",
+  "replace": [["      out->f = fl;\n    else\n      out->f = fr;", "      out->f = fr;\n    else\n      out->f = fl;", 1]]},
+ {"name": "negated condition", "file": "burgers_flux.c", "replace": [["s > 0.0", "!(s > 0.0)", 1]]},
+ {"name": "missing else", "file": "burgers_flux.c", "replace": [["} else if (r->u < 0.0)", "} if (r->u < 0.0)", 1]]},
+ {"name": "> read as >=, arms agree at the tie", "file": "burgers_flux.c", "replace": [["s > 0.0", "s >= 0.0", 1]]},
+ {"name": "< read as <=, arms differ at the tie", "file": "burgers_state.c", "replace": [["(u < 0.0)", "(u <= 0.0)", 1]]},
+ {"name": "block variable leaks out", "file": "burgers_state.c", "replace": [["    double u = 0.5", "    u = 0.5", 1]]},
+ {"name": "early return ignored", "file": "shallow_hll.c",
+  "replace": [["    out->fm = fl.fm;\n    return;", "    out->fm = fl.fm;", 1]]},
+ {"name": "swapped arms of ?:", "file": "advection_minmod.c",
+  "replace": [["c->u0 - c->um : c->u2 - c->u1", "c->u2 - c->u1 : c->u0 - c->um", 1]]},
+ {"name": "< read as <= in a called function, arms agree", "file": "advection_minmod.c",
+  "replace": [["fabs(p->d) < fabs(p->e)", "fabs(p->d) <= fabs(p->e)", 1]]},
+ {"name": "&& read as ||", "file": "donor_cell.c", "replace": [["!= 0.0 &&", "!= 0.0 ||", 1]]},
+ {"name": "operands of && in the wrong order", "file": "donor_cell.c",
+  "replace": [["l->h != 0.0 && l->m / l->h > 0.0", "l->m / l->h > 0.0 && l->h != 0.0", 1]]},
+ {"name": "! ignored", "file": "donor_cell.c", "replace": [["(!(r->h", "((r->h", 1]]}
+]
