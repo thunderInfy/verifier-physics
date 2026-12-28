@@ -1,0 +1,458 @@
+"""Test the extracted paths against the compiled original, and look at what happens where two paths meet.
+
+    uv run --with pycparser python research/code-audit/branches.py [LIST.json] [--plants PLANTS.json] [--out FILE]
+
+LIST.json holds [{"file", "function", "positive"?, "nonneg"?}], by default examples/branches.json. The path test is a
+test: it runs on finitely many inputs. The verdicts on surfaces are for exact real arithmetic (see surfaces.py).
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import gzip
+import json
+import math
+import os
+import random
+import struct
+import subprocess
+import tempfile
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from fractions import Fraction
+
+import surfaces
+from algebra import Ring, Unsupported
+from creader import CFile, Path, describe
+from evaluate import Compiled, Irrational, _run, exact
+from plants import plant
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+POOL = [0.0, 0.25, 0.5, 1.0, 2.0, 2.25, 4.0, 9.0]
+TRUE = {"<": (0,), "<=": (0, 1), ">": (2,), ">=": (1, 2), "==": (1,), "!=": (0, 2)}  # sides: less, equal, greater
+SIDES = (("<", "less"), ("==", "equal"), (">", "greater"))
+SMALL = 1e-6
+DUMP = ("void __gcov_reset(void); void __gcov_dump(void);\n"
+        "void audit_reset(void) { __gcov_reset(); }\nvoid audit_dump(void) { __gcov_dump(); }\n")
+
+
+class NotFinite(Exception):
+    pass
+
+
+def bits(x: float) -> bytes:
+    return struct.pack("<d", x)
+
+
+# running paths on numbers ------------------------------------------------------------------------------------------
+def numbers(table, roots, env, memo) -> list[float]:
+    """Double arithmetic; memo keeps the nodes known for this input. NotFinite where C would meet inf or NaN."""
+    try:
+        out = _run(table, roots, env, math.sqrt, float, val=memo)
+    except (ZeroDivisionError, ValueError, OverflowError):
+        raise NotFinite from None
+    if not all(map(math.isfinite, memo.values())):
+        raise NotFinite
+    return out
+
+
+def side(table, c, env, memo) -> int:
+    a, b = numbers(table, [c.left, c.right], env, memo)
+    return 0 if a < b else 1 if a == b else 2
+
+
+def follow(table, path: Path, env, memo):
+    """The sides of the path's comparisons up to the first that goes the other way, and whether all agreed."""
+    sides = []
+    for c, taken in path.conditions:
+        sides.append(side(table, c, env, memo))
+        if (sides[-1] in TRUE[c.op]) != taken:
+            return sides, False
+    return sides, True
+
+
+def classify(table, paths, env):
+    """(numbers of the paths whose conditions all hold, the known node values). NotFinite if C meets inf or NaN."""
+    memo: dict = {}
+    hit = [k for k, p in enumerate(paths) if follow(table, p, env, memo)[1]]
+    for k in hit:
+        numbers(table, [n for _, n in paths[k].needs] + paths[k].out, env, memo)
+    return hit, memo
+
+
+# inputs ------------------------------------------------------------------------------------------------------------
+def draw(rng, names, signs, simple: bool) -> dict:
+    env = {}
+    for v in names:
+        x = rng.choice(POOL) if simple else rng.uniform(0, 5)
+        if signs.get(v) == "pos" and x == 0:
+            x = 1.0
+        env[v] = x if v in signs or rng.random() < 0.5 else -x
+    return env
+
+
+def allowed(env, signs) -> bool:
+    return all(env[v] > 0 if s == "pos" else env[v] >= 0 for v, s in signs.items())
+
+
+def solve_tie(table, c, env, v, signs):
+    """Move one input until both sides of a comparison are the same double. None if the secant steps do not get there."""
+    def gap(x):
+        a, b = numbers(table, [c.left, c.right], {**env, v: x}, {})
+        return a - b
+
+    try:
+        x0, x1 = env[v], env[v] + 0.5
+        g0, g1 = gap(x0), gap(x1)
+        for _ in range(60):
+            if g1 == 0 or g1 == g0:
+                break
+            x0, x1, g0 = x1, x1 - g1 * (x1 - x0) / (g1 - g0), g1
+            g1 = gap(x1)
+        near = round(x1 * 2**20) / 2**20
+        for x in (near, x1, math.nextafter(x1, 9e9), math.nextafter(x1, -9e9)):
+            if math.isfinite(x) and gap(x) == 0 and allowed({**env, v: x}, signs):
+                return {**env, v: x}
+    except (NotFinite, OverflowError):
+        pass
+    return None
+
+
+def make_inputs(table, paths, names, signs, samples: int, seed=1) -> list[dict]:
+    """Simple and random values, ties of every comparison made on purpose, and points just beside the ties."""
+    rng = random.Random(seed)
+    envs = [draw(rng, names, signs, k % 4 != 0) for k in range(samples)]
+    prefixes = {}
+    for p in paths:
+        for k, (c, _) in enumerate(p.conditions):
+            prefixes[tuple((d.line, d.column, t) for d, t in p.conditions[:k]) + (c,)] = (Path(p.conditions[:k], [], [], []), c)
+    for before, c in prefixes.values():
+        movable = [v for v in names if v in table.variables([c.left, c.right])]
+        made = 0
+        for base in rng.sample(envs[:samples], samples) if movable else []:
+            try:
+                if not follow(table, before, base, {})[1]:
+                    continue
+            except NotFinite:
+                continue
+            v = rng.choice(movable)
+            tie = solve_tie(table, c, base, v, signs)
+            made += 1
+            if tie:
+                envs += [tie] + [e for d in (2.0**-30, -2.0**-30) if allowed(e := {**tie, v: tie[v] + d}, signs)]
+            if made == 24:
+                break
+    return envs
+
+
+# the original with counters ----------------------------------------------------------------------------------------
+class Counted:
+    """The original at -O0 with gcov counters."""
+
+    def __init__(self, cfile: CFile, function: str, build: str):
+        self.dir, self.source, self.function = os.path.abspath(build), cfile.path, function
+        os.makedirs(self.dir)
+        with open(os.path.join(self.dir, "dump.c"), "w") as f:
+            f.write(DUMP)
+        self.code = Compiled(cfile, [function], [], self.dir, ("-O0", "--coverage", os.path.join(self.dir, "dump.c")))
+
+    def counts(self, envs):
+        """(outputs, {line: executions}, {line: [(count, count) of every two-way branch]}) for these inputs."""
+        for f in glob.glob(os.path.join(self.dir, "*.gcda")):
+            os.remove(f)
+        self.code.lib.audit_reset()
+        out = [self.code.call(self.function, e) for e in envs]
+        self.code.lib.audit_dump()
+        data, = glob.glob(os.path.join(self.dir, "*_wrap.gcda"))
+        subprocess.run(["gcov", "-b", "-c", "--json-format", os.path.basename(data)], cwd=self.dir, check=True,
+                       capture_output=True)
+        found, = glob.glob(os.path.join(self.dir, "*_wrap*.gcov.json.gz"))
+        with gzip.open(found) as f:
+            report = json.load(f)
+        lines, pairs = Counter(), {}
+        for part in report["files"]:
+            if os.path.abspath(os.path.join(self.dir, part["file"])) == self.source:
+                for x in part["lines"]:
+                    lines[x["line_number"]] += x["count"]
+                    n = [b["count"] for b in x["branches"]]
+                    pairs.setdefault(x["line_number"], []).extend(zip(n[::2], n[1::2], strict=True))
+        return out, lines, pairs
+
+
+def compare_counts(groups: list) -> tuple[int, list[str]]:
+    """Predicted against measured counts. groups: (path, number of inputs, lines, pairs), one per path that was hit.
+
+    Which of the two arcs of a branch means "true" is not in gcov's output, so a comparison is an unordered pair of
+    count vectors, with one entry per path."""
+    want, plain, busy, have, bad = {}, {}, set(), {}, []
+    for g, (path, n, _, pairs) in enumerate(groups):
+        for c, taken in path.conditions:
+            v = want.setdefault((c.line, c.column), ([0] * len(groups), [0] * len(groups)))
+            v[0 if taken else 1][g] += n
+        for at in path.lines:
+            plain.setdefault(at, [0] * len(groups))[g] += n
+        for line, found in pairs.items():
+            for k, two in enumerate(found):
+                for a, x in enumerate(two):
+                    have.setdefault((line, k), ([0] * len(groups), [0] * len(groups)))[a][g] = x
+    checked = 0
+    for line in sorted({i for i, _ in want} | {i for i, _ in have}):
+        w, h = (sorted(tuple(sorted(map(tuple, v))) for (i, _), v in d.items() if i == line and any(map(any, v)))
+                for d in (want, have))
+        busy.add(line)
+        checked += len(w)
+        if w != h:
+            bad.append(f"line {line}: branch counts {h} in the compiled code, {w} predicted")
+    for line in sorted({i for i, _ in plain} - busy):
+        at = [v for (i, _), v in plain.items() if i == line]
+        measured = [ls.get(line) for _, _, ls, _ in groups]
+        if len(at) == 1 and None not in measured:
+            checked += 1
+            if measured != at[0]:
+                bad.append(f"line {line}: executed {measured} times in the compiled code, {at[0]} predicted")
+    return checked, bad
+
+
+# the path test -----------------------------------------------------------------------------------------------------
+def test_paths(original: CFile, function: str, table, paths, names, signs, samples=1500) -> dict:
+    """Compare the paths with the compiled original on many inputs. Every disagreement is in "bad"."""
+    envs = make_inputs(table, paths, names, signs, samples)
+    groups: list[list] = [[] for _ in paths]
+    ties: dict = {}
+    skipped, bad = 0, []
+    loose = [any(table.nodes[i][0] in ("fmin", "fmax") for i in table.reach(p.out)) for p in paths]
+    with tempfile.TemporaryDirectory() as tmp:
+        fast = Compiled(original, [function], [], os.path.join(tmp, "fast"))
+        slow = Counted(original, function, os.path.join(tmp, "slow"))
+        for env in envs:
+            try:
+                hit, memo = classify(table, paths, env)
+            except NotFinite:
+                skipped += 1
+                continue
+            if len(hit) != 1:
+                bad.append(f"{len(hit)} paths have all conditions true at {env}")
+                continue
+            groups[hit[0]].append((env, [memo[i] for i in paths[hit[0]].out]))
+            conditions = paths[hit[0]].conditions
+            for k, s in enumerate(follow(table, paths[hit[0]], env, memo)[0]):
+                key = tuple(t for _, t in conditions[:k])
+                ties.setdefault(key, [0, 0, 0])[s] += 1
+        measured = []
+        for k, group in enumerate(groups):
+            if not group:
+                continue
+            out, lines, pairs = slow.counts([e for e, _ in group])
+            measured.append((paths[k], len(group), lines, pairs))
+            for (env, mine), theirs in zip(group, out):
+                for name, other in (("-O0", theirs), ("-O2", fast.call(function, env))):
+                    if any(bits(a) != bits(b) and not (loose[k] and a == b == 0) for a, b in zip(mine, other)):
+                        bad.append(f"path {k + 1}: formula {mine}, compiled at {name} {other}, at {env}")
+        checked, wrong = compare_counts(measured)
+    return {"inputs": len(envs), "skipped": skipped, "per path": [len(g) for g in groups], "ties": ties,
+            "counts checked": checked, "bad": bad + wrong, "envs": envs}
+
+
+def named_facts(ring, table, conditions, closed=False) -> list:
+    return [(f"line {c.line}: {c.text} is {str(t).lower()}", surfaces.fact(ring, table, c, t, closed))
+            for c, t in conditions]
+
+
+def not_hit(table, paths, signs, report) -> list[dict]:
+    """Every path without input and every side of a comparison never seen, with a proof that it is impossible or none.
+
+    The proof is for real arithmetic. Only the first unreachable place is listed, not everything behind it."""
+    ring, out, seen = Ring(signs), [], set()
+    for k, p in enumerate(paths):
+        for j, (c, _) in enumerate(p.conditions):
+            key = tuple(t for _, t in p.conditions[:j])
+            if key in seen or (j and key not in report["ties"]):
+                continue
+            seen.add(key)
+            for s, (op, word) in enumerate(SIDES):
+                if not report["ties"].get(key, [0, 0, 0])[s]:
+                    here = type(c)(op, c.left, c.right, c.line, c.column, f"{c.text}, with the left side {word}")
+                    facts = named_facts(ring, table, p.conditions[:j])
+                    facts.append((f"line {c.line}: left {word} in {c.text}", surfaces.fact(ring, table, here, True)))
+                    why = surfaces.contradiction(ring, facts)
+                    out.append({"what": f"{word} in line {c.line}: {c.text}, after: {describe(p.conditions[:j])}",
+                                "impossible": why})
+        if not report["per path"][k]:
+            why = surfaces.contradiction(ring, named_facts(ring, table, p.conditions))
+            out.append({"what": f"path {k + 1}", "impossible": why})
+    return out
+
+
+# where paths meet --------------------------------------------------------------------------------------------------
+def search(table, code, function, paths, i, j, k, envs, names, signs):
+    """An exact state on the surface where the outputs differ, seen in the compiled code just beside it, or None."""
+    a, b = paths[i], paths[j]
+    c = a.conditions[k][0]
+    rest = a.conditions[:k] + a.conditions[k + 1:] + b.conditions[k + 1:]
+    tried = 0
+    for env in envs:
+        try:
+            left, right = exact(table, [c.left, c.right], env)
+            if left != right or any(against(table, d, taken, env) for d, taken in rest):
+                continue
+            one, two = exact(table, a.out, env), exact(table, b.out, env)
+        except (ZeroDivisionError, Irrational):
+            continue
+        jump = max(abs(x - y) for x, y in zip(one, two))
+        if jump <= SMALL:
+            continue
+        beside = [near(table, code, function, paths, n, env, want, names, signs) for n, want in ((i, one), (j, two))]
+        if all(beside):
+            return {"state": {v: str(env[v]) for v in names}, "one side": [str(x) for x in one],
+                    "other side": [str(x) for x in two], "jump": str(jump),
+                    "compiled": [y for _, y in beside], "compiled at": [x for x, _ in beside]}
+        tried += 1
+        if tried == 200:
+            break
+    return None
+
+
+def against(table, c, taken, env) -> bool:
+    """True if the comparison is decided the other way at env, and not by a tie. Undefined there: not known, False."""
+    try:
+        x, y = exact(table, [c.left, c.right], env)
+    except (ZeroDivisionError, Irrational):
+        return False
+    return x != y and ((0 if x < y else 2) in TRUE[c.op]) != taken
+
+
+def near(table, code, function, paths, n, env, want, names, signs):
+    """A double input beside env on path n where the compiled code gives the exact one-sided value up to SMALL."""
+    rng = random.Random(3)
+    moves = [{}] + [{v: s} for v in names for s in (1, -1)]
+    moves += [{v: rng.choice((-2, -1, 0, 1, 2)) for v in names} for _ in range(60)]
+    for m in moves:
+        x = {v: float(env[v]) + m.get(v, 0) * 2.0**-30 for v in names}
+        try:
+            if allowed(x, signs) and classify(table, paths, x)[0] == [n]:
+                y = code.call(function, x)
+                if all(abs(p - float(q)) <= SMALL * max(1, abs(float(q))) for p, q in zip(y, want)):
+                    return x, y
+        except NotFinite:
+            continue
+    return None
+
+
+def meet(original: CFile, function, table, paths, names, signs, envs) -> list[dict]:
+    """One verdict for every pair of paths, about the states where the first comparison they decide differently is
+    defined and a tie, inside the closed conditions of both. Paths shown impossible are left out."""
+    ring, rows = Ring(signs), []
+    simple = {tuple(e[v] for v in names) for e in envs if all(x * 2**20 % 1 == 0 for x in e.values())}
+    points = [{v: Fraction(x) for v, x in zip(names, s)} for s in sorted(simple)]
+    random.Random(2).shuffle(points)  # sorted points would put all states of one kind first
+    with tempfile.TemporaryDirectory() as tmp:
+        code = Compiled(original, [function], [], tmp)
+        live = [i for i, p in enumerate(paths) if not surfaces.contradiction(ring, named_facts(ring, table, p.conditions))]
+        for i in live:
+            for j in live[live.index(i) + 1:]:
+                a, b = paths[i], paths[j]
+                k = next(n for n, (x, y) in enumerate(zip(a.conditions, b.conditions)) if x != y)
+                c = a.conditions[k][0]
+                named = named_facts(ring, table, a.conditions[:k] + a.conditions[k + 1:] + b.conditions[k + 1:], True)
+                parts, why = [], None
+                try:
+                    parts = surfaces.surface(ring, table, c.left, c.right)
+                    reasons = [surfaces.contradiction(ring, named + part) for part in parts]
+                    why = sorted({x for r in reasons for x in r}) if all(reasons) else None
+                    reason = ""
+                except Unsupported as e:
+                    reason = f"the surface is outside the algebra: {e}"
+                row = {"paths": (i + 1, j + 1), "surface": f"line {c.line}: {c.text}"}
+                found = search(table, code, function, paths, i, j, k, points, names, signs)
+                if found and why:
+                    raise AssertionError(f"{row}: shown not to meet, but they do at {found}")
+                if why:
+                    rows.append({**row, "verdict": "DO NOT MEET", "why": why})
+                    continue
+                reason = reason or surfaces.agree(ring, table, parts, [f for _, f in named if f], list(zip(a.out, b.out)))
+                if found and not reason:
+                    raise AssertionError(f"{row}: shown equal, but they differ at {found}")
+                rows.append({**row, "verdict": "REFUTED", "witness": found} if found else
+                            {**row, "verdict": "UNKNOWN", "why": reason} if reason else {**row, "verdict": "VERIFIED"})
+    return rows
+
+
+# whole cases and planted faults ------------------------------------------------------------------------------------
+def read(path: str, function: str):
+    f = CFile(path)
+    r = f.extract_paths(function)
+    return f, r["paths"], [f"{p}.{leaf}" for p, ls in r["inputs"] for leaf in ls]
+
+
+def run_case(job) -> dict:
+    base, case, samples = job
+    signs = {**dict.fromkeys(case.get("positive", []), "pos"), **dict.fromkeys(case.get("nonneg", []), "nonneg")}
+    f, paths, names = read(os.path.join(base, case["file"]), case["function"])
+    r = test_paths(f, case["function"], f.table, paths, names, signs, samples)
+    r["not hit"] = not_hit(f.table, paths, signs, r)
+    r["meet"] = meet(f, case["function"], f.table, paths, names, signs, r.pop("envs"))
+    r["ties"] = [[" ".join(map(str, k)) or "start", *v] for k, v in r["ties"].items()]
+    return {"file": case["file"], "names": [p.name() for p in paths], **r}
+
+
+def run_plant(job) -> dict:
+    """Read formulas from a changed copy of the C file and test them against the unchanged original."""
+    base, case, item, samples = job
+    signs = {**dict.fromkeys(case.get("positive", []), "pos"), **dict.fromkeys(case.get("nonneg", []), "nonneg")}
+    source = os.path.join(base, case["file"])
+    with open(source) as f:
+        text = plant(f.read(), item)
+    with tempfile.TemporaryDirectory() as tmp:
+        with open(os.path.join(tmp, case["file"]), "w") as f:
+            f.write(text)
+        changed, paths, names = read(os.path.join(tmp, case["file"]), case["function"])
+    bad = test_paths(CFile(source), case["function"], changed.table, paths, names, signs, samples)["bad"]
+    kinds = {"values": any("formula" in b for b in bad), "partition": any("all conditions" in b for b in bad),
+             "counts": any(b.startswith("line") for b in bad)}
+    return {"name": item["name"], "caught by": [k for k, v in kinds.items() if v], "first": bad[:1]}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("list", nargs="?", default=os.path.join(HERE, "examples", "branches.json"))
+    ap.add_argument("--plants")
+    ap.add_argument("--samples", type=int, default=1500)
+    ap.add_argument("--out")
+    a = ap.parse_args()
+    base = os.path.dirname(os.path.abspath(a.list))
+    with open(a.list) as f:
+        cases = json.load(f)
+    items = []
+    if a.plants:
+        with open(a.plants) as f:
+            items = json.load(f)
+    by_file = {c["file"]: c for c in cases}
+    with ProcessPoolExecutor(2) as pool:
+        planted = pool.map(run_plant, [(base, by_file[i["file"]], i, a.samples) for i in items])
+        rows, planted = list(pool.map(run_case, [(base, c, a.samples) for c in cases])), list(planted)
+    for r in rows:
+        print(f"{r['file']}: {r['inputs']} inputs, {r['skipped']} skipped, {len(r['bad'])} disagreements, "
+              f"{r['counts checked']} gcov counts checked")
+        for name, n in zip(r["names"], r["per path"]):
+            print(f"  {n:>6}  {name}")
+        for key, *n in r["ties"]:
+            print(f"  less/equal/greater {n} after {key}")
+        for x in r["not hit"]:
+            print(f"  not hit: {x['what']}: " + ("impossible: " + "; ".join(x["impossible"]) if x["impossible"]
+                                                  else "not shown impossible"))
+        print("  meetings:", dict(Counter(m["verdict"] for m in r["meet"])))
+        for m in r["meet"]:
+            if m["verdict"] != "DO NOT MEET":
+                print("   ", m)
+        for b in r["bad"][:3]:
+            print("  BAD", b)
+    for p in planted:
+        print(f"{p['name']:<50} " + (", ".join(p["caught by"]) or "MISSED"), p["first"])
+    if a.out:
+        with open(a.out, "w") as f:
+            json.dump({"cases": rows, "plants": planted}, f, indent=1)
+            f.write("\n")
+
+
+if __name__ == "__main__":
+    main()

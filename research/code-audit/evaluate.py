@@ -27,9 +27,12 @@ def root(q: Fraction) -> Fraction:
     return Fraction(a, b)
 
 
-def _run(table: Table, roots, env: dict, sqrt, number, sides=None) -> list:
-    val = {}
+def _run(table: Table, roots, env: dict, sqrt, number, sides=None, val=None) -> list:
+    """val: values already known for this input, extended in place."""
+    val = {} if val is None else val
     for i in table.reach(roots):
+        if i in val:
+            continue
         op, *a = table.nodes[i]
         if op == "num":
             val[i] = number(a[0])
