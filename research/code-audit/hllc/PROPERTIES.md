@@ -1,7 +1,8 @@
 # Code audit, second file: properties of an HLLC solver, fixed before it is opened
 
-The target is an HLLC Riemann solver for the Euler equations in C. Nobody on the team has opened it. This list is public
-first. A property added later is marked **added after opening**. A changed one goes in a dated section at the end.
+The target is an HLLC Riemann solver for the Euler equations in C. Nobody on the team has opened it. (True when
+published; no longer: see "Changes of 28 December 2026" at the end.) This list is public first. A property added later
+is marked **added after opening**. A changed one goes in a dated section at the end.
 
 The target's name is fixed in a file we keep. SHA-256 of that file:
 `b4c009f8ba92135dd397203fc0cba54c9ca03db42b03935a01b6767c671d8cd4`.
@@ -178,3 +179,225 @@ Speeds without a sound speed give mL = mR = 0 whenever uL <= uR, so S* divides b
 used. H3 does not fail: it applies only in G, which excludes those states. H4, H5 and H7 are tested with speeds we
 choose, so they do not see this mistake. One-sided speeds break only a FACT. The 1e-12 is caught in exact arithmetic; at
 ordinary densities its effect is below our 1e-6 limit, so on real code it would be a remark there.
+
+## Changes of 28 December 2026, before any formula was seen
+
+**What we knew.** A worker has since opened the file, to list its C constructs and count its paths. The changes below
+were made knowing that list and those counts, and no formula. They were written by someone who has not opened the file
+or the list and worked from a short brief: single precision with some double intermediates; inputs (rho, two velocities,
+p), a direction 0 or 1 and a sampling position x/t; g fixed at compile time; floors on density, velocity and pressure;
+an adaptive speed estimate; a separate route for vacuum, tested first. Paths, counted by hand and not measured: 3653 =
+224 x 16 (speed estimator x sampler) + 3 x 23 (vacuum test x vacuum solution). The factoring is ours.
+
+The text above is unchanged, except for the pointer in its first paragraph. Where the two disagree, this section holds.
+**(+)** marks a point we added because the rule was wrong or incomplete without it.
+
+### Rules
+
+**1. Build.** *New.* Verdicts are for the main build only: its own makefile and flags, g = 5/3, adaptive estimate on,
+floors 1e-6.
+
+**2. Pieces.** *Replaces "each path of the whole function" as the unit we read.* The reader handles 256 paths, so we
+read four pieces: speed estimator, sampler, vacuum test, vacuum solution.
+
+- **Sampler.** SL and SR are free symbols. S* is not: it is the code's own formula, with its SL and SR replaced by the
+  same symbols. With S* free, the correct textbook fails H2, H3, H4, H5 at S* = 0, and H7, so also H6 and H10, which
+  contain H2 **(+: H2, H3, H10)**. H7 fails only if the mirrored call gets an unrelated S*; H12 and H15 hold (PROVED
+  with sympy, `free_sstar`).
+- On every estimator path we check that nothing else of the estimator (pressure estimate, q factors) stays in S*. If
+  something does, those properties need the full product of paths; otherwise they are UNKNOWN.
+- VERIFIED with free speeds holds for the code only where the side conditions used (G, or SL < u < SR) are shown for the
+  code's own speeds, and at the states the sampler receives, that is after any floor **(+)**. REFUTED with free speeds
+  counts only if the witness, given as a pair of states W, fails when run through the code's entry function. Otherwise
+  UNKNOWN.
+- H2 needs SL < u < SR on star paths: from H8. H10 = sampler with free speeds + b, c of the estimator at equal states +
+  continuity of SL and SR there (next part).
+- H8 is read on the estimator alone. **(+)** H14 is not: it contains S*, so it needs the estimator with the S* formula.
+  Only the sufficient condition under G can be read on the estimator alone. H13 is read on both: the sampler's
+  denominators need SL < uL and SR > uR from the estimator.
+- **(+)** H12 needs speeds that do not change with k and scale with s; H15 needs speeds that do not depend on v. Both
+  are checked on the estimator. H7 with free speeds says nothing about whether the speeds mirror, as before.
+- **Joining.** (i) The wrapper is read and each recorded argument is compared by name and position. (ii) The composed
+  pieces must equal the compiled entry function bit for bit, with every path of every piece hit, except paths shown
+  empty. (iii) We plant swaps: SL/SR, left/right, wrong direction, S* in place of SR, sampling position replaced. A plant
+  missed by both (i) and (ii) blocks the audit. **(+)** The states of (ii) must have different normal and transverse
+  velocities, both directions, and sampling positions other than 0; otherwise some of these swaps change nothing.
+
+**3. Direction.** *New.* Read with 0 and with 1. If the second table is the first with the two velocities exchanged in
+the inputs **and the two momentum rows exchanged in the output (+)**, we judge once; if not, twice. Both are compiled.
+Other values: not audited.
+
+**4. Sampling position.** *Replaces "Moving face with speed s" for this file.* It is x/t, not a moving face, so F - sU
+does not apply. It is 0 for the properties and a symbol for the join check. Other values: not audited.
+
+**5. Constants.** *Adds to "g fixed in the code".* g and everything computed from it, exponents included, are read as
+exact rationals. The rounding of a stored constant is a remark. The bit-for-bit test uses a second reading, with
+rounding. We keep both. **(+)** The second reading rounds after every operation, in the C type of that operation, not only
+at stores: `float * double` is computed in double. It uses the same math library for powers and roots. A flag that lets
+the compiler fuse or reorder operations is reported; the second reading must then do the same
+operations as the compiled code, or the test does not pass.
+
+**6. When a witness counts on float C.** *Replaces "A violation below 1e-6 relative is not a counterexample".* The inputs
+are exact floats. Per output row:
+
+- `D = |formula - textbook|`, exact
+- `S = |FL| + |FR| + max(|SL|,|SR|) (|UL| + |UR|)` in that row
+- `R = max(|C - formula|, 2^-24 S)`
+- it counts if `D > 0` and `D >= 100 R`.
+
+R has a floor because |C - formula| can be 0 by luck. D > 0 is asked because a row of zeros gives D = R = 0. If a row
+counts, |C - textbook| >= 0.99 D: the compiled code shows the mistake. If none counts, the verdict for the C is UNKNOWN,
+with the exact difference in the formula beside it. Never VERIFIED.
+
+- **Vacuum route.** It has no SL, SR. We use the largest size among the exact wave speeds uL-aL, uL+2aL/(g-1),
+  uR-2aR/(g-1), uR+aR. With one side vacuum, only the two speeds of the gas side, and U = F = 0 on the empty side. With
+  both, the flux is exactly 0 and S = 0, so a nonzero formula counts when the C reproduces it to D/100. **(+)** If the code
+  and the exact condition disagree about vacuum, we take the largest size over both sets of speeds.
+- **Inequalities (H8, H9, H14).** The amount of the violation replaces D, and S is the sum of the sizes of the terms
+  compared. **(+)** The C value of a quantity that is not an output comes from the second reading of rule 5, once that
+  reading is bit for bit right. A strict inequality that fails only by equality has D = 0 and does not count.
+- **H13.** An exact zero denominator in the formula, and the C gives inf or NaN or a value off by this rule; otherwise
+  "formula only". **(+)** The formula has no value there, so here `D = |C - textbook|` and `R = 2^-24 S`. **(+)** A power
+  of a negative number counts as undefined if the exponent as stored is not whole: 2/(g-1) is 3 for g = 5/3 but not
+  exactly 3 in float, and `powf` then gives NaN. inf or NaN where the exact formula has a value is rounding: a remark.
+- **H5.** *Replaces the tie check up to 2^-29 away, which float cannot represent near 1.* Two neighbouring floats x0, x1
+  on the two sides of the tie; formula A holds at x0 and B at x1. It counts if
+  `|B(x1) - A(x0)| > 100 R + |A(x1) - A(x0)| + |B(x1) - B(x0)|`. **(+)** At each point the exact path and the path of the C
+  must be the same. If they are not for neighbours, we take the closest pair for which they are.
+- **(+)** Irrational values (a, powers) are enclosed between two fractions; D is then rounded down and R up.
+
+`witness.py` has these rules, `test_witness.py` the tests. TESTED on the textbook in float32: no counted witness in 2000
+star states and 1500 vacuum states. The largest |C - formula| there was 3.4 and 4.4 times 2^-24 S, so 100 R leaves room.
+With g rounded to float the formula differs from the textbook, and that never counts. Every planted mistake that H3 sees
+is counted, except the 1e-12 one.
+
+**7. Floors.** *Adds to H12 and H1.* Floors keep the verdict the list gives. Where a floor is the only cause we give
+both: REFUTED as listed, with the region it affects, and the verdict where no floor acts.
+
+**8. Powers.** *New.* With g = 5/3 the exponents are rational, so powers are algebraic. A power may also be treated as a
+free positive symbol: VERIFIED that way is a proof; a failure found that way is not a witness. A path that stays undecided
+is UNKNOWN, never dropped.
+
+**9. Rounding probe.** *Changes the probe above.* It runs in float with the makefile's flags. We expect trouble near
+a/|u| = 1e-8 instead of 1e-16. In float uL-aL = -1-a rounds to -1 once a is at most 2^-24, about 6e-8, so k = 8
+is the first; it comes later if the code keeps the speeds in double. The textbook in float32 gives NaN for k = 8, ...,
+20. For k = 19, 20 the left pressure is subnormal in float: those rows are labelled. In the main build the pressure is
+6e-5 at k = 2 and 6e-7 at k = 3, so the floor 1e-6 acts for every k >= 3 and the probe may show the floor and not
+rounding. So we also run it in the build without floors, labelled as that build: TESTED, a remark only. The probe states
+do not form vacuum: uR - uL = 2, and the limit is 3(1 + 10^-k).
+
+**(+) 10. Which list applies.** The exact vacuum condition decides, not the route the code takes. A state that does not
+form vacuum but is sent to the vacuum route is judged by H3 (and V5 shows it); one that forms vacuum but is sent to the
+HLLC route is judged by V1.
+
+### What H10 needs from the speeds
+
+H10 says that derivatives of SL and SR drop out. This is the exact condition.
+
+**Proposition (PROVED).** Let Phi(UL, UR, s) be the flux of one path, with s = (SL, SR) free, and let s0 be the speeds at
+the equal state U, with SL < u < SR on a star path. If the code's speeds are **continuous** at (U, U), the flux with the
+code's speeds is differentiable there, with derivatives A_L(s0), A_R(s0) taken at fixed speeds. No Lipschitz bound and
+no derivative of the speeds is needed.
+
+*Proof.* On a star path the denominators mL - mR = rho (SL - SR), SK - S* and SK - u are not 0 at (U, U, s0). So Phi is a
+rational function without a pole near that point, and its second derivatives in the states are bounded for all s near s0.
+For those s, Phi(U, U, s) = F(U) by H2. Hence `Phi(U+h, U+k, s) = F(U) + A_L(s) h + A_R(s) k + O(|h|^2 + |k|^2)`,
+with one constant for all s near s0. Put in the code's speeds: they tend to s0, and A_L, A_R are continuous in s, so
+replacing A_L(s) by A_L(s0) costs o(|h| + |k|). On outer paths the speeds do not enter.
+
+**Weakest condition.** Since A_L + A_R = A for every s, the cost is exactly (A_L(s) - A_L(s0))(h - k). So for speeds that
+stay near a compact part of SL < u < SR, the flux has the derivatives A_L(s0), A_R(s0) if and only if
+`(A_L(s(h,k)) - A_L(s0))(h - k) = o(|h| + |k|)`. Continuity gives this. For the code we check continuity.
+
+- **A branch in the estimator** whose two sides agree at the tie is continuous: nothing more to check, even if the
+  one-sided derivatives differ or are infinite.
+- **Speeds that jump** at equal states: the flux is still Lipschitz there, but in general has no derivative. Each limit pair
+  (b, c) gives its own A_L, A_R, and we judge H10 for each pair. For waves with h = k nothing changes.
+- **Ties of the sampler.** At u = 0 both star paths have the same derivatives. At SL = 0 or SR = 0 the star path and the
+  outer path have the same derivatives (PROVED with sympy, `prove_h10_ties`). SL = S* = 0 together would need b = 0, which
+  H8 excludes.
+- **Floors** must not act near the state.
+
+TESTED: with SL = -1-e, SR = 2+e for a wave of size e^2 (continuous, not Lipschitz) the error goes from 0.04 to 5e-5 on
+F*L, and from 0.08 to 1e-4 on F*R, for e from 1e-1 to 1e-4. With SL jumping from -1 to -2 it stays near 0.3.
+
+### Vacuum: the exact solution
+
+From theory. The result is the known one (Toro, ch. 4, from memory); each step is derived here.
+
+**No shock borders a vacuum.** Take gas (rho, u, p) on one side and nothing on the other. Mass: rho (u - S) = 0, so u = S.
+Momentum: rho u (u - S) + p = 0, so p = 0. So the gas must thin out through a rarefaction.
+
+**Left gas, vacuum on the right.** In a left fan p/rho^g, v and u + 2a/(g-1) are constant, and u - a = xi, where xi = x/t.
+Two linear equations for u and a give
+
+- `a = (2 aL + (g-1)(uL - xi))/(g+1)`, `u = xi + a`
+- `rho = rhoL (a/aL)^(2/(g-1))`, `p = pL (a/aL)^(2g/(g-1))`, `v = vL`.
+
+The fan starts at its head, xi = uL - aL, where a = aL, and ends where a = 0: at `xi = uL + 2aL/(g-1)`, the vacuum edge.
+**Right gas, vacuum on the left**: the mirror image. `a = (2 aR - (g-1)(uR - xi))/(g+1)`, `u = xi - a`, v = vR, head
+uR + aR, edge uR - 2aR/(g-1).
+
+**Two gases.** Both fans fit with vacuum between them exactly when the left edge is not past the right edge:
+`uL + 2aL/(g-1) <= uR - 2aR/(g-1)`, that is `uR - uL >= 2(aL+aR)/(g-1)`.
+
+**Flux at x/t = 0.** Left head >= 0: FL. Otherwise left edge > 0: F of the left fan at xi = 0. Right head <= 0: FR.
+Otherwise right edge < 0: F of the right fan at xi = 0. Otherwise, and for two empty sides: 0. An empty side has no waves.
+In the left fan at xi = 0, u = a = (2 aL + (g-1) uL)/(g+1), and the transverse momentum flux is rho u vL.
+
+For g = 5/3 the exponents are 3 and 5, for g = 7/5 they are 5 and 7. So the flux is an exact rational number if aL and aR
+are. For other g the code keeps the powers and uses floating point; it refuses to do so silently in exact arithmetic.
+
+PROVED with sympy for every g (`prove_vacuum`): inside both fans the self-similar Euler equations hold, and entropy and
+the Riemann invariant are constant. TESTED at 60 or 150 exact states each, no failures: the same with exact derivatives; continuity at head and edge; mirror; and conservation over a box, `F(0) = FL + X UL - integral of U from
+-X to 0`, where the integral is exact because U is a polynomial in xi. The box is also tested in doubles for g = 25/16, 1.1,
+3.7. Not proved here: that this is the only weak solution.
+
+### V1 to V5
+
+All five: **added after the file was opened for its constructs, before any formula was seen.** *They replace "a separate
+region with its own verdicts" by stated properties.*
+
+- **V1 Vacuum flux.** The flux is the exact vacuum flux at x/t = 0. **FAULT** for vacuum that forms between two admissible
+  states. If it fails, we may call it a FACT, "other vacuum treatment", only if a paper older than this list gives that
+  treatment and V2 and V3 hold. **FACT** for inputs with rho = 0. Decided: all states, per path. Prediction: holds.
+- **V2 Mirror. FAULT for admissible states.** H7 on the vacuum route. Decided: all states. Prediction: holds.
+- **V3 No undefined operation on the path in use. FAULT for admissible states.** Denominators, roots, and powers of
+  negative numbers (rule 6). Decided: all states or witness. Prediction: holds.
+- **V4 Agreement with the star flux at the border. FACT.** At `uR - uL = 2(aL+aR)/(g-1)` the vacuum flux equals the HLLC
+  flux. HLLC is not exact there, so this fails for the textbook too: g = 5/3, WL = (1,-3,0,3/5), WR = (1,3,0,3/5) give the
+  exact flux (0,0,0,0) and the HLLC flux (0,-12/5,0,0). We report the size of the jump. Prediction: fails.
+- **V5 Vacuum test. FACT.** The code's test equals the condition above. If not: the region where it differs and the flux
+  returned there. A floor on the sound speed or density can cause this. Prediction: holds.
+
+### Planted vacuum mistakes
+
+The independent checks do not use the formula being tested: the Euler equations in the fan, the invariants, continuity, and
+the box.
+
+| Mistake | V properties that fail | independent checks that fail |
+|---|---|---|
+| fan: formula of the other side | V1, V1 at rho = 0 | equations, invariants, continuity, box |
+| fan: wrong sign of a in the sound speed | V1, V1 at rho = 0 | invariants, continuity, box |
+| fan: wrong sign of a in the velocity | V1, V1 at rho = 0 | equations, invariants, continuity, box |
+| fan: wrong sign of a in the velocity, right side only | V1, V1 at rho = 0, V2 | equations, invariants, continuity, box |
+| fan: g-1 for g+1 | V1, V1 at rho = 0 | equations, invariants, continuity, box |
+| fan: transverse velocity of the other side | V1, V1 at rho = 0 | invariants, continuity, box |
+| fan: exponent of rho used for p | V1, V1 at rho = 0 | equations, invariants, box |
+| edge: factor 2 missing | V1, V1 at rho = 0 | equations, invariants, continuity, box |
+| fan test missing: the gas up to the vacuum edge | V1, V1 at rho = 0 | equations, continuity, box |
+| head test missing: the fan beyond its head | V1, V1 at rho = 0 | continuity, box |
+| vacuum test: factor 2 missing | V5 | none |
+| vacuum test: > for >= | V1, V5 | none |
+
+A vacuum test without its factor 2 fires too early. V1 does not see it, because those states do not form vacuum: H3 judges
+them. None of these mistakes breaks V3 in exact arithmetic. In float the wrong sign in the sound speed does: it takes a
+power of a negative number.
+
+### Running the tests
+
+CI does not run these tests: it runs `tests/`, and nothing there reaches this directory. By hand, from the top of the
+repository:
+
+    uv run --with sympy==1.13.3 pytest -q research/code-audit/hllc
+    uv run --with sympy==1.13.3 python research/code-audit/hllc/textbook.py
