@@ -131,6 +131,59 @@ condition guarantees that density and pressure remain positive". The passage:
 So our example does not settle their question. It shows that, for conserved slopes, *some* control of the face speeds is necessary.
 It says nothing on whether their constant is.
 
+## 5. A published scheme that may combine both choices
+
+J. Zhao, I. Özgen, D. Liang and R. Hinkelmann, *Improved multislope MUSCL reconstruction on unstructured grids for shallow
+water equations* (2018), and a follow-up by Zhao, Özgen-Xian, Liang, Wang and Hinkelmann (2019). Both are 2D schemes on
+triangles. **Nobody has run either on our example, as far as we know, and we do not say that either fails.**
+Pages are those of the accepted manuscript (2018) and of the repository PDF (2019).
+
+**The 2018 paper**
+
+- **Variables.** Bold **q** = (h, q_x, q_y) in (2), p. 3. The reconstruction (10)-(11), pp. 4-5, is for a scalar q, described only as
+  "reconstructing the cell-averaged values linearly"; at those equations it is *not said* that q is a component of **q**. Later
+  text points to depth and discharge: "the slope for the water depth (left)" and "the slope for the discharge (right)" (p. 11), the edge
+  values h_M^L and q_M^L (Sec. 4.5), and "Velocities are calculated by using the discharge divided by the water depth" (p. 15).
+  We saw no slope of velocity or of water level.
+- **Time step.** (9), p. 4: `dt = CFL min_n R_n / (sqrt(u_n^2 + v_n^2) + sqrt(g h_n))`, where "R_n is the minimum distance from the cell
+  center to the edge" and "CFL = 0.5 is adopted". The index n runs over cells, so u_n, v_n, h_n read as cell values, but the paper
+  *does not say so in words*. One sentence leaves room for doubt: the VEM variant costs about 10% less than HOU "because no high
+  velocities are reconstructed", just after "the velocity influences the time step size" (p. 17). It does not say whether
+  this acts through cell values or through face values.
+- **In our nu** (*our arithmetic*): on a uniform 1D grid R = dx/2, so (9) with cell values is dt = 0.25 dx / max(|u| + c), that is **nu = 0.25**.
+- **Time integrator.** Two-stage explicit Runge-Kutta, (7)-(8), p. 4: the average of q^n and two Euler updates. Friction is point-implicit.
+- **Guard 1: hydrostatic reconstruction.** HLLC flux, and "the positivity preserving hydrostatic reconstruction by [25] is used to maintain
+  non-negative water depth" (pp. 4-5).
+- **Guard 2: a limit on the face velocity** (Sec. 4.5, pp. 14-16). "The instability of MUSCL reconstructions is mainly caused by overestimated
+  velocities [32], which will yield an overestimated flux across the cell edges." The face velocity should satisfy
+  max(u_C, u_D) >= u_M^L >= min(u_C, u_D) (53), with C and D the two cells at the edge. Where it does not, (56)-(57) reset q_M^L to h_M^L
+  times the limiting cell velocity, or h_M^L to q_M^L divided by it.
+- **Where guard 2 acts is not spelled out.** The paper proposes "a threshold value ε+ for limiting very high velocities at the wet and dry
+  interface", ε+ = 100 ε, with ε = 1e-6 m the wet/dry depth (p. 16), and says the limitation is added "at wet and dry fronts" (p. 18). It
+  does not say what is compared with ε+, or whether a cell that is only much shallower than its neighbours, as in our example, is covered.
+- **Positivity.** Non-negative depth is credited to the hydrostatic reconstruction by citation, and the velocity limit is there "to prevent the
+  occurrence of negative water depths" (p. 18). We found no theorem, no proof, and no CFL condition for positivity. Without the
+  velocity treatment two variants gave "oscillating solutions" (Fig. 36, p. 20); negative depth is not mentioned there.
+
+*Our hand arithmetic, not run and not from the paper.* Take our 1D example with one forward Euler step, HLL and nu = 0.25. Without a
+velocity limit the middle depth is 1 - M/8, negative for M > 8. If (56) is applied at the middle cell's faces, |hu| there drops from
+Mr/2 to r and the depth is 1 - nu = 0.75. So guard 2, where it acts, removes the mechanism. This says nothing about the
+published scheme, which differs in flux, time integrator and dimension.
+
+**The 2019 follow-up**
+
+- Same **q**, two-stage Runge-Kutta, dt formula (9), CFL = 0.5, HLLC and hydrostatic-reconstruction sentence (PDF pp. 4-6, 11). The slope formula
+  (10) is again for an unspecified scalar q, though here "cell averaged values of the left and right cells are represented by" q_C and q_D1 (p. 6).
+- We found **no velocity limit**. A maximum principle is imposed on the edge value of q, (33), p. 10. Near dry cells the scheme "locally
+  switches the second order MUSCL scheme to first order", (42), p. 12, if h_M^L <= min(|z_bM^L - z_c|, 0.25 h_c) or h_c <= 1e-6. In our example the
+  bed is flat and the middle cell has zero depth slope and h = 1, so as we read it (42) would not act there.
+- Positivity is reported from tests, not proved: "there is no negative water depth predicted, nor are non-physical velocities created" (p. 29).
+
+**What this changes.** The verdict stays. The 2018 paper states that reconstructed velocities can be too large and do harm, as Hou et al. 2013 do,
+and adds a remedy. In what we read, neither paper links this to a time step from cell averages or says what CFL number would be safe.
+The pair of choices in our statement is plausibly in use, behind guards, but the papers do not say so outright. Asking what the
+guards do on our example needs a run, or the authors' code.
+
 ## Table
 
 "Face" = speeds of reconstructed face states. Constants bound `dt/dx · max speed` unless stated.
@@ -154,18 +207,21 @@ It says nothing on whether their constant is.
 | Calgaro et al. 2013, (13a)-(13b), p. 10 | part | general; (rho, u, v, p) in tests | any positive flux | face and star states | α0, geometry | Practical necessity "remains open" |
 | Linde, Roe 1997, (26)-(29) | part | conserved, limited through primitive | positive fluxes | face: "now face centroid states are used" | see paper | No |
 | Thomann, Zenk, Klingenberg, arXiv 1804.09965, Thm 11 | part | primitive | relaxation | λ_i, not said to be face speeds | (1/3)(1/(2d)) | No |
-| Hou et al. 2018, (9) | part | see paper | HLLC | **cell centres** | 0.5 | No |
+| Zhao, Özgen, Liang, Hinkelmann 2018, (9)-(11), Sec. 4.5 | part | scalar q in (10)-(11), not named; later text: h and q_x, q_y | HLLC, hydrostatic reconstruction | **cell values** by the index in (9), not said in words | 0.5 with R = distance to edge; nu = 0.25 in 1D | No; says overestimated face velocities cause instability, and limits them at wet/dry fronts |
+| Zhao et al. 2019, (9)-(10), (42) | part | scalar q, not named | HLLC, hydrostatic reconstruction | as in 2018 | as in 2018 | No; first order near dry cells |
 
 ## What we could not get, or read only in part
 
-- **Not read:** Audusse and Bristeau 2005 (journal paywalled; the open report RR-5260 did not download); Batten, Clarke, Lambert and
-  Causon 1997 (abstract only); Bouchut's 2004 book for this question, and his 2005 ESAIM Proc. 15 article (download failed); Khobalatte and
+- **Not read:** Audusse and Bristeau 2005 (journal paywalled; the open report RR-5260 did not download, tried twice); Batten, Clarke, Lambert and
+  Causon 1997 (abstract only); Bouchut's 2004 book for this question, and his 2005 ESAIM Proc. 15 article (download failed; not found in two later searches); Khobalatte and
   Perthame 1994 and Perthame and Qiu 1994, which Berthon cites for conservative reconstruction; the textbooks of Toro and LeVeque.
   **The textbooks are the most likely place for a one-line remark that we would have missed.**
 - **Extract only:** Hou et al. 2013, Wu et al. 2014.
+- **Zhao et al. 2018:** read from the text layer of the accepted manuscript only. We could not open its page images, so (9)-(11) and
+  (53)-(57) should be checked against the published pages before a paper quotes them.
 - **Preprint or report versions**, so page numbers may differ from the journal: Calgaro et al., Perthame and Shu, Zhang and Shu, Audusse et al.,
-  Berthon 2006, Berthon MUSCL-Hancock, Bollermann et al., Xing, Zhang and Shu (article in press).
-- **Page images checked** for Kurganov and Petrova p. 140, Bollermann et al. p. 11, Berthon 2005 p. 8, Perthame and Shu p. 4. Everything else
+  Berthon 2006, Berthon MUSCL-Hancock, Bollermann et al., Xing, Zhang and Shu (article in press), Zhao et al. 2018 and 2019.
+- **Page images checked** for Kurganov and Petrova p. 140, Bollermann et al. p. 11, Berthon 2005 p. 8, Perthame and Shu p. 4, and all of Zhao et al. 2019. Everything else
   comes from the text layer.
 - The example's update was re-derived by hand while writing this note (with M = r^2, cell speed 2r and r large, the HLL
   mass flux at each middle face is exactly Mr/2). The claim itself is not proved here.
@@ -178,19 +234,33 @@ one or more searches by title for each listed source. Skevington's paper was fol
 
 ## References
 
-- E. Audusse, F. Bouchut, M.-O. Bristeau, R. Klein, B. Perthame, SIAM J. Sci. Comput. 25 (2004).
-- C. Berthon, Commun. Math. Sci. 3 (2005). C. Berthon, Robustness of MUSCL schemes for 2D unstructured meshes (2006).
-  C. Berthon, Why the MUSCL-Hancock scheme is L1-stable, Numer. Math.
-- C. Berthon, Y. Coudière, V. Desveaux, ESAIM: M2AN 48 (2014) 583-602.
-- A. Bollermann, G. Chen, A. Kurganov, S. Noelle, A well-balanced reconstruction of wet/dry fronts, J. Sci. Comput. (2013), arXiv 1412.3580.
-- C. Calgaro, E. Creusé, T. Goudon, Y. Penel, J. Comput. Phys. 234 (2013).
-- J. Hou, Q. Liang, F. Simons, R. Hinkelmann, Comput. Fluids 82 (2013) 132-147. Hou et al., Improved multislope MUSCL reconstruction (2018).
-- A. Kurganov, Acta Numerica 27 (2018). A. Kurganov, G. Petrova, Commun. Math. Sci. 5 (2007).
-- T. Linde, P. Roe, AIAA-97-2098 (1997).
-- S. Mungkasi, S. Roberts, ANZIAM J. (2010).
-- B. Perthame, C.-W. Shu, Numer. Math. 73 (1996).
+Authors, title, year and venue were checked against the publisher's record (Crossref) or the arXiv page, except Calgaro et al. and Mungkasi and
+Roberts, which were checked through library and journal listings found by search.
+
+- E. Audusse, F. Bouchut, M.-O. Bristeau, R. Klein, B. Perthame, SIAM J. Sci. Comput. 25(6) (2004) 2050-2065.
+- C. Berthon, Stability of the MUSCL schemes for the Euler equations, Commun. Math. Sci. 3(2) (2005) 133-157.
+- C. Berthon, Robustness of MUSCL schemes for 2D unstructured meshes, J. Comput. Phys. 218(2) (2006) 495-509.
+- C. Berthon, Why the MUSCL-Hancock scheme is L1-stable, Numer. Math. 104(1) (2006) 27-46.
+- C. Berthon, Y. Coudière, V. Desveaux, ESAIM: M2AN 48(2) (2014) 583-602.
+- A. Bollermann, G. Chen, A. Kurganov, S. Noelle, A well-balanced reconstruction of wet/dry fronts for the shallow water equations,
+  J. Sci. Comput. 56(2) (2013) 267-290, arXiv 1412.3580.
+- C. Calgaro, E. Creusé, T. Goudon, Y. Penel, Positivity-preserving schemes for Euler equations: sharp and practical CFL conditions,
+  J. Comput. Phys. 234 (2013) 417-438.
+- J. Hou, Q. Liang, F. Simons, R. Hinkelmann, Comput. Fluids 82 (2013) 132-147.
+- A. Kurganov, Acta Numerica 27 (2018) 289-351.
+- A. Kurganov, G. Petrova, Commun. Math. Sci. 5(1) (2007) 133-160.
+- T. Linde, P. Roe, Robust Euler codes, AIAA-97-2098, 13th Computational Fluid Dynamics Conference (1997).
+- S. Mungkasi, S. G. Roberts, ANZIAM J. 51 (EMAC2009) (2010) C48-C65.
+- B. Perthame, C.-W. Shu, Numer. Math. 73(1) (1996) 119-130.
 - E. W. G. Skevington, arXiv 2106.11273 (2021).
-- S. Vater, N. Beisiegel, J. Behrens, arXiv 1811.09505 (2019).
-- Wu et al., Math. Probl. Eng. (2014), doi 10.1155/2014/257915.
-- Y. Xing, X. Zhang, C.-W. Shu, Adv. Water Resour. (2010), doi 10.1016/j.advwatres.2010.08.005. Y. Xing, C.-W. Shu, survey, J. Math. Study (2014).
-- X. Zhang, C.-W. Shu, J. Comput. Phys. (2010).
+- Suryaraj B., K. Sudarshan Kumar, A well balanced MUSCL-Hancock scheme for shallow water equations, arXiv 2612.16830 (2026).
+- A. Thomann, M. Zenk, C. Klingenberg, arXiv 1804.09965 (2018), doi 10.1002/fld.4703.
+- S. Vater, N. Beisiegel, J. Behrens, Int. J. Numer. Meth. Fluids (2019), doi 10.1002/fld.4762, arXiv 1811.09505.
+- G. Wu, Z. He, G. Liu, Math. Probl. Eng. 2014, article 257915, doi 10.1155/2014/257915.
+- Y. Xing, C.-W. Shu, A survey of high order schemes for the shallow water equations, J. Math. Study 47(3) (2014) 221-249.
+- Y. Xing, X. Zhang, C.-W. Shu, Adv. Water Resour. 33(12) (2010) 1476-1493, doi 10.1016/j.advwatres.2010.08.005.
+- X. Zhang, C.-W. Shu, J. Comput. Phys. 229(23) (2010) 8918-8934.
+- J. Zhao, I. Özgen, D. Liang, R. Hinkelmann, Improved multislope MUSCL reconstruction on unstructured grids for shallow water equations,
+  Int. J. Numer. Meth. Fluids 87(8) (2018) 401-436, doi 10.1002/fld.4499.
+- J. Zhao, I. Özgen-Xian, D. Liang, T. Wang, R. Hinkelmann, An improved multislope MUSCL scheme for solving shallow water equations on
+  unstructured grids, Comput. Math. Appl. 77(2) (2019) 576-596, doi 10.1016/j.camwa.2018.09.059.
