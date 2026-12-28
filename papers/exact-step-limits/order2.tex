@@ -163,8 +163,8 @@ minus half the minmod slope, and the Rusanov flux with the wave speed taken from
 has no half step in time, so it is not the MUSCL-Hancock scheme above. Let $\nu=\lambda\max|u|$ over the initial data. The
 largest limit on $\nu$ that keeps the final value of one whole step in the interval of the initial data, for all data, is $2/3$
 for forward Euler and SSP-RK2 on $5$ or more cells and for SSP-RK3 on $7$ or more. This is proved in Lean, in exact arithmetic.
-On these grids SSP-RK2 has failing data at every $\nu$ in $(2/3,1)$. For SSP-RK3 we prove this for $\nu$ in
-$(2/3,\,2/3+1/384]$; for the rest of $(2/3,1)$ it is a conjecture. SSP-RK2 on $4$ cells and SSP-RK3 on $5$ or $6$ are open.
+On these grids both Runge--Kutta methods have failing data at every $\nu$ in $(2/3,1)$, also in Lean. We do not claim this for
+each single $\nu\ge1$. SSP-RK2 on $4$ cells and SSP-RK3 on $5$ or $6$ are open.
 Just above $2/3$ the overshoot of these data can be far below the rounding of double precision, so an ordinary run
 will not show it: for SSP-RK3 at $\nu=2/3+1/15000$ it is about $1.5\cdot10^{-17}$.
 
