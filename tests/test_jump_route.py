@@ -24,6 +24,8 @@ SHOCK = DATA, "(xc<=0)*1.0 + (xc>0)*(-1.0)"        # a > 0 > b: outside Statemen
 BOOK = FIX / "riemann_book_burgers_setup.py"        # the notebook's setup(q_l, q_r, N=500, efix=False)
 LINK = "NOT COVERED: H7 not met (dt_variable=True)"
 OUTSIDE = "a > 0 > b is outside our statement. This is a limit of our proof, not a finding against the run"
+PROVED = ("Proved in Lean (jumpSolution_shift_isEntropySolution, research/milestone-burgers/EntropySolution.lean): the {} of Burgers' "
+          "equation with these initial data, in the sense of Kruzkov (1970), on the whole line. Cited, not proved: {} is the only one (Kruzkov 1970)")
 GODUNOV = {"check": "implied flux", "verdict": "PASS"}       # the link's line that the flux is Godunov's
 
 
@@ -77,15 +79,20 @@ def test_the_variable_fixture_is_covered_with_a_bound(run):
     r, rows = s["run"], {h["id"]: h for h in s["hypotheses"]}
     route, n = r["route"], r["route"]["numbers"]
     assert (r["verdict"], r["exit"], r["reached_T"], route["verdict"]) == ("COVERED", 0, True, "HOLDS")
-    assert r["summary"].startswith("COVERED up to t = 1/2 by our bound for one jump (Statement N, research/milestone-burgers/")
-    for part in ("At every t <= 1/2, the scheme's L1 error on the window [-1, 1] is at most 0.1715. That is |a-b| (sqrt(M t dx) "
-                 "+ 1.5 dx) at t = 1/2, rounded up, with a = -1, b = 1, M = max(|a|, |b|) = 1, dx = 0.01",
+    assert r["decided_by"] == V.BY_OURS
+    # PyClaw's clock reached T, but the exact sum of the steps is just below it: the text claims nothing after that sum
+    assert Fr(n["sum_dt_minus_T"]) < 0 and Fr(29, 10**17) >= -Fr(n["sum_dt_minus_T"])
+    assert "t <= 1/2," not in r["summary"] and "at t = 1/2," not in r["summary"]
+    assert r["summary"].startswith("COVERED up to t = 1/2 - 2.9E-16 by our bound for one jump (Statement N, research/milestone-burgers/")
+    for part in ("At every t <= 1/2 - 2.9E-16, the scheme's L1 error on the window [-1, 1] is at most 0.1715. That is |a-b| (sqrt(M t dx) "
+                 "+ 1.5 dx) at t = 1/2 - 2.9E-16, rounded up, with a = -1, b = 1, M = max(|a|, |b|) = 1, dx = 0.01",
                  "not a measurement of the floating-point run", "we print both numbers and judge neither",
                  "Proved in Lean, in real arithmetic: the bound for PyClaw's step as we transcribed it, for steps with a Courant "
                  "number of at most 1 (accepted steps, if cfl_max <= 1), with the jump anywhere in its cell",
                  "Read and tested, not proved: the transcription matches PyClaw's source (5,120 exact cases, 0 differences, on a "
                  "stand-in for NumPy arrays)",
-                 "Cited: the fan is the entropy solution",
+                 PROVED.format("fan is an entropy solution", "it"),
+                 "The accepted steps add up to T - 2.9E-16, by the rounding of PyClaw's clock; the bound is taken at that sum and holds up to it",
                  "Checked exactly on this log: dt_n/dx * max|u^n| <= 1 at all 60 accepted steps (largest about 0.9)",
                  "by the rounding of PyClaw's clock", "The same formula, with that grid's dx, holds for any other run of the same data "
                  "that meets the same conditions, up to the time that run reaches. Those runs were not checked"):
@@ -107,7 +114,9 @@ def test_markdown_shows_both_results():
     code, out = report(FIX / "setup_variable_step.py")
     assert code == 0
     cited = f"**Run, the cited theorem (the solver link's summary, unchanged):** {LINK}"
-    assert 0 < out.index("**Run, our bound for one jump:** COVERED up to t = 1/2 by our bound for one jump") < out.index(cited)
+    assert 0 < out.index("**Run, our bound for one jump:** COVERED up to t = 1/2 - 2.9E-16 by our bound for one jump") < out.index(cited)
+    assert out.count("**Decided by ") == 1 and out.index(cited) < out.index("**Decided by our bound.** It bounds the error on this grid by an explicit number")
+    assert "it does not say what happens as Δx → 0. The run reached T, so the exit code is 0." in out
 
 
 def test_the_printed_bound_is_never_below_the_exact_one():
@@ -122,12 +131,15 @@ def test_the_printed_bound_is_never_below_the_exact_one():
     assert K.jump_bound(Fr(1), Fr(1), Fr(1), Fr(1)) == 0
 
 
-def test_a_fixed_step_run_has_our_bound_first_and_the_cited_theorem_beside_it():
+def test_a_fixed_step_run_that_ends_just_below_T_keeps_the_cited_result():
+    """The clock of the committed setup ends 6.4e-15 below T, by rounding: our bound holds, for less than was asked, and the
+    cited theorem covers the run."""
     code, out = report(FIX / "setup_fixed_step.py", "--json")
     s, = json.loads(out)["schemes"]
     r, rows = s["run"], {h["id"]: h for h in s["hypotheses"]}
     route, linked = r["route"], K.link(FIX / "setup_fixed_step.py", *K.spec_binding(ROOT / "specs/burgers.json")[:1])["summary"]
     # verdict, exit and summary are the cited theorem's, as the link gives them, with H10 argued there
+    assert r["decided_by"] == V.BY_CITED
     assert (code, r["verdict"], r["exit"], r["summary"]) == (0, "COVERED", 0, linked["text"])
     assert r["summary"].startswith("COVERED (argued: H10") and rows["H10"]["status"] == V.ARGUED and rows["H7"]["status"] == V.CERTIFIED
     assert not {"fixed_step", "covered_to", "reached_T"} & set(r)
@@ -140,7 +152,170 @@ def test_a_fixed_step_run_has_our_bound_first_and_the_cited_theorem_beside_it():
     assert is_tight_upper_bound(Fr(route["numbers"]["bound"]), -1, 1, tau, Fr(steps["dx"]))
     _, text = report(FIX / "setup_fixed_step.py")
     assert 0 < text.index("**Run, our bound for one jump:** COVERED up to t = 1/2 - 6.") < text.index(
-        "**Run, the cited theorem (the solver link's summary, unchanged):** COVERED (argued: H10")
+        "**Run, the cited theorem (the solver link's summary, unchanged):** COVERED (argued: H10") < text.index(
+        "**Decided by the cited theorem.** Where its hypotheses hold it says that the scheme converges as Δx → 0; it bounds no error on this "
+        "grid. Our bound holds, but PyClaw's clock ended before T, so it does not take the place of the cited result.")
+    assert text.count("**Decided by ") == 1
+
+
+def fixed(tmp_path, *edits):
+    """The run-mode result (JSON and text) of the fixed-step setup with some of its lines replaced."""
+    text = (FIX / "setup_fixed_step.py").read_text()
+    for old, new in edits:
+        assert text.count(old) == 1, old
+        text = text.replace(old, new)
+    path = tmp_path / "setup_fixed_edited.py"
+    path.write_text(text)
+    code, out = report(path, "--json")
+    text_code, shown = report(path)
+    r = json.loads(out)["schemes"][0]["run"]
+    assert code == text_code == r["exit"]
+    linked = K.link(path, *K.spec_binding(ROOT / "specs/burgers.json")[:1])
+    cited = {"summary": linked["summary"]["text"], "verdict": linked["summary"]["verdict"], "exit": linked["exit"]}
+    assert {k: r.get("fixed_step", r)[k] for k in cited} == cited        # the link's own result is never reworded
+    assert shown.count(f"(the solver link's summary, unchanged):** {cited['summary']}") == 1
+    return r, shown, cited
+
+
+def dt(x):
+    return "    solver.dt_initial = 0.005\n", f"    solver.dt_initial = {x}\n"
+
+
+def to(t, *more):
+    return "    claw.tfinal = 0.5\n", "".join(f"    claw.{line}\n" for line in (f"tfinal = {t}", *more))
+
+
+ONE = "num_output_times = 1"
+
+
+def test_our_bound_decides_a_fixed_step_run_that_reached_T(tmp_path):
+    r, text, cited = fixed(tmp_path, to(0.5, ONE))
+    assert (r["verdict"], r["exit"], r["decided_by"], r["reached_T"]) == ("COVERED", 0, V.BY_OURS, True)
+    assert r["summary"] == r["route"]["text"] and r["covered_to"] == r["route"]["tau"] and Fr(r["covered_to"]) >= Fr(1, 2)
+    assert r["summary"].startswith("COVERED up to t = 1/2 by our bound") and "At every t <= 1/2, the scheme's" in r["summary"]
+    assert cited["exit"] == 0 and r["fixed_step"]["summary"].startswith("COVERED (argued: H10")
+    assert text.index("**Run, our bound for one jump:** COVERED up to t = 1/2 by") < text.index(
+        "**Run, the cited theorem") < text.index("**Decided by our bound.**")
+    assert "The run reached T, so the exit code is 0." in text
+
+
+@pytest.mark.parametrize("t_end", ["0.5", "2.0"])
+def test_our_bound_decides_a_fixed_step_run_that_the_cited_theorem_leaves_open(tmp_path, t_end):
+    """dt = 1/256: the link's certificate of the boundaries fails here, so H10 and H11 stay undecided. Our bound needs neither."""
+    r, text, cited = fixed(tmp_path, dt("0.00390625"), to(t_end, ONE))
+    assert cited["verdict"] == "UNDETERMINED" and cited["exit"] == 3 and "H10" in cited["summary"] and "H11" in cited["summary"]
+    assert not any(h in cited["summary"] for h in ("H1,", "H2,", "H8", "H9"))
+    assert (r["verdict"], r["exit"], r["decided_by"], r["reached_T"]) == ("COVERED", 0, V.BY_OURS, True)
+    assert Fr(r["covered_to"]) == Fr(t_end) and "Decided by our bound." in text
+
+
+def test_a_fixed_step_run_just_below_T_that_the_cited_theorem_leaves_open_exits_3(tmp_path):
+    r, text, cited = fixed(tmp_path, to("2.0"))
+    gap = 2 - Fr(r["covered_to"])
+    assert cited["exit"] == 3 and 0 < gap < Fr(1, 10**12)
+    assert (r["verdict"], r["exit"], r["decided_by"], r["reached_T"]) == ("COVERED", 3, V.BY_OURS, False)
+    assert r["summary"].startswith("COVERED up to t = 2 - 1.") and "t <= 2," not in r["summary"]
+    assert "Nothing is claimed after it" in r["summary"] and "PyClaw's clock ended before T, so the exit code is 3." in text
+
+
+@pytest.mark.parametrize("edit,hid", [
+    (("['efix'] = True", "['efix'] = False"), "H9"), (("    solver.order = 1\n", "    solver.order = 2\n"), "H8")], ids=["H9", "H8"])
+def test_a_fixed_step_run_that_reached_T_still_needs_H8_and_H9(tmp_path, edit, hid):
+    r, text, cited = fixed(tmp_path, to(0.5, ONE), edit)
+    assert r["decided_by"] == V.BY_CITED and r["route"]["verdict"] == "REFUSED" and any(hid in w for w in r["route"]["reasons"])
+    assert (r["verdict"], r["exit"]) == ("NOT COVERED", 1) and not {"fixed_step", "covered_to", "reached_T"} & set(r)
+    assert "**Decided by the cited theorem.**" in text and "Our bound holds" not in text
+
+
+@pytest.mark.parametrize("hid", ["H1", "H2", "H3", "H4", "H5", "H8", "H9"])
+@pytest.mark.parametrize("link_exit", [0, 1, 3])
+def test_one_failing_hypothesis_keeps_our_bound_from_deciding_a_fixed_step(hid, link_exit):
+    """One hypothesis fails where the rule reads it, whatever the link said: H2-H4 in the spec's rows, the others in the
+    link's lines. With none failing our bound decides."""
+    config = K.read_setup(FIX / "setup_fixed_step.py") | {"num_output_times": {"status": "set", "value": 1, "line": 0}}
+    r = S.logged_run(S.step_log_params(config)[0])
+    steps = dict(log(*r["log"], dx=r["dx"]), clock=r["t"])
+    old = {"summary": "x", "verdict": {0: "COVERED", 1: "NOT COVERED", 3: "UNDETERMINED"}[link_exit], "exit": link_exit,
+           "decided_by": V.BY_CITED}
+    good = ((Fr(1), None), None)
+
+    def go(word=None, status=V.CERTIFIED):
+        lines = {"not met": {}, "not decided": {}}
+        if word and hid not in ("H2", "H3", "H4"):
+            lines[word][hid] = ["a failing line"]
+        rows = [{"id": h, "level": "spec", "status": status if h == hid else V.CERTIFIED} for h in ("H1", "H2", "H3", "H4", "H5")]
+        scheme = {"run": old, "hypotheses": rows + [{"id": "H7v", "level": "run", "status": V.CERTIFIED, "step_log": steps}]}
+        return V.with_jump_route(scheme, {"config": config, "summary": lines, "flux": [GODUNOV]}, good, scheme)["run"]
+    ours = go()
+    assert (ours["decided_by"], ours["exit"], ours["reached_T"]) == (V.BY_OURS, 0, True)
+    assert ours["fixed_step"] == {k: old[k] for k in ("summary", "verdict", "exit")}
+    for word, status in (("not met", V.REFUTED), ("not decided", V.NOT_CERTIFIED)):
+        out = go(word, status)
+        assert out["route"]["verdict"] == "REFUSED" and any(hid in w for w in out["route"]["reasons"])
+        assert {k: out[k] for k in old} == old and not {"fixed_step", "covered_to", "reached_T"} & set(out)
+
+
+# ------------------------------------------------------------------ what is proved about the fan and the shock
+
+NOTES = ROOT / "research/milestone-burgers"
+
+
+@pytest.fixture
+def lean_copy(tmp_path):
+    """A copy of the files entropy_theorem reads, and the record as a dict to change."""
+    rec = json.loads((NOTES / "EntropySolution.check.json").read_text())
+    for name in [f"research/milestone-burgers/{n}" for n in ("EntropySolution.check.json", *rec["sources"])] + [
+            "lean/lean-toolchain", "lean/lake-manifest.json"]:
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_bytes((ROOT / name).read_bytes())
+    return tmp_path, rec
+
+
+def test_the_lean_theorem_is_named_only_on_a_clean_record(lean_copy):
+    root, rec = lean_copy
+    path, name = root / "research/milestone-burgers/EntropySolution.check.json", f"BurgersGodunov.{K.ENTROPY_THEOREM}"
+    assert K.entropy_theorem() and K.entropy_theorem(root)
+
+    def recorded(change):
+        new = json.loads(json.dumps(rec))
+        change(new)
+        path.write_text(json.dumps(new))
+        return K.entropy_theorem(root)
+    main = "EntropySolution.lean"
+    assert recorded(lambda r: None)
+    assert not recorded(lambda r: r["runs"][main].update(exit=1))
+    assert not recorded(lambda r: r["runs"]["ShockRate.lean"].update(exit=1))
+    assert not recorded(lambda r: r["runs"].pop("ShockRate.lean"))
+    assert not recorded(lambda r: r["runs"].pop(main))
+    assert not recorded(lambda r: r["runs"][main]["axioms"].pop(name))
+    assert not recorded(lambda r: r["runs"][main]["axioms"].update({name: "[propext, sorryAx, Quot.sound]"}))
+    assert not recorded(lambda r: r.update(toolchain="leanprover/lean4:v4.0.0"))
+    assert not recorded(lambda r: r.update(lake_manifest_sha256="0" * 64))
+    assert recorded(lambda r: None)
+    source = path.parent / main
+    source.write_text(source.read_text() + "\n")
+    assert not K.entropy_theorem(root)
+    path.unlink()
+    assert not K.entropy_theorem(root)
+
+
+def test_without_a_clean_record_the_exact_solution_is_cited(monkeypatch):
+    monkeypatch.setattr(K, "entropy_theorem", lambda: False)
+    text = book("2", "1")[1]["summary"]
+    assert "Cited, not proved: the shock is the entropy solution of Burgers' equation with these initial data (Kruzkov 1970). " in text
+    assert "jumpSolution_shift" not in text and "EntropySolution.lean" not in text
+    assert "are the entropy solutions" in K.jump_labels() and "EntropySolution" not in K.jump_labels()
+
+
+def test_the_bound_and_the_entropy_theorem_are_about_one_definition():
+    """JumpRun.lean (the bound) and EntropySolution.lean both take jumpSolution from ShockRate.lean."""
+    defined = lambda name: (NOTES / name).read_text().count("def jumpSolution ")
+    assert defined("ShockRate.lean") == 1
+    for name, theorem in (("JumpRun.lean", "pyclaw_jump_bound"), ("EntropySolution.lean", K.ENTROPY_THEOREM)):
+        text = (NOTES / name).read_text()
+        assert "import ShockRate" in text.splitlines() and defined(name) == 0
+        statement = text.split(f"theorem {theorem}", 1)[1].split(":= by", 1)[0]
+        assert "jumpSolution" in statement, name
 
 
 def test_a_fixed_step_run_without_the_fix_is_covered_by_neither():
@@ -436,7 +611,7 @@ def with_damage(tmp_path):
 @pytest.mark.parametrize("damage", DAMAGE)
 def test_a_damaged_premise_row_refuses_the_route(with_damage, setup, hid, damage):
     """Run mode needs exactly one spec-level row of H2, H3 and H4 with an accepted status, for a fixed and a variable step.
-    The cited theorem's summary, verdict and exit code stay those of the undamaged report."""
+    The cited theorem's summary, verdict and exit code are those of the undamaged report, and they decide."""
     code, out = with_damage(setup, hid, None, "--json")
     whole = json.loads(out)["schemes"][0]["run"]
     assert (code, whole["verdict"], whole["route"]["verdict"]) == (0, "COVERED", "HOLDS")
@@ -446,7 +621,7 @@ def test_a_damaged_premise_row_refuses_the_route(with_damage, setup, hid, damage
     assert r["route"]["verdict"] == "REFUSED" and "text" not in r["route"]
     assert r["route"]["reasons"].count(why) == 1 and all(hid in w for w in r["route"]["reasons"])
     assert code == r["exit"] and all(r[k] == cited[k] for k in ("summary", "verdict", "exit"))
-    assert (r["verdict"] == "COVERED") == (setup == "setup_fixed_step.py")
+    assert (r["verdict"] == "COVERED") == (setup == "setup_fixed_step.py") and r["decided_by"] == V.BY_CITED
     assert not {"fixed_step", "covered_to", "reached_T"} & set(r)
     text_code, text = with_damage(setup, hid, damage)
     assert text_code == code and why in text
@@ -475,14 +650,15 @@ def book(a, b, *more, n="200", efix="True"):
     return code, scheme["run"], next(h for h in scheme["hypotheses"] if h["id"] == "H7"), rep["run"]
 
 
-@pytest.mark.parametrize("a,b,printed", [("2", "1", "0.1150"), ("1", "2", "0.1150"), ("-1", "2", "0.3450")])
-def test_the_notebook_runs_are_covered_with_a_bound(a, b, printed):
+@pytest.mark.parametrize("a,b,printed,short", [("2", "1", "0.1150", "3.7E-16"), ("1", "2", "0.1150", "2.1E-16"), ("-1", "2", "0.3450", "2.9E-16")])
+def test_the_notebook_runs_are_covered_with_a_bound(a, b, printed, short):
     code, r, h7, _ = book(a, b)
     route, text = r["route"], r["summary"]
     assert (code, r["verdict"], route["verdict"], route["reached_T"]) == (0, "COVERED", "HOLDS", True)
     assert h7["status"] == V.REFUTED and r["fixed_step"]["summary"].startswith(LINK) and "VERIFIED" not in text
-    assert route["numbers"]["bound_printed"] == printed and f"is at most {printed}. That is |a-b| (sqrt(M t dx) + 1.5 dx) at t = 1/2, rounded up, with a = {a}, b = {b}" in text
-    assert text.count("Cited: ") == 1 and f"Cited: the {'shock' if float(a) > float(b) else 'fan'} is the entropy solution. " in text
+    assert route["numbers"]["bound_printed"] == printed and f"is at most {printed}. That is |a-b| (sqrt(M t dx) + 1.5 dx) at t = 1/2 - {short}, rounded up, with a = {a}, b = {b}" in text
+    assert r["decided_by"] == V.BY_OURS and text.count("Cited, not proved: ") == 1
+    assert PROVED.format(f"{'shock' if float(a) > float(b) else 'fan'} is an entropy solution", "it") + ". " in text
     assert abs(float(Fr(route["numbers"]["max_c"])) - 0.9) < 1e-5
 
 

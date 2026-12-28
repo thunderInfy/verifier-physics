@@ -22,9 +22,10 @@ import json
 import os
 import re
 import sys
+from fractions import Fraction
 from pathlib import Path
 
-from physverify.solvers.clawpack import JUMP_LABELS
+from physverify.solvers.clawpack import jump_labels
 from physverify.spec import convergence as C
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -183,7 +184,7 @@ FLUX_CLAIMS = [
 ]
 
 # The labels of the L1 bound for the notebook's runs (NOTEBOOK_RUNS_STATEMENT.md, Statement N), in the report's own words.
-BOUND_LABELS = JUMP_LABELS + ". Floating-point numbers are not covered"
+BOUND_LABELS = jump_labels() + ". Floating-point numbers are not covered"
 MAX_STEPS = ("with PyClaw's default max_steps very fine grids may stop short of an output (NOTEBOOK_RUNS_STATEMENT.md, \"The step rule "
              "at an output time\")")
 BOUND_THEOREMS = ("`pyclaw_jump_bound` in JumpRun.lean, from `fan_rate`, `fan_rate_between` (FanRate.lean) and `shock_rate`, "
@@ -510,12 +511,20 @@ def render(res: dict) -> str:
     var, own = S[VARIABLE], S[f"{FIX}/setup_corrected.py"]
     vrun, orun = (x["conv"]["schemes"][0]["run"] for x in (var, own))
     fixed = S[f"{FIX}/setup_fixed_step.py"]
-    froute = fixed["conv"]["schemes"][0]["run"]["route"]
+    frun = fixed["conv"]["schemes"][0]["run"]
+    froute = frun["route"]
+    foff = float(Fraction(froute["numbers"]["sum_dt_minus_T"]))
     w(f"- The convergence report also decides our L1 bound for one jump (NOTEBOOK_RUNS_STATEMENT.md, Statement N), which cites no "
-      f"convergence theorem. For a fixed step it prints it first, with the cited theorem beside it, which alone decides the exit code: for "
+      f"convergence theorem. When the bound holds it decides the verdict and the exit code, for a fixed and a variable step, and the cited "
+      f"theorem's result is printed beside it. One exception, for a fixed step: if PyClaw's clock ended before T and the cited theorem covers "
+      f"the run, the cited theorem decides. The two say different things: the cited theorem that the scheme converges as dx -> 0, our bound "
+      f"how large the error on this grid can be, in real arithmetic, up to the time reached. For "
       f"`{FIX}/setup_fixed_step.py` our bound says {froute['verdict']} (at most {froute['numbers']['bound_printed']}; measured on this "
-      f"run's last cells: {froute['numbers']['error_printed']}, rounded up), report exit "
-      f"{fixed['conv_exit']}. For a variable step it is the only one that can cover the run. For `{VARIABLE}` it says {vrun['route']['verdict']}, report "
+      f"run's last cells: {froute['numbers']['error_printed']}, rounded up); its accepted steps add up to "
+      f"T {'+' if foff >= 0 else '-'} {abs(foff):.1e}, "
+      f"PyClaw's clock {'reached' if froute['reached_T'] else 'ended just below'} T, "
+      f"and the report is decided by {frun['decided_by']}, exit "
+      f"{fixed['conv_exit']}. For a variable step our bound is the only one that can cover the run. For `{VARIABLE}` it says {vrun['route']['verdict']}, report "
       f"exit {var['conv_exit']}; the link on its own still prints exit {var['exit']}, as H7 is about the fixed-step theorem. The "
       "report's summary:")
     w("")

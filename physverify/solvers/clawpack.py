@@ -1633,11 +1633,46 @@ def _data_class(config, bc) -> dict:
 
 JUMP_NOTE = "research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md"
 JUMP_BOUND = f"our bound for one jump (Statement N, {JUMP_NOTE})"
-# What the bound rests on. JUMP_LABELS is for a fan and a shock together: research/milestone-burgers/end_to_end.py
+# What the bound rests on; `entropy_label` adds what the exact solution rests on
 JUMP_PROOF = ("Proved in Lean, in real arithmetic: the bound for PyClaw's step as we transcribed it, for steps with a Courant number "
               "of at most 1 (accepted steps, if cfl_max <= 1), with the jump anywhere in its cell. Read and tested, not proved: the "
               "transcription matches PyClaw's source (5,120 exact cases, 0 differences, on a stand-in for NumPy arrays)")
-JUMP_LABELS = f"{JUMP_PROOF}. Cited: the fan and the shock are the entropy solutions"
+ENTROPY_DIR = "research/milestone-burgers"
+ENTROPY_THEOREM = "jumpSolution_shift_isEntropySolution"
+STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def entropy_theorem(root: Path = Path(__file__).resolve().parents[2]) -> bool:
+    """Whether EntropySolution.check.json records a clean Lean run of ENTROPY_THEOREM: every file exit 0, no axiom but the
+    standard three, and the same Lean sources, toolchain and Mathlib pin as now. The record says what a run printed;
+    check_entropy_solution.py repeats that run."""
+    path = root / ENTROPY_DIR / "EntropySolution.check.json"
+    if not path.is_file():
+        return False
+    rec, now = json.loads(path.read_text()), lambda p: p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()
+    return (f"BurgersGodunov.{ENTROPY_THEOREM}" in rec["runs"].get("EntropySolution.lean", {}).get("axioms", {})
+            and set(rec["runs"]) == set(rec["sources"])
+            and all(r["exit"] == 0 and set(ax.strip("[]").split(", ")) <= STANDARD_AXIOMS
+                    for r in rec["runs"].values() for ax in r["axioms"].values() or [""])
+            and all(now(root / ENTROPY_DIR / name) == sha for name, sha in rec["sources"].items())
+            and rec["toolchain"] == (root / "lean/lean-toolchain").read_text().strip()
+            and rec["lake_manifest_sha256"] == now(root / "lean/lake-manifest.json"))
+
+
+def entropy_label(which: str) -> str:
+    """What is proved and what is cited about the exact solution, for which = "fan", "shock" or "fan and the shock"."""
+    one = which in ("fan", "shock")
+    if not entropy_theorem():
+        return (f"Cited, not proved: the {which} {'is the entropy solution' if one else 'are the entropy solutions'} of Burgers' "
+                "equation with these initial data (Kruzkov 1970)")
+    return (f"Proved in Lean ({ENTROPY_THEOREM}, {ENTROPY_DIR}/EntropySolution.lean): the {which} "
+            f"{'is an entropy solution' if one else 'are entropy solutions'} of Burgers' equation with these initial data, in the sense of "
+            f"Kruzkov (1970), on the whole line. Cited, not proved: {'it' if one else 'each'} is the only one (Kruzkov 1970)")
+
+
+def jump_labels() -> str:
+    """What the bound rests on, for a fan and a shock together: research/milestone-burgers/end_to_end.py."""
+    return f"{JUMP_PROOF}. {entropy_label('fan and the shock')}"
 
 
 def same_run_without_fix(config) -> bool:
@@ -1802,13 +1837,14 @@ def _measured_error(data, g, log, tau, dx, ended) -> dict:
 
 
 def _jump_text(p, data, log, tau, reached, bound, gap, top, measured) -> str:
-    """jump_route's report of a covered run: the one place where it is worded."""
+    """jump_route's report of a covered run: the one place where it is worded. The bound is proved up to tau, so the text
+    names T as the time covered only when tau >= T, whatever PyClaw's clock says."""
     a, b, T = data["left"], data["right"], p["t_end"]
     off = tau - T
-    close = not reached and _beside(tau, T)        # the last step ended beside T, by rounding
-    until = (f"{T}" if reached or close and off >= 0 else f"{T} - {rounded(-off, 2)}" if close else
-             rounded(tau, 6, decimal.ROUND_FLOOR))
-    head = f"COVERED up to t = {until}" + ("" if reached or close else f", short of the requested T = {T},")
+    beside = _beside(tau, T)
+    close = not reached and beside                 # the last step ended beside T, by rounding
+    until = f"{T}" if off >= 0 else f"{T} - {rounded(-off, 2)}" if beside else rounded(tau, 6, decimal.ROUND_FLOOR)
+    head = f"COVERED up to t = {until}" + ("" if off >= 0 or beside else f", short of the requested T = {T},")
     if a == b:
         said = [f"{head} by an argument for constant data", f"The data are the constant {a}, which stays constant under the scheme "
                 f"and is the exact solution, so at every t <= {until} the scheme's L1 error on the window [{p['lower']}, {p['upper']}] "
@@ -1836,7 +1872,7 @@ def _jump_text(p, data, log, tau, reached, bound, gap, top, measured) -> str:
     else:
         said += [f"No measured error is printed, because {measured['error_omitted']}",
                  "The claim gives no accuracy to compare the bound with, so we print the number and do not judge it"]
-    said += [] if a == b else [JUMP_PROOF, f"Cited: the {'shock' if a > b else 'fan'} is the entropy solution"]
+    said += [] if a == b else [JUMP_PROOF, entropy_label("shock" if a > b else "fan")]
     said += [] if p["efix"] else ["Also argued: efix=False gives the same run as efix=True, as a and b have one sign"]
     said += [f"Checked exactly on this log: dt_n/dx * max|u^n| <= 1 at all {len(log['steps'])} accepted steps (largest about {float(top):.6g})"]
     if close:
@@ -1844,8 +1880,9 @@ def _jump_text(p, data, log, tau, reached, bound, gap, top, measured) -> str:
     elif not reached:
         said += [f"The run was asked for T = {T} and stopped at {until}. Nothing is claimed after {until}"]
     elif off:
-        said += [f"The accepted steps add up to T {'+' if off > 0 else '-'} {float(abs(off)):.2g}, by the rounding of PyClaw's clock; the bound "
-                 "is taken at that sum and holds up to it"]
+        said += [f"The accepted steps add up to T {'+' if off > 0 else '-'} "
+                 f"{rounded(abs(off), 2, decimal.ROUND_FLOOR if off > 0 else decimal.ROUND_CEILING)}, by the rounding of PyClaw's clock; "
+                 "the bound is taken at that sum and holds up to it"]
     if reached and log["missed_outputs"]:
         said += ["Earlier outputs were not reached on time: " + "; ".join(
             f"output {m['output']} (t = {m['target']!r}) returned at t = {m['returned']!r}" for m in log["missed_outputs"])]

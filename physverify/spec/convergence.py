@@ -23,18 +23,22 @@ lose their support with them. A stored report is not reused for a spec that has 
 
 Exit codes. Without --run: 0 when the report is printed, whatever it says. With --run:
 
-    0  COVERED up to the requested time T
-    1  NOT COVERED: a hypothesis of the cited theorem fails, and for a variable step our bound for one jump does not
-       cover the run either
+    0  COVERED up to the requested time T, by our bound for one jump or by the cited theorem
+    1  NOT COVERED: a hypothesis of the cited theorem fails, and our bound does not cover the run either
     2  bad usage or invalid input: an error message and no report
-    3  one of two things: UNDETERMINED (something needed is not decided), or, for a variable step, COVERED by our bound only
-       up to a time before T, because the run stopped early
+    3  one of two things: UNDETERMINED (something needed is not decided), or COVERED by our bound only up to a time
+       before T, because the run stopped early or because rounding left its clock just below T
 
-A script tells the two cases of 3 apart by the --json output, in schemes[0].run: `verdict` is "UNDETERMINED" in the
-first; in the second it is "COVERED", with `reached_T` false and `covered_to` the time reached, an exact fraction.
-Only a variable-step run that our bound covers has these two fields. For a fixed step our bound is printed beside the cited
-theorem's result (`route`), and the cited theorem alone decides `verdict` and the exit code. An uncaught Python error, such as a
-SPEC file that does not exist, also exits 1; then there is a traceback and no report.
+The two ways to 0 say different things, for a fixed step too: `decided_by` in the --json output, in schemes[0].run, says
+which one it is. "our bound": an explicit bound on this grid's error holds up to T, in real arithmetic. "the cited
+theorem": that theorem covers the run, so the scheme converges as dx -> 0; it bounds no error on this grid. When our bound
+decides, `fixed_step` keeps the cited theorem's summary, verdict and exit. When it holds and does not decide (a fixed step
+whose clock ended below T, where the cited theorem covers the run), it is in `route`.
+
+A script tells the two cases of 3 apart by `verdict`: "UNDETERMINED" in the first; in the second it is "COVERED", with
+`reached_T` false and `covered_to` the time reached, an exact fraction. Only a run that our bound decides has these two
+fields. An uncaught Python error, such as a SPEC file that does not exist, also exits 1; then there is a traceback and
+no report.
 
 Two functions here read files: `lean_evidence` (the measured Lean store, the schemes/*.json files it ran and, for the
 hand files the spec replaced, the generated rows with the same bytes: replaced.py) and `spec_theorem` (the record of
@@ -638,7 +642,7 @@ def run_rows(scheme: dict, res: dict, hypothesis: dict, *, checked_cfl=None, the
                         f"not decided by the link: {', '.join(open_)}" if open_ else
                         "the link's lines hold" if mine else "no link line")
         out["hypotheses"].append(r)
-    out["run"] = {"summary": s["text"], "verdict": s["verdict"], "exit": res["exit"],
+    out["run"] = {"summary": s["text"], "verdict": s["verdict"], "exit": res["exit"], "decided_by": BY_CITED,
                   "information": lines.get("information", []), "other": lines.get("other", [])}
     return out
 
@@ -815,14 +819,20 @@ def with_per_step(scheme: dict, config: dict, flux: str, *, checked_h5=None) -> 
     return dict(scheme, hypotheses=rows[:at] + [h7v] + rows[at:])
 
 
+BY_CITED, BY_OURS = "the cited theorem", "our bound"    # run["decided_by"]
+
+
 def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple, supplied: dict) -> dict:
     """The report of a run, with our bound for one jump in run["route"] (clawpack.jump_route, on the H7v row's step log)
-    once H1-H5, H8 and H9 hold as for the fixed step and the link found the flux to be Godunov's for Burgers. Fixed step:
-    nothing else changes, so the summary, verdict and exit code stay the cited theorem's. Variable step, which that
-    theorem does not cover: when the route holds, the run's summary and verdict are the route's, run["fixed_step"]
-    keeps the link's, and run["covered_to"] and run["reached_T"] say how far: the exit code is 0 only when the run
-    reached T, and 3 (undecided, for the run as asked) when it is covered up to an earlier time. No hypothesis row
-    changes: H6, H7, H10 and H11 are the fixed-step theorem's. dt_variable not read: unchanged. H9 with efix=False: the route
+    once H1-H5, H8 and H9 hold as for the fixed step and the link found the flux to be Godunov's for Burgers. When the route
+    holds it decides, for a fixed and a variable step: the run's summary and verdict are the route's, run["fixed_step"]
+    keeps the link's, and run["covered_to"] and run["reached_T"] say how far. The exit code is 0 only when the run
+    reached T, and 3 (undecided, for the run as asked) when it is covered up to an earlier time. One exception: a fixed-step
+    run that did not reach T and that the cited theorem covers (exit 0) keeps the link's summary, verdict and exit, with the
+    route beside them, because the route covers less than was asked. run["decided_by"] is BY_OURS or BY_CITED. When the route is
+    refused nothing changes. `reached_T` is PyClaw's clock against T. A run whose clock ends just below T by rounding has not
+    reached it, so its exit is 3, or the link's 0 for a fixed step. This is deliberate: it errs on the careful side. No row
+    changes: H6, H7, H10 and H11 are the cited theorem's. dt_variable not read: unchanged. H9 with efix=False: the route
     takes the run for data of one sign, where it is the run with the fix (clawpack.same_run_without_fix), and only if
     the flux with the fix is the spec's. H2, H3 and H4 are read by H6's rule (_premise) from `supplied`, the spec-level
     report behind `scheme`: run_rows sets every level to spec and fills in what a row lacks."""
@@ -848,10 +858,10 @@ def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple, supplied: dict)
         kept = {k: route[k] for k in ("by", "argued", "numbers") if k in route}
         return dict(scheme, run=dict(scheme["run"], route={**kept, "verdict": "REFUSED", "reasons": reasons + route["reasons"]}))
     old = scheme["run"]
-    if not variable:
+    if not variable and not route["reached_T"] and old["exit"] == 0:
         return dict(scheme, run=dict(old, route=route))
     return dict(scheme, run=dict(old, summary=route["text"], verdict="COVERED", exit=0 if route["reached_T"] else 3,
-                                 covered_to=route["tau"], reached_T=route["reached_T"], route=route,
+                                 decided_by=BY_OURS, covered_to=route["tau"], reached_T=route["reached_T"], route=route,
                                  fixed_step={k: old[k] for k in ("summary", "verdict", "exit")}))
 
 
@@ -859,6 +869,18 @@ def with_jump_route(scheme: dict, res: dict, checked_cfl: tuple, supplied: dict)
 
 def _cell(x) -> str:
     return str(x).replace("|", "\\|").replace("\n", " ")
+
+
+def _decided(run: dict, holds: bool) -> str:
+    """Which of the two results gave the run's verdict and exit code, and what that one says."""
+    if run.get("decided_by") == BY_OURS:
+        return ("**Decided by our bound.** It bounds the error on this grid by an explicit number, in real arithmetic, up to the time the "
+                "accepted steps reach; it does not say what happens as Δx → 0. " +
+                ("The run reached T, so the exit code is 0." if run["reached_T"] else
+                 "PyClaw's clock ended before T, so the exit code is 3."))
+    return ("**Decided by the cited theorem.** Where its hypotheses hold it says that the scheme converges as Δx → 0; it bounds no "
+            "error on this grid." + (" Our bound holds, but PyClaw's clock ended before T, so it does not take the place of the "
+                                     "cited result." if holds else ""))
 
 
 def render(rep: dict, head: str = "") -> str:
@@ -883,7 +905,7 @@ def render(rep: dict, head: str = "") -> str:
                     f"NOT COVERED: {'; '.join(route['reasons'])}."), ""] if route else []
             cited = [f"**Run, the cited theorem (the solver link's summary, unchanged):** "
                      f"{run.get('fixed_step', run)['summary']}", ""]
-            out += ours + cited if holds else cited + ours
+            out += (ours + cited if holds else cited + ours) + [_decided(run, holds), ""]
         out += ["| # | level | hypothesis | status | assurance | reason |", "|---|---|---|---|---|---|"]
         for r in s["hypotheses"]:
             parts = [r["reason"]] + [f"{label}: {r[k]}" for k, label in

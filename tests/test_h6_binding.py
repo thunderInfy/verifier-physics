@@ -54,9 +54,13 @@ def unsupported(result, premise):
 
 
 def without_route(scheme):
-    """The run's report without our bound for one jump, and that bound's record."""
+    """The run's report without our bound for one jump, and that bound's record. Where our bound decided, the link's own
+    summary, verdict and exit are put back from run["fixed_step"]."""
     run = dict(scheme["run"])
     route = run.pop("route")
+    if run["decided_by"] == V.BY_OURS:
+        assert route["verdict"] == "HOLDS" and run.pop("covered_to") == route["tau"] and run.pop("reached_T") is True
+        run.update(run.pop("fixed_step"), decided_by=V.BY_CITED)
     return dict(scheme, run=run), route
 
 
@@ -190,6 +194,7 @@ def test_honest_runs_match_report_and_link_for_all_schemes(scratch):
         # for the other nine, godunov-max-form included, it does not show that the run's flux is the row's.
         holds = slug == "godunov"
         assert route["verdict"] == ("HOLDS" if holds else "REFUSED") and bool(route["reasons"]) != holds, slug
+        assert actual["run"]["decided_by"] == (V.BY_OURS if holds else V.BY_CITED), slug
         assert ("the flux is not shown to be Godunov's for Burgers" in route["reasons"]) != holds, slug
         h6 = row(actual, "H6")
         if slug == "godunov":

@@ -54,9 +54,13 @@ def scratch(tmp_path, capsys, monkeypatch):
 
 
 def without_route(run):
-    """A run's result without our bound for one jump, and that bound's record."""
+    """A run's result without our bound for one jump, and that bound's record. Where our bound decided, the link's own
+    summary, verdict and exit are put back from run["fixed_step"]."""
     run = dict(run)
     route = run.pop("route")
+    if run["decided_by"] == V.BY_OURS:
+        assert route["verdict"] == "HOLDS" and run.pop("covered_to") == route["tau"] and run.pop("reached_T") is True
+        run.update(run.pop("fixed_step"), decided_by=V.BY_CITED)
     return run, route
 
 
@@ -80,6 +84,7 @@ def test_only_changing_cached_bound_cannot_turn_equality_into_a_pass(scratch):
     (rest, route), (honest_rest, honest_route) = without_route(changed["run"]), without_route(honest["run"])
     assert code == 0 and rest == honest_rest
     assert honest_route["verdict"] == "HOLDS" and route["verdict"] == "REFUSED"        # it needs the checked H5 bound
+    assert honest["run"]["decided_by"] == V.BY_OURS and changed["run"]["decided_by"] == V.BY_CITED
     assert any("H5" in w and "bound" in w for w in route["reasons"])
     assert "bound" in undecided(changed)
     assert row(honest, "H6")["status"] == V.CERTIFIED
