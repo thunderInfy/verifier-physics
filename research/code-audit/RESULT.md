@@ -8,9 +8,14 @@ S1 to S4 are four generated solver files from public repositories (1D finite vol
 studied them before, so they are **development cases** and nothing here is a discovery by the tool. Their functions
 are straight-line, without branches or loops: an easy case for scientific C.
 
-The failures found are **re-detections**. People outside the team had already compared, symbolically, the Jacobian of the
-published flux with the stated speeds on these solvers, and had reported such faults publicly. So neither the faults nor
-that comparison is new here. We do not claim that any other part is new either.
+The (b) failures, in S1 and S2, are **re-detections**: people outside the team had reported both publicly. For S1 they
+compared the symbolic Jacobian with the stated speeds and said that the stated speeds fail when there is a shift. For S2
+they named the missing speed 0 and the flow speed stated twice. So the comparison behind (b) is not new either.
+The (c) failures, in S1 only, are a further consequence of a fault already reported: outer speeds built from the wrong
+stated speeds. A public report shows a related form, for another update in the same file (Lax-Friedrichs) and at zero
+shift: its speed can be smaller than the true largest speed, and the solution then grows. In the reports we read we did
+not find the negative viscosity of the two-wave update checked here, or our shifted states. We did not search further,
+and we claim no novelty for the (c) failures. We do not claim that any other part is new either.
 
 ## Verdicts
 
