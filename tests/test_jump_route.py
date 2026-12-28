@@ -3,6 +3,7 @@ Statement N of research/milestone-burgers/NOTEBOOK_RUNS_STATEMENT.md (physverify
 physverify/spec/convergence.py with_jump_route). The bound is proved in Lean (JumpRun.lean); the tests are about
 what the code decides: setups and logs where all conditions hold, and for each condition one where it fails."""
 import contextlib
+import hashlib
 import io
 import json
 import math
@@ -79,7 +80,7 @@ def test_the_variable_fixture_is_covered_with_a_bound(run):
     assert r["summary"].startswith("COVERED up to t = 1/2 by our bound for one jump (Statement N, research/milestone-burgers/")
     for part in ("At every t <= 1/2, the scheme's L1 error on the window [-1, 1] is at most 0.1715. That is |a-b| (sqrt(M t dx) "
                  "+ 1.5 dx) at t = 1/2, rounded up, with a = -1, b = 1, M = max(|a|, |b|) = 1, dx = 0.01",
-                 "not a measured error of the floating-point run", "we print the number and do not judge it",
+                 "not a measurement of the floating-point run", "we print both numbers and judge neither",
                  "Proved in Lean, in real arithmetic: the bound for PyClaw's step as we transcribed it, for steps with a Courant "
                  "number of at most 1 (accepted steps, if cfl_max <= 1), with the jump anywhere in its cell",
                  "Read and tested, not proved: the transcription matches PyClaw's source (5,120 exact cases, 0 differences, on a "
@@ -485,22 +486,90 @@ def test_the_notebook_runs_are_covered_with_a_bound(a, b, printed):
     assert abs(float(Fr(route["numbers"]["max_c"])) - 0.9) < 1e-5
 
 
-def l1_error(cells, lower, dx, a, b, x0, t):
-    """The L1 distance on the grid between the cell values and the entropy solution of a | b at x0 at time t, exact in Fractions."""
-    if a > b:
-        s = x0 + (a + b) / 2 * t
-        marks, exact = [s], lambda x, mid: a if mid < s else b
-    else:
-        lo, hi = x0 + a * t, x0 + b * t
-        marks, exact = [lo, hi], lambda x, mid: a if mid < lo else b if mid > hi else (x - x0) / t
-    total = Fr(0)
-    for k, u in enumerate(cells):
-        l, r = lower + k * dx, lower + (k + 1) * dx
-        points = [l, *sorted(m for m in marks if l < m < r), r]
-        for p, q in zip(points, points[1:]):
-            e, f = exact(p, (p + q) / 2) - u, exact(q, (p + q) / 2) - u          # linear between p and q
-            total += (q - p) * (abs(e + f) / 2 if e * f >= 0 else (e * e + f * f) / (2 * abs(e - f)))
-    return total
+def test_l1_error_on_cases_worked_out_by_hand():
+    half, one = Fr(1, 2), Fr(1)
+    # shock 2 | 1 from 0 at t = 1: it is at 3/2, inside the second of the cells [0, 1], [1, 2], [2, 3]
+    assert K.l1_error([Fr(7, 4), Fr(3, 2), one], Fr(0), one, Fr(2), Fr(1), Fr(0), one) == Fr(1, 4) + (Fr(1, 4) + Fr(1, 4)) + 0
+    # fan 0 | 1 from 0 at t = 1: x on [0, 1]. [-1/2, 1/2] holds its left edge and x - 1/4 changes sign at 1/4: 1/8 + 1/32 + 1/32;
+    # [1/2, 3/2] holds its right edge: the integral of 1 - x on [1/2, 1] is 1/8; on [3/2, 5/2] the difference is 1/4
+    fan = [Fr(1, 4), one, Fr(3, 4)]
+    assert K.l1_error(fan, -half, one, Fr(0), Fr(1), Fr(0), one) == Fr(3, 16) + Fr(1, 8) + Fr(1, 4)
+    assert K.l1_error(fan, half, one, Fr(0), Fr(1), Fr(1), one) == Fr(9, 16)            # the same, moved by x0 = 1
+    assert K.l1_error([one, Fr(3, 2)], Fr(0), one, Fr(1), Fr(1), Fr(0), one) == half    # constant data
+
+
+def midpoint_sum(cells, lower, dx, exact, m=100):
+    """The same L1 distance another way: float midpoint sums of |cell - exact(x)|, with m points in each cell."""
+    h = dx / m
+    return math.fsum(h * abs(u - exact(lower + k * dx + (j + 0.5) * h)) for k, u in enumerate(cells) for j in range(m))
+
+
+def fresh_run(config):
+    """The final cells, tau and dx of a run made here, apart from the report's."""
+    r = S.logged_run(S.step_log_params(config)[0], keep_cells=True)
+    return r["final"], sum(dt for dt, _ in r["log"]), r["dx"]
+
+
+@pytest.mark.parametrize("setup", ["setup_fixed_step.py", "setup_variable_step.py"], ids=["fixed", "variable"])
+def test_the_report_measures_the_run_s_last_cells(setup):
+    code, out = report(FIX / setup, "--json")
+    s, = json.loads(out)["schemes"]
+    route, final, tau, dx = s["run"]["route"], *fresh_run(K.read_setup(FIX / setup))
+    n, error = route["numbers"], Fr(route["numbers"]["error"])
+    assert (code, s["run"]["verdict"], route["verdict"]) == (0, "COVERED", "HOLDS")       # it decides nothing
+    at = lambda width, t: K.l1_error(final, Fr(-1), width, Fr(-1), Fr(1), Fr(0), t)
+    assert Fr(route["tau"]) == tau != Fr(1, 2) and error == at(dx, tau) != at(dx, Fr(1, 2))
+    # the bound's cells have the run's dx; the setup's exact dx moves the number by far less than what is printed
+    assert Fr(n["dx"]) == dx != Fr(1, 100) and Fr(n["error_exact_dx_change"]) == at(Fr(1, 100), tau) - error
+    assert 0 < abs(Fr(n["error_exact_dx_change"])) < Fr(1, 10**15)
+    assert 0 < error < Fr(n["bound"]) and error <= Fr(n["error_printed"]) < error * (1 + Fr(1, 900))
+    assert n["final_sha256"] == hashlib.sha256("".join(float(v).hex() + "\n" for v in final).encode()).hexdigest()
+    for part in (f"its last cells are at L1 distance {n['error_printed']} (rounded up) from the exact fan, at the sum of the accepted steps",
+                 "is not a theorem and decides nothing", "we print both numbers and judge neither", "with our stand-ins for"):
+        assert part in route["text"], part
+    assert "ABOVE" not in route["text"]
+    # Independent check. The midpoint rule is exact where the integrand is linear. It has slope at most 1/t = 2 and at most
+    # one kink per cell (a sign change) and two more (the edges); a subcell of width h with a kink is off by at most 2 h^2/4.
+    h = float(dx) / 100
+    again = midpoint_sum(map(float, final), -1.0, float(dx), lambda x: max(-1.0, min(1.0, x / float(tau))))
+    assert abs(again - float(error)) <= 202 * 2 * h * h / 4 + 1e-12
+
+
+def test_the_measured_error_of_a_shock():
+    _, r, _, _ = book("2", "1")
+    final, tau, dx = fresh_run(K.read_setup(BOOK, args={"q_l": 2, "q_r": 1, "N": 200, "efix": True}))
+    n = r["route"]["numbers"]
+    assert Fr(n["error"]) == K.l1_error(final, Fr(-1), dx, Fr(2), Fr(1), Fr(0), tau) < Fr(n["bound"])
+    assert f"L1 distance {n['error_printed']} (rounded up) from the exact shock" in r["summary"]
+    # only the subcell with the shock can be off, by at most |a - b| h
+    again = midpoint_sum(map(float, final), -1.0, float(dx), lambda x: 2.0 if x < 1.5 * float(tau) else 1.0)
+    assert abs(again - float(Fr(n["error"]))) <= float(dx) / 100 + 1e-12
+
+
+def test_the_measurement_is_of_these_cells_and_is_left_out_without_them(config):
+    steps = [(Fr(1, 128), 1)] * 64                                    # to T = 1/2 exactly
+    cells = [max(-1.0, min(1.0, (k - 99.5) / 50)) for k in range(200)]
+    go = lambda *s, a=-1, b=1, **kw: K.jump_route(edited(config, a, b), log(*s, **kw))
+    hexed = [u.hex() for u in cells]
+    good = go(*steps, final=hexed)
+    other = go(*steps, final=[*hexed[:70], (0.25).hex(), *hexed[71:]])
+    assert Fr(good["numbers"]["error"]) != Fr(other["numbers"]["error"])
+    assert good["numbers"]["final_sha256"] != other["numbers"]["final_sha256"]
+    for r, why in ((go(*steps), "the log has 0 final cells, not 200"), (go(*steps, final=hexed[1:]), "the log has 199 final cells, not 200"),
+                   (go(*steps[1:], final=hexed), "the run is incomplete, it stopped before T")):
+        assert r["verdict"] == "HOLDS" and "error" not in r["numbers"] and r["numbers"]["error_omitted"] == why
+        assert f"No measured error is printed, because {why}. " in r["text"] and "Measured on" not in r["text"]
+    # a refused route has no measurement either
+    refused = go((Fr(1, 2), 1), final=hexed)
+    assert refused["verdict"] == "REFUSED" and not {"error", "error_omitted"} & set(refused["numbers"])
+    # above the bound: both numbers stay, the report says so, and the verdict does not change
+    bad = go(*steps, final=[(1.0).hex()] * 200)
+    n = bad["numbers"]
+    assert bad["verdict"] == "HOLDS" and Fr(n["error"]) > Fr(n["bound"]) and "The measured distance is ABOVE the bound" in bad["text"]
+    assert n["error_printed"] in bad["text"] and n["bound_printed"] in bad["text"]
+    # constant data: the cells are the exact solution
+    flat = go(*steps, a=1, b=1, final=[(1.0).hex()] * 200)
+    assert flat["numbers"]["error"] == flat["numbers"]["bound"] == "0" and "L1 distance 0 (rounded up) from the exact constant" in flat["text"]
 
 
 @pytest.mark.parametrize("a,b", [(2, 1), (1, 2), (-1, 2), (-1, 1)])
@@ -513,7 +582,7 @@ def test_the_error_of_the_run_is_below_the_bound(a, b):
         now += dt
         if n % 5 == 0 or n == len(dts) - 1:
             for t in (now, now + (dts[n + 1] if n + 1 < len(dts) else 0)):
-                errors.append(l1_error(after, Fr(-1), dx, Fr(a), Fr(b), Fr(0), t))
+                errors.append(K.l1_error(after, Fr(-1), dx, Fr(a), Fr(b), Fr(0), t))
                 assert 0 < errors[-1] < K.jump_bound(Fr(a), Fr(b), t, dx)
     route = K.jump_route(config, log(*r["log"], dx=dx))
     assert route["verdict"] == "HOLDS" and errors[-1] < Fr(route["numbers"]["bound"])

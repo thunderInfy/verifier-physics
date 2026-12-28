@@ -513,7 +513,8 @@ def render(res: dict) -> str:
     froute = fixed["conv"]["schemes"][0]["run"]["route"]
     w(f"- The convergence report also decides our L1 bound for one jump (NOTEBOOK_RUNS_STATEMENT.md, Statement N), which cites no "
       f"convergence theorem. For a fixed step it prints it first, with the cited theorem beside it, which alone decides the exit code: for "
-      f"`{FIX}/setup_fixed_step.py` our bound says {froute['verdict']} (at most {froute['numbers']['bound_printed']}), report exit "
+      f"`{FIX}/setup_fixed_step.py` our bound says {froute['verdict']} (at most {froute['numbers']['bound_printed']}; measured on this "
+      f"run's last cells: {froute['numbers']['error_printed']}, rounded up), report exit "
       f"{fixed['conv_exit']}. For a variable step it is the only one that can cover the run. For `{VARIABLE}` it says {vrun['route']['verdict']}, report "
       f"exit {var['conv_exit']}; the link on its own still prints exit {var['exit']}, as H7 is about the fixed-step theorem. The "
       "report's summary:")
@@ -525,7 +526,9 @@ def render(res: dict) -> str:
       f"physverify.spec.convergence {SPEC} --scheme {SCHEME} --run {NOTEBOOK} {' '.join(NOTEBOOK_ARGS)}` "
       "(NOTEBOOK_RUNS_STATEMENT.md, which also has (1, 2) and (-1, 2)).")
     w("- It bounds the L1 error of the scheme, |a - b| (sqrt(M t dx) + (3/2) dx), up to the time the run reaches (step 6, BA-12). "
-      "It does not measure the floating-point run. " + BOUND_LABELS + ".")
+      "The bound does not measure the floating-point run. The report measures it separately: the L1 distance of the run's last "
+      "cells from the exact solution at the sum of the accepted steps, in exact rationals. That is a number about one run, not a theorem, and "
+      "it decides nothing. " + BOUND_LABELS + ".")
     w("- BA-05 and BA-12 (the runs and their limits) are decided only in part (step 6); the other parts listed in step 6 stay UNKNOWN.")
     w("")
 

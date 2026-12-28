@@ -773,7 +773,7 @@ def _per_step_row(config: dict, flux: str, mono: Fraction | None, why: str | Non
     if reasons:
         return row(NOT_CERTIFIED, NONE, "per-step CFL check not decided: " + "; ".join(reasons) + f". {NOT_COVERED}")
     try:
-        r = S.logged_run(p, flux)
+        r = S.logged_run(p, flux, keep_cells=True)
     except Exception as e:       # PyClaw's own refusals (a fixed dt that does not divide, CFL too large) and ours
         return row(NOT_CERTIFIED, NONE, f"per-step CFL check not decided: the logged run raised {type(e).__name__}: "
                    f"{e}. {NOT_COVERED}")
@@ -782,7 +782,7 @@ def _per_step_row(config: dict, flux: str, mono: Fraction | None, why: str | Non
     c0 = Hy.per_step_cfl(r["log"], r["dx"], c_max, mono, s0=r["s0"])
     log = {"dx": str(r["dx"]), "s0": str(r["s0"]), "accepted": r["accepted"], "rejected": r["rejected"],
            "steps": [[str(dt), str(s)] for dt, s in r["log"]], "clock": float(r["t"]), "complete": r["complete"],
-           "missed_outputs": r["missed_outputs"]}
+           "missed_outputs": r["missed_outputs"], "final": [float(v).hex() for v in r["final"]]}
     scope = "" if r["complete"] else f"{r['incomplete_reason']}. "
     if c["holds"] is None:
         return row(NOT_CERTIFIED, NONE, f"per-step CFL check not decided: {c['why']}. {scope}{NOT_COVERED}", step_log=log)

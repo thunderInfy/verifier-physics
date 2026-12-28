@@ -1656,6 +1656,26 @@ def jump_bound(a, b, tau, dx, gap=Fraction(0)) -> Fraction:
     return abs(a - b) * (root + Fraction(3, 2) * dx + gap)
 
 
+def l1_error(cells, lower, dx, a, b, x0, t):
+    """The L1 distance on the grid between the cell values and the entropy solution of a | b at x0 at time t > 0, exact in Fractions:
+    the sum over the cells [lower + k dx, lower + (k+1) dx] of the integral of |cell - exact|, the left side of `pyclaw_jump_bound`
+    (research/milestone-burgers/JumpRun.lean). The shock and the fan are those of its `jumpSolution`."""
+    if a > b:
+        s = x0 + (a + b) / 2 * t
+        marks, exact = [s], lambda x, mid: a if mid < s else b
+    else:
+        lo, hi = x0 + a * t, x0 + b * t
+        marks, exact = [lo, hi], lambda x, mid: a if mid < lo else b if mid > hi else (x - x0) / t
+    total = Fraction(0)
+    for k, u in enumerate(cells):
+        l, r = lower + k * dx, lower + (k + 1) * dx
+        points = [l, *sorted(m for m in marks if l < m < r), r]
+        for p, q in zip(points, points[1:]):
+            e, f = exact(p, (p + q) / 2) - u, exact(q, (p + q) / 2) - u          # linear between p and q
+            total += (q - p) * (abs(e + f) / 2 if e * f >= 0 else (e * e + f * f) / (2 * abs(e - f)))
+    return total
+
+
 def rounded(x: Fraction, digits: int = 4, mode=decimal.ROUND_CEILING) -> str:
     """x to `digits` significant decimal digits: never below x, or with ROUND_FLOOR never above."""
     with decimal.localcontext(prec=digits, rounding=mode):
@@ -1712,7 +1732,8 @@ def jump_route(config, log, why="") -> dict:
     whole cell on each side. (E) a <= 0 or b >= 0. (A) an unbroken log from t = 0 with dt_n >= 0 and dt_n/dx * max|u^n| <= 1
     at every step. a = b: the bound is 0, and (D) and (E) are not needed. The caller decides H1-H5, H8 and H9, and that
     the flux is Godunov's. Covered is the time up to `tau`, the exact sum of the logged dt_n, and nothing after it;
-    `reached_T` says whether PyClaw's clock came to the binary64 number of T."""
+    `reached_T` says whether PyClaw's clock came to the binary64 number of T. When it HOLDS, `numbers` also has the
+    measured error of the run's last cells at tau (`_measured_error`), or why there is none; it decides nothing."""
     from . import pyclaw_step
     p, reasons = pyclaw_step.step_log_params(config)
     refused = lambda why: {"by": JUMP_BOUND, "verdict": "REFUSED", "reasons": why, "argued": []}
@@ -1744,6 +1765,8 @@ def jump_route(config, log, why="") -> dict:
     gap = cells.get("gap", Fraction(0))
     bound = jump_bound(a, b, tau, dx, gap)
     numbers.update(bound=str(bound), bound_printed=rounded(bound), M=str(data["max_abs"]), dx=str(dx), gap=str(gap))
+    measured = _measured_error(data, g, log, tau, dx, reached or _beside(tau, T))
+    numbers.update(measured)
     argued = []
     if a == b:
         argued.append(f"a = b = {a}: a constant stays constant under the scheme and is the exact solution, so the bound is 0")
@@ -1751,14 +1774,38 @@ def jump_route(config, log, why="") -> dict:
         argued.append(f"efix=False: a = {a} and b = {b} have one sign, so no interface has l < 0 < r and the run is the one with "
                       "efix=True, step for step, in exact arithmetic")
     return {"by": JUMP_BOUND, "verdict": "HOLDS", "reasons": [], "argued": argued, "tau": str(tau), "reached_T": reached,
-            "numbers": numbers, "text": _jump_text(p, data, log, tau, reached, bound, gap, cfl["max_c"])}
+            "numbers": numbers, "text": _jump_text(p, data, log, tau, reached, bound, gap, cfl["max_c"], measured)}
 
 
-def _jump_text(p, data, log, tau, reached, bound, gap, top) -> str:
+def _beside(tau, T) -> bool:
+    """Whether the accepted steps add up to T but for rounding: their sum is within T/10^9 of it."""
+    return abs(tau - T) <= T / 10 ** 9
+
+
+def _measured_error(data, g, log, tau, dx, ended) -> dict:
+    """A measurement on one run, which decides nothing: `l1_error` of the cells the run ended with (log["final"], the
+    float.hex() of each double; a cell -0.0 is recorded as 0.0) at tau, on the cells of the bound, whose width dx is the
+    run's double. `error_exact_dx_change` is the exact change of that number when the cells have the setup's width
+    (upper - lower)/N instead. `error_omitted` says why there is no number. `ended`: the run came to T, or beside it by
+    rounding. The log's own `complete` asks for PyClaw's clock to equal every output time to the last bit, which a
+    fixed-step run can miss without stopping early."""
+    final, n = log.get("final"), g["num_cells"]
+    if not final or len(final) != n:
+        return {"error_omitted": f"the log has {len(final or [])} final cells, not {n}"}
+    if not ended:
+        return {"error_omitted": "the run is incomplete, it stopped before T"}
+    cells, lower = [Fraction(float.fromhex(h)) for h in final], Fraction(g["lower"])
+    at = lambda width: l1_error(cells, lower, width, data["left"], data["right"], data["x0"], tau)
+    error = at(dx)
+    return {"error": str(error), "error_printed": rounded(error), "error_exact_dx_change": str(at((g["upper"] - lower) / n) - error),
+            "final_sha256": hashlib.sha256("".join(h + "\n" for h in final).encode()).hexdigest()}
+
+
+def _jump_text(p, data, log, tau, reached, bound, gap, top, measured) -> str:
     """jump_route's report of a covered run: the one place where it is worded."""
     a, b, T = data["left"], data["right"], p["t_end"]
     off = tau - T
-    close = not reached and abs(off) <= T / 10 ** 9        # the last step ended beside T, by rounding
+    close = not reached and _beside(tau, T)        # the last step ended beside T, by rounding
     until = (f"{T}" if reached or close and off >= 0 else f"{T} - {rounded(-off, 2)}" if close else
              rounded(tau, 6, decimal.ROUND_FLOOR))
     head = f"COVERED up to t = {until}" + ("" if reached or close else f", short of the requested T = {T},")
@@ -1771,8 +1818,24 @@ def _jump_text(p, data, log, tau, reached, bound, gap, top) -> str:
                  f"is |a-b| (sqrt(M t dx) + 1.5 dx{' + gap' if gap else ''}) at t = {until}, rounded up, with a = {a}, b = {b}, M = max(|a|, |b|) = "
                  f"{data['max_abs']}, dx = {float(Fraction(log['dx'])):.6g}" +
                  (f", gap = {rounded(gap)} (x0 is that far from a cell centre)" if gap else "")]
-    said += ["This is a bound for the scheme in exact arithmetic with this run's accepted steps, not a measured error of the "
-             "floating-point run", "The claim gives no accuracy to compare it with, so we print the number and do not judge it"]
+    said += ["This is a bound for the scheme in exact arithmetic with this run's accepted steps, not a measurement of the floating-point run"]
+    if "error" in measured:
+        change = Fraction(measured["error_exact_dx_change"])
+        said += [f"Measured on this floating-point run: its last cells are at L1 distance {measured['error_printed']} (rounded up) from the exact "
+                 f"{'constant' if a == b else 'shock' if a > b else 'fan'}, at the sum of the accepted steps and on the same cells as the bound. "
+                 "We computed the distance exactly in rationals from the run's doubles, so it includes the run's rounding" +
+                 (f" (the cells have the run's dx, a double; with dx = (upper - lower)/N exactly it changes by about {float(change):.1g})" if change else "")]
+        if Fraction(measured["error"]) > bound:
+            said += ["The measured distance is ABOVE the bound. The bound is for exact arithmetic, so rounding in the run could do this; so could "
+                     "a mistake in what we read or trust"]
+        said += ["The measurement is about this one run, is not a theorem and decides nothing. It trusts that the run is PyClaw's: the vendored "
+                 "PyClaw code ran with our stand-ins for clawpack.riemann.static, the clawpack.pyclaw package, the patch, the solution, the "
+                 "Controller, util.add_parent_doc, importlib.reload and inspect, and we set the initial cells" +
+                 ("" if a == b else ". The exact solution's formula is the one in the Lean statement (jumpSolution)"),
+                 "The claim gives no accuracy to compare them with, so we print both numbers and judge neither"]
+    else:
+        said += [f"No measured error is printed, because {measured['error_omitted']}",
+                 "The claim gives no accuracy to compare the bound with, so we print the number and do not judge it"]
     said += [] if a == b else [JUMP_PROOF, f"Cited: the {'shock' if a > b else 'fan'} is the entropy solution"]
     said += [] if p["efix"] else ["Also argued: efix=False gives the same run as efix=True, as a and b have one sign"]
     said += [f"Checked exactly on this log: dt_n/dx * max|u^n| <= 1 at all {len(log['steps'])} accepted steps (largest about {float(top):.6g})"]

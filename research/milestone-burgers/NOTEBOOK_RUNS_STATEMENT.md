@@ -406,7 +406,7 @@ Script: `notebook_lengthening.py`, beside this note; a short version is `tests/t
   attempts, 88 of them accepted, with no error.
 
 ## What the code checks, argues and is told
-The code (`jump_route`) decides the hypotheses of Statement N on one run and prints the bound. It uses no cited convergence theorem.
+The code (`jump_route`) decides the hypotheses of Statement N on one run and prints the bound, with the measured L1 error of that run's last cells beside it (one run, no theorem). It uses no cited convergence theorem.
 
 **Checked exactly, on one run.**
 - (S), from the settings as read from the setup. `efix=False` is accepted only if a and b have one sign ("the same run", above). The link must
