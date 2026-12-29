@@ -57,10 +57,19 @@ def part_b(folder, m, d):
 
 
 def plain(x):
-    """The report without times."""
+    """The report without times, and without the names of the temporary folders in the gcc commands (the flags stay)."""
     if isinstance(x, dict):
         return {str(k): plain(v) for k, v in x.items() if k != "seconds"}
-    return [plain(v) for v in x] if isinstance(x, (list, tuple)) else str(x)
+    if isinstance(x, (list, tuple)):
+        return [plain(v) for v in x]
+    return re.sub(r"\btmp[a-z0-9_]{8}/", "", re.sub(r"/\S*?/(True|False)/", "", str(x)))
+
+
+def test_plain_keeps_the_flags():
+    made = [f"gcc -O2 -I/tmp/a/{x}/struct -c /tmp/a/{x}/struct/e.c -o /tmp/a/{x}/tmp{y}/d0/e.o"
+            for x, y in (("True", "ks4owsla"), ("False", "ghg0r_sw"))]
+    assert [plain(x) for x in made] == ["gcc -O2 -Istruct -c struct/e.c -o d0/e.o"] * 2
+    assert plain(made[0]) != plain(made[1].replace("-O2", "-O3"))
 
 
 def test_every_example_is_here():
