@@ -128,7 +128,10 @@ def impossible(ctx, facts, extra=()) -> bool:
     if key not in MEMO:
         if len(MEMO) > 200000:
             MEMO.clear()
-        MEMO[key] = _impossible([(to_ring(p), rel) for p, rel in ps], seen)
+        about = set().union(*(letters(polynomial(x)) for x, _ in extra))
+        near = [(p, rel) for p, rel in ps if letters(p) <= about]  # fewer facts are enough, and quicker
+        MEMO[key] = bool(0 < len(near) < len(ps) and surfaces.infeasible(RING, [(to_ring(p), rel) for p, rel in near])
+                         or _impossible([(to_ring(p), rel) for p, rel in ps], seen))
     return MEMO[key]
 
 

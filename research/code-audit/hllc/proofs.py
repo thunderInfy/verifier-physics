@@ -212,7 +212,8 @@ def est_needs(S, ordered):
 def _needs(ctx, v, f, needs):
     for kind, n in needs:
         bad = {"nonzero": (v[n], "="), "nonneg": (-v[n], ">"), "positive": (-v[n], ">=")}[kind]
-        if not R.impossible(ctx, f, [bad]):
+        tries = [bad, (v[n], ">="), (-v[n], ">=")] if kind == "nonzero" else [bad]  # one sign is often easier to show
+        if not any(R.impossible(ctx, f, [x]) for x in tries):
             return f"a value is not shown to be {kind}"
 
 

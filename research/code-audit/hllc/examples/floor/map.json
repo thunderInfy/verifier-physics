@@ -21,8 +21,16 @@
                     "out": "flux"},
       "absent": ["position"]
     },
-    "vacuum_test": "none",
-    "vacuum_solution": "none"
+    "vacuum_test": {
+      "function": "parted",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction"},
+      "returns": "1=vacuum"
+    },
+    "vacuum_solution": {
+      "function": "fan",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction", "out": "flux"},
+      "absent": ["position"]
+    }
   },
   "g": "5/3",
   "floors": {"rho": "0.001", "p": "0.0001"}

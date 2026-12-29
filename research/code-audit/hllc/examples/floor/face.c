@@ -41,6 +41,55 @@ static void sample(const gas_state *ql, const gas_state *qr, int dim, float sl, 
   }
 }
 
+static int parted(const gas_state *ql, const gas_state *qr, int dim)
+{
+  float al = sqrtf(GAMMA * ql->p / ql->rho);
+  float ar = sqrtf(GAMMA * qr->p / qr->rho);
+  if ((GAMMA - 1.0f) * (qr->u[dim] - ql->u[dim]) >= 2.0f * (al + ar)) return 1;
+  return 0;
+}
+
+static void fan(const gas_state *ql, const gas_state *qr, int dim, gas_flux *out)
+{
+  int other = (dim + 1) % 2;
+  float al = sqrtf(GAMMA * ql->p / ql->rho);
+  float ar = sqrtf(GAMMA * qr->p / qr->rho);
+  float ul = ql->u[dim];
+  float ur = qr->u[dim];
+  float r = 0.0f;
+  float u = 0.0f;
+  float v = 0.0f;
+  float p = 0.0f;
+  float c;
+  if (ul + 2.0f * al / (GAMMA - 1.0f) > 0.0f) {
+    r = ql->rho;
+    u = ul;
+    v = ql->u[other];
+    p = ql->p;
+    if (ul < al) {
+      c = (2.0f + (GAMMA - 1.0f) * ul / al) / (GAMMA + 1.0f);
+      r = ql->rho * powf(c, 2.0f / (GAMMA - 1.0f));
+      u = al * c;
+      p = ql->p * powf(c, 2.0f * GAMMA / (GAMMA - 1.0f));
+    }
+  } else if (ur - 2.0f * ar / (GAMMA - 1.0f) < 0.0f) {
+    r = qr->rho;
+    u = ur;
+    v = qr->u[other];
+    p = qr->p;
+    if (-ur < ar) {
+      c = (2.0f - (GAMMA - 1.0f) * ur / ar) / (GAMMA + 1.0f);
+      r = qr->rho * powf(c, 2.0f / (GAMMA - 1.0f));
+      u = -ar * c;
+      p = qr->p * powf(c, 2.0f * GAMMA / (GAMMA - 1.0f));
+    }
+  }
+  out->f[0] = r * u;
+  out->f[1 + dim] = r * u * u + p;
+  out->f[1 + other] = r * u * v;
+  out->f[3] = u * (p * GAMMA / (GAMMA - 1.0f) + 0.5f * r * (u * u + v * v));
+}
+
 void face(const gas_state *ql, const gas_state *qr, int dim, gas_flux *out)
 {
   gas_state a;
@@ -56,6 +105,10 @@ void face(const gas_state *ql, const gas_state *qr, int dim, gas_flux *out)
   b.u[0] = qr->u[0];
   b.u[1] = qr->u[1];
   b.p = fmaxf(qr->p, SMALL_P);
-  estimate(&a, &b, dim, &sl, &sm, &sr);
-  sample(&a, &b, dim, sl, sm, sr, out);
+  if (parted(&a, &b, dim)) {
+    fan(&a, &b, dim, out);
+  } else {
+    estimate(&a, &b, dim, &sl, &sm, &sr);
+    sample(&a, &b, dim, sl, sm, sr, out);
+  }
 }
