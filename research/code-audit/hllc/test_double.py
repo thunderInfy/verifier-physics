@@ -362,12 +362,14 @@ def test_the_examples_of_the_reader(tmp_path, case):
     assert bool(changes) == (case["file"] == "floats.c")
 
 
-@pytest.mark.parametrize("piece", ["estimator", "sampler"])
-@pytest.mark.parametrize("name", ["plain", "adaptive", "floor", "struct"])
+# The entry of "adaptive" has 517 paths, more than the reader reads at once. The judge reads it in pieces, and so does this.
+PIECES = {name: [x for x in ("estimator", "sampler", "entry") if x == "entry" and name != "adaptive" or x in json.loads(
+    (HERE / "examples" / name / "map.json").read_text())["pieces"]] for name in ("plain", "adaptive", "floor", "struct")}
+
+
+@pytest.mark.parametrize("name, piece", [(name, x) for name, some in PIECES.items() for x in some])
 def test_our_own_estimators(tmp_path, name, piece):
     m = mapping.load(str(HERE / "examples" / name / "map.json"))
-    if piece not in m["pieces"]:
-        return
-    F = m["pieces"][piece]
+    F = {**m["pieces"], "entry": m["entry"]}[piece]
     signs = {n: "pos" for n, x in F["inputs"].items() if x.split(".")[-1] in ("rho", "p", "E")}
     right(tmp_path, m, F["function"], {F["direction"]: 0} if F["direction"] else None, F["outputs"], signs)
