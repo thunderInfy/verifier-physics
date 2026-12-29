@@ -196,7 +196,8 @@ The text above is unchanged, except for the pointer in its first paragraph. Wher
 ### Rules
 
 **1. Build.** *New.* Verdicts are for the main build only: its own makefile and flags, g = 5/3, adaptive estimate on,
-floors 1e-6.
+floors 1e-6. **Added 29 December 2026, still before any formula was seen.** The second build of rule 6, H13, gets no verdict
+of its own. It can only keep a witness from counting.
 
 **2. Pieces.** *Replaces "each path of the whole function" as the unit we read.* The reader handles 256 paths, so we
 read four pieces: speed estimator, sampler, vacuum test, vacuum solution.
@@ -243,6 +244,15 @@ at stores: `float * double` is computed in double. It uses the same math library
 the compiler fuse or reorder operations is reported; the second reading must then do the same
 operations as the compiled code, or the test does not pass.
 
+**Added 29 December 2026, still before any formula was seen.** For the bit-for-bit test, here and in "Joining the pieces":
+
+- The test is also run with the audited build's exact command, plus only what a shared library needs. It must pass there
+  too. The compiler version is recorded.
+- Inputs where either side meets inf or NaN are skipped and counted, and the verdict prints the count. Either zero is
+  accepted (+0 = -0).
+- A skipped input confirms nothing. It does not count as a hit of its path, and the second reading gives no C value there
+  for rule 6.
+
 **6. When a witness counts on float C.** *Replaces "A violation below 1e-6 relative is not a counterexample".* The inputs
 are exact floats. Per output row:
 
@@ -271,16 +281,27 @@ with the exact difference in the formula beside it. Never VERIFIED.
   2/(g-1) is 3 for g = 5/3 but may not be exactly 3 in float, depending on how it is computed. With g stored as float it
   is 3.0000002; computed in double and then stored as float it is exactly 3. `powf` of a negative number gives NaN when
   the stored exponent is not whole. inf or NaN where the exact formula has a value is rounding: a remark.
+  **Added 29 December 2026, still before any formula was seen.** `-ffinite-math-only` lets the compiler assume that inf and
+  NaN never occur. If the audited build uses it, or a flag that implies it, such as `-ffast-math`:
+  - inf or NaN from the C confirms an exact zero denominator only if it appears both in the audited build and in the same
+    build without that assumption (the same flags plus `-fno-finite-math-only`). The same holds for an undefined power (V3).
+  - If it appears in only one of the two, H13 (or V3) is UNKNOWN for that witness, and we report both outputs. This holds
+    even if the finite value of the other build is off by this rule. If both values are finite, the rule above applies to
+    the audited build.
+
+  In every build, no verdict rests on a test for inf or NaN inside the compiled C, or on the sign of a zero
+  (`-fno-signed-zeros`).
 - **H5.** *Replaces the tie check up to 2^-29 away, which float cannot represent near 1.* Two neighbouring floats x0, x1
   on the two sides of the tie; formula A holds at x0 and B at x1. It counts if
   `|B(x1) - A(x0)| > 100 R + |A(x1) - A(x0)| + |B(x1) - B(x0)|`. **(+)** At each point the exact path and the path of the C
   must be the same. If they are not for neighbours, we take the closest pair for which they are.
 - **(+)** Irrational values (a, powers) are enclosed between two fractions; D is then rounded down and R up.
 
-`witness.py` has these rules, `test_witness.py` the tests. TESTED on the textbook in float32: no counted witness in 2000
-star states and 1500 vacuum states. The largest |C - formula| there was 3.4 and 4.4 times 2^-24 S, so 100 R leaves room.
-With g rounded to float the formula differs from the textbook, and that never counts. Every planted mistake that H3 sees
-is counted, except the 1e-12 one.
+`witness.py` has these rules, `test_witness.py` the tests. (Added 29 December 2026: except the comparison of two builds
+under H13. `undefined` judges one output of one build, so it is called once for each.) TESTED on the textbook in float32:
+no counted witness in 2000 star states and 1500 vacuum states. The largest |C - formula| there was 3.4 and 4.4 times
+2^-24 S, so 100 R leaves room. With g rounded to float the formula differs from the textbook, and that never counts. Every
+planted mistake that H3 sees is counted, except the 1e-12 one.
 
 **7. Floors.** *Adds to H12 and H1.* Floors keep the verdict the list gives. Where a floor is the only cause we give
 both: REFUTED as listed, with the region it affects, and the verdict where no floor acts.
@@ -312,7 +333,8 @@ every piece comes from the audited file.
 
 **(ii-a) Joined as the file joins them.** The pieces must equal the compiled entry function bit for bit, with every path
 of every piece hit, except paths shown empty. This tests our reading. A mismatch blocks the audit. Agreement says nothing
-about the code.
+about the code. (Added 29 December 2026: inf, NaN and the sign of a zero are treated as in rule 5, here and in (ii-b). A path
+hit only by skipped inputs is not hit.)
 
 **(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
 mismatch is a wiring fault in the code: FAULT, with the state. The states of (ii-a) and (ii-b) must have different normal
