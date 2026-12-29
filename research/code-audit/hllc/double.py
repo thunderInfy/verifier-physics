@@ -247,6 +247,15 @@ class Checked:
         return [k + 1 for k, (a, b) in enumerate(zip(self.in_float, self.in_double)) if a and not b]
 
 
+def inputs_of(table, paths, code, fn, envs, signs):
+    """The inputs to draw: all but the outputs. An array is a slot that may be unset, whether it goes in or comes out, so one of
+    those is an input if our reading uses it, if it has a sign, or if a given input has a number there."""
+    roots = [i for p in paths for i in (*p.out, *(n for _, n in p.needs), *(n for c, _ in p.conditions for n in (c.left, c.right)))
+             if i is not None]
+    used = table.variables(roots) | set(signs) | {n for e in envs for n, x in e.items() if x == x}
+    return [n for n in code.slots[fn][0] if n not in code.may_be_unset or n in used]
+
+
 def check_reading(table, paths, code, fn, envs, signs, samples=1500):
     """The bit-for-bit test of our reading in double: on `envs`, the inputs of the float test, and on inputs drawn for the
     double reading, so that its own ties are hit. paths: of the float reading. code: from `doubled`, or the Stopped it raised.
@@ -261,7 +270,7 @@ def check_reading(table, paths, code, fn, envs, signs, samples=1500):
                 in_float[k] += 1
         except NotFinite:
             pass
-    names = [n for n in code.slots[fn][0] if n not in code.may_be_unset]
+    names = inputs_of(table, mine, code, fn, envs, signs)
     everything = [*envs, *make_inputs(table, mine, names, signs, samples)]
     for env in everything:
         try:

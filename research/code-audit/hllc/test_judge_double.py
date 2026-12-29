@@ -180,6 +180,16 @@ def test_an_entry_function_too_large_to_be_read_whole(tmp_path, monkeypatch):
     assert any("not compared whole in double" in line for line in jj.shown_double(facts))
 
 
+@pytest.mark.parametrize("name", ["map.json", "map12.json"])
+def test_states_that_are_arrays(tmp_path, name):
+    """An element of an array goes in or comes out: those our reading uses are drawn, and nothing stops the check."""
+    m = mapping.load(os.path.join(HERE, "examples", "indices", name))
+    x, facts, _ = jj.direction(m, m["directions"][0], str(tmp_path), states=30)
+    done = [g["rule 5 in double"] for g in facts["gates"]]
+    assert len(done) == 2 and {c["status"] for c in done} == {"agrees"} and min(c["inputs"] for c in done) > jj.DOUBLE_SAMPLES
+    assert facts["not checked in double"] is None and x["(i)"]["verdict"] == "VERIFIED" and not jj.blocked(x)
+
+
 @pytest.mark.parametrize("where", ["the check", "the build"])
 def test_a_piece_that_stops_does_not_lose_a_mismatch_of_another(tmp_path, monkeypatch, where):
     """The double check of one piece raises after another piece was found misread: blocked, and nothing is VERIFIED."""
