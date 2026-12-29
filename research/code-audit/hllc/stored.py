@@ -63,22 +63,70 @@ def only_added(old, new):
     return added
 
 
-def _touches(item, name, base):
-    """Can this statement change the variable? Anything but a plain read counts, so the store comes later, never too early."""
-    plain = name == base
+def _aliases(everything, base):
+    """The local pointers through which `base`, or what it points to, can be written: those connected with it by `q = ...` or by
+    initial values, in any order. A pointer to const is not followed: nothing is written through it (creader refuses it)."""
+    pointers = [x for x in everything if isinstance(x, c_ast.Decl) and isinstance(x.type, c_ast.PtrDecl)]
+    const = {x.name for x in pointers} - {x.name for x in pointers if "const" not in getattr(x.type.type, "quals", ())} - {base}
+    links = [(x.name, x.init) for x in pointers if x.init is not None]
+    links += [(x.lvalue.name, x.rvalue) for x in everything if isinstance(x, c_ast.Assignment) and isinstance(x.lvalue, c_ast.ID)
+              and x.lvalue.name in {p.name for p in pointers}]
+
+    def names(value):
+        if isinstance(value, c_ast.TernaryOp):
+            return names(value.iftrue) | names(value.iffalse)
+        return {y.name for y in nodes(value) if isinstance(y, c_ast.ID)}
+    links = [(q, names(value)) for q, value in links]
+    found, before = {base}, None
+    while found != before:
+        before = set(found)
+        for q, others in links:
+            if q not in const and (q in found or others & found):
+                found |= {q} | others - const
+    return found & {p.name for p in pointers} - {base}
+
+
+def _member(node):
+    """m of X->m..., X.m...; None if the place is not written so."""
+    while isinstance(node, (c_ast.StructRef, c_ast.ArrayRef)):
+        if isinstance(node, c_ast.StructRef) and isinstance(node.name, c_ast.ID):
+            return node.field.name
+        node = node.name
+    return None
+
+
+def _touches(item, name, base, aliases=frozenset()):
+    """Can this statement change the variable, by its name or through one of the aliases? Anything but a plain read counts, so the
+    store comes later, never too early."""
+    plain, parts = name == base, re.findall(r"\w+|\[", name)
+    member = parts[1] if re.match(r"\w+(->|\.)\w", name) else None
+    number = len(parts) == 2                                                  # base->m or base.m, and nothing after it
 
     def look(node):
         if isinstance(node, c_ast.Decl) and node.name == base:
             return True
-        if isinstance(node, c_ast.Assignment) and _base(node.lvalue) == base and (plain or text(node.lvalue) == name):
+        if isinstance(node, c_ast.Assignment) and _base(node.lvalue) in {base, *aliases}:
+            if plain or text(node.lvalue) == name or None in (member, m := _member(node.lvalue)) or m == member:
+                return True                                                   # s->in = w changes s->in.x, and s->v[i] may be s->v[0]
+        if isinstance(node, c_ast.UnaryOp) and node.op in ("++", "--", "p++", "p--", "&") and _base(node.expr) in aliases:
+            return True
+        if isinstance(node, c_ast.UnaryOp) and node.op == "*" and isinstance(node.expr, c_ast.ID) and node.expr.name in aliases:
+            return False                                                      # a read
+        if isinstance(node, c_ast.ArrayRef) and isinstance(node.name, c_ast.ID) and node.name.name in aliases:
+            return look(node.subscript)
+        if isinstance(node, c_ast.StructRef) and isinstance(node.name, c_ast.ID) and node.name.name in aliases:
+            return not number and node.field.name == member                   # an array in it may go to a function
+        if isinstance(node, c_ast.ID) and node.name in aliases:
             return True
         if isinstance(node, c_ast.UnaryOp) and node.op in ("++", "--", "p++", "p--", "&") and _base(node.expr) == base:
             return True
         if not plain:
             if isinstance(node, (c_ast.UnaryOp, c_ast.StructRef, c_ast.ArrayRef)) and text(node) == name:
                 return False                                                  # a read
-            if isinstance(node, c_ast.StructRef) and "->" in name and text(node.name) == base:
+            if isinstance(node, c_ast.StructRef) and "->" in name and text(node.name) == base and node.field.name != member:
                 return False                                                  # another member
+            if isinstance(node, c_ast.ArrayRef) and "->" in name and _base(node) == base and _member(node) == member:
+                return look(node.subscript)                                   # a read of an element
             if isinstance(node, c_ast.ID) and node.name == base:
                 return True                                                   # the pointer itself goes somewhere
         return any(look(x) for _, x in node.children())
@@ -107,7 +155,19 @@ def place(function, name):
     declared = [x for x in everything if isinstance(x, c_ast.Decl) and x.name == base]
     if len(declared) + params.count(base) != 1:
         raise Refused(f"{base} is declared {len(declared) + params.count(base)} times in {function.decl.name}")
+    # the address may go to a function, or into a local pointer, whose writes are then followed (`_aliases`)
     handed = {id(x) for call in everything if isinstance(call, c_ast.FuncCall) and call.args for x in call.args.exprs}
+    pointers = {x.name for x in everything if isinstance(x, c_ast.Decl) and isinstance(x.type, c_ast.PtrDecl)}
+    for x in everything:
+        value = x.init if isinstance(x, c_ast.Decl) and x.name in pointers else \
+            x.rvalue if isinstance(x, c_ast.Assignment) and x.op == "=" and isinstance(x.lvalue, c_ast.ID) and x.lvalue.name in pointers else None
+        todo = [value]
+        while todo:
+            y = todo.pop()
+            if isinstance(y, c_ast.TernaryOp):
+                todo += [y.iftrue, y.iffalse]
+            elif isinstance(y, c_ast.UnaryOp) and isinstance(y.expr, c_ast.ID):
+                handed.add(id(y))
     for x in everything:
         if isinstance(x, c_ast.UnaryOp) and x.op == "&" and _base(x.expr) == base and id(x) not in handed:
             raise Refused(f"the address of {base} is kept, so it can change unseen")
@@ -115,7 +175,8 @@ def place(function, name):
     block = function.body if base in params else next((x for x in blocks if any(d is y for y in x.block_items for d in declared)), None)
     if block is None:
         raise Refused(f"{base} is not declared in a block of its own")
-    at = [k for k, x in enumerate(block.block_items) if _touches(x, name, base)]
+    aliases = _aliases(everything, base)
+    at = [k for k, x in enumerate(block.block_items) if _touches(x, name, base, aliases)]
     if not at:
         raise Refused(f"nothing sets {name} in {function.decl.name}")
     return block, at[-1]

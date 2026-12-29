@@ -275,7 +275,7 @@ def test_a_store_at_another_place_is_refused(inside, monkeypatch):
 
 
 @pytest.mark.parametrize("c,why", [
-    ([("  left = u - a;", "  float *p = &left;\n  left = u - a;"), ("  if (left >=", "  *p = 1.0f;\n  if (left >=")], "address"),
+    ([("  left = u - a;", "  float *p = &left + 0;\n  left = u - a;"), ("  if (left >=", "  *p = 1.0f;\n  if (left >=")], "address"),
     ([("  if (left >= 0.0f) {", "  { float left = 1.0f; right = right * left; }\n  if (left >= 0.0f) {")], "declared 2 times"),
 ], ids=["kept address", "two variables of one name"])
 def test_a_variable_that_can_change_unseen_is_refused(c, why):
@@ -283,3 +283,49 @@ def test_a_variable_that_can_change_unseen_is_refused(c, why):
     function = CParser().parse(text).ext[0]
     with pytest.raises(Refused, match=why):
         stored.place(function, "left")
+
+
+SEEN = "typedef struct { float x, y; } in; typedef struct { float x, y, v[2]; in in; } S; void g(float *); void h(const float *);\n"
+PLACES = [  # (parameters, statements, variable, the statement after which it is stored)
+    ("float u", "float left = u; float *p = &left; *p = u + 1; u = 2;", "left", 2),
+    ("float u", "float left = u; float *p = &left; left = 1; if (u > 0) { p[0] = u; } u = 2;", "left", 3),
+    ("float u", "float left = u, r; float *p = &left; float *q; q = p; *q = 3; r = *p;", "left", 4 + 1),
+    ("float u", "float left = u, r; float *p = &r; float *q = u > 0 ? p : &left; *q = 3; r = 1;", "left", 4),
+    ("float u", "float left = u; const float *p = &left; float r; r = *p; h(p); r = p[0];", "left", 1),
+    ("float u", "float left; float *p; p = &left; g(p); u = *p;", "left", 3),
+    ("float u", "float left; float *p; p = &left; (*p)++; u = *p;", "left", 3),
+    ("float u", "float left, r; left = r = u; r = 2;", "left", 2),
+    ("float u", "float left, r; r = left = u; r = 2;", "left", 2),
+    ("S *s, float u", "s->x = 1; S *q = s; q->x = 2; q->y = 3; u = q->x; q->x + 1;", "s->x", 2),
+    ("S *s, float u", "s->x = 1; const S *q = s; u = q->x; s->y = 2;", "s->x", 1),
+    ("S *s, float u", "s->x = 1; *s = (S){.y = 1}; u = s->x; s->y = 2;", "s->x", 1),
+    ("S *s, S *t", "s->x = 1; S *q = s; *q = *t; s->y = 2;", "s->x", 2),
+    ("S *s, float u", "s->in.x = 1; in w = {u}; s->in = w; u = 2;", "s->in.x", 2),
+    ("S *s, int i", "s->v[0] = 1; s->v[i] = 2; i = 2;", "s->v[0]", 1), ("S *s, int i", "s->v[0] = 1; g(s->v); i = 2;", "s->v[0]", 1),
+    ("S *s, int i", "s->v[0] = 1; S *q = s; g(q->v); i = 2;", "s->v[0]", 2),
+    ("float u", "S w = {u}; u = 2; w = (S){.x = u}; u = 3;", "w.x", 2), ("float u", "S w = {u}; S *q = &w; q->x = u; u = 3;", "w.x", 2),
+    ("float *sr, float u", "*sr = u; float *p = sr; p[0] = 2; u = 1;", "*sr", 2),
+]
+
+
+@pytest.mark.parametrize("params,body,name,at", PLACES)
+def test_the_store_comes_after_a_change_in_every_form(params, body, name, at):
+    function = CParser().parse(f"{SEEN}void f({params}) {{ {body} }}").ext[-1]
+    block, k = stored.place(function, name)
+    assert block is function.body and k == at
+
+
+THROUGH = ["float *p = &left;\n  *p = u - a;", "float *p = &left, z;\n  z = *p = u - a;", "left = u;\n  float *p = u > 0.0f ? &left : &left;\n  p[0] -= a;"]
+
+
+@pytest.mark.parametrize("new", THROUGH)
+def test_inside_written_through_a_local_pointer(inside, new):
+    whole, G = inside(c=[("left = u - a;", new)])
+    seen = G.see(AT)
+    assert whole.see(AT).counts and seen.counts and seen.C == [2.0, 4.0] and not G.blocked
+
+
+@pytest.mark.parametrize("new", THROUGH)
+def test_inside_misread_through_a_local_pointer(inside, new):
+    _, G = inside(c=[("left = u - a;", new.replace("a;", "0.5f * a;"))])
+    assert G.see(AT).status == ieee.BLOCKED and G.blocked[0]["audited"] == [2.5, 4.0]

@@ -98,7 +98,7 @@ REFUSED = {
     "a real number for an int": ("int v = (a > b) * c; f[0] = v;", "where an int is needed"),
     "an int that is not set": ("int v; if (v) f[0] = c; else f[0] = d;", "value read before it is set"),
     "an int set on one path": ("int v; if (a > b) v = 1; f[0] = v ? c : d;", "value read before it is set"),
-    "a comparison of pointers": ("int v = f == g; f[0] = v;", "f is not a local double"),
+    "a comparison of pointers": ("int v = f == g; f[0] = v;", "f is a pointer; it is read in"),
     "a bit operation": ("int v = (a > b) & (c > d); f[0] = v;", "operator &"),
     "a write in an operand": ("int v = 1; int w = a > b && (v = 2); f[0] = w;", "operator = used as a condition"),
     "a condition in an index that is read and written": ("f[a > b] += c;", r"a condition inside the left side of \+="),

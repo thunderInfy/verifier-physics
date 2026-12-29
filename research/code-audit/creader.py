@@ -10,6 +10,10 @@ statement, an initial value or a returned value (see `_assigned`), `+= -= *= /=`
 + - * /, unary minus, casts to double, `sqrt`, `fabs`, `fmin`, `fmax`, file-scope `static const double`, calls to other
 functions of the source files as a statement or inside an expression, `return` as the last statement. Parameters:
 numbers by value, pointers to structs, and `double *f` or `double u[3]`; `*f` is `f[0]`. `&x` of a local is an argument.
+Local pointers to structs and numbers (`_aim`): set to another pointer, to `&x` of a local, or with `?:` to one of these,
+also again on a branch. On a path the target is known, so such a pointer is one more name for it, and what is written
+through it is written there. Refused: a pointer used before it is set or after the block of its target, pointer
+arithmetic, comparisons and casts of pointers, pointers to pointers and to members.
 Everywhere `double` may also be `float`, and `sqrtf`, `fabsf`, `fminf`, `fmaxf` are read.
 
 Types. Each operation is done in the type C uses: float with float (or with an int) in float, anything with a double in
@@ -77,7 +81,7 @@ from fractions import Fraction
 
 from pycparser import c_ast, c_generator, c_parser
 
-from cvalues import (KINKS, MAX_POWER, Argument, Call, Comparison, Irrational, Param, Path, Ref, Refused, Store, Struct,
+from cvalues import (KINKS, MAX_POWER, Argument, Call, Comparison, Irrational, Param, Path, Pointer, Ref, Refused, Store, Struct,
                      Table, cell, describe, exact, exact_view, flat, fresh, leaves, nearest, own_lines, place,
                      typed_leaves)
 from cvalues import where as _where
@@ -126,16 +130,60 @@ def _fixed(node) -> bool:
         and all(_fixed(c) for _, c in node.children())
 
 
+def _nodes(node):
+    yield node
+    for _, x in node.children():
+        yield from _nodes(x)
+
+
 class _Uses(c_ast.NodeVisitor):
     """What one function body does with its pointer parameters: `direct` {parameter: where it is stored through}, `passed`
     [(parameter, callee, position)], `inside` the same for a place reached through the parameter (`p->v` may be an array),
-    `unclear` {parameters used in a way that is not followed, such as `q = p`}."""
+    `unclear` {parameters used in a way that is not followed, such as `*(p + 1)`}.
 
-    def __init__(self, pointers):
-        self.pointers, self.direct, self.passed, self.inside, self.unclear = pointers, {}, [], [], set()
+    What is done with a local pointer counts for every parameter that it can point to: those it is set to anywhere in the
+    body, itself or through another local pointer, whatever the order of the statements (`_spread`)."""
+
+    def __init__(self, parameters, body):
+        self.parameters, self.set_to = parameters, {}  # set_to: {local pointer: the pointers it is set to}
+        self.local = {x.name for x in _nodes(body) if isinstance(x, c_ast.Decl) and isinstance(x.type, c_ast.PtrDecl)}
+        self.pointers = parameters | self.local
+        self.direct, self.passed, self.inside, self.unclear = {}, [], [], set()
+        self.visit(body)
+        self._spread()
+
+    def _spread(self):
+        for q in sorted(self.local):
+            reached, todo = set(), [q]
+            while todo:
+                p = todo.pop()
+                if p not in reached:
+                    reached.add(p)
+                    todo += self.set_to.get(p, ())
+            for p in sorted(reached & self.parameters - {q}):
+                if q in self.direct:
+                    self.direct.setdefault(p, self.direct[q])
+                if q in self.unclear:
+                    self.unclear.add(p)
+                for calls in (self.passed, self.inside):
+                    calls += [(p, *x[1:]) for x in calls if x[0] == q]
+
+    def sets(self, q, node):
+        """The local pointer q is set to node."""
+        if isinstance(node, c_ast.ID):
+            if node.name in self.pointers:
+                self.set_to.setdefault(q, set()).add(node.name)
+        elif isinstance(node, c_ast.TernaryOp):
+            self.visit(node.cond)
+            self.sets(q, node.iftrue)
+            self.sets(q, node.iffalse)
+        elif not (isinstance(node, c_ast.UnaryOp) and node.op == "&" and isinstance(node.expr, c_ast.ID)
+                  and node.expr.name not in self.pointers):
+            self.visit(node)
+            self.unclear |= {x.name for x in _nodes(node) if isinstance(x, c_ast.ID)} & self.pointers
 
     def base(self, node):
-        """The parameter that this place or address is reached through, or None."""
+        """The pointer that this place or address is reached through, or None."""
         while not isinstance(node, c_ast.ID):
             if isinstance(node, (c_ast.StructRef, c_ast.ArrayRef)):
                 node = node.name
@@ -150,6 +198,9 @@ class _Uses(c_ast.NodeVisitor):
             self.direct.setdefault(p, _where(node))
 
     def visit_Assignment(self, n):
+        if n.op == "=" and isinstance(n.lvalue, c_ast.ID) and n.lvalue.name in self.local - self.parameters:
+            self.sets(n.lvalue.name, n.rvalue)
+            return
         self.store(n.lvalue)
         self.generic_visit(n)
 
@@ -183,9 +234,12 @@ class _Uses(c_ast.NodeVisitor):
             self.visit(n.name)
 
     def visit_Decl(self, n):
-        if n.name in self.pointers:  # another variable of the same name
+        if n.name in self.parameters:  # another variable of the same name
             self.unclear.add(n.name)
-        self.generic_visit(n)
+        if n.name in self.local and n.init is not None:
+            self.sets(n.name, n.init)
+        else:
+            self.generic_visit(n)
 
     def visit_ID(self, n):
         if n.name in self.pointers:
@@ -411,8 +465,7 @@ class CFile:
                 continue
             seen.add((first, fn, p))
             if fn not in self.uses:
-                self.uses[fn] = _Uses({x.name for x in self.params(fn) if x.struct or x.array})
-                self.uses[fn].visit(self.functions[fn].body)
+                self.uses[fn] = _Uses({x.name for x in self.params(fn) if x.struct or x.array}, self.functions[fn].body)
             uses = self.uses[fn]
             if p in uses.direct:
                 found.setdefault(first, uses.direct[p])
@@ -757,7 +810,11 @@ class CFile:
         items = (st.block_items or []) if isinstance(st, c_ast.Compound) else [st]
         self.blocks[id(st)] = items
         inner = env.new_child()
-        return any(self._statement(s, inner, name) for s in items)  # any() stops at the first return
+        returned = any(self._statement(s, inner, name) for s in items)  # any() stops at the first return
+        for x in inner.maps[0].values():
+            if isinstance(x, Store):
+                x.dead = True
+        return returned
 
     def _statement(self, st, env, name) -> bool:
         """Execute one statement. True if it returned from the function."""
@@ -774,7 +831,17 @@ class CFile:
             if isinstance(st, c_ast.Compound):
                 return self._block(st, env, name)
             self.path_now.lines.append((st.coord.file, st.coord.line, st.coord.column))
-        if isinstance(st, c_ast.Decl):
+        if isinstance(st, c_ast.Decl) and isinstance(st.type, c_ast.PtrDecl):
+            to = self._plain(st.type.type)
+            if to is None or st.storage or not set(st.type.quals) <= {"const"}:
+                raise Refused(f"{_where(st)}: declaration of {st.name}: a local pointer is read if it points to a struct, a double "
+                              "or a float and has no other word than const")
+            if st.name in env.maps[0]:
+                raise Refused(f"{_where(st)}: {st.name} is declared twice")
+            env[st.name] = new = Pointer(to, "const" in st.type.type.quals, "const" in st.type.quals)
+            if st.init is not None:  # in scope, and not set, inside its own initial value
+                self._aim(new, st.init, env, st)
+        elif isinstance(st, c_ast.Decl):
             kind = self._plain(st.type)
             if kind is None and not self._int(st.type) or st.storage:
                 raise Refused(f"{_where(st)}: declaration of {st.name} is not a plain double, int or struct, nor a float")
@@ -791,6 +858,13 @@ class CFile:
         elif isinstance(st, c_ast.Assignment):
             if st.op not in ("=", "+=", "-=", "*=", "/="):
                 raise Refused(f"{_where(st)}: assignment with {st.op}")
+            target = env.get(st.lvalue.name) if isinstance(st.lvalue, c_ast.ID) else None
+            if st.op == "=" and isinstance(target, Ref):
+                if not isinstance(target, Pointer) or target.fixed:
+                    raise Refused(f"{_where(st)}: assignment to {st.lvalue.name}; only a local pointer that is not const can be set "
+                                  "to another place")
+                self._aim(target, st.rvalue, env, st)
+                return False
             if st.op == "=":
                 self._assigned(st, env)
                 return False
@@ -958,13 +1032,14 @@ class CFile:
         if isinstance(node, c_ast.ID):
             return getattr(base, "kind", None) or getattr(base, "struct", None)
         if isinstance(node, c_ast.StructRef):
+            node = self._arrow(node)
             at = env.get(getattr(node.name, "name", None)) if node.type == "->" and isinstance(node.name, c_ast.ID) else None
-            struct = at.store.struct if isinstance(at, Ref) else self._stored(node.name, env) if node.type == "." else None
+            struct = at.to if isinstance(at, Ref) else self._stored(node.name, env) if node.type == "." else None
             return dict(struct.fields).get(node.field.name) if isinstance(struct, Struct) else None
         name = node.name if isinstance(node, c_ast.ArrayRef) else getattr(node, "expr", None)
         if isinstance(name, c_ast.ID):
             at = env.get(name.name)
-            return at.store.element if isinstance(at, Ref) and not at.store.struct else None
+            return at.to if isinstance(at, Ref) and at.to in REAL else None
         kind = self._stored(name, env) if isinstance(name, c_ast.StructRef) else None
         return kind[0] if isinstance(kind, tuple) else None
 
@@ -1013,14 +1088,53 @@ class CFile:
             raise Refused(f"{_where(node)}: call through a function pointer")
         return node.name.name, (node.args.exprs if node.args else [])
 
+    @staticmethod
+    def _arrow(node):
+        """(*p).x is p->x (C11 6.5.2.3)."""
+        at = node.name
+        if node.type == "." and isinstance(at, c_ast.UnaryOp) and at.op == "*" and isinstance(at.expr, c_ast.ID):
+            return c_ast.StructRef(at.expr, "->", node.field, node.coord)
+        return node
+
+    @staticmethod
+    def _ref(node, env) -> Ref | None:
+        """The pointer with this name, None if it is no such name. It must point to something that still exists: the value of a
+        pointer is indeterminate before it is set and after the block of its target has ended (C11 6.2.4p2, p6)."""
+        ref = env.get(node.name) if isinstance(node, c_ast.ID) else None
+        if not isinstance(ref, Ref):
+            return None
+        if ref.store is None:
+            raise Refused(f"{_where(node)}: pointer {node.name} is used before it is set")
+        if ref.store.dead:
+            raise Refused(f"{_where(node)}: pointer {node.name} is used after the end of the block of the variable it points to")
+        return ref
+
+    def _aim(self, q: Pointer, node, env, st):
+        """q = node, for a local pointer q. What q names then is the same object, with its size. It stays const if the pointer it
+        is made from is const, also where that is only because `stores` found no write through it."""
+        while isinstance(node, c_ast.TernaryOp):  # with equal arms the compiler may leave the condition out
+            same = _text(node.iftrue) == _text(node.iffalse)
+            if not self.path_now:
+                raise Refused(f"{_where(node)}: expression of kind TernaryOp")
+            node = node.iftrue if self._condition(node.cond, env, same) else node.iffalse
+        name = _text(st.lvalue) if isinstance(st, c_ast.Assignment) else st.name
+        address = isinstance(node, c_ast.UnaryOp) and node.op == "&" and isinstance(node.expr, c_ast.ID)
+        if not address and not isinstance(node, c_ast.ID):
+            raise Refused(f"{_where(st)}: pointer {name} is set to {_text(node)}; only another pointer, the address of a local "
+                          "variable, or ?: between these is read")
+        ref = self._pointer(node, env)
+        if ref.to != q.to:
+            raise Refused(f"{_where(st)}: pointer {name} is set to {_text(node)}, which points to another type")
+        q.store, q.const, q.sizes = ref.store, q.readonly or ref.const, ref.sizes
+
     def _pointer(self, node, env) -> Ref:
-        if isinstance(node, c_ast.ID) and isinstance(env.get(node.name), Ref):
-            return env[node.name]
+        if ref := self._ref(node, env):
+            return ref
         if isinstance(node, c_ast.UnaryOp) and node.op == "&" and isinstance(node.expr, c_ast.ID) \
                 and isinstance(env.get(node.expr.name), Store) and env[node.expr.name].kind != "int":
             store = env[node.expr.name]
             return Ref(store, store.const, (1,) if store.kind else ())
-        raise Refused(f"{_where(node)}: pointer argument that is neither a parameter nor &local")
+        raise Refused(f"{_where(node)}: pointer argument that is neither a parameter nor &local, nor a local pointer")
 
     def _may_write(self, ref: Ref, node):
         if ref.store.root in self.unexpected:
@@ -1053,12 +1167,16 @@ class CFile:
             v = env.get(node.name)
             if isinstance(v, Store) and v.kind:
                 return v, 0
+            if isinstance(v, Ref):
+                raise Refused(f"{_where(node)}: {node.name} is a pointer; it is read in {node.name}->x, {node.name}[i], *{node.name}, as "
+                              "an argument, and as the value of a local pointer, not as a number")
             raise Refused(f"{_where(node)}: {node.name} is not a local double")
         if isinstance(node, c_ast.StructRef):
+            node = self._arrow(node)
             if node.type == "->":
-                base = env.get(node.name.name) if isinstance(node.name, c_ast.ID) else None
-                if not isinstance(base, Ref):
-                    raise Refused(f"{_where(node)}: -> on something that is not a pointer parameter")
+                base = self._ref(node.name, env)
+                if base is None:
+                    raise Refused(f"{_where(node)}: -> on something that is not a pointer parameter or a local pointer")
                 if write:
                     self._may_write(base, node)
                 store = base.store
@@ -1079,8 +1197,8 @@ class CFile:
                 if i not in store:
                     raise Refused(f"{_where(node)}: index {i} is outside {_text(node.name)}, which has {len(store)} elements")
                 return store, i
-            base = env.get(node.name.name) if isinstance(node.name, c_ast.ID) else None
-            if not isinstance(base, Ref) or base.store.struct:
+            base = self._ref(node.name, env)
+            if base is None or base.store.struct:
                 raise Refused(f"{_where(node)}: index on something that is not an array parameter")
             i = self._index(node, env)
             if base.sizes and i >= min(base.sizes):

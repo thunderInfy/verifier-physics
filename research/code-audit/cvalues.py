@@ -408,6 +408,7 @@ class Store(dict):
                  element: str = "double"):
         self.struct, self.root, self.kind, self.const, self.element = struct, root, kind, const, kind or element
         self.read, self.written = set(), set()  # for arrays
+        self.dead = False  # a variable of a block that has ended
 
     def type_of(self, key):
         """What is stored under key: "double", "float", "int", a Struct, or (type, size) of an array."""
@@ -450,6 +451,22 @@ class Ref:
 
     def __init__(self, store: Store, const: bool, sizes=()):
         self.store, self.const, self.sizes = store, const, sizes
+
+    @property
+    def to(self):
+        """What it points to: a Struct, or the type of a number."""
+        return self.store.struct or self.store.element
+
+
+class Pointer(Ref):
+    """A local pointer variable: a name for what it points to, which is known on every path. Its store is None until it is set.
+
+    readonly: it is declared as a pointer to const. fixed: it is itself const, so only its declaration sets it."""
+    to = None  # the declared type, in place of the property of a Ref
+
+    def __init__(self, to, readonly: bool, fixed: bool):
+        super().__init__(None, readonly)
+        self.to, self.readonly, self.fixed = to, readonly, fixed
 
 
 def where(node) -> str:

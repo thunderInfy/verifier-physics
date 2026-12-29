@@ -175,7 +175,7 @@ WRITES = {  # name: (parameters of f, body, other functions, written, not clear)
     "const in the callee": ("double *p, double *q", "g(p); q[0] = 1.0;", "void g(const double *a);", "q", ""),
     "a callee without a body": ("double *p, double *q", "g(p, q);", "void g(double *a, const double *b);", "p", ""),
     "a callee that is not declared": ("double *p, double *q", "g(p); q[0] = 1.0;", "", "q", "p"),
-    "another pointer": ("double *p, double *q", "double *r = p; r[0] = q[0];", "", "", "p"),
+    "another pointer": ("double *p, double *q", "double *r = p; r[0] = q[0];", "", "p", ""),
     "pointer arithmetic": ("double *p, double *q", "*(p + 1) = q[0];", "", "", "p"),
     "address of a member": ("state *p, double *q", "g(&p->p); q[0] = 1.0;", STATE + "\nstatic void g(double *a) { *a = 1.0; }", "q", "p"),
     "a member that is an array": ("state *p, double *q", "g(p->u); q[0] = 1.0;", STATE + "\nstatic void g(double *a) { *a = 1.0; }", "q", "p"),
