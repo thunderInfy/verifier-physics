@@ -765,7 +765,7 @@ class CFile:
             if not isinstance(kind, Struct):  # in scope, and not set, inside its own initial value
                 env[st.name] = new = cell(None, kind or "int", "const" in st.type.quals)
                 if st.init is not None:
-                    new[0] = self._to(kind, self._expr(st.init, env, True)) if kind else self._known(st.init, env, True)
+                    self._keep(new, 0, self._assigned(st.init, env, new), st.init)
             elif st.init is None:
                 env[st.name] = fresh(kind, None, self.table)
             else:
@@ -773,19 +773,15 @@ class CFile:
         elif isinstance(st, c_ast.Assignment):
             if st.op not in ("=", "+=", "-=", "*=", "/="):
                 raise Refused(f"{_where(st)}: assignment with {st.op}")
-            if self._is_int(st.lvalue, env):
-                e = st.rvalue if st.op == "=" else c_ast.BinaryOp(st.op[0], st.lvalue, st.rvalue, st.coord)
-                env[st.lvalue.name][0] = self._known(e, env, st.op == "=")
+            if st.op == "=":
+                self._assigned(st, env)
                 return False
-            value = self._expr(st.rvalue, env, st.op == "=" and isinstance(st.lvalue, c_ast.ID))
-            if st.op != "=":
-                value = self._arithmetic(st.op[0], self._expr(st.lvalue, env), value)
-            store, key = self._place(st.lvalue, env, write=True)
-            if isinstance(store.get(key), dict):
-                raise Refused(f"{_where(st)}: assignment to a whole struct or array")
-            store.written.add(key)
-            self._touch(store, st, True)
-            store[key] = self._to(store.type_of(key), value)
+            if self._is_int(st.lvalue, env):
+                env[st.lvalue.name][0] = self._known(c_ast.BinaryOp(st.op[0], st.lvalue, st.rvalue, st.coord), env)
+                return False
+            value = self._expr(st.rvalue, env)
+            value = self._arithmetic(st.op[0], self._expr(st.lvalue, env), value)
+            self._write(self._place(st.lvalue, env, write=True), value, st)
         elif isinstance(st, c_ast.FuncCall):
             fn, args = self._fn(st)
             if fn in MATH:
@@ -799,6 +795,64 @@ class CFile:
             raise Refused(f"{_where(st)}: statement of kind {type(st).__name__}")
         return False
 
+    def _assigned(self, node, env, own=None) -> tuple:
+        """The value of `node`, a full expression that may assign: a = b = c. own: the number that is declared with it.
+
+        The value of an assignment is what its left side holds after the store, in the type of the left side (C11 6.5.16p3),
+        so each link converts what it takes from the link on its right. A store comes after the values of its own two sides,
+        and C gives no order between the stores. So no two may write the same object, and no left side may depend on one that
+        another link writes. Two parameters that are written here must be apart; _touch notes that."""
+        links = []
+        while isinstance(node, c_ast.Assignment):
+            if node.op != "=":
+                raise Refused(f"{_where(node)}: operator {node.op} inside another assignment")
+            links.append(node)
+            node = node.rvalue
+        value = self._expr(node, env, all(isinstance(x.lvalue, c_ast.ID) for x in links))
+        places = [self._place(x.lvalue, env, write=True) for x in links]
+        for (store, key), x in zip(places, links):
+            if isinstance(store.get(key), dict):
+                raise Refused(f"{_where(x)}: assignment to a whole struct or array")
+        if len(links) + (own is not None) > 1:
+            self._no_order(links, [(id(store), key) for store, key in places] + ([(id(own), 0)] if own is not None else []))
+        for (store, key), x in reversed([*zip(places, links)]):
+            self._write((store, key), value, x)
+            value = store.type_of(key), store[key]
+        return value
+
+    @staticmethod
+    def _no_order(links: list, objects: list):
+        """Refuse a chain of assignments whose result depends on the order of its stores."""
+        if len(set(objects)) < len(objects):
+            raise Refused(f"{_where(links[0])}: {_text(links[0])} writes the same object twice, in no order that C defines")
+        names = [x.lvalue.name for x in links if isinstance(x.lvalue, c_ast.ID)]
+        for x in links:
+            todo = [] if isinstance(x.lvalue, c_ast.ID) else [x.lvalue]
+            while todo:
+                part = todo.pop()
+                if isinstance(part, c_ast.FuncCall):
+                    raise Refused(f"{_where(x)}: a call on the left side of one of several assignments in one expression")
+                if isinstance(part, c_ast.ID) and part.name in names:
+                    raise Refused(f"{_where(x)}: {_text(x.lvalue)} depends on {part.name}, which is assigned in the same expression")
+                todo += [c for _, c in part.children() if not (isinstance(part, c_ast.StructRef) and c is part.field)]
+
+    def _keep(self, store, key, value: tuple, node):
+        """Store a value (type, node), converted to the type of the place."""
+        kind = store.type_of(key)
+        if kind == "int":
+            if value[0] != "int":
+                raise Refused(f"{_where(node)}: {_text(node)} is a {value[0]} where an int is needed")
+            store[key] = self.table.num(self._number(value[1], node))
+        else:
+            store[key] = self._to(kind, value)
+
+    def _write(self, place: tuple, value: tuple, st):
+        """Do the store of the assignment st."""
+        store, key = place
+        self._keep(store, key, value, st.rvalue)
+        store.written.add(key)
+        self._touch(store, st, True)
+
     def _return(self, st, env, name):
         kind = self._returns(name)
         if (st.expr is None) != (kind == "void"):
@@ -807,7 +861,9 @@ class CFile:
             raise Refused(f"{_where(st)}: {name} returns {kind}, not a double, float or int")
         if kind == "void":
             return None
-        return kind, self._known(st.expr, env, True) if kind == "int" else self._to(kind, self._expr(st.expr, env, True))
+        given = cell(None, kind)
+        self._keep(given, 0, self._assigned(st.expr, env), st.expr)
+        return kind, given[0]
 
     def _condition(self, node, env) -> bool:
         """The outcome of a condition on the current path. Records each comparison that C evaluates."""
@@ -1113,6 +1169,8 @@ class CFile:
             kind = self._kind(node, env) or value[0]  # None: the path through the other arm is refused, just above
             return kind, self._to(kind, value)
         what = f"operator {node.op}" if hasattr(node, "op") else f"expression of kind {type(node).__name__}"
+        if isinstance(node, c_ast.Assignment):
+            what += " inside an expression; an assignment is read as a statement, a returned value or the value of another assignment"
         raise Refused(f"{_where(node)}: {what}")
 
 

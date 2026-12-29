@@ -336,7 +336,7 @@ FAULTS = [  # (name, text of the reader, planted text, function that shows it or
      "self._arithmetic(v.op, self._arithmetic(st.op[0], self._expr(st.lvalue, env), self._expr(v.left, env)), self._expr(v.right, env))",
      "times_sum"),
     ("3 a -= b is read as b - a", COMPOUND, "value = self._arithmetic(st.op[0], value, self._expr(st.lvalue, env))", "minus_difference"),
-    ("3 a += b is read as a = b", 'if st.op != "=":', 'if st.op not in ("=", "+="):', "plus_all"),
+    ("3 a += b is read as a = b", COMPOUND, 'if st.op != "+=":\n                ' + COMPOUND, "plus_all"),
     ("4 (double)(1 / 2) is read as 1/2", 'raise Refused(f"{_where(node)}: integer arithmetic")', "pass",
      on("double x, double *f", "f[0] = x * (double)(1 / 2);")),
     ("4 a cast to float is ignored", "return kind, self._to(kind, self._expr(node.expr, env, whole))",

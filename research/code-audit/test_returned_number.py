@@ -137,11 +137,8 @@ def test_a_call_that_is_not_read(tmp_path):
 
 OLD = {  # name: (text now, text before, the forms that show it)
     "all": ("        if whole:\n            self.inside = before\n", "", list(FORMS)),
-    "initial value": ("self._to(kind, self._expr(st.init, env, True)) if kind", "self._to(kind, self._expr(st.init, env)) if kind", ["initial value"]),
-    "initial int": ("else self._known(st.init, env, True)", "else self._known(st.init, env)", ["an int"]),
-    "assignment": ('self._expr(st.rvalue, env, st.op == "=" and isinstance(st.lvalue, c_ast.ID))', "self._expr(st.rvalue, env)", ["assignment"]),
-    "int assignment": ('self._known(e, env, st.op == "=")', "self._known(e, env)", ["an int assigned"]),
-    "return": ("self._to(kind, self._expr(st.expr, env, True))", "self._to(kind, self._expr(st.expr, env))", ["return"]),
+    "value that is stored or returned": ("value = self._expr(node, env, all(isinstance(x.lvalue, c_ast.ID) for x in links))", "value = self._expr(node, env)",
+                                         ["initial value", "an int", "assignment", "an int assigned", "return"]),
     "cast": ("return kind, self._to(kind, self._expr(node.expr, env, whole))", "return kind, self._to(kind, self._expr(node.expr, env))", ["cast"]),
 }
 
@@ -158,8 +155,9 @@ def test_the_old_line_refuses_the_form(tmp_path, old):
 @pytest.mark.parametrize("now, wrong, forms", [
     ("self.inside = before\n        if fn not in", "self.inside = None\n        if fn not in", ["a call below an operand"]),
     ("        if whole:\n            self.inside = before", "        self.inside = None", ["an operand", "a condition", "compound assignment"]),
-    ('st.op == "=" and isinstance(st.lvalue, c_ast.ID)', "True", ["a member", "an element", "compound assignment"]),
-], ids=["a callee inside an expression", "every call", "every assignment"])
+    ("all(isinstance(x.lvalue, c_ast.ID) for x in links)", "True", ["a member", "an element"]),
+    ("value = self._expr(st.rvalue, env)\n", "value = self._expr(st.rvalue, env, True)\n", ["compound assignment"]),
+], ids=["a callee inside an expression", "every call", "every assignment", "every compound assignment"])
 def test_a_reader_that_is_too_loose_is_seen(tmp_path, now, wrong, forms):
     """Planted: each of these readers accepts a form that must stay refused."""
     reader = changed_reader(now, wrong)
