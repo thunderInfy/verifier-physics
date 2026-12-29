@@ -205,6 +205,9 @@ def joined(J, env, wires=None, route=None, entry=None):
     wires: {(path, call, input of the piece): the node it should get}, with ("direction") for the integer. route: take the
     entry path of this route whatever the conditions before its first call say. Raises NotFinite where C meets inf or NaN."""
     t, paths = J["table"], (entry or J["entry"])["paths"]
+
+    def unset(x, env):                              # what an output array held before the call: no input
+        return t.nodes[x][0] == "var" and t.nodes[x][1] not in env
     for k, p in enumerate(paths):
         kind = route_of(J, p)
         if route and kind != route:
@@ -221,7 +224,7 @@ def joined(J, env, wires=None, route=None, entry=None):
                 given[name] = (wires or {}).get((k, n, name), given[name])
             if (wires or {}).get((k, n, "direction")):
                 r = _at(J, piece, J["d"])
-            values = {name: b.numbers(t, [x], env2, memo)[0] for name, x in given.items() if x is not None}
+            values = {name: b.numbers(t, [x], env2, memo)[0] for name, x in given.items() if x is not None and not unset(x, env2)}
             out, hit = _piece(J, c.function, r, values)
             hits.append((piece, tuple(r["fixed"].items()), hit))
             if piece == "estimator":
@@ -229,7 +232,7 @@ def joined(J, env, wires=None, route=None, entry=None):
             for name, (symbol, before) in after.items():
                 if name in out:
                     env2[t.nodes[symbol][1]] = out[name]
-                elif before is not None:
+                elif before is not None and not unset(before, env2):
                     env2[t.nodes[symbol][1]] = b.numbers(t, [before], env2, memo)[0]
         if stop or not (route and not p.calls) and not _all(t, p.conditions[start:], env2, memo):
             continue

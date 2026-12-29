@@ -141,7 +141,7 @@ def floor_states(S):
 
 
 def extra_states(g):
-    """States near a vacuum, where some averages leave SL < uL, and two equal gases that collide, where S* = 0."""
+    """States near a vacuum, where some averages leave SL < uL, two equal gases that collide, where S* = 0, and unequal ones."""
     out, p = [], Q(5, 8)
     a = Q(round(float(g * p) ** 0.5 * 4096), 4096)
     for share in (Q(3, 4), Q(7, 8), Q(15, 16)):
@@ -149,6 +149,9 @@ def extra_states(g):
         out.append(((Q(1), -u, Q(3, 8), p), (Q(1), u, Q(3, 8), p)))
     for u in (Q(3, 2), Q(5, 2), Q(4)):
         out.append(((Q(1), u, Q(3, 8), p), (Q(1), -u, Q(-5, 8), p)))
+    for u in (Q(64), Q(256)):  # so strong that uL - aL qL > 0 > uR + aR qR: only then SL and SR exchanged leave S* in use
+        for left, right in ((Q(1), Q(2)), (Q(2), Q(1))):
+            out.append(((left, u, Q(3, 8), p), (right, -u, Q(-5, 8), Q(3, 4))))
     for u in (Q(-3), Q(-1, 2), Q(1, 2), Q(3)):
         out.append(((Q(1), u, Q(3, 8), p),) * 2)
     return out
@@ -823,6 +826,8 @@ def speed_plants(J, S, rs, found):
             def formula(r, g=g):
                 with symbolic.across(r["WR"][2] - r["WL"][2]):
                     a, c = g(r["L"], r["R"], S["g"])
+                if close((a, c), (r["SL"], r["SR"])):   # no change of the speeds: the code's S* stays, whatever it is
+                    return {x: r[x] for x in SPEEDS}
                 return {"SL": a, "SR": c, "S*": star(r["L"], r["R"], a, c)}
             made[name] = "the formula", formula
     for name, (place, plant) in made.items():

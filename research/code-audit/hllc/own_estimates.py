@@ -132,3 +132,59 @@ def solver(folder, estimate, face=(), **more):
     with open(path, "w") as f:
         json.dump(m, f)
     return path
+
+
+STATES = ("  float rl = ql->rho, ul = ql->u[dim], pl = ql->p;\n  float rr = qr->rho, ur = qr->u[dim], pr = qr->p;",
+          "  float rl = qr->rho, ul = qr->u[dim], pl = qr->p;\n  float rr = ql->rho, ur = ql->u[dim], pr = ql->p;")
+OUT = "  *sl = left;\n  *sr = right;"
+TURN = "float t = left; left = right; right = t;"
+SL, SR = "  left = ul - al * fl;", "  right = ur + ar * fr;"
+P, F, S, A = "pressure, linearised", "pressure, two rarefactions", "pressure, two shocks", "pressure, adaptive"
+WEIGHTS = "weight(p0, rl, pl)", "weight(p0, rr, pr)"
+SWAPS = {  # the names of textbook.py: (estimate, changes in its C file)
+    "outputs: SL and SR, after S* is computed": (P, [(OUT, "  *sl = right;\n  *sr = left;")]),
+    "outputs: SL and SR, before S* is computed": (P, [(BEFORE, "  { %s }" % TURN)]),
+    "outputs: S* and SR": (P, [(OUT, "  *sl = left;\n  *sr = *sm;\n  *sm = right;")]),
+    "outputs: S* and SL": (P, [(OUT, "  *sl = *sm;\n  *sr = right;\n  *sm = left;")]),
+    "outputs: SL and SR, before S*, only on paths with a shock": (P, [(BEFORE, "  if (fl > 1.0f || fr > 1.0f) { %s }" % TURN)]),
+    "inputs: left and right state": (P, [STATES]),
+    "speeds: qL and qR": (P, [(SL, "  left = ul - al * fr;"), (SR, "  right = ur + ar * fl;")]),
+    "speeds: uL and uR in the pressure": (P, [("(ur - ul) * (0.5f * (rl + rr))", "(ul - ur) * (0.5f * (rl + rr))")]),
+    "speeds: aL and aR in SL, SR": (P, [(SL, "  left = ul - ar * fl;"), (SR, "  right = ur + al * fr;")]),
+    "speeds: left and right state in SL, SR": (P, [(SL, "  left = ur - ar * fr;"), (SR, "  right = ul + al * fl;")]),
+    "speeds: uL and uR in SL, SR": (P, [(SL, "  left = ur - al * fl;"), (SR, "  right = ul + ar * fr;")]),
+    "speeds: pL and pR in the test of q only": (P, [
+        ("factor(float ps, float p)", "factor(float ps, float p, float against)"), ("if (ps <= p)", "if (ps <= against)"),
+        ("factor(ps, pl)", "factor(ps, pl, pr)"), ("factor(ps, pr)", "factor(ps, pr, pl)")]),
+    "two rarefactions: uL and uR in the pressure": (F, [("fan(ul, pl, al, ur, pr, ar)", "fan(ur, pl, al, ul, pr, ar)")]),
+    "two rarefactions: pL and pR in the pressure": (F, [("fan(ul, pl, al, ur, pr, ar)", "fan(ul, pr, al, ur, pl, ar)")]),
+    "two shocks: rhoL and rhoR in the weights": (S, [(WEIGHTS[0], "weight(p0, rr, pl)"), (WEIGHTS[1], "weight(p0, rl, pr)")]),
+    "two shocks: pL and pR in the weights": (S, [(WEIGHTS[0], "weight(p0, rl, pr)"), (WEIGHTS[1], "weight(p0, rr, pl)")]),
+    "adaptive: rarefaction and shock branch": (A, [("if (ps < low)", "if (!(ps < low))")]),
+    "clip: bounds exchanged, S* before the clip": (P, [(AFTER, CLIP_WRONG)]),
+    "clip: bounds exchanged, S* after the clip": (P, [(BEFORE, CLIP_WRONG)]),
+}
+HARMLESS = {  # swaps that change no speed, because the formula is symmetric
+    "aL and aR in the linearised pressure": (P, [("0.5f * (al + ar)", "0.5f * (ar + al)")]),
+    "rhoL and rhoR in the linearised pressure": (P, [("0.5f * (rl + rr)", "0.5f * (rr + rl)")]),
+    "pL and pR in the linearised pressure": (P, [("0.5f * (pl + pr)", "0.5f * (pr + pl)")]),
+    "both states in min/max": ("min/max", [("fminf(ul - al, ur - ar)", "fminf(ur - ar, ul - al)"),
+                                           ("fmaxf(ul + al, ur + ar)", "fmaxf(ur + ar, ul + al)")]),
+    "both states in the Roe average": ("Roe average", [("(wl * ul + wr * ur)", "(wr * ur + wl * ul)"),
+                                                       ("(wl * hl + wr * hr)", "(wr * hr + wl * hl)")]),
+    "both states in Einfeldt": ("Einfeldt", [("(wl * ul + wr * ur)", "(wr * ur + wl * ul)"),
+                                             ("(ur - ul) * (ur - ul)", "(ul - ur) * (ul - ur)")]),
+    "both states in one wave": ("one wave", [("fmaxf(fabsf(ul) + al, fabsf(ur) + ar)", "fmaxf(fabsf(ur) + ar, fabsf(ul) + al)")]),
+}
+SSTAR = "(pr - pl + ml * ul - mr * ur) / (ml - mr)"
+OTHERS = {  # not a plain accepted estimate with the textbook S*
+    "speeds not on the list": ("one-sided", [("left = ul - al;", "left = ul - 2.0f * al;"),
+                                             ("right = ur + ar;", "right = ur + 2.0f * ar;")]),
+    "S* of the linearised problem": ("one-sided", [
+        (SSTAR, "0.5f * (ul + ur) - (pr - pl) / (2.0f * (0.5f * (rl + rr)) * (0.5f * (al + ar)))")]),
+    "S* with one density exchanged": ("one-sided", [("ml = rl * (left", "ml = rr * (left")]),
+    "mean of rho a": (P, [("(0.5f * (rl + rr)) * (0.5f * (al + ar))", "(0.5f * (rl * al + rr * ar))")]),
+    "floor of p*": (P, [("if (ps < 0.0f) ps = 0.0f;", "if (ps < 0.001f) ps = 0.001f;")]),
+    "adaptive with limit 3": (A, [("high <= 2.0f * low", "high <= 3.0f * low")]),
+}
+SIGN_ONLY = [("  if (sl >= at) {", "  if (at > at) {"), ("  } else if (sr <= at) {", "  } else if (at > at) {")]  # SL, SR not tested
