@@ -27,7 +27,7 @@ import test_judge as tj  # noqa: E402
 sys.path[:] = before
 
 CONST = re.compile(r"(?<!static )\bconst ")          # `static const` constants stay: the reader needs their values
-NAMES = ("struct", "floor", "adaptive")
+NAMES = ("struct", "floor", "adaptive", "indices")
 
 
 def strip(folder):
