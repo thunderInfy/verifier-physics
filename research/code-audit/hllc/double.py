@@ -53,7 +53,8 @@ def _sections(text):
     system, now, out = set(), False, []
     for line in text.split("\n"):
         if m := MARKER.match(line):
-            if {"1", "3"} <= set(m[2].split()):
+            # a header of the program can carry the mark too (#pragma GCC system_header), so the place decides as well
+            if {"1", "3"} <= set(m[2].split()) and m[1].startswith("/usr/"):
                 system.add(m[1])
             now = m[1] in system
         out.append((None if line.startswith("#") else now, line))

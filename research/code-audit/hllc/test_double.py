@@ -260,6 +260,23 @@ def test_a_change_in_a_header_of_the_system_is_found():
         double.changes(head % "float", head % "double")
 
 
+def test_constants_from_headers_and_from_the_command_line(tmp_path):
+    """And a header of the program that calls itself a system header is still part of the program."""
+    (tmp_path / "in.h").write_text("#pragma GCC system_header\n#include \"more.h\"\n#define IN 0.3f\nstatic const float low = 0.2f;\n")
+    (tmp_path / "more.h").write_text("static const float more = 0.4f;\n")
+    (tmp_path / "a.c").write_text("#include <float.h>\n#include <math.h>\n#include \"in.h\"\n"
+                                  "float g(float x) { return FLT_EPSILON*K + IN*x + low + more + fminf(INFINITY, NAN) + M_PI; }\n")
+    text = subprocess.run(["gcc", "-E", "-DK=0.1f", str(tmp_path / "a.c")], capture_output=True, text=True, check=True).stdout
+    new = double.convert(text, ["g"])
+    own = [x for system, x in double._sections(new) if system is False]
+    words = [x for line in own for _, x in double._tokens([line])]
+    assert {"0.1", "0.3", "0.2", "0.4", "fmin", "__builtin_inf", "__builtin_nan"} <= set(words)
+    assert "float" not in words and not [x for x in words if x[0].isdigit() and x[-1] in "fF"]
+    assert "extern float sqrtf" in new                  # the header of the system stays
+    (tmp_path / "a.i").write_text(new)
+    subprocess.run(["gcc", "-x", "cpp-output", "-c", str(tmp_path / "a.i"), "-o", str(tmp_path / "a.o")], check=True)
+
+
 def test_the_original_is_not_touched(lab, tmp_path):
     L = lab("x y", "x*0.1f + y")
     env = {n: nearest(Fraction(x), "float") for n, x in (("x", 0.3), ("y", 0.7))}
