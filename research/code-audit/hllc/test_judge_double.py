@@ -162,7 +162,8 @@ def test_a_block_goes_before_a_fault(monkeypatch):
 
 # rule 5 in double -----------------------------------------------------------------------------------------------------------
 def test_a_term_lost_in_float_blocks(tmp_path, monkeypatch):
-    """The C has a term in the flux that float drops at every input. In double our reading differs: a mismatch of rule 5."""
+    """The C has a term in the flux that is 0 in float for every rho below 59.6046, and at least 0.119 above (where a large
+    rho * ul can still absorb it). In double it is there for ordinary rho, and our reading differs: a mismatch of rule 5."""
     bad = "  float fl0 = ql->rho * ul;", "  float fl0 = ql->rho * ul + 1e6f * ((1.0f + 1e-9f * ql->rho) - 1.0f);"
     r, text, _ = audit(tmp_path, monkeypatch, misread=[bad])
     v = joining(r)["(ii-a)"]
