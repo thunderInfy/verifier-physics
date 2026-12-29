@@ -39,6 +39,11 @@ def one_build(audited):
     return not NOT_IEEE & set(audited)
 
 
+def bare(blocked):
+    """An entry of Gate.blocked as the report shows it: the kind stands beside it."""
+    return {k: x for k, x in blocked.items() if k != "kind"}
+
+
 def finite(out):
     return all(math.isfinite(x) for x in out)
 
@@ -80,7 +85,7 @@ class Seen:
 
     def __init__(self, env, outputs, raised, changed, answer, path, met):
         self.env, self.outputs, self.raised, self.changed, self.path = env, outputs, raised, changed, path
-        self.status, self.reason, self.note = answer.status, answer.reason, answer.note
+        self.status, self.reason, self.note, self.kind = answer.status, answer.reason, answer.note, answer.kind
         self.met = met                                                       # our reading has inf or NaN at some step
         self.C = outputs["audited"]
         self.further = []                                                    # what `Gate.further` adds to the report
@@ -145,7 +150,7 @@ class Gate:
     def further(self, seen):
         """Point 3, called once for each state that points 1 and 2 let pass: our reading against the C, both in double. They
         differ, or there is no copy in double: the state does not count. A check here sets seen.status to ieee.UNKNOWN or
-        ieee.BLOCKED with a seen.reason, or adds a text to seen.further."""
+        ieee.BLOCKED with a seen.reason and a seen.kind, or adds a text to seen.further."""
         a = double.check_state(self.table, self.paths, self.double, self.function, self.whole_env(self.double, seen.env))
         if a.status != ieee.AGREES:
             seen.status = ieee.UNKNOWN
@@ -164,7 +169,7 @@ class Gate:
         c = self.checked = double.check_reading(self.table, self.paths, self.double, self.function, envs, signs, samples)
         if c.status == ieee.BLOCKED:
             self.number_blocked += len(c.mismatches)
-            self.blocked.append({"function": self.function, "reason": f"{c.reason}: {c.mismatches[0]}", "inputs": None})
+            self.blocked.append({"function": self.function, "reason": f"{c.reason}: {c.mismatches[0]}", "kind": c.kind, "inputs": None})
         return c
 
     def see(self, env):
@@ -192,7 +197,7 @@ class Gate:
             if self.powers:
                 seen.reason += f" ({self.function} calls {' and '.join(self.powers)}: a build without -fno-builtin-pow lets gcc replace it)"
             if len(self.blocked) < KEPT:
-                self.blocked.append({"function": self.function, "reason": seen.reason, "inputs": env, **seen.said()})
+                self.blocked.append({"function": self.function, "reason": seen.reason, "kind": seen.kind or ieee.OTHER, "inputs": env, **seen.said()})
         self.memo[key] = seen
         return seen
 

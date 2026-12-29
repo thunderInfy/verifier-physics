@@ -26,6 +26,12 @@ from branches import TRUE, bits  # noqa: E402
 from cvalues import LIBM, SINGLE, narrow, nearest  # noqa: E402
 
 AGREES, BLOCKED, UNKNOWN = "agrees", "blocked", "UNKNOWN"
+# The kinds of reason that block an audit. The code that makes a reason gives its kind, and nothing reads it off the text.
+MISREAD = "misread"                             # our reading differs from the compiled C at a state
+DOUBLE_STOPPED = "double stopped"               # the check in double raised or could not finish
+NOT_HIT = "not hit"                             # a path is neither reached nor shown empty
+PLANT_MISSED = "plant missed"                   # no check sees a planted mistake
+OTHER = "other"
 UNORDERED = 3                                   # a fourth side, beside 0 less, 1 equal, 2 greater of branches.side
 HOLDS = {op: (*sides, UNORDERED) if op == "!=" else sides for op, sides in TRUE.items()}
 IEEE = ["-fno-finite-math-only", "-fsigned-zeros"]
@@ -67,6 +73,7 @@ class Answer:
     reading: list | None = None
     outputs: dict = field(default_factory=dict)  # {build: its outputs}
     note: str = ""
+    kind: str | None = None                      # of a "blocked" one
 
 
 def ieee_flags(audited):
@@ -205,14 +212,14 @@ def compare(reading, audited, ieee):
     """Points 1 and 2: our reading against the outputs of the audited build and of the IEEE build at the same state."""
     mine = reading.outputs
 
-    def answer(status, reason, note=""):
-        return Answer(status, reason, mine, {"audited": list(audited), "IEEE": list(ieee)}, note)
+    def answer(status, reason, note="", kind=None):
+        return Answer(status, reason, mine, {"audited": list(audited), "IEEE": list(ieee)}, note, kind)
 
     if reading.finite:
         if reading.problem:                     # all values are known, so this is a wrong list of paths
-            return answer(BLOCKED, f"our reading has no value: {reading.problem}")
+            return answer(BLOCKED, f"our reading has no value: {reading.problem}", kind=MISREAD)
         if not same(mine, audited):
-            return answer(BLOCKED, "our reading is finite and the audited build gives something else")
+            return answer(BLOCKED, "our reading is finite and the audited build gives something else", kind=MISREAD)
         if not finite(ieee):
             return answer(UNKNOWN, "our reading is finite and the IEEE build gives inf or NaN")
         return answer(AGREES, "our reading is finite and the audited build gives the same",
@@ -220,7 +227,7 @@ def compare(reading, audited, ieee):
     if stop := cannot(reading):
         return answer(UNKNOWN, stop)
     if not same(mine, ieee):
-        return answer(BLOCKED, "our reading meets inf or NaN, and carried on it is not what the IEEE build gives")
+        return answer(BLOCKED, "our reading meets inf or NaN, and carried on it is not what the IEEE build gives", kind=MISREAD)
     if not same(audited, ieee):
         return answer(UNKNOWN, "our reading meets inf or NaN, and the audited build and the IEEE build differ")
     return answer(AGREES, "our reading meets inf or NaN, and carried on it is what both builds give")

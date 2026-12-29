@@ -22,6 +22,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
+import gate
+import ieee
 import mapping
 import hunts as H
 import judge_join
@@ -181,7 +183,8 @@ def judge_direction(m, d, build, memory=None):
                 for x in (r, *r.get("paths", {}).values()):
                     x |= {"verdict": "UNKNOWN", "reason": f"not audited: {name}: {piece}"}
     gates = [g for g in (J["L"]["gate"], J["L"].get("est gate")) if g] if J["L"] else []
-    blocked = why_blocked(joining, joined, gates)
+    why = reasons(joining, joined, gates)
+    blocked = [x for _, x in why]
     if J["roles"]:
         demote(J, f"the mapping and the code disagree: {J['roles'][0]}")
     if blocked:
@@ -193,21 +196,28 @@ def judge_direction(m, d, build, memory=None):
     skipped = max([J["L"].get("skipped", 0), *(g.met for g in gates)] if J["L"] else [0])
     for r in J["out"].values():
         r["skipped_inputs"] = skipped
-    return {"direction": d, "blocked": blocked, "joining": judge_join.plain(joining), "joining_facts": judge_join.plain(facts),
+    kinds = {*judge_join.kinds(joining, facts.get("not checked in double")), *(k for k, _ in why)}
+    return {"direction": d, "blocked": blocked, "blocked_kinds": [k for k, _ in why], "kinds": sorted(kinds), "joining": judge_join.plain(joining), "joining_facts": judge_join.plain(facts),
             "gates": [g.report() for g in gates], "sstar": {"textbook": S["sstar"][0], "how": S["sstar"][1]}, "refused": S["refused"],
             "notes": J["notes"], "remarks": remarks, "role_check": J["roles"], "roles_not_checked": S["unchecked"], "join_check": joined,
             "verdicts": {n: J["out"][n] for n in sorted(J["out"], key=place)}, "paths": listed(J, joined["hit"])}
 
 
-def why_blocked(joining, joined, gates):
-    out = judge_join.blocked(joining)
+def reasons(joining, joined, gates):
+    """Why the audit is blocked: (kind, text)."""
+    out = judge_join.reasons(joining)
     if joined["differ"]:
-        out.append(f"the reading and the compiled entry function differ at {joined['differ']} states; first state: {joined['first']}"
-                   + (f"; then the comparison stopped: {joined['message']}" if joined.get("message") else ""))
+        out.append((ieee.MISREAD, f"the reading and the compiled entry function differ at {joined['differ']} states; first state: {joined['first']}"
+                   + (f"; then the comparison stopped: {joined['message']}" if joined.get("message") else "")))
     for g in gates:
         if g.blocked:
-            out.append(f"at {g.number_blocked} states our reading of {g.function} is not the C; first state: {g.blocked[0]}")
+            out.append((g.blocked[0].get("kind", ieee.OTHER),
+                        f"at {g.number_blocked} states our reading of {g.function} is not the C; first state: {gate.bare(g.blocked[0])}"))
     return out
+
+
+def why_blocked(joining, joined, gates):
+    return [text for _, text in reasons(joining, joined, gates)]
 
 
 def demote(J, why):
@@ -498,7 +508,7 @@ def summary(record):
     lines += [f"note: {n}" for n in record.get("notes", [])]
     for r in record["directions"]:
         lines.append(f"direction {r['direction']}" + (f", {r['seconds']} s" if "seconds" in r else ""))
-        lines += [f"  THE AUDIT IS BLOCKED: {x[:1000]}" for x in r.get("blocked", [])]
+        lines += [f"  THE AUDIT IS BLOCKED ({k}): {x[:1000]}" for k, x in zip(r.get("blocked_kinds", []), r.get("blocked", []))]
         for g in r.get("gates", []):
             lines += [f"  build {g['function']}, {k}: {v}" for k, v in g["commands"].items()]
             lines += [f"  {g['function']}: constants that are 0 or inf once compiled: {g['constants lost in compilation']}"] * bool(g["constants lost in compilation"])

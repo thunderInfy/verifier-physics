@@ -64,7 +64,7 @@ def test_reading_finite_and_the_c_inf_blocks(lab):
     G = lab("x d", "x/d", "x/(d + 1.0f)")
     seen, verdict, _ = at(G, x=1.0, d=0.0)
     assert seen.status == ieee.BLOCKED and verdict == "UNKNOWN"
-    assert G.number_blocked == 1 and G.blocked[0]["inputs"] == {"x": 1.0, "d": 0.0} and G.blocked[0]["audited"] == [INF]
+    assert G.number_blocked == 1 and G.blocked[0]["inputs"] == {"x": 1.0, "d": 0.0} and G.blocked[0]["audited"] == [INF] and G.blocked[0]["kind"] == "misread"
 
 
 def test_both_finite_with_other_bits_blocks(lab):
@@ -197,7 +197,7 @@ def test_rule_5_in_double_blocks(lab):
     assert all(ieee.compare(ieee.carry(G.table, G.paths, e), G.run("audited", e)[0], G.run("IEEE", e)[0]).status == ieee.AGREES for e in envs)
     assert not G.blocked
     c = G.in_double(envs, {}, 50)
-    assert c.status == ieee.BLOCKED and "differ in double" in G.blocked[0]["reason"] and G.number_blocked == len(c.mismatches) > 0
+    assert c.status == ieee.BLOCKED and G.blocked[0]["kind"] == "misread" and "differ in double" in G.blocked[0]["reason"] and G.number_blocked == len(c.mismatches) > 0
     assert G.report()["rule 5 in double"]["status"] == ieee.BLOCKED
 
 
@@ -276,5 +276,5 @@ def test_a_further_check_can_stop_a_state(lab, monkeypatch):
     G = lab("x d", "x/d")
     monkeypatch.setattr(gate.Gate, "further", further)
     seen, verdict, _ = at(G, x=1.0, d=0.0)
-    assert not seen.counts and verdict == "UNKNOWN" and "further check" in G.blocked[0]["reason"]
+    assert not seen.counts and verdict == "UNKNOWN" and "further check" in G.blocked[0]["reason"] and G.blocked[0]["kind"] == "other"
     assert G.see(seen.env) is seen and G.states == 1

@@ -116,7 +116,8 @@ def test_a_path_with_skipped_inputs_only_is_not_hit(tmp_path, monkeypatch):
     out = w.as_joined(J, given, S, True)
     assert sum(env_l[3] > 2 * env_r[3] for _, env_l, env_r in given) and out["skipped"]
     assert out["verdict"] == "UNKNOWN" and out["open"] and out["not hit"]
-    assert "not hit" in jj.blocked({"(ii-a)": out})[0]
+    assert "not hit" in jj.blocked({"(ii-a)": out})[0] and jj.kinds({"(ii-a)": out}) == ["not hit"]
+    assert [k for k, _ in judge.reasons({"(ii-a)": out}, {"differ": 0}, [])] == ["not hit"]
 
 
 INF_IN_C = ("    sample(ql, qr, dim, at, sl, sm, sr, out);\n", "    sample(ql, qr, dim, at, sl, sm, sr, out);\n"

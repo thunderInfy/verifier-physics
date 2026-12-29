@@ -9,6 +9,7 @@ import time
 from contextlib import contextmanager
 from fractions import Fraction as Q
 
+import ieee
 import proofs
 import reals as R
 import symbolic
@@ -940,7 +941,7 @@ def judge_plants(plants, found):
     undone = [n for n, x in plants.items() if x.get("undoes")]
     active = sum(x["changes the flux"] for x in plants.values())
     if missed and found.get("swaps covered", True):
-        return {"verdict": "BLOCKED", "reason": f"these plants change the flux and no check sees them: {missed}"}
+        return {"verdict": "BLOCKED", "kind": ieee.PLANT_MISSED, "reason": f"these plants change the flux and no check sees them: {missed}"}
     said = f"{active} of {len(plants)} plants change the flux"
     if not found.get("swaps covered", True):
         return {"verdict": "TESTED", "reason": f"{said}. Gap: speed swaps are NOT covered on paths whose speeds are not identified"

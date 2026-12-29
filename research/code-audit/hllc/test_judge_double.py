@@ -96,7 +96,8 @@ def test_a_misreading_that_only_the_state_of_ii_b_shows(tmp_path, monkeypatch):
     v = joining(r)["(ii-b)"]
     assert v["verdict"] == "BLOCKED" and v["witness"]["inputs"]["ql.p"] == P0 and v["witness"]["build"] == "reading"
     assert "FAULT" not in {x["verdict"] for x in (*joining(r).values(), *r["verdicts"].values())}
-    assert r["blocked"] and "THE AUDIT IS BLOCKED" in text and str(P0) in text
+    assert r["blocked"] and "THE AUDIT IS BLOCKED (misread): (ii-b): " in text and str(P0) in text
+    assert len(r["blocked_kinds"]) == len(r["blocked"]) and "misread" in r["kinds"] and "double stopped" not in r["kinds"]
 
 
 def test_a_misreading_that_only_double_shows_beside_a_real_swap(tmp_path, monkeypatch):
@@ -250,6 +251,9 @@ def test_the_check_in_double_stops(tmp_path, monkeypatch, misread, calls):
     assert not {"FAULT", "VERIFIED"} & {x["verdict"] for x in (*joining(r).values(), *r["verdicts"].values())}
     assert r["verdicts"]["H3"]["without_the_block"] == "VERIFIED"
     assert v["verdict"] == ("BLOCKED" if found else "TESTED") and bool(mismatches(r)) == found
+    assert ("misread" in r["kinds"]) == ("misread" in jj.kinds(joining(r))) == found and "double stopped" in r["kinds"]
+    assert all(k == "misread" for k, x in zip(r["blocked_kinds"], r["blocked"]) if x in mismatches(r))
+    assert "nothing is VERIFIED about the C (double stopped): " in text and ("THE AUDIT IS BLOCKED (misread): " in text) == found
     if found:
         assert "they differ in double" in v["reason"] and "stopped: ValueError: planted stop" in v["reason"]
 
@@ -273,7 +277,7 @@ def test_the_float_check_stops(monkeypatch, check, first):
     assert "the check stopped: ValueError: planted stop" in v["reason"]
     assert v["verdict"] == ("BLOCKED" if first == "a mismatch" else "UNKNOWN")
     assert first == "nothing" or v["witness"]["inputs"] == {"is": first}
-    assert bool(jj.blocked({check: v})) == (first == "a mismatch")
+    assert jj.kinds({check: v}) == ["misread"] * (first == "a mismatch") and bool(jj.blocked({check: v})) == (first == "a mismatch")
 
 
 @pytest.mark.parametrize("planted", [True, False])

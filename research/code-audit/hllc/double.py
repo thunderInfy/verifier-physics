@@ -27,7 +27,7 @@ import ieee  # noqa: E402
 from branches import NotFinite, classify, make_inputs  # noqa: E402
 from creader import MATH  # noqa: E402
 from cvalues import SINGLE, nearest  # noqa: E402
-from ieee import AGREES, BLOCKED, UNKNOWN, Answer  # noqa: E402
+from ieee import AGREES, BLOCKED, MISREAD, UNKNOWN, Answer  # noqa: E402
 
 FUNCTIONS = {fn: fn[:-1] for fn in MATH if fn[-1] == "f"}
 FUNCTIONS |= {"__builtin_" + a: "__builtin_" + b for a, b in
@@ -242,6 +242,7 @@ class Checked:
     in_double: list = field(default_factory=list)  # per path, on all inputs
     mismatches: list = field(default_factory=list)
     stop: str = None                            # what stopped the check after a mismatch; the counts are of the inputs before it
+    kind: str = None                            # of a "blocked" one, as in ieee.py
 
     @property
     def not_checked(self):
@@ -293,10 +294,10 @@ def check_reading(table, paths, code, fn, envs, signs, samples=1500):
                 raise
             stop = f"{type(e).__name__}: {e}"[:300]
             return Checked(BLOCKED, f"our reading is not the C: they differ in double; then the check stopped: {stop}", done, skipped,
-                           in_float, in_double, bad, stop)
+                           in_float, in_double, bad, stop, MISREAD)
     status, reason = (BLOCKED, "our reading is not the C: they differ in double") if bad else \
         (AGREES, "the same bits in double") if any(in_double) else (UNKNOWN, "no input was compared in double")
-    return Checked(status, reason, len(everything), skipped, in_float, in_double, bad)
+    return Checked(status, reason, len(everything), skipped, in_float, in_double, bad, kind=MISREAD if bad else None)
 
 
 def check_state(table, paths, code, fn, env):

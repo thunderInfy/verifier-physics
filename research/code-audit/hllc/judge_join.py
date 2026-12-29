@@ -47,7 +47,7 @@ def attempt(f, J=None):
     except Exception as e:  # noqa: BLE001
         why = f"the check stopped: {type(e).__name__}: {e}"[:300]
         if J and J.get("misread"):
-            return {"verdict": "BLOCKED", "reason": f"{J['misread'][0]}; then {why}", "witness": J["misread"][1]}
+            return {"verdict": "BLOCKED", "reason": f"{J['misread'][0]}; then {why}", "kind": ieee.MISREAD, "witness": J["misread"][1]}
         return {"verdict": "UNKNOWN", "reason": why}
 
 
@@ -57,7 +57,7 @@ def wiring_plants(plants):
     active = sum(x["changes the flux"] for x in plants.values())
     out = {"plants": plants}
     if missed:
-        return {**out, "verdict": "BLOCKED", "reason": f"these plants change the flux and no check sees them: {missed}"}
+        return {**out, "verdict": "BLOCKED", "kind": ieee.PLANT_MISSED, "reason": f"these plants change the flux and no check sees them: {missed}"}
     return {**out, "verdict": "TESTED", "reason": f"{active} of {len(plants)} plants change the flux, and each of these is seen"
             + (f", except {undone}: the code has this swap itself, and the plant takes it away" if undone else "")}
 
@@ -176,7 +176,7 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
         out = not_proved(out, undoubled)
     if stopped := [x for g in gates for x in g.blocked]:        # a state of a witness, compared like the others: rule 6
         first_one = stopped[0]
-        out["(ii-a)"] = {**out["(ii-a)"], "verdict": "BLOCKED", "witness": first_one,
+        out["(ii-a)"] = {**out["(ii-a)"], "verdict": "BLOCKED", "kind": first_one.get("kind", ieee.OTHER), "witness": gate.bare(first_one),
                          "reason": f"at {sum(g.number_blocked for g in gates)} states our reading of {first_one['function']} is not the C: {first_one['reason']}"}
     skipped = max([J.get("skipped", 0), *(x.get("skipped", 0) for x in out.values())])
     return {c: {"skipped inputs": skipped, **not_excluded(out[c])} for c in CHECKS}, {
@@ -195,15 +195,28 @@ def judge(m, seconds=SECONDS, states=STATES):
     for d in m["directions"] or [None]:
         with tempfile.TemporaryDirectory() as folder:
             verdicts, info, of_speeds = direction(m, d, folder, seconds, states, known, first)
-        out["directions"][d] = {"verdicts": verdicts, **info}
+        why = reasons(verdicts)
+        out["directions"][d] = {"verdicts": verdicts, "blocked": [x for _, x in why], "blocked_kinds": [k for k, _ in why],
+                                "kinds": kinds(verdicts, info.get("not checked in double")), **info}
         first = first or of_speeds
     return out
 
 
-def blocked(verdicts):
-    """Why the audit is blocked: a mismatch, a path that is not hit, a missed plant."""
-    return [f"{c}: {v['reason']}" + (f"; first state: {v['witness']}" if v.get("witness") else "")
+def reasons(verdicts):
+    """Why the audit is blocked: (kind, text) for a mismatch, a path that is not hit, a missed plant."""
+    return [(v.get("kind", ieee.OTHER), f"{c}: {v['reason']}" + (f"; first state: {v['witness']}" if v.get("witness") else ""))
             for c, v in verdicts.items() if v["verdict"] == "BLOCKED" or v.get("not hit")]
+
+
+def blocked(verdicts):
+    return [text for _, text in reasons(verdicts)]
+
+
+def kinds(verdicts, undoubled=None):
+    """All kinds, each once. Two may have no reason of their own: paths that are not hit beside a mismatch in the same row, and
+    a check in double that stopped (undoubled: why), which alone does not block but leaves nothing VERIFIED."""
+    found = {k for k, _ in reasons(verdicts)} | ({ieee.NOT_HIT} if any(v.get("not hit") for v in verdicts.values()) else set())
+    return sorted(found | ({ieee.DOUBLE_STOPPED} if undoubled else set()))
 
 
 def shown_double(facts):
@@ -216,7 +229,7 @@ def shown_double(facts):
             if x := c.get("paths not checked in double"):
                 lines.append(f"  not checked in double, though the float inputs hit them in float: paths {x} of {g['function']}")
     if facts.get("not checked in double"):
-        lines.append(f"nothing is VERIFIED about the C: {facts['not checked in double']}")
+        lines.append(f"nothing is VERIFIED about the C ({ieee.DOUBLE_STOPPED}): {facts['not checked in double']}")
     return lines + [STILL_OPEN] * bool(lines)
 
 
@@ -228,7 +241,7 @@ def show(out):
         lines += [f"  build {k}: {v}" for k, v in x.get("commands", {}).items()]
         lines += [f"  REMARK: {r}" for r in x.get("remarks", [])]
         lines += [f"  {line}" for line in shown_double(x)]
-        lines += [f"  THE AUDIT IS BLOCKED: {r}" for r in blocked(x["verdicts"])]
+        lines += [f"  THE AUDIT IS BLOCKED ({k}): {r}" for k, r in reasons(x["verdicts"])]
         for c, v in x["verdicts"].items():
             lines.append(f"  {c}: {v['verdict']} [{v['skipped inputs']} skipped] {v['reason']}")
             lines += [f"      {k}: {v[k]}" for k in ("same as", "state", "witness") if v.get(k)]

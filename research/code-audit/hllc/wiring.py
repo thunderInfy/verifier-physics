@@ -422,10 +422,10 @@ def as_joined(J, given, S=None, ordered=False):
         said += f"; estimator paths {scanned['empty']} are shown empty over the reals, which does not cover rounding ({who})"
     out = {"tested": tested, "skipped": skipped, "paths": counts, "open": J.get("open", {}), "scan": scanned}
     if bad:
-        return {**out, "verdict": "BLOCKED", "reason": f"the pieces as we read them differ from the {bad['build']} build",
-                "witness": bad}
+        return {**out, "verdict": "BLOCKED", "kind": ieee.MISREAD, "reason": f"the pieces as we read them differ from the {bad['build']} build",
+                "witness": bad, **({"not hit": open_paths} if open_paths else {})}
     if open_paths:
-        return {**out, "not hit": open_paths, "verdict": "UNKNOWN", "reason": "not hit and not shown empty: " + "; ".join(open_paths) + said}
+        return {**out, "not hit": open_paths, "verdict": "UNKNOWN", "kind": ieee.NOT_HIT, "reason": "not hit and not shown empty: " + "; ".join(open_paths) + said}
     return {**out, "verdict": "TESTED", "reason": "bit for bit in both builds, every path hit or shown empty" + said}
 
 
@@ -713,7 +713,7 @@ def as_intended(J, given, found):
                 small_only = small_only or item
     out = {"tested": tested, "skipped": skipped, "differences that do not count": len(open_states) + unread}
     if misread:
-        return {**out, "verdict": "BLOCKED", "witness": misread[1], "reason": "it differs from the C at a state where (ii-a) fails too, so "
+        return {**out, "verdict": "BLOCKED", "kind": ieee.MISREAD, "witness": misread[1], "reason": "it differs from the C at a state where (ii-a) fails too, so "
                                                                              f"our reading is wrong there: {misread[0]}"}
     if best:
         why = named(found) or ["the vacuum test decides something else than its piece says at the intended arguments"]
