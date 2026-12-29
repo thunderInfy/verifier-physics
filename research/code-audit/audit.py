@@ -2,8 +2,9 @@
 
     uv run --with pycparser python research/code-audit/audit.py FILE.c MAPPING.json [--out RESULT.json] [--limit N]
 
-The mapping names the functions and states which states are admissible (see examples/shallow.json). Everything else
-comes from the C text. The solver's own Jacobian, comments and proofs are not read.
+The mapping names the functions and states which states are admissible (see examples/shallow.json). "defines" are -D
+options. An array or a double has a role like a struct, and "components" names its elements: {"u": ["h", "m"], "g": ["g"]}
+(see examples/shallow_arrays.json). Everything else comes from the C text. The solver's own Jacobian, comments and proofs are not read.
 """
 from __future__ import annotations
 
@@ -25,9 +26,11 @@ sys.path[:0] = [p for p in (HERE, os.path.dirname(os.path.dirname(HERE))) if p n
 import algebra  # noqa: E402
 import evaluate  # noqa: E402
 from creader import KINKS, CFile, Refused, formula  # noqa: E402
+from cvalues import leaves  # noqa: E402
 from physverify.schemes import wavespeeds as ws  # noqa: E402
 
 F = Fraction
+TAG = {"state": "", "parameters": "", "left": "@L", "right": "@R"}
 ROLES = ("flux", "speeds", "interface_speeds", "left", "right")
 VERIFIED, REFUTED, UNKNOWN, DERIVED = "VERIFIED", "REFUTED", "UNKNOWN", "DERIVED"
 
@@ -37,30 +40,30 @@ class Model:
 
     def __init__(self, path: str, mapping: dict):
         self.path, self.map = path, mapping
-        self.c = CFile(path)
+        self.c = CFile(path, defines=mapping.get("defines", ()))
+        T = self.T = self.c.table
+        out, self.assumes, self.state, self.params, self.out_names = {}, [], [], [], {}
         for fn in [mapping[role] for role in (*ROLES, "state_valid", "parameters_valid") if role in mapping]:
             for p in self.c.params(fn):
-                if not p.struct:
-                    raise Refused(f"{fn}: parameter {p.name} is not a pointer to a struct; a mapping gives roles to structs only")
-        T = self.T = self.c.table
-        roles = mapping["roles"]
-        out, self.assumes = {}, []
+                kind, names = self.given(fn, p)
+                if kind == "state" and fn == mapping["flux"]:
+                    self.state = list(names.values())
+                if kind == "parameters":
+                    self.params += [m for m in names.values() if m not in self.params]
+        for fn in {mapping[role] for role in ROLES}:
+            for kind, names in (self.given(fn, p) for p in self.c.params(fn)):
+                if kind in ("state", "left", "right") and set(names.values()) != set(self.state):
+                    raise Refused(f"{fn}: the {kind} state has components {list(names.values())}, the flux has {self.state}")
+        if both := set(self.state) & set(self.params):
+            raise Refused(f"{sorted(both)} in the state and in the parameters")
         for role in ROLES:
             got = self.c.extract(mapping[role])
             self.assumes += [{"function": mapping[role], **x} for x in got["assumes"]]
-            env = {}
-            for param, members in got["inputs"]:
-                kind = roles.get(param)
-                for m in members:
-                    if kind is not None:
-                        env[T.var(f"{param}.{m}")] = T.var(m + {"state": "", "parameters": "", "left": "@L",
-                                                                "right": "@R"}[kind])
-                if kind == "state" and role == "flux":
-                    self.state = members
-                if kind == "parameters":
-                    self.params = members
-            out[role] = T.substitute(got["out"], env)
-            if stray := {v for v in T.variables(out[role]) if "." in v}:
+            self.out_names[role] = got["out_names"]
+            env = {c: m + TAG[kind] for p in self.c.params(mapping[role]) for kind, names in [self.given(mapping[role], p)]
+                   if p.name in mapping["roles"] for c, m in names.items()}
+            out[role] = T.substitute(got["out"], {T.var(c): T.var(m) for c, m in env.items()})
+            if stray := T.variables(got["out"]) - set(env):
                 raise Refused(f"{mapping[role]} depends on inputs with no role in the mapping: {sorted(stray)}")
         n = self.n = len(self.state)
         self.flux, self.mu = out["flux"], out["speeds"]
@@ -79,6 +82,25 @@ class Model:
         self.signs = {**{k: "pos" for k in adm.get("positive", {})}, **{k: "nonneg" for k in adm.get("nonneg", {})}}
         self.extra = [formula(T, e) for e in adm.get("also_nonneg", [])]
         self.shared = {k for k, r in self.fwd.items() if T.variables([r]) <= set(self.params)} | set(self.params)
+
+    def given(self, fn: str, p) -> tuple[str | None, dict]:
+        """Role of an input parameter, None if it has none, and its values: {name in C: name in the mapping}."""
+        if not p.const:
+            return None, {}
+        kind, names = self.map["roles"].get(p.name), self.map.get("components", {}).get(p.name)
+        if p.struct:
+            own = leaves(p.struct)
+            names = own if names is None else names
+            kind = kind or ("state" if names == self.state else "parameters" if names == self.params else None)
+            inside = [f"{p.name}.{m}" for m in own]
+        elif p.integer or kind is None or names is None:
+            raise Refused(f"{fn}: parameter {p.name} is not a pointer to a struct; an array or a double needs a role and "
+                          "its components in the mapping, an int cannot have one")
+        else:
+            inside = [p.element(i) for i in range(p.size or len(names))] if p.array else [p.name]
+        if len(names) != len(inside) or len(set(names)) < len(names):
+            raise Refused(f"{fn}: parameter {p.name} has {len(inside)} values, the mapping names {names}")
+        return kind, dict(zip(inside, names))
 
     # admissible states as free coordinates ---------------------------------------------------------------------
     def ring(self) -> algebra.Ring:
@@ -131,14 +153,14 @@ FLAT = [v for w in GRID for v in w]
 
 def c_env(model: Model, fn: str, env: dict) -> dict:
     """Inputs of a C function under its own parameter names. Inputs with no role (coordinates) are set to 0."""
-    tag = {"state": "", "parameters": "", "left": "@L", "right": "@R"}
-    out = {}
-    for p in model.c.params(fn):
-        kind = model.map["roles"].get(p.name) or ("state" if [n for n, _ in p.struct.fields] == model.state else
-                                                  "parameters" if [n for n, _ in p.struct.fields] == model.params else None)
-        for m, _ in p.struct.fields if p.const else ():
-            out[f"{p.name}.{m}"] = env[m + tag[kind]] if kind else 0.0
-    return out
+    return {c: env[m + TAG[kind]] if kind else 0.0
+            for kind, names in (model.given(fn, p) for p in model.c.params(fn)) for c, m in names.items()}
+
+
+def compiled(model: Model, comp, role: str, env: dict) -> list[float]:
+    """What the original gives for a role: the outputs the reader found, then anything else that it changed."""
+    comp.outputs = model.out_names[role]
+    return comp.call(model.map[role], c_env(model, model.map[role], env))
 
 
 def extraction_test(model: Model, comp, count: int, seed: int) -> dict:
@@ -172,7 +194,9 @@ def extraction_test(model: Model, comp, count: int, seed: int) -> dict:
             except (ZeroDivisionError, ValueError):
                 skipped += 1  # inf or NaN in C
                 continue
-            theirs = comp.call(model.map[role], c_env(model, model.map[role], fl))
+            theirs = compiled(model, comp, role, fl)
+            if len(theirs) != len(mine):
+                raise Refused(f"{model.map[role]} writes something that the reader did not see")
             for a, b in zip(mine, theirs):
                 compared += 1
                 equal += a == b
@@ -624,7 +648,7 @@ def audit(path: str, mapping: dict, samples=1000, limit=400, tries=200000, seed=
         lap("recheck")
     with open(path, "rb") as f:
         sha = hashlib.sha256(f.read()).hexdigest()
-    return plain({"sha256": sha, "n": model.n, "nodes": len(model.T.nodes),
+    return plain({"sha256": sha, "defines": list(model.c.defines), "n": model.n, "nodes": len(model.T.nodes),
                   "decimal literals not exact in double": model.c.inexact, "assumes": model.assumes, "extraction test": test,
                   "properties": rows, "seconds": times})
 
@@ -648,6 +672,8 @@ def main():
             json.dump(r, f, indent=1)
             f.write("\n")
     t = r["extraction test"]
+    if r["defines"]:
+        print("only for", *(f"-D {d}" for d in r["defines"]))
     print(f"sha256 {r['sha256'][:12]}  n = {r['n']}  extraction: {t['bit-equal']}/{t['numbers compared']} bit-equal, "
           f"kinks {len(t['kinks'])}, missed sides {sum(len(k.get('missed', [])) for k in t['kinks'])}")
     for x in r["assumes"]:

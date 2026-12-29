@@ -42,8 +42,8 @@ def eliminate(A: list) -> tuple[Fraction, list | None]:
 
 
 def _call(model, comp, role, env):
-    from audit import c_env
-    return comp.call(model.map[role], c_env(model, model.map[role], {k: float(v) for k, v in env.items()}))
+    from audit import compiled
+    return compiled(model, comp, role, {k: float(v) for k, v in env.items()})
 
 
 def differences(model, comp, state) -> list:

@@ -107,6 +107,8 @@ def bind(model, fn, args) -> str:
     """Wrapper body: fill the structs of `fn` from u, p, ul, ur by member name and call it."""
     lines, call = [], []
     out = None
+    if model.c.defines or "components" in model.map or not all(p.struct for p in model.c.params(fn)):
+        raise audit.Refused(f"{fn}: a program is written only for struct parameters named as in C, without -D options")
     for i, p in enumerate(model.c.params(fn)):
         names = [m for m, _ in p.struct.fields]
         lines.append(f"  {p.struct.name} a{i}; memset(&a{i}, 0, sizeof a{i});")
