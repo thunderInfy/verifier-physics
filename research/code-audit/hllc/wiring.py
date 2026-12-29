@@ -20,6 +20,8 @@ sys.path[:0] = [p for p in (HERE, os.path.dirname(HERE)) if p not in sys.path]
 
 import branches as b  # noqa: E402
 import empties  # noqa: E402
+import gate  # noqa: E402
+import ieee  # noqa: E402
 import pieces as pc  # noqa: E402
 import proofs  # noqa: E402
 import reals as R  # noqa: E402
@@ -27,10 +29,10 @@ import scan  # noqa: E402
 import witness  # noqa: E402
 from cvalues import Refused, exact_path, exact_view, nearest, place  # noqa: E402
 from evaluate import FLAGS, Compiled  # noqa: E402
+from gate import division_by_zero  # noqa: E402,F401
 from mapping import axis_of, integers  # noqa: E402
 from reading import along, component, inputs, plain  # noqa: E402
 
-FINITE = "-ffinite-math-only"
 NAN = float("nan")
 SPEEDS = ("SL", "S*", "SR")
 OTHER = 0.75                                    # the value of an input with the role "other"
@@ -98,8 +100,10 @@ def reading_of(m, d, folder):
                      entry["outputs"])
     J["code"] = {"reading": first}
     J["commands"] = {}
-    for name, flags in (("audited", audited_flags(m)), ("no finite", [x for x in audited_flags(m) if x != FINITE])):
-        J["code"][name], J["commands"][name] = rebuilt(first, os.path.join(where, name.replace(" ", "_")), flags)
+    for name, flags in (("audited", audited_flags(m)), ("IEEE", ieee.ieee_flags(audited_flags(m)))):
+        J["code"][name], J["commands"][name] = rebuilt(first, os.path.join(where, name), flags)
+    J["gate"] = gate.Gate(m, E, entry, os.path.join(where, "gate"), f.table, *gate.whole(f.table, entry, J["pieces"]),
+                          names=J["names"], first=first)
     flags = {*m["cfile"].cflags, *(m["build"] or ())}
     used = {f.table.nodes[i][0] for p in entry["paths"] for i in f.table.reach(p.out)}
     used |= {f.table.nodes[i][0] for rs in J["pieces"].values() for r in rs for p in r["paths"] for i in f.table.reach(p.out)}
@@ -201,6 +205,18 @@ def call(J, which, env):
     return [out[order[n]] for n in J["names"]] + out[len(order):]
 
 
+def estimator_gate(J):
+    """The gate of the estimator called directly: its outputs are the speeds as the C computes them, which the flux does not
+    always show. None if it cannot be compiled alone."""
+    if "est gate" not in J:
+        F, r = J["m"]["pieces"]["estimator"], _at(J, "estimator", J["axis"])
+        try:
+            J["est gate"] = gate.Gate(J["m"], F, r, os.path.join(J["folder"], f"d{J['d']}", "est_gate"), J["table"], r["paths"])
+        except (Refused, ValueError, KeyError, subprocess.CalledProcessError):
+            J["est gate"] = None
+    return J["est gate"]
+
+
 def same(J, x, y):
     return len(x) == len(y) and all(b.bits(i) == b.bits(j) or (i == j == 0 and J["either zero"]) for i, j in zip(x, y))
 
@@ -225,7 +241,7 @@ def _take(J, call):
 
 
 def joined(J, env, wires=None, route=None, entry=None):
-    """Run the pieces as the entry function joins them: {"out", "path", "hits": [(piece, path)], "est", "route"}.
+    """Run the pieces as the entry function joins them: {"out", "path", "hits": [(piece, path)], "est", "est inputs", "route"}.
 
     wires: {(path, call, input of the piece): the node it should get}, True for an integer. route: take the
     entry path of this route whatever the conditions before its first call say. Raises NotFinite where C meets inf or NaN."""
@@ -234,6 +250,7 @@ def joined(J, env, wires=None, route=None, entry=None):
     def unset(x, env):                              # what an output array held before the call: no input
         return t.nodes[x][0] == "var" and t.nodes[x][1] not in env
     for k, p in enumerate(paths):
+        given_est = None
         kind = route_of(J, p)
         if route and kind != route:
             continue
@@ -253,6 +270,7 @@ def joined(J, env, wires=None, route=None, entry=None):
             out, hit = _piece(J, c.function, r, values)
             hits.append((piece, tuple(r["fixed"].items()), hit))
             if piece == "estimator":
+                given_est = values
                 est = {J["m"]["pieces"]["estimator"]["out"][x]: v for x, v in out.items()}
             for name, (symbol, before) in after.items():
                 if name in out:
@@ -263,7 +281,7 @@ def joined(J, env, wires=None, route=None, entry=None):
             continue
         order = {n: i for i, n in enumerate(p.out_names)}
         out = b.numbers(t, [x for _, x in p.needs] + p.out, env2, memo)[len(p.needs):]
-        return {"out": [out[order[n]] for n in J["names"]], "path": k, "hits": hits, "est": est, "route": kind}
+        return {"out": [out[order[n]] for n in J["names"]], "path": k, "hits": hits, "est": est, "est inputs": given_est, "route": kind}
     raise Refused("no path of the entry function is taken")
 
 
@@ -397,13 +415,14 @@ def as_joined(J, given, S=None, ordered=False):
             scanned["empty"] = [k for k, x in why.items() if x is True]
     said = scanned.get("said", "")
     if scanned.get("empty"):
-        said += f"; estimator paths {scanned['empty']} are shown empty over the reals, which does not cover rounding"
+        who = "no state without vacuum; none with vacuum reaches the estimator" if J.get("no vacuum") else "no state with or without vacuum"
+        said += f"; estimator paths {scanned['empty']} are shown empty over the reals, which does not cover rounding ({who})"
     out = {"tested": tested, "skipped": skipped, "paths": counts, "open": J.get("open", {}), "scan": scanned}
     if bad:
         return {**out, "verdict": "BLOCKED", "reason": f"the pieces as we read them differ from the {bad['build']} build",
                 "witness": bad}
     if open_paths:
-        return {**out, "verdict": "UNKNOWN", "reason": "not hit and not shown empty: " + "; ".join(open_paths) + said}
+        return {**out, "not hit": open_paths, "verdict": "UNKNOWN", "reason": "not hit and not shown empty: " + "; ".join(open_paths) + said}
     return {**out, "verdict": "TESTED", "reason": "bit for bit in both builds, every path hit or shown empty" + said}
 
 
@@ -440,18 +459,38 @@ def _empty(J, S, piece, fixed, k, path, ordered):
             from speeds import timed                # speeds imports this module
             known = J.get("shared", {}).setdefault("proofs", {})
             if k not in known:
-                known[k] = timed(J, f"path {k}: (ii-a) empty", lambda: all(
-                    e["paths"] is not None and (not _view(S, e["pre"] + e["paths"][k]["conds"], s, s["novac"], None)
-                                                or empties.no_state(S, e, k)) for e in S["est"]), PROOF)
+                known[k] = timed(J, f"path {k}: (ii-a) empty", lambda: all(_no_state(S, e, k, s, "novac") for e in S["est"]), PROOF)
             empty, why = known[k]
+            if empty and not no_vacuum(J, S, s):
+                empty, why = timed(J, f"path {k}: (ii-a) empty with vacuum", lambda: all(_no_state(S, e, k, s, "vac") for e in S["est"]), PROOF)
+                why = f"no state without vacuum reaches it, but states with vacuum reach the estimator{f' ({why})' if why else ''}"
             return True if empty else "a proof that no state reaches it was not found" + (f": {why}" if why else "")
         F, p = m["pieces"][piece], S["pieces"][piece][k]
         env = inputs(F, s["WL"], s["WR"], axis, s["g"], R.G["sh"], {"SL": s["SL"], "S*": s["Ss"], "SR": s["SR"]})
         if _view(S, p["conds"], s, s["novac"] if piece == "sampler" else s["vac"], env):
             return "a proof that no state reaches it was not found"
+        if piece == "sampler" and not no_vacuum(J, S, s):
+            return "no state without vacuum reaches it, but it is not shown that states with vacuum do not reach the sampler"
         return True if piece != "sampler" or ordered else "empty only if SL < uL and SR > uR, which is not proved"
     except (R.Unproved, R.Undefined, KeyError) as e:
         return f"undecided: {e}"
+
+
+def _no_state(S, e, k, s, states):
+    """No state of this kind ("novac", "vac") takes path k of the estimator, in the real numbers."""
+    return e["paths"] is not None and (not _view(S, e["pre"] + e["paths"][k]["conds"], s, s[states], None)
+                                       or empties.no_state(S, e, k, states))
+
+
+def no_vacuum(J, S, s):
+    """Is it shown that no state which forms vacuum gets as far as the call of the estimator? Not so if the file has no
+    vacuum route, or calls the estimator before its vacuum test."""
+    if "no vacuum" not in J:
+        try:
+            J["no vacuum"] = bool(S["est"]) and all(not _view(S, e["pre"], s, s["vac"], None) for e in S["est"])
+        except (R.Unproved, R.Undefined):
+            J["no vacuum"] = False
+    return J["no vacuum"]
 
 
 def _view(S, conds, s, facts, env):
@@ -591,7 +630,7 @@ def as_intended(J, given, found):
     m, w = J["m"], wires(found)
     lost = [x for x in found if x["ok"] is None or (x["ok"] is False and x["wire"] is None)]
     lost += [{"piece": x, "name": "all arguments", "role": "not read", "why": why} for x, why in J["uncut"].items()]
-    skipped, tested, small_only, test_open, best = 0, 0, None, None, None
+    skipped, tested, unread, small_only, test_open, best = 0, 0, 0, None, None, None
     for env, WL, WR in given:
         try:
             r = joined(J, env, w)
@@ -610,6 +649,9 @@ def as_intended(J, given, found):
             got = call(J, name, env)
             if same(J, got, r["out"]):
                 continue
+            if not J["gate"].see(env).counts:         # our reading comes first: it may block the audit
+                unread += 1
+                break
             S = flux_sizes(J, env, WL, WR, r["est"])
             item = {"build": name, "inputs": env, "WL": WL, "WR": WR, "C": got, "intended": r["out"]}
             if off(got, r["out"], S):
@@ -625,6 +667,9 @@ def as_intended(J, given, found):
     if lost:
         return {**out, "verdict": "UNKNOWN", "reason": "agrees, but an argument is not settled: " + "; ".join(sorted(
             {f"{x['piece']} {x['name']} ({x['role']}): {x['why']}" for x in lost}))}
+    if unread:
+        return {**out, "verdict": "UNKNOWN", "reason": f"it differs at {unread} states, but none of them can count: " + "; ".join(
+            x["reason"] for x in (J["gate"].blocked or J["gate"].doubtful)[:1])}
     if test_open:
         return {**out, "verdict": "UNKNOWN", "reason": f"the vacuum route could not be run: {test_open['why']}"}
     if small_only:
@@ -771,25 +816,9 @@ def plants(J, S, given):
 
 
 # H13 -------------------------------------------------------------------------------------------------------------------
-def division_by_zero(audited, no_finite, textbook=None, S=None):
-    """What the C shows at a state where a formula on the path in use divides by an exact zero: (verdict, reason).
-
-    audited, no_finite: the outputs of the audited build and of the same build without -ffinite-math-only. textbook: the
-    exact flux there, or None if it has no value either; S: the sizes of rule 6. This is the only use of inf or NaN as
-    evidence, and it needs both builds. The other way of rule 6 is a finite value that is off the textbook."""
-    one, two = (any(not math.isfinite(x) for x in out) for out in (audited, no_finite))
-    if one and two:
-        return "FAULT", "inf or NaN comes out of the audited build and of the same build without -ffinite-math-only"
-    if textbook is not None and any(math.isfinite(x) and witness.undefined(x, w, s) for x, w, s in zip(audited, textbook, S)):
-        return "FAULT", "the audited build gives a finite value that is off the textbook flux by the rule"
-    if one or two:
-        return "UNKNOWN", ("inf or NaN comes out of the " + ("audited build" if one else "build without -ffinite-math-only")
-                           + " only, so it is not evidence")
-    return "UNKNOWN", "neither build shows it: no inf, no NaN, and no value off by the rule"
-
-
 def shown_division(J, env, textbook=None, S=None):
-    """`division_by_zero` at these inputs of the entry function, with both outputs."""
-    outs = call(J, "audited", env), call(J, "no finite", env)
-    verdict, reason = division_by_zero(*outs, textbook, S)
-    return {"verdict": verdict, "reason": reason, "witness": {"inputs": env, "audited": outs[0], "no finite": outs[1]}}
+    """What the C shows at these inputs of the entry function, where a formula on the path in use has no value: the gate's
+    answer, with both outputs and the exception flags. textbook, S: see `gate.division_by_zero`."""
+    seen = J["gate"].see(env)
+    verdict, reason = J["gate"].undefined(seen, textbook, S)
+    return {"verdict": verdict, "reason": reason, "witness": {"inputs": env, **seen.said()}}

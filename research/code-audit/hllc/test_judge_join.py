@@ -17,6 +17,7 @@ pytest.importorskip("sympy")
 HERE = os.path.dirname(os.path.abspath(__file__))
 before = list(sys.path)
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import gate  # noqa: E402
 import judge_join as jj  # noqa: E402
 import mapping  # noqa: E402
 import own_estimates as own  # noqa: E402
@@ -116,10 +117,12 @@ def test_swap(tmp_path, row):
     out = speeds_of(tmp_path, name, changes)
     assert (out[ONE]["verdict"], out[TWO]["verdict"], out[EST]["verdict"]) == (one, two, "FAULT")
     assert word in out[EST]["reason"] and out[EST]["witness"]
-    assert out[H13]["verdict"] in ("TESTED", "UNKNOWN")
     all_plants_seen(out[PLANTS])                                     # also those that take the code's own swap away
-    if row.startswith("adaptive"):                                   # a negative p* under a root is not a zero denominator
-        assert out[H13]["verdict"] == "UNKNOWN" and "root of a negative number" in out[H13]["reason"]
+    if row.startswith("adaptive"):                                   # a negative p* under a root: both builds raise INVALID
+        assert out[H13]["verdict"] == "FAULT" and "root of a negative number" in out[H13]["reason"]
+        assert all("INVALID" in x for x in out[H13]["witness"]["flags"].values())
+    else:
+        assert out[H13]["verdict"] in ("TESTED", "UNKNOWN")
 
 
 @pytest.mark.parametrize("row", list(own.HARMLESS))
@@ -267,19 +270,18 @@ def test_zero_over_zero_after_a_clip(tmp_path):
     for x in jj.judge(m, 30, 30)["directions"].values():
         v = x["verdicts"][H13]
         assert v["verdict"] == "FAULT" and "divides by an exact zero" in v["reason"]
-        assert all(any(not math.isfinite(y) for y in v["witness"][k]) for k in ("audited", "no finite"))
+        assert all(any(not math.isfinite(y) for y in v["witness"][k]) for k in ("audited", "IEEE"))
         assert x["verdicts"][EST]["verdict"] == "FACT"
         assert "BLOCKED" not in verdicts(x["verdicts"]).values()
 
 
-@pytest.mark.parametrize("shows", ["audited", "no finite"])
+@pytest.mark.parametrize("shows", ["audited", "IEEE"])
 def test_inf_in_one_build_only_is_no_evidence(tmp_path, monkeypatch, shows):
-    J, S = read(tmp_path, "one-sided", ((own.BEFORE, own.CLIP),), face=own.SIGN_ONLY)
+    J, S = read(tmp_path, "one-sided", ((own.BEFORE, own.CLIP),), face=own.SIGN_ONLY, build=AUDITED, cflags=READ)
     given = jj.states_for(J, 30)
     rs, zero = sp.readings(J, S, given)
-    true = w.call
-    monkeypatch.setattr(w, "call", lambda J, which, env: true(J, which, env) if which == "reading" else
-                        [math.nan if which == shows else 1.0] * 4)
+    monkeypatch.setattr(gate.Gate, "run", lambda self, which, env: ([math.nan if which == shows else 1.0] * 4, {"INVALID"}))
+    monkeypatch.setattr(gate.ieee, "compare", lambda reading, one, two: gate.ieee.Answer(gate.ieee.AGREES, "stubbed"))
     v = sp.judge_division(J, S, rs, zero, {})
     assert v["verdict"] == "UNKNOWN" and "only, so it is not evidence" in v["reason"]
 
@@ -290,6 +292,8 @@ def test_division_by_zero_rule():
     assert jj.division_by_zero([nan, 1.0], [inf, 1.0])[0] == "FAULT"
     assert jj.division_by_zero([nan, 1.0], [1.0, 1.0])[0] == "UNKNOWN"
     assert jj.division_by_zero([1.0, 1.0], [nan, 1.0])[0] == "UNKNOWN"
+    assert jj.division_by_zero([nan, 3.0], [1.0, 3.0], right, size)[0] == "UNKNOWN"    # one build only, though a value is off
+    assert jj.division_by_zero([1.0, 3.0], [1.0, nan], right, size)[0] == "UNKNOWN"
     assert jj.division_by_zero([1.0, 2.0], [1.0, 2.0], right, size)[0] == "UNKNOWN"
     assert jj.division_by_zero([1.0, 3.0], [1.0, 3.0], right, size)[0] == "FAULT"      # finite, and off the textbook
     assert jj.division_by_zero([1.0, 3.0], [1.0, 3.0])[0] == "UNKNOWN"                 # the textbook has no value either

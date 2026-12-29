@@ -112,10 +112,15 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
     if not (first and of_speeds[1] == first[1]):     # a proof holds for another direction only if the formulas are the same
         J["shared"].pop("proofs", None)
     out = {**of_speeds[0], **judge_wiring(J, S, given, of_speeds[0]["(ii-c)(2)"]["verdict"] == "VERIFIED")}
+    gates = [g for g in (J["gate"], J.get("est gate")) if g]
+    if stopped := [x for g in gates for x in g.blocked]:        # a state of a witness, compared like the others: rule 6
+        first_one = stopped[0]
+        out["(ii-a)"] = {**out["(ii-a)"], "verdict": "BLOCKED", "witness": first_one,
+                         "reason": f"at {sum(g.number_blocked for g in gates)} states our reading of {first_one['function']} is not the C: {first_one['reason']}"}
     skipped = max([J.get("skipped", 0), *(x.get("skipped", 0) for x in out.values())])
     return {c: {"skipped inputs": skipped, **out[c]} for c in CHECKS}, {
         "remarks": remarks, "inputs": len(given), "seconds": round(time.time() - start, 1), "commands": J["commands"],
-        "paths": len(sp.paths_of(S)) if of_speeds[1] else None, "time limit": seconds,
+        "paths": len(sp.paths_of(S)) if of_speeds[1] else None, "time limit": seconds, "gates": [g.report() for g in gates],
         "slowest": sorted(J.get("times", {}).items(), key=lambda x: -x[1])[:3]}, of_speeds
 
 
@@ -134,6 +139,12 @@ def judge(m, seconds=SECONDS, states=STATES):
     return out
 
 
+def blocked(verdicts):
+    """Why the audit is blocked: a mismatch, a path that is not hit, a missed plant."""
+    return [f"{c}: {v['reason']}" + (f"; first state: {v['witness']}" if v.get("witness") else "")
+            for c, v in verdicts.items() if v["verdict"] == "BLOCKED" or v.get("not hit")]
+
+
 def show(out):
     lines = [f"{out['file']}  gcc: {out['gcc']}", *(f"note: {n}" for n in out["notes"])]
     for d, x in out["directions"].items():
@@ -141,6 +152,7 @@ def show(out):
                      f"limit {x.get('time limit')} s for each step of a path")
         lines += [f"  build {k}: {v}" for k, v in x.get("commands", {}).items()]
         lines += [f"  REMARK: {r}" for r in x.get("remarks", [])]
+        lines += [f"  THE AUDIT IS BLOCKED: {r}" for r in blocked(x["verdicts"])]
         for c, v in x["verdicts"].items():
             lines.append(f"  {c}: {v['verdict']} [{v['skipped inputs']} skipped] {v['reason']}")
             lines += [f"      {k}: {v[k]}" for k in ("same as", "state", "witness") if v.get(k)]

@@ -17,6 +17,7 @@ import witness as w
 from branches import NotFinite, classify, follow, numbers
 from cvalues import Irrational, Refused, bounds, narrow
 from evaluate import Compiled
+from gate import Gate, whole
 from mapping import integers
 from reading import _given, _names, inputs
 from textbook import Dual, Irrational as NoRoot, T, V, diagonalizable, from_cons, good, mirror, star_pressure
@@ -44,8 +45,14 @@ def lab(S, build):
         try:
             L["names"] = _names(S, "estimator")
             L["est"] = Compiled(S["cfile"], [F["function"]], [], f"{build}/estimator", (), L["names"], fixed(F), F["outputs"])
+            L["est gate"] = Gate(S["map"], F, S["raw"]["estimator"], f"{build}/estimator_gate", S["table"],
+                                 S["raw"]["estimator"]["paths"], names=L["names"])
         except Exception as e:
             L["note"] = f"the estimator was not compiled alone, so H8, H9 and H14 have no witness: {e}"
+            L["est"] = None
+    pieces = {F["function"]: [S["raw"]["estimator"]]} if "estimator" in S["raw"] else {}
+    F, raw = S["map"]["entry"], S["raw"]["entry"]
+    L["gate"] = Gate(S["map"], F, raw, f"{build}/entry_gate", S["table"], *whole(S["table"], raw, pieces), names=S["names"])
     return L
 
 
@@ -127,8 +134,9 @@ def speeds_at(S, L, e, env, val):
         given = {n: bounds(S["table"], [x], env, val)[0] for n, x in e["before"].items()}
         try:
             F = S["map"]["pieces"]["estimator"]
-            out = L["est"].call(F["function"], {n: as_float(L["est"], F["function"], n, x) for n, x in given.items()})
-            C = {F["out"][n]: x for n, x in zip(L["names"], out)}
+            seen = L["est gate"].see({n: as_float(L["est"], F["function"], n, x) for n, x in given.items()})
+            if seen.counts:
+                C = {F["out"][n]: x for n, x in zip(L["names"], seen.C)}
         except (Skip, ValueError, KeyError):
             pass
     return q, exact, C
@@ -158,9 +166,11 @@ def _at(S, L, WL, WR):
     env = inputs(F, WL, WR, S["axis"], g, Q(0))
     given = {n: as_float(L["entry"], F["function"], n, x) for n, x in env.items()}
     r = {"WL": WL, "WR": WR, "C": None, "f": None, "path": None, "est": None, "route": None, "SL": None, "S*": None,
-         "SR": None, "CS": None, "undefined": None}
-    out = L["entry"].call(F["function"], given)
-    r["C"], r["changed"] = out[:4], out[4:]
+         "SR": None, "CS": None, "undefined": None, "g": g}
+    seen = L["gate"].see(given)
+    if not seen.counts:                 # no hunt gets this state. The gate keeps it for the report, or blocks the audit
+        raise Skip(seen.reason)
+    r["C"], r["changed"], r["seen"], r["gate"] = seen.C, seen.changed, seen, L["gate"]
     try:
         _follow(S, L, env, r)
     except ZeroDivisionError:
@@ -350,6 +360,7 @@ def joined(S, L):
             else:
                 bad.append(told(r, reading="no path"))
         except NotFinite:
+            L["skipped"] = L.get("skipped", 0) + 1
             continue
     return hit, bad, n
 
@@ -388,6 +399,8 @@ def told(r, want=None, **more):
     out = {"WL": [number(x) for x in r["WL"]], "WR": [number(x) for x in r["WR"]], "SL": number(r["SL"]),
            "S*": number(r["S*"]), "SR": number(r["SR"]), "C": [repr(x) for x in r["C"]],
            "formula": [number(x) for x in r["f"]] if r["f"] else f"undefined: {r['undefined']}"}
+    if not r["f"] or not all(map(isfinite, r["C"])):
+        out |= r["seen"].said()
     if want:
         out["expected"] = [number(x) for x in want]
         if r["f"]:
@@ -402,8 +415,8 @@ def off(r, wants):
 
 
 def nothing(r, want=None):
-    """The formula has no value and the C shows it."""
-    return r["f"] is None and any(w.undefined(c, None if want is None else want[k], r["S"][k]) for k, c in enumerate(r["C"]))
+    """The formula has no value and the C shows it, in both builds and with its exception flags."""
+    return r["f"] is None and r["gate"].undefined(r["seen"], want, r["S"])[0] == "FAULT"
 
 
 def apart(r1, r2, change):
@@ -715,9 +728,19 @@ def h15(S, L, low=False):
     return changed(S, L, [shifted(Q(5, 2)), shifted(Q(-3))], low)
 
 
+def with_book(r):
+    """If only S* has no value, SL and SR still have one, and the textbook flux with them is what a finite (for example a
+    clipped) output is compared with."""
+    x = r.get("ends")
+    if r["SL"] is not None or not x or None in (x["SL"], x["SR"]):
+        return r
+    SL, SR = x["SL"], x["SR"]
+    return {**r, "SL": SL, "SR": SR, "S": w.sizes(r["WL"], r["WR"], r["g"], [SL, SR])}
+
+
 def h13(S, L, low=False):
     for kind in ("equal", "any", "contact"):
-        for r in pool(S, L, kind, low):
+        for r in map(with_book, pool(S, L, kind, low)):
             wants = [x for _, x in book(r, S["g"])]
             if r["f"] is None and (all(nothing(r, x) for x in wants) if wants else nothing(r)):
                 yield r["path"], told(r, wants[0] if wants else None, undefined=r["undefined"], estimator_path=r["est"])
@@ -976,7 +999,8 @@ def no_value(S, r, want):
     """What is undefined at a state with vacuum, if the C shows it."""
     if nothing(r, want):
         return r["undefined"]
-    if r["f"] and r["route"] == "vacuum" and not all(map(isfinite, r["C"])) and negative_power(S, r):
+    if r["f"] and r["route"] == "vacuum" and not all(map(isfinite, r["C"])) and negative_power(S, r) and (
+            r["gate"].undefined(r["seen"])[0] == "FAULT"):
         return "a power of a negative number whose stored exponent is not whole"
     return None
 

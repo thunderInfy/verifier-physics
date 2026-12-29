@@ -236,9 +236,12 @@ def find_witness(J, S, rs, wanted):
             continue
         try:
             right, formula = wanted(r), flux_at(S, r)
-            C = w.call(J, "audited", {n: float(x) for n, x in r["env"].items()})
+            seen = J["gate"].see({n: float(x) for n, x in r["env"].items()})
         except (ZeroDivisionError, ValueError):
             continue
+        if not seen.counts:
+            continue
+        C = seen.C
         size = witness.sizes(r["WL"], r["WR"], S["g"], [r[x] for x in SPEEDS])
         if len(C) == len(right) and witness.counts(C, formula, right, size):
             return {"inputs": {n: float(x) for n, x in r["env"].items()}, "WL": r["WL"], "WR": r["WR"], "C": C,
@@ -589,7 +592,14 @@ def judge_outside(J, S, rs, seconds=60):
             u = r["WL"][1]
             terms = [u, -r["SL"]] if r["SL"] >= u else [r["SR"], -u]
             try:
-                est = w.joined(J, {n: float(x) for n, x in r["env"].items()})["est"]
+                env = {n: float(x) for n, x in r["env"].items()}
+                near, direct = w.joined(J, env), w.estimator_gate(J)
+                if near["est"] is None or direct is None or not J["gate"].see(env).counts:
+                    continue
+                seen = direct.see(near["est inputs"])
+                if not seen.counts:
+                    continue
+                est = {J["m"]["pieces"]["estimator"]["out"][n]: x for n, x in zip(direct.names, seen.C)}
                 C = float(u) - est["SL"] if r["SL"] >= u else est["SR"] - float(u)
             except (w.b.NotFinite, w.Refused):
                 continue
@@ -742,8 +752,6 @@ def judge_division(J, S, rs, zero, found):
                 right = size = None
         shown = w.shown_division(J, {n: float(x) for n, x in env.items()}, right, size)
         what = "takes the root of a negative number" if root else "divides by an exact zero"
-        if root and shown["verdict"] == "FAULT" and not all(map(math.isfinite, shown["witness"]["audited"])):
-            shown = {**shown, "verdict": "UNKNOWN", "reason": f"{shown['reason']}, but that is evidence for an exact zero denominator only"}
         shown["reason"] = f"H13: the path in use {what}, and {shown['reason']}"
         if shown["verdict"] == "FAULT":
             return shown

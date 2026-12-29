@@ -83,7 +83,7 @@ def read_pieces(cfile, caller: dict, outputs: dict) -> dict:
     return out
 
 
-def compose(table: Table, caller: dict, pieces: dict) -> dict:
+def compose(table: Table, caller: dict, pieces: dict, limit: int = MAX_PATHS) -> dict:
     """The result of extract_paths for the caller as if nothing had been opaque.
 
     caller: its result with opaque callees. pieces: {function: [results of extract_paths]}, one result for each set of
@@ -124,8 +124,8 @@ def compose(table: Table, caller: dict, pieces: dict) -> dict:
                                 lines + p.lines, known + p.known,
                                 {**cut, **{s: out.get(k, before) for k, (s, before) in after.items()}}))
             states = new
-            if len(done) + len(states) > MAX_PATHS:
-                raise Refused(f"more than {MAX_PATHS} paths")
+            if len(done) + len(states) > limit:
+                raise Refused(f"more than {limit} paths")
         for conditions, needs, lines, known, cut in states:
             cut = {k: v for k, v in cut.items() if v is not None}  # not set by the callee
             own = len(path.needs)

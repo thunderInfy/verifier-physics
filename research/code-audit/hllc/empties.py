@@ -39,12 +39,12 @@ def settings(S):
 class Path:
     """One case of one path: its facts so far, and the letters given to powers."""
 
-    def __init__(self, table, s):
-        self.t, self.s, self.ctx, self.val = table, s, R.context(), {}
-        self.facts, self.powers = list(s["novac"]), {}
+    def __init__(self, table, s, states="novac"):
+        self.t, self.s, self.ctx, self.val, self.states = table, s, R.context(), {}, states
+        self.facts, self.powers = list(s[states]), {}
 
     def copy(self, more):
-        n = Path(self.t, self.s)
+        n = Path(self.t, self.s, self.states)
         n.ctx = {k: dict(x) if isinstance(x, dict) else x for k, x in self.ctx.items()}
         n.val, n.facts, n.powers = dict(self.val), [*self.facts, *more], dict(self.powers)
         return n
@@ -139,15 +139,16 @@ def contradiction(facts, products=False):
     return surfaces.infeasible(R.RING, rows + more)
 
 
-def no_state(S, e, k):
-    """True if the conditions of path k of the reading e of the estimator contradict each other in the real numbers."""
+def no_state(S, e, k, states="novac"):
+    """True if the conditions of path k of the reading e of the estimator contradict each other in the real numbers. states:
+    "novac" for the states without vacuum, "vac" for those that form it."""
     conds = [tuple(c[:3]) for c in e["pre"] + e["paths"][k]["conds"]]
-    return not any(alive(S["table"], s, conds) for s in settings(S))
+    return not any(alive(S["table"], s, conds, states=states) for s in settings(S))
 
 
-def alive(table, s, conds, limit=64):
+def alive(table, s, conds, limit=64, states="novac"):
     """The cases of fmin, fmax and fabs that are not shown empty. Paths that begin with the same conditions share the work."""
-    start, known = Path(table, s), s["cache"]
+    start, known = Path(table, s, states), s["cache"].setdefault(("empties", states), {})
     states = known.setdefault((), [] if start.shown([]) else [start])
     for k, cond in enumerate(conds):
         key = tuple(conds[:k + 1])
