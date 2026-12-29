@@ -188,6 +188,22 @@ def rational_root(c, q):
     return Q(*out)
 
 
+def without(p, low):
+    """The polynomial divided by the monomial with these exponents."""
+    return p.ring.from_dict({tuple(a - b for a, b in zip(m, low)): c for m, c in p.terms()})
+
+
+def may_be_zero(ctx, x, low, facts):
+    """The factors n >= 0 of x's numerator that must stay inside a root of x. Where n = 0, x is 0 whatever the sign of the
+    rest, so the rest gets no root of its own unless n > 0 or the rest is proved >= 0."""
+    zero = [i for i, k in enumerate(low) if k and SIGNS[NAMES[i]] == "nonneg"
+            and not impossible(ctx, facts, [(-G[NAMES[i]], ">=")])]
+    if not zero:
+        return []
+    rest = F(without(x.numer, [k if i in zero else 0 for i, k in enumerate(low)])) / F(x.denom)
+    return [] if impossible(ctx, facts, [(-rest, ">")]) else zero
+
+
 def power(ctx, x, e, facts=()):
     """x^e for x >= 0 (x > 0 if e < 0): that x has this sign is checked with the other needs of the path."""
     e = Q(e)
@@ -200,6 +216,8 @@ def power(ctx, x, e, facts=()):
     q, out, rest = e.denominator, F(1), F(1)
     for p, sign in ((x.numer, 1), (x.denom, -1)):
         low = [min(m[i] for m in p.monoms()) for i in range(len(NAMES))]
+        for i in may_be_zero(ctx, x, low, facts) if sign > 0 and e > 0 else ():  # elsewhere x > 0: no factor is 0
+            low[i] = 0
         for i, k in enumerate(low):
             n = NAMES[i]
             if not k or SIGNS[n] == "real":
@@ -212,7 +230,7 @@ def power(ctx, x, e, facts=()):
             else:
                 rest *= G[n] ** (k * sign)
         if any(low):
-            p = p.ring.from_dict({tuple(a - b for a, b in zip(m, low)): c for m, c in p.terms()})
+            p = without(p, low)
         c = abs(p.LC)
         root = rational_root(c, q)
         if root is not None:
