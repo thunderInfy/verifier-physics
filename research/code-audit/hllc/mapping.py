@@ -12,16 +12,22 @@ refused. `load(path)` returns a plain dict; every mistake it can see raises `Bad
      "pieces": {"estimator": {"function": ..., "arguments": {..., "sl": "SL", "sm": "S*", "sr": "SR"}},
                 "sampler": {...}, "vacuum_test": {..., "returns": "1=vacuum"}, "vacuum_solution": {...},
                 "state_to_flux": {...}},                                  only if the vacuum solution returns a state
-     "g": "5/3", "floors": {"rho": "1e-6", "p": "1e-6"}}                  or "none"
+     "g": "5/3", "floors": {"rho": "1e-6", "p": "1e-6"},                  or "none"
+     "build": ["-O0", "-std=c11"], "notes": ["free text"]}                both optional
 
 A state in plain numbers: give each argument the role "left.rho", "left.u0", ... and "state": "none"; the same for the
 flux with "flux": "none". Speeds in a struct or an array: "s.sl": "SL", "speed[0]": "SL". A role that a function really
 does not have (say, no sampling position) must be listed in its "absent". "other" is for an input of a piece that the
 entry function computes from the rest; its formula is read from the entry function.
+
+"build" lists the compiler flags the code is really built with; `judge_join.py` compiles it a second time with these alone.
+A flag that lets the compiler fuse or reorder operations, or that names a processor, is refused: the reading would not be
+what runs. "notes" is printed and has no effect.
 """
 import hashlib
 import json
 import os
+import re
 import sys
 from fractions import Fraction as Q
 
@@ -33,8 +39,14 @@ import branches  # noqa: E402
 from cvalues import Refused, leaves  # noqa: E402
 
 TOP = {"file", "sources", "include", "defines", "cflags", "entry", "state", "flux", "directions", "pieces", "g",
-       "floors"}
-OPTIONAL = {"sources", "include", "defines", "cflags"}
+       "floors", "build", "notes"}
+LISTS = {"sources", "include", "defines", "cflags"}
+OPTIONAL = LISTS | {"build", "notes"}
+# Flags that leave every operation as it is written. Defines and include directories have their own keys.
+HARMLESS = re.compile(r"-g[0-3]?|-ggdb[0-3]?|-O[0-3gs]?|-pedantic|-ansi|-std=(c|gnu)\d\w|-fPIC|-fpic|-w|-pipe|-W(?![alp],)[\w=+-]*"
+                      r"|-ffp-contract=off|-fno-builtin(-\w+)?|-fno-strict-aliasing|-fno-fast-math|-fno-finite-math-only"
+                      r"|-fsigned-zeros|-frounding-math|-ftrapping-math|-fno-associative-math|-fno-unsafe-math-optimizations")
+READ = ("-ffinite-math-only", "-fno-signed-zeros", "-fsignaling-nans")  # the reader has to know them too
 PIECES = ("estimator", "sampler", "vacuum_test", "vacuum_solution", "state_to_flux")
 CONSERVED = ("rho", "m0", "m1", "E")
 STATES = (("rho", "u0", "u1", "p"), CONSERVED)
@@ -224,6 +236,20 @@ def bind(cfile, what, spec, state, flux, directions):
     return out
 
 
+def built(flags, cflags):
+    """The flags of "build", if the compiled code then does what is read."""
+    if not isinstance(flags, list) or any(not isinstance(x, str) for x in flags):
+        bad("build: expected a list of strings")
+    for x in flags:
+        if x in READ:
+            if x not in cflags:
+                bad(f"build: {x} changes what may be read from the code, so it must be in \"cflags\" too")
+        elif not HARMLESS.fullmatch(x):
+            bad(f"build: {x!r} is not accepted: it may fuse or reorder operations, or it depends on the processor, or it "
+                "is not known here")
+    return list(flags)
+
+
 def sha(path):
     with open(path, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
@@ -237,7 +263,7 @@ def load(path: str) -> dict:
     except json.JSONDecodeError as e:
         bad(f"not JSON: {e}")
     keys(m, TOP, TOP - OPTIONAL, "mapping")
-    for k in OPTIONAL & set(m):
+    for k in LISTS & set(m):
         if not isinstance(m[k], list) or any(not isinstance(x, str) for x in m[k]):
             bad(f"{k}: expected a list of strings")
     base = os.path.dirname(os.path.abspath(path))
@@ -252,8 +278,13 @@ def load(path: str) -> dict:
     elif not (isinstance(d, list) and len(d) == 2 and all(type(x) is int for x in d) and d[0] != d[1]):
         bad('directions: two different integers, or "none"')
     keys(m["pieces"], PIECES, PIECES[:4], "pieces")
-    out = {"path": os.path.abspath(path), "base": base, "case": {k: m[k] for k in ("file", *OPTIONAL) if k in m},
-           "cfile": cfile, "directions": d, "pieces": {}}
+    out = {"path": os.path.abspath(path), "base": base, "case": {k: m[k] for k in ("file", *LISTS) if k in m},
+           "cfile": cfile, "directions": d, "pieces": {},
+           "build": built(m["build"], m.get("cflags", ())) if "build" in m else None}
+    notes = m.get("notes", [])
+    out["notes"] = [notes] if isinstance(notes, str) else notes
+    if not isinstance(out["notes"], list) or any(not isinstance(x, str) for x in out["notes"]):
+        bad("notes: expected a text or a list of texts")
     out["entry"] = bind(cfile, "entry", m["entry"], state, flux, d)
     for name, spec in m["pieces"].items():
         if spec == "none" and name in ("vacuum_test", "vacuum_solution"):
