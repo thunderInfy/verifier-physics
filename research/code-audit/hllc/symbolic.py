@@ -48,6 +48,20 @@ def known(ctx, facts, x):
     return left
 
 
+def empty(ctx, facts, extra=()):
+    """True only if no state satisfies all facts. Also tried: the sum of two of them, as they are written, is negative."""
+    if R.impossible(ctx, facts, extra):
+        return True
+    new = extra or facts[-1:]
+    for x, rel in new:
+        for y, other in facts:
+            if rel in (">", ">=") and other in (">", ">="):
+                s = R.reduced(ctx, x + y)
+                if s != 0 and R.one_sign(s.numer) * R.one_sign(s.denom) < 0:
+                    return True
+    return False
+
+
 def holds(ctx, facts, x, rel):
     """True, False, or None if the facts do not decide it. rel: > or >=, for x rel 0."""
     left = known(ctx, facts, x)
@@ -56,9 +70,9 @@ def holds(ctx, facts, x, rel):
         return True
     if not left & yes:
         return False
-    if R.impossible(ctx, facts, [(-x, ">=" if rel == ">" else ">")]):
+    if empty(ctx, facts, [(-x, ">=" if rel == ">" else ">")]):
         return True
-    if R.impossible(ctx, facts, [(x, rel)]):
+    if empty(ctx, facts, [(x, rel)]):
         return False
     return None
 
@@ -196,7 +210,7 @@ def leaves(ctx, facts, f, forced=()):
         except R.Undefined:
             raise R.Unproved("the accepted formula divides by 0 on a part of the path") from None
         todo += [now["made"][:k] + [not now["made"][k]] for k in range(len(given), len(now["made"]))]
-        if not (now["open"] and R.impossible(now["ctx"], now["facts"])):
+        if not (now["open"] and empty(now["ctx"], now["facts"])):
             out.append((r, now))
         if len(out) + len(todo) > LIMIT:
             raise TooMany(f"more than {LIMIT} parts")
@@ -210,7 +224,7 @@ def same_values(ctx, facts, f, want):
         if equal(now, got, want):
             continue
         for k, x in now["open"]:
-            if not R.impossible(now["ctx"], now["facts"], [(x, "!=")]):
+            if not empty(now["ctx"], now["facts"], [(x, "!=")]):
                 continue
             tie = [*now["facts"], (x, "=")]
             forced = [*now["answers"][:k], not now["answers"][k]]
