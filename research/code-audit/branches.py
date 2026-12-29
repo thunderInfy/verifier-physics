@@ -222,12 +222,14 @@ def compare_counts(groups: list) -> tuple[int, list[str]]:
     """Predicted against measured counts. groups: (path, number of inputs, lines, pairs), one per path that was hit.
 
     Which of the two arcs of a branch means "true" is not in gcov's output, so a comparison is an unordered pair of
-    count vectors, with one entry per path."""
+    count vectors, with one entry per path. A comparison whose value is a number (Path.loose) may have a branch or none:
+    without one it is not checked here, only by the outputs."""
     want, plain, busy, have, bad = {}, {}, set(), {}, []
+    loose = {((file, line), (column, text)) for path, *_ in groups for file, line, column, text in path.loose}
     for g, (path, n, _, pairs) in enumerate(groups):
-        decided = [(c.file, c.line, c.column, taken) for c, taken in path.conditions] + path.known
-        for file, line, column, taken in decided:
-            v = want.setdefault(((file, line), column), ([0] * len(groups), [0] * len(groups)))
+        decided = [(c.file, c.line, c.column, c.text, taken) for c, taken in path.conditions] + path.known
+        for file, line, column, text, taken in decided:  # the text: in (a > b) == c two of them start at the same column
+            v = want.setdefault(((file, line), (column, text)), ([0] * len(groups), [0] * len(groups)))
             v[0 if taken else 1][g] += n
         for file, line, column in path.lines:
             plain.setdefault(((file, line), column), [0] * len(groups))[g] += n
@@ -237,12 +239,15 @@ def compare_counts(groups: list) -> tuple[int, list[str]]:
                     have.setdefault((line, k), ([0] * len(groups), [0] * len(groups)))[a][g] = x
     checked = 0
     for line in sorted({i for i, _ in want} | {i for i, _ in have}):
-        w, h = (sorted(tuple(sorted(map(tuple, v))) for (i, _), v in d.items() if i == line and any(map(any, v)))
-                for d in (want, have))
-        busy.add(line)
-        checked += len(w)
-        if w != h:
-            bad.append(f"{place(*line[::-1])}: branch counts {h} in the compiled code, {w} predicted")
+        w, may, h = (sorted(tuple(sorted(map(tuple, v))) for at, v in d.items() if at[0] == line and any(map(any, v)))
+                     for d in ({k: v for k, v in want.items() if k not in loose},
+                               {k: v for k, v in want.items() if k in loose}, have))
+        if w or h:
+            busy.add(line)
+        checked += len(h)
+        if Counter(w) - Counter(h) or Counter(h) - Counter(w + may):
+            bad.append(f"{place(*line[::-1])}: branch counts {h} in the compiled code, {w} predicted"
+                       + (f", and perhaps {may}" if may else ""))
     for line in sorted({i for i, _ in plain} - busy):
         at = [v for (i, _), v in plain.items() if i == line]
         measured = [ls.get(line) for _, _, ls, _ in groups]

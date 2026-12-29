@@ -353,7 +353,8 @@ class Path:
     out: list  # output nodes
     out_names: tuple = ()
     calls: list = field(default_factory=list)  # Call, in order
-    known: list = field(default_factory=list)  # (file, line, column, outcome) of conditions decided by a known integer
+    known: list = field(default_factory=list)  # (file, line, column, text, outcome) of conditions decided by a known integer
+    loose: set = field(default_factory=set)  # (file, line, column, text) of those of both kinds that may be compiled without a branch
 
     def name(self) -> str:
         return describe(self.conditions)

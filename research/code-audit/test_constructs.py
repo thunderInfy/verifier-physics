@@ -264,7 +264,6 @@ REFUSED = [
     ("cast to long double", on("double x, double *f", "f[0] = (long double)x * x;"), "line 7: cast to long double"),
     ("cast to a pointer", on("double x, double *f", "f[0] = x; g((double *)f);", "static void g(double *f) { f[0] = 1.0; }"),
      "line 7: pointer argument that is neither"),
-    ("cast of a comparison", on("double x, double *f", "f[0] = (double)(x > 0.0);"), "line 7: operator >"),
     ("integer that is no double", on("double x, double *f", "f[0] = x * (double)9007199254740993;"), "line 7: integer .* is above 2\\^53"),
     ("printf", on("double x, double *f", 'f[0] = x; printf("%g", x);'), "line 7: call of printf, which is not defined"),
     ("printf in an expression", on("double x, double *f", 'f[0] = x + printf("a");'), "line 7: call of printf inside"),

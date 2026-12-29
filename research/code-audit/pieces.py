@@ -92,6 +92,7 @@ def compose(table: Table, caller: dict, pieces: dict, limit: int = MAX_PATHS) ->
     for path in caller["paths"]:
         # (conditions, needs, lines, known, {symbol of a cut: node}) for every choice of callee paths so far
         states, start = [([], list(path.needs), list(path.lines), list(path.known), {})], 0
+        loose = {at for call in path.calls for r in pieces.get(call.function, ()) for p in r["paths"] for at in p.loose}
         for call in path.calls:
             at = f"{call.function} at {place(call.line, call.file)}"
             if call.result is not None or call.function not in pieces:
@@ -131,7 +132,7 @@ def compose(table: Table, caller: dict, pieces: dict, limit: int = MAX_PATHS) ->
             own = len(path.needs)
             needs[:own] = [(k, table.substitute([x], cut)[0]) for k, x in needs[:own]]
             done.append(Path(conditions + _put(table, path.conditions[start:], cut), needs, lines,
-                             table.substitute(path.out, cut), path.out_names, [], known))
+                             table.substitute(path.out, cut), path.out_names, [], known, path.loose | loose))
     done.sort(key=lambda p: [not taken for _, taken in p.conditions])  # the order in which the reader meets them
     for p in done:
         left = {v for v in table.variables([*p.out, *(x for c, _ in p.conditions for x in (c.left, c.right))]) if "#" in v}

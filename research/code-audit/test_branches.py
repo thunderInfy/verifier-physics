@@ -232,9 +232,9 @@ def test_c_rules_against_the_compiler(tmp_path, body):
 
 
 @pytest.mark.parametrize("condition", ["2.0 > 1.0", "2.0 > 1.0 && a->x > 0.0"])
-def test_a_condition_the_compiler_folds_gives_an_alarm(tmp_path, condition):
+def test_a_condition_the_compiler_folds_gives_no_alarm(tmp_path, condition):
     r, _ = compare(tmp_path, f"if ({condition}) o->f = a->x; else o->f = a->y;")
-    assert r["bad"] and all("branch counts" in b for b in r["bad"])
+    assert r["bad"] == []
 
 
 def test_inputs_that_meet_nan_or_inf_are_skipped_and_counted(tmp_path):
@@ -255,12 +255,8 @@ REFUSED = [
     ("double as truth value", "if (a->x) o->f = 1.0; else o->f = 2.0;", "line 6: .*used as a condition"),
     ("negated double", "if (!a->x) o->f = 1.0; else o->f = 2.0;", "line 6: .*used as a condition"),
     ("double in &&", "if (a->x > 0.0 && a->y) o->f = 1.0; else o->f = 2.0;", "line 6: .*used as a condition"),
-    ("constant condition", "if (1) o->f = 1.0; else o->f = 2.0;", "line 6: .*used as a condition"),
     ("call as a condition", "if (fabs(a->x)) o->f = 1.0; else o->f = 2.0;", "line 6: .*used as a condition"),
     ("call of an unknown function in a comparison", "if (exp(a->x) > 0.0) o->f = 1.0; else o->f = 2.0;", "line 6: call of exp"),
-    ("comparison of integers", "if (1 < 2) o->f = 1.0; else o->f = 2.0;", "line 6: comparison of integers"),
-    ("comparison as a number", "o->f = a->x > 0.0;", "line 6: operator >"),
-    ("chained comparison", "if (0.0 < a->x < 1.0) o->f = 1.0; else o->f = 2.0;", "line 6: operator <"),
     ("?: between integers in arithmetic", "o->f = a->x * ((a->x > 0.0 ? 1 : 2) / 2);", "line 6: integer arithmetic"),
     ("integer flag from a double", "int s = a->x; o->f = 1.0;", "line 6: "),
     ("long double", "long double s = 1.0; o->f = 1.0;", "line 6: declaration of s"),

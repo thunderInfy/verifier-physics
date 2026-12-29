@@ -271,13 +271,12 @@ COMMON = "        kind = _common(left[0], right[0])\n        a, b = "
 LIBRARY = 'kind, now = "float" if fn[-1] == "f" else "double", self.path_now'
 D, F = "double x, double y, double *f", "float x, float y, double *f"
 TO_FLOAT = "float x, float y, float *f"
+KEPT = "store[key] = self._to(kind, value)"  # a store, an initial value and a returned value
 FAULTS = [  # (name, text of the reader, planted text, C text that shows it, C text with the same bits all the same or None)
-    ("rounding dropped at a store", "store[key] = self._to(store.type_of(key), value)", "store[key] = value[1]",
+    ("rounding dropped at a store", KEPT, "store[key] = value[1]",
      on(D, "float a; a = x * y; f[0] = a;"), on(F, "float a; a = x * y; f[0] = a;")),
-    ("rounding dropped at an initializer", "new[0] = self._to(kind, self._expr(st.init, env, True)) if kind",
-     "new[0] = self._expr(st.init, env, True)[1] if kind", on(D, "float a = x * y; f[0] = a;"), None),
-    ("rounding dropped at a return", 'if kind == "int" else self._to(kind, self._expr(st.expr, env, True))',
-     'if kind == "int" else self._expr(st.expr, env, True)[1]',
+    ("rounding dropped at an initializer", KEPT, "store[key] = value[1]", on(D, "float a = x * y; f[0] = a;"), None),
+    ("rounding dropped at a return", KEPT, "store[key] = value[1]",
      on(D, "f[0] = g(x);", "static float g(double x) { return x / 3.0; }"), None),
     ("rounding dropped at an argument", "value = self._to(p.kind, (kind, value))", "pass",
      on(D, "f[0] = g(x);", "static double g(float x) { return x / 3.0; }"), None),

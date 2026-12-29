@@ -5,7 +5,8 @@ Function bodies are then executed on symbols. The result is a table of expressio
 expression. Anything the reader does not know is refused by name and line; nothing is skipped or guessed. A function
 whose text would differ with the real headers, or at the optimisation levels we compile with, is refused too.
 
-Accepted: local doubles, structs of doubles (nested structs and arrays in them too), assignment, `+= -= *= /=`,
+Accepted: local doubles, structs of doubles (nested structs and arrays in them too), assignment, also `a = b = c` as a
+statement, an initial value or a returned value (see `_assigned`), `+= -= *= /=`,
 + - * /, unary minus, casts to double, `sqrt`, `fabs`, `fmin`, `fmax`, file-scope `static const double`, calls to other
 functions of the source files as a statement or inside an expression, `return` as the last statement. Parameters:
 numbers by value, pointers to structs, and `double *f` or `double u[3]`; `*f` is `f[0]`. `&x` of a local is an argument.
@@ -20,7 +21,7 @@ Powers. `extract_paths` reads `pow` and `powf` if the exponent is a constant exp
 must be positive (Path.needs), unless the exponent is a whole number; then it must not be 0 if the exponent is negative.
 
 Integers. An `int` is a number known while reading: a literal, a parameter whose value the caller of `extract` fixes,
-a local, `+ - * %` of these, or what an own `int` function returns. It can be an index, and C converts it to double
+a local, `+ - * %` of these, what an own `int` function returns, or (in `extract_paths`) a comparison, `&&`, `||` or `!`. It can be an index, and C converts it to double
 exactly. What is read holds for the fixed values only. Overflow, `% 0` and integer `/` are refused.
 
 Inputs and outputs. A const pointer is only read. A struct behind a non-const pointer is an output: every member must be
@@ -39,11 +40,14 @@ the files may not refer to the same object if one of them is written to.
 
 `extract` accepts nothing else. `extract_paths` also accepts `if`, `else`, `?:`, blocks with C scope, and `return` in a
 branch. It runs the function once per path. A condition is built from `< <= > >= == !=` between float expressions and
-calls of own `int` functions with `&& || !`; only the comparisons C would evaluate are recorded, in order. All paths are
+from int values with `&& || !`; only the comparisons C would evaluate are recorded, in order. The same expressions are
+also numbers, as in `return x > 0;` or `(a > b) * c`: each path takes one outcome of the comparison, so the value is a known
+0 or 1 there. What known integers decide is no condition (Path.known). A double is not read as a condition. All paths are
 kept, also impossible ones. The formulas are over the reals, where "not a < b" is "a >= b". With NaN that is false in C
 (both are false), so inputs that produce NaN or infinity are outside what the paths describe.
 
 Order. C fixes no order between the parts of an expression, so a function called in one may not write through a pointer.
+Comparisons in it have no effect, so their order does not matter either: the same ones are recorded, and all must hold.
 The exception is a call that is the whole initial value of a declared number, the whole right side of `=` to a local
 number, or the whole expression of a `return` (also in parentheses or under a cast). Such an expression is a full
 expression (C11 6.8p4), and nothing else in it has an effect or reads what the callee can write: the arguments are
@@ -63,6 +67,7 @@ pycparser is a development-only package: `uv run --with pycparser python ...`.
 from __future__ import annotations
 
 import copy
+import operator
 import os
 import re
 import subprocess
@@ -93,7 +98,7 @@ CFLAGS = ("-std=c11", "-O0", "-O2", "-O3", "-ffinite-math-only", "-fno-signed-ze
 MATH = {"sqrt": 1, "fabs": 1, "fmin": 2, "fmax": 2, "pow": 2}
 MATH |= {fn + "f": n for fn, n in MATH.items()}  # the same in float
 REAL = ("double", "float")
-COMPARE = ("<", "<=", ">", ">=", "==", "!=")
+COMPARE = {"<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge, "==": operator.eq, "!=": operator.ne}
 INT = (-2**31, 2**31 - 1)
 MAX_PATHS = 256
 STOP_COUNTING = 4096
@@ -106,6 +111,19 @@ def _common(a, b):
 
 def _text(node) -> str:
     return c_generator.CGenerator().visit(node)
+
+
+def _truth(node) -> bool:
+    """Whether the operator of this expression is one whose value is 0 or 1 (C11 6.5.8p6, 6.5.9p3, 6.5.13p3, 6.5.14p3,
+    6.5.3.3p5)."""
+    return isinstance(node, c_ast.BinaryOp) and (node.op in COMPARE or node.op in ("&&", "||")) \
+        or isinstance(node, c_ast.UnaryOp) and node.op == "!"
+
+
+def _fixed(node) -> bool:
+    """Whether an expression is made of literals only, so that the compiler can decide it."""
+    return isinstance(node, c_ast.Constant) or isinstance(node, (c_ast.UnaryOp, c_ast.BinaryOp, c_ast.TernaryOp)) \
+        and all(_fixed(c) for _, c in node.children())
 
 
 class _Uses(c_ast.NodeVisitor):
@@ -781,7 +799,12 @@ class CFile:
                 return False
             value = self._expr(st.rvalue, env)
             value = self._arithmetic(st.op[0], self._expr(st.lvalue, env), value)
-            self._write(self._place(st.lvalue, env, write=True), value, st)
+            now = self.path_now
+            before = now and (len(now.conditions), len(now.known))
+            place = self._place(st.lvalue, env, write=True)
+            if now and before != (len(now.conditions), len(now.known)):  # C evaluates it once, and here it was read twice
+                raise Refused(f"{_where(st)}: a condition inside the left side of {st.op}")
+            self._write(place, value, st)
         elif isinstance(st, c_ast.FuncCall):
             fn, args = self._fn(st)
             if fn in MATH:
@@ -865,30 +888,43 @@ class CFile:
         self._keep(given, 0, self._assigned(st.expr, env), st.expr)
         return kind, given[0]
 
-    def _condition(self, node, env) -> bool:
-        """The outcome of a condition on the current path. Records each comparison that C evaluates."""
+    def _condition(self, node, env, value=False) -> bool:
+        """The outcome of a condition on the current path. Records each comparison that C evaluates.
+
+        value: the outcome is used as a number, 0 or 1. The compiler may then compute a comparison without a branch, and
+        Path.loose says so. An operand of && or || is branched on also then, unless the other one is a literal."""
         if isinstance(node, c_ast.UnaryOp) and node.op == "!":
-            return not self._condition(node.expr, env)
+            return not self._condition(node.expr, env, value)
         if isinstance(node, c_ast.BinaryOp) and node.op in ("&&", "||"):
-            left = self._condition(node.left, env)
-            return left if left == (node.op == "||") else self._condition(node.right, env)
+            value = _fixed(node.left) or _fixed(node.right)
+            left = self._condition(node.left, env, value)
+            return left if left == (node.op == "||") else self._condition(node.right, env, value)
+        if isinstance(node, c_ast.TernaryOp):
+            arm = node.iftrue if self._condition(node.cond, env, _fixed(node.iftrue) and _fixed(node.iffalse)) else node.iffalse
+            return self._condition(arm, env, value)
+        if value or _fixed(node):
+            self.path_now.loose.add((node.coord.file, node.coord.line, node.coord.column, _text(node)))
         if isinstance(node, c_ast.BinaryOp) and node.op in COMPARE:
             left, right = self._expr(node.left, env), self._expr(node.right, env)
             kind = _common(left[0], right[0])
-            if kind == "int":
-                raise Refused(f"{_where(node)}: comparison of integers")
+            if kind == "int":  # decided by known numbers, so no condition on the input
+                return self._decided(node, COMPARE[node.op](self._number(left[1], node.left), self._number(right[1], node.right)))
             l, r = self._to(kind, left), self._to(kind, right)
             seen = self.path_now.conditions
             taken = self.plan[len(seen)] if len(seen) < len(self.plan) else True
             seen.append((Comparison(node.op, l, r, node.coord.line, node.coord.column,
                                     _text(node), node.coord.file), taken))
             return taken
-        if isinstance(node, c_ast.FuncCall) and self._is_int(node, env):
-            taken = self.table.nodes[self._expr(node, env)[1]][1] != 0
-            self.path_now.known.append((node.coord.file, node.coord.line, node.coord.column, taken))
-            return taken
+        if self._is_int(node, env):
+            return self._decided(node, self._number(self._known(node, env), node) != 0)
         what = f"operator {node.op}" if hasattr(node, "op") else f"expression of kind {type(node).__name__}"
-        raise Refused(f"{_where(node)}: {what} used as a condition; only comparisons of doubles and own int functions are read")
+        raise Refused(f"{_where(node)}: {what} used as a condition; only comparisons of doubles and own int functions are read, "
+                      "and other int values")
+
+    def _decided(self, node, taken: bool) -> bool:
+        """Note a condition that known integers decide."""
+        self.path_now.known.append((node.coord.file, node.coord.line, node.coord.column, _text(node), taken))
+        return taken
 
     def _kind(self, node, env):
         """The C type of a number expression without reading it: "double", "float", "int", None if it is not known. For ?:
@@ -897,6 +933,8 @@ class CFile:
             return node.type if node.type in ("int", *REAL) else None
         if isinstance(node, c_ast.Cast):
             return self._plain(node.to_type.type)
+        if _truth(node):
+            return "int"
         if isinstance(node, c_ast.TernaryOp):
             return _common(self._kind(node.iftrue, env), self._kind(node.iffalse, env))
         if isinstance(node, c_ast.UnaryOp) and node.op in ("-", "+"):
@@ -1161,12 +1199,17 @@ class CFile:
                     raise Refused(f"{_where(node)}: {fn} with {len(args)} arguments")
                 return self._math(node, fn, [self._expr(a, env) for a in args])
             return self._value(node, fn, args, env, whole)
+        if _truth(node) and self.path_now:
+            return "int", T.num(int(self._condition(node, env, True)))
         if isinstance(node, c_ast.TernaryOp) and self.path_now:
-            arm = node.iftrue if self._condition(node.cond, env) else node.iffalse
+            plain = self._is_int(node, env)  # then the compiler may find the number without a branch
+            arm = node.iftrue if self._condition(node.cond, env, plain) else node.iffalse
             value = self._expr(arm, env)
             if self._kind(arm, env) != value[0]:
                 raise Refused(f"{_where(node)}: the type of {_text(arm)} is not clear")
-            kind = self._kind(node, env) or value[0]  # None: the path through the other arm is refused, just above
+            kind = self._kind(node, env)
+            if kind is None:  # known integers may decide the condition, and then the other arm is never read
+                raise Refused(f"{_where(node)}: the type of {_text(node)} is not clear, because one arm is not read here")
             return kind, self._to(kind, value)
         what = f"operator {node.op}" if hasattr(node, "op") else f"expression of kind {type(node).__name__}"
         if isinstance(node, c_ast.Assignment):
