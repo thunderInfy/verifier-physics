@@ -1,0 +1,160 @@
+"""What `judge.py` reads from the C files, for one value of the direction: the entry function with the speed estimator left
+out, and the estimator in the variables of the entry function. Everything is in the exact view (real numbers).
+
+A path here is a dict: conds [(op, left, right, text)] with op as it holds on the path, needs [(kind, node)], out (nodes in
+the order of `names`), route "hllc" (the estimator was called) or "vacuum", at (how many conditions come before that call),
+symbols {role: node} of the estimator's outputs, est (which reading of the estimator belongs to it).
+"""
+import reals as R
+from cvalues import Refused, exact_path, exact_view
+from textbook import T
+
+ROWS = ("mass", "normal momentum", "transverse momentum", "energy")
+
+
+def component(name, W, d, g):
+    """W = (rho, normal velocity, transverse velocity, p)."""
+    if name == "rho":
+        return W[0]
+    if name == "p":
+        return W[3]
+    if name == "E":
+        return T.energy(W, g)
+    x = W[1] if int(name[1]) == (d or 0) else W[2]
+    return x if name[0] == "u" else W[0] * x
+
+
+def row_of(name, d):
+    return {"rho": 0, "E": 3}.get(name) if name in ("rho", "E") else 1 if int(name[1]) == (d or 0) else 2
+
+
+def inputs(F, WL, WR, d, g, zero, others=None):
+    """{input symbol: value}. others: values of the roles that are not part of a state."""
+    out = {}
+    for name, role in F["inputs"].items():
+        if role == "position":
+            out[name] = zero
+        elif "." in role and role.split(".")[0] in ("left", "right", "state"):
+            side, part = role.split(".")
+            W = {"left": WL, "right": WR, "state": (others or {}).get("state")}[side]
+            out[name] = component(part, W, d, g)
+        elif others and role in others:
+            out[name] = others[role]
+    return out
+
+
+def plain(p, names=None):
+    order = {n: k for k, n in enumerate(p.out_names)}
+    return {"conds": [(c.op if t else R.NOT[c.op], c.left, c.right, f"{'' if t else 'not '}{c.text} (line {c.line})")
+                      for c, t in p.conditions],
+            "needs": list(p.needs), "out": [p.out[order[n]] for n in names or p.out_names]}
+
+
+def nodes_of(p):
+    return [*p["out"], *(x for c in p["conds"] for x in c[1:3]), *(n for _, n in p["needs"])]
+
+
+def read(m, d):
+    """Never raises Refused: S["refused"] = {piece: message}, S["entry"] is None if the entry function was refused."""
+    f, t, E, P = m["cfile"], m["cfile"].table, m["entry"], m["pieces"]
+    S = {"d": d, "g": m["g"], "floors": m["floors"], "table": t, "cfile": f, "map": m, "refused": {}, "pieces": {},
+         "roles": [], "paths": None, "est": [], "notes": []}
+
+    def take(F, opaque=()):
+        return f.extract_paths(F["function"], {F["direction"]: d} if F["direction"] else None, F["outputs"], opaque)
+
+    for name, F in P.items():
+        try:
+            if name == "vacuum_test":
+                S["notes"].append("the vacuum test returns an int: it is read inside the entry function")
+                continue
+            r = take(F)
+            S["pieces"][name] = [plain(exact_path(t, p), r["out_names"]) for p in r["paths"]]
+        except Refused as e:
+            S["refused"][name] = str(e)
+    est = P["estimator"]["function"]
+    try:
+        r = take(E, [est])
+    except Refused as e:
+        S["refused"]["entry"] = str(e)
+        return S
+    S["names"] = sorted(r["out_names"], key=lambda n: row_of(E["out"][n].split(".")[1], d))
+    S["paths"], seen = [], {}
+    for k, p in enumerate(r["paths"]):
+        q = plain(exact_path(t, p), S["names"])
+        calls = [c for c in p.calls if c.function == est]
+        q.update(k=k, route="hllc" if calls else "vacuum", at=len(q["conds"]), symbols={}, est=None)
+        if len(calls) > 1:
+            S["notes"].append(f"path {k} calls the estimator {len(calls)} times: only the last call is judged")
+        if calls:
+            c = calls[-1]
+            q["at"] = c.at
+            before = {n: exact_view(t, [x])[0] for a in c.arguments for n, x in _given(a) if x is not None}
+            q["symbols"] = {P["estimator"]["out"][n]: x for a in c.arguments for n, x in a.after.items()
+                            if n in P["estimator"]["out"]}
+            key = tuple(sorted(before.items())), tuple(c[:3] for c in q["conds"][:c.at])
+            if key not in seen:
+                seen[key] = len(S["est"])
+                S["est"].append({"before": before, "pre": q["conds"][:c.at], "paths": _composed(S, before)})
+            q["est"] = seen[key]
+        S["paths"].append(q)
+    S["arguments"] = _arguments(S, take, est)
+    return S
+
+
+def _given(a):
+    if a.before:
+        return a.before.items()
+    return [(a.name, a.value)] if a.value is not None else []
+
+
+def _composed(S, before):
+    """The estimator's paths with its inputs replaced by what the entry function passes."""
+    t = S["table"]
+    if "estimator" not in S["pieces"]:
+        return None
+    var = {n[1]: i for i, n in enumerate(t.nodes) if n[0] == "var"}
+    env = {var[n]: x for n, x in before.items() if n in var}
+    out, names = [], list(S["map"]["pieces"]["estimator"]["out"])
+    order = None
+    for k, p in enumerate(S["pieces"]["estimator"]):
+        roots = nodes_of(p)
+        new = iter(exact_view(t, t.substitute(roots, env)))
+        q = {"k": k, "out": [next(new) for _ in p["out"]],
+             "conds": [(c[0], next(new), next(new), c[3]) for c in p["conds"]], "needs": [(kind, next(new)) for kind, _ in p["needs"]]}
+        order = order or _names(S, "estimator")
+        q["role"] = {S["map"]["pieces"]["estimator"]["out"][n]: x for n, x in zip(order, q["out"])}
+        out.append(q)
+    assert names
+    return out
+
+
+def _names(S, piece):
+    F, f = S["map"]["pieces"][piece], S["cfile"]
+    r = f.extract_paths(F["function"], {F["direction"]: S["d"]} if F["direction"] else None, F["outputs"], [])
+    return list(r["out_names"])
+
+
+def _arguments(S, take, est):
+    """[(piece, role, node, estimator symbols)]: what each piece receives in the entry function, to check the mapping."""
+    P, out, t = S["map"]["pieces"], [], S["table"]
+    opaque = [est, *(P[n]["function"] for n in ("sampler", "vacuum_solution", "state_to_flux")
+                     if n in P and P[n]["function"] != S["map"]["entry"]["function"])]
+    try:
+        r = take(S["map"]["entry"], opaque)
+    except Refused as e:
+        S["notes"].append(f"the arguments of the pieces were not checked: {e}")
+        return out
+    by = {P[n]["function"]: n for n in P}
+    for p in r["paths"]:
+        symbols = {role: x for c in p.calls if c.function == est for a in c.arguments for n, x in a.after.items()
+                   for role in [P["estimator"]["out"].get(n)] if role}
+        for c in p.calls:
+            F = P[by[c.function]]
+            for a in c.arguments:
+                for n, x in _given(a):
+                    if x is not None and n in F["inputs"]:
+                        item = (by[c.function], F["inputs"][n], exact_view(t, [x])[0], tuple(sorted(symbols.items())))
+                        if item not in out:
+                            out.append(item)
+    return out

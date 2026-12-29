@@ -11,7 +11,7 @@ state satisfies all facts. fmin, fmax and fabs are split into their cases (`case
 import os
 import sys
 from fractions import Fraction as Q
-from itertools import product
+from functools import lru_cache
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if os.path.dirname(HERE) not in sys.path:
@@ -23,7 +23,7 @@ from sympy.polys.fields import field  # noqa: E402
 import surfaces  # noqa: E402
 from algebra import Ring  # noqa: E402
 
-POS, REAL = ["rL", "aL", "rR", "aR", "dL", "dR"], ["uL", "vL", "uR", "vR", "Ss", "sh"]
+POS, REAL = ["rL", "aL", "rR", "aR", "dL", "dR", "kk", "ss"], ["uL", "vL", "uR", "vR", "Ss", "sh"]
 SPARE = 24
 NAMES = POS + REAL + [f"{k}{i}" for k in "tnc" for i in range(SPARE)]  # t > 0, n >= 0, c any sign
 SIGNS = {n: "pos" if n in POS or n[0] == "t" else "nonneg" if n[0] == "n" else "real" for n in NAMES}
@@ -55,8 +55,8 @@ def num(q):
     return F(QQ(q.numerator, q.denominator))
 
 
-def context():
-    return {"letters": {}, "used": {"t": 0, "n": 0, "c": 0}, "relation": {}, "cut": {}}
+def context(terms=0):
+    return {"letters": {}, "used": {"t": 0, "n": 0, "c": 0}, "relation": {}, "raw": {}, "scale": {}, "terms": terms}
 
 
 def fresh(ctx, kind):
@@ -92,43 +92,63 @@ def to_ring(p):
 def polynomial(x):
     """A polynomial with the sign of x wherever x is defined."""
     s = one_sign(x.denom)
-    return x.numer * s if s else x.numer * x.denom
+    p = x.numer * s if s else x.numer * x.denom
+    if not p:
+        return p
+    low = [min(m[i] for m in p.monoms()) if SIGNS[n] == "pos" else 0 for i, n in enumerate(NAMES)]  # positive factors
+    return p.ring.from_dict({tuple(a - b for a, b in zip(m, low)): c for m, c in p.terms()}) if any(low) else p
 
 
 def letters(p):
     return {NAMES[i] for m in p.monoms() for i, e in enumerate(m) if e}
 
 
+MEMO = {}
+
+
 def impossible(ctx, facts, extra=()) -> bool:
-    ps = [(polynomial(x), rel) for x, rel in (*facts, *extra)]
+    """True only if no real values of the letters satisfy all facts. False says nothing."""
+    ps = list({(polynomial(x), rel): None for x, rel in (*facts, *extra)})
     for p, rel in ps:  # the quick ones
         if p.is_ground:
             c = p.coeff(1) if p else 0
             if not {">": c > 0, ">=": c >= 0, "=": c == 0, "!=": c != 0}[rel]:
                 return True
     ps = [(p, rel) for p, rel in ps if not p.is_ground]
-    ps = list({(p, rel): None for p, rel in ps})
-    base = [(to_ring(p), rel) for p, rel in ps]
-    if surfaces.infeasible(RING, base):
+    if any(rel == ">" and (-p, r) in ps for p, rel in ps for r in (">", ">=", "=")):
         return True
-    seen, todo = [], set().union(*[letters(p) for p, _ in ps]) if ps else set()
+    seen, todo = {}, set().union(*[letters(p) for p, _ in ps]) if ps else set()
     while todo:
         n = todo.pop()
         if n in ctx["relation"] and n not in seen:
-            seen.append(n)
+            seen[n] = ctx["relation"][n], tuple(ctx["scale"][n])
             B, _ = ctx["relation"][n]
             todo |= letters(B.numer) | letters(B.denom)
-    if not seen or len(seen) > 4:
-        return False
-    choices = []
-    for n in seen:
-        B, q = ctx["relation"][n]
-        t = G[n]
-        same = [(polynomial(t**q - B), "=")] if q == 2 else []
-        choices.append([[(polynomial(t - 1), ">="), (polynomial(B - 1), ">="), *same],
-                        [(polynomial(1 - t), ">="), (polynomial(1 - B), ">="), *same]])
-    return all(surfaces.infeasible(RING, base + [(to_ring(p), rel) for part in c for p, rel in part])
-               for c in product(*choices))
+    key = frozenset(ps), frozenset(seen.items())
+    if key not in MEMO:
+        if len(MEMO) > 200000:
+            MEMO.clear()
+        MEMO[key] = _impossible([(to_ring(p), rel) for p, rel in ps], seen)
+    return MEMO[key]
+
+
+def _impossible(base, seen):
+    if surfaces.infeasible(RING, base):
+        return True
+    parts = [_split(n, B, q, m) for n, ((B, q), scales) in sorted(seen.items()) for m in scales]
+    square = [x for _, two in parts for x in two]
+    if square and surfaces.infeasible(RING, base + square):
+        return True
+    return any(all(surfaces.infeasible(RING, base + c) for c in two) for two, _ in parts)
+
+
+@lru_cache(None)
+def _split(n, B, q, m):
+    """The letter n with n^q = B, against 1/m: [[facts if not below], [facts if not above]], and n^2 = B if q = 2."""
+    x, y = m * G[n] - 1, m**q * B - 1
+    both = [[(x, ">="), (y, ">=")], [(-x, ">="), (-y, ">=")]]
+    return ([[(to_ring(polynomial(p)), rel) for p, rel in part] for part in both],
+            [(to_ring(polynomial(G[n]**2 - B)), "=")] if q == 2 and m == 1 else [])
 
 
 # ---------------------------------------------------------------- roots and powers
@@ -165,7 +185,7 @@ def rational_root(c, q):
     return Q(*out)
 
 
-def power(ctx, x, e):
+def power(ctx, x, e, facts=()):
     """x^e for x >= 0 (x > 0 if e < 0): that x has this sign is checked with the other needs of the path."""
     e = Q(e)
     if x == 0:
@@ -183,7 +203,7 @@ def power(ctx, x, e):
                 low[i] = 0
             elif n in ctx["relation"]:
                 B, r = ctx["relation"][n]
-                out *= power(ctx, B, Q(k * sign, r) * e)
+                out *= power(ctx, B, Q(k * sign, r) * e, facts)
             elif (k * e).denominator == 1:
                 out *= G[n] ** int(k * e * sign)
             else:
@@ -198,21 +218,26 @@ def power(ctx, x, e):
         rest *= F(p) ** sign
     if rest == 1:
         return out
-    if rest.is_ground if hasattr(rest, "is_ground") else False:
-        pass
-    key = (rest, q)
+    positive = one_sign(rest.numer) * one_sign(rest.denom) > 0 or facts and impossible(ctx, facts, [(-rest, ">=")])
+    key = (rest, q, bool(positive))
     if key not in ctx["letters"]:
-        n = fresh(ctx, "t" if one_sign(rest.numer) * one_sign(rest.denom) > 0 else "n")
+        n = fresh(ctx, "t" if positive else "n")
         ctx["letters"][key] = G[n]
-        ctx["relation"][n] = (rest, q)
+        ctx["relation"][n], ctx["scale"][n] = (rest, q), [F(1)]
+    n = next(iter(letters(ctx["letters"][key].numer)))
+    if e == Q(1, q) and out not in ctx["scale"][n] and len(ctx["scale"][n]) < 3:
+        ctx["scale"][n] = [*ctx["scale"][n], out]
     return reduced(ctx, out * ctx["letters"][key] ** int(e * q))
 
 
 # ---------------------------------------------------------------- formulas
 
-def evaluate(ctx, table, roots, env, facts=(), given=None, same=()):
+def evaluate(ctx, table, roots, env, facts=(), given=None, same=(), twin=None):
     """Values of the nodes. given: {node: value} used instead of the node's own formula. same: (value, letter) pairs, a
-    node with that value is replaced by the letter. Raises Split when an fmin, fmax or fabs is not decided by the facts."""
+    node with that value is replaced by the letter. Raises Split when an fmin, fmax or fabs is not decided by the facts.
+    With ctx["terms"] a longer value is replaced by a free letter (positive if the value is): this only makes a claim more
+    general. twin: values of the same nodes at other states; where such a value got a letter and the value here is a
+    constant times it, the same constant times the letter is used."""
     val = dict(given or {})
     facts = list(facts)
     stack = [(r, False) for r in reversed(roots)]
@@ -246,9 +271,9 @@ def evaluate(ctx, table, roots, env, facts=(), given=None, same=()):
         elif op == "neg":
             v = -x[0]
         elif op == "sqrt":
-            v = power(ctx, x[0], Q(1, 2))
+            v = power(ctx, x[0], Q(1, 2), facts)
         elif op == "pow":
-            v = power(ctx, x[0], table.nodes[a[1]][1])
+            v = power(ctx, x[0], table.nodes[a[1]][1], facts)
         elif op in ("fmin", "fmax", "fabs"):
             y = x[1] if op != "fabs" else -x[0]
             d = x[0] - y  # fmax and fabs: the first if d >= 0
@@ -265,8 +290,54 @@ def evaluate(ctx, table, roots, env, facts=(), given=None, same=()):
         for w, letter in same:
             if v == w:
                 v = letter
+        if twin and i in ctx["raw"]:
+            c = v / ctx["raw"][i]
+            if letters(c.numer) | letters(c.denom) <= {"kk", "ss"}:
+                v = c * twin[i]
+        elif ctx["terms"] and op not in ("num", "var") and len(v.numer) + len(v.denom) > ctx["terms"]:
+            key = (v, "value")
+            if key not in ctx["letters"]:
+                ctx["letters"][key] = G[fresh(ctx, "t" if one_sign(v.numer) * one_sign(v.denom) > 0 else "c")]
+            ctx["raw"][i], v = v, ctx["letters"][key]
         val[i] = v
     return val
+
+
+def walk(ctx, table, conds, roots, env, facts=(), given=None, same=(), close=False, cache=None, limit=128):
+    """[(ctx, values, facts)] of a path, its conditions taken in order; a case that no state reaches ends at once.
+    close: the conditions hold in the limit (> becomes >=). cache: shared by paths that begin with the same conditions,
+    with everything else equal."""
+    cache = {} if cache is None else cache
+
+    def go(states, roots, cond=None):
+        out, stack = [], list(states)
+        while stack:
+            c, val, f = stack.pop()
+            c = {k: dict(x) if isinstance(x, dict) else x for k, x in c.items()}
+            try:
+                val = evaluate(c, table, roots, env, f, val, same)
+            except Split as s:
+                stack += [(c, val, f + [x]) for x in s.facts if not impossible(c, f, [x])]
+            else:
+                if cond:
+                    x = compare(cond[0], val[cond[1]] - val[cond[2]])
+                    f = f + [closed(x) if close else x]
+                    if impossible(c, f):
+                        continue
+                out.append((c, val, f))
+            if len(stack) + len(out) > limit:
+                raise Unproved(f"more than {limit} cases of fmin, fmax and fabs")
+        return out
+
+    states = [(ctx, dict(given or {}), list(facts))]
+    for k, cond in enumerate(conds):
+        key = tuple(c[:3] for c in conds[:k + 1])
+        if key not in cache:
+            cache[key] = go(states, list(cond[1:3]), cond)
+        states = cache[key]
+        if not states:
+            return []
+    return [x for x in go(states, roots) if conds or not impossible(x[0], x[2])]
 
 
 def cases(ctx, table, roots, env, facts=(), given=None, same=(), limit=128):
@@ -283,9 +354,9 @@ def cases(ctx, table, roots, env, facts=(), given=None, same=(), limit=128):
     return out
 
 
-def fact(c, taken, val):
-    sign, rel = OPS[c.op if taken else NOT[c.op]]
-    d = val[c.left] - val[c.right]
+def compare(op, d):
+    """The fact "left op right", where d = left - right."""
+    sign, rel = OPS[op]
     return (d if sign > 0 else -d), rel
 
 
