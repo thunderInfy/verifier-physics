@@ -47,7 +47,9 @@ def disagreements(tmp_path, original: CFile, results: dict, samples=300) -> tupl
     """Compare results of extract_paths, {function: (table, result)}, with the compiled original at -O0 and -O2.
     Returns the disagreements and the number of inputs that each function was compared on."""
     where = tmp_path / f"build{len(list(tmp_path.iterdir()))}"
-    builds = {o: Compiled(original, list(results), [], str(where / o[1:]), (o,), outputs=()) for o in ("-O0", "-O2")}
+    fixed = {k: v for _, r in results.values() for k, v in r["fixed"].items()}
+    writes = {p for _, r in results.values() for p in r["outputs"]}
+    builds = {o: Compiled(original, list(results), [], str(where / o[1:]), (o,), (), fixed, writes) for o in ("-O0", "-O2")}
     bad, used = [], {}
     for fn, (table, r) in results.items():
         rng = random.Random(4)
@@ -89,7 +91,7 @@ def test_example_agrees_with_the_compiled_code(rows, name):
 
 @pytest.mark.parametrize("name", CASES)
 def test_example_at_edge_values(tmp_path, name):
-    f, r = branches.read(SOUND, "sound_flux", CASES[name].get("defines", ()))
+    f, r = branches.read(EXAMPLES, CASES[name])
     bad, used = disagreements(tmp_path, f, {"sound_flux": (f.table, r)}, 900)
     assert bad == [] and used["sound_flux"] > 100
 
@@ -106,7 +108,7 @@ def test_the_options_change_the_formula():
     signs = dict.fromkeys(c["positive"], "pos")
     options = [(), ("DAMP=0.5",), ("CENTRAL",)]
     for mine in options:
-        f, r = branches.read(SOUND, "sound_flux", mine)
+        f, r = branches.read(EXAMPLES, {**c, "defines": mine})
         for theirs in options:
             bad = branches.test_paths(CFile(SOUND, defines=theirs), "sound_flux", f.table, r["paths"], r["names"], signs, 40)["bad"]
             assert bool(bad) == (mine != theirs)
@@ -192,7 +194,7 @@ def on(params, body, before=""):
 
 U = "const double u[3], double *f"
 REFUSED = [
-    ("index is an expression", on(U, "f[0] = u[1 + 1];"), "line 7: index 1 \\+ 1 is not a decimal integer literal"),
+    ("index is an expression outside the size", on(U, "f[0] = u[1 + 2];"), "line 7: index 3 is outside u"),
     ("index is a parameter", on("const double *u, double i, double *f", "f[0] = u[i];"), "line 7: index i is not"),
     ("negative index", on(U, "f[0] = u[-1];"), "line 7: index -1 is not"),
     ("octal index", on("const double *u, double *f", "f[0] = u[010];"), "line 7: index 010 is not"),
@@ -202,8 +204,8 @@ REFUSED = [
     ("write outside the size", on("double x, double f[1]", "f[0] = x; f[1] = x;"), "line 7: index 1 is outside f"),
     ("index outside the size of the caller", on(U, "g(u, f);", "static void g(const double *v, double *f) { f[0] = v[3]; }"),
      "line 5: index 3 is outside v, declared with 3"),
-    ("star", on(U, "f[0] = *u;"), "line 7: operator \\*"),
-    ("write through a star", on(U, "*f = u[0];"), "line 7: operator \\* on the left"),
+    ("star of a double", on(U, "f[0] = *f[1];"), "line 7: operator \\*"),
+    ("write through a star of a double", on("double x, double *f", "f[0] = x; *x = x;"), "line 7: index on something that is not an array"),
     ("pointer arithmetic", on(U, "f[0] = *(u + 1);"), "line 7: operator \\*"),
     ("pointer arithmetic as an argument", on(U, "g(u + 1, f);", "static void g(const double *v, double *f) { f[0] = v[0]; }"),
      "line 7: pointer argument that is neither"),

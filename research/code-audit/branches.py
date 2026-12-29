@@ -27,6 +27,7 @@ from fractions import Fraction
 import surfaces
 from algebra import Ring, Unsupported
 from creader import CFile, Path, describe
+from cvalues import place
 from evaluate import Compiled, Irrational, _run, exact
 from plants import plant
 
@@ -128,7 +129,7 @@ def make_inputs(table, paths, names, signs, samples: int, seed=1) -> list[dict]:
     prefixes = {}
     for p in paths:
         for k, (c, _) in enumerate(p.conditions):
-            prefixes[tuple((d.line, d.column, t) for d, t in p.conditions[:k]) + (c,)] = (Path(p.conditions[:k], [], [], []), c)
+            prefixes[tuple((d.file, d.line, d.column, t) for d, t in p.conditions[:k]) + (c,)] = (Path(p.conditions[:k], [], [], []), c)
     for before, c in prefixes.values():
         movable = [v for v in names if v in table.variables([c.left, c.right])]
         made = 0
@@ -152,34 +153,36 @@ def make_inputs(table, paths, names, signs, samples: int, seed=1) -> list[dict]:
 class Counted:
     """The original at -O0 with gcov counters."""
 
-    def __init__(self, cfile: CFile, function: str, build: str, outputs=None):
-        self.dir, self.source, self.function = os.path.abspath(build), cfile.path, function
+    def __init__(self, cfile: CFile, function: str, build: str, outputs=None, fixed=None, writes=None):
+        self.dir, self.function = os.path.abspath(build), function
+        files = {f.coord.file for f in cfile.functions.values()}
+        self.files = {os.path.realpath(f or cfile.path): f for f in files}  # path: name in the coordinates of the reader
         os.makedirs(self.dir)
         with open(os.path.join(self.dir, "dump.c"), "w") as f:
             f.write(DUMP)
         self.code = Compiled(cfile, [function], [], self.dir, ("-O0", "--coverage", os.path.join(self.dir, "dump.c")),
-                             outputs)
+                             outputs, fixed, writes)
 
     def counts(self, envs):
-        """(outputs, {line: executions}, {line: [(count, count) of every two-way branch]}) for these inputs."""
+        """(outputs, {(file, line): executions}, {(file, line): [(count, count) of every two-way branch]})"""
         for f in glob.glob(os.path.join(self.dir, "*.gcda")):
             os.remove(f)
         self.code.lib.audit_reset()
         out = [self.code.call(self.function, e) for e in envs]
         self.code.lib.audit_dump()
-        data, = glob.glob(os.path.join(self.dir, "*_wrap.gcda"))
-        subprocess.run(["gcov", "-b", "-c", "--json-format", os.path.basename(data)], cwd=self.dir, check=True,
-                       capture_output=True)
-        found, = glob.glob(os.path.join(self.dir, "*_wrap*.gcov.json.gz"))
-        with gzip.open(found) as f:
-            report = json.load(f)
+        data = [os.path.basename(f) for f in glob.glob(os.path.join(self.dir, "*.gcda"))]
+        subprocess.run(["gcov", "-b", "-c", "--json-format", *data], cwd=self.dir, check=True, capture_output=True)
         lines, pairs = Counter(), {}
-        for part in report["files"]:
-            if os.path.abspath(os.path.join(self.dir, part["file"])) == self.source:
-                for x in part["lines"]:
-                    lines[x["line_number"]] += x["count"]
+        for found in glob.glob(os.path.join(self.dir, "*.gcov.json.gz")):
+            with gzip.open(found) as f:
+                report = json.load(f)
+            for part in report["files"]:
+                file = self.files.get(os.path.realpath(os.path.join(self.dir, part["file"])))
+                for x in part["lines"] if file is not None else ():
+                    at = file, x["line_number"]
+                    lines[at] += x["count"]
                     n = [b["count"] for b in x["branches"]]
-                    pairs.setdefault(x["line_number"], []).extend(zip(n[::2], n[1::2], strict=True))
+                    pairs.setdefault(at, []).extend(zip(n[::2], n[1::2], strict=True))
         return out, lines, pairs
 
 
@@ -190,11 +193,12 @@ def compare_counts(groups: list) -> tuple[int, list[str]]:
     count vectors, with one entry per path."""
     want, plain, busy, have, bad = {}, {}, set(), {}, []
     for g, (path, n, _, pairs) in enumerate(groups):
-        for c, taken in path.conditions:
-            v = want.setdefault((c.line, c.column), ([0] * len(groups), [0] * len(groups)))
+        decided = [(c.file, c.line, c.column, taken) for c, taken in path.conditions] + path.known
+        for file, line, column, taken in decided:
+            v = want.setdefault(((file, line), column), ([0] * len(groups), [0] * len(groups)))
             v[0 if taken else 1][g] += n
-        for at in path.lines:
-            plain.setdefault(at, [0] * len(groups))[g] += n
+        for file, line, column in path.lines:
+            plain.setdefault(((file, line), column), [0] * len(groups))[g] += n
         for line, found in pairs.items():
             for k, two in enumerate(found):
                 for a, x in enumerate(two):
@@ -206,19 +210,19 @@ def compare_counts(groups: list) -> tuple[int, list[str]]:
         busy.add(line)
         checked += len(w)
         if w != h:
-            bad.append(f"line {line}: branch counts {h} in the compiled code, {w} predicted")
+            bad.append(f"{place(*line[::-1])}: branch counts {h} in the compiled code, {w} predicted")
     for line in sorted({i for i, _ in plain} - busy):
         at = [v for (i, _), v in plain.items() if i == line]
         measured = [ls.get(line) for _, _, ls, _ in groups]
         if len(at) == 1 and None not in measured:
             checked += 1
             if measured != at[0]:
-                bad.append(f"line {line}: executed {measured} times in the compiled code, {at[0]} predicted")
+                bad.append(f"{place(*line[::-1])}: executed {measured} times in the compiled code, {at[0]} predicted")
     return checked, bad
 
 
 # the path test -----------------------------------------------------------------------------------------------------
-def test_paths(original: CFile, function: str, table, paths, names, signs, samples=1500) -> dict:
+def test_paths(original: CFile, function: str, table, paths, names, signs, samples=1500, fixed=None, writes=None) -> dict:
     """Compare the paths with the compiled original on many inputs. Every disagreement is in "bad"."""
     envs = make_inputs(table, paths, names, signs, samples)
     groups: list[list] = [[] for _ in paths]
@@ -227,8 +231,8 @@ def test_paths(original: CFile, function: str, table, paths, names, signs, sampl
     loose = [any(table.nodes[i][0] in ("fmin", "fmax") for i in table.reach(p.out)) for p in paths]
     with tempfile.TemporaryDirectory() as tmp:
         outputs = paths[0].out_names
-        fast = Compiled(original, [function], [], os.path.join(tmp, "fast"), outputs=outputs)
-        slow = Counted(original, function, os.path.join(tmp, "slow"), outputs)
+        fast = Compiled(original, [function], [], os.path.join(tmp, "fast"), (), outputs, fixed, writes)
+        slow = Counted(original, function, os.path.join(tmp, "slow"), outputs, fixed, writes)
         for env in envs:
             try:
                 hit, memo = classify(table, paths, env)
@@ -260,7 +264,7 @@ def test_paths(original: CFile, function: str, table, paths, names, signs, sampl
 
 
 def named_facts(ring, table, conditions, closed=False) -> list:
-    return [(f"line {c.line}: {c.text} is {str(t).lower()}", surfaces.fact(ring, table, c, t, closed))
+    return [(f"{place(c.line, c.file)}: {c.text} is {str(t).lower()}", surfaces.fact(ring, table, c, t, closed))
             for c, t in conditions]
 
 
@@ -277,11 +281,11 @@ def not_hit(table, paths, signs, report) -> list[dict]:
             seen.add(key)
             for s, (op, word) in enumerate(SIDES):
                 if not report["ties"].get(key, [0, 0, 0])[s]:
-                    here = type(c)(op, c.left, c.right, c.line, c.column, f"{c.text}, with the left side {word}")
+                    here = type(c)(op, c.left, c.right, c.line, c.column, f"{c.text}, with the left side {word}", c.file)
                     facts = named_facts(ring, table, p.conditions[:j])
-                    facts.append((f"line {c.line}: left {word} in {c.text}", surfaces.fact(ring, table, here, True)))
+                    facts.append((f"{place(c.line, c.file)}: left {word} in {c.text}", surfaces.fact(ring, table, here, True)))
                     why = surfaces.contradiction(ring, facts)
-                    out.append({"what": f"{word} in line {c.line}: {c.text}, after: {describe(p.conditions[:j])}",
+                    out.append({"what": f"{word} in {place(c.line, c.file)}: {c.text}, after: {describe(p.conditions[:j])}",
                                 "impossible": why})
         if not report["per path"][k]:
             why = surfaces.contradiction(ring, named_facts(ring, table, p.conditions))
@@ -369,7 +373,7 @@ def near(table, code, function, paths, n, env, want, names, signs):
     return None
 
 
-def meet(original: CFile, function, table, paths, names, signs, envs) -> list[dict]:
+def meet(original: CFile, function, table, paths, names, signs, envs, fixed=None, writes=None) -> list[dict]:
     """One verdict for every pair of paths, about the states where the first comparison they decide differently is
     defined and a tie, inside the closed conditions of both. Paths shown impossible are left out.
 
@@ -381,7 +385,7 @@ def meet(original: CFile, function, table, paths, names, signs, envs) -> list[di
     points = [{v: Fraction(x) for v, x in zip(names, s)} for s in sorted(simple)]
     random.Random(2).shuffle(points)  # sorted points would put all states of one kind first
     with tempfile.TemporaryDirectory() as tmp:
-        code = Compiled(original, [function], [], tmp, outputs=paths[0].out_names)
+        code = Compiled(original, [function], [], tmp, (), paths[0].out_names, fixed, writes)
         live = [i for i, p in enumerate(paths) if not surfaces.contradiction(ring, named_facts(ring, table, p.conditions))]
         for i in live:
             for j in live[live.index(i) + 1:]:
@@ -397,7 +401,7 @@ def meet(original: CFile, function, table, paths, names, signs, envs) -> list[di
                     reason = ""
                 except Unsupported as e:
                     reason = f"the surface is outside the algebra: {e}"
-                row = {"paths": (i + 1, j + 1), "surface": f"line {c.line}: {c.text}"}
+                row = {"paths": (i + 1, j + 1), "surface": f"{place(c.line, c.file)}: {c.text}"}
                 found, limit = search(table, code, function, paths, i, j, k, points, names, signs)
                 if (found or limit) and why:
                     raise AssertionError(f"{row}: shown not to meet, but they do at {found or limit}")
@@ -414,39 +418,51 @@ def meet(original: CFile, function, table, paths, names, signs, envs) -> list[di
 
 
 # whole cases and planted faults ------------------------------------------------------------------------------------
-def read(path: str, function: str, defines=()):
-    """(file, result of extract_paths)"""
-    f = CFile(path, defines=defines)
-    return f, f.extract_paths(function)
+def load(base: str, case: dict) -> CFile:
+    """The files of a case, which are named relative to base."""
+    there = [[os.path.join(base, x) for x in case.get(k, ())] for k in ("sources", "include")]
+    return CFile(os.path.join(base, case["file"]), None, case.get("defines", ()), *there)
+
+
+def read(base: str, case: dict):
+    """(files, result of extract_paths)"""
+    f = load(base, case)
+    return f, f.extract_paths(case["function"], case.get("fixed"), case.get("outputs"))
 
 
 def run_case(job) -> dict:
     base, case, samples = job
     signs = {**dict.fromkeys(case.get("positive", []), "pos"), **dict.fromkeys(case.get("nonneg", []), "nonneg")}
-    f, result = read(os.path.join(base, case["file"]), case["function"], case.get("defines", ()))
+    f, result = read(base, case)
+    given = result["fixed"], result["outputs"]
     paths, names = result["paths"], result["names"]
-    r = test_paths(f, case["function"], f.table, paths, names, signs, samples)
+    r = test_paths(f, case["function"], f.table, paths, names, signs, samples, *given)
     r["not hit"] = not_hit(f.table, paths, signs, r)
-    r["meet"] = meet(f, case["function"], f.table, paths, names, signs, r.pop("envs"))
+    r["meet"] = meet(f, case["function"], f.table, paths, names, signs, r.pop("envs"), *given)
     r["ties"] = [[" ".join(map(str, k)) or "start", *v] for k, v in r["ties"].items()]
-    return {"file": case.get("name", case["file"]), "defines": result["defines"], "assumes": result["assumes"], "names": [p.name() for p in paths], **r}
+    return {"file": case.get("name", case["file"]), "defines": result["defines"], "fixed": result["fixed"],
+            "assumes": result["assumes"], "names": [p.name() for p in paths], **r}
 
 
 def run_plant(job) -> dict:
     """Read formulas from a changed copy of the C file and test them against the unchanged original."""
     base, case, item, samples = job
     signs = {**dict.fromkeys(case.get("positive", []), "pos"), **dict.fromkeys(case.get("nonneg", []), "nonneg")}
-    source = os.path.join(base, case["file"])
-    with open(source) as f:
+    name = item.get("file", case["file"])  # the source file to change
+    with open(os.path.join(base, name)) as f:
         text = plant(f.read(), item)
     with tempfile.TemporaryDirectory() as tmp:
-        with open(os.path.join(tmp, case["file"]), "w") as f:
+        with open(os.path.join(tmp, os.path.basename(name)), "w") as f:
             f.write(text)
-        changed, result = read(os.path.join(tmp, case["file"]), case["function"], case.get("defines", ()))
-    bad = test_paths(CFile(source, defines=case.get("defines", ())), case["function"], changed.table, result["paths"],
-                     result["names"], signs, samples)["bad"]
+        absolute = {k: [os.path.join(tmp if x == name else base, os.path.basename(x) if x == name else x)
+                        for x in case.get(k, ())] for k in ("sources", "include")}
+        main = os.path.join(tmp, os.path.basename(name)) if name == case["file"] else os.path.join(base, case["file"])
+        absolute["include"].append(os.path.dirname(os.path.join(base, name)))  # for #include "..." in the copy
+        changed, result = read("", {**case, **absolute, "file": main})
+    bad = test_paths(load(base, case), case["function"], changed.table, result["paths"], result["names"], signs, samples,
+                     result["fixed"], result["outputs"])["bad"]
     kinds = {"values": any("formula" in b for b in bad), "partition": any("all conditions" in b for b in bad),
-             "counts": any(b.startswith("line") for b in bad)}
+             "counts": any(": branch counts" in b or ": executed" in b for b in bad)}
     return {"name": item["name"], "caught by": [k for k, v in kinds.items() if v], "first": bad[:1]}
 
 
@@ -474,6 +490,8 @@ def main():
               f"{r['counts checked']} gcov counts checked")
         if r["defines"]:
             print("  only for the options", *(f"-D {d}" for d in r["defines"]))
+        if r["fixed"]:
+            print("  only for", *(f"{k} = {v}" for k, v in r["fixed"].items()))
         for x in r["assumes"]:
             print("  only if", " and ".join(x["apart"]), "do not overlap:", x["why"])
         for name, n in zip(r["names"], r["per path"]):

@@ -162,7 +162,7 @@ def test_planted_fault_is_caught(results, name):
 def path_test(file, change):
     c = CASES[file]
     signs = {**dict.fromkeys(c.get("positive", []), "pos"), **dict.fromkeys(c.get("nonneg", []), "nonneg")}
-    f, r = branches.read(os.path.join(EXAMPLES, file), c["function"])
+    f, r = branches.read(EXAMPLES, c)
     change(f.table, r["paths"])
     return branches.test_paths(f, c["function"], f.table, r["paths"], r["names"], signs, 200)["bad"]
 
@@ -262,7 +262,7 @@ REFUSED = [
     ("comparison as a number", "o->f = a->x > 0.0;", "line 6: operator >"),
     ("chained comparison", "if (0.0 < a->x < 1.0) o->f = 1.0; else o->f = 2.0;", "line 6: operator <"),
     ("?: between integers in arithmetic", "o->f = a->x * ((a->x > 0.0 ? 1 : 2) / 2);", "line 6: integer arithmetic"),
-    ("integer flag", "int s = 1; o->f = 1.0;", "line 6: declaration of s"),
+    ("integer flag from a double", "int s = a->x; o->f = 1.0;", "line 6: "),
     ("float", "float s = 1.0f; o->f = 1.0;", "line 6: declaration of s"),
     ("array", "double s[2]; o->f = 1.0;", "line 6: declaration of s"),
     ("function pointer", "double (*s)(double) = sqrt; o->f = 1.0;", "line 6: declaration of s"),
@@ -299,9 +299,10 @@ def test_256_paths_are_read(tmp_path):
     assert len(paths_of(tmp_path, OK + " if (a->x > 0.0) o->f = 2.0;" * 8)[1]) == 256
 
 
-def test_a_branch_that_returns_a_value_in_a_called_function_is_refused(tmp_path):
-    with pytest.raises(Refused, match="call of g inside an expression"):
-        paths_of(tmp_path, "o->f = g(a);", "static double g(const given *a) { if (a->x > 0.0) return 1.0; return 2.0; }\n")
+def test_a_branch_that_returns_a_value_in_a_called_function_is_a_path_of_the_caller(tmp_path):
+    g = "static double g(const given *a) { if (a->x > 0.0) return 1.0; return 2.0; }\n"
+    f, paths = paths_of(tmp_path, "o->f = g(a);", g)
+    assert [f.table.nodes[p.out[0]] for p in paths] == [("num", 1), ("num", 2)]
 
 
 # exact reasoning ---------------------------------------------------------------------------------------------------
