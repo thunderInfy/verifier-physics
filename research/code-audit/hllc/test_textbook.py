@@ -91,3 +91,83 @@ def test_h10_side_remarks():
     D = d_at_rest(1, 2)
     assert t.roots_real(D, True) and not t.diagonalizable(D)       # b = a < c: too few eigenvectors
     assert t.diagonalizable(d_at_rest(1, 1))
+
+
+# Rule 2, "Joining": the tables of planted swaps in PROPERTIES.md.
+SWAPS = t.OUTPUT_SWAPS + t.SPEED_SWAPS
+SWAP_TABLE = {}
+for line in (pathlib.Path(__file__).parent / "PROPERTIES.md").read_text().split("### Planted swaps")[1].splitlines():
+    if line.startswith("|"):
+        cells = [x.strip() for x in line.strip("|").split("|")]
+        SWAP_TABLE[cells[0]] = cells[1:]
+
+
+@pytest.mark.parametrize("e", SWAPS, ids=lambda e: e.name)
+def test_planted_swap(e):
+    *counts, nearest, flux = t.swap_counts(e)
+    row = [*map(str, counts), ", ".join(t.new_failures(e)) or "none", str(nearest), str(flux)]
+    assert row == SWAP_TABLE[e.name]
+    assert nearest > 0 and flux > 0                                # (ii-d) sees it, and it is a real fault
+
+
+@pytest.mark.parametrize("e, a", t.HARMLESS, ids=lambda e: e.name)
+def test_harmless_swap(e, a):
+    """Equal as formulas. Roe and Einfeldt differ in the last of 60 digits, because their roots are cut."""
+    assert all(t.near(e(*c), a(*c)) for c in t.SWAP_CASES)
+
+
+@pytest.mark.parametrize("e", t.ACCEPTED + t.VARIANTS, ids=lambda e: e.name)
+def test_accepted_speeds(e):
+    """(1) always holds. (2) and H8 (i) hold except for the two averages."""
+    average = e.name in ("Roe average", "Einfeldt")
+    assert t.fails(t.s_check, e, t.SWAP_CASES) == 0
+    assert (t.fails(t.outside, e, t.SWAP_CASES) > 0) == average
+    assert (t.fails(t.h8_unequal, e, t.SWAP_CASES) > 0) == average
+    assert t.run("H8", t.Joined(e))[1] == 0
+
+
+def test_averages_that_do_not_enclose_the_gas_velocities():
+    out = t.example_narrow_average()
+    assert [(n, round(float(a), 3), round(float(b), 3)) for n, a, b in out] == [
+        ("Roe average", 0.874, -0.874), ("Einfeldt", 0.563, -0.563)]
+
+
+def test_swaps_at_one_state_with_rational_roots(monkeypatch):
+    """No rounding in the swaps here. (2) holds for every swap: at such a state it sees none of them. Two swaps have the
+    speeds of another accepted estimate here: one state does not decide (ii-d) either."""
+    case = t.example_speed_swaps()
+    swaps = t.OUTPUT_SWAPS + t.SPEED_SWAPS[:5]
+    for e in [t.BASE] + swaps:
+        monkeypatch.setattr(e, "root", t.rsqrt, raising=False)
+    F = t.joined_flux(t.BASE, *case)
+    assert t.BASE(*case) == (Q(-6, 5), Q(-1169, 1390), Q(1, 6))
+    other = {"inputs: left and right state": ["min/max"], "speeds: uL and uR in the pressure": ["one-sided"]}
+    for e in swaps:
+        assert t.joined_flux(e, *case) != F and t.outside(e, *case), e.name
+        same = [a.name for a in t.ACCEPTED + t.VARIANTS if t.near(e(*case)[::2], a(*case)[::2])]
+        assert same == other.get(e.name, []), e.name
+
+
+def test_one_path_at_a_time_is_not_enough():
+    here, as_one_sided, right = t.example_path_alone()
+    assert (here, as_one_sided, right) == (57, 57, 0)
+    # the exchanged branches: on every path the speeds are those of some accepted estimate
+    e = next(e for e in t.SPEED_SWAPS if e.name.startswith("adaptive"))
+    assert all(any(t.differs(e, a, [c]) == 0 for a in t.ACCEPTED[:3]) for c in t.SWAP_CASES)
+
+
+def test_floor_in_the_pressure_estimate():
+    """A floor of 1e-6 instead of 0 changes no speed while both pressures are at least 1e-6."""
+    f = t.estimate("floor", pressure=lambda self, L, R, g: max(self.linear(L, R), Q(1, 10**6)))
+    cases = [c for c in t.SWAP_CASES if min(c[0][3], c[1][3]) >= Q(1, 10**6)]
+    acts = [c for c in cases if t.BASE.linear(*t.BASE.sides(*c)) < Q(1, 10**6)]
+    assert len(acts) > 10 and t.differs(f, t.BASE, cases) == 0
+
+
+def test_pressure_estimate_does_not_always_give_G():
+    assert sum(not SL < Ss < SR for SL, Ss, SR in (t.BASE(*c) for c in t.SWAP_CASES)) == 10
+
+
+@pytest.mark.parametrize("c", t.SAMPLER_SWAPS, ids=lambda c: c.name)
+def test_sampler_swap(c):
+    assert SWAP_TABLE[c.name] == [", ".join(k for k in t.CHECKS if t.run(k, c, stop=True)[1])]

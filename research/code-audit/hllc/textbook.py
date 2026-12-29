@@ -8,7 +8,9 @@ number: Fraction (exact states), Dual (exact derivatives) and sympy symbols (pro
 W = (rho, u, v, p): density, normal velocity, transverse velocity, pressure.
 U = (rho, rho u, rho v, E), E = p/(g-1) + rho (u^2 + v^2)/2.
 """
+from decimal import Decimal, localcontext
 from fractions import Fraction as Q
+from functools import lru_cache
 from math import isqrt
 import random
 
@@ -1109,6 +1111,416 @@ def example_vacuum_border():
     return V.F(WL, WR, g, Q(1), Q(1)), T.F(WL, WR, *T.speeds(WL, WR, g), g)
 
 
+# ---------------------------------------------------------------- the estimator: accepted speeds, planted swaps
+# Rule 2 of PROPERTIES.md ("Joining"). An estimate returns its three outputs in the order SL, S*, SR.
+
+TOL = Q(1, 10**40)                        # two speeds nearer than this count as equal; roots carry 60 digits
+
+
+def iroot(n, k):
+    """Whole part of the k-th root of a whole number n >= 0."""
+    if n < 2 or k == 1:
+        return n
+    x = 1 << -(-n.bit_length() // k)
+    while (y := ((k - 1) * x + n // x ** (k - 1)) // k) < x:
+        x = y
+    return x
+
+
+@lru_cache(None)
+def root(x, m=1, k=2):
+    """x^(m/k) for x >= 0: exact if it is rational and x is short, else to about 60 digits."""
+    x = Q(x)
+    if max(x.numerator, x.denominator) < 10**40:
+        n, d = iroot(x.numerator, k), iroot(x.denominator, k)
+        if n**k == x.numerator and d**k == x.denominator:
+            return Q(n, d) ** m
+    with localcontext() as c:
+        c.prec = 70
+        y = (Decimal(x.numerator) / Decimal(x.denominator)) ** (Decimal(m) / k)
+        c.prec = 60
+        return Q(+y)
+
+
+def near(A, B):
+    return all(abs(a - b) <= TOL for a, b in zip(A, B))
+
+
+class Estimate:
+    """Pressure-based speeds, one method per formula. A side is K = (rho, u, p, a).
+
+    PROPERTIES.md, "Accepted speeds", gives the source of each formula and says which were read.
+    """
+
+    name = "pressure, linearised"
+    root = staticmethod(root)
+
+    def linear(self, L, R):
+        """Pressure between the waves of the linearised problem, with arithmetic means of rho and a."""
+        return (L[2] + R[2]) / 2 - (R[1] - L[1]) / 2 * (L[0] + R[0]) / 2 * (L[3] + R[3]) / 2
+
+    def pressure(self, L, R, g):
+        return max(self.linear(L, R), Q(0))
+
+    def q(self, K, p, g):
+        return Q(1) if p <= K[2] else self.root(1 + (g + 1) / (2 * g) * (p / K[2] - 1))
+
+    def factors(self, L, R, g):
+        p = self.pressure(L, R, g)
+        return self.q(L, p, g), self.q(R, p, g)
+
+    def outer(self, L, R, g):
+        qL, qR = self.factors(L, R, g)
+        return L[1] - L[3] * qL, R[1] + R[3] * qR
+
+    def sides(self, WL, WR, g):
+        return tuple((W[0], W[1], W[3], T.sound(W, g)) for W in (WL, WR))
+
+    def __call__(self, WL, WR, g):
+        SL, SR = self.outer(*self.sides(WL, WR, g), g)
+        return SL, T.sstar(WL, WR, SL, SR), SR
+
+
+class Rarefactions(Estimate):
+    name = "pressure, two rarefactions"
+
+    def pressure(self, L, R, g):
+        z = (g - 1) / (2 * g)
+        m, k = z.numerator, z.denominator
+        top = L[3] + R[3] - (g - 1) / 2 * (R[1] - L[1])
+        return root(top / (L[3] / root(L[2], m, k) + R[3] / root(R[2], m, k)), k, m) if top > 0 else Q(0)
+
+
+class Shocks(Estimate):
+    name = "pressure, two shocks"
+
+    def weight(self, K, p, g):
+        return self.root(2 / ((g + 1) * K[0]) / (p + (g - 1) / (g + 1) * K[2]))
+
+    def pressure(self, L, R, g):
+        p = max(self.linear(L, R), Q(0))
+        a, b = self.weight(L, p, g), self.weight(R, p, g)
+        return max((a * L[2] + b * R[2] - (R[1] - L[1])) / (a + b), Q(0))
+
+
+class Adaptive(Estimate):
+    name = "pressure, adaptive"
+    parts = Rarefactions(), Shocks()              # below both pressures, above both or far apart
+
+    def branch(self, L, R):
+        p, lo, hi = self.linear(L, R), min(L[2], R[2]), max(L[2], R[2])
+        return "linearised" if hi <= 2 * lo and lo <= p <= hi else "rarefactions" if p < lo else "shocks"
+
+    def pressure(self, L, R, g):
+        b = self.branch(L, R)
+        return self.linear(L, R) if b == "linearised" else self.parts[b == "shocks"].pressure(L, R, g)
+
+
+def estimate(name, base=Estimate, **methods):
+    return type("Estimate", (base,), {"name": name, **methods})()
+
+
+def _outer(f):
+    """Speeds written directly in rL, uL, pL, aL, rR, uR, pR, aR, g."""
+    return lambda self, L, R, g: f(*L, *R, g)
+
+
+def _roe(rL, uL, pL, aL, rR, uR, pR, aR, g):
+    """Roe average (u, a). The transverse velocities are taken equal, so they drop out of a."""
+    x = root(rL / rR)
+    wL, wR = x / (1 + x), 1 / (1 + x)
+    u = wL * uL + wR * uR
+    H = sum(w * (a * a / (g - 1) + v * v / 2) for w, a, v in ((wL, aL, uL), (wR, aR, uR)))
+    return u, root((g - 1) * (H - u * u / 2))
+
+
+def _roe_speeds(*x):
+    u, a = _roe(*x)
+    return u - a, u + a
+
+
+def _einfeldt(rL, uL, pL, aL, rR, uR, pR, aR, g):
+    x = root(rL / rR)
+    d = root((x * aL**2 + aR**2) / (1 + x) + x / (2 * (1 + x) ** 2) * (uR - uL) ** 2)
+    u = (x * uL + uR) / (1 + x)
+    return u - d, u + d
+
+
+def _batten(*x):
+    u, a = _roe(*x)
+    return min(x[1] - x[3], u - a), max(x[5] + x[7], u + a)
+
+
+def _one_wave(rL, uL, pL, aL, rR, uR, pR, aR, g):
+    S = max(abs(uL) + aL, abs(uR) + aR)           # also the largest of |uK - aK|, |uK + aK|: the same number
+    return -S, S
+
+
+def _impedance_mean(self, L, R):
+    return (L[2] + R[2]) / 2 - (R[1] - L[1]) / 2 * (L[0] * L[3] + R[0] * R[3]) / 2
+
+
+def _characteristic(self, L, R):
+    CL, CR = L[0] * L[3], R[0] * R[3]
+    return (CR * L[2] + CL * R[2] + CL * CR * (L[1] - R[1])) / (CL + CR)
+
+
+ACCEPTED = [
+    Estimate(), Rarefactions(), Shocks(), Adaptive(),
+    estimate("one-sided", outer=_outer(lambda rL, uL, pL, aL, rR, uR, pR, aR, g: (uL - aL, uR + aR))),
+    estimate("min/max", outer=_outer(
+        lambda rL, uL, pL, aL, rR, uR, pR, aR, g: (min(uL - aL, uR - aR), max(uL + aL, uR + aR)))),
+    estimate("Roe average", outer=_outer(_roe_speeds)),
+    estimate("Einfeldt", outer=_outer(_einfeldt)),
+    estimate("one-sided and Roe", outer=_outer(_batten)),
+    estimate("one wave", outer=_outer(_one_wave)),
+]
+VARIANTS = [estimate("pressure, linearised, mean of rho a", linear=_impedance_mean),
+            estimate("pressure, linearised, characteristic form", linear=_characteristic)]
+BASE = ACCEPTED[0]
+
+
+# Swaps of the outputs. S* stays a formula of the speeds it was given.
+
+def _outputs(f):
+    def call(self, WL, WR, g):
+        SL, Ss, SR = BASE(WL, WR, g)
+        return f(WL, WR, SL, Ss, SR)
+    return call
+
+
+OUTPUT_SWAPS = [
+    estimate("outputs: SL and SR, after S* is computed", __call__=_outputs(lambda WL, WR, SL, Ss, SR: (SR, Ss, SL))),
+    estimate("outputs: SL and SR, before S* is computed",
+             __call__=_outputs(lambda WL, WR, SL, Ss, SR: (SR, T.sstar(WL, WR, SR, SL), SL))),
+    estimate("outputs: S* and SR", __call__=_outputs(lambda WL, WR, SL, Ss, SR: (SL, SR, Ss))),
+    estimate("outputs: S* and SL", __call__=_outputs(lambda WL, WR, SL, Ss, SR: (Ss, SL, SR))),
+    estimate("outputs: SL and SR, before S*, only on paths with a shock", outer=lambda self, L, R, g: (
+        Estimate.outer(self, L, R, g)[::-1 if max(self.factors(L, R, g)) > 1 else 1])),
+    estimate("inputs: left and right state", __call__=lambda self, WL, WR, g: BASE(WR, WL, g)),
+]
+
+
+# Swaps inside the estimate that reach the speeds only: S* is then computed correctly from the wrong speeds.
+
+def crossed(L, R, i):
+    """The two sides with entry i exchanged."""
+    return (*L[:i], R[i], *L[i + 1:]), (*R[:i], L[i], *R[i + 1:])
+
+
+def in_pressure(i, base=Estimate):
+    return lambda self, L, R, g: base.pressure(self, *crossed(L, R, i), g)
+
+
+def in_speeds(i):
+    def outer(self, L, R, g):
+        qL, qR = self.factors(L, R, g)
+        L, R = crossed(L, R, i)
+        return L[1] - L[3] * qL, R[1] + R[3] * qR
+    return outer
+
+
+def _states_in_speeds(self, L, R, g):
+    qL, qR = self.factors(L, R, g)
+    return R[1] - R[3] * qR, L[1] + L[3] * qL
+
+
+def _q_test(self, L, R, g):
+    p = self.pressure(L, R, g)
+    return tuple(Q(1) if p <= other else self.root(1 + (g + 1) / (2 * g) * (p / own - 1))
+                 for own, other in ((L[2], R[2]), (R[2], L[2])))
+
+
+def _shocks(i):
+    """Two-shock pressure with entry i exchanged in the two weights only."""
+    def weights(self, L, R, g):
+        p = max(self.linear(L, R), Q(0))
+        a, b = (self.weight(K, p, g) for K in crossed(L, R, i))
+        return max((a * L[2] + b * R[2] - (R[1] - L[1])) / (a + b), Q(0))
+    return weights
+
+
+SPEED_SWAPS = [
+    estimate("speeds: qL and qR", factors=lambda self, L, R, g: Estimate.factors(self, L, R, g)[::-1]),
+    estimate("speeds: uL and uR in the pressure", pressure=in_pressure(1)),
+    estimate("speeds: aL and aR in SL, SR", outer=in_speeds(3)),
+    estimate("speeds: left and right state in SL, SR", outer=_states_in_speeds),
+    estimate("speeds: uL and uR in SL, SR", outer=in_speeds(1)),
+    estimate("speeds: pL and pR in the test of q only", factors=_q_test),
+    estimate("two rarefactions: uL and uR in the pressure", Rarefactions, pressure=in_pressure(1, Rarefactions)),
+    estimate("two rarefactions: pL and pR in the pressure", Rarefactions, pressure=in_pressure(2, Rarefactions)),
+    estimate("two shocks: rhoL and rhoR in the weights", Shocks, pressure=_shocks(0)),
+    estimate("two shocks: pL and pR in the weights", Shocks, pressure=_shocks(2)),
+    estimate("adaptive: rarefaction and shock branch", Adaptive, parts=Adaptive.parts[::-1]),
+]
+HARMLESS = [                                      # (swap, accepted estimate it equals): both formulas are symmetric
+    (estimate("linearised pressure: aL and aR", pressure=in_pressure(3)), BASE),
+    (estimate("linearised pressure: rhoL and rhoR", pressure=in_pressure(0)), BASE),
+    (estimate("linearised pressure: pL and pR", pressure=in_pressure(2)), BASE),
+    *((estimate(f"{e.name}: left and right state", outer=lambda self, L, R, g, e=e: e.outer(R, L, g)), e)
+      for e in ACCEPTED if e.name in ("min/max", "Roe average", "Einfeldt", "one wave")),
+]
+
+
+class Joined(Textbook):
+    """The textbook sampler fed by an estimate. The estimate's S* is used as it is, wherever its speeds are used."""
+
+    def __init__(self, est):
+        self.est, self.name, self.known = est, est.name, {}
+
+    def speeds(self, WL, WR, g):
+        SL, Ss, SR = self.est(WL, WR, g)
+        self.known[WL, WR, SL, SR] = Ss
+        return SL, SR
+
+    def sstar(self, WL, WR, SL, SR):
+        try:
+            return self.known[WL, WR, SL, SR]
+        except (KeyError, TypeError):             # speeds chosen by a check, or states that carry derivatives
+            return T.sstar(WL, WR, SL, SR)
+
+
+def joined_flux(est, WL, WR, g):
+    c = Joined(est)
+    return c.F(WL, WR, *c.speeds(WL, WR, g), g)
+
+
+def no_vacuum(n, seed):
+    for WL, WR, g in states(n, seed):
+        if WR[1] - WL[1] < 2 / (g - 1) * (T.sound(WL, g) + T.sound(WR, g)):
+            yield WL, WR, g
+
+
+def s_check(est, WL, WR, g):
+    """(1) of (ii-c)."""
+    SL, Ss, SR = est(WL, WR, g)
+    return Ss == T.sstar(WL, WR, SL, SR)
+
+
+def outside(est, WL, WR, g):
+    """(2) of (ii-c)."""
+    SL, _, SR = est(WL, WR, g)
+    return SL < WL[1] and SR > WR[1]
+
+
+def h8_unequal(est, WL, WR, g):
+    """H8 (i), a FACT."""
+    SL, _, SR = est(WL, WR, g)
+    return SL <= WL[1] - T.sound(WL, g) and SR >= WR[1] + T.sound(WR, g)
+
+
+def fails(f, est, cases):
+    """At how many cases a check fails. Undefined counts as a failure."""
+    n = 0
+    for case in cases:
+        try:
+            n += not f(est, *case)
+        except ZeroDivisionError:
+            n += 1
+    return n
+
+
+@lru_cache(None)
+def accepted_speeds(accepted, case):
+    return accepted(*case)[::2]
+
+
+def differs(est, accepted, cases):
+    """(ii-d): at how many cases SL or SR is not that of one accepted estimate, its branch conditions included."""
+    return sum(not near(est(*c)[::2], accepted_speeds(accepted, c)) for c in cases)
+
+
+def flux_changes(est, base, cases):
+    return fails(lambda e, *c: near(joined_flux(e, *c), joined_flux(base, *c)), est, cases)
+
+
+def base_of(est):
+    return next(b for b in ACCEPTED[:4][::-1] if isinstance(est, type(b)))
+
+
+@lru_cache(None)
+def listed(est):
+    """The properties H1-H15 that fail with this estimate. H12 fails on roots cut at 60 digits, so see new_failures()."""
+    c = Joined(est)
+    return [k for k in CHECKS if run(k, c, stop=True)[1]]
+
+
+def new_failures(est):
+    """The properties that fail with the swap and hold without it."""
+    return [k for k in listed(est) if k not in listed(base_of(est))]
+
+
+SWAP_CASES = list(no_vacuum(150, 21))
+
+
+def swap_counts(est, cases=SWAP_CASES):
+    """At how many states: (1) fails, (2) fails, H8 (i) fails, SL or SR is not that of the nearest accepted estimate
+    or variant, the flux changes."""
+    return (fails(s_check, est, cases), fails(outside, est, cases), fails(h8_unequal, est, cases),
+            min(differs(est, a, cases) for a in ACCEPTED + VARIANTS), flux_changes(est, base_of(est), cases))
+
+
+def example_path_alone(cases=SWAP_CASES):
+    """Why one path at a time is not enough. uL and uR swapped in the pressure, on its path without shocks (q = 1, 1):
+    (states there, those with the one-sided speeds, those with the speeds of the estimate without the swap)."""
+    est = next(e for e in SPEED_SWAPS if e.name == "speeds: uL and uR in the pressure")
+    plain = next(e for e in ACCEPTED if e.name == "one-sided")
+    here = [c for c in cases if est.factors(*est.sides(*c), c[2]) == (1, 1)]
+    return len(here), len(here) - differs(est, plain, here), len(here) - differs(est, BASE, here)
+
+
+def example_speed_swaps():
+    """Two colliding gases, g = 5/3, where every root is rational: (WL, WR, g)."""
+    def side(p, q, a):
+        pK = 4 * p / (5 * q * q - 1)              # makes q the shock factor for the pressure p
+        return Q(5, 3) * pK / a**2, pK
+
+    p = Q(19)
+    (rL, pL), (rR, pR) = side(p, Q(2), Q(1)), side(p, Q(3, 2), Q(2))
+    du = (pL + pR - 2 * p) / ((rL + rR) / 2 * Q(3, 2))
+    return (rL, Q(4, 5), Q(0), pL), (rR, Q(4, 5) + du, Q(0), pR), Q(5, 3)
+
+
+def example_narrow_average():
+    """Accepted speeds that break (2): equal gases moving apart, no vacuum. [(name, SL - uL, SR - uR)]"""
+    W = Q(1), Q(-11, 4), Q(0), Q(3, 5)
+    WR = mirror(W)
+    out = []
+    for e in ACCEPTED:
+        if not outside(e, W, WR, Q(5, 3)):
+            SL, _, SR = e(W, WR, Q(5, 3))
+            out.append((e.name, SL - W[1], SR - WR[1]))
+    return out
+
+
+# Swaps inside the sampler, for "what is still not covered".
+
+def _path(f):
+    """f gives the side whose flux is used on L and R, and the (side, speed) used on L* and R*."""
+    def path(self, name, WL, WR, SL, SR, g):
+        W, S = f(name, WL, WR, SL, SR)
+        if name in "LR":
+            return self.flux(W, g)
+        return self.star_flux(W, S, self.sstar(WL, WR, SL, SR), g, WR if W is WL else WL)
+    return path
+
+
+SAMPLER_SWAPS = [
+    mistake("sampler: SL and SR in the region tests", region=_region(lambda SL, Ss, SR: T.region(SR, Ss, SL))),
+    mistake("sampler: S* and SR in the region tests", region=_region(lambda SL, Ss, SR: T.region(SL, SR, Ss))),
+    mistake("sampler: S* and SL in the region tests", region=_region(lambda SL, Ss, SR: T.region(Ss, SL, SR))),
+    mistake("sampler: FL and FR", path=_path(
+        lambda n, WL, WR, SL, SR: (WR if n in ("L", "R*") else WL, SL if n == "L*" else SR))),
+    mistake("sampler: F*L and F*R", path=_path(
+        lambda n, WL, WR, SL, SR: (WR, SR) if n in ("L*", "R") else (WL, SL))),
+    mistake("sampler: SL and SR in the star formulas", path=_path(
+        lambda n, WL, WR, SL, SR: (WL if n in ("L", "L*") else WR, SR if n == "L*" else SL))),
+    mistake("sampler: SL and SR in S*", sstar=lambda self, WL, WR, SL, SR: T.sstar(WL, WR, SR, SL)),
+    mistake("sampler: FL and FR in the star fluxes", star_flux=lambda self, W, S, Ss, g, other: tuple(
+        f - a + b for f, a, b in zip(T.star_flux(W, S, Ss, g, other), T.flux(W, g), T.flux(other, g)))),
+]
+
+
 if __name__ == "__main__":
     print("Floating point: a/|u|, mL and energy flux in doubles, then exact")
     for k in range(2, 21):
@@ -1132,3 +1544,17 @@ if __name__ == "__main__":
     print("Planted vacuum mistakes | V properties | independent checks")
     for name, prop, other in vacuum_mutation_table():
         print(f"| {name} | {', '.join(prop) or 'none'} | {', '.join(other) or 'none'} |")
+    print(f"Planted swaps, {len(SWAP_CASES)} states | (1) | (2) | H8 (i) | H1-H15 | nearest accepted | flux changes")
+    for e in OUTPUT_SWAPS + SPEED_SWAPS:
+        one, two, h8i, near_, flux = swap_counts(e)
+        print(f"| {e.name} | {one} | {two} | {h8i} | {', '.join(new_failures(e)) or 'none'} | {near_} | {flux} |")
+    print("One path alone (states, as one-sided, as without the swap)", example_path_alone())
+    print("Harmless swaps: states where the speeds change")
+    for e, a in HARMLESS:
+        print(f"  {e.name}: {differs(e, a, SWAP_CASES)}")
+    print("Accepted speeds that do not enclose uL and uR")
+    for name, a, b in example_narrow_average():
+        print(f"  {name}: SL - uL = {float(a):.4f}, SR - uR = {float(b):.4f}")
+    print("Swaps in the sampler")
+    for c in SAMPLER_SWAPS:
+        print(f"| {c.name} | {', '.join(k for k in CHECKS if run(k, c, stop=True)[1])} |")

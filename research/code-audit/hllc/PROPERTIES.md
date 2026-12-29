@@ -12,7 +12,7 @@ used only if the first does not fit our reader. We will say so if that happens.
 Sources: no source code, book, paper or web page was opened for this list. The formulas are cited from memory, without
 equation numbers, and re-derived here from the jump conditions. The method: Toro, Spruce and Speares (1994); Toro,
 *Riemann Solvers and Numerical Methods for Fluid Dynamics*, ch. 10; Batten et al. (1997) on speeds and positivity;
-Einfeldt et al. (1991).
+Einfeldt et al. (1991). (Slides and a thesis were opened on 29 December 2026 for "Accepted speeds", and only for that.)
 
 ## Equations
 
@@ -217,11 +217,16 @@ read four pieces: speed estimator, sampler, vacuum test, vacuum solution.
   denominators need SL < uL and SR > uR from the estimator.
 - **(+)** H12 needs speeds that do not change with k and scale with s; H15 needs speeds that do not depend on v. Both
   are checked on the estimator. H7 with free speeds says nothing about whether the speeds mirror, as before.
-- **Joining.** (i) The wrapper is read and each recorded argument is compared by name and position. (ii) The composed
-  pieces must equal the compiled entry function bit for bit, with every path of every piece hit, except paths shown
-  empty. (iii) We plant swaps: SL/SR, left/right, wrong direction, S* in place of SR, sampling position replaced. A plant
-  missed by both (i) and (ii) blocks the audit. **(+)** The states of (ii) must have different normal and transverse
-  velocities, both directions, and sampling positions other than 0; otherwise some of these swaps change nothing.
+- **Joining.** **Corrected 29 December 2026, still before any formula was seen.** The rule said:
+
+  > (i) The wrapper is read and each recorded argument is compared by name and position. (ii) The composed pieces must
+  > equal the compiled entry function bit for bit, with every path of every piece hit, except paths shown empty. (iii) We
+  > plant swaps: SL/SR, left/right, wrong direction, S* in place of SR, sampling position replaced. A plant missed by both
+  > (i) and (ii) blocks the audit. **(+)** The states of (ii) must have different normal and transverse velocities, both
+  > directions, and sampling positions other than 0; otherwise some of these swaps change nothing.
+
+  Its (ii) cannot find a fault in the code: pieces read from a faulty file and joined as that file joins them agree with
+  that file. And no part of it sees a swap inside a piece. The corrected rule is in "Joining the pieces" below.
 
 **3. Direction.** *New.* Read with 0 and with 1. If the second table is the first with the two velocities exchanged in
 the inputs **and the two momentum rows exchanged in the output (+)**, we judge once; if not, twice. Both are compiled.
@@ -294,6 +299,203 @@ do not form vacuum: uR - uL = 2, and the limit is 3(1 + 10^-k).
 **(+) 10. Which list applies.** The exact vacuum condition decides, not the route the code takes. A state that does not
 form vacuum but is sent to the vacuum route is judged by H3 (and V5 shows it); one that forms vacuum but is sent to the
 HLLC route is judged by V1.
+
+### Joining the pieces
+
+**Corrected 29 December 2026, still before any formula was seen.** This replaces the bullet "Joining" of rule 2. We found
+the mistake while building the reader on [our own example](../examples/join/), which is not gas dynamics. There a swap of
+two outputs inside the estimator was caught only because we had a correct estimator to compare with. Here we have none:
+every piece comes from the audited file.
+
+**(i) Arguments.** As before: the wrapper is read, and each recorded argument is compared by name and position.
+
+**(ii-a) Joined as the file joins them.** The pieces must equal the compiled entry function bit for bit, with every path
+of every piece hit, except paths shown empty. This tests our reading. A mismatch blocks the audit. Agreement says nothing
+about the code.
+
+**(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
+mismatch is a wiring fault in the code: FAULT, with the state. The states of (ii-a) and (ii-b) must have different normal
+and transverse velocities, both directions, and sampling positions other than 0.
+
+**(ii-c) The estimator's own outputs.** On every path, with the three outputs taken by name and position, for all states
+of the path. Sample states do not decide it.
+
+1. *The S\* output is the textbook S\* of the SL and SR outputs*, as an identity.
+   - Holds: VERIFIED.
+   - Fails, and H3/H4 accept the code's S* as "other S*": that FACT. One such S* is the velocity of the linearised
+     problem, `(uL+uR)/2 - (pR-pL)/(2 r c)` with `r`, `c` the means of rho and a (Toro et al. 1994, read in [K] (5.59),
+     (5.61)). The sampler properties are then checked with that formula, as rule 2 says.
+   - Fails only where a floor acts: both verdicts of rule 7.
+   - Fails otherwise: FAULT under H3 and H4, with a witness by rule 6. We say so if the output is SL or SR.
+   - Not decided: UNKNOWN, and so are the sampler properties on that path.
+2. *SL < uL and SR > uR.* The list already asks for this in three places: H8 at equal states (FAULT), H8 (i) at unequal
+   states (FACT), and rule 2, where H13 needs it.
+   - Holds: VERIFIED, and H13 may use it.
+   - Fails at equal states: FAULT by H8.
+   - Fails only at unequal states: a FACT under H8 (i). It is not a fault by itself, because the Roe average and
+     Einfeldt's speeds fail it too (example below). H13 then has no proof from this side condition. It needs its own proof
+     or an exact witness, and a division by zero on the path in use is a FAULT.
+   - Not decided: UNKNOWN, and H13 with it.
+
+Both are needed. If SL and SR are swapped before S* is computed from them, (1) holds and only (2) sees it. **(+)** H8 at
+equal states is not enough for (2), because equal states reach only the paths without a shock. A swap of SL and SR on the
+paths with a shock passes (1) and all of H1 to H15 at our states; (2) shows it only as a FACT, and (ii-d) as a fault.
+
+**(ii-d) Speeds against a list written now.** Swaps that reach only the speeds pass (1), and most pass (2). So SL and SR of
+the code are compared with "Accepted speeds" below.
+
+- **(+) One accepted estimate for the whole function, its branch conditions included.** On each path, and for all states
+  that take it, SL and SR must be the values of that same estimate. Comparing path by path, each with any formula of the
+  list, is wrong. With uL and uR swapped in the pressure, the path with qL = qR = 1 has the one-sided speeds, which are on
+  the list, at states where a shock factor is due. If the rarefaction and shock branches are exchanged, every path
+  matches a formula of the list.
+- Equal: VERIFIED, with the name. It verifies the match with the published formula and nothing more.
+- Equal to an accepted one with one swap in it, and not itself on the list: FAULT, with a state where the flux changes. It
+  must also fail through the compiled entry function, by rule 6. If it does not, UNKNOWN.
+- Neither: FACT "other speeds". We print the term that differs, and the verdict says **speed swaps NOT covered** for that
+  path.
+- Not decided for all states of a path: UNKNOWN, and speed swaps are NOT covered there.
+
+*One swap* is one of these: left and right exchanged in one quantity (rho, u, p, a, q or the whole state) at one place
+(SL and SR, the test of q, q, the pressure); two outputs exchanged; two branches exchanged. It may be on some paths only.
+Two swaps at once, or any other change, are "other speeds".
+
+*Variants.* If the only difference is a known symmetric mean in the linearised pressure, the verdict is FACT "variant",
+named, and swaps are still looked for, in the formula with that mean.
+
+*Floors.* A floor on rho, u or p acts before the estimator: we compare at the floored state. A floor on p* that is not
+above either pressure changes no speed, since q = 1 on both sides there with or without it. So 0 and 1e-6 count as the same
+once both pressures are at least 1e-6. Any other floor gets the two verdicts of rule 7.
+
+*Constants.* Stored constants are read as exact rationals (rule 5). A limit Q other than 2 in the adaptive choice is FACT
+"variant", with its value. A different exponent, or a different factor in q, is "other speeds".
+
+**(iii) Plants.** Each swap below, and the wiring swaps (SL/SR, left/right, wrong direction, S* in place of SR, sampling
+position replaced), is planted in the pieces we read. A plant that changes the flux and is missed by (i), (ii-b), (ii-c)
+**and** (ii-d) blocks the audit. On a path with "other speeds" it does not; there the result states the gap. (ii-a) is not
+in this list, because it cannot see a fault in the code.
+
+| plant | expected to be caught by |
+|---|---|
+| wiring: any swap between the pieces, direction, sampling position | (i), (ii-b) |
+| two outputs of the estimator | (ii-c) and (ii-d); before S* is computed: (2) and (ii-d) only |
+| left and right state at the estimator's entry | (ii-c) (1), (ii-d) |
+| one quantity inside the estimator | (ii-d); some also (2), as a FACT |
+| inside the sampler | H3, H5, H10 |
+| inside the vacuum test or solution | V1, V2, V5; see "Planted vacuum mistakes" |
+
+**Still not covered.**
+
+- Speed swaps on paths with "other speeds" or UNKNOWN.
+- Two swaps at once: they end as "other speeds". So does a swap in an estimate we did not list.
+- A mistake that turns one accepted estimate into another one everywhere.
+- Swaps inside the sampler are seen by H3, H5 and H10 (second table of "Planted swaps"). H3
+  and H5 are faults only in G. Outside G a mismatch with the textbook formula is a FACT. The linearised pressure estimate
+  does not always give G: at 10 of the 147 states without vacuum used below, S* is not between SL and SR (TESTED).
+- (ii-d) says nothing about whether the accepted speeds are good ones.
+
+### Accepted speeds
+
+Written 29 December 2026 from slides, a thesis and memory, for (ii-d) only. The line "Sources" at the top of this file says
+nothing was opened. That stays true for the list. For this section we opened:
+
+- **[T]** E. F. Toro, *The HLLC Riemann Solver*, lecture slides, Prague 2012
+  (`prague-sum.com/download/2012/Toro_2-HLLC-RiemannSolver.pdf`). Read.
+- **[K]** C. Kong, *Comparison of Approximate Riemann Solvers*, thesis, University of Reading, section 5.2.2
+  (`reading.ac.uk/maths-and-stats/-/media/project/uor-main/schools-departments/maths/documents/ckongriemann.pdf`). Read.
+- L. Rezzolla, lecture notes on finite-volume methods, 2010: the one-sided speeds in a footnote, nothing more used. A second
+  set of slides by Toro (Jetset school, 2007): searched, nothing used. The journal page of Batten et al. (1997): it showed
+  no formula.
+
+The slides and the thesis cite the original papers. We did not read those papers or Toro's book. No opened page showed
+solver code. Search results showed, unasked, a few lines of a pressure-estimate routine printed in Toro's book, and the
+first lines of pages about other solvers. None of these was opened. This section was written without knowing the target's
+name, so we cannot say whether one of them is about the target.
+
+Notation: `aK` sound speed, `du = uR - uL`, `z = (g-1)/(2g)`. Each estimate is one function with its branches.
+
+| name | SL, SR | source |
+|---|---|---|
+| pressure based | `uL - aL qL`, `uR + aR qR`; `qK = 1` if `p* <= pK`, else `sqrt(1 + (g+1)/(2g) (p*/pK - 1))` | read, [T] (58), (59); [K] (5.58) |
+| one-sided | `uL - aL`, `uR + aR` | read, [T] (47); [K] (5.47); Davis (1988) |
+| min/max | `min(uL-aL, uR-aR)`, `max(uL+aL, uR+aR)` | read, [T] (48); Davis (1988). [K] (5.48) has a misprint |
+| Roe average | `u~ - a~`, `u~ + a~`; `x~ = (sqrt(rhoL) xL + sqrt(rhoR) xR)/(sqrt(rhoL)+sqrt(rhoR))` for u, v and `H = (E+p)/rho`; `a~^2 = (g-1)(H~ - (u~^2+v~^2)/2)` | read, [T] (49)-(51), [K] (5.49)-(5.51); v~ is ours |
+| Einfeldt | `u~ - d`, `u~ + d`; `d^2` = the same average of `a^2`, plus `sqrt(rhoL rhoR)/(2 (sqrt(rhoL)+sqrt(rhoR))^2) du^2` | read, [T] (52)-(54), [K] (5.55)-(5.57); Einfeldt (1988) |
+| one-sided and Roe | `min(uL-aL, u~-a~)`, `max(uR+aR, u~+a~)` | memory; Batten et al. (1997) |
+| one wave | `-S`, `S`; `S = max(abs(uL)+aL, abs(uR)+aR)` | read, [K] (5.53), (5.54): two forms, the same number |
+
+The pressure `p*` of the first line is one of these:
+
+| name | p* | source |
+|---|---|---|
+| linearised | `max(0, P)`, `P = (pL+pR)/2 - du/2 (rhoL+rhoR)/2 (aL+aR)/2` | read, [T] (60), (61); [K] (5.60) |
+| two rarefactions | `((aL + aR - (g-1)/2 du) / (aL/pL^z + aR/pR^z))^(1/z)`; no vacuum, so the base is positive | read, [T] (62), (63) |
+| two shocks | `(GL pL + GR pR - du)/(GL + GR)`, `GK = sqrt(AK/(p0+BK))`, `p0 = max(0, P)`; `AK = 2/((g+1) rhoK)`, `BK = (g-1)/(g+1) pK` | read, [T] (64), (65); AK, BK from memory |
+| adaptive | linearised if `pmax/pmin <= 2` and `pmin <= P <= pmax`; otherwise two rarefactions if `P < pmin`, else two shocks | memory, and the few lines the search showed; Toro, ch. 9 |
+
+Two choices are ours. The two-shock value can be negative, and we take `max(0, .)`, which changes no speed. At a tie of
+the adaptive conditions either branch is accepted.
+
+Known variants of `P` (FACT "variant"), both from memory: the mean of the products, `(rhoL aL + rhoR aR)/2`, in place of the
+product of the means; and `P = (CR pL + CL pR - CL CR du)/(CL + CR)` with `CK = rhoK aK`.
+
+**Accepted speeds that break (2).** g = 5/3, WL = (1, -11/4, 0, 3/5), WR = (1, 11/4, 0, 3/5), so a = 1 and there is no
+vacuum. The Roe average gives SL - uL = 0.874, Einfeldt's speeds 0.563; SR is the mirror image. At 147 random states (2)
+fails at 35 and 34. For the other accepted speeds and the variants (2) and H8 (i) hold at every state, because qK >= 1 and
+aK > 0.
+
+### Planted swaps
+
+Each swap is planted in the linearised pressure estimate, or in the estimate it names. The numbers count states out of 147
+without vacuum. (1), (2) and H8 (i): the check fails. "nearest": SL or SR differs from those of the accepted estimate or
+variant that agrees most often. "flux": the flux changes. "H1 to H15": properties that fail at our states and hold without
+the swap. In the row "aL and aR", H9 is a FACT. Sound speeds are rational; other roots carry 60 digits, so this table is
+TESTED, not proved.
+
+| swap | (1) | (2) | H8 (i) | H1 to H15 | nearest | flux |
+|---|---|---|---|---|---|---|
+| outputs: SL and SR, after S* is computed | 147 | 133 | 138 | H3, H8, H10 | 147 | 98 |
+| outputs: SL and SR, before S* is computed | 0 | 133 | 138 | H8, H10 | 147 | 98 |
+| outputs: S* and SR | 147 | 82 | 115 | H2, H8, H10 | 147 | 96 |
+| outputs: S* and SL | 147 | 85 | 108 | H2, H3, H8, H10 | 147 | 97 |
+| outputs: SL and SR, before S*, only on paths with a shock | 0 | 96 | 101 | none | 110 | 65 |
+| inputs: left and right state | 147 | 40 | 73 | H3, H9, H13, H15 | 96 | 145 |
+| speeds: qL and qR | 0 | 0 | 0 | none | 110 | 99 |
+| speeds: uL and uR in the pressure | 0 | 0 | 0 | none | 90 | 105 |
+| speeds: aL and aR in SL, SR | 0 | 0 | 100 | H9 | 131 | 101 |
+| speeds: left and right state in SL, SR | 0 | 42 | 73 | H9, H13, H15 | 147 | 142 |
+| speeds: uL and uR in SL, SR | 0 | 42 | 62 | H9, H12, H13, H15 | 147 | 137 |
+| speeds: pL and pR in the test of q only | 0 | 0 | 53 | none | 53 | 43 |
+| two rarefactions: uL and uR in the pressure | 0 | 0 | 0 | H14 | 109 | 110 |
+| two rarefactions: pL and pR in the pressure | 0 | 0 | 0 | H14 | 112 | 77 |
+| two shocks: rhoL and rhoR in the weights | 0 | 0 | 0 | none | 131 | 84 |
+| two shocks: pL and pR in the weights | 0 | 0 | 0 | none | 141 | 91 |
+| adaptive: rarefaction and shock branch | 0 | 0 | 0 | none | 16 | 82 |
+
+- No plant is missed by all checks. Seven of the last eleven are seen by (ii-d) alone, or by (ii-d) and the FACT H14.
+- H13 fails for three swaps (left and right state at the entry; the state or u in the speeds) because the sampler then
+  divides by zero, at 2, 6 and 9 sample states.
+- At one state all roots are rational: g = 5/3, WL = (20/3, 4/5, 0, 4), WR = (380/123, -17/6, 0, 304/41), p* = 19, qL = 2,
+  qR = 3/2. The first eleven swaps change the flux there, exactly. (2) holds for all eleven: strongly colliding gases hide
+  even SL and SR exchanged. So (2) must be decided for all states of a path. The same goes for (ii-d): at this state left and
+  right exchanged at the entry gives the min/max speeds, and uL and uR exchanged in the pressure gives the one-sided speeds.
+  Neither has the pressure-based speeds, and at other states neither has those of min/max or one-sided.
+- **Never a fault.** These change no speed at any state, because the formula is symmetric: aL and aR, rhoL and rhoR, or pL
+  and pR in the linearised pressure; the whole left and right state in min/max, the Roe average, Einfeldt's speeds and one
+  wave. Exchanging pL and pR everywhere in q is the same swap as qL and qR.
+
+Swaps inside the sampler, with the min/max speeds, and the properties that see them:
+
+| swap | H1 to H15 |
+|---|---|
+| sampler: SL and SR in the region tests | H3, H5, H6, H7, H10 |
+| sampler: S* and SR in the region tests | H3, H5, H7, H10 |
+| sampler: S* and SL in the region tests | H3, H5, H7, H10 |
+| sampler: FL and FR | H3, H5, H6, H10 |
+| sampler: F*L and F*R | H3, H5, H6, H10 |
+| sampler: SL and SR in the star formulas | H3, H5, H10 |
+| sampler: SL and SR in S* | H3, H4, H5, H10 |
+| sampler: FL and FR in the star fluxes | H3, H4, H5, H6, H10 |
 
 ### What H10 needs from the speeds
 
@@ -406,3 +608,6 @@ repository:
 
     uv run --with sympy==1.13.3 pytest -q research/code-audit/hllc
     uv run --with sympy==1.13.3 python research/code-audit/hllc/textbook.py
+
+The planted swaps take about two minutes. Run them beside the rest with `-k "swap or accepted"` and
+`-k "not (swap or accepted)"`.
