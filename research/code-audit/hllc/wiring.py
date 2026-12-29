@@ -712,7 +712,7 @@ def division_by_zero(audited, no_finite, textbook=None, S=None):
     if one or two:
         return "UNKNOWN", ("inf or NaN comes out of the " + ("audited build" if one else "build without -ffinite-math-only")
                            + " only, so it is not evidence")
-    return "UNKNOWN", "the formula divides by zero, but neither build shows it"
+    return "UNKNOWN", "neither build shows it: no inf, no NaN, and no value off by the rule"
 
 
 def shown_division(J, env, textbook=None, S=None):
