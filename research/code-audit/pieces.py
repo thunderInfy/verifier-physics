@@ -71,14 +71,15 @@ def _bind(table: Table, call, result: dict, so_far: dict) -> tuple[dict, dict]:
 
 def read_pieces(cfile, caller: dict, outputs: dict) -> dict:
     """Read every function that is opaque in caller, once for each set of integers it is called with.
-    outputs: {function: the outputs it must have}, for the functions where that is to be checked."""
+    outputs: {function: the outputs it must have}, for the functions where that is to be checked. A number that a function
+    also returns is left out: the caller drops it, or `compose` refuses the call."""
     out = {}
     for c in (c for p in caller["paths"] for c in p.calls):
         fixed = {p.name: int(cfile.table.nodes[a.value][1])
                  for a, p in zip(c.arguments, cfile.params(c.function), strict=True) if p.integer}
         done = out.setdefault(c.function, [])
         if fixed not in [r["fixed"] for r in done]:
-            done.append(cfile.extract_paths(c.function, fixed, outputs.get(c.function)))
+            done.append(cfile.extract_paths(c.function, fixed, outputs.get(c.function), without_return=True))
     return out
 
 

@@ -43,10 +43,20 @@ calls of own `int` functions with `&& || !`; only the comparisons C would evalua
 kept, also impossible ones. The formulas are over the reals, where "not a < b" is "a >= b". With NaN that is false in C
 (both are false), so inputs that produce NaN or infinity are outside what the paths describe.
 
+Order. C fixes no order between the parts of an expression, so a function called in one may not write through a pointer.
+The exception is a call that is the whole initial value of a declared number, the whole right side of `=` to a local
+number, or the whole expression of a `return` (also in parentheses or under a cast). Such an expression is a full
+expression (C11 6.8p4), and nothing else in it has an effect or reads what the callee can write: the arguments are
+evaluated before the body runs (6.5.2.2p10), and they may not write either. The number is stored after the callee has
+returned it (6.5.16p3), so if the callee also writes to the variable that is assigned, as in `E = phys(q, f, &E)`, the
+returned number is what stays. `extract_paths` can read a function that both writes and returns a number alone, without
+the number, if the caller asks for that (`without_return`); "returns" in the result is then its type.
+
 Opaque calls. `extract_paths` does not read the body of a function named in `opaque`. It records the arguments
 (Path.calls) and puts a fresh symbol, such as `estimate#1.speed[0]`, in everything the callee can write through its
 parameters: what `stores` finds, if the callee can be read alone with just these outputs, and else (or without a body)
-everything behind a non-const pointer. pieces.py joins such a cut again.
+everything behind a non-const pointer. If the returned number is used, it is a symbol too, such as `phys#1.return`
+(Call.result). pieces.py joins such a cut again, but only if no returned number is used.
 
 pycparser is a development-only package: `uv run --with pycparser python ...`.
 """
@@ -426,7 +436,8 @@ class CFile:
             other = copy.copy(self)
             other.table, other.inexact = Table(), []
             try:
-                self.alone[key] = frozenset(other.extract_paths(name, fixed, sorted(self._may_store(name)))["outputs"])
+                self.alone[key] = frozenset(other.extract_paths(name, fixed, sorted(self._may_store(name)),
+                                                                without_return=True)["outputs"])
             except Refused:
                 self.alone[key] = None
         return loose if self.alone[key] is None else self.alone[key]
@@ -460,14 +471,16 @@ class CFile:
         "inputs": (parameter, members or indices read, nothing for a double); "names": the same as symbol names;
         "out_names", "out"; "outputs": the parameters written; "assumes": pairs of parameters that must not overlap;
         "defines": the -D options; "cflags"; "fixed"."""
-        self.path_now = None
+        self.path_now, self.without_return = None, False
         self._set_up(name, fixed, outputs, ())
         result, outs = self._finish(name, [self._run(name)], [""])
         return {**result, "out": outs[0]}
 
-    def extract_paths(self, name: str, fixed=None, outputs=None, opaque=()) -> dict:
-        """Like extract, with "paths" (a list of Path) in place of "out". Refuses if any path is refused."""
+    def extract_paths(self, name: str, fixed=None, outputs=None, opaque=(), without_return=False) -> dict:
+        """Like extract, with "paths" (a list of Path) in place of "out". Refuses if any path is refused.
+        without_return: also read a function that returns a number, for what it writes only; "returns" is the type."""
         self._set_up(name, fixed, outputs, opaque)
+        self.without_return = without_return
         paths, runs, count, self.plan, self.blocks, self.done = [], [], 0, [], {}, set()
         try:
             while self.plan is not None:
@@ -496,7 +509,8 @@ class CFile:
         result, outs = self._finish(name, runs, [f" [path: {p.name()}]" for p in paths])
         for p, out in zip(paths, outs):
             p.out, p.out_names = out, tuple(result["out_names"])
-        return {**result, "paths": paths}
+        returns = self._returns(name)
+        return {**result, "paths": paths, **({} if returns == "void" else {"returns": returns})}
 
     def _run(self, name: str) -> list:
         """The arguments after one execution: a Ref for a pointer, a cell for a number."""
@@ -510,7 +524,7 @@ class CFile:
                 args.append(Ref(Store(None, p.name, element=p.kind), const))
             else:
                 args.append(cell(self.table.num(self.fixed[p.name]) if p.integer else self.table.var(p.name, p.kind), p.kind))
-        if self._call(name, args, None) is not None:
+        if self._call(name, args, None) is not None and not self.without_return:
             raise Refused(f"{name} returns a value; only output through a pointer is read here")
         for p, a in zip(self.params(name), args):
             for leaf, v in zip(leaves(p.struct), flat(a.store)) if p.struct else ():
@@ -640,8 +654,13 @@ class CFile:
         self.depth -= 1
         return result
 
-    def _value(self, node, fn: str, args: list, env):
-        """(type, node) of a call inside an expression. C fixes no order there, so nothing in it may write out."""
+    def _value(self, node, fn: str, args: list, env, whole=False):
+        """(type, node) of a call inside an expression. C fixes no order there, so nothing in it may write out.
+
+        whole: the call is all of a full expression, but for casts and the store of its value into a local number. Then
+        nothing is left that could come before or after it: the arguments are evaluated before the body, and the value is
+        converted and stored after it (C11 6.8p4, 6.5.2.2p10, 6.5.16p3). So it may write, unless the function in which
+        it stands was itself called inside an expression."""
         if fn not in self.functions and fn not in self.opaque:
             raise Refused(f"{_where(node)}: call of {fn} inside an expression, and it is not defined in the file")
         caller = self.running
@@ -649,6 +668,8 @@ class CFile:
             raise Refused(f"{_where(node)}: call of {fn} inside an expression before it is declared")
         given = self._arguments(node, fn, args, env, caller)
         before, self.inside = self.inside, self.inside or f"{fn}, called inside an expression at {_where(node)}"
+        if whole:
+            self.inside = before
         if fn not in self.opaque:
             result = self._call(fn, given, node)
         elif self._returns(fn) in REAL:
@@ -744,7 +765,7 @@ class CFile:
             if not isinstance(kind, Struct):  # in scope, and not set, inside its own initial value
                 env[st.name] = new = cell(None, kind or "int", "const" in st.type.quals)
                 if st.init is not None:
-                    new[0] = self._to(kind, self._expr(st.init, env)) if kind else self._known(st.init, env)
+                    new[0] = self._to(kind, self._expr(st.init, env, True)) if kind else self._known(st.init, env, True)
             elif st.init is None:
                 env[st.name] = fresh(kind, None, self.table)
             else:
@@ -754,9 +775,9 @@ class CFile:
                 raise Refused(f"{_where(st)}: assignment with {st.op}")
             if self._is_int(st.lvalue, env):
                 e = st.rvalue if st.op == "=" else c_ast.BinaryOp(st.op[0], st.lvalue, st.rvalue, st.coord)
-                env[st.lvalue.name][0] = self._known(e, env)
+                env[st.lvalue.name][0] = self._known(e, env, st.op == "=")
                 return False
-            value = self._expr(st.rvalue, env)
+            value = self._expr(st.rvalue, env, st.op == "=" and isinstance(st.lvalue, c_ast.ID))
             if st.op != "=":
                 value = self._arithmetic(st.op[0], self._expr(st.lvalue, env), value)
             store, key = self._place(st.lvalue, env, write=True)
@@ -786,7 +807,7 @@ class CFile:
             raise Refused(f"{_where(st)}: {name} returns {kind}, not a double, float or int")
         if kind == "void":
             return None
-        return kind, self._known(st.expr, env) if kind == "int" else self._to(kind, self._expr(st.expr, env))
+        return kind, self._known(st.expr, env, True) if kind == "int" else self._to(kind, self._expr(st.expr, env, True))
 
     def _condition(self, node, env) -> bool:
         """The outcome of a condition on the current path. Records each comparison that C evaluates."""
@@ -863,9 +884,9 @@ class CFile:
             raise Refused(f"{_where(node)}: integer overflow: {value} in {_text(node)} does not fit an int")
         return value
 
-    def _known(self, node, env) -> int:
+    def _known(self, node, env, whole=False) -> int:
         """The node of an integer expression."""
-        kind, v = self._expr(node, env)
+        kind, v = self._expr(node, env, whole)
         if kind != "int":
             raise Refused(f"{_where(node)}: {_text(node)} is a {kind} where an int is needed")
         return self.table.num(self._number(v, node))
@@ -1032,8 +1053,8 @@ class CFile:
                 now.needs.append(("nonzero", values[0]))
         return kind, self.table.add(fn, *values)
 
-    def _expr(self, node, env):
-        """(type, node number); the type is "double", "float" or "int"."""
+    def _expr(self, node, env, whole=False):
+        """(type, node number); the type is "double", "float" or "int". whole: see _value; only a cast passes it on."""
         T = self.table
         if isinstance(node, c_ast.Constant):
             if node.type in REAL:
@@ -1048,7 +1069,7 @@ class CFile:
             kind = self._plain(node.to_type.type)
             if kind not in REAL:
                 raise Refused(f"{_where(node)}: cast to {_text(node.to_type)}")
-            return kind, self._to(kind, self._expr(node.expr, env))
+            return kind, self._to(kind, self._expr(node.expr, env, whole))
         if isinstance(node, c_ast.ID) and node.name not in env and node.name in self.globals:
             return self._constant(node)
         if isinstance(node, (c_ast.ID, c_ast.StructRef, c_ast.ArrayRef)) \
@@ -1083,7 +1104,7 @@ class CFile:
                 if len(args) != MATH[fn]:
                     raise Refused(f"{_where(node)}: {fn} with {len(args)} arguments")
                 return self._math(node, fn, [self._expr(a, env) for a in args])
-            return self._value(node, fn, args, env)
+            return self._value(node, fn, args, env, whole)
         if isinstance(node, c_ast.TernaryOp) and self.path_now:
             arm = node.iftrue if self._condition(node.cond, env) else node.iffalse
             value = self._expr(arm, env)
