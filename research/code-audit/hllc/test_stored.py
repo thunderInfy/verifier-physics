@@ -1,0 +1,285 @@
+"""The quantity a verdict is computed from is the quantity compared with the C: speeds and S* that the output does not show.
+
+At equal states with u > a the flux is F(W) whatever SL is. The speeds are read by calling the estimator, or, where it cannot be
+called alone, from a copy of the source with added lines (stored.py). A misreading is made by changing the C file on disk after
+the mapping (and with it our reading) was loaded.
+
+    uv run --with pycparser --with sympy==1.13.3 python -m pytest -q research/code-audit/hllc/test_stored.py
+"""
+import os
+import sys
+from fractions import Fraction as Q
+
+import pytest
+
+pytest.importorskip("pycparser")
+pytest.importorskip("sympy")
+HERE = os.path.dirname(os.path.abspath(__file__))
+before = list(sys.path)
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import gate  # noqa: E402
+import hunts as H  # noqa: E402
+import ieee  # noqa: E402
+import judge  # noqa: E402
+import mapping  # noqa: E402
+import own_estimates as own  # noqa: E402
+import reading  # noqa: E402
+import stored  # noqa: E402
+import witness  # noqa: E402
+from creader import CFile  # noqa: E402
+from cvalues import Refused  # noqa: E402
+from pycparser.c_parser import CParser  # noqa: E402
+sys.path[:] = before
+
+LEFT, RIGHT = "left = ul - al;", "right = ur + ar;"
+WRONG = LEFT, "left = ul + 0.5f * al;"                                                 # SL > u: H8 and H14 fail at every state
+LOST = LEFT, "left = (ul - al) + 1e12f * ((1.0f + 1e-12f * al) - 1.0f);"               # the last term is 0 in float, about a in double
+STAR = own.SSTAR, own.SSTAR + " * 1.25f"
+WAYS = ["direct call", "copy"]
+
+
+@pytest.fixture
+def lab(tmp_path, monkeypatch):
+    """(S, L) of our solver with the one-sided speeds. way: "copy" makes the estimator's own build fail. misread: changes in
+    estimate.c that our reading does not see."""
+    monkeypatch.setattr(H, "SIZE", dict.fromkeys(H.SIZE, 40))
+
+    def make(way, *changes, misread=()):
+        folder = tmp_path / "solver"
+        m = mapping.load(str(own.solver(folder, own.c_file("one-sided", *changes))))
+        S = reading.read(m, 0)
+        if misread:                                          # the program is the changed C, parsed anew; S stays the reading of the old one
+            (folder / "estimate.c").write_text(own.changed((folder / "estimate.c").read_text(), *misread))
+            S["cfile"] = S["map"]["cfile"] = mapping.load(str(folder / "map.json"))["cfile"]
+        if way == "copy":
+            def alone(m, F, *args, **kw):
+                if F["function"] == "estimate":
+                    raise Refused("stubbed: not compiled alone")
+                return gate.Gate(m, F, *args, **kw)
+            monkeypatch.setattr(H, "Gate", alone)
+        build = tmp_path / "build"
+        build.mkdir()
+        L = H.lab(S, str(build))
+        assert L["est gate"], L["note"]
+        assert isinstance(L["est gate"], stored.Stored) == (way == "copy")
+        assert (way == "copy") == bool(L["note"] and "added lines only" in L["note"])
+        return S, L
+    return make
+
+
+def fast(S, L):
+    """The two gates at the equal state with u > a."""
+    names = {n: x for n, x in S["map"]["entry"]["inputs"].items()}
+    by = {"rho": 5.0, "u0": 3.0, "u1": 0.0, "p": 3.0}
+    env = {n: by.get(x.split(".")[-1], 0.0) for n, x in names.items()}
+    entry, G = L["gate"].see(env), L["est gate"]
+    given = {n: env[n] for n in S["raw"]["estimator"]["names"]}
+    return entry, (G.see(env, given) if isinstance(G, stored.Stored) else G.see(given))
+
+
+def gates(S, L):
+    return judge.why_blocked({}, {"differ": 0}, [L["gate"], L["est gate"]])
+
+
+@pytest.mark.parametrize("way", WAYS)
+@pytest.mark.parametrize("misread", [(LEFT, "left = ul - 0.5f * al;"), STAR], ids=["SL", "star value"])
+def test_a_misread_value_that_the_output_does_not_show_blocks(lab, way, misread):
+    S, L = lab(way, misread=[misread])
+    entry, speeds = fast(S, L)
+    assert entry.counts and not L["gate"].blocked                                  # the outputs have the same bits
+    assert speeds.status == ieee.BLOCKED and "estimate" in gates(S, L)[0]
+    for hunt in (H.h8, H.h14, *(lambda S, L, x=x: H.h9(S, L, x) for x in ("density", "energy", "pressure"))):
+        assert not list(hunt(S, L))
+
+
+@pytest.mark.parametrize("way", WAYS)
+def test_a_speed_of_the_c_that_is_wrong(lab, way):
+    S, L = lab(way, WRONG)
+    entry, speeds = fast(S, L)
+    assert entry.counts and speeds.counts and not gates(S, L)
+    faults, facts = [x for _, x in H.h8(S, L)], [x for _, x in H.h14(S, L)]
+    assert any(x["violated"] == "u - a - SL" for x in faults) and any(x["violated"] == "uL - SL" for x in facts)
+    assert "H8" in judge.FAULTS and "H14" in judge.FACTS
+
+
+@pytest.mark.parametrize("way", WAYS)
+def test_correct_speeds(lab, way):
+    S, L = lab(way)
+    entry, speeds = fast(S, L)
+    assert entry.counts and speeds.counts
+    assert not list(H.h8(S, L)) and not list(H.h9(S, L, "density")) and not list(H.h9(S, L, "energy"))
+    assert not {"uL - SL", "SR - uR"} & {x["violated"] for _, x in H.h14(S, L)}   # one-sided speeds do put S* outside: a FACT
+    assert not gates(S, L) and L["est gate"].states > 20
+
+
+@pytest.mark.parametrize("way", WAYS)
+def test_a_term_of_a_speed_that_only_double_shows(lab, way):
+    S, L = lab(way, misread=[LOST])
+    entry, speeds = fast(S, L)
+    assert entry.counts and speeds.status == ieee.UNKNOWN and "float does not show" in speeds.reason and not gates(S, L)
+    assert not list(H.h8(S, L)) and not list(H.h14(S, L))
+
+
+def test_the_copy_gives_the_speeds_of_the_direct_call(lab, monkeypatch, tmp_path):
+    S, L = lab("copy")
+    F = S["map"]["pieces"]["estimator"]
+    alone = gate.Gate(S["map"], F, S["raw"]["estimator"], str(tmp_path / "alone"), S["table"], S["raw"]["estimator"]["paths"])
+    n = 0
+    for r in H.pool(S, L, "any"):
+        if r["CS"] and r["route"] == "hllc":
+            env = {k: float(x) for k, x in H.inputs(S["map"]["entry"], r["WL"], r["WR"], S["axis"], S["g"], Q(0)).items()}
+            seen = alone.see({k: env[k] for k in S["raw"]["estimator"]["names"]})
+            want = {F["out"][k]: x for k, x in zip(alone.names, seen.C)}
+            assert want == r["CS"]
+            n += 1
+    assert n > 10
+
+
+def test_a_copy_with_other_output_bits(lab, monkeypatch):
+    """Then no state gives a speed, and the note says why."""
+    run = gate.Gate.run
+
+    def other(self, which, env):
+        out, on = run(self, which, env)
+        return ([out[0] + 1.0, *out[1:]] if isinstance(self, stored.Stored) else out), on
+    monkeypatch.setattr(gate.Gate, "run", other)
+    with pytest.raises(AssertionError, match="does not give the outputs and flags"):
+        lab("copy", WRONG)
+
+
+# an estimator written inside the entry function -------------------------------------------------------------------------
+INSIDE = """#include <math.h>
+void entry(float u, float a, float *out)
+{
+  float left, right;
+  left = u - a;
+  right = u + a;
+  if (left >= 0.0f) {
+    out[0] = u;
+  } else if (right <= 0.0f) {
+    out[0] = 2.0f * u;
+  } else {
+    out[0] = (right * u - left * a) / (right - left);
+  }
+}
+"""
+SPEEDS = """#include <math.h>
+void speeds(float u, float a, float *sl, float *sr)
+{
+  sl[0] = u - a;
+  sr[0] = u + a;
+}
+"""
+AT = {"u": 3.0, "a": 1.0}
+
+
+@pytest.fixture
+def inside(tmp_path):
+    """The gate of `left` and `right`, local variables of the C, against our reading of them in SPEEDS (with `read` changed)."""
+    def make(c=(), read=(), also=(), names=("left", "right")):
+        for name, text in (("c.c", own.changed(INSIDE, *c)), ("mine.c", own.changed(SPEEDS, *read)),
+                           ("reading.c", own.changed(INSIDE, *c, *also))):
+            (tmp_path / name).write_text(text)
+        f = CFile(str(tmp_path / "c.c"), cflags=["-ffinite-math-only", "-fno-signed-zeros"])
+        r = CFile(str(tmp_path / "reading.c"), table=f.table).extract_paths("entry")
+        paths = CFile(str(tmp_path / "mine.c"), table=f.table).extract_paths("speeds")["paths"]
+        m, F = {"cfile": f, "build": None}, {"function": "entry"}
+        whole = gate.Gate(m, F, r, str(tmp_path / "entry"), f.table, r["paths"])
+        return whole, stored.Stored(m, F, r, str(tmp_path / "stored"), whole, names, f.table, paths)
+    return make
+
+
+def fails(terms, C):
+    return witness.inequality(float(sum(C)), terms).counts
+
+
+def test_inside_correct(inside):
+    whole, G = inside()
+    assert G.accept([AT, {"u": 0.5, "a": 1.0}, {"u": -3.0, "a": 1.0}]) and len(G.added) == 3
+    seen = G.see(AT)
+    assert whole.see(AT).counts and seen.counts and seen.C == [2.0, 4.0]
+    assert not fails([Q(3), Q(-1), -Q(2)], [3.0, -1.0, -seen.C[0]]) and not G.blocked
+
+
+def test_inside_really_wrong(inside):
+    """The C has SL = u + a/2 and we read that: H8 (SL <= u - a) and H14 (SL < u) fail for the value the C itself has."""
+    bad = "u - a;", "u + 0.5f * a;"
+    whole, G = inside(c=[("left = " + bad[0], "left = " + bad[1])], read=[bad])
+    seen = G.see(AT)
+    assert whole.see(AT).counts and seen.counts and seen.C[0] == 3.5
+    assert fails([Q(3), Q(-1), -Q(7, 2)], [3.0, -1.0, -seen.C[0]]) and fails([Q(3), -Q(7, 2)], [3.0, -seen.C[0]])
+
+
+def test_inside_misread(inside):
+    whole, G = inside(c=[("left = u - a;", "left = u - 0.5f * a;")])
+    assert whole.see(AT).counts                                                    # u either way
+    seen = G.see(AT)
+    assert seen.status == ieee.BLOCKED and G.blocked[0]["audited"] == [2.5, 4.0] and "stored values left, right" in G.blocked[0]["function"]
+
+
+def test_inside_only_double_differs(inside):
+    whole, G = inside(c=[("left = u - a;", "left = (u - a) + 1e12f * ((1.0f + 1e-12f * a) - 1.0f);")])
+    seen = G.see(AT)
+    assert whole.see(AT).counts and seen.status == ieee.UNKNOWN and "float does not show" in seen.reason and not G.blocked
+
+
+def test_inside_not_stored_on_the_path(inside):
+    """A path that returns before the variable is set gives no value; it is not derived from the output."""
+    _, G = inside(c=[("  left = u - a;", "  if (u > 2.0f) { out[0] = u; return; }\n  left = u - a;")])
+    seen = G.see(AT)
+    assert seen.status == ieee.UNKNOWN and "not stored on the path" in seen.reason
+    assert G.see({"u": 0.5, "a": 1.0}).counts
+
+
+def test_inside_other_bits(inside, monkeypatch):
+    whole, G = inside()
+    run = gate.Gate.run
+    monkeypatch.setattr(gate.Gate, "run", lambda self, which, env: (
+        ([7.0], set()) if self is G and which == "IEEE" else run(self, which, env)))
+    seen = G.see(AT)
+    assert seen.status == ieee.UNKNOWN and "in the IEEE build" in seen.reason and not G.blocked
+    assert not G.accept([AT]) and G.see({"u": 0.5, "a": 1.0}).status == ieee.UNKNOWN
+
+
+def test_inside_other_flags(inside, monkeypatch):
+    whole, G = inside()
+    run = gate.Gate.run
+    monkeypatch.setattr(gate.Gate, "run", lambda self, which, env: (
+        run(self, which, env)[0], {"INVALID"} if self is G else set()))
+    assert G.see(AT).status == ieee.UNKNOWN
+
+
+# added lines only -------------------------------------------------------------------------------------------------------
+def test_only_added_lines():
+    old = "a;\nb;\nc;"
+    assert stored.only_added(old, "double stored_0;\na;\nb;\nstored_0 = b;\nc;") == ["double stored_0;", "stored_0 = b;"]
+    for new in ("a;\nb2;\nc;", "a;\nc;", "a;\nc;\nb;", "a;\nb;\nx = 1;\nc;", "a;\nb;\nstored_0 = b, b = 1;\nc;",
+                "a;\nb;\nstored_0 = b = 1;\nc;", "a;\nb;\nstored_0 = g(b);\nc;"):
+        with pytest.raises(Refused):
+            stored.only_added(old, new)
+
+
+def test_a_copy_with_a_changed_original_line_is_refused(inside, monkeypatch):
+    insert = stored._insert
+    monkeypatch.setattr(stored, "_insert", lambda lines, spots: insert(lines, spots).replace("right = u + a;", "right = u + a ;"))
+    with pytest.raises(Refused, match="changed a line|not the original's"):
+        inside()
+
+
+def test_a_store_at_another_place_is_refused(inside, monkeypatch):
+    """The added line is of the right form, but before the last assignment."""
+    insert = stored._insert
+    monkeypatch.setattr(stored, "_insert", lambda lines, spots: insert(lines, [(5, s) for _, s in spots]))
+    with pytest.raises(Refused, match="after the last change"):
+        inside()
+
+
+@pytest.mark.parametrize("c,why", [
+    ([("  left = u - a;", "  float *p = &left;\n  left = u - a;"), ("  if (left >=", "  *p = 1.0f;\n  if (left >=")], "address"),
+    ([("  if (left >= 0.0f) {", "  { float left = 1.0f; right = right * left; }\n  if (left >= 0.0f) {")], "declared 2 times"),
+], ids=["kept address", "two variables of one name"])
+def test_a_variable_that_can_change_unseen_is_refused(c, why):
+    text = "\n".join(x for x in own.changed(INSIDE, *c).split("\n") if not x.startswith("#"))
+    function = CParser().parse(text).ext[0]
+    with pytest.raises(Refused, match=why):
+        stored.place(function, "left")

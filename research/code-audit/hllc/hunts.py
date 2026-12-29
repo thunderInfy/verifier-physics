@@ -10,11 +10,13 @@ from fractions import Fraction as Q
 from itertools import combinations
 from math import isfinite
 from random import Random
+from types import SimpleNamespace
 
 import sympy as sp
 
+import stored
 import witness as w
-from branches import NotFinite, classify, follow, numbers
+from branches import NotFinite, classify, follow, make_inputs, numbers
 from cvalues import Irrational, Refused, bounds, narrow
 from evaluate import Compiled
 from gate import Gate, whole
@@ -25,6 +27,7 @@ from textbook import Dual, Irrational as NoRoot, T, V, diagonalizable, from_cons
 # smooth: a star flux returned for S_R <= 0 shows a wrong derivative (H10) at only 3 states of 100
 SIZE = {"any": 700, "equal": 160, "contact": 160, "vacuum": 400, "smooth": 160}
 WIDE = Q(1, 2**90)
+COPY_INPUTS = 200              # drawn inputs on which a copy with added lines must give the bits of the original
 OPS = {"<": lambda a, b: a < b, "<=": lambda a, b: a <= b, ">": lambda a, b: a > b, ">=": lambda a, b: a >= b,
        "==": lambda a, b: a == b, "!=": lambda a, b: a != b}
 
@@ -36,6 +39,7 @@ class Skip(Exception):
 def lab(S, build):
     """The compiled entry function and estimator, and the pools of states."""
     F, L = S["map"]["entry"], {"seen": {}, "pools": {}, "est": None, "note": None}
+    alone = None
 
     def fixed(F):
         return integers(F, S["axis"]) or None
@@ -48,12 +52,31 @@ def lab(S, build):
             L["est gate"] = Gate(S["map"], F, S["raw"]["estimator"], f"{build}/estimator_gate", S["table"],
                                  S["raw"]["estimator"]["paths"], names=L["names"])
         except Exception as e:
-            L["note"] = f"the estimator was not compiled alone, so H8, H9 and H14 have no witness: {e}"
-            L["est"] = None
+            L["est"], alone = None, e
     pieces = {F["function"]: [S["raw"]["estimator"]]} if "estimator" in S["raw"] else {}
     F, raw = S["map"]["entry"], S["raw"]["entry"]
     L["gate"] = Gate(S["map"], F, raw, f"{build}/entry_gate", S["table"], *whole(S["table"], raw, pieces), names=S["names"])
+    if alone:
+        _stored_speeds(S, L, f"{build}/stored", alone)
     return L
+
+
+def _stored_speeds(S, L, folder, why):
+    """The speeds of an estimator that cannot be called alone, from a copy of the source with added lines (stored.py)."""
+    F, raw = S["map"]["entry"], S["raw"]["entry"]
+    signs = {n: "pos" for n, x in F["inputs"].items() if x.split(".")[-1] in ("rho", "p", "E")}
+    try:
+        if L["gate"].paths is None:
+            raise Refused(f"{F['function']} was not read whole, so there are no inputs for each of its paths")
+        envs = make_inputs(S["table"], L["gate"].paths, raw["names"], signs, COPY_INPUTS, floats=L["entry"].floats[F["function"]])
+        L["est gate"] = stored.estimator(S, L, folder, envs)
+        fn = S["map"]["pieces"]["estimator"]["function"]
+        L["est"] = SimpleNamespace(floats={fn: stored.float_inputs(S["cfile"], fn)})
+        L["note"] = ("the estimator was not compiled alone; the speeds of the C for H8, H9 and H14 come from a copy of the source with "
+                     f"added lines only: {why}")
+    except Exception as e:
+        L["est"], L["est gate"] = None, None
+        L["note"] = f"the estimator was not compiled alone, so H8, H9 and H14 have no witness: {why}; nor through a copy with added lines: {e}"
 
 
 def vacuum_roles(S, L, build):
@@ -131,10 +154,13 @@ def speeds_at(S, L, e, env, val):
     if why:
         exact["undefined"] = why
     if L["est"]:
+        entry = S["map"]["entry"]["function"]
+        whole = {n: as_float(L["entry"], entry, n, x) for n, x in env.items()}
         given = {n: bounds(S["table"], [x], env, val)[0] for n, x in e["before"].items()}
         try:
             F = S["map"]["pieces"]["estimator"]
-            seen = L["est gate"].see({n: as_float(L["est"], F["function"], n, x) for n, x in given.items()})
+            given = {n: as_float(L["est"], F["function"], n, x) for n, x in given.items()}
+            seen = L["est gate"].see(whole, given) if isinstance(L["est gate"], stored.Stored) else L["est gate"].see(given)
             if seen.counts:
                 C = {F["out"][n]: x for n, x in zip(L["names"], seen.C)}
         except (Skip, ValueError, KeyError):
@@ -672,16 +698,23 @@ def h8_exact(S, L):
 
 
 def h9(S, L, what):
-    """what: density, energy or pressure of the star state that the flux of the code implies: U*K = UK + (F*K - FK)/SK."""
+    """what: density, energy or pressure of the star state that the flux of the code implies: U*K = UK + (F*K - FK)/SK.
+    From the C: its flux and its own SK and S*, which the gate of the estimator has compared with our reading."""
     g = S["g"]
     for r in pool(S, L, "any"):
         if r["f"] is None or r["SL"] is None or r["S*"] is None or not r["SL"] < 0 < r["SR"] or not all(map(isfinite, r["C"])):
             continue
         if r["route"] != "hllc":
             continue
-        W, X = (r["WL"], r["SL"]) if r["S*"] >= 0 else (r["WR"], r["SR"])
+        if not has_speeds(r):
+            continue
+        K = "SL" if r["S*"] >= 0 else "SR"
+        W, X = r["W" + K[1]], r[K]
+        XC = Q(r["CS"][K])
+        if XC == 0:
+            continue
         U, F = T.cons(W, g), T.flux(W, g)
-        star = [[u + (Q(f) - x) / X for u, f, x in zip(U, f4, F)] for f4 in ([middle(x) for x in r["f"]], r["C"])]
+        star = [[u + (Q(f) - x) / speed for u, f, x in zip(U, f4, F)] for f4, speed in (([middle(x) for x in r["f"]], X), (r["C"], XC))]
         if star[0][0] == 0 or star[1][0] == 0 or what != "density" and star[0][0] < 0:
             continue
         if what == "density":
@@ -689,11 +722,9 @@ def h9(S, L, what):
         elif what == "energy":
             terms = [(s[3], -(s[1]**2 + s[2]**2) / (2 * s[0])) for s in star]
         else:
-            terms = [(W[3], star_pressure(W, X, r["S*"]) - W[3])] * 2
-            if not r["CS"] or not isfinite(r["CS"].get("S*", float("nan"))):
+            if "S*" not in r["CS"]:
                 continue
-            K = "SL" if r["S*"] >= 0 else "SR"
-            terms[1] = (W[3], star_pressure(W, Q(r["CS"][K]), Q(r["CS"]["S*"])) - W[3])
+            terms = [(W[3], star_pressure(W, x, s) - W[3]) for x, s in ((X, r["S*"]), (XC, Q(r["CS"]["S*"])))]
         if w.inequality(float(sum(terms[1])), terms[0]).counts:
             yield r["path"], told(r, violated=what, exact=float(sum(terms[0])), from_C=float(sum(terms[1])))
 
