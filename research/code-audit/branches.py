@@ -427,7 +427,7 @@ def load(base: str, case: dict) -> CFile:
 def read(base: str, case: dict):
     """(files, result of extract_paths)"""
     f = load(base, case)
-    return f, f.extract_paths(case["function"], case.get("fixed"), case.get("outputs"))
+    return f, f.extract_paths(case["function"], case.get("fixed"), case.get("outputs"), case.get("opaque", ()))
 
 
 def run_case(job) -> dict:

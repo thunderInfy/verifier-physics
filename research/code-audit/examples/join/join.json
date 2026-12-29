@@ -1,0 +1,8 @@
+[
+{"name": "dim 0", "file": "face.c", "sources": ["estimate.c"], "include": ["."], "function": "face_flux",
+ "fixed": {"dim": 0}, "outputs": ["flux"], "opaque": ["estimate", "sample"],
+ "pieces": {"estimate": ["sl", "sm", "sr"], "sample": ["out"]}, "positive": ["ql.c", "qr.c"]},
+{"name": "dim 1", "file": "face.c", "sources": ["estimate.c"], "include": ["."], "function": "face_flux",
+ "fixed": {"dim": 1}, "outputs": ["flux"], "opaque": ["estimate", "sample"],
+ "pieces": {"estimate": ["sl", "sm", "sr"], "sample": ["out"]}, "positive": ["ql.c", "qr.c"]}
+]

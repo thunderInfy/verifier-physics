@@ -281,7 +281,7 @@ class CFile:
         writable = {p.name for p in ps if not p.const}
         if outputs is not None and not set(outputs) <= writable:
             raise Refused(f"{name} cannot write to {', '.join(sorted(set(outputs) - writable))}, expected as output")
-        self.expected = frozenset(outputs or ())
+        self.expected = outputs
         self.unexpected = frozenset() if outputs is None else frozenset(writable - set(outputs))
         for fn in self.opaque:
             if fn == name or fn in MATH or fn not in self.functions and fn not in self.prototypes:
@@ -374,7 +374,9 @@ class CFile:
                 read, written = (sorted(set().union(*sets)) for sets in ([s.read for s in stores], [s.written for s in stores]))
                 if written:
                     outputs.append(p.name)
-                elif p.name in self.expected:
+                elif not p.const and self.expected is None:
+                    raise Refused(f"{name} never writes to {p.name}, which is not const; name the expected outputs")
+                elif p.name in (self.expected or ()):
                     raise Refused(f"{name} never writes to {p.name}, expected as output")
                 if written and p.size is not None:
                     written = list(range(p.size))
@@ -395,7 +397,7 @@ class CFile:
             raise Refused(f"{name}: two outputs have the same name")
         order = [p.name for p in ps]
         assumes = [{"apart": sorted(pair, key=order.index), "why": why} for pair, why in self.assumes.items()]
-        return {"inputs": inputs, "names": names, "out_names": out_names, "assumes": assumes,
+        return {"parameters": order, "inputs": inputs, "names": names, "out_names": out_names, "assumes": assumes,
                 "defines": list(self.defines), "fixed": dict(self.fixed), "outputs": outputs}, outs
 
     def _touch(self, store, node, write: bool):
