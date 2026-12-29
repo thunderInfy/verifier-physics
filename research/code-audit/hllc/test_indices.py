@@ -130,8 +130,6 @@ PLANTED = {
     "fixed roles, estimator": ([], lambda m: (m["pieces"]["estimator"]["arguments"].update(unl="left.u0", unr="right.u0"),
                                               m["pieces"]["estimator"].update(absent=["left.u1", "right.u1", "direction"])),
                                (1,), "estimator", "unl", ""),
-    "indices of the entry in the mapping": ([], lambda m: m["pieces"]["sampler"].pop("directions"), (0, 1), "sampler", "in",
-                                            "where the direction is"),
     "fixed roles, put": ([], lambda m: m["pieces"]["state_to_flux"]["arguments"].update(un="state.u0", ut="state.u1"),
                          (1,), "state_to_flux", "un", "the un of the vacuum solution"),
 }
@@ -172,6 +170,8 @@ UNREADABLE = {
     "index off by one": ([(SAMPLE, SAMPLE.replace("in, it", "in - 1, it"))], None, ("in gets 0 where the direction is 1", "in gets 1 where the direction is 2")),
     "transverse index off by one": ([(SAMPLE, SAMPLE.replace("in, it", "in, it - 1"))], None,
                                     ("it gets 1 where the transverse index is 2", "it gets 0 where the transverse index is 1")),
+    "indices of the entry in the mapping": ([], lambda m: m["pieces"]["sampler"].pop("directions"),
+                                            ("in gets 1 where the direction is 0", "in gets 2 where the direction is 1")),
 }
 
 
@@ -193,7 +193,8 @@ def test_axis_and_integers():
     assert [mapping.integers(P["sampler"], a) for a in (0, 1)] == [{"in": 1, "it": 2}, {"in": 2, "it": 1}]
     assert [mapping.integers(P["state_to_flux"], a) for a in (0, 1)] == [{"axis": 0}, {"axis": 1}]
     assert mapping.integers(P["estimator"], 1) == {}
-    assert mapping.axis_of(m | {"directions": [2, 1]}, 1) == 1 and mapping.axis_of(m | {"directions": None}, None) == 0
+    assert [mapping.axis_of(m | {"directions": pair}, d) for pair in ([1, 2], [2, 1]) for d in pair] == [0, 1, 0, 1]
+    assert mapping.axis_of(m | {"directions": None}, None) == 0
 
 
 def test_a_direction_value_is_not_taken_for_an_axis():
