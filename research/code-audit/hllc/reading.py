@@ -3,7 +3,7 @@ out, and the estimator in the variables of the entry function. Everything is in 
 
 A path here is a dict: conds [(op, left, right, text)] with op as it holds on the path, needs [(kind, node)], out (nodes in
 the order of `names`), route "hllc" (the estimator was called) or "vacuum", at (how many conditions come before that call),
-symbols {role: node} of the estimator's outputs, est (which reading of the estimator belongs to it).
+symbols {role: node} of the estimator's outputs, bases (what pow is applied to), est (which reading of the estimator belongs to it).
 """
 import reals as R
 from cvalues import Refused, exact_path, exact_view
@@ -83,6 +83,7 @@ def read(m, d):
     for k, p in enumerate(r["paths"]):
         q = plain(exact_path(t, p), S["names"])
         calls = [c for c in p.calls if c.function == est]
+        q["bases"] = [exact_view(t, [t.nodes[i][1]])[0] for i in t.reach(p.out) if t.nodes[i][0] in ("pow", "powf")]
         q.update(k=k, route="hllc" if calls else "vacuum", at=len(q["conds"]), symbols={}, est=None)
         if len(calls) > 1:
             S["notes"].append(f"path {k} calls the estimator {len(calls)} times: only the last call is judged")
@@ -90,7 +91,7 @@ def read(m, d):
             c = calls[-1]
             q["at"] = c.at
             before = {n: exact_view(t, [x])[0] for a in c.arguments for n, x in _given(a) if x is not None}
-            q["symbols"] = {P["estimator"]["out"][n]: x for a in c.arguments for n, x in a.after.items()
+            q["symbols"] = {P["estimator"]["out"][n]: exact_view(t, [x])[0] for a in c.arguments for n, x in a.after.items()
                             if n in P["estimator"]["out"]}
             key = tuple(sorted(before.items())), tuple(c[:3] for c in q["conds"][:c.at])
             if key not in seen:
