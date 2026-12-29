@@ -1,0 +1,38 @@
+{
+  "file": "plain.c",
+  "entry": {
+    "function": "face",
+    "arguments": {"ql": "left", "qr": "right", "dim": "direction", "at": "position", "f": "flux"}
+  },
+  "state": {"[0]": "rho", "[1]": "u0", "[2]": "u1", "[3]": "p"},
+  "flux": {"[0]": "rho", "[1]": "m0", "[2]": "m1", "[3]": "E"},
+  "directions": [0, 1],
+  "pieces": {
+    "estimator": {
+      "function": "speeds",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction", "sl": "SL", "sm": "S*", "sr": "SR"}
+    },
+    "sampler": {
+      "function": "sample",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction", "at": "position", "sl": "SL", "sm": "S*",
+                    "sr": "SR", "f": "flux"}
+    },
+    "vacuum_test": {
+      "function": "empties",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction"},
+      "returns": "1=vacuum"
+    },
+    "vacuum_solution": {
+      "function": "vacuum",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction", "at": "position", "w.q[0]": "state.rho",
+                    "w.q[1]": "state.u0", "w.q[2]": "state.u1", "w.q[3]": "state.p"}
+    },
+    "state_to_flux": {
+      "function": "put",
+      "state": {"q[0]": "rho", "q[1]": "u0", "q[2]": "u1", "q[3]": "p"},
+      "arguments": {"w": "state", "dim": "direction", "f": "flux"}
+    }
+  },
+  "g": "5/3",
+  "floors": "none"
+}

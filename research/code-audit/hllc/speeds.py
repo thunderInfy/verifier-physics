@@ -114,7 +114,7 @@ def paths_of(S):
 
 def entry_env(S, WL, WR):
     """The entry inputs in the exact view. They are floats already, or the state is only used for a formula."""
-    return inputs(S["map"]["entry"], WL, WR, S["d"], S["g"], Q(0), {"other": Q(w.OTHER)})
+    return inputs(S["map"]["entry"], WL, WR, S["axis"], S["g"], Q(0), {"other": Q(w.OTHER)})
 
 
 def read_at(S, env, WL, WR, paths=None, swap=None):
@@ -157,7 +157,7 @@ def floor_remarks(S, C):
     conserved = any(r.endswith(".E") for r in F["inputs"].values())
 
     def run(*states):
-        env = w.narrowed(F, C.floats[fn], inputs(F, *states, S["d"], S["g"], Q(0), {"other": Q(w.OTHER)}))
+        env = w.narrowed(F, C.floats[fn], inputs(F, *states, S["axis"], S["g"], Q(0), {"other": Q(w.OTHER)}))
         return C.call(fn, {**dict.fromkeys(C.slots[fn][0], math.nan), **env})
 
     def alike(x, y):
@@ -945,11 +945,11 @@ def judge_plants(plants, found):
 def signature(S, known):
     """A number for each formula of the estimator, with the inputs named by role along the normal. known: shared between
     directions, so that the same list means the same formulas."""
-    t, d, memo = S["table"], S["d"] or 0, {}
+    t, axis, memo = S["table"], S["axis"], {}
 
     def role(n):
         r = S["map"]["entry"]["inputs"].get(n, n)
-        return r[:-1] + ("n" if int(r[-1]) == d else "t") if r[-1] in "01" and "." in r else r
+        return r[:-1] + ("n" if int(r[-1]) == axis else "t") if r[-1] in "01" and "." in r else r
     roots = [x for e, q in paths_of(S).values() for x in (*(y for c in (*e["pre"], *q["conds"]) for y in c[1:3]),
                                                            *(q["role"].get(s) for s in SPEEDS)) if x is not None]
     for i in t.reach(roots):

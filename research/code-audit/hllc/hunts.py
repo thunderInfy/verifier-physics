@@ -17,6 +17,7 @@ import witness as w
 from branches import NotFinite, classify, follow, numbers
 from cvalues import Irrational, Refused, bounds, narrow
 from evaluate import Compiled
+from mapping import integers
 from reading import _given, _names, inputs
 from textbook import Dual, Irrational as NoRoot, T, V, diagonalizable, from_cons, good, mirror, star_pressure
 
@@ -36,7 +37,7 @@ def lab(S, build):
     F, L = S["map"]["entry"], {"seen": {}, "pools": {}, "est": None, "note": None}
 
     def fixed(F):
-        return {F["direction"]: S["d"]} if F["direction"] else None
+        return integers(F, S["axis"]) or None
     L["entry"] = Compiled(S["cfile"], [F["function"]], [], f"{build}/entry", (), S["names"], fixed(F), F["outputs"])
     F = S["map"]["pieces"]["estimator"]
     if "estimator" in S["pieces"]:
@@ -51,7 +52,7 @@ def lab(S, build):
 def vacuum_roles(S, L, build):
     """Messages if the vacuum test, called with the roles in the mapping, does not say which route the entry function takes.
     No verdict uses these roles, so nothing else would show a mistake in them. Raises if it cannot be called alone."""
-    P, d = S["map"]["pieces"], S["d"]
+    P, axis = S["map"]["pieces"], S["axis"]
     if "vacuum_test" not in P:
         return []
     F = P["vacuum_test"]
@@ -59,13 +60,14 @@ def vacuum_roles(S, L, build):
     G = next((G for G in (S["map"]["entry"], *P.values()) if G["function"] in home and G["outputs"]), None)
     if not G:
         raise Refused("no function with an output is in its source file")
+    fixed = {x: 0 for x in integers(G, axis)} | integers(F, axis)       # G is only built, never called
     test = Compiled(S["cfile"], [G["function"]], [F["function"]], f"{build}/test", (), None,
-                    {x["direction"]: d for x in (F, G) if x["direction"]}, G["outputs"])
+                    fixed, G["outputs"])
     n = bad = 0
     for r in [r for kind in ("any", "equal", "vacuum") for r in pool(S, L, kind)]:
         full = 2 * (sound(r["WL"], S["g"]) + sound(r["WR"], S["g"])) / (S["g"] - 1)
         if r["route"] and abs(r["WR"][1] - r["WL"][1] - full) > full / 2**10:       # at the border rounding decides
-            env = {k: float(x) for k, x in inputs(F, r["WL"], r["WR"], d, S["g"], Q(0)).items()}
+            env = {k: float(x) for k, x in inputs(F, r["WL"], r["WR"], axis, S["g"], Q(0)).items()}
             n += 1
             bad += (test.check(F["function"], env) == F["one_is_vacuum"]) != (r["route"] == "vacuum")
     return [f"vacuum_test: with the roles in the mapping it does not give the route of the entry function at {bad} of {n} "
@@ -153,7 +155,7 @@ def at(S, L, WL, WR):
 
 def _at(S, L, WL, WR):
     F, g = S["map"]["entry"], S["g"]
-    env = inputs(F, WL, WR, S["d"], g, Q(0))
+    env = inputs(F, WL, WR, S["axis"], g, Q(0))
     given = {n: as_float(L["entry"], F["function"], n, x) for n, x in env.items()}
     r = {"WL": WL, "WR": WR, "C": None, "f": None, "path": None, "est": None, "route": None, "SL": None, "S*": None,
          "SR": None, "CS": None, "undefined": None}
@@ -311,7 +313,7 @@ def joined(S, L):
     paths = raw["entry"]["paths"]
     for r in [r for kind in ("any", "equal", "contact", "vacuum") for r in pool(S, L, kind)]:
         try:
-            env = {k: float(x) for k, x in inputs(S["map"]["entry"], r["WL"], r["WR"], S["d"], S["g"], Q(0)).items()}
+            env = {k: float(x) for k, x in inputs(S["map"]["entry"], r["WL"], r["WR"], S["axis"], S["g"], Q(0)).items()}
             memo, seen = {}, {}
             for k, p in enumerate(paths):
                 calls = [c for c in p.calls if c.function == F["function"]]
@@ -446,7 +448,7 @@ def h3(S, L, low=False, inside=True):
 
 def borrowed(S, L, r):
     """A state without vacuum on the vacuum route has no SL and SR: take what the estimator gives there."""
-    env, r = inputs(S["map"]["entry"], r["WL"], r["WR"], S["d"], S["g"], Q(0)), dict(r)
+    env, r = inputs(S["map"]["entry"], r["WL"], r["WR"], S["axis"], S["g"], Q(0)), dict(r)
     try:
         for e in S["est"]:
             if e["paths"]:
@@ -486,7 +488,7 @@ def h4(S, L, low=False):
 
 def formulas(S, r):
     """What the other HLLC paths of the code would give at this state."""
-    env = inputs(S["map"]["entry"], r["WL"], r["WR"], S["d"], S["g"], Q(0))
+    env = inputs(S["map"]["entry"], r["WL"], r["WR"], S["axis"], S["g"], Q(0))
     for p in S["paths"]:
         if p["route"] == "hllc" and p["k"] != r["path"] and p["est"] == int(r["est"].split(".")[0]):
             try:
@@ -557,7 +559,7 @@ def tie(S, L, r, q, ties):
 def formula(S, k, r):
     """The formula of path k at the state of r."""
     p = next(p for p in S["paths"] if p["k"] == k)
-    env = inputs(S["map"]["entry"], r["WL"], r["WR"], S["d"], S["g"], Q(0))
+    env = inputs(S["map"]["entry"], r["WL"], r["WR"], S["axis"], S["g"], Q(0))
     try:
         return bounds(S["table"], p["out"], env, {x: (r[role],) * 2 for role, x in p["symbols"].items()})
     except (ZeroDivisionError, Irrational):
@@ -779,7 +781,7 @@ def derivatives(S, r, right):
     p, q = next(p for p in S["paths"] if p["k"] == r["path"]), next(q for q in S["est"][n]["paths"] if q["k"] == k)
     U = T.cons(W, g)
     a, b = (from_cons([Dual(x, [Q(j == i + m) for j in range(8)]) for i, x in enumerate(U)], g) for m in (0, 4))
-    env, val = inputs(S["map"]["entry"], a, b, S["d"], g, Q(0)), {}
+    env, val = inputs(S["map"]["entry"], a, b, S["axis"], g, Q(0)), {}
     used = set(S["table"].reach(p["out"]))                       # an irrational speed does not matter where it is not used
     role = {n: x for n, x in q["role"].items() if p["symbols"].get(n) in used}
     out = dual(S, list(role.values()), env, val, right)
@@ -981,7 +983,7 @@ def no_value(S, r, want):
 
 def negative_power(S, r):
     """The C reading has a power of a negative number on this path (the exact exponent is whole, so the formula has a value)."""
-    env = inputs(S["map"]["entry"], r["WL"], r["WR"], S["d"], S["g"], Q(0))
+    env = inputs(S["map"]["entry"], r["WL"], r["WR"], S["axis"], S["g"], Q(0))
     for x in next(p for p in S["paths"] if p["k"] == r["path"]).get("bases", ()):
         try:
             if bounds(S["table"], [x], env, {})[0][1] < 0:

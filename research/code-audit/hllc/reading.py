@@ -7,12 +7,20 @@ symbols {role: node} of the estimator's outputs, bases (what pow is applied to),
 """
 import reals as R
 from cvalues import Refused, exact_path, exact_view
+from mapping import axis_of, integers
 from textbook import T
 
 ROWS = ("mass", "normal momentum", "transverse momentum", "energy")
 
 
-def component(name, W, d, g):
+def along(name, axis):
+    """The component u0, un, mt, ... at a face normal to this axis: "n" (normal) or "t" (transverse)."""
+    if axis not in (0, 1):
+        raise ValueError(f"{axis!r} is not an axis")            # the value of a direction argument is not one: mapping.axis_of
+    return name[1] if name[1] in "nt" else "n" if int(name[1]) == axis else "t"
+
+
+def component(name, W, axis, g):
     """W = (rho, normal velocity, transverse velocity, p)."""
     if name == "rho":
         return W[0]
@@ -20,15 +28,15 @@ def component(name, W, d, g):
         return W[3]
     if name == "E":
         return T.energy(W, g)
-    x = W[1] if int(name[1]) == (d or 0) else W[2]
+    x = W[1] if along(name, axis) == "n" else W[2]
     return x if name[0] == "u" else W[0] * x
 
 
-def row_of(name, d):
-    return {"rho": 0, "E": 3}.get(name) if name in ("rho", "E") else 1 if int(name[1]) == (d or 0) else 2
+def row_of(name, axis):
+    return {"rho": 0, "E": 3}[name] if name in ("rho", "E") else 1 if along(name, axis) == "n" else 2
 
 
-def inputs(F, WL, WR, d, g, zero, others=None):
+def inputs(F, WL, WR, axis, g, zero, others=None):
     """{input symbol: value}. others: values of the roles that are not part of a state."""
     out = {}
     for name, role in F["inputs"].items():
@@ -37,7 +45,7 @@ def inputs(F, WL, WR, d, g, zero, others=None):
         elif "." in role and role.split(".")[0] in ("left", "right", "state"):
             side, part = role.split(".")
             W = {"left": WL, "right": WR, "state": (others or {}).get("state")}[side]
-            out[name] = component(part, W, d, g)
+            out[name] = component(part, W, axis, g)
         elif others and role in others:
             out[name] = others[role]
     return out
@@ -57,11 +65,11 @@ def nodes_of(p):
 def read(m, d):
     """Never raises Refused: S["refused"] = {piece: message}, S["paths"] is None if the entry function was refused."""
     f, t, E, P = m["cfile"], m["cfile"].table, m["entry"], m["pieces"]
-    S = {"d": d, "g": m["g"], "floors": m["floors"], "table": t, "cfile": f, "map": m, "refused": {}, "pieces": {},
+    S = {"d": d, "axis": axis_of(m, d), "g": m["g"], "floors": m["floors"], "table": t, "cfile": f, "map": m, "refused": {}, "pieces": {},
          "paths": None, "est": [], "notes": [], "raw": {}, "unchecked": []}
 
     def take(F, opaque=()):
-        return f.extract_paths(F["function"], {F["direction"]: d} if F["direction"] else None, F["outputs"], opaque)
+        return f.extract_paths(F["function"], integers(F, S["axis"]) or None, F["outputs"], opaque)
 
     for name, F in P.items():
         try:
@@ -79,7 +87,7 @@ def read(m, d):
     except Refused as e:
         S["refused"]["entry"] = str(e)
         return S
-    S["names"] = sorted(r["out_names"], key=lambda n: row_of(E["out"][n].split(".")[1], d))
+    S["names"] = sorted(r["out_names"], key=lambda n: row_of(E["out"][n].split(".")[1], S["axis"]))
     S["paths"], seen = [], {}
     for k, p in enumerate(r["paths"]):
         q = plain(exact_path(t, p), S["names"])
@@ -133,7 +141,7 @@ def _composed(S, before):
 
 def _names(S, piece):
     F, f = S["map"]["pieces"][piece], S["cfile"]
-    r = f.extract_paths(F["function"], {F["direction"]: S["d"]} if F["direction"] else None, F["outputs"], [])
+    r = f.extract_paths(F["function"], integers(F, S["axis"]) or None, F["outputs"], [])
     return list(r["out_names"])
 
 

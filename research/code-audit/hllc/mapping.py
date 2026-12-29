@@ -20,6 +20,13 @@ flux with "flux": "none". Speeds in a struct or an array: "s.sl": "SL", "speed[0
 does not have (say, no sampling position) must be listed in its "absent". "other" is for an input of a piece that the
 entry function computes from the rest; its formula is read from the entry function.
 
+u0, u1, m0, m1 belong to the fixed axes 0 and 1; un, mn (normal to the face) and ut, mt (transverse) go with the face. A
+state is rho, u0, u1, p or rho, un, ut, p or rho, m0, m1, E or rho, mn, mt, E, and a flux is one of the last two, never a mix.
+Without a direction ("directions": "none") axis 0 is the normal. The value of the direction argument is not the axis:
+"directions" [1, 2] says that 1 means axis 0 and 2 means axis 1. A piece whose direction argument has other values than the
+entry's has its own "directions", such as [1, 2] for an index into an array of rho, u, v, p. "transverse" is for a second
+integer that has the other value of the same pair. `axis_of` and `integers` below are the only places that know this.
+
 The role says whether a parameter is an input or an output, and the bodies must agree, with or without `const` in the code:
 an input that the function writes through, itself or in a function it passes the pointer to, is refused, and so is an
 output that it never writes, or that is `const`.
@@ -52,8 +59,9 @@ HARMLESS = re.compile(r"-g[0-3]?|-ggdb[0-3]?|-O[0-3gs]?|-pedantic|-ansi|-std=(c|
                       r"|-fsigned-zeros|-frounding-math|-ftrapping-math|-fno-associative-math|-fno-unsafe-math-optimizations")
 READ = ("-ffinite-math-only", "-fno-signed-zeros", "-fsignaling-nans")  # the reader has to know them too
 PIECES = ("estimator", "sampler", "vacuum_test", "vacuum_solution", "state_to_flux")
-CONSERVED = ("rho", "m0", "m1", "E")
-STATES = (("rho", "u0", "u1", "p"), CONSERVED)
+FLUXES = (("rho", "m0", "m1", "E"), ("rho", "mn", "mt", "E"))         # fixed axes, or normal and transverse to the face
+STATES = (("rho", "u0", "u1", "p"), ("rho", "un", "ut", "p"), *FLUXES)
+INTEGERS = ("direction", "transverse")
 ROLES = {  # function -> (inputs, outputs)
     "entry": (("left", "right", "direction", "position"), ("flux",)),
     "estimator": (("left", "right", "direction"), ("SL", "S*", "SR")),
@@ -62,7 +70,7 @@ ROLES = {  # function -> (inputs, outputs)
     "vacuum_solution": (("left", "right", "direction", "position"), ("flux", "state")),
     "state_to_flux": (("state", "direction"), ("flux",)),
 }
-PARTS = {f"{side}.{m}" for side in ("left", "right") for m in ("u0", "u1")}  # maybe unused by speeds and test
+PARTS = {f"{side}.{m}" for side in ("left", "right") for m in ("u0", "u1", "un", "ut")}  # maybe unused by speeds and test
 NEVER_ABSENT = {"left", "right", "flux", "state", "SL", "SR"}
 
 
@@ -109,6 +117,25 @@ def members(d, wanted, where):
     return dict(d)
 
 
+def pair(d, where):
+    """The two integers of "directions"; None for "none"."""
+    if d == "none":
+        return None
+    if not (isinstance(d, list) and len(d) == 2 and all(type(x) is int for x in d) and d[0] != d[1]):
+        bad(f'{where}: two different integers, or "none"')
+    return d
+
+
+def axis_of(m, d):
+    """The axis, 0 or 1, that the face is normal to when the entry function's direction argument is d."""
+    return 0 if m["directions"] is None else m["directions"].index(d)
+
+
+def integers(F, axis):
+    """{integer parameter: its value} of a function (entry or piece) at a face normal to this axis."""
+    return {F[role]: F["directions"][k] for role, k in (("direction", axis), ("transverse", 1 - axis)) if F[role]}
+
+
 def rational(text, where):
     if not isinstance(text, str):
         bad(f"{where}: write it as a string, so that it stays exact")
@@ -120,11 +147,19 @@ def rational(text, where):
 
 def bind(cfile, what, spec, state, flux, directions):
     """One function: {"function", "inputs": {symbol of the reader: role}, "outputs": [parameters],
-    "out": {output name of the reader: role}, "direction": parameter or None, "components"}."""
-    keys(spec, {"function", "arguments", "absent", "state", "flux"} | ({"returns"} if what == "vacuum_test" else set()),
-         {"function", "arguments"}, what)
+    "out": {output name of the reader: role}, "direction", "transverse": parameter or None, "directions": the values that the
+    direction argument has for axis 0 and 1, None if there is no such argument}. directions: the pair of the entry function."""
+    keys(spec, {"function", "arguments", "absent", "state", "flux"} | ({"returns"} if what == "vacuum_test" else set())
+         | ({"directions"} if what != "entry" else set()), {"function", "arguments"}, what)
+    own = directions
+    if "directions" in spec:
+        if directions is None:
+            bad(f"{what}.directions: the \"directions\" of the mapping is \"none\", so a piece cannot have its own")
+        own = pair(spec["directions"], f"{what}.directions")
+        if own is None:
+            bad(f"{what}.directions: two different integers; leave it out if the piece has no direction argument")
     state = members(spec["state"], STATES, f"{what}.state") if "state" in spec else state
-    flux = members(spec["flux"], (CONSERVED,), f"{what}.flux") if "flux" in spec else flux
+    flux = members(spec["flux"], FLUXES, f"{what}.flux") if "flux" in spec else flux
     fn, arguments = spec["function"], spec["arguments"]
     if fn not in cfile.functions:
         bad(f"{what}: no function {fn!r} in the C files")
@@ -132,7 +167,7 @@ def bind(cfile, what, spec, state, flux, directions):
         bad(f"{what}.arguments: expected names and roles")
     params = {p.name: p for p in cfile.params(fn)}
     wanted_in, wanted_out = ROLES[what]
-    out = {"function": fn, "inputs": {}, "outputs": [], "out": {}, "direction": None}
+    out = {"function": fn, "inputs": {}, "outputs": [], "out": {}, "direction": None, "transverse": None}
     used, roles, groups, kinds = set(), [], {}, {}
     stored, unclear = cfile.stores(fn)
 
@@ -166,6 +201,9 @@ def bind(cfile, what, spec, state, flux, directions):
             out["outputs"].append(base)
         there = leaves(p.struct) if p.struct else None
         name = (lambda m, p=p, o=is_output: (m if o else f"{p.name}.{m}") if p.struct else f"{p.name}{m}")
+        if role in INTEGERS and (key != base or p.struct or p.array):
+            bad(f"{what}: {key} is not an integer argument, it cannot be the {role}: a direction in a struct or an array cannot be "
+                "described")
         if key != base:  # one member or one element
             member = key[len(base) + 1:] if p.struct else key[len(base):]
             if p.struct and member not in there:
@@ -189,20 +227,21 @@ def bind(cfile, what, spec, state, flux, directions):
                     bad(f"{what}: {key} is an array, its members are written \"[0]\", not {member!r}")
                 give(key, f"{role}.{component}", is_output, name(member))
             groups[base] = set(m)
-        elif role == "direction":
+        elif role in INTEGERS:
             if not p.integer:
-                bad(f"{what}: {key} is not an integer, it cannot be the direction")
+                bad(f"{what}: {key} is not an integer, it cannot be the {role}")
             if directions is None:
-                bad(f"{what}: {key} is the direction, but \"directions\" is \"none\"")
-            if "direction" in roles:
-                bad(f"{what}: the role 'direction' is used twice")
-            roles.append("direction")
-            out["direction"] = key
+                bad(f"{what}: {key} is the {role}, but \"directions\" is \"none\"")
+            if role in roles:
+                bad(f"{what}: the role {role!r} is used twice")
+            roles.append(role)
+            out[role] = key
         else:
             if p.struct:
                 bad(f"{what}: {key} is a struct, give the roles of its members")
             if p.integer:
-                bad(f"{what}: {key} is an integer, it cannot be {role!r}")
+                bad(f"{what}: {key} is an integer, it cannot be {role!r}: the only integers that can be described are the direction "
+                    "and the transverse index")
             give(key, role, is_output, f"{key}[0]" if p.array else key)
     left_out = sorted(set(params) - used)
     if left_out:
@@ -211,6 +250,13 @@ def bind(cfile, what, spec, state, flux, directions):
         p = params[base]
         if p.struct and set(leaves(p.struct)) - given:
             bad(f"{what}: no role for the members {sorted(set(leaves(p.struct)) - given)} of {base}")
+    if out["transverse"] and not out["direction"]:
+        bad(f"{what}: {out['transverse']} is the transverse index, but no argument has the role 'direction'")
+    if "directions" in spec and not out["direction"]:
+        bad(f"{what}.directions: {fn} has no argument with the role 'direction'")
+    if what == "entry" and directions is not None and not out["direction"]:
+        bad("entry: no argument has the role 'direction', so \"directions\" is \"none\"")
+    out["directions"] = own if out["direction"] else None
     absent = spec.get("absent", [])
     if not isinstance(absent, list) or len(set(map(str, absent))) != len(absent):
         bad(f"{what}.absent: expected a list of different roles")
@@ -227,7 +273,7 @@ def bind(cfile, what, spec, state, flux, directions):
         mine = {r.split(".")[1] for r in roles if r.startswith(role + ".")}
         if role in ("left", "right", "state", "flux"):
             mine |= {r.split(".")[1] for r in absent if r.startswith(role + ".")}
-            if mine not in [set(w) for w in ((CONSERVED,) if role == "flux" else STATES)]:
+            if mine not in [set(w) for w in (FLUXES if role == "flux" else STATES)]:
                 bad(f"{what}: the role {role!r} is missing or not complete (found {sorted(mine)})")
         elif role not in roles and role not in absent:
             bad(f"{what}: the role {role!r} is missing; if the function has none, list it in \"absent\"")
@@ -237,7 +283,7 @@ def bind(cfile, what, spec, state, flux, directions):
             bad("vacuum_solution: it gives either a flux or a state")
         out["gives"] = got.pop()
         mine = {r.split(".")[1] for r in out["out"].values()}
-        if mine not in [set(w) for w in ((CONSERVED,) if out["gives"] == "flux" else STATES)]:
+        if mine not in [set(w) for w in (FLUXES if out["gives"] == "flux" else STATES)]:
             bad(f"vacuum_solution: its {out['gives']} is not complete (found {sorted(mine)})")
     if what == "vacuum_test":
         if spec.get("returns") not in ("1=vacuum", "0=vacuum"):
@@ -283,12 +329,8 @@ def load(path: str) -> dict:
         if not isinstance(name, str) or not os.path.exists(os.path.join(base, name)):
             bad(f"cannot read the C files: {name!r} does not exist")
     cfile = branches.load(base, m)  # Refused if the reader cannot read them
-    state, flux = members(m["state"], STATES, "state"), members(m["flux"], (CONSERVED,), "flux")
-    d = m["directions"]
-    if d == "none":
-        d = None
-    elif not (isinstance(d, list) and len(d) == 2 and all(type(x) is int for x in d) and d[0] != d[1]):
-        bad('directions: two different integers, or "none"')
+    state, flux = members(m["state"], STATES, "state"), members(m["flux"], FLUXES, "flux")
+    d = pair(m["directions"], "directions")
     keys(m["pieces"], PIECES, PIECES[:4], "pieces")
     out = {"path": os.path.abspath(path), "base": base, "case": {k: m[k] for k in ("file", *LISTS) if k in m},
            "cfile": cfile, "directions": d, "pieces": {},
@@ -332,4 +374,4 @@ def load(path: str) -> dict:
     return out
 
 
-__all__ = ["BadMapping", "Refused", "load"]
+__all__ = ["BadMapping", "Refused", "axis_of", "integers", "load"]

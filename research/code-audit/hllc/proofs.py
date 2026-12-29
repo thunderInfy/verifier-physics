@@ -63,7 +63,7 @@ def _setting(S, kind):
 
 def finish(S, s):
     s["cache"] = {}
-    s["env"] = inputs(S["map"]["entry"], s["WL"], s["WR"], S["d"], s["g"], R.F(0))
+    s["env"] = inputs(S["map"]["entry"], s["WL"], s["WR"], S["axis"], s["g"], R.F(0))
     room = 2 * (s["aL"] + s["aR"]) / (s["g"] - 1) - (s["WR"][1] - s["WL"][1])
     s["floor"] = above(S, s)
     s["novac"], s["vac"] = [(room, ">"), *s["floor"]], [(-room, ">="), *s["floor"]]
@@ -81,7 +81,7 @@ def above(S, s):
 def moved(S, s, state, speed):
     """The same setting at other states: state maps (rho, u, v, p), speed maps a velocity along the normal."""
     n = dict(s, WL=state(s["WL"]), WR=state(s["WR"]), SL=speed(s["SL"]), SR=speed(s["SR"]), Ss=speed(s["Ss"]))
-    n["env"] = inputs(S["map"]["entry"], n["WL"], n["WR"], S["d"], s["g"], R.F(0))
+    n["env"] = inputs(S["map"]["entry"], n["WL"], n["WR"], S["axis"], s["g"], R.F(0))
     n["same"] = [(T.sstar(n["WL"], n["WR"], n["SL"], n["SR"]), n["Ss"])] if s["kind"] == "any" else []
     n["floor"] = above(S, n)
     return n
@@ -518,7 +518,7 @@ def roles(S):
             want = others[role]
         elif role.split(".")[0] in ("left", "right"):
             side, part = role.split(".")
-            want = component(part, s["WL" if side == "left" else "WR"], S["d"], s["g"])
+            want = component(part, s["WL" if side == "left" else "WR"], S["axis"], s["g"])
         else:
             continue
         try:

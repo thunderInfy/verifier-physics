@@ -1,0 +1,45 @@
+{
+  "file": "solver.c",
+  "defines": ["FIRST=0"],
+  "entry": {
+    "function": "face",
+    "arguments": {"ql": "left", "qr": "right", "dim": "direction", "at": "position", "f": "flux"}
+  },
+  "state": {"[0]": "rho", "[1]": "u0", "[2]": "u1", "[3]": "p"},
+  "flux": {"[0]": "rho", "[1]": "m0", "[2]": "m1", "[3]": "E"},
+  "directions": [0, 1],
+  "pieces": {
+    "estimator": {
+      "function": "speeds",
+      "arguments": {"rl": "left.rho", "unl": "left.un", "pl": "left.p", "rr": "right.rho", "unr": "right.un",
+                    "pr": "right.p", "sl": "SL", "sm": "S*", "sr": "SR"},
+      "absent": ["left.ut", "right.ut", "direction"]
+    },
+    "sampler": {
+      "function": "sample",
+      "directions": [1, 2],
+      "arguments": {"ql": "left", "qr": "right", "in": "direction", "it": "transverse", "at": "position", "sl": "SL",
+                    "sm": "S*", "sr": "SR", "f": "flux"}
+    },
+    "vacuum_test": {
+      "function": "empties",
+      "directions": [1, 2],
+      "arguments": {"ql": "left", "qr": "right", "k": "direction"},
+      "returns": "1=vacuum"
+    },
+    "vacuum_solution": {
+      "function": "vacuum",
+      "directions": [1, 2],
+      "arguments": {"ql": "left", "qr": "right", "k": "direction", "at": "position", "w.rho": "state.rho",
+                    "w.un": "state.un", "w.ut": "state.ut", "w.p": "state.p"}
+    },
+    "state_to_flux": {
+      "function": "put",
+      "directions": [0, 1],
+      "arguments": {"axis": "direction", "rho": "state.rho", "un": "state.un", "ut": "state.ut", "p": "state.p",
+                    "f": "flux"}
+    }
+  },
+  "g": "5/3",
+  "floors": "none"
+}
