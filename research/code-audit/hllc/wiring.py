@@ -86,7 +86,10 @@ def reading_of(m, d, folder):
     entry, uncut = _cut(f, E, integers(E, axis) or None, by)
     J = {"m": m, "uncut": uncut, "d": d, "axis": axis, "table": f.table, "entry": entry, "by": by, "cache": {}, "hits": {}, "folder": folder,
          "names": sorted(entry["out_names"], key=lambda n: ("rho", "n", "t", "E").index(_row(E["out"][n], axis)))}
-    J["pieces"] = pc.read_pieces(f, entry, {x["function"]: x["outputs"] for x in P.values()})
+    try:
+        J["pieces"] = pc.read_pieces(f, entry, {x["function"]: x["outputs"] for x in P.values()})
+    except Refused as e:                            # a wrong index often leaves an element of the flux unset
+        raise Refused("; ".join([*_wrong_integers(J), str(e)])) from e
     for piece in P:
         if piece in by.values():
             _at(J, piece, axis)
@@ -106,6 +109,21 @@ def reading_of(m, d, folder):
         J["test"] = compiled(m, T["function"], integers(T, axis) or None, os.path.join(where, "test"),
                              test=True)
     return J
+
+
+def _wrong_integers(J):
+    """What is wrong with the integers at the calls, for a piece that cannot be read with them."""
+    out = []
+    for c in (c for p in J["entry"]["paths"] for c in p.calls):
+        piece = J["by"][c.function]
+        F, names = J["m"]["pieces"][piece], [p.name for p in J["m"]["cfile"].params(c.function)]
+        got = {n: J["table"].nodes[a.value][1] for n, a in zip(names, c.arguments) if a.value is not None}
+        out += [f"{piece}: {n} {_not_the(F, n, got[n], want)}" for n, want in integers(F, J["axis"]).items() if got[n] != want]
+    return list(dict.fromkeys(out))
+
+
+def _not_the(F, name, got, want):
+    return f"gets {got} where the {'direction' if name == F['direction'] else 'transverse index'} is {want}"
 
 
 def _cut(f, E, fixed, by):
@@ -498,7 +516,7 @@ def arguments(J, S, entry=None):
                 if r["fixed"][name] != want:
                     role = "direction" if name == F["direction"] else "transverse"
                     out.append({"path": k, "call": n, "piece": piece, "name": name, "role": role, "ok": False, "wire": True,
-                                "why": f"it gets {r['fixed'][name]} where the {role} is {want}"})
+                                "why": "it " + _not_the(F, name, r["fixed"][name], want)})
             for name, role, x in rows:
                 if role.startswith("state.") and (found := passed_on(role, x, state)):
                     out.append({"path": k, "call": n, "piece": piece, "name": name, "role": role, "node": x,

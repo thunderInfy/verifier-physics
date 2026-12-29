@@ -15,21 +15,30 @@ not on this page is not accepted, and neither is a key that appears twice.
 
 ## The quantities
 
-The gas has density rho, velocity along two fixed axes (0 and 1), pressure p and total energy E per volume. A face lies
-between a left and a right state and is normal to one of the two axes. The solver uses three wave speeds.
+The gas has density rho, a velocity with two components, pressure p and total energy E per volume. A face lies between a
+left and a right state and is normal to one of two fixed axes, 0 and 1. The solver uses three wave speeds.
+
+Code names the two components of a velocity or a momentum in one of two ways, and each has its own names here:
+
+- by fixed axes: `u0` is always the velocity along axis 0 (often called x), whatever face is computed;
+- by the face: `un` is the velocity normal to the face, and `ut` the one along the face (transverse). At a face normal to axis 1,
+  `un` is the velocity along axis 1.
 
 | name | meaning |
 |---|---|
 | `rho`, `u0`, `u1`, `p` | density, velocity along axis 0, velocity along axis 1, pressure |
+| `rho`, `un`, `ut`, `p` | density, velocity normal to the face, transverse velocity, pressure |
 | `rho`, `m0`, `m1`, `E` | density, momentum along axis 0, momentum along axis 1, total energy: a conserved state, or the four fluxes |
+| `rho`, `mn`, `mt`, `E` | the same with the momentum normal to the face and the transverse momentum |
 | `left`, `right` | the state on each side of the face |
 | `SL`, `S*`, `SR` | speed of the left wave, of the middle wave (the contact), of the right wave |
-| `direction` | an integer argument that says to which axis the face is normal |
+| `direction` | an integer argument that says to which axis the face is normal, as a number or as an index into an array |
+| `transverse` | an integer argument that says the same for the other axis, the one along the face; only beside a `direction` |
 | `position` | the place x/t at which the solution is sampled; many codes have none and always use 0 |
 | `flux`, `state` | the result: a flux, or a gas state |
 
-If the code has no direction argument because it always works along the normal of the face, then `u0` is the normal velocity
-and `u1` the transverse one.
+If the code has no direction argument because it always works along the normal of the face, use `un`, `ut`, `mn`, `mt`. There
+`u0`, `u1`, `m0`, `m1` mean the same, because the face then counts as normal to axis 0.
 
 ## Top-level keys
 
@@ -38,8 +47,8 @@ and `u1` the transverse one.
 | `file` | yes | the C file, relative to the folder of the mapping |
 | `entry` | yes | the function that is called for one face and returns the flux; see "Functions" |
 | `state` | yes | members of the state struct or elements of the state array, and which quantity each is; or `"none"` |
-| `flux` | yes | the same for the flux: one each of `rho`, `m0`, `m1`, `E`; or `"none"` |
-| `directions` | yes | the two integers that mean "normal to axis 0" and "normal to axis 1", in this order, such as `[0, 1]`; `"none"` if there is no direction argument |
+| `flux` | yes | the same for the flux: one each of `rho`, `m0`, `m1`, `E`, or of `rho`, `mn`, `mt`, `E`; or `"none"` |
+| `directions` | yes | the two integers that mean "normal to axis 0" and "normal to axis 1" in the direction argument of the entry function, in this order, such as `[0, 1]` or `[1, 2]`; `"none"` if there is no direction argument |
 | `pieces` | yes | the functions that do the parts of the work; see "Functions" |
 | `g` | yes | the ratio of specific heats used by the code |
 | `floors` | yes | the values that the code puts in place of smaller inputs; `"none"` if it does not do that |
@@ -51,7 +60,7 @@ and `u1` the transverse one.
 | `notes` | no | a text, or a list of texts, for people. It is printed and changes nothing else |
 
 **`state`** and **`flux`** describe members, not arguments: `{"rho": "rho", "vel[0]": "u0", "vel[1]": "u1", "pres": "p"}`.
-A state has either `rho, u0, u1, p` or `rho, m0, m1, E`, all four, each once. For an array, write the elements as `"[0]"`,
+A state has `rho, u0, u1, p` or `rho, un, ut, p` or `rho, m0, m1, E` or `rho, mn, mt, E`: all four of one row, each once. For an array, write the elements as `"[0]"`,
 `"[1]"` and so on. If the code passes states or fluxes as plain numbers, write `"none"` here and give each argument its own
 role (below). If one function uses another layout, give that function its own `state` or `flux` key.
 
@@ -79,11 +88,14 @@ whether that is right, and do not take a role from it.
 
 `entry` and each piece have this form:
 
-    {"function": "name in the C file", "arguments": {"parameter": "role", ...}, "absent": ["role", ...]}
+    {"function": "name in the C file", "arguments": {"parameter": "role", ...}, "absent": ["role", ...],
+     "directions": [1, 2]}
 
 *Every* parameter of the function gets a role in `arguments`. `absent` lists the roles that belong to this kind of function
 but that it does not have. Leave `absent` out if nothing is missing. No role is given twice in one function, and a role is
 never both given and absent. The entry function and the pieces are all different functions.
+`directions` is for a piece whose direction argument has other values than that of the entry function; see "Direction,
+normal and transverse". Leave it out otherwise. The entry function does not have it.
 
 | function | required | roles it reads | roles it writes |
 |---|---|---|---|
@@ -98,7 +110,8 @@ never both given and absent. The entry function and the pieces are all different
 - `vacuum_test` has one more key, `returns`: `"1=vacuum"` if a result other than 0 means that there is a vacuum, `"0=vacuum"` if the
   result 0 means it. The name and the comment of the function say which.
 - `direction`, `position` and `S*` can be absent. For the estimator and the vacuum test, the velocities `left.u0`, `left.u1`,
-  `right.u0`, `right.u1` can be absent too.
+  `right.u0`, `right.u1` can be absent too; or `left.un`, `left.ut`, `right.un`, `right.ut`, if the function gets these.
+- `transverse` can stand wherever `direction` stands in the table. It is never listed in `absent`.
 
 **How to write the arguments.**
 
@@ -111,6 +124,65 @@ never both given and absent. The entry function and the pieces are all different
   A mapping is refused if a role that is read is written by the code, or a role that is written never is.
 - `"other"` is for an input of a piece that is none of the roles above and that the entry function computes from its own
   arguments, such as a sound speed. Several arguments may be `"other"`. Say in `notes` what the name or comment calls it.
+
+## Direction, normal and transverse
+
+The functions of one code often get the direction in different ways. Describe each function as it is declared. In the
+lines below the entry function is `void face(const float l[4], const float r[4], int dir, float f[4])`, `dir` is 0 or 1, and an
+array of four holds density, x velocity, y velocity, pressure; so `"directions"` is `[0, 1]` at the top level.
+
+**The direction is an index.** The function gets the place of the normal velocity in the array, here 1 or 2:
+
+    /* k: index of the normal velocity */
+    void est(const float l[4], const float r[4], int k, float *sl, float *sm, float *sr);
+    ...
+    est(l, r, dir + 1, &sl, &sm, &sr);
+
+    "arguments": {"l": "left", "r": "right", "k": "direction", "sl": "SL", "sm": "S*", "sr": "SR"},
+    "directions": [1, 2]
+
+`directions` of a piece holds the values its direction argument has where that of the entry function has its first and its
+second value. Take them from the comment or the name of the argument, and from the order of the array.
+
+**Both indices are given.** The second one, of the velocity along the face, is `transverse`. It has the other value of the
+same pair, so there is nothing more to write:
+
+    /* in, it: index of the normal and of the transverse velocity */
+    void est(const float l[4], const float r[4], int in, int it, float *sl, float *sm, float *sr);
+
+    "arguments": {"l": "left", "r": "right", "in": "direction", "it": "transverse", "sl": "SL", "sm": "S*", "sr": "SR"},
+    "directions": [1, 2]
+
+**The function gets normal velocities and no direction.** Its roles are `un` and `ut`:
+
+    /* unl, unr: velocities normal to the face */
+    void speeds(float rl, float unl, float pl, float rr, float unr, float pr, float *sl, float *sm, float *sr);
+
+    "arguments": {"rl": "left.rho", "unl": "left.un", "pl": "left.p", "rr": "right.rho", "unr": "right.un", "pr": "right.p",
+                  "sl": "SL", "sm": "S*", "sr": "SR"},
+    "absent": ["left.ut", "right.ut", "direction"]
+
+**The function gets normal and transverse velocities, and a direction as well.** Here the direction only says where the
+results go, and `f` has fixed axes:
+
+    /* flux of a gas with normal velocity un and transverse velocity ut */
+    void put(int dir, float rho, float un, float ut, float p, float f[4]);
+
+    "arguments": {"dir": "direction", "rho": "state.rho", "un": "state.un", "ut": "state.ut", "p": "state.p", "f": "flux"}
+
+**A state or a flux in the frame of the face.** If a struct or an array holds normal and transverse components, write so in
+its layout. If only one function uses this layout, put the layout into that function:
+
+    typedef struct { float rho, un, ut, p; } rotated;
+
+    "state": {"rho": "rho", "un": "un", "ut": "ut", "p": "p"}
+
+**The entry function counts from 1.** If its comment says "1 for x, 2 for y", the top-level key is `"directions": [1, 2]`, and a
+piece that gets the same argument needs no key of its own. If a piece gets 0 or 1 there, that piece has `"directions": [0, 1]`.
+
+The direction and the transverse index are the only integers that can be described, and only as arguments of their own. If
+a listed function has another integer argument, such as a grid size, or gets the direction inside a struct or an array, no
+role fits and the mapping is refused. Then do not choose the nearest role: say in your answer which argument it is.
 
 ## Build flags
 
