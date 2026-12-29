@@ -94,7 +94,7 @@ def test_h10_side_remarks():
 
 
 # Rule 2, "Joining": the tables of planted swaps in PROPERTIES.md.
-SWAPS = t.OUTPUT_SWAPS + t.SPEED_SWAPS
+SWAPS = t.OUTPUT_SWAPS + t.SPEED_SWAPS + t.CLIP_SWAPS
 SWAP_TABLE = {}
 for line in (pathlib.Path(__file__).parent / "PROPERTIES.md").read_text().split("### Planted swaps")[1].splitlines():
     if line.startswith("|"):
@@ -162,6 +162,93 @@ def test_floor_in_the_pressure_estimate():
     cases = [c for c in t.SWAP_CASES if min(c[0][3], c[1][3]) >= Q(1, 10**6)]
     acts = [c for c in cases if t.BASE.linear(*t.BASE.sides(*c)) < Q(1, 10**6)]
     assert len(acts) > 10 and t.differs(f, t.BASE, cases) == 0
+
+
+def test_floor_on_p0():
+    """Two shocks: a floor on the pressure in the weights changes the speeds and the flux. Adaptive: it never does while
+    it is not above either pressure, because the shock branch has P >= pmin. Compared with ==, not to 40 digits."""
+    shocks, adaptive = t.ACCEPTED[2:4]
+    for f, n, changed in ((Q(1, 10**6), 146, 3), (Q(1, 100), 92, 1)):
+        plain, chosen = t.floored_shocks(f)
+        cases = [c for c in t.SWAP_CASES if min(c[0][3], c[1][3]) >= f]
+        assert len(cases) == n
+        assert t.differs(plain, shocks, cases) == t.flux_changes(plain, shocks, cases) == changed
+        taken = [c for c in cases if adaptive.branch(*adaptive.sides(*c)) == "shocks"]
+        assert len(taken) > 50 and all(t.BASE.linear(*t.BASE.sides(*c)) >= f for c in taken)
+        assert all(chosen(*c) == adaptive(*c) for c in cases)
+
+
+# Speeds clipped at zero.
+KNOWN = t.ACCEPTED + t.VARIANTS
+CLIP_TABLE = {}
+for line in (pathlib.Path(__file__).parent / "PROPERTIES.md").read_text().split("### Speeds clipped at zero")[1].splitlines():
+    if line.startswith("|"):
+        cells = [x.strip() for x in line.strip("|").split("|")]
+        CLIP_TABLE[cells[0]] = cells[1:]
+
+
+@pytest.mark.parametrize("e", KNOWN, ids=lambda e: e.name)
+def test_correct_clip_is_no_fault(e):
+    """S* before or after the clip: (1) holds, (2) and H8 (i) fail nowhere they held, no property of H1 to H15 fails that
+    held without the clip, and the flux is the same."""
+    for c in (t.Clipped(e, False), t.Clipped(e, True)):
+        assert t.fails(t.s_check, c, t.SWAP_CASES) == t.flux_changes(c, e, t.SWAP_CASES) == 0
+        for f in (t.outside, t.h8_unequal):
+            assert all(f(c, *x) for x in t.SWAP_CASES if f(e, *x))
+        assert t.new_failures(c) == []
+
+
+def test_clip_needs_the_speeds_before_it():
+    """Without the rule for clipped speeds, (1) would call a correct code a FAULT."""
+    before, after = t.Clipped(t.BASE, False), t.Clipped(t.BASE, True)
+    acts = sum(before(*c)[::2] != t.BASE(*c)[::2] for c in t.SWAP_CASES)
+    assert acts > 30
+    assert t.fails(lambda e, *c: t.s_check(e, *c, clip_known=False), before, t.SWAP_CASES) == acts
+    assert t.fails(lambda e, *c: t.s_check(e, *c, clip_known=False), after, t.SWAP_CASES) == 0
+
+
+@pytest.mark.parametrize("e", KNOWN, ids=lambda e: e.name)
+def test_clip_in_every_order_of_tests(e):
+    """Flux at 0. In G it never changes, and with the outer speeds first it never changes at all: both are proved.
+    Outside G the numbers are those of the table."""
+    cases = list(t.no_vacuum(1500, 31))
+    before, after = (t.clip_changes(e, a, cases) for a in (False, True))
+    outer, sign, none = t.ORDERS
+    for n in (before, after):
+        assert not any(n[order, True] for order in t.ORDERS) and n[outer, False] == 0
+    assert before["G lost"] == before[sign, False] == 0
+    assert [before["acts"], before["acts in G"], after["G lost"], after[sign, False], before[none, False],
+            after[none, False]] == list(map(int, CLIP_TABLE[e.name]))
+
+
+def test_clip_can_leave_G():
+    """S* after the clip is above SR = 2, and the flux at 0 is still FL in every order of tests."""
+    WL, WR, g = t.example_clip_leaves_G()
+    one = next(e for e in t.ACCEPTED if e.name == "one-sided")
+    clip = t.Clipped(one, True)
+    assert one(WL, WR, g) == (1, Q(9, 5), 2) and t.in_G(WL, WR, *one(WL, WR, g))
+    assert clip(WL, WR, g) == (0, Q(83, 40), 2)
+    assert all(t.ordered_flux(clip(WL, WR, g), o, WL, WR, g) == t.T.flux(WL, g) for o in t.ORDERS)
+
+    def pressures(SL, Ss, SR):                    # p*K = pK + rhoK (SK - uK)(S* - uK), the contact condition of H4
+        return [p + r * (S - u) * (Ss - u) for (r, u, _, p), S in ((WL, SL), (WR, SR))]
+
+    assert pressures(*one(WL, WR, g)) == [12, 12]
+    assert pressures(*t.Clipped(one, False)(WL, WR, g)) == [Q(71, 5), 12]
+
+
+def test_clip_can_give_zero_over_zero():
+    """Outside G, SL = S* = 0 after the clip: H13 fails if no outer speed is tested, and only then."""
+    WL, WR, g = t.example_clip_zero_over_zero()
+    one = next(e for e in t.ACCEPTED if e.name == "one-sided")
+    outer, sign, none = t.ORDERS
+    assert one(WL, WR, g) == (Q(1, 2), 0, Q(-1, 2))
+    for after in (False, True):
+        s = t.Clipped(one, after)(WL, WR, g)
+        assert s == (0, 0, 0)
+        assert t.ordered_flux(s, outer, WL, WR, g) == t.ordered_flux(s, sign, WL, WR, g) == t.T.flux(WL, g)
+        with pytest.raises(ZeroDivisionError):
+            t.ordered_flux(s, none, WL, WR, g)
 
 
 def test_pressure_estimate_does_not_always_give_G():

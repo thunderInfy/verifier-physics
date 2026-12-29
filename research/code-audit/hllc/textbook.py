@@ -8,6 +8,7 @@ number: Fraction (exact states), Dual (exact derivatives) and sympy symbols (pro
 W = (rho, u, v, p): density, normal velocity, transverse velocity, pressure.
 U = (rho, rho u, rho v, E), E = p/(g-1) + rho (u^2 + v^2)/2.
 """
+from collections import Counter
 from decimal import Decimal, localcontext
 from fractions import Fraction as Q
 from functools import lru_cache
@@ -1193,12 +1194,13 @@ class Rarefactions(Estimate):
 
 class Shocks(Estimate):
     name = "pressure, two shocks"
+    floor = Q(0)                                  # of the pressure p0 in the weights
 
     def weight(self, K, p, g):
         return self.root(2 / ((g + 1) * K[0]) / (p + (g - 1) / (g + 1) * K[2]))
 
     def pressure(self, L, R, g):
-        p = max(self.linear(L, R), Q(0))
+        p = max(self.linear(L, R), self.floor)
         a, b = self.weight(L, p, g), self.weight(R, p, g)
         return max((a * L[2] + b * R[2] - (R[1] - L[1])) / (a + b), Q(0))
 
@@ -1278,6 +1280,117 @@ ACCEPTED = [
 VARIANTS = [estimate("pressure, linearised, mean of rho a", linear=_impedance_mean),
             estimate("pressure, linearised, characteristic form", linear=_characteristic)]
 BASE = ACCEPTED[0]
+
+
+class Clipped(Estimate):
+    """SL = min(SL, 0), SR = max(SR, 0) on top of the estimate `inner`. S* comes from the speeds before or after this."""
+
+    def __init__(self, inner, after, lo=min, hi=max, name=None):
+        self.inner, self.after, self.lo, self.hi = inner, after, lo, hi
+        self.name = name or f"{inner.name}, clipped at zero, S* {'after' if after else 'before'}"
+
+    def __call__(self, WL, WR, g):
+        SL, Ss, SR = self.inner(WL, WR, g)
+        a, b = self.lo(SL, Q(0)), self.hi(SR, Q(0))
+        return a, T.sstar(WL, WR, a, b) if self.after else Ss, b
+
+
+CLIPS = [Clipped(e, after) for e in ACCEPTED + VARIANTS for after in (False, True)]
+CLIP_SWAPS = [Clipped(BASE, False, max, min, "clip: bounds exchanged, S* before the clip"),
+              Clipped(BASE, True, max, min, "clip: bounds exchanged, S* after the clip")]
+
+# The samplers a clip is used with. The textbook tests the outer speeds first.
+ORDERS = {
+    "outer speeds first": T.region,
+    "sign of S* first": lambda SL, Ss, SR: ("L" if SL >= 0 else "L*") if Ss >= 0 else ("R" if SR <= 0 else "R*"),
+    "no test of the outer speeds": lambda SL, Ss, SR: "L*" if Ss >= 0 else "R*",      # only for clipped speeds
+}
+
+
+def ordered_flux(speeds, order, WL, WR, g):
+    """The flux of the sampler with this order of tests, from the three outputs (SL, S*, SR) as they are."""
+    SL, Ss, SR = speeds
+    n = ORDERS[order](SL, Ss, SR)
+    if n in ("L", "R"):
+        return T.flux(WL if n == "L" else WR, g)
+    return T.star_flux(WL, SL, Ss, g, WR) if n == "L*" else T.star_flux(WR, SR, Ss, g, WL)
+
+
+def prove_clip():
+    """The clip at zero, and the sign of S*.
+
+    (a) SK = 0 gives F*K = FK for any contact speed.
+    (b) W (S* - SL) = phi and W (S* - SR) = psi, with W = rhoL (uL-SL) + rhoR (SR-uR), positive under (2) of (ii-c).
+    (c) phi at SL = 0 minus phi at SL = h is h [rhoL uL + rhoL (uL-h) + rhoR (SR-uR)], positive if 0 < h < uL.
+        psi at SR = 0 minus psi at SR = -h is -h [rhoL (uL-SL) - rhoR (uR+h) - rhoR uR], negative if uR < -h < 0.
+    So under condition G the clip of SL > 0 leaves S* > 0 (phi grows), and the clip of SR < 0 leaves S* < 0."""
+    s, h = sp.symbols("s h", real=True)
+    out = [x.subs(S, 0) - f for W, S in ((WLs, SL_), (WRs, SR_))
+           for x, f in zip(T.star_flux(W, S, s, g_, None), T.flux(W, g_))]
+    W = rL * (uL - SL_) + rR * (SR_ - uR)
+    phi = pL - pR + rL * (SL_ - uL) ** 2 - rR * (SR_ - uR) * (SL_ - uR)
+    psi = pL - pR + rL * (uL - SL_) * (uL - SR_) - rR * (SR_ - uR) ** 2
+    return out + [
+        W * (STAR - SL_) - phi, W * (STAR - SR_) - psi,
+        phi.subs(SL_, 0) - phi.subs(SL_, h) - h * (rL * uL + rL * (uL - h) + rR * (SR_ - uR)),
+        psi.subs(SR_, 0) - psi.subs(SR_, -h) + h * (rL * (uL - SL_) - rR * (uR + h) - rR * uR)]
+
+
+def in_G(WL, WR, SL, Ss, SR):
+    return SL < WL[1] and SR > WR[1] and SL < Ss < SR
+
+
+def clip_changes(inner, after, cases):
+    """What the clip does to one estimate. Counts of states: "acts", "acts in G"; "G lost", "G gained"; and for each
+    order of tests (order, G holds before the clip): the flux at 0 differs from the one without the clip. For the
+    sampler without outer tests, which needs clipped speeds, that is the textbook flux of the speeds before the clip."""
+    n, clip = Counter(), Clipped(inner, after)
+    for WL, WR, g in cases:
+        plain, cut = inner(WL, WR, g), clip(WL, WR, g)
+        g0, g1 = in_G(WL, WR, *plain), in_G(WL, WR, *cut)
+        acts = plain[0] > 0 or plain[2] < 0
+        n["acts"] += acts
+        n["acts in G"] += acts and g0
+        n["G lost"] += g0 and not g1
+        n["G gained"] += g1 and not g0
+        for order in ORDERS:
+            want = ordered_flux(plain, order if "sign" in order else "outer speeds first", WL, WR, g)
+            try:
+                n[order, g0] += not near(ordered_flux(cut, order, WL, WR, g), want)
+            except ZeroDivisionError:
+                n[order, g0] += 1
+    return n
+
+
+def example_clip_leaves_G():
+    """One-sided speeds, S* after the clip: G holds before the clip and not after it. (WL, WR, g)"""
+    return (Q(1), Q(4), Q(0), Q(27, 5)), (Q(2), Q(0), Q(0), Q(24, 5)), Q(5, 3)
+
+
+def example_clip_zero_over_zero():
+    """One-sided speeds, outside G: SL = S* = 0 after the clip, so a star flux taken without testing SL is 0/0."""
+    W = Q(1), Q(3, 2), Q(0), Q(3, 5)
+    return W, mirror(W), Q(5, 3)
+
+
+def prove_sources():
+    """Three formulas of "Accepted speeds" that follow from others: AK and BK, P with CK, two rarefactions through u*."""
+    p, u, zl, zr, y = sp.symbols("p u z_L z_R y", positive=True)
+    out = []
+    for r, pk in ((rL, pL), (rR, pR)):                            # (p+BK)/AK = (rhoK aK qK)^2
+        A, B = 2 / ((g_ + 1) * r), (g_ - 1) / (g_ + 1) * pk
+        out.append((p + B) / A - r * g_ * pk * (1 + (g_ + 1) / (2 * g_) * (p / pk - 1)))
+    aL, aR = sp.symbols("a_L a_R", positive=True)
+    sol = sp.solve([p - pL + rL * aL * (u - uL), p - pR - rR * aR * (u - uR)], [p, u], dict=True)[0]
+    out.append(sol[p] - _characteristic(None, (rL, uL, pL, aL), (rR, uR, pR, aR)))
+    # two rarefactions: y = p*^z, zK = pK^z. u* from "both one-sided forms are equal"; each is then y/zK
+    left, right = 1 + (g_ - 1) / 2 * (uL - y) / aL, 1 + (g_ - 1) / 2 * (y - uR) / aR
+    us = sp.solve(zl * left - zr * right, y)[0]
+    closed = (aL + aR - (g_ - 1) / 2 * (uR - uL)) / (aL / zl + aR / zr)
+    return out + [zl * left.subs(y, us) - closed, zr * right.subs(y, us) - closed]
+
+
+PROOFS |= {"clip at zero": prove_clip, "accepted speeds: derived formulas": prove_sources}
 
 
 # Swaps of the outputs. S* stays a formula of the speeds it was given.
@@ -1391,9 +1504,13 @@ def no_vacuum(n, seed):
             yield WL, WR, g
 
 
-def s_check(est, WL, WR, g):
-    """(1) of (ii-c)."""
+def s_check(est, WL, WR, g, clip_known=True):
+    """(1) of (ii-c). With a clip at zero, S* may also be that of the speeds before the clip."""
     SL, Ss, SR = est(WL, WR, g)
+    if clip_known and isinstance(est, Clipped):
+        lo, _, hi = est.inner(WL, WR, g)
+        if Ss == T.sstar(WL, WR, lo, hi):
+            return True
     return Ss == T.sstar(WL, WR, SL, SR)
 
 
@@ -1435,6 +1552,8 @@ def flux_changes(est, base, cases):
 
 
 def base_of(est):
+    if isinstance(est, Clipped):
+        return est.inner
     return next(b for b in ACCEPTED[:4][::-1] if isinstance(est, type(b)))
 
 
@@ -1455,9 +1574,16 @@ SWAP_CASES = list(no_vacuum(150, 21))
 
 def swap_counts(est, cases=SWAP_CASES):
     """At how many states: (1) fails, (2) fails, H8 (i) fails, SL or SR is not that of the nearest accepted estimate
-    or variant, the flux changes."""
+    or variant (for a clip: also not that of one of them clipped correctly), the flux changes."""
+    known = ACCEPTED + VARIANTS + (CLIPS if isinstance(est, Clipped) else [])
     return (fails(s_check, est, cases), fails(outside, est, cases), fails(h8_unequal, est, cases),
-            min(differs(est, a, cases) for a in ACCEPTED + VARIANTS), flux_changes(est, base_of(est), cases))
+            min(differs(est, a, cases) for a in known), flux_changes(est, base_of(est), cases))
+
+
+def floored_shocks(f):
+    """The two-shock and the adaptive estimate with p0 = max(f, P) in place of max(0, P)."""
+    shocks = estimate(f"two shocks, p0 at least {f}", Shocks, floor=f)
+    return shocks, estimate(f"adaptive, p0 at least {f}", Adaptive, parts=(Adaptive.parts[0], shocks))
 
 
 def example_path_alone(cases=SWAP_CASES):
@@ -1545,10 +1671,20 @@ if __name__ == "__main__":
     for name, prop, other in vacuum_mutation_table():
         print(f"| {name} | {', '.join(prop) or 'none'} | {', '.join(other) or 'none'} |")
     print(f"Planted swaps, {len(SWAP_CASES)} states | (1) | (2) | H8 (i) | H1-H15 | nearest accepted | flux changes")
-    for e in OUTPUT_SWAPS + SPEED_SWAPS:
+    for e in OUTPUT_SWAPS + SPEED_SWAPS + CLIP_SWAPS:
         one, two, h8i, near_, flux = swap_counts(e)
         print(f"| {e.name} | {one} | {two} | {h8i} | {', '.join(new_failures(e)) or 'none'} | {near_} | {flux} |")
     print("One path alone (states, as one-sided, as without the swap)", example_path_alone())
+    cases = list(no_vacuum(1500, 31))
+    print(f"Clip at zero, {len(cases)} states: (order of tests, G before the clip) -> flux at 0 changes")
+    for e in ACCEPTED + VARIANTS:
+        for after in (False, True):
+            n = clip_changes(e, after, cases)
+            print(f"  {Clipped(e, after).name}: {({k: v for k, v in n.items() if v})}")
+    print("Floor on p0: states, two-shock speeds change, adaptive speeds change")
+    for f in (Q(1, 10**6), Q(1, 100)):
+        cases = [c for c in SWAP_CASES if min(c[0][3], c[1][3]) >= f]
+        print(f"  {f}: {len(cases)}", *(differs(e, a, cases) for e, a in zip(floored_shocks(f), ACCEPTED[2:4])))
     print("Harmless swaps: states where the speeds change")
     for e, a in HARMLESS:
         print(f"  {e.name}: {differs(e, a, SWAP_CASES)}")

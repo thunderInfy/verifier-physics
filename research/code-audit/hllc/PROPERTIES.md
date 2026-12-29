@@ -12,7 +12,8 @@ used only if the first does not fit our reader. We will say so if that happens.
 Sources: no source code, book, paper or web page was opened for this list. The formulas are cited from memory, without
 equation numbers, and re-derived here from the jump conditions. The method: Toro, Spruce and Speares (1994); Toro,
 *Riemann Solvers and Numerical Methods for Fluid Dynamics*, ch. 10; Batten et al. (1997) on speeds and positivity;
-Einfeldt et al. (1991). (Slides and a thesis were opened on 29 December 2026 for "Accepted speeds", and only for that.)
+Einfeldt et al. (1991). (Slides, a thesis and two web pages were opened on 29 December 2026 for "Accepted speeds", and only
+for that.)
 
 ## Equations
 
@@ -326,6 +327,9 @@ of the path. Sample states do not decide it.
      problem, `(uL+uR)/2 - (pR-pL)/(2 r c)` with `r`, `c` the means of rho and a (Toro et al. 1994, read in [K] (5.59),
      (5.61)). The sampler properties are then checked with that formula, as rule 2 says.
    - Fails only where a floor acts: both verdicts of rule 7.
+   - **Added 29 December 2026, still before any formula was seen.** Fails only because the speeds are clipped at zero,
+     SL = min(SL, 0) and SR = max(SR, 0), and S* is the textbook S* of the speeds before the clip: this counts as "holds".
+     See "Speeds clipped at zero".
    - Fails otherwise: FAULT under H3 and H4, with a witness by rule 6. We say so if the output is SL or SR.
    - Not decided: UNKNOWN, and so are the sampler properties on that path.
 2. *SL < uL and SR > uR.* The list already asks for this in three places: H8 at equal states (FAULT), H8 (i) at unequal
@@ -357,15 +361,29 @@ the code are compared with "Accepted speeds" below.
 - Not decided for all states of a path: UNKNOWN, and speed swaps are NOT covered there.
 
 *One swap* is one of these: left and right exchanged in one quantity (rho, u, p, a, q or the whole state) at one place
-(SL and SR, the test of q, q, the pressure); two outputs exchanged; two branches exchanged. It may be on some paths only.
+(SL and SR, the test of q, q, the pressure); two outputs exchanged; two branches exchanged; the two bounds of a clip at
+zero exchanged (max for SL, min for SR). It may be on some paths only.
 Two swaps at once, or any other change, are "other speeds".
 
 *Variants.* If the only difference is a known symmetric mean in the linearised pressure, the verdict is FACT "variant",
 named, and swaps are still looked for, in the formula with that mean.
 
+*Clip at zero.* **Added 29 December 2026, still before any formula was seen.** SL = min(SL, 0),
+SR = max(SR, 0) on top of an accepted estimate: FACT "variant: clipped at zero", with the name of the estimate. We compare the
+speeds before the clip, and look for swaps there. See "Speeds clipped at zero".
+
 *Floors.* A floor on rho, u or p acts before the estimator: we compare at the floored state. A floor on p* that is not
 above either pressure changes no speed, since q = 1 on both sides there with or without it. So 0 and 1e-6 count as the same
 once both pressures are at least 1e-6. Any other floor gets the two verdicts of rule 7.
+
+**Added 29 December 2026, still before any formula was seen.** That is about p*. A floor f on p0 = max(f, P) is another
+matter, because p0 sits in the weights of the two-shock pressure.
+
+- *Plain two shocks*: it can change the speeds where P < f, also if f is below both pressures. Rule 7, both verdicts.
+  TESTED: with f = 1e-6 the speeds and the flux change at 3 of 146 states, with f = 0.01 at 1 of 92 (states with both
+  pressures at least f).
+- *Adaptive*: it cannot act if f <= pmin. The two-shock branch is taken only if P >= pmin, so max(f, P) = P there. TESTED at
+  the same states: no change. If f > pmin it can act: rule 7.
 
 *Constants.* Stored constants are read as exact rationals (rule 5). A limit Q other than 2 in the adaptive choice is FACT
 "variant", with its value. A different exponent, or a different factor in q, is "other speeds".
@@ -381,6 +399,7 @@ in this list, because it cannot see a fault in the code.
 | two outputs of the estimator | (ii-c) and (ii-d); before S* is computed: (2) and (ii-d) only |
 | left and right state at the estimator's entry | (ii-c) (1), (ii-d) |
 | one quantity inside the estimator | (ii-d); some also (2), as a FACT |
+| the two bounds of a clip at zero | (ii-d), H8, H10; often also (2), as a FACT |
 | inside the sampler | H3, H5, H10 |
 | inside the vacuum test or solution | V1, V2, V5; see "Planted vacuum mistakes" |
 
@@ -407,10 +426,19 @@ nothing was opened. That stays true for the list. For this section we opened:
   set of slides by Toro (Jetset school, 2007): searched, nothing used. The journal page of Batten et al. (1997): it showed
   no formula.
 
+**Added 29 December 2026, still before any formula was seen.** A second review checked this section and opened two more
+pages. Both are secondary: weaker than the slides and the thesis.
+
+- **[W]** `szaghi.github.io/llm-wiki`, pages on HLL, HLLC, the exact solver and Toro's book (1997): summaries that give the
+  book's equation numbers. By its name it was probably written with a language model.
+- **[C]** `robertcaddy.com/posts/HLLC-Algorithm`: formulas only, no code. It credits its algorithm to Batten et al. (1997).
+
 The slides and the thesis cite the original papers. We did not read those papers or Toro's book. No opened page showed
-solver code. Search results showed, unasked, a few lines of a pressure-estimate routine printed in Toro's book, and the
+solver code. (The second review did not get the papers or the book either, and opened no solver code.) Search results showed,
+unasked, a few lines of a pressure-estimate routine printed in Toro's book, and the
 first lines of pages about other solvers. None of these was opened. This section was written without knowing the target's
-name, so we cannot say whether one of them is about the target.
+name, so we cannot say whether one of them is about the target. The second reviewer too was shown, unasked, lines of the
+pressure routine printed in Toro's book. They agree with the adaptive choice below.
 
 Notation: `aK` sound speed, `du = uR - uL`, `z = (g-1)/(2g)`. Each estimate is one function with its branches.
 
@@ -421,7 +449,7 @@ Notation: `aK` sound speed, `du = uR - uL`, `z = (g-1)/(2g)`. Each estimate is o
 | min/max | `min(uL-aL, uR-aR)`, `max(uL+aL, uR+aR)` | read, [T] (48); Davis (1988). [K] (5.48) has a misprint |
 | Roe average | `u~ - a~`, `u~ + a~`; `x~ = (sqrt(rhoL) xL + sqrt(rhoR) xR)/(sqrt(rhoL)+sqrt(rhoR))` for u, v and `H = (E+p)/rho`; `a~^2 = (g-1)(H~ - (u~^2+v~^2)/2)` | read, [T] (49)-(51), [K] (5.49)-(5.51); v~ is ours |
 | Einfeldt | `u~ - d`, `u~ + d`; `d^2` = the same average of `a^2`, plus `sqrt(rhoL rhoR)/(2 (sqrt(rhoL)+sqrt(rhoR))^2) du^2` | read, [T] (52)-(54), [K] (5.55)-(5.57); Einfeldt (1988) |
-| one-sided and Roe | `min(uL-aL, u~-a~)`, `max(uR+aR, u~+a~)` | memory; Batten et al. (1997) |
+| one-sided and Roe | `min(uL-aL, u~-a~)`, `max(uR+aR, u~+a~)` | [C], secondary; [W], secondary, from Xie et al. (2021), eq. 10. Batten et al. (1997) not read |
 | one wave | `-S`, `S`; `S = max(abs(uL)+aL, abs(uR)+aR)` | read, [K] (5.53), (5.54): two forms, the same number |
 
 The pressure `p*` of the first line is one of these:
@@ -430,19 +458,104 @@ The pressure `p*` of the first line is one of these:
 |---|---|---|
 | linearised | `max(0, P)`, `P = (pL+pR)/2 - du/2 (rhoL+rhoR)/2 (aL+aR)/2` | read, [T] (60), (61); [K] (5.60) |
 | two rarefactions | `((aL + aR - (g-1)/2 du) / (aL/pL^z + aR/pR^z))^(1/z)`; no vacuum, so the base is positive | read, [T] (62), (63) |
-| two shocks | `(GL pL + GR pR - du)/(GL + GR)`, `GK = sqrt(AK/(p0+BK))`, `p0 = max(0, P)`; `AK = 2/((g+1) rhoK)`, `BK = (g-1)/(g+1) pK` | read, [T] (64), (65); AK, BK from memory |
-| adaptive | linearised if `pmax/pmin <= 2` and `pmin <= P <= pmax`; otherwise two rarefactions if `P < pmin`, else two shocks | memory, and the few lines the search showed; Toro, ch. 9 |
+| two shocks | `(GL pL + GR pR - du)/(GL + GR)`, `GK = sqrt(AK/(p0+BK))`, `p0 = max(0, P)`; `AK = 2/((g+1) rhoK)`, `BK = (g-1)/(g+1) pK` | read, [T] (64), (65); AK, BK derived (below), also in [W], secondary; `p0 = max(0, P)`: [W], secondary, for the book's eq. 9.45 |
+| adaptive | linearised if `pmax/pmin <= 2` and `pmin <= P <= pmax`; otherwise two rarefactions if `P < pmin`, else two shocks | linearised branch: [W], secondary, for the book's p. 285; the choice by `P < pmin`: memory, and the few lines the two searches showed; Toro, ch. 9, not read |
 
 Two choices are ours. The two-shock value can be negative, and we take `max(0, .)`, which changes no speed. At a tie of
 the adaptive conditions either branch is accepted.
 
-Known variants of `P` (FACT "variant"), both from memory: the mean of the products, `(rhoL aL + rhoR aR)/2`, in place of the
-product of the means; and `P = (CR pL + CL pR - CL CR du)/(CL + CR)` with `CK = rhoK aK`.
+*Names.* "one-sided and Roe" is also called Einfeldt's speeds, or HLLE. So a comment in the code that says "Einfeldt" may mean
+that line or the line "Einfeldt". The formula decides; the name in a comment is not a mismatch.
+
+*Derived* (PROVED with sympy, `prove_sources`). AK and BK: `(p+BK)/AK = (rhoK/2) ((g+1) p + (g-1) pK) = (rhoK aK qK)^2`, with
+the qK of [T] (58). So AK and BK are the ones that make the mass flux through the shock, `sqrt((p+BK)/AK)`, equal to
+`rhoK aK qK`.
+
+*Two rarefactions through u\*.* A code may compute u* first and then p* as the mean of
+`pL (1 + (g-1)/2 (uL-u*)/aL)^(1/z)` and `pR (1 + (g-1)/2 (u*-uR)/aR)^(1/z)`, with the u* that makes the two equal. This is the
+same estimate: with this u* each of the two is the closed form in the table, so their mean is too (PROVED, `prove_sources`).
+
+Known variants of `P` (FACT "variant"): the mean of the products, `(rhoL aL + rhoR aR)/2`, in place of the product of the
+means (memory; no source found); and `P = (CR pL + CL pR - CL CR du)/(CL + CR)` with `CK = rhoK aK` (derived; no source
+found). The second follows from `P - pL = -CL (u* - uL)` and `P - pR = CR (u* - uR)` by eliminating u* (PROVED,
+`prove_sources`).
 
 **Accepted speeds that break (2).** g = 5/3, WL = (1, -11/4, 0, 3/5), WR = (1, 11/4, 0, 3/5), so a = 1 and there is no
 vacuum. The Roe average gives SL - uL = 0.874, Einfeldt's speeds 0.563; SR is the mirror image. At 147 random states (2)
 fails at 35 and 34. For the other accepted speeds and the variants (2) and H8 (i) hold at every state, because qK >= 1 and
 aK > 0.
+
+### Speeds clipped at zero
+
+**Added 29 December 2026, still before any formula was seen.** Some codes put `SL = min(SL, 0)`, `SR = max(SR, 0)` on top of
+their estimate. [W] (secondary) reports it for HLL from Xie et al. (2021), eq. 12, and Simon and Mandal (2019), eq. 9. If S*
+is computed before the clip, it is not the textbook S* of the SL and SR outputs, and (ii-c) (1) would call correct code a FAULT.
+
+**Rule.** FACT "variant: clipped at zero", on top of any accepted estimate.
+
+- (1) and (ii-d) use the speeds before the clip. If S* is computed after the clip, (1) uses the clipped speeds.
+- (2), H8 and the sampler properties use the outputs, which are clipped.
+- **(+)** H4 is read with the speeds that S* was computed from. With S* before the clip, the contact condition fails for the
+  clipped speeds: in the first example below p*L = 71/5 and p*R = 12, while both are 12 with the speeds before the clip. It is
+  not a fault, because the flux used there is FL.
+- **(+)** If the sampler never tests SL and SR, it is right only for SL <= 0 <= SR. Then rule 2 (free SL and SR) needs this as a
+  side condition, shown on the estimator. A failure with free speeds outside it is not a witness.
+
+**What the clip does to the properties.** It moves SL down and SR up. So where (2), H8 or H8 (i) held they still hold (PROVED,
+by that sentence). For the rest:
+
+- *With the outer speeds tested first, no property starts to fail* at our states (TESTED: every accepted estimate and variant,
+  S* before and after). The next two points come from chosen states and from another order of tests.
+- **H14 (FACT) is affected.** S* before the clip: G stays true where it was true (PROVED: SL goes down, SR up, S* stays). S*
+  after the clip: G can be lost. g = 5/3, WL = (1,4,0,27/5), WR = (2,0,0,24/5), one-sided speeds: (SL, S*, SR) = (1, 9/5, 2)
+  before the clip and (0, 83/40, 2) after it, so S* > SR. The verdict is a FACT. At such a state a failure of H3, H5 or H7
+  is a FACT too, which is a gap, but the flux at 0 is still right there (proved below).
+- **H13 (FAULT) is affected if no outer speed is tested.** WL = (1,3/2,0,3/5), WR = (1,-3/2,0,3/5), g = 5/3, one-sided speeds:
+  (1/2, 0, -1/2) becomes (0, 0, 0), and F*L divides 0 by 0. Such a code is right everywhere in G and fails here. Verdict: a
+  FAULT, by the rule of H13, once the compiled code confirms it (rule 6). It cannot happen if G holds before the clip
+  (PROVED).
+- H13 needs SL < uL and SR > uR as before. The Roe average and Einfeldt's speeds can still break that.
+
+**The flux at sampling position 0.** Three orders of tests: the outer speeds first (the textbook); the sign of S* first and then
+one outer speed; the sign of S* only, no outer speed. Compared with the flux without the clip (for the last one: the textbook
+flux of the speeds before the clip).
+
+1. *SL = 0 gives F*L = FL*, for any S* other than 0: `F*L = FL + SL (U*L - UL)`. The same for SR = 0 (PROVED, `prove_clip`).
+2. *Outer speeds first: unchanged at every state*, for any S*, also outside G (PROVED). SL >= 0 before the clip gives SL = 0
+   after it: FL both times. Otherwise SR <= 0 gives FR both times. Otherwise nothing is clipped.
+3. *S\* before the clip, sign of S\* first: unchanged at every state* (PROVED). S* is the same, so the side is the same. On
+   that side the outer flux is taken after the clip exactly if it is taken before it. If it is not taken, the speed of that side
+   is not clipped, and the star flux uses no other speed.
+4. *G before the clip: unchanged in all three orders, S\* before or after* (PROVED). In G at most one speed is clipped. Take
+   SL > 0. If S* comes before the clip, S* > SL > 0. If it comes after, let
+   `phi = pL - pR + rhoL (SL-uL)^2 - rhoR (SR-uR)(SL-uR)`. S* - SL is phi over a positive number, so phi > 0 before the clip.
+   Setting SL to 0 raises phi by `SL (rhoL uL + rhoL (uL-SL) + rhoR (SR-uR)) > 0`. So S* > 0 after the clip. Both times the
+   left side is chosen, and step 1 gives FL. SR < 0 is the mirror image.
+5. *Outside G, what is left*: S* after the clip with its sign tested first, and no test of the outer speeds. TESTED only,
+   and the flux can change. The table counts states out of 1457 without vacuum (`clip_changes`). If it changes, a failure of
+   H3 is a FACT there, as for any code outside G.
+
+| estimate | clip acts | acts in G | G lost, S* after | sign first, S* after | no outer test, S* before | no outer test, S* after |
+|---|---|---|---|---|---|---|
+| pressure, linearised | 467 | 390 | 14 | 2 | 7 | 5 |
+| pressure, two rarefactions | 411 | 411 | 0 | 0 | 0 | 0 |
+| pressure, two shocks | 462 | 436 | 14 | 1 | 3 | 3 |
+| pressure, adaptive | 462 | 436 | 14 | 1 | 3 | 3 |
+| one-sided | 710 | 173 | 4 | 172 | 224 | 184 |
+| min/max | 227 | 227 | 0 | 0 | 0 | 0 |
+| Roe average | 650 | 421 | 0 | 22 | 19 | 22 |
+| Einfeldt | 623 | 410 | 0 | 12 | 17 | 15 |
+| one-sided and Roe | 447 | 447 | 0 | 0 | 0 | 0 |
+| one wave | 0 | 0 | 0 | 0 | 0 | 0 |
+| pressure, linearised, mean of rho a | 474 | 392 | 14 | 2 | 7 | 5 |
+| pressure, linearised, characteristic form | 616 | 268 | 9 | 71 | 89 | 82 |
+
+The last three columns count states where the flux at 0 changes.
+
+**Other sampling positions.** The clip is made for position 0. At another position x the flux can differ from the one without
+the clip: for 0 < x < SL the left state becomes the left star state, and a star state next to a clipped speed is another one. This
+does not clash with (ii-a) and (ii-b): they compare the pieces with the compiled function, and both use the same clipped
+speeds. The properties are judged at 0 only, so the difference elsewhere is a remark.
 
 ### Planted swaps
 
@@ -471,10 +584,16 @@ TESTED, not proved.
 | two shocks: rhoL and rhoR in the weights | 0 | 0 | 0 | none | 131 | 84 |
 | two shocks: pL and pR in the weights | 0 | 0 | 0 | none | 141 | 91 |
 | adaptive: rarefaction and shock branch | 0 | 0 | 0 | none | 16 | 82 |
+| clip: bounds exchanged, S* before the clip | 0 | 103 | 134 | H8, H10 | 146 | 118 |
+| clip: bounds exchanged, S* after the clip | 0 | 103 | 134 | H2, H3, H6, H8, H10, H12, H13 | 146 | 118 |
 
-- No plant is missed by all checks. Seven of the last eleven are seen by (ii-d) alone, or by (ii-d) and the FACT H14.
+- The last two rows were added with "Speeds clipped at zero": max(SL, 0) and min(SR, 0) on the linearised estimate. There
+  "nearest" also counts the correctly clipped estimates. H8 fails at equal states, so they are a FAULT even without (ii-d).
+- No plant is missed by all checks. Seven of the eleven swaps in the speeds are seen by (ii-d) alone, or by (ii-d)
+  and the FACT H14.
 - H13 fails for three swaps (left and right state at the entry; the state or u in the speeds) because the sampler then
-  divides by zero, at 2, 6 and 9 sample states.
+  divides by zero, at 2, 6 and 9 sample states. It also fails for the clip with exchanged bounds and S* after it: at equal
+  states with abs(u) < a both speeds become 0, so mL = mR.
 - At one state all roots are rational: g = 5/3, WL = (20/3, 4/5, 0, 4), WR = (380/123, -17/6, 0, 304/41), p* = 19, qL = 2,
   qR = 3/2. The first eleven swaps change the flux there, exactly. (2) holds for all eleven: strongly colliding gases hide
   even SL and SR exchanged. So (2) must be decided for all states of a path. The same goes for (ii-d): at this state left and
@@ -609,5 +728,16 @@ repository:
     uv run --with sympy==1.13.3 pytest -q research/code-audit/hllc
     uv run --with sympy==1.13.3 python research/code-audit/hllc/textbook.py
 
-The planted swaps take about two minutes. Run them beside the rest with `-k "swap or accepted"` and
-`-k "not (swap or accepted)"`.
+One run of everything takes about five minutes. The eight groups below do not overlap and together are all 220 tests. Each
+takes about a minute or less, longer if the machine is busy. Run them side by side, at most four at once:
+
+| `-k` | tests |
+|---|---|
+| `"planted_swap and (outputs or inputs or speeds)"` | 12 |
+| `"accepted or (planted_swap and not (outputs or inputs or speeds))"` | 20 |
+| `"correct_clip and linearised"` | 3 |
+| `"correct_clip and pressure and not linearised"` | 3 |
+| `"correct_clip and not pressure"` | 6 |
+| `"every_order"` | 12 |
+| `"(test_vacuum or test_witness or test_identity) and not accepted"` | 97 |
+| `"not (planted_swap or accepted or correct_clip or every_order or test_vacuum or test_witness or test_identity)"` | 67 |
