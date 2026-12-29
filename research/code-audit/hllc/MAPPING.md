@@ -68,7 +68,7 @@ what has no floor. Only list a floor of an input state. If the code has another 
   the state empty: `if (rho < 0.001f) return 1;`. Leave it out of `floors`. Write it in `notes`, with its value and what the
   name or the comment says about it.
 - If the code does both, list the floor in `floors` and the threshold in `notes`, even if the two numbers are equal.
-- If a small input is replaced by something other than the number it is compared with, that is not a floor either. Write in
+- If a small `rho` or `p` is replaced by something other than the number it is compared with, that is not a floor either. Write in
   `notes` what is compared and what is put in its place.
 
 A name such as `RHO_MIN` does not say which of these it is. So this is the one place where you look at the lines of a function
