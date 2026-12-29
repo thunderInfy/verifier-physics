@@ -160,6 +160,13 @@ def test_planted(tmp_path, name, axis):
         assert out["(ii-b)"]["verdict"] == "TESTED"
 
 
+@pytest.mark.parametrize("axis", [0, 1])
+@pytest.mark.parametrize("name", list(VARIANTS))
+def test_wiring_of_the_correct_solver(tmp_path, name, axis):
+    out = wired(tmp_path, loaded(tmp_path, *VARIANTS[name]), axis)
+    assert {c: v["verdict"] for c, v in out.items()} == {"(i)": "VERIFIED", "(ii-a)": "TESTED", "(ii-b)": "TESTED", "(iii) wiring": "TESTED"}
+
+
 # with these the sampler leaves an element of the flux unset, so it cannot be read at all, and the refusal names the argument
 UNREADABLE = {
     "index off by one": ([(SAMPLE, SAMPLE.replace("in, it", "in - 1, it"))], None, ("in gets 0 where the direction is 1", "in gets 1 where the direction is 2")),
