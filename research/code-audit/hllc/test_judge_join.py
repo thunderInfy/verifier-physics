@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 before = list(sys.path)
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import gate  # noqa: E402
+import judge  # noqa: E402
 import judge_join as jj  # noqa: E402
 import mapping  # noqa: E402
 import own_estimates as own  # noqa: E402
@@ -26,6 +27,7 @@ import speeds as sp  # noqa: E402
 import symbolic  # noqa: E402
 import textbook  # noqa: E402
 import wiring as w  # noqa: E402
+import witness  # noqa: E402
 sys.path[:] = before
 
 ONE, TWO, EST, H13, PLANTS = jj.SPEED_CHECKS
@@ -151,6 +153,7 @@ def test_other_estimate(tmp_path, row, one, est, said):
 def test_floor_gives_both_verdicts(tmp_path):
     out = speeds_of(tmp_path, *own.OTHERS["floor of p*"])
     assert out[EST]["verdict"] == "REFUTED" and "only where" in out[EST]["reason"] and "VERIFIED" in out[EST]["reason"]
+    assert witness.OVERLOOKED in out[EST]["reason"]
     assert not {"FAULT", "BLOCKED"} & set(verdicts(out).values())
 
 
@@ -340,3 +343,11 @@ def test_the_example_of_the_page(tmp_path):
     for x in out["directions"].values():
         assert not {"FAULT", "BLOCKED", "UNKNOWN"} & set(verdicts(x["verdicts"]).values()), verdicts(x["verdicts"])
     assert not re.search(r"fault|verdict|mistake", page, re.I)
+
+
+@pytest.mark.parametrize("verdict,says", [("REFUTED", True), ("FAULT", True), ("FACT", False), ("VERIFIED", False), ("UNKNOWN", False)])
+def test_what_double_can_miss_is_said(verdict, says):
+    row = jj.not_excluded({"verdict": verdict, "reason": "x" * 400})
+    assert (witness.OVERLOOKED in row["reason"]) == says and jj.not_excluded(row) == row
+    line = judge.cut(row["reason"], 150)                                           # the short line of the report keeps it
+    assert (witness.OVERLOOKED in line) == says and line.startswith("x" * 150) and "x" * 151 not in line
