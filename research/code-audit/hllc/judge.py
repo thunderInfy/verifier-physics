@@ -202,7 +202,8 @@ def judge_direction(m, d, build, memory=None):
 def why_blocked(joining, joined, gates):
     out = judge_join.blocked(joining)
     if joined["differ"]:
-        out.append(f"the reading and the compiled entry function differ at {joined['differ']} states; first state: {joined['first']}")
+        out.append(f"the reading and the compiled entry function differ at {joined['differ']} states; first state: {joined['first']}"
+                   + (f"; then the comparison stopped: {joined['message']}" if joined.get("message") else ""))
     for g in gates:
         if g.blocked:
             out.append(f"at {g.number_blocked} states our reading of {g.function} is not the C; first state: {g.blocked[0]}")
@@ -230,8 +231,9 @@ def join_check(J):
     """Rule 2 (ii), at position 0."""
     if not J["L"]:
         return {"compared": 0, "differ": 0, "first": None, "hit": {}}
-    r, message = limited(LIMITS["property"], lambda: H.joined(J["S"], J["L"]))
-    hit, bad, n = r or ({}, [], 0)
+    found = []                                       # what differs before a stop still blocks
+    r, message = limited(LIMITS["property"], lambda: H.joined(J["S"], J["L"], found))
+    hit, bad, n = r or ({}, found, len(found))
     return {"compared": n, "differ": len(bad), "first": bad[0] if bad else None, "hit": hit,
             **({"message": message} if message else {})}
 

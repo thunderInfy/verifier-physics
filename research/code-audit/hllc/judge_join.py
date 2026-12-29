@@ -39,12 +39,16 @@ CHECKS = ("(i)", "(ii-a)", "(ii-b)", "(ii-c)(1)", "(ii-c)(2)", "(ii-d)", "H13 at
 SPEED_CHECKS = ("(ii-c)(1)", "(ii-c)(2)", "(ii-d)", "H13 at the speeds", "(iii) speeds")
 
 
-def attempt(f):
-    """An exception in one check gives UNKNOWN there and does not stop the others."""
+def attempt(f, J=None):
+    """An exception in one check gives UNKNOWN there and does not stop the others. J: for a check that keeps the first state
+    where our reading is not the C in J["misread"]; that state blocks, whatever stopped the check later."""
     try:
         return f()
     except Exception as e:  # noqa: BLE001
-        return {"verdict": "UNKNOWN", "reason": f"the check stopped: {type(e).__name__}: {e}"[:300]}
+        why = f"the check stopped: {type(e).__name__}: {e}"[:300]
+        if J and J.get("misread"):
+            return {"verdict": "BLOCKED", "reason": f"{J['misread'][0]}; then {why}", "witness": J["misread"][1]}
+        return {"verdict": "UNKNOWN", "reason": why}
 
 
 def wiring_plants(plants):
@@ -85,12 +89,12 @@ def judge_speeds(J, S, given, seconds=SECONDS, known=None, first=None):
 
 def judge_wiring(J, S, given, ordered):
     """(i), (ii-a), (ii-b) and the wiring plants. ordered: SL < uL and SR > uR is proved, so some paths can be shown empty."""
-    out = {"(ii-a)": attempt(lambda: w.as_joined(J, given, S, ordered))}
+    out = {"(ii-a)": attempt(lambda: w.as_joined(J, given, S, ordered), J)}
     found = attempt(lambda: w.arguments(J, S))
     if isinstance(found, dict):
         out |= {"(i)": found, "(ii-b)": found}
     else:
-        out["(ii-b)"] = attempt(lambda: w.as_intended(J, given, found))
+        out["(ii-b)"] = attempt(lambda: w.as_intended(J, given, found), J)
         out["(i)"] = attempt(lambda: w.judge_arguments(found, out["(ii-b)"], J["uncut"], J["test"] is not None))
     out["(iii) wiring"] = attempt(lambda: wiring_plants(w.plants(J, S, given)))
     return out
@@ -123,6 +127,8 @@ def in_double(J, given):
         except Exception as e:  # noqa: BLE001
             why = why or stopped(F, e)
             continue
+        if c.stop:                                   # after a mismatch, which blocks
+            why = why or f"{F['function']}: the check in double stopped: {c.stop}"[:300]
         if c.status == ieee.UNKNOWN and not (g is J["gate"] and g.paths is None):
             why = why or f"{F['function']}: {c.reason}"
     return [g for g, _, _ in G], why

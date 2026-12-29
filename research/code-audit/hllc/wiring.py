@@ -383,6 +383,7 @@ def as_joined(J, given, S=None, ordered=False):
     ordered: SL < uL and SR > uR is proved, so an argument that needs it may show a path of the sampler empty. Paths of the
     estimator that `given` misses are looked for by `scan.py`; its states go through the same comparison."""
     skipped, bad, hit, tested, scanned = 0, None, {}, 0, {}
+    J["misread"] = None                              # (why, state), for a check that stops later: judge_join.attempt
     for env, WL, WR in chain(given, _scanned(J, hit, scanned)):
         try:
             r = joined(J, env)
@@ -397,6 +398,7 @@ def as_joined(J, given, S=None, ordered=False):
             got = call(J, name, env)
             if not same(J, got, r["out"]) and bad is None:
                 bad = {"build": name, "inputs": env, "C": got, "read": r["out"]}
+                J["misread"] = f"the pieces as we read them differ from the {name} build", bad
     J["skipped"] = skipped
     J["not hit"] = []
     wanted = {("entry", ()): J["entry"]["paths"]} | {(J["by"][f], tuple(r["fixed"].items())): r["paths"]
@@ -666,6 +668,7 @@ def as_intended(J, given, found):
     """(ii-b): the pieces joined as their roles say, against the same compiled function. A misreading of a piece gives a
     difference too, so a difference is a FAULT only where (ii-a) passes at the same state, and one misreading blocks."""
     misread, open_states = None, []
+    J["misread"] = None                              # as in as_joined
     m, w = J["m"], wires(found)
     lost = [x for x in found if x["ok"] is None or (x["ok"] is False and x["wire"] is None)]
     lost += [{"piece": x, "name": "all arguments", "role": "not read", "why": why} for x, why in J["uncut"].items()]
@@ -689,7 +692,7 @@ def as_intended(J, given, found):
             continue
         answer, why, shown = read_right(J, env)       # our reading comes first
         if answer == "blocked":
-            misread = misread or (why, {"inputs": env, "WL": WL, "WR": WR, **shown})
+            misread = J["misread"] = misread or (why, {"inputs": env, "WL": WL, "WR": WR, **shown})
             continue
         if answer != "agrees":
             open_states.append((why, env))

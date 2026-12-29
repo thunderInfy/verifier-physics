@@ -116,6 +116,37 @@ def test_the_double_run_blocks_where_the_float_run_passes(lab):
     assert r.status == ieee.BLOCKED and len(r.mismatches) > 900 and "in double" in r.mismatches[0]
 
 
+class Stops:
+    """A double copy that raises when it is called more than `calls` times."""
+
+    def __init__(self, code, calls):
+        self.code, self.left = code, calls
+
+    def __getattr__(self, name):
+        return getattr(self.code, name)
+
+    def call(self, *a):
+        self.left -= 1
+        if self.left < 0:
+            raise ValueError("planted stop")
+        return self.code.call(*a)
+
+
+def test_a_stop_keeps_the_mismatches_before_it(lab, tmp_path):
+    """A right reading that stops has nothing to keep: it raises, and never "agrees"."""
+    envs = [{"u": 3.0, "a": 1.0}, {"u": 3.0, "a": 2.0}, {"u": 5.0, "a": 1.0}]
+    L = lab("u a", LOST, "u - a")
+    r = double.check_reading(L.table, L.paths, Stops(L.double, 2), "entry", envs, {}, 0)
+    assert r.status == ieee.BLOCKED and len(r.mismatches) == 2 and r.inputs == 2 and r.in_double == [2]
+    assert "they differ in double" in r.reason and "stopped: ValueError: planted stop" in r.reason and "planted stop" in r.stop
+    whole = double.check_reading(L.table, L.paths, L.double, "entry", envs, {}, 0)
+    assert whole.stop is None and "stopped" not in whole.reason and whole.inputs == 3
+    (tmp_path / "right").mkdir()
+    for M, calls in ((L, 0), (Lab(tmp_path / "right", "u a", "u - a"), 2)):
+        with pytest.raises(ValueError, match="planted stop"):
+            double.check_reading(M.table, M.paths, Stops(M.double, calls), "entry", envs, {}, 0)
+
+
 def test_a_stored_speed_that_the_output_does_not_show(tmp_path):
     """SL is wrong, and at u = 3, a = 1 the output does not show it: SL alone does."""
     (tmp_path / "whole").mkdir()

@@ -241,6 +241,7 @@ class Checked:
     in_float: list = field(default_factory=list)   # per path, on the given inputs
     in_double: list = field(default_factory=list)  # per path, on all inputs
     mismatches: list = field(default_factory=list)
+    stop: str = None                            # what stopped the check after a mismatch; the counts are of the inputs before it
 
     @property
     def not_checked(self):
@@ -259,7 +260,8 @@ def inputs_of(table, paths, code, fn, envs, signs):
 def check_reading(table, paths, code, fn, envs, signs, samples=1500):
     """The bit-for-bit test of our reading in double: on `envs`, the inputs of the float test, and on inputs drawn for the
     double reading, so that its own ties are hit. paths: of the float reading. code: from `doubled`, or the Stopped it raised.
-    signs: as in branches.make_inputs. A Checked."""
+    signs: as in branches.make_inputs. A Checked. An exception goes to the caller, unless a mismatch was found before it: that
+    one blocks, and the exception is named."""
     if isinstance(code, Stopped):
         return Checked(UNKNOWN, f"not checked in double: {code}")
     mine = double_paths(table, paths)
@@ -272,19 +274,26 @@ def check_reading(table, paths, code, fn, envs, signs, samples=1500):
             pass
     names = inputs_of(table, mine, code, fn, envs, signs)
     everything = [*envs, *make_inputs(table, mine, names, signs, samples)]
-    for env in everything:
+    for done, env in enumerate(everything):
         try:
-            hit, memo = classify(table, mine, env)
-        except NotFinite:
-            skipped += 1
-            continue
-        if len(hit) != 1:
-            bad.append(f"{len(hit)} paths have all conditions true in double at {env}")
-            continue
-        in_double[hit[0]] += 1
-        ours, theirs = [memo[i] for i in mine[hit[0]].out], code.call(fn, env)
-        if not ieee.same(ours, theirs):
-            bad.append(f"path {hit[0] + 1}: our reading in double {ours}, the C in double {theirs}, at {env}")
+            try:
+                hit, memo = classify(table, mine, env)
+            except NotFinite:
+                skipped += 1
+                continue
+            if len(hit) != 1:
+                bad.append(f"{len(hit)} paths have all conditions true in double at {env}")
+                continue
+            ours, theirs = [memo[i] for i in mine[hit[0]].out], code.call(fn, env)
+            if not ieee.same(ours, theirs):
+                bad.append(f"path {hit[0] + 1}: our reading in double {ours}, the C in double {theirs}, at {env}")
+            in_double[hit[0]] += 1
+        except Exception as e:  # noqa: BLE001
+            if not bad:
+                raise
+            stop = f"{type(e).__name__}: {e}"[:300]
+            return Checked(BLOCKED, f"our reading is not the C: they differ in double; then the check stopped: {stop}", done, skipped,
+                           in_float, in_double, bad, stop)
     status, reason = (BLOCKED, "our reading is not the C: they differ in double") if bad else \
         (AGREES, "the same bits in double") if any(in_double) else (UNKNOWN, "no input was compared in double")
     return Checked(status, reason, len(everything), skipped, in_float, in_double, bad)

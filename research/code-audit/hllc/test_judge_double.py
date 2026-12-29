@@ -22,6 +22,7 @@ import judge  # noqa: E402
 import judge_join as jj  # noqa: E402
 import mapping  # noqa: E402
 import own_estimates as own  # noqa: E402
+import reading  # noqa: E402
 import wiring as w  # noqa: E402
 sys.path[:] = before
 
@@ -217,3 +218,76 @@ def test_a_piece_that_stops_does_not_lose_a_mismatch_of_another(tmp_path, monkey
     assert done and x["(ii-a)"]["verdict"] == "BLOCKED" and "a planted mismatch" in x["(ii-a)"]["reason"]
     assert "vacuum: the check in double stopped: ValueError: planted stop" in facts["not checked in double"]
     assert any("a planted mismatch" in line for line in jj.blocked(x)) and "VERIFIED" not in {v["verdict"] for v in x.values()}
+
+
+# a check that stops keeps what it found ---------------------------------------------------------------------------------------
+LOST = "  float fl0 = ql->rho * ul;", "  float fl0 = ql->rho * ul + 1e12f * ((1.0f + 1e-12f) - 1.0f);"              # 0 in float, 1 in double
+
+
+def stop_after(f, calls):
+    left = [calls]
+
+    def g(*a, **k):
+        left[0] -= 1
+        if left[0] < 0:
+            raise ValueError("planted stop")
+        return f(*a, **k)
+    return g
+
+
+@pytest.mark.parametrize("misread, calls", [([LOST], 3), ([LOST], 0), ([], 3)])
+def test_the_check_in_double_stops(tmp_path, monkeypatch, misread, calls):
+    """After a mismatch: blocked in both halves. With none before it: nothing is VERIFIED, and nothing is blocked."""
+    check = gate.double.check_reading
+
+    def stops(table, paths, code, *a):
+        monkeypatch.setattr(code, "call", stop_after(code.call, calls), raising=False)
+        return check(table, paths, code, *a)
+    monkeypatch.setattr(gate.double, "check_reading", stops)
+    r, text, _ = audit(tmp_path, monkeypatch, misread=misread)
+    v, found = joining(r)["(ii-a)"], bool(misread and calls)
+    assert "stopped: ValueError: planted stop" in r["joining_facts"]["not checked in double"] and "planted stop" in text
+    assert not {"FAULT", "VERIFIED"} & {x["verdict"] for x in (*joining(r).values(), *r["verdicts"].values())}
+    assert r["verdicts"]["H3"]["without_the_block"] == "VERIFIED"
+    assert v["verdict"] == ("BLOCKED" if found else "TESTED") and bool(mismatches(r)) == found
+    if found:
+        assert "they differ in double" in v["reason"] and "stopped: ValueError: planted stop" in v["reason"]
+
+
+@pytest.mark.parametrize("check", ["(ii-a)", "(ii-b)"])
+@pytest.mark.parametrize("first", ["a mismatch", "nothing"])
+def test_the_float_check_stops(monkeypatch, check, first):
+    """The same for the comparisons of the joined pieces in float: a state that was misread blocks, whatever stops later."""
+    def joined(J, env, *_):
+        if env["is"] == "stop":
+            raise ValueError("planted stop")
+        return {"out": [1.0], "route": "hllc", "est": None, "path": 0, "hits": []}
+    monkeypatch.setattr(w, "joined", joined)
+    monkeypatch.setattr(w, "_scanned", lambda *_: [])
+    monkeypatch.setattr(w, "arguments", lambda *_: [])
+    monkeypatch.setattr(w, "call", lambda J, name, env: [2.0 if env["is"] == "a mismatch" else 1.0])
+    monkeypatch.setattr(w, "same", lambda J, x, y: x == y)
+    monkeypatch.setattr(w, "read_right", lambda J, env: ("blocked", "misread there", {}))
+    J = {"m": {}, "uncut": {}, "test": None}
+    v = jj.judge_wiring(J, {}, [({"is": x}, None, None) for x in (first, "stop")], False)[check]
+    assert "the check stopped: ValueError: planted stop" in v["reason"]
+    assert v["verdict"] == ("BLOCKED" if first == "a mismatch" else "UNKNOWN")
+    assert first == "nothing" or v["witness"]["inputs"] == {"is": first}
+    assert bool(jj.blocked({check: v})) == (first == "a mismatch")
+
+
+@pytest.mark.parametrize("planted", [True, False])
+def test_the_comparison_of_the_estimator_and_the_rest_stops(tmp_path, monkeypatch, planted):
+    """The outputs of the C are changed in the states that are kept: a C that the reading misses gives no states at all."""
+    m = mapping.load(str(own.solver(tmp_path, own.c_file("min/max"))))
+    S = reading.read(m, m["directions"][0])
+    L = hunts.lab(S, str(tmp_path / "b"))
+    whole = judge.join_check({"S": S, "L": L})                                     # draws the states
+    assert whole["compared"] > 1000 and whole["differ"] == 0 and "message" not in whole
+    for r in [r for x in L["pools"].values() for r in x["out"]] if planted else []:
+        r["C"] = [x + 1.0 for x in r["C"]]
+    monkeypatch.setattr(hunts, "numbers", stop_after(hunts.numbers, 200))
+    r = judge.join_check({"S": S, "L": L})
+    said = judge.why_blocked({}, r, [])
+    assert "planted stop" in r["message"] and bool(r["differ"]) == bool(said) == planted
+    assert r["differ"] < whole["compared"] and "planted stop" in said[0] if planted else r["compared"] == 0

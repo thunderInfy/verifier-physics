@@ -338,11 +338,12 @@ def tested(S, L, kinds):
     return out
 
 
-def joined(S, L):
+def joined(S, L, bad=None):
     """Rule 2 (ii): the rounded view of the estimator and of the rest, joined, against the compiled entry function, bit
-    for bit. ({path of the entry or "n.k": times hit}, [states that differ], how many were compared)."""
+    for bit. ({path of the entry or "n.k": times hit}, [states that differ], how many were compared). bad: a list for those
+    states, which the caller still has after a stop."""
     t, raw, names = S["table"], S["raw"], S["names"]
-    hit, bad, n = {}, [], 0
+    hit, bad, n = {}, [] if bad is None else bad, 0
     if "estimator" not in raw:
         return hit, bad, n
     est, F = raw["estimator"], S["map"]["pieces"]["estimator"]
