@@ -1,0 +1,899 @@
+"""Judge part B: the speeds of the estimator. (ii-c), (ii-d), H13 at the speeds and the swaps planted in the estimator.
+
+Two tools. Numbers: the exact view of the C at sample states, against formulas of the textbook. They choose what to prove,
+and they give the states of a FAULT. Proofs (`symbolic.py`): for all states of one path. Only they give VERIFIED.
+"""
+import signal
+import time
+from contextlib import contextmanager
+from fractions import Fraction as Q
+
+import proofs
+import reals as R
+import symbolic
+import textbook
+import wiring as w
+import witness
+from pieces import text
+from reading import inputs
+from textbook import ACCEPTED, VARIANTS, Adaptive, Estimate, Rarefactions, Shocks, T, crossed, estimate, in_pressure, in_speeds
+
+EACH = 12                     # sample states per path of the estimator
+CLOSE = Q(1, 10**30)          # two values with 60 digits are the same number
+SPEEDS = ("SL", "S*", "SR")
+OTHER_SSTAR = "(uL+uR)/2 - (pR-pL)/(2 r c), r and c the means of rho and a (not the textbook S*)"
+
+
+class Late(BaseException):
+    """The time limit of one path. Not an Exception, so nothing on the way swallows it."""
+
+
+@contextmanager
+def limit(seconds):
+    def stop(*_):
+        raise Late
+    old = signal.signal(signal.SIGALRM, stop)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
+
+
+def timed(J, what, f, seconds):
+    """(result, None) or (None, reason). The time goes into J["times"]."""
+    start = time.time()
+    try:
+        with limit(seconds):
+            return f(), None
+    except Late:
+        return None, f"time limit of {seconds} s"
+    except Exception as e:  # noqa: BLE001  one path that cannot be judged does not stop the others
+        return None, f"{type(e).__name__}: {e}"[:200]
+    finally:
+        J.setdefault("times", {})[what] = round(time.time() - start, 1)
+
+
+# numbers --------------------------------------------------------------------------------------------------------------
+def value(t, nodes, env, memo):
+    """The exact view on fractions, roots to 60 digits. ZeroDivisionError where a formula divides by an exact zero."""
+    for i in t.reach(nodes):
+        if i in memo:
+            continue
+        op, *a = t.nodes[i]
+        if op in ("num", "decimal"):
+            memo[i] = Q(a[0])
+            continue
+        if op == "var":
+            memo[i] = Q(env[a[0]])
+            continue
+        x = [memo[j] for j in a]
+        if op in ("sqrt", "pow"):
+            e = Q(1, 2) if op == "sqrt" else x[1]
+            if x[0] < 0 or (x[0] == 0 and e < 0):
+                raise ZeroDivisionError(f"{op} of {float(x[0])}")
+            memo[i] = Q(1) if e == 0 else textbook.root(x[0], e.numerator, e.denominator)
+        else:
+            memo[i] = {"float": lambda y: y, "+": lambda y, z: y + z, "-": lambda y, z: y - z, "*": lambda y, z: y * z,
+                       "/": lambda y, z: y / z, "neg": lambda y: -y, "fabs": abs, "fmin": min, "fmax": max}[op](*x)
+    return [memo[i] for i in nodes]
+
+
+TRUE = {">": lambda x: x > 0, ">=": lambda x: x >= 0, "<": lambda x: x < 0, "<=": lambda x: x <= 0,
+        "==": lambda x: x == 0, "!=": lambda x: x != 0}
+
+
+def follows(t, conds, env, memo):
+    for c in conds:
+        x, y = value(t, c[1:3], env, memo)
+        if not TRUE[c[0]](x - y):
+            return False
+    return True
+
+
+def close(a, b):
+    return all(abs(x - y) <= CLOSE * (1 + abs(y)) for x, y in zip(a, b))
+
+
+def side(W, g):
+    return W[0], W[1], W[3], textbook.root(g * W[3] / W[0], 1, 2)
+
+
+def paths_of(S):
+    return {(n, q["k"]): (e, q) for n, e in enumerate(S["est"]) for q in e["paths"]}
+
+
+def entry_env(S, WL, WR):
+    """The entry inputs in the exact view. They are floats already, or the state is only used for a formula."""
+    return inputs(S["map"]["entry"], WL, WR, S["d"], S["g"], Q(0), {"other": Q(w.OTHER)})
+
+
+def read_at(S, env, WL, WR, paths=None, swap=None):
+    """The three speeds of the exact view at a state, or None if the path in use does not call the estimator.
+
+    paths: another reading of the estimator, {(n, k): (e, q)}. swap: inputs given to it in place of env."""
+    t, before = S["table"], {}
+    est = env if swap is None else swap
+    memo = before if swap is None else {}
+    for (n, k), (e, q) in (paths or paths_of(S)).items():
+        if follows(t, e["pre"], env, before) and follows(t, q["conds"], est, memo):
+            SL, SR = value(t, [q["role"]["SL"], q["role"]["SR"]], est, memo)
+            fl, g = S["floors"], S["g"]
+            LR = [(max(W[0], fl.get("rho", W[0])), W[1], W[2], max(W[3], fl.get("p", W[3]))) for W in (WL, WR)]
+            Ss = value(t, [q["role"]["S*"]], est, memo)[0] if q["role"].get("S*") is not None else T.sstar(*LR, SL, SR)
+            return {"id": (n, k), "env": env, "WL": WL, "WR": WR, "SL": SL, "S*": Ss, "SR": SR, "floored": LR,
+                    "acts": LR != [WL, WR], "L": side(LR[0], g), "R": side(LR[1], g)}
+    return None
+
+
+def floor_states(S):
+    """States at which each floor acts, on one side and on both."""
+    out, fl = [], S["floors"]
+    for name, k in (("rho", 0), ("p", 3)):
+        if name in fl:
+            low = [Q(1), Q(1, 4), Q(3, 8), Q(1)]
+            low[k] = fl[name] / 4
+            for u in (Q(-1, 4), Q(1, 2)):
+                other = (Q(1, 2), u, Q(-5, 8), Q(3, 4))
+                out += [(tuple(low), other), (other, tuple(low)), (tuple(low), (*low[:1], u, *low[2:]))]
+    return out
+
+
+def extra_states(g):
+    """States near a vacuum, where some averages leave SL < uL, and two equal gases that collide, where S* = 0."""
+    out, p = [], Q(5, 8)
+    a = Q(round(float(g * p) ** 0.5 * 4096), 4096)
+    for share in (Q(3, 4), Q(7, 8), Q(15, 16)):
+        u = Q(round(share * 2 * a / (g - 1) * 256), 256)
+        out.append(((Q(1), -u, Q(3, 8), p), (Q(1), u, Q(3, 8), p)))
+    for u in (Q(3, 2), Q(5, 2), Q(4)):
+        out.append(((Q(1), u, Q(3, 8), p), (Q(1), -u, Q(-5, 8), p)))
+    for u in (Q(-3), Q(-1, 2), Q(1, 2), Q(3)):
+        out.append(((Q(1), u, Q(3, 8), p),) * 2)
+    return out
+
+
+def readings(J, S, given):
+    """The exact speeds at up to EACH states per path, in use at position 0. "zero": states where a formula divides by 0."""
+    given = [*w.inputs_for(J, extra_states(S["g"]) + floor_states(S)), *given]
+    out, zero, count, seen, paths = [], [], {}, set(), paths_of(S)
+    for env, WL, WR in given:
+        if (WL, WR) in seen or not (WL[3] > 0 and WR[3] > 0):
+            continue
+        seen.add((WL, WR))
+        env = {n: Q(0) if S["map"]["entry"]["inputs"].get(n) == "position" else x for n, x in env.items()}
+        try:
+            r = read_at(S, env, WL, WR, paths)
+        except ZeroDivisionError:
+            zero.append((env, WL, WR))
+            continue
+        if r and count.get((r["id"], r["acts"], WL == WR), 0) < EACH:
+            count[r["id"], r["acts"], WL == WR] = count.get((r["id"], r["acts"], WL == WR), 0) + 1
+            out.append(r)
+    return out, zero
+
+
+def flux_at(S, r, speeds=None):
+    """The exact flux of the code at position 0 with these three speeds: the formula C of rule 6."""
+    t, now = S["table"], speeds or r
+    for p in S["paths"]:
+        if p["route"] == "hllc" and p["est"] == r["id"][0]:
+            env = {**r["env"], **{t.nodes[x][1]: now[role] for role, x in p["symbols"].items()}}
+            memo = {}
+            if follows(t, p["conds"], env, memo):
+                return value(t, p["out"], env, memo)
+    raise ValueError("no path of the entry function is taken")
+
+
+def find_witness(J, S, rs, wanted):
+    """The first state at which the compiled entry function is off by rule 6. wanted(r): the textbook flux."""
+    for r in rs:
+        if r["acts"]:
+            continue
+        try:
+            right, formula = wanted(r), flux_at(S, r)
+            C = w.call(J, "audited", {n: float(x) for n, x in r["env"].items()})
+        except (ZeroDivisionError, ValueError):
+            continue
+        size = witness.sizes(r["WL"], r["WR"], S["g"], [r[x] for x in SPEEDS])
+        if len(C) == len(right) and witness.counts(C, formula, right, size):
+            return {"inputs": {n: float(x) for n, x in r["env"].items()}, "WL": r["WL"], "WR": r["WR"], "C": C,
+                    "formula": [float(x) for x in formula], "textbook": [float(x) for x in right],
+                    "speeds": {x: float(r[x]) for x in SPEEDS}}
+    return None
+
+
+# formulas -------------------------------------------------------------------------------------------------------------
+def star(L, R_, SL, SR):
+    return T.sstar((L[0], L[1], 0, L[2]), (R_[0], R_[1], 0, R_[2]), SL, SR)
+
+
+def toro(L, R_):
+    return (L[1] + R_[1]) / 2 - (R_[2] - L[2]) / (2 * ((L[0] + R_[0]) / 2) * ((L[3] + R_[3]) / 2))
+
+
+def clip(f):
+    def pair(L, R_, g):
+        SL, SR = f(L, R_, g)
+        return min(SL, Q(0)), max(SR, Q(0))
+    return pair
+
+
+def wrong_clip(f):
+    def pair(L, R_, g):
+        SL, SR = f(L, R_, g)
+        return max(SL, Q(0)), min(SR, Q(0))
+    return pair
+
+
+def after_clip(f):
+    """[(name, pair)]: two outputs exchanged behind the clip. S* is that of the speeds before it, or behind it."""
+    cut = clip(f)
+    return [("outputs SL and SR", lambda L, R_, g: cut(L, R_, g)[::-1]),
+            ("outputs S* and SR", lambda L, R_, g: (cut(L, R_, g)[0], star(L, R_, *f(L, R_, g)))),
+            ("outputs S* and SL", lambda L, R_, g: (star(L, R_, *f(L, R_, g)), cut(L, R_, g)[1])),
+            ("outputs S* and SR", lambda L, R_, g: (cut(L, R_, g)[0], star(L, R_, *cut(L, R_, g)))),
+            ("outputs S* and SL", lambda L, R_, g: (star(L, R_, *cut(L, R_, g)), cut(L, R_, g)[1]))]
+
+
+def _ratio(self, L, R_, g):
+    """q with the test right and the other side's pressure in the ratio."""
+    p = self.pressure(L, R_, g)
+    return tuple(Q(1) if p <= own else self.root(1 + (g + 1) / (2 * g) * (p / other - 1))
+                 for own, other in ((L[2], R_[2]), (R_[2], L[2])))
+
+
+LETTER = {0: "rhoL and rhoR", 1: "uL and uR", 2: "pL and pR", 3: "aL and aR"}
+
+
+def _pressures(kind):
+    """[(name, estimate)]: one swap inside the pressure of an estimate of this class."""
+    out = [(f"{LETTER[i]} in the pressure", estimate("", kind, pressure=in_pressure(i, kind))) for i in range(4)]
+    if issubclass(kind, Shocks):
+        out += [(f"{LETTER[i]} in the weights", estimate("", kind, pressure=textbook._shocks(i))) for i in (0, 2)]
+    if issubclass(kind, (Shocks, Adaptive)):
+        out.append(("uL and uR in the linearised pressure", estimate(
+            "", kind, linear=lambda self, L, R_: kind.linear(self, *crossed(L, R_, 1)))))
+    return out
+
+
+def swaps(e):
+    """[(name, pair)]: one swap in the accepted estimate e, as a function of the two sides (rho, u, p, a) and g."""
+    f = e.outer
+    out = [("outputs SL and SR", lambda L, R_, g: f(L, R_, g)[::-1]),
+           ("outputs S* and SR", lambda L, R_, g: (f(L, R_, g)[0], star(L, R_, *f(L, R_, g)))),
+           ("outputs S* and SL", lambda L, R_, g: (star(L, R_, *f(L, R_, g)), f(L, R_, g)[1])),
+           ("left and right state at the entry of the estimator", lambda L, R_, g: f(R_, L, g))]
+    if not e.name.startswith("pressure"):
+        return out + [(f"{LETTER[i]} in the estimate", lambda L, R_, g, i=i: f(*crossed(L, R_, i), g)) for i in range(4)]
+    kind = type(e)
+    more = [("left and right state in SL, SR", dict(outer=textbook._states_in_speeds)),
+            ("uL and uR in SL, SR", dict(outer=in_speeds(1))), ("aL and aR in SL, SR", dict(outer=in_speeds(3))),
+            ("qL and qR", dict(factors=lambda self, L, R_, g: Estimate.factors(self, L, R_, g)[::-1])),
+            ("pL and pR in the test of q only", dict(factors=textbook._q_test)),
+            ("pL and pR in the ratio of q only", dict(factors=_ratio))]
+    out += [(name, estimate("", kind, **how).outer) for name, how in more]
+    out += [(name, x.outer) for name, x in _pressures(kind)]
+    if kind is Adaptive:
+        a, b = Adaptive.parts
+        out.append(("the rarefaction branch and the shock branch", estimate("", kind, parts=(b, a)).outer))
+        out += [(f"{name}, in the rarefaction branch", estimate("", kind, parts=(x, b)).outer)
+                for name, x in _pressures(Rarefactions)]
+        out += [(f"{name}, in the shock branch", estimate("", kind, parts=(a, x)).outer) for name, x in _pressures(Shocks)]
+    return out
+
+
+def constants(S):
+    """The numbers that occur in the estimator."""
+    t = S["table"]
+    roots = [x for _, q in paths_of(S).values() for x in (*q["role"].values(), *(y for c in q["conds"] for y in c[1:3]))]
+    return sorted({Q(t.nodes[i][1]) for i in t.reach([x for x in roots if x is not None]) if t.nodes[i][0] in ("num", "decimal")})
+
+
+def parameters(S):
+    """[(name, estimate, kind)] for the numbers in the code: another limit of the adaptive estimate, floors of p0 and p*."""
+    numbers, out = constants(S), []
+    for c in numbers:
+        for q in {c, 1 / c if c > 0 else c}:
+            if 1 < q <= 1000 and q != 2:
+                out.append((f"pressure, adaptive, limit {q} in place of 2", estimate("", Adaptive, branch=lambda self, L, R_, q=q: (
+                    lambda p, lo, hi: "linearised" if hi <= q * lo and lo <= p <= hi else "rarefactions" if p < lo else "shocks")(
+                        self.linear(L, R_), min(L[2], R_[2]), max(L[2], R_[2]))), "variant"))
+    for f in numbers:
+        if 0 < f < Q(1, 10):
+            two = estimate("", Shocks, floor=f)
+            out += [(f"pressure, two shocks|p0 is at least {f}", two, "floor of p0"),
+                    (f"pressure, adaptive|p0 is at least {f}", estimate("", Adaptive, parts=(Adaptive.parts[0], two)), "floor of p0")]
+            out += [(f"{e.name}|p* is at least {f}", estimate(
+                "", type(e), pressure=lambda self, L, R_, g, e=e, f=f: max(type(e).pressure(self, L, R_, g), f)), "floor of p*")
+                    for e in ACCEPTED[:4] + VARIANTS]
+    return out
+
+
+# which formula the numbers follow --------------------------------------------------------------------------------------
+def tie(r):
+    p, lo, hi = ACCEPTED[0].linear(r["L"], r["R"]), min(r["L"][2], r["R"][2]), max(r["L"][2], r["R"][2])
+    return hi == 2 * lo or p in (lo, hi)
+
+
+def agrees(S, r, pair):
+    try:
+        with symbolic.across(r["WR"][2] - r["WL"][2]):
+            return close((r["SL"], r["SR"]), pair(r["L"], r["R"], S["g"]))
+    except ZeroDivisionError:
+        return False
+
+
+def matched(S, rs, pair):
+    """(paths where the outputs are these at every sample, paths where they are not). Ties are left to the proof."""
+    bad = set()
+    for r in rs:
+        if r["id"] not in bad and not agrees(S, r, pair) and not tie(r):
+            bad.add(r["id"])
+    return {r["id"] for r in rs} - bad, bad
+
+
+def candidates():
+    """The accepted estimates and the known variants, also clipped at zero: [(name, pair, base, kind, clipped)]."""
+    known = [(e, "accepted") for e in ACCEPTED] + [(e, "variant") for e in VARIANTS]
+    return [(e.name + (", clipped at zero" if cut else ""), clip(e.outer) if cut else e.outer, e, "variant" if cut else kind, cut)
+            for cut in (False, True) for e, kind in known]
+
+
+# proofs ---------------------------------------------------------------------------------------------------------------
+def seen_as(S, e, q, out, kind="any"):
+    s = proofs.setting(S, kind)
+    return proofs.view(S, {"conds": e["pre"] + q["conds"], "needs": [], "out": list(out)}, s, s["novac"])
+
+
+def view_of(J, S, key, seconds):
+    """The parts of a path with SL and SR as formulas: ([(ctx, values, facts)], None) or (None, reason)."""
+    made = S.setdefault("speed views", {})
+    if key not in made:
+        e, q = paths_of(S)[key]
+        made[key] = timed(J, f"path {key[1]}: reading", lambda: seen_as(S, e, q, (q["role"]["SL"], q["role"]["SR"])), seconds)
+    return made[key]
+
+
+def sides(s):
+    X = symbolic.X
+    return tuple(tuple(map(X, (W[0], W[1], W[3], a))) for W, a in ((s["WL"], s["aL"]), (s["WR"], s["aR"])))
+
+
+def prove_pair(J, S, key, pair, seconds):
+    """"equal", "empty" or a reason: SL and SR of this path are pair(L, R, g) at every state."""
+    views, why = view_of(J, S, key, seconds)
+    if why:
+        return why
+    if not views:
+        return "empty"
+    _, q = paths_of(S)[key]
+    s = proofs.setting(S)
+    L, R_ = sides(s)
+
+    def go():
+        with symbolic.across(symbolic.X(s["WR"][2] - s["WL"][2])):
+            return all(symbolic.same_values(ctx, f, lambda: pair(L, R_, S["g"]), (v[q["role"]["SL"]], v[q["role"]["SR"]])) is None
+                       for ctx, v, f in views)
+    good, why = timed(J, f"path {key[1]}: (ii-d)", go, seconds)
+    return why or ("equal" if good else "not shown equal")
+
+
+def prove_all(J, S, pair, seconds):
+    """(paths proved, {path: reason} of the others)."""
+    got = {key: prove_pair(J, S, key, pair, seconds) for key in paths_of(S)}
+    return [k for k, x in got.items() if x in ("equal", "empty")], {k[1]: x for k, x in got.items() if x not in ("equal", "empty")}
+
+
+# (ii-c)(1) -------------------------------------------------------------------------------------------------------------
+def _zero(t, i):
+    return t.nodes[i][0] in ("num", "decimal") and t.nodes[i][1] == 0
+
+
+def before_clip(t, q, role):
+    """The nodes that can be this speed before a clip at zero: the other argument of a minimum or maximum with 0, or what
+    a condition of the path compares with 0."""
+    x = q["role"][role]
+    if t.nodes[x][0] in ("fmin", "fmax"):
+        a = [i for i in t.nodes[x][1:] if not _zero(t, i)]
+        if len(a) == 1:
+            return a
+    return [i for c in q["conds"] for i, j in (c[1:3], c[2:0:-1]) if _zero(t, j) and not _zero(t, i)] if _zero(t, x) else []
+
+
+def _sstar_path(S, e, q):
+    """"textbook", "before the clip", "other" or "no identity" for one path."""
+    t, s, M = S["table"], proofs.setting(S), q["role"]["S*"]
+    L, X = q["role"]["SL"], q["role"]["SR"]
+    pairs = [("textbook", L, X)]
+    pairs += [("before the clip", a, c) for a in [*before_clip(t, q, "SL"), L] for c in [*before_clip(t, q, "SR"), X] if (a, c) != (L, X)]
+    want = T.sstar(s["WL"], s["WR"], s["SL"], s["SR"])
+    for name, a, c in pairs:                                     # with the two speeds as free letters
+        if a != c and not (_zero(t, a) or _zero(t, c)):
+            try:
+                if all(v[M] == want for v, _ in R.cases(R.context(), t, [M], s["env"], s["novac"], {a: s["SL"], c: s["SR"]})):
+                    return name
+            except (R.Unproved, R.Undefined):
+                pass
+    views = seen_as(S, e, q, {L, X, M, *(x for _, a, c in pairs for x in (a, c))})
+    if not views:
+        return "empty"
+
+    def same(f):
+        for ctx, v, facts in views:
+            now = {"ctx": ctx, "facts": facts}
+            if not symbolic.equal(now, [symbolic.X(f(v))], [v[M]]):
+                return False
+        return True
+    for name, a, c in pairs:
+        if same(lambda v: T.sstar(s["WL"], s["WR"], v[a], v[c])):
+            return name
+    A, B = ((W[0], W[1], W[3], a) for W, a in ((s["WL"], s["aL"]), (s["WR"], s["aR"])))
+    return "other" if same(lambda v: toro(A, B)) else "no identity"
+
+
+def sstar_paths(S, seconds=60, J=None):
+    """{path: "textbook" | "before the clip" | "other" | "no identity" | "empty" | reason}, by proof. Kept in S."""
+    if "sstar paths" not in S:
+        out, same = {}, {}
+        for key, (e, q) in paths_of(S).items():
+            sig = q["role"]["S*"], q["role"]["SL"], q["role"]["SR"], tuple(before_clip(S["table"], q, "SL")), tuple(before_clip(S["table"], q, "SR"))
+            if same.get(sig) == "textbook":                        # the same three formulas: the identity needs no facts
+                out[key] = "textbook"
+                continue
+            got, why = timed({} if J is None else J, f"path {key[1]}: (ii-c)(1)", lambda: _sstar_path(S, e, q), seconds)
+            out[key] = same[sig] = got or why
+        S["sstar paths"] = out
+    return S["sstar paths"]
+
+
+def sstar_status(S, seconds=60):
+    """(True, how): S* is the textbook S* of the SL and SR outputs, or of the speeds before a clip at zero.
+    (False, how): it is another S*, named. (None, how): undecided. For part A."""
+    if any(e["paths"] is None for e in S["est"]) or not S["est"]:
+        return None, "undecided: the estimator was not read"
+    if any(q["role"].get("S*") is None for _, q in paths_of(S).values()):
+        return None, "undecided: S* is not an output of the estimator, so it has to be compared where it is used"
+    got = sstar_paths(S, seconds)
+    kinds = set(got.values()) - {"empty"}
+    if kinds <= {"textbook"}:
+        return True, "textbook: S* of the SL and SR outputs, an identity on every path of the estimator"
+    if kinds <= {"textbook", "before the clip"}:
+        return True, "textbook of the speeds before the clip: an identity on every path of the estimator"
+    if "other" in kinds and kinds <= {"textbook", "other", "before the clip"}:
+        return False, f"other S*: {OTHER_SSTAR}, on paths {sorted(k[1] for k, x in got.items() if x == 'other')}"
+    return None, "undecided: " + "; ".join(f"path {k[1]}: {x}" for k, x in got.items() if x not in ("textbook", "before the clip", "other", "empty"))
+
+
+def judge_sstar(J, S, rs, seconds=60):
+    """(1) of (ii-c)."""
+    good, how = sstar_status(S, seconds)
+    if good is None and "compared where it is used" in how:
+        return {"verdict": "UNKNOWN", "reason": how}
+    floor = {}
+    bent = [r for r in rs if r["acts"] and not close([r["S*"]], [_star_raw(r)])]
+    if S["floors"]:
+        floor = {"where no floor acts": "VERIFIED" if good else None}
+    if good:
+        if bent:
+            return {"verdict": "REFUTED", "reason": f"only where a floor acts ({floors_text(S)}): S* is then that of the floored "
+                    f"state. Where no floor acts: VERIFIED, {how}", "state": _state(bent[0]), **floor}
+        return {"verdict": "VERIFIED", "reason": how + (f". States where a floor acts are left out ({floors_text(S)})" if S["floors"] else "")}
+    if good is False:
+        return {"verdict": "FACT", "reason": how}
+    got = sstar_paths(S)
+    open_ = {k for k, x in got.items() if x not in ("textbook", "before the clip", "other", "empty")}
+    wrong = [r for r in rs if r["id"] in open_ and not r["acts"] and not close([r["S*"]], [star(r["L"], r["R"], r["SL"], r["SR"])])]
+    if not wrong:
+        return {"verdict": "UNKNOWN", "reason": f"{how}. It is the textbook S* at all {sum(r['id'] in open_ for r in rs)} states tried on "
+                "these paths (TESTED), but this is not proved"}
+    names = [name for name, f in (("the output S* is the output SL", lambda r: r["SL"]), ("the output S* is the output SR", lambda r: r["SR"]),
+                                  ("S* is the textbook S* of (SR, SL)", lambda r: star(r["L"], r["R"], r["SR"], r["SL"])),
+                                  ("S* is the textbook S* of the exchanged states", lambda r: star(r["R"], r["L"], r["SL"], r["SR"])))
+             if all(_same(r, f) for r in wrong)]
+    at = f"S* is not the textbook S* of SL and SR on paths {sorted({r['id'][1] for r in wrong})}" + (f"; {names[0]}" if names else "")
+    found = find_witness(J, S, wrong, lambda r: T.F(r["WL"], r["WR"], r["SL"], r["SR"], S["g"]))
+    if found:
+        return {"verdict": "FAULT", "reason": f"H3/H4: {at}", "witness": found}
+    return {"verdict": "UNKNOWN", "reason": f"{at}, but no state shows it in the compiled flux by rule 6", "state": _state(wrong[0])}
+
+
+def _same(r, f):
+    try:
+        return close([r["S*"]], [f(r)])
+    except ZeroDivisionError:
+        return False
+
+
+def _star_raw(r):
+    return T.sstar(r["WL"], r["WR"], r["SL"], r["SR"])
+
+
+def _state(r):
+    return {"WL": r["WL"], "WR": r["WR"], **{x: float(r[x]) for x in SPEEDS}}
+
+
+def floors_text(S):
+    return ", ".join(f"{n} below {x}" for n, x in S["floors"].items())
+
+
+# (ii-c)(2) -------------------------------------------------------------------------------------------------------------
+def _outside(S, key, kind, views=None):
+    e, q = paths_of(S)[key]
+    SL, SR, s = q["role"]["SL"], q["role"]["SR"], proofs.setting(S, kind)
+    views = seen_as(S, e, q, (SL, SR), kind) if views is None else views
+    return all(R.impossible(ctx, f, [(v[SL] - s["WL"][1], ">=")]) and R.impossible(ctx, f, [(s["WR"][1] - v[SR], ">=")])
+               for ctx, v, f in views)
+
+
+def judge_outside(J, S, rs, seconds=60):
+    """(2) of (ii-c): SL < uL and SR > uR."""
+    open_ = {}
+    for key in paths_of(S):
+        views, why = view_of(J, S, key, seconds)
+        if not why:
+            good, why = timed(J, f"path {key[1]}: (ii-c)(2)", lambda: _outside(S, key, "any", views), seconds)
+            why = why or (None if good else "not proved")
+        if why:
+            open_[key] = why
+    if not open_:
+        note = f", where no floor acts ({floors_text(S)})" if S["floors"] else ""
+        return {"verdict": "VERIFIED", "reason": f"SL < uL and SR > uR on every path{note}"}
+    bad = [r for r in rs if not r["acts"] and (r["SL"] >= r["WL"][1] or r["SR"] <= r["WR"][1])]
+    for r in bad:
+        if r["WL"] == r["WR"]:
+            u = r["WL"][1]
+            terms = [u, -r["SL"]] if r["SL"] >= u else [r["SR"], -u]
+            try:
+                est = w.joined(J, {n: float(x) for n, x in r["env"].items()})["est"]
+                C = float(u) - est["SL"] if r["SL"] >= u else est["SR"] - float(u)
+            except (w.b.NotFinite, w.Refused):
+                continue
+            if witness.inequality(C, terms).counts:
+                return {"verdict": "FAULT", "reason": "H8: at equal states SL < u < SR fails", "witness": {**_state(r), "speeds in C": est}}
+    if any(r["WL"] == r["WR"] for r in bad):
+        return {"verdict": "UNKNOWN", "reason": "it fails at equal states, but not by more than rule 6 asks", "state": _state(bad[0])}
+    if bad:
+        rest = {}
+        for key in open_:
+            good, why = timed(J, f"path {key[1]}: (ii-c)(2), equal states", lambda: _outside(S, key, "equal"), seconds)
+            if not good:
+                rest[key[1]] = why or "not proved"
+        equal = f"at equal states it is not decided on paths {rest}" if rest else "at equal states it holds (proved)"
+        return {"verdict": "UNKNOWN" if rest else "FACT", "state": _state(bad[0]),
+                "reason": f"SL < uL or SR > uR fails at unequal states; {equal}. H13 then needs its own proof or an exact state"}
+    return {"verdict": "UNKNOWN", "reason": f"it holds at all {len(rs)} states tried (TESTED); not proved on paths "
+            f"{ {k[1]: x for k, x in open_.items()} }. H13 is then undecided too"}
+
+
+# (ii-d) ----------------------------------------------------------------------------------------------------------------
+def textbook_flux(S, pair):
+    """r -> the textbook flux of the speeds that the formula `pair` gives, joined to the textbook sampler."""
+    def flux(r):
+        with symbolic.across(r["WR"][2] - r["WL"][2]):
+            SL, SR = pair(r["L"], r["R"], S["g"])
+        return T.F(r["WL"], r["WR"], SL, SR, S["g"])
+    return flux
+
+
+def name_estimate(S, rs):
+    """The candidates that agree at every sample."""
+    return [c for c in candidates() if not matched(S, rs, c[1])[1]]
+
+
+def judge_estimate(J, S, rs, seconds=60):
+    """(ii-d). "pair" and "base" in the result: the formula that the speeds follow, for the plants and for H13."""
+    paths, some = paths_of(S), {r["id"] for r in rs}
+    if not some:
+        return {"verdict": "UNKNOWN", "reason": "no state reaches the estimator", "pair": None}
+    n, notcovered = f"{len(rs)} states on {len(some)} of {len(paths)} paths", "speed swaps NOT covered"
+    for name, pair, base, kind, cut in name_estimate(S, rs):
+        good, bad = prove_all(J, S, pair, seconds)
+        out = {"name": name, "pair": pair, "base": base, "clipped": cut}
+        if bad:
+            return {**out, "verdict": "UNKNOWN", "swaps covered": False, "reason": f"the speeds are those of \"{name}\" at {n} "
+                    f"(TESTED), not proved on paths {bad}; {notcovered} there"}
+        floor = ""
+        if S["floors"]:
+            floor = f" Where no floor acts; at {sum(r['acts'] for r in rs)} states where one acts, that of the floored state (TESTED)."
+        if kind == "accepted":
+            return {**out, "verdict": "VERIFIED", "swaps covered": True, "reason": f"\"{name}\" on all {len(good)} paths, branch "
+                    f"conditions included: a match with the published formula and nothing more.{floor}"}
+        what = "clipped at zero" if cut else "a known form of the linearised pressure"
+        return {**out, "verdict": "FACT", "swaps covered": True, "reason": f"variant: {what}. \"{name}\" on all {len(good)} paths "
+                f"(proved), no swap.{floor}"}
+    for name, e, kind in parameters(S):
+        if matched(S, rs, e.outer)[1]:
+            continue
+        good, bad = prove_all(J, S, e.outer, seconds)
+        name, _, floor = name.partition("|")
+        out = {"name": name, "pair": e.outer, "base": e, "clipped": False}
+        if bad:
+            return {**out, "verdict": "UNKNOWN", "swaps covered": False, "reason": f"the speeds are those of \"{name}\" {floor} at {n} "
+                    f"(TESTED), not proved on paths {bad}; {notcovered} there"}
+        if kind == "variant":
+            return {**out, "verdict": "FACT", "swaps covered": True, "reason": f"variant: \"{name}\" on all paths (proved), no swap"}
+        return {**out, "verdict": "REFUTED", "where no floor acts": "VERIFIED", "swaps covered": True, "reason": f"only where the floor "
+                f"acts ({floor}, and the pressure it bounds is below that). Where no floor acts: VERIFIED, \"{name}\" on all paths"}
+    return _one_swap(J, S, rs, seconds) or other_speeds(S, rs, n)
+
+
+def one_swap(S, rs):
+    """[(name, pair, base, clipped, pair without the swap, paths with the swap)] that fit at every sample."""
+    out = []
+    for _, pair, base, _, cut in candidates():
+        good, bad = matched(S, rs, pair)
+        rest = [r for r in rs if r["id"] in bad]
+        choices = [(name, clip(f) if cut else f) for name, f in swaps(base)]
+        if cut:
+            choices += [("the two bounds of the clip", wrong_clip(base.outer)), *after_clip(base.outer)]
+        out += [(name, f, base, cut, pair, bad) for name, f in choices if not matched(S, rest, f)[1]]
+    return sorted(out, key=lambda x: len(x[5]))
+
+
+def _one_swap(J, S, rs, seconds):
+    fits = one_swap(S, rs)
+    if not fits:
+        return None
+    name, f, base, cut, right, bad = fits[0]
+    missing = [k for k in paths_of(S) if k not in {r["id"] for r in rs}]
+    proved = {k: prove_pair(J, S, k, f if k in bad else right, seconds) for k in bad} | {
+        k: "equal" if "equal" in (prove_pair(J, S, k, f, seconds), prove_pair(J, S, k, right, seconds)) else "open" for k in missing}
+    done = sum(x in ("equal", "empty") for x in proved.values())
+    also = [f"{x[0]} in \"{x[2].name}\"" for x in fits[1:] if len(x[5]) == len(bad)]
+    said = (f"one swap: {name}, in \"{base.name}{', clipped at zero' if cut else ''}\", on paths {sorted(k[1] for k in bad)} "
+            f"(the formula with the swap fits at every state tried; proved on {done} of {len(proved)} paths)"
+            + (f". The same numbers: {'; '.join(also[:3])}" if also else ""))
+    out = {"name": name, "pair": right, "base": base, "clipped": cut, "swaps covered": True}
+    found = find_witness(J, S, [r for r in rs if r["id"] in bad], textbook_flux(S, right))
+    if found:
+        return {**out, "verdict": "FAULT", "reason": said, "witness": found}
+    return {**out, "verdict": "UNKNOWN", "reason": said + "; no state shows it in the compiled flux by rule 6"}
+
+
+def other_speeds(S, rs, n):
+    """Not on the list: the nearest accepted estimate and the first path where it differs, with the code's formulas."""
+    counts = [(len(matched(S, rs, c[1])[1]), k) for k, c in enumerate(candidates())]
+    _, k = min(counts)
+    name, pair, *_ = candidates()[k]
+    r = next(r for r in rs if not agrees(S, r, pair) and not tie(r))
+    q, t = paths_of(S)[r["id"]][1], S["table"]
+    with symbolic.across(r["WR"][2] - r["WL"][2]):
+        want = pair(r["L"], r["R"], S["g"])
+    role = "SL" if not close([r["SL"]], [want[0]]) else "SR"
+    code = text(t, q["role"][role])
+    return {"verdict": "FACT", "name": None, "pair": None, "base": None, "clipped": False, "swaps covered": False, "state": _state(r),
+            "reason": f"other speeds: not an accepted estimate, and not one swap in one ({n}). Speed swaps NOT covered. Nearest: \"{name}\"; "
+            f"on path {r['id'][1]} the code has {role} = {code[:400]}{' ...' if len(code) > 400 else ''}, which is {float(r[role]):.6g} where the "
+            f"formula gives {float(want[role == 'SR']):.6g}"}
+
+
+# H13 -------------------------------------------------------------------------------------------------------------------
+def judge_division(J, S, rs, zero, found):
+    """H13 for the speeds in use: states tried at which a formula of the path in use divides by an exact zero."""
+    states = [(r, None) for r in rs] + [(None, z) for z in zero]
+    hits, pair = 0, found.get("pair")
+    if pair and found.get("clipped"):
+        pair = found["base"].outer
+    first = None
+    for r, z in states:
+        try:
+            if r:
+                flux_at(S, r)
+                continue
+        except ZeroDivisionError:
+            pass
+        except ValueError:
+            continue
+        hits += 1
+        env, WL, WR = z or (r["env"], r["WL"], r["WR"])
+        right = size = None
+        if pair:
+            try:
+                q = r or {"WL": WL, "WR": WR, "L": side(WL, S["g"]), "R": side(WR, S["g"])}
+                right = textbook_flux(S, pair)(q)
+                size = witness.sizes(WL, WR, S["g"], pair(q["L"], q["R"], S["g"]))
+            except ZeroDivisionError:
+                right = size = None
+        shown = w.shown_division(J, {n: float(x) for n, x in env.items()}, right, size)
+        if shown["verdict"] == "FAULT":
+            return {**shown, "reason": f"H13: the path in use divides by an exact zero, and {shown['reason']}"}
+        first = first or shown
+    if hits:
+        return {**first, "reason": f"{hits} states with a division by an exact zero: {first['reason']}"}
+    return {"verdict": "TESTED", "reason": f"no division by an exact zero at the {len(rs)} states tried"}
+
+
+# (iii) -----------------------------------------------------------------------------------------------------------------
+def _located(S, rs, paths):
+    """{path: {quantity: its nodes}}: the parts of the formulas that have the value of a named quantity at each sample."""
+    t, out = S["table"], {}
+    for key, (_, q) in paths.items():
+        here = [r for r in rs if r["id"] == key and not r["acts"] and r["WL"] != r["WR"]][:4]
+        if len(here) < 2:
+            continue
+        roots = [x for x in (*q["role"].values(), *(y for c in q["conds"] for y in c[1:3])) if x is not None]
+        nodes = [i for i in t.reach(roots) if t.nodes[i][0] not in ("num", "decimal")]
+        got = {name: set(nodes) for name in ("aL", "aR", "uL", "uR", "qL", "qR", "p")}
+        for r in here:
+            memo = {}
+            value(t, roots, r["env"], memo)
+            f = {"aL": r["L"][3], "aR": r["R"][3], "uL": r["L"][1], "uR": r["R"][1]}
+            if S.get("q of"):
+                e = S["q of"]
+                f["qL"], f["qR"] = e.factors(r["L"], r["R"], S["g"])
+                f["p"] = e.pressure(r["L"], r["R"], S["g"])
+            for name in got:
+                got[name] = {i for i in got[name] if name in f and close([memo[i]], [f[name]])}
+        out[key] = got
+    return out
+
+
+def _change(S, paths, where, make):
+    """The paths with each output and condition rebuilt. make(q, nodes of this path) -> {node: node} for SL and SR, or
+    ({...}, {...}): the second for the conditions too."""
+    t, out, n = S["table"], {}, 0
+    for key, (e, q) in paths.items():
+        out[key] = e, q
+        if key not in where:
+            continue
+        speeds, everywhere = make(where[key])
+        if not (speeds or everywhere):
+            continue
+        L, X, M = q["role"]["SL"], q["role"]["SR"], q["role"].get("S*")
+        a, c = t.substitute([L, X], speeds or everywhere)
+        new = {"SL": a, "SR": c}
+        if M is not None:                                         # S* stays the code's formula, of the new speeds
+            new["S*"] = t.substitute([M], {L: a, X: c})[0] if L != X else M
+        conds = q["conds"]
+        if everywhere:
+            nodes = iter(t.substitute([y for x in conds for y in x[1:3]], everywhere))
+            conds = [(x[0], next(nodes), next(nodes), x[3]) for x in conds]
+        n += (a, c) != (L, X) or conds != q["conds"]
+        out[key] = e, {**q, "role": new, "conds": conds}
+    return out if n else None
+
+
+def _pairs(one, two, keep=()):
+    a, c = sorted(one), sorted(two)
+    if not a or not c:
+        return {}
+    return {**{i: c[0] for i in a}, **{i: a[0] for i in c}, **{i: i for i in keep}}
+
+
+def _pressure_swap(S, x):
+    """The pressure with uL and uR exchanged in it, wherever it is used."""
+    t, swap = S["table"], _pairs(x["uL"], x["uR"])
+    return {i: t.substitute([i], swap)[0] for i in x["p"]} if swap else {}
+
+
+def speed_plants(J, S, rs, found):
+    """(iii) for the estimator: {plant: {"changes the flux", "seen by", "planted in"}}. The state is one of the samples.
+
+    A plant is made in the formulas we read, if its quantities are found there, else in the formula the speeds follow. If the
+    code has a swap itself, all plants are made in that formula without the swap: a second swap could undo the first."""
+    t, paths, base, out = S["table"], paths_of(S), found.get("base"), {}
+    S["q of"] = base if base is not None and base.name.startswith("pressure") else None
+    good = found.get("pair") is not None and not any(not agrees(S, r, found["pair"]) and not tie(r) for r in rs)
+    where = _located(S, rs, paths) if good else {}
+    rs = [r for r in rs if not r["acts"]]
+    if base is not None and not good:
+        rs = [x for x in (_as_formula(S, r, found["pair"]) for r in rs) if x]
+    left = {n: r for n, r in S["map"]["entry"]["inputs"].items() if r.split(".")[0] in ("left", "right")}
+    other = {r: n for n, r in left.items()}
+
+    def exchanged(r):
+        flip = {"left": "right", "right": "left"}
+        return {n: r["env"][other[".".join((flip[left[n].split(".")[0]], left[n].split(".")[1]))]] if n in left else x
+                for n, x in r["env"].items()}
+
+    def moved(f):
+        return lambda r: dict(zip(SPEEDS, f(r["SL"], r["S*"], r["SR"])))
+
+    def in_code(new, swap=None):
+        return lambda r: read_at(S, r["env"], r["WL"], r["WR"], new, swap(r) if swap else None)
+
+    def before(r):
+        M = paths[r["id"]][1]["role"].get("S*")
+        return {"SL": r["SR"], "SR": r["SL"], "S*": star(r["L"], r["R"], r["SR"], r["SL"]) if M is not None else r["S*"]}
+    made = {"outputs SL and SR, after S*": ("the pieces", moved(lambda a, m, c: (c, m, a))),
+            "outputs SL and SR, before S*": ("the pieces", before),
+            "outputs S* and SR": ("the pieces", moved(lambda a, m, c: (a, c, m))),
+            "outputs S* and SL": ("the pieces", moved(lambda a, m, c: (m, a, c)))}
+    if good or base is None:
+        made["left and right state at the entry of the estimator"] = "the pieces", in_code(paths, exchanged)
+    else:
+        made = {n: ("the formula", f) for n, (_, f) in made.items()}
+    if base is not None:
+        plans = {"aL and aR in SL, SR": lambda x: (_pairs(x["aL"], x["aR"], x["qL"] | x["qR"]), None),
+                 "uL and uR in SL, SR": lambda x: (_pairs(x["uL"], x["uR"], x["qL"] | x["qR"]), None)}
+        if S["q of"]:
+            plans["uL and uR in the pressure"] = lambda x: (None, _pressure_swap(S, x))
+            plans["qL and qR"] = lambda x: (_pairs(x["qL"], x["qR"]), None)
+        for name, make in plans.items():
+            new = _change(S, paths, where, make)
+            if new:
+                made[name] = "the pieces", in_code(new)
+        for name, f in [*swaps(base), ("the two bounds of the clip", None)]:
+            if name in made or name.startswith("outputs") or (f is None and not found["clipped"]):
+                continue
+            g = wrong_clip(base.outer) if f is None else clip(f) if found["clipped"] else f
+
+            def formula(r, g=g):
+                with symbolic.across(r["WR"][2] - r["WL"][2]):
+                    a, c = g(r["L"], r["R"], S["g"])
+                return {"SL": a, "SR": c, "S*": star(r["L"], r["R"], a, c)}
+            made[name] = "the formula", formula
+    for name, (place, plant) in made.items():
+        out[name] = {"planted in": place, **_seen(S, rs, plant, found)}
+    return out
+
+
+def _as_formula(S, r, pair):
+    try:
+        with symbolic.across(r["WR"][2] - r["WL"][2]):
+            a, c = pair(r["L"], r["R"], S["g"])
+        return {**r, "SL": a, "SR": c, "S*": star(r["L"], r["R"], a, c)}
+    except ZeroDivisionError:
+        return None
+
+
+def _seen(S, rs, plant, found):
+    """Does the plant change the exact flux at a sample, and which checks see it at the samples."""
+    seen, state, new = set(), None, []
+    for r in rs:
+        try:
+            x = plant(r)
+            if x is None:
+                continue
+            x = {**r, **{k: x[k] for k in SPEEDS}}
+        except ZeroDivisionError:
+            seen.add("(ii-c)(2)")
+            continue
+        new.append(x)
+        try:
+            if state is None and not close(flux_at(S, r, x), flux_at(S, r)):
+                state = _state(x)
+        except ZeroDivisionError:
+            state = state or _state(x)
+        except ValueError:
+            continue
+        if not _same(x, lambda r: star(r["L"], r["R"], r["SL"], r["SR"])) and _same(r, lambda r: star(r["L"], r["R"], r["SL"], r["SR"])):
+            seen.add("(ii-c)(1)")
+        if (x["SL"] >= x["WL"][1] or x["SR"] <= x["WR"][1]) and r["SL"] < r["WL"][1] and r["SR"] > r["WR"][1]:
+            seen.add("(ii-c)(2)")
+    if found.get("pair") and new and not name_estimate(S, new):
+        seen.add("(ii-d)")
+    return {"changes the flux": state is not None, "seen by": sorted(seen), "state": state}
+
+
+def judge_plants(plants, found):
+    """(iii): a plant that changes the flux and that no check sees blocks the audit, except where (ii-d) covers no swaps."""
+    missed = [n for n, x in plants.items() if x["changes the flux"] and not x["seen by"]]
+    active = sum(x["changes the flux"] for x in plants.values())
+    if missed and found.get("swaps covered", True):
+        return {"verdict": "BLOCKED", "reason": f"these plants change the flux and no check sees them: {missed}"}
+    said = f"{active} of {len(plants)} plants change the flux"
+    if not found.get("swaps covered", True):
+        return {"verdict": "TESTED", "reason": f"{said}. Gap: speed swaps are NOT covered on paths whose speeds are not identified"
+                + (f"; not seen: {missed}" if missed else "")}
+    return {"verdict": "TESTED", "reason": f"{said}, and each of these is seen"}
+
+
+# one direction like the other --------------------------------------------------------------------------------------------
+def signature(S, known):
+    """A number for each formula of the estimator, with the inputs named by role along the normal. known: shared between
+    directions, so that the same list means the same formulas."""
+    t, d, memo = S["table"], S["d"] or 0, {}
+
+    def role(n):
+        r = S["map"]["entry"]["inputs"].get(n, n)
+        return r[:-1] + ("n" if int(r[-1]) == d else "t") if r[-1] in "01" and "." in r else r
+    roots = [x for e, q in paths_of(S).values() for x in (*(y for c in (*e["pre"], *q["conds"]) for y in c[1:3]),
+                                                           *(q["role"].get(s) for s in SPEEDS)) if x is not None]
+    for i in t.reach(roots):
+        op, *a = t.nodes[i]
+        key = (op, role(a[0])) if op == "var" else (op, *a) if op in ("num", "decimal") else (op, *(memo[j] for j in a))
+        memo[i] = known.setdefault(key, len(known))
+    return [memo[x] for x in roots], [c[0] for e, q in paths_of(S).values() for c in (*e["pre"], *q["conds"])]

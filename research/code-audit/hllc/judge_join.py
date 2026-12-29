@@ -1,0 +1,166 @@
+"""Judge part B: how the pieces are joined, and the speeds of the estimator. PROPERTIES.md fixes the rules.
+
+    uv run --with pycparser --with sympy==1.13.3 python research/code-audit/hllc/judge_join.py MAP.json [--seconds 60] [--json OUT]
+
+`judge(m)` takes a loaded mapping and returns every verdict. (i), (ii-a), (ii-b) and their plants are in `wiring.py`, (ii-c),
+(ii-d), H13 at the speeds and the speed plants in `speeds.py`. For part A: `sstar_status(S)` and `division_by_zero(...)`.
+
+Verdicts: VERIFIED (proved for all states of every path), TESTED (at the sample states), FAULT (with a state), REFUTED (only
+where a floor acts, with the verdict elsewhere), FACT, UNKNOWN (with the reason), BLOCKED (the audit cannot go on).
+"""
+import argparse
+import json
+import os
+import sys
+import tempfile
+import time
+from fractions import Fraction as Q
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [p for p in (HERE, os.path.dirname(HERE)) if p not in sys.path]
+
+import mapping  # noqa: E402
+import reading  # noqa: E402
+import speeds as sp  # noqa: E402
+import textbook  # noqa: E402
+import wiring as w  # noqa: E402
+from speeds import sstar_status  # noqa: E402, F401  part A calls these two
+from wiring import division_by_zero, shown_division  # noqa: E402, F401
+
+SECONDS = 60                  # for one step (reading, (ii-c), (ii-d)) on one path
+STATES = 100                  # random states, besides those of the property list and those aimed at the estimator's paths
+CHECKS = ("(i)", "(ii-a)", "(ii-b)", "(ii-c)(1)", "(ii-c)(2)", "(ii-d)", "H13 at the speeds", "(iii) wiring", "(iii) speeds")
+SPEED_CHECKS = ("(ii-c)(1)", "(ii-c)(2)", "(ii-d)", "H13 at the speeds", "(iii) speeds")
+
+
+def attempt(f):
+    """An exception in one check gives UNKNOWN there and does not stop the others."""
+    try:
+        return f()
+    except Exception as e:  # noqa: BLE001
+        return {"verdict": "UNKNOWN", "reason": f"the check stopped: {type(e).__name__}: {e}"[:300]}
+
+
+def wiring_plants(plants):
+    missed = [n for n, x in plants.items() if x["changes the flux"] and not x["seen by"]]
+    active = sum(x["changes the flux"] for x in plants.values())
+    out = {"plants": plants}
+    if missed:
+        return {**out, "verdict": "BLOCKED", "reason": f"these plants change the flux and no check sees them: {missed}"}
+    return {**out, "verdict": "TESTED", "reason": f"{active} of {len(plants)} plants change the flux, and each of these is seen"}
+
+
+def judge_speeds(J, S, given, seconds=SECONDS, known=None, first=None):
+    """((ii-c), (ii-d), H13 and the plants of the estimator, signature). first: what this returned for another direction."""
+    t = {}
+    if not (S["paths"] and S["est"] and all(e["paths"] for e in S["est"])):
+        why = {"verdict": "UNKNOWN", "reason": f"the estimator or the entry function was not read: {S['refused']}"}
+        return {c: why for c in SPEED_CHECKS}, None
+    sign = sp.signature(S, {} if known is None else known)
+    rs, zero = sp.readings(J, S, given)
+    if first and first[1] == sign:
+        said = "the formulas are those of the direction judged first"
+        t = {c: {**first[0][c], "same as": said} for c in SPEED_CHECKS[:3]}
+    else:
+        t["(ii-c)(1)"] = attempt(lambda: sp.judge_sstar(J, S, rs, seconds))
+        t["(ii-c)(2)"] = attempt(lambda: sp.judge_outside(J, S, rs, seconds))
+        t["(ii-d)"] = attempt(lambda: sp.judge_estimate(J, S, rs, seconds))
+    found = t["(ii-d)"]
+    t["H13 at the speeds"] = attempt(lambda: sp.judge_division(J, S, rs, zero, found))
+
+    def plants():
+        made = sp.speed_plants(J, S, rs, found)
+        return {**sp.judge_plants(made, found), "plants": made}
+    t["(iii) speeds"] = attempt(plants)
+    return t, sign
+
+
+def judge_wiring(J, S, given, ordered):
+    """(i), (ii-a), (ii-b) and the wiring plants. ordered: SL < uL and SR > uR is proved, so some paths can be shown empty."""
+    out = {"(ii-a)": attempt(lambda: w.as_joined(J, given, S, ordered))}
+    found = attempt(lambda: w.arguments(J, S))
+    if isinstance(found, dict):
+        out |= {"(i)": found, "(ii-b)": found}
+    else:
+        out["(ii-b)"] = attempt(lambda: w.as_intended(J, given, found))
+        out["(i)"] = attempt(lambda: w.judge_arguments(found, out["(ii-b)"], J["uncut"]))
+    out["(iii) wiring"] = attempt(lambda: wiring_plants(w.plants(J, S, given)))
+    return out
+
+
+def states_for(J, states=STATES):
+    return w.inputs_for(J, w.some_states([(c[0], c[1]) for c in textbook.SWAP_CASES], states) + w.aimed(J))
+
+
+def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=None):
+    """(all verdicts for one direction, facts of the run, what judge_speeds returned)."""
+    start = time.time()
+    try:
+        J, S = w.reading_of(m, d, folder), reading.read(m, d)
+        given = states_for(J, states)
+    except Exception as e:  # noqa: BLE001
+        stop = {"verdict": "UNKNOWN", "reason": f"not read: {type(e).__name__}: {e}"[:300], "skipped inputs": 0}
+        return {c: stop for c in CHECKS}, {}, None
+    of_speeds = judge_speeds(J, S, given, seconds, known, first)
+    out = {**of_speeds[0], **judge_wiring(J, S, given, of_speeds[0]["(ii-c)(2)"]["verdict"] == "VERIFIED")}
+    skipped = max([J.get("skipped", 0), *(x.get("skipped", 0) for x in out.values())])
+    return {c: {"skipped inputs": skipped, **out[c]} for c in CHECKS}, {
+        "inputs": len(given), "seconds": round(time.time() - start, 1), "commands": J["commands"],
+        "paths": len(sp.paths_of(S)) if of_speeds[1] else None, "time limit": seconds,
+        "slowest": sorted(J.get("times", {}).items(), key=lambda x: -x[1])[:3]}, of_speeds
+
+
+def judge(m, seconds=SECONDS, states=STATES):
+    """Every verdict of part B for a loaded mapping."""
+    out = {"file": os.path.basename(m["path"]), "sha256": m["sha256"], "gcc": w.gcc_version(), "notes": list(m["notes"]), "directions": {}}
+    if m["build"] is None:
+        out["notes"].append("the mapping gives no build flags: the second build uses the flags of the reader and `cflags`")
+    out["notes"].append("inputs that meet NaN or infinity are skipped and counted; where the flags allow it either zero is accepted")
+    known, first = {}, None
+    for d in m["directions"] or [None]:
+        with tempfile.TemporaryDirectory() as folder:
+            verdicts, info, of_speeds = direction(m, d, folder, seconds, states, known, first)
+        out["directions"][d] = {"verdicts": verdicts, **info}
+        first = first or of_speeds
+    return out
+
+
+def show(out):
+    lines = [f"{out['file']}  gcc: {out['gcc']}", *(f"note: {n}" for n in out["notes"])]
+    for d, x in out["directions"].items():
+        lines.append(f"\ndirection {d}: {x.get('inputs')} inputs, {x.get('paths')} estimator paths, {x.get('seconds')} s, slowest {x.get('slowest')}, "
+                     f"limit {x.get('time limit')} s for each step of a path")
+        lines += [f"  build {k}: {v}" for k, v in x.get("commands", {}).items()]
+        for c, v in x["verdicts"].items():
+            lines.append(f"  {c}: {v['verdict']} [{v['skipped inputs']} skipped] {v['reason']}")
+            lines += [f"      {k}: {v[k]}" for k in ("same as", "state", "witness") if v.get(k)]
+            for name, p in v.get("plants", {}).items():
+                lines.append(f"      plant {name}: " + ("changes the flux, seen by " + (", ".join(p["seen by"]) or "NONE") if p["changes the flux"] else "no change of the flux")
+                             + (f" ({p['planted in']})" if "planted in" in p else ""))
+    return "\n".join(lines)
+
+
+def plain(x):
+    """For JSON."""
+    if isinstance(x, dict):
+        return {str(k): plain(v) for k, v in x.items() if k not in ("pair", "base")}
+    if isinstance(x, (list, tuple, set)):
+        return [plain(v) for v in x]
+    return str(x) if isinstance(x, Q) else x if isinstance(x, (str, int, float, bool, type(None))) else str(x)
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    a.add_argument("map")
+    a.add_argument("--seconds", type=float, default=SECONDS)
+    a.add_argument("--json")
+    a = a.parse_args()
+    out = judge(mapping.load(a.map), a.seconds)
+    print(show(out))
+    if a.json:
+        with open(a.json, "w") as f:
+            json.dump(plain(out), f, indent=1)
+
+
+if __name__ == "__main__":
+    main()
