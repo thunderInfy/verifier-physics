@@ -119,6 +119,8 @@ TWO_CALLS = on("double x, int d, double *f", "double a; double b; est(x, d, &a, 
                "static void est(double x, int k, double *p, double *q) { *p = x * k; if (x > 1.0) *q = x + 3.0; else *q = x - k; }")
 IN_OUT = on("double x, double *f", "double a = x; double b = x; if (x > 0.0) a = x + 5.0; add(x, &a, &b); if (a > 1.0) f[0] = a; else f[0] = 2.0; f[1] = b;",
             "static void add(double x, double *p, double *q) { if (*p > 2.0) *p = *p * x; else *p = *p - *q; }")
+# `add` has a write through q that is never reached: the call is recorded as one that may write it, the piece never does
+LEFT_ALONE = IN_OUT.replace("static void add", "static int no(double x) { return 0; }\nstatic void add").replace("*q) {", "*q) { if (no(x)) *q = 0.0;")
 READER_FAULTS = [
     ("the value from before the call is kept", "store.update(new)", "pass", None, "value read before it is set"),
     ("a pointer argument is recorded as after the call", "arg.before = {m: a.store[i] for i, m in enumerate(keys)}",
@@ -129,7 +131,7 @@ READER_FAULTS = [
 PIECES_FAULTS = [
     ("arguments of a later call keep the old symbols", "return None if node is None else table.substitute([node], so_far)[0]", "return node", TWO_CALLS, "is used but not set"),
     ("the piece of other integers is taken", "if len(fits) != 1:", "fits = pieces[call.function][:1]\n                if len(fits) != 1:", TWO_CALLS, "the piece was read for k = 3 only"),
-    ("an output that the callee leaves alone is lost", "out.get(k, before) for k", "out.get(k, table.num(0)) for k", IN_OUT, "values"),
+    ("an output that the callee leaves alone is lost", "out.get(k, before) for k", "out.get(k, table.num(0)) for k", LEFT_ALONE, "values"),
     ("conditions of the callee are not filled in", "*_put(table, p.conditions, inside)", "*p.conditions", IN_OUT, "unknown symbol"),
 ]
 
@@ -155,7 +157,7 @@ def cut_and_joined(tmp_path, text, reader=CFile, module=pieces):
     return f, module.compose(f.table, cut, module.read_pieces(f, cut, {"add": ["p"]}))
 
 
-@pytest.mark.parametrize("text, paths", [(TWO_CALLS, 4), (IN_OUT, 8)], ids=["two calls", "in and out"])
+@pytest.mark.parametrize("text, paths", [(TWO_CALLS, 4), (IN_OUT, 8), (LEFT_ALONE, 8)], ids=["two calls", "in and out", "left alone"])
 def test_other_joins(tmp_path, text, paths):
     f, r = cut_and_joined(tmp_path, text)
     bad, used = disagreements(tmp_path, f, {"f": (f.table, r)})

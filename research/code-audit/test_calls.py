@@ -161,6 +161,75 @@ def test_outputs_other_than_the_expected_ones_are_refused(tmp_path, body, output
         CFile(source(tmp_path, on("state *s, double *o", body, STATE))).extract_paths("f", {}, outputs)
 
 
+# what a function writes comes from the bodies: the same with and without const
+
+WRITES = {  # name: (parameters of f, body, other functions, written, not clear)
+    "itself": ("double *p, double *q", "q[0] = p[0];", "", "q", ""),
+    "a member": ("state *p, state *q", "q->u[1] = p->p;", STATE, "q", ""),
+    "the whole struct": ("state *p, state *q", "*q = *p;", STATE, "q", ""),
+    "brackets and a star": ("double *p, double *q", "(*q) += *p; (*q)++;", "", "q", ""),
+    "on one branch only": ("double *p, double *q", "if (p[0] > 0.0) { q[0] = 1.0; } else { p[1] = 2.0; }", "", "pq", ""),
+    "two calls down": ("double *p, double *q", "g(q, p);", "static void h(double *a, double *b) { a[0] = b[0]; }\nstatic void g(double *a, double *b) { h(b, a); }", "p", ""),
+    "in a condition": ("double *p, double *q", "if (g(p) > 0.0) q[0] = 1.0;", "static double g(double *a) { *a = 1.0; return 2.0; }", "pq", ""),
+    "a function that calls itself": ("double *p, double *q", "g(p, q);", "static void g(double *a, double *b) { b[0] = 1.0; g(b, a); }", "pq", ""),
+    "values only": ("state *p, double *q", "q[0] = g(p->u[0]) + sqrt(p->p) + g(*q);", STATE + "\nstatic double g(double x) { x = x + 1.0; return x; }", "q", ""),
+    "const": ("const double *p, double *q", "q[0] = p[0];", "", "q", ""),
+    "const in the callee": ("double *p, double *q", "g(p); q[0] = 1.0;", "void g(const double *a);", "q", ""),
+    "a callee without a body": ("double *p, double *q", "g(p, q);", "void g(double *a, const double *b);", "p", ""),
+    "a callee that is not declared": ("double *p, double *q", "g(p); q[0] = 1.0;", "", "q", "p"),
+    "another pointer": ("double *p, double *q", "double *r = p; r[0] = q[0];", "", "", "p"),
+    "pointer arithmetic": ("double *p, double *q", "*(p + 1) = q[0];", "", "", "p"),
+    "address of a member": ("state *p, double *q", "g(&p->p); q[0] = 1.0;", STATE + "\nstatic void g(double *a) { *a = 1.0; }", "q", "p"),
+    "a member that is an array": ("state *p, double *q", "g(p->u); q[0] = 1.0;", STATE + "\nstatic void g(double *a) { *a = 1.0; }", "q", "p"),
+    "a member that is an array, to const": ("state *p, double *q", "g(p->u); q[0] = 1.0;", STATE + "\nstatic void g(const double *a) { }", "q", ""),
+    "a local of the same name": ("double *p, double *q", "{ double p[2]; p[0] = 1.0; q[0] = p[0]; }", "", "pq", "p"),
+}
+
+
+@pytest.mark.parametrize("params, body, others, written, unclear", WRITES.values(), ids=list(WRITES))
+def test_what_a_function_writes(tmp_path, params, body, others, written, unclear):
+    found, open_ = CFile(source(tmp_path, on(params, body, others))).stores("f")
+    assert (set(found), open_) == (set(written), set(unclear))
+    assert all("line" in where for where in found.values())
+
+
+CUT = on("double *u, double *f", "double a = u[0]; double b = u[1]; g(&a, &b); f[0] = a + b;", "CALLEE")
+KNOWN = "static void g(double *p, double *q) { *q = *p * 2.0; }"
+CALLEES = {  # name: (g, what g writes at the cut)
+    "it can be read": (KNOWN, "q"), "it has no body": ("void g(double *p, double *q);", "pq"),
+    "no body, one const": ("void g(const double *p, double *q);", "q"),
+    "a loop": (KNOWN.replace("{", "{ while (*p > 9.0) *q = 1.0;"), "pq"),
+    "another pointer": (KNOWN.replace("{", "{ double *r = p; r[0] = 1.0;"), "pq"),
+    "not on every path": (KNOWN.replace("*q =", "if (*p > 0.0) *q ="), "pq"),
+}
+
+
+@pytest.mark.parametrize("g, written", CALLEES.values(), ids=list(CALLEES))
+def test_what_a_call_that_is_not_read_may_write(tmp_path, g, written):
+    """From the body if the callee can be read alone, and else from const."""
+    call, = CFile(source(tmp_path, CUT.replace("CALLEE", g))).extract_paths("f", {}, ["f"], ("g",))["paths"][0].calls
+    assert "".join(a.name for a in call.arguments if a.after) == written
+
+
+OUTER = on("CONST double u[2], double f[2]", "f[0] = 1.0; g(u, f); f[1] = u[0];", "static void g(CONST double p[2], double q[2]) { q[0] = p[1]; q[1] = p[0]; }")
+
+
+def test_a_call_that_is_not_read_keeps_its_pairs_and_writes_without_const(tmp_path):
+    got = []
+    for const in ("const ", ""):
+        r = CFile(source(tmp_path, OUTER.replace("CONST", const))).extract_paths("f", {}, ["f"], ("g",))
+        got.append((r["assumes"], [(a.name, a.before, a.after) for a in r["paths"][0].calls[0].arguments], r["outputs"], r["names"]))
+    assert got[0] == got[1] and [x["apart"] for x in got[0][0]] == [["u", "f"]]
+
+
+@pytest.mark.parametrize("const", ["const ", ""])
+def test_an_argument_that_is_written_is_not_passed_twice(tmp_path, const):
+    text = on("double x, double *f", "double t = x; g(&t, &t); f[0] = t;", f"static void g(double {const}*p, double *q) {{ *q = *p * 2.0; }}")
+    for opaque in ((), ("g",)):
+        with pytest.raises(Refused, match="passed twice"):
+            CFile(source(tmp_path, text)).extract_paths("f", {}, ["f"], opaque)
+
+
 # 7: several files
 
 HEADER = "typedef struct { double u[2]; } pair;\ndouble mean(const pair *a);\nvoid f(const pair *a, double *o);\n"

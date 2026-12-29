@@ -28,6 +28,9 @@ set, and none may be read before. An element of a non-const array is an input if
 output if some path writes it, or both. Every path must write every output. If one element of `double f[3]` is written,
 all three must be. Elements that are neither are not mentioned in the result. With `outputs` (names of parameters) the
 caller says what is expected: everything else is an input, a write to it is refused, and so is an output never written.
+Code that never writes `const` is read the same way: `stores` finds in the bodies which pointers a function writes through,
+itself or in a function it passes them to, and a pointer it does not write through is treated as const from there on. A
+write that `stores` missed is then a write through a const pointer, which is refused.
 
 Overlap. The formulas treat what two parameters point to as separate. This matters if a path writes through one and then
 reads or writes through the other. Each such pair is listed under "assumes" in the result. For all other pairs every read
@@ -42,12 +45,14 @@ kept, also impossible ones. The formulas are over the reals, where "not a < b" i
 
 Opaque calls. `extract_paths` does not read the body of a function named in `opaque`. It records the arguments
 (Path.calls) and puts a fresh symbol, such as `estimate#1.speed[0]`, in everything the callee can write through its
-parameters. pieces.py joins such a cut again.
+parameters: what `stores` finds, if the callee can be read alone with just these outputs, and else (or without a body)
+everything behind a non-const pointer. pieces.py joins such a cut again.
 
 pycparser is a development-only package: `uv run --with pycparser python ...`.
 """
 from __future__ import annotations
 
+import copy
 import os
 import re
 import subprocess
@@ -91,6 +96,72 @@ def _common(a, b):
 
 def _text(node) -> str:
     return c_generator.CGenerator().visit(node)
+
+
+class _Uses(c_ast.NodeVisitor):
+    """What one function body does with its pointer parameters: `direct` {parameter: where it is stored through}, `passed`
+    [(parameter, callee, position)], `inside` the same for a place reached through the parameter (`p->v` may be an array),
+    `unclear` {parameters used in a way that is not followed, such as `q = p`}."""
+
+    def __init__(self, pointers):
+        self.pointers, self.direct, self.passed, self.inside, self.unclear = pointers, {}, [], [], set()
+
+    def base(self, node):
+        """The parameter that this place or address is reached through, or None."""
+        while not isinstance(node, c_ast.ID):
+            if isinstance(node, (c_ast.StructRef, c_ast.ArrayRef)):
+                node = node.name
+            elif isinstance(node, (c_ast.UnaryOp, c_ast.Cast)):
+                node = node.expr
+            else:
+                return None
+        return node.name if node.name in self.pointers else None
+
+    def store(self, node):
+        if not isinstance(node, c_ast.ID) and (p := self.base(node)):
+            self.direct.setdefault(p, _where(node))
+
+    def visit_Assignment(self, n):
+        self.store(n.lvalue)
+        self.generic_visit(n)
+
+    def visit_UnaryOp(self, n):
+        if n.op in ("++", "--", "p++", "p--"):
+            self.store(n.expr)
+        if n.op != "*" or not isinstance(n.expr, c_ast.ID):
+            self.generic_visit(n)
+        if n.op == "&" and (p := self.base(n.expr)):
+            self.unclear.add(p)
+
+    def visit_StructRef(self, n):  # the name of a member is not a variable
+        if not isinstance(n.name, c_ast.ID):
+            self.visit(n.name)
+
+    def visit_ArrayRef(self, n):
+        if not isinstance(n.name, c_ast.ID):
+            self.visit(n.name)
+        self.visit(n.subscript)
+
+    def visit_FuncCall(self, n):
+        callee = n.name.name if isinstance(n.name, c_ast.ID) else None
+        for k, a in enumerate(n.args.exprs if n.args else []):
+            if isinstance(a, c_ast.ID) and a.name in self.pointers and callee:
+                self.passed.append((a.name, callee, k))
+            else:
+                self.visit(a)
+                if callee and (p := self.base(a)):
+                    self.inside.append((p, callee, k))
+        if not callee:
+            self.visit(n.name)
+
+    def visit_Decl(self, n):
+        if n.name in self.pointers:  # another variable of the same name
+            self.unclear.add(n.name)
+        self.generic_visit(n)
+
+    def visit_ID(self, n):
+        if n.name in self.pointers:
+            self.unclear.add(n.name)
 
 
 class CFile:
@@ -139,6 +210,8 @@ class CFile:
         self.seen: list[dict] = []  # per source file: {function or global: position of its first full declaration}
         self.defined: list[dict] = []  # per source file: {function: position of its definition}
         self.inexact: list[str] = []  # decimal literals that their type rounds
+        self.uses: dict[str, _Uses] = {}  # per function, made when asked for
+        self.alone: dict[tuple, frozenset | None] = {}  # (function, fixed): what it writes, None if it cannot be read alone
         self.differs: dict[str, str] = {}  # functions and globals whose text depends on what the stub headers hide
         with tempfile.TemporaryDirectory() as d:
             for name, text in HEADERS.items():
@@ -296,6 +369,67 @@ class CFile:
         if isinstance(node, c_ast.Constant) and node.type == "int" and re.fullmatch("0|[1-9][0-9]*", node.value):
             return int(node.value)
         raise Refused(f"{what} {_text(node)} is not a decimal integer literal")
+
+    # what a function writes ------------------------------------------------------------------------------------
+    def stores(self, name: str) -> tuple[dict, set]:
+        """({parameter: where it is written through}, {parameters for which that is not clear}) of a function with a body:
+        by itself or by a function it passes the pointer to, at any depth and on any branch. A const pointer is not written
+        through. A callee without a body may write through every pointer that is not const."""
+        found, unclear, seen, todo = {}, set(), set(), [(p.name, name, p.name) for p in self.params(name)
+                                                       if (p.struct or p.array) and not p.const]
+        while todo:
+            first, fn, p = todo.pop()
+            if (first, fn, p) in seen:
+                continue
+            seen.add((first, fn, p))
+            if fn not in self.uses:
+                self.uses[fn] = _Uses({x.name for x in self.params(fn) if x.struct or x.array})
+                self.uses[fn].visit(self.functions[fn].body)
+            uses = self.uses[fn]
+            if p in uses.direct:
+                found.setdefault(first, uses.direct[p])
+            if p in uses.unclear:
+                unclear.add(first)
+            for whole, (_, callee, k) in ((x in uses.passed, x) for x in uses.passed + uses.inside if x[0] == p):
+                decl = self.functions[callee].decl if callee in self.functions else next(
+                    (d for d in self.prototypes.get(callee, ()) if d.type.args), None)
+                if not whole and callee in MATH:
+                    continue
+                try:
+                    theirs = self._params(decl, callee)[k]
+                except (AttributeError, IndexError, Refused):  # not declared, or not with parameters that are read here
+                    unclear.add(first)
+                    continue
+                if theirs.const:  # so is a number passed by value
+                    continue
+                if not whole:
+                    unclear.add(first)
+                elif callee in self.functions:
+                    todo.append((first, callee, theirs.name))
+                else:
+                    found.setdefault(first, f"{_where(decl)}, where {callee} is declared without a body")
+        return found, unclear
+
+    def _may_store(self, name: str) -> set:
+        """The parameters that the function writes through, or may write through."""
+        found, unclear = self.stores(name)
+        return found.keys() | unclear
+
+    def _written_by(self, name: str, fixed: dict) -> set:
+        """The parameters that a call left out of the reading may write through. The body decides, but only if the function
+        can be read alone with these int values and just these outputs: then no path writes anywhere else."""
+        loose = {p.name for p in self.params(name) if not p.const}
+        if name not in self.functions or self._may_store(name) == loose:
+            return loose
+        key = name, tuple(sorted(fixed.items()))
+        if key not in self.alone:
+            other = copy.copy(self)
+            other.table, other.inexact = Table(), []
+            try:
+                self.alone[key] = frozenset(other.extract_paths(name, fixed, sorted(self._may_store(name)))["outputs"])
+            except Refused:
+                self.alone[key] = None
+        return loose if self.alone[key] is None else self.alone[key]
 
     # execution -------------------------------------------------------------------------------------------------
     def _set_up(self, name: str, fixed, outputs, opaque):
@@ -485,11 +619,11 @@ class CFile:
         self.depth += 1
         if self.depth > 20:
             raise Refused(f"{name}: calls nested more than 20 deep")
-        env = ChainMap({})
+        env, stored = ChainMap({}), self._may_store(name)
         for p, a in zip(self.params(name), args, strict=True):
             env[p.name] = a
             if isinstance(a, Ref):
-                a.const = a.const or p.const
+                a.const = a.const or p.name not in stored
                 a.sizes = (*a.sizes, p.size) if p.size is not None else a.sizes
             else:
                 a.const = p.readonly
@@ -537,19 +671,20 @@ class CFile:
         now, T = self.path_now, self.table
         call = Call(fn, 1 + sum(c.function == fn for c in now.calls), [], len(now.conditions), st.coord.line, st.coord.file)
         label, ps, writes = f"{fn}#{call.number}", self.params(fn), []
+        written = self._written_by(fn, {p.name: self._number(a[0], st) for p, a in zip(ps, given) if p.integer})
         for k, (p, a, node) in enumerate(zip(ps, given, args), 1):
             arg = Argument(k, p.name or f"argument{k}", _text(node))
             call.arguments.append(arg)
             if not isinstance(a, Ref):
                 arg.value = a[0]
                 continue
-            if not p.const:
+            if p.name in written:
                 self._may_write(a, st)
             if p.struct:
                 keys = leaves(p.struct)
                 arg.before = {f"{arg.name}.{m}": v for m, v in zip(keys, flat(a.store))}
             else:
-                sizes = a.sizes if not p.const or p.size is None else (*a.sizes, p.size)
+                sizes = a.sizes if p.name in written or p.size is None else (*a.sizes, p.size)
                 if not sizes or (p.size or 0) > min(sizes):
                     raise Refused(f"{_where(st)}: how many elements {arg.text} has for the opaque {fn} is not known")
                 for i in range(max(sizes)):
@@ -558,7 +693,7 @@ class CFile:
                         a.store.read.add(i)
                 keys = [f"{arg.name}[{i}]" for i in range(max(sizes))]
                 arg.before = {m: a.store[i] for i, m in enumerate(keys)}
-            if p.const:
+            if p.name not in written:
                 if None in arg.before.values():
                     raise Refused(f"{_where(st)}: {arg.text} is passed to the opaque {fn} before it is set")
                 continue
@@ -569,7 +704,7 @@ class CFile:
         for p, a in [*zip(ps, given)] * 2:  # reads and writes in any order: a written argument is apart from all others
             if isinstance(a, Ref):
                 self._touch(a.store, st, False)
-                if not p.const:
+                if p.name in written:
                     self._touch(a.store, st, True)
         for store, new in writes:
             store.update(new)

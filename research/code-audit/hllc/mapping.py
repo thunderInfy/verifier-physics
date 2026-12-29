@@ -20,6 +20,10 @@ flux with "flux": "none". Speeds in a struct or an array: "s.sl": "SL", "speed[0
 does not have (say, no sampling position) must be listed in its "absent". "other" is for an input of a piece that the
 entry function computes from the rest; its formula is read from the entry function.
 
+The role says whether a parameter is an input or an output, and the bodies must agree, with or without `const` in the code:
+an input that the function writes through, itself or in a function it passes the pointer to, is refused, and so is an
+output that it never writes, or that is `const`.
+
 "build" lists the compiler flags the code is really built with; `judge_join.py` compiles it a second time with these alone.
 A flag that lets the compiler fuse or reorder operations, or that names a processor, is refused: the reading would not be
 what runs. "notes" is printed and has no effect.
@@ -129,7 +133,8 @@ def bind(cfile, what, spec, state, flux, directions):
     params = {p.name: p for p in cfile.params(fn)}
     wanted_in, wanted_out = ROLES[what]
     out = {"function": fn, "inputs": {}, "outputs": [], "out": {}, "direction": None}
-    used, roles, groups = set(), [], {}
+    used, roles, groups, kinds = set(), [], {}, {}
+    stored, unclear = cfile.stores(fn)
 
     def give(symbol, role, is_output, name):
         kind = role.split(".")[0]
@@ -137,10 +142,14 @@ def bind(cfile, what, spec, state, flux, directions):
             if role in roles:
                 bad(f"{what}: the role {role!r} is used twice")
             roles.append(role)
-        if is_output and kind not in wanted_out:
-            bad(f"{what}: {symbol} is written by the function, it cannot be {role!r}")
-        if not is_output and kind not in wanted_in and role != "other":
+        if kind not in (*wanted_in, *wanted_out, "other"):
+            bad(f"{what}: {symbol} cannot be {role!r}: that is no input and no output of this function")
+        if not is_output and base in stored:
+            bad(f"{what}: {symbol} is written by the function ({stored[base]}), it cannot be {role!r}")
+        if is_output and (p.const or base not in stored and base not in unclear):  # if it is unclear, the reader decides
             bad(f"{what}: {symbol} is only read by the function, it cannot be {role!r}")
+        if what == "vacuum_test" and base in unclear:  # it is never read on its own, so no reader decides
+            bad(f"{what}: {symbol} is used in a way that leaves open whether the function writes it, it cannot be {role!r}")
         out["out" if is_output else "inputs"][name] = role
 
     for key, role in arguments.items():
@@ -149,7 +158,10 @@ def bind(cfile, what, spec, state, flux, directions):
             bad(f"{what}: {fn} has no argument {key!r}")
         p = params[base]
         used.add(base)
-        is_output = not p.const
+        is_output = role.split(".")[0] in wanted_out
+        if base in kinds and kinds[base] != is_output:
+            bad(f"{what}: {base} has both roles that are read and roles that are written")
+        kinds[base] = is_output
         if is_output and base not in out["outputs"]:
             out["outputs"].append(base)
         there = leaves(p.struct) if p.struct else None
