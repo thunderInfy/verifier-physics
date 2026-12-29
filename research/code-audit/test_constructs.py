@@ -22,6 +22,7 @@ import creader  # noqa: E402
 import surfaces  # noqa: E402
 from algebra import Ring, Unsupported  # noqa: E402
 from creader import CFile, Refused  # noqa: E402
+from cvalues import narrow  # noqa: E402
 from evaluate import Compiled  # noqa: E402
 
 EXAMPLES = os.path.join(HERE, "examples")
@@ -35,6 +36,8 @@ typedef struct { double f; } result;
 """
 EDGES = [0.0, -0.0, 5e-324, -5e-324, 2.2250738585072014e-308, 1e-160, -1e-160, 0.1, 1 / 3, 1.0, -1.0, 1 + 2.0**-52, 3.0,
          -7.0, 2.0**53, 2.0**53 + 2, 1e154, -1e154, 1.7976931348623157e308]
+FLOAT_EDGES = [0.0, -0.0, 2.0**-149, -(2.0**-149), 2.0**-126, narrow(1e-20), narrow(-1e-20), narrow(0.1), narrow(1 / 3), 1.0,
+               -1.0, 1 + 2.0**-23, 3.0, -7.0, 2.0**24, 2.0**24 + 2, narrow(1e19), narrow(-1e19), 2.0**128 - 2.0**104]
 
 
 def source(tmp_path, text, name="t.c"):
@@ -57,9 +60,11 @@ def disagreements(tmp_path, original: CFile, results: dict, samples=300) -> tupl
         if unlisted:
             bad.append(f"{fn}: the formulas use {sorted(unlisted)}, not listed as inputs")
             continue
+        floats = builds["-O2"].floats[fn]
         for n in range(samples):
-            env = {v: rng.choice(EDGES) if n % 3 == 0 else rng.choice(branches.POOL) if n % 3 == 1 else rng.uniform(-5, 5)
-                   for v in r["names"]}
+            env = {v: rng.choice(FLOAT_EDGES if v in floats else EDGES) if n % 3 == 0 else
+                   rng.choice(branches.POOL) if n % 3 == 1 else rng.uniform(-5, 5) for v in r["names"]}
+            env = {v: narrow(x) if v in floats else x for v, x in env.items()}
             try:
                 (k,), memo = branches.classify(table, r["paths"], env)
             except branches.NotFinite:
