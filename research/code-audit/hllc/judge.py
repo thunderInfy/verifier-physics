@@ -22,6 +22,7 @@ import mapping
 import hunts as H
 import proofs as P
 import reading
+import speeds
 from cvalues import Refused
 from evaluate import FLAGS
 from proofs import sstar_status  # noqa: F401  (the place where other forms of S* are to be admitted)
@@ -138,6 +139,10 @@ def judge_direction(m, d, build):
         differ, message = limited(LIMITS["property"], lambda: H.vacuum_roles(S, J["L"], build))
         S["unchecked"] += [f"vacuum_test: that its arguments have the roles in the mapping was not checked: {message}"] * bool(message)
         J["roles"] = [*J["roles"], *(differ or [])]
+    remarks = []
+    if J["L"]:
+        remarks, message = limited(LIMITS["property"], lambda: speeds.floor_remarks(S, J["L"]["entry"]))
+        remarks = remarks or [f"whether the floors of the mapping act as floors was not checked: {message}"] * bool(message)
     joined = join_check(J)
     J["ordered"] = all_proved(prove(J, "H14", P.order))
     J["empty"] = limited(LIMITS["property"], lambda: P.empty(S, J["ordered"]))[0] or {}
@@ -155,7 +160,7 @@ def judge_direction(m, d, build):
                 if x["verdict"] == "VERIFIED":
                     x |= {"verdict": "UNKNOWN", "reason": f"the mapping and the code disagree: {why}"}
     return {"direction": d, "sstar": {"textbook": S["sstar"][0], "how": S["sstar"][1]}, "refused": S["refused"],
-            "notes": J["notes"], "role_check": J["roles"], "roles_not_checked": S["unchecked"], "join_check": joined,
+            "notes": J["notes"], "remarks": remarks, "role_check": J["roles"], "roles_not_checked": S["unchecked"], "join_check": joined,
             "verdicts": {n: J["out"][n] for n in sorted(J["out"], key=place)}, "paths": listed(J, joined["hit"])}
 
 
@@ -432,6 +437,7 @@ def summary(record):
     for r in record["directions"]:
         lines.append(f"direction {r['direction']}" + (f", {r['seconds']} s" if "seconds" in r else ""))
         lines += [f"  {x}" for x in r.get("role_check", []) + r.get("roles_not_checked", [])]
+        lines += [f"  REMARK: {x}" for x in r.get("remarks", [])]
         if r.get("join_check", {}).get("differ"):
             lines.append(f"  the reading and the compiled code differ at {r['join_check']['differ']} states")
         for n, x in r["verdicts"].items():

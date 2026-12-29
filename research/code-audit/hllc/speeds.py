@@ -148,6 +148,37 @@ def floor_states(S):
     return out
 
 
+def floor_remarks(S, C):
+    """For each floor of the mapping on rho or p that the compiled entry function C is not seen to use as one: the first of
+    floor_states where the state and the state raised to that floor give different bits. Not a verdict. Nothing is said
+    about a floor on u, nor about a threshold whose result is the same at both states (`<=` and then a fixed result)."""
+    F, out = S["map"]["entry"], []
+    fn = F["function"]
+    conserved = any(r.endswith(".E") for r in F["inputs"].values())
+
+    def run(*states):
+        env = w.narrowed(F, C.floats[fn], inputs(F, *states, S["d"], S["g"], Q(0), {"other": Q(w.OTHER)}))
+        return C.call(fn, {**dict.fromkeys(C.slots[fn][0], math.nan), **env})
+
+    def alike(x, y):
+        return x == y or (math.isnan(x) and math.isnan(y))
+    for name, k in (("rho", 0), ("p", 3)):
+        if name not in S["floors"]:
+            continue
+        f = S["floors"][name]
+        for low in floor_states({**S, "floors": {name: f}}):
+            x, y = run(*low), run(*((*W[:k], max(W[k], f), *W[k + 1:]) for W in low))
+            if len(x) != len(y) or not all(map(alike, x, y)):
+                at = "; ".join(f"{side} rho, un, ut, p = " + ", ".join(f"{float(v):g}" for v in W)
+                               for side, W in zip(("left", "right"), low))
+                out.append(f"floors.{name} = {float(f):g} is not seen to act as a floor: {fn} gives another result when {name} is "
+                           f"raised to it. At {at}: {[float(f'{v:.6g}') for v in x]}, raised: {[float(f'{v:.6g}') for v in y]}. "
+                           "If the code only compares with this number, it is a threshold and belongs in notes: as a floor it "
+                           "hides the states below it" + (". The inputs hold an energy, so rounding alone can do this" if conserved else ""))
+                break
+    return out
+
+
 def extra_states(g):
     """States near a vacuum, where some averages leave SL < uL, two equal gases that collide, where S* = 0, and unequal ones."""
     out, p = [], Q(5, 8)

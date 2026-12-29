@@ -7,7 +7,8 @@ all you need, together with the C file.
 **The one rule.** Record what the declarations, the names and the comments say. Never record what a formula suggests. If a
 parameter is called `sl` and the comment says "left wave speed", it is `SL`, whatever the lines below do with it. If the
 declarations, names and comments do not settle a role, do not guess silently: write the best reading the names allow, and
-say in `notes` what is open and why. Do not change the C file.
+say in `notes` what is open and why. Do not change the C file. There is one exception, under `floors`: there you look at whether
+the code replaces a small input or only compares it.
 
 The mapping holds names and positions only. It has no place for a formula or for an opinion about the code. A key that is
 not on this page is not accepted, and neither is a key that appears twice.
@@ -41,7 +42,7 @@ and `u1` the transverse one.
 | `directions` | yes | the two integers that mean "normal to axis 0" and "normal to axis 1", in this order, such as `[0, 1]`; `"none"` if there is no direction argument |
 | `pieces` | yes | the functions that do the parts of the work; see "Functions" |
 | `g` | yes | the ratio of specific heats used by the code |
-| `floors` | yes | the smallest values that the code allows for its inputs; `"none"` if it has none |
+| `floors` | yes | the values that the code puts in place of smaller inputs; `"none"` if it does not do that |
 | `sources` | no | list of the other C files that are needed |
 | `include` | no | list of folders with header files |
 | `defines` | no | list of macros set on the compiler's command line: `"NAME"` or `"NAME=VALUE"` |
@@ -59,6 +60,20 @@ definition in the code: for `1.4f` write `"7/5"`, for `5.0f / 3.0f` write `"5/3"
 
 **`floors`** has any of the keys `rho`, `u`, `p`, each with a positive number: `{"rho": "0.001", "p": "0.0001"}`. Leave out
 what has no floor. Only list a floor of an input state. If the code has another small constant, say so in `notes`.
+
+- A floor is a value that the code puts in place of a smaller input, and then computes on with. For `rho` and `p` the value put
+  in is the floor itself: `fmaxf(rho, 0.001f)`, or `if (rho < 0.001f) rho = 0.001f;`. For `u`, a velocity whose size is below
+  the floor is replaced.
+- A threshold is not a floor. There the code only compares an input with a small number, and then takes another route or calls
+  the state empty: `if (rho < 0.001f) return 1;`. Leave it out of `floors`. Write it in `notes`, with its value and what the
+  name or the comment says about it.
+- If the code does both, list the floor in `floors` and the threshold in `notes`, even if the two numbers are equal.
+- If a small input is replaced by something other than the number it is compared with, that is not a floor either. Write in
+  `notes` what is compared and what is put in its place.
+
+A name such as `RHO_MIN` does not say which of these it is. So this is the one place where you look at the lines of a function
+and not only at declarations, names and comments. Look only at whether the input is replaced or just compared. Do not judge
+whether that is right, and do not take a role from it.
 
 ## Functions
 
@@ -91,8 +106,9 @@ never both given and absent. The entry function and the pieces are all different
   the top-level `state` or `flux`.
 - A plain number: `"rl": "left.rho"`, `"ul": "left.u0"`, `"pr": "right.p"`, `"f0": "flux.rho"`, `"s_left": "SL"`.
 - One member of a struct, or one element of an array: `"w.left": "SL"`, `"speed[0]": "SL"`. Then give a role to every member.
-- What a function writes, it writes through a pointer or array parameter without `const`. What it only reads is passed by
-  value or as `const`. The roles must fit that. If the code declares it otherwise, say so in `notes`.
+- What a function writes, it writes through a pointer or array parameter, itself or in a function that it calls; `const` need not
+  be there. You do not have to look for this in the code: take the roles from the declarations, names and comments as always.
+  A mapping is refused if a role that is read is written by the code, or a role that is written never is.
 - `"other"` is for an input of a piece that is none of the roles above and that the entry function computes from its own
   arguments, such as a sound speed. Several arguments may be `"other"`. Say in `notes` what the name or comment calls it.
 
@@ -256,4 +272,5 @@ If the states were plain numbers, the entry could look like this, with `"state":
 
 - Every parameter of every listed function has a role, and every role a function lacks is in its `absent`.
 - Every role comes from a declaration, a name or a comment. The others are in `notes`.
+- Every number in `floors` is put in place of a smaller input. Numbers that are only compared are in `notes`.
 - `g`, the floors and the flags come from the code and its build files, not from memory.

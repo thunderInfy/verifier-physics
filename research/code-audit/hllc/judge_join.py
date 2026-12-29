@@ -103,11 +103,15 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
     except Exception as e:  # noqa: BLE001
         stop = {"verdict": "UNKNOWN", "reason": f"not read: {type(e).__name__}: {e}"[:300], "skipped inputs": 0}
         return {c: stop for c in CHECKS}, {}, None
+    try:
+        remarks = sp.floor_remarks(S, J["code"]["audited"])
+    except Exception as e:  # noqa: BLE001
+        remarks = [f"whether the floors of the mapping act as floors was not checked: {type(e).__name__}: {e}"]
     of_speeds = judge_speeds(J, S, given, seconds, known, first)
     out = {**of_speeds[0], **judge_wiring(J, S, given, of_speeds[0]["(ii-c)(2)"]["verdict"] == "VERIFIED")}
     skipped = max([J.get("skipped", 0), *(x.get("skipped", 0) for x in out.values())])
     return {c: {"skipped inputs": skipped, **out[c]} for c in CHECKS}, {
-        "inputs": len(given), "seconds": round(time.time() - start, 1), "commands": J["commands"],
+        "remarks": remarks, "inputs": len(given), "seconds": round(time.time() - start, 1), "commands": J["commands"],
         "paths": len(sp.paths_of(S)) if of_speeds[1] else None, "time limit": seconds,
         "slowest": sorted(J.get("times", {}).items(), key=lambda x: -x[1])[:3]}, of_speeds
 
@@ -133,6 +137,7 @@ def show(out):
         lines.append(f"\ndirection {d}: {x.get('inputs')} inputs, {x.get('paths')} estimator paths, {x.get('seconds')} s, slowest {x.get('slowest')}, "
                      f"limit {x.get('time limit')} s for each step of a path")
         lines += [f"  build {k}: {v}" for k, v in x.get("commands", {}).items()]
+        lines += [f"  REMARK: {r}" for r in x.get("remarks", [])]
         for c, v in x["verdicts"].items():
             lines.append(f"  {c}: {v['verdict']} [{v['skipped inputs']} skipped] {v['reason']}")
             lines += [f"      {k}: {v[k]}" for k in ("same as", "state", "witness") if v.get(k)]
