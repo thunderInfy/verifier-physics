@@ -3,7 +3,7 @@
 A planted mistake is a change of the text of examples/struct. The lists are those of the table "Planted mistakes" in
 PROPERTIES.md: every FAULT property the table names must come out FAULT, except where `unknown` says why it cannot.
 
-The whole file takes about 25 minutes. Groups to run side by side: -k test_correct, -k "test_plant and hllc",
+The whole file takes about 40 minutes. Groups to run side by side: -k test_correct, -k "test_plant and not vacuum",
 -k "test_plant and vacuum", -k "not test_correct and not test_plant".
 """
 import json

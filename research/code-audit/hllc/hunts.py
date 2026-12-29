@@ -20,7 +20,8 @@ from evaluate import Compiled
 from reading import _given, _names, inputs
 from textbook import Dual, Irrational as NoRoot, T, V, diagonalizable, from_cons, good, mirror, star_pressure
 
-SIZE = {"any": 700, "equal": 160, "contact": 160, "vacuum": 400, "smooth": 24}
+# smooth: a star flux returned for S_R <= 0 shows a wrong derivative (H10) at only 3 states of 100
+SIZE = {"any": 700, "equal": 160, "contact": 160, "vacuum": 400, "smooth": 160}
 WIDE = Q(1, 2**90)
 OPS = {"<": lambda a, b: a < b, "<=": lambda a, b: a <= b, ">": lambda a, b: a > b, ">=": lambda a, b: a >= b,
        "==": lambda a, b: a == b, "!=": lambda a, b: a != b}
