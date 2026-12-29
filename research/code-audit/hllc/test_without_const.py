@@ -195,12 +195,17 @@ def remarks(folder, name, edits=(), change=None, d=0):
     return sp.floor_remarks(S, judge.H.lab(S, tempfile.mkdtemp(dir=folder))["entry"])
 
 
+def record_of(r):
+    """The record judge.py writes, with this one direction in it."""
+    return {"mapping": "mapping.json", "compiler": "gcc", "flags": [], "build": "", "directions": [r]}
+
+
 def test_threshold_left_out_of_the_floors(tmp_path):
     r = tj.judged(tmp_path, "struct", thin())
     got = tj.short(r)
     assert got["V5"] == "FACT" and {got[n] for n in ("H2", "H3", "H6")} == {"FAULT"}
     assert all(got[n] == "UNKNOWN" for n in ("H1", "H4", "H5", "H7", "H10", "H11", "H13", "H15"))
-    assert r["remarks"] == [] and "REMARK" not in judge.summary({"directions": [r]})
+    assert r["remarks"] == [] and "REMARK" not in judge.summary(record_of(r))
 
 
 def test_threshold_listed_as_a_floor(tmp_path):
@@ -210,7 +215,7 @@ def test_threshold_listed_as_a_floor(tmp_path):
     assert {got[n] for n in ("H1", "H2", "H3", "H4", "H5", "H6", "H7", "H10", "H11", "H13", "H15", "V5")} == {"VERIFIED"}
     assert {r["verdicts"][n]["with_floors"]["verdict"] for n in ("H2", "H3", "H6", "V5")} == {"REFUTED"}
     assert len(r["remarks"]) == 1 and r["remarks"][0].startswith("floors.rho = 0.01 is not seen to act as a floor")
-    assert "  REMARK: floors.rho" in judge.summary({"directions": [r]})
+    assert "  REMARK: floors.rho" in judge.summary(record_of(r))
 
 
 def test_threshold_in_part_b(tmp_path):
