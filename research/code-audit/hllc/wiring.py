@@ -410,7 +410,7 @@ def as_joined(J, given, S=None, ordered=False):
 def _scanned(J, hit, note):
     """States of the scan for the paths of the estimator that are not in `hit` when the other states are done. note: gets
     what was done. J["shared"], if there: states and proofs of the direction judged first."""
-    r = _at(J, "estimator", J["d"])
+    r = _at(J, "estimator", J["axis"])
     seen = hit.get(("estimator", tuple(r["fixed"].items())), set())
     missing = [k for k in range(len(r["paths"])) if k not in seen]
     if not seen or not missing:                     # none seen: the file calls it for another direction, or not at all

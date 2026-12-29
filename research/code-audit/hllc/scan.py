@@ -60,7 +60,7 @@ class Scan:
     """The estimator of one direction on numbers. found: {path: [states (WL, WR)]}."""
 
     def __init__(self, J, r):
-        self.F, self.t, self.d, self.g = J["m"]["pieces"]["estimator"], J["table"], J["d"], J["m"]["g"]
+        self.F, self.t, self.axis, self.g = J["m"]["pieces"]["estimator"], J["table"], J["axis"], J["m"]["g"]
         self.paths, self.tree, self.runs, self.found = r["paths"], tree(r["paths"]), 0, {}
         nodes = {i for p in self.paths for i in self.t.reach([*p.out, *(x for c, _ in p.conditions for x in (c.left, c.right))])}
         kinds = {self.t.nodes[i][1]: self.t.nodes[i][-1] for i in nodes if self.t.nodes[i][0] == "var"}
@@ -73,7 +73,7 @@ class Scan:
 
     def env(self, L, W, uL, uR):
         """L, W: (rho, p). The numbers are already of the C type where the input is the state itself."""
-        got = inputs(self.F, (Q(L[0]), Q(uL), SIDE[0], Q(L[1])), (Q(W[0]), Q(uR), SIDE[1], Q(W[1])), self.d, self.g, Q(0), {})
+        got = inputs(self.F, (Q(L[0]), Q(uL), SIDE[0], Q(L[1])), (Q(W[0]), Q(uR), SIDE[1], Q(W[1])), self.axis, self.g, Q(0), {})
         return {n: b.narrow(float(x)) if self.kinds[n] == "float" else float(x) for n, x in got.items()}
 
     def path(self, L, W, uL, uR):
