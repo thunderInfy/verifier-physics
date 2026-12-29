@@ -13,6 +13,7 @@ import subprocess
 import sys
 from dataclasses import replace
 from fractions import Fraction as Q
+from itertools import combinations
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [p for p in (HERE, os.path.dirname(HERE)) if p not in sys.path]
@@ -78,12 +79,12 @@ def reading_of(m, d, folder):
     f, E, P = m["cfile"], m["entry"], m["pieces"]
     by = {x["function"]: n for n, x in P.items() if n != "vacuum_test"}
     fixed = {E["direction"]: d} if E["direction"] else None
-    entry = f.extract_paths(E["function"], fixed, E["outputs"], list(by))
-    J = {"m": m, "d": d, "table": f.table, "entry": entry, "by": by, "cache": {}, "hits": {}, "folder": folder,
+    entry, uncut = _cut(f, E, fixed, by)
+    J = {"m": m, "uncut": uncut, "d": d, "table": f.table, "entry": entry, "by": by, "cache": {}, "hits": {}, "folder": folder,
          "names": sorted(entry["out_names"], key=lambda n: ("rho", "n", "t", "E").index(_row(E["out"][n], d)))}
     J["pieces"] = pc.read_pieces(f, entry, {x["function"]: x["outputs"] for x in P.values()})
     for piece in P:
-        if piece != "vacuum_test":
+        if piece in by.values():
             _at(J, piece, d)
     where = os.path.join(folder, f"d{d}")
     first = compiled(m, E["function"], entry["fixed"], os.path.join(where, "reading"), entry["paths"][0].out_names,
@@ -101,6 +102,26 @@ def reading_of(m, d, folder):
         J["test"] = compiled(m, T["function"], {T["direction"]: d} if T["direction"] else None, os.path.join(where, "test"),
                              test=True)
     return J
+
+
+def _cut(f, E, fixed, by):
+    """The entry function with as many pieces opaque as the reader can leave out: (its paths, {piece: why it could not}).
+    A piece that is not left out is read as a part of the entry function. `by` keeps the others."""
+    why, uncut = "", {}
+    for n in range(len(by), 0, -1):
+        for some in combinations(by, n):
+            if "estimator" not in map(by.get, some):
+                continue
+            try:
+                entry = f.extract_paths(E["function"], fixed, E["outputs"], list(some))
+            except Refused as e:
+                why = why or str(e)
+                continue
+            uncut = {by[x]: why for x in by if x not in some}
+            for x in [x for x in by if x not in some]:
+                del by[x]
+            return entry, uncut
+    raise Refused(why)
 
 
 def _row(role, d):
@@ -244,7 +265,34 @@ def some_states(cases, count=150, seed=3):
         L, W = ((small(rng.uniform(0.1, 4)), small(size * rng.uniform(-1, 1)), small(rng.uniform(-2, 2)),
                  small(rng.uniform(0.05, 5) * rng.choice((1, 1, 20)), Q(1, 64))) for _ in "LR")
         out.append((L, L if k % 10 == 0 else (W[0], W[1], W[2], L[3]) if k % 10 == 1 else W))
+    for (r, p), (n, q) in (((1, 1), (Q(1, 2), 3)), ((4, Q(1, 2)), (1, 2)), ((Q(1, 8), 6), (2, 1))):
+        a, c = math.sqrt(1.4 * p / r), math.sqrt(1.4 * q / n)
+        for left in (2, -2, -8):                    # a vacuum between the states, and x = 0 in each part of its solution
+            u = small(left * a)
+            for gap in (6, 14):
+                w = u + small(gap * (a + c))
+                out += [((Q(r), u, Q(3, 8), Q(p)), (Q(n), w, Q(-5, 8), Q(q))),
+                        ((Q(n), -w, Q(3, 8), Q(q)), (Q(r), -u, Q(-5, 8), Q(p)))]
     return out
+
+
+def aimed(J, samples=150, each=2):
+    """States for the paths of the estimator, ties of its conditions and states just beside them among these."""
+    F, t, d = J["m"]["pieces"]["estimator"], J["table"], J["d"]
+    r, names = _at(J, "estimator", d), list(F["inputs"])
+    signs = {n: "pos" for n, x in F["inputs"].items() if x.split(".")[-1] in ("rho", "p", "E")}
+    kinds = {t.nodes[i][1]: t.nodes[i][-1] for p in r["paths"] for i in t.reach(p.out) if t.nodes[i][0] == "var"}
+    floats, hit = {n for n in names if kinds.get(n) == "float"}, {}
+    for env in b.make_inputs(t, r["paths"], names, signs, samples, floats=floats):
+        try:
+            k, _ = b.classify(t, r["paths"], env)
+        except b.NotFinite:
+            continue
+        if len(k) == 1 and len(hit.setdefault(k[0], [])) < each:
+            WL, WR = states_of(F, env, d, J["m"]["g"])
+            if all(W[0] > 0 and W[3] > 0 for W in (WL, WR)):
+                hit[k[0]].append(tuple((W[0], W[1], v, W[3]) for W, v in ((WL, Q(3, 8)), (WR, Q(-5, 8)))))
+    return [x for some in hit.values() for x in some]
 
 
 def positions(J, env, F):
@@ -333,22 +381,22 @@ def _empty(J, S, piece, fixed, k, path, ordered):
         if piece == "entry":
             s, p = proofs.setting(S), plain(exact_path(J["table"], path))
             n = path.calls[0].at if path.calls else len(p["conds"])
-            return True if not _view(S, p["conds"][:n], s, s["floor"], None) else "no state found"
+            return True if not _view(S, p["conds"][:n], s, s["floor"], None) else "a proof that no state reaches it was not found"
         if dict(fixed) != ({m["pieces"][piece]["direction"]: d} if m["pieces"][piece]["direction"] else {}):
             return "read for another direction"
         s = proofs.setting(S)
         if piece == "estimator":
             for e in S["est"]:
                 if e["paths"] is None or _view(S, e["pre"] + e["paths"][k]["conds"], s, s["novac"], None):
-                    return "no state found"
+                    return "a proof that no state reaches it was not found"
             return True
         F, p = m["pieces"][piece], S["pieces"][piece][k]
         env = inputs(F, s["WL"], s["WR"], d, s["g"], R.G["sh"], {"SL": s["SL"], "S*": s["Ss"], "SR": s["SR"]})
         if _view(S, p["conds"], s, s["novac"] if piece == "sampler" else s["vac"], env):
-            return "no state found"
+            return "a proof that no state reaches it was not found"
         return True if piece != "sampler" or ordered else "empty only if SL < uL and SR > uR, which is not proved"
     except (R.Unproved, R.Undefined, KeyError) as e:
-        return f"no state found, and undecided: {e}"
+        return f"undecided: {e}"
 
 
 def _view(S, conds, s, facts, env):
@@ -466,6 +514,7 @@ def as_intended(J, given, found):
     """(ii-b): the pieces joined as their roles say, against the same compiled function."""
     m, w = J["m"], wires(found)
     lost = [x for x in found if x["ok"] is None or (x["ok"] is False and x["wire"] is None)]
+    lost += [{"piece": x, "name": "all arguments", "role": "not read", "why": why} for x, why in J["uncut"].items()]
     skipped, tested, small_only, test_open, best = 0, 0, None, None, None
     for env, WL, WR in given:
         try:
@@ -498,7 +547,7 @@ def as_intended(J, given, found):
         why = named(found) or ["the vacuum test decides something else than its piece says at the intended arguments"]
         return {**out, "verdict": "FAULT", "reason": "; ".join(why), "witness": best[1]}
     if lost:
-        return {**out, "verdict": "UNKNOWN", "reason": "not joined as intended: " + "; ".join(sorted(
+        return {**out, "verdict": "UNKNOWN", "reason": "agrees, but an argument is not settled: " + "; ".join(sorted(
             {f"{x['piece']} {x['name']} ({x['role']}): {x['why']}" for x in lost}))}
     if test_open:
         return {**out, "verdict": "UNKNOWN", "reason": f"the vacuum route could not be run: {test_open['why']}"}
@@ -525,9 +574,10 @@ def _wanted_route(J, WL, WR):
     return "vacuum" if says == F["one_is_vacuum"] else "hllc"
 
 
-def judge_arguments(found, intended):
-    """The verdict of (i)."""
+def judge_arguments(found, intended, uncut=()):
+    """The verdict of (i). uncut: J["uncut"]."""
     wrong, open_ones = named(found), sorted({f"{x['piece']} {x['name']}: {x['why']}" for x in found if x["ok"] is None})
+    open_ones += [f"{x}: its arguments could not be read apart: {uncut[x]}" for x in uncut]
     if wrong:
         shown = intended["verdict"] == "FAULT"
         return {"verdict": "FAULT" if shown else "UNKNOWN",
@@ -575,7 +625,7 @@ def wiring_plants(J):
     """[(name, piece, change)]; change None: the wrong direction."""
     t, out = J["table"], []
     for piece, F in J["m"]["pieces"].items():
-        if piece in ("vacuum_test", "state_to_flux"):
+        if piece in ("vacuum_test", "state_to_flux") or piece in J["uncut"]:
             continue
         out.append((f"{piece}: left and right state exchanged", piece, swapped("left", "right")))
         if piece == "sampler":
