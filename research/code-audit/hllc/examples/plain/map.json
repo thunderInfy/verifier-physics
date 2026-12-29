@@ -1,0 +1,51 @@
+{
+  "file": "flux.c",
+  "entry": {
+    "function": "face",
+    "arguments": {"rl": "left.rho", "ul": "left.u0", "vl": "left.u1", "pl": "left.p",
+                  "rr": "right.rho", "ur": "right.u0", "vr": "right.u1", "pr": "right.p",
+                  "f0": "flux.rho", "f1": "flux.m0", "f2": "flux.m1", "f3": "flux.E"},
+    "absent": ["direction", "position"]
+  },
+  "state": "none",
+  "flux": "none",
+  "directions": "none",
+  "pieces": {
+    "estimator": {
+      "function": "speeds",
+      "arguments": {"rl": "left.rho", "ul": "left.u0", "pl": "left.p", "rr": "right.rho", "ur": "right.u0",
+                    "pr": "right.p", "sl": "SL", "sm": "S*", "sr": "SR"},
+      "absent": ["left.u1", "right.u1", "direction"]
+    },
+    "sampler": {
+      "function": "choose",
+      "arguments": {"rl": "left.rho", "ul": "left.u0", "vl": "left.u1", "pl": "left.p",
+                    "rr": "right.rho", "ur": "right.u0", "vr": "right.u1", "pr": "right.p",
+                    "sl": "SL", "sm": "S*", "sr": "SR",
+                    "f0": "flux.rho", "f1": "flux.m0", "f2": "flux.m1", "f3": "flux.E"},
+      "absent": ["direction", "position"]
+    },
+    "vacuum_test": {
+      "function": "gap",
+      "arguments": {"rl": "left.rho", "ul": "left.u0", "pl": "left.p", "rr": "right.rho", "ur": "right.u0",
+                    "pr": "right.p"},
+      "absent": ["left.u1", "right.u1", "direction"],
+      "returns": "0=vacuum"
+    },
+    "vacuum_solution": {
+      "function": "open_gap",
+      "arguments": {"rl": "left.rho", "ul": "left.u0", "vl": "left.u1", "pl": "left.p",
+                    "rr": "right.rho", "ur": "right.u0", "vr": "right.u1", "pr": "right.p",
+                    "r": "state.rho", "u": "state.u0", "v": "state.u1", "p": "state.p"},
+      "absent": ["direction", "position"]
+    },
+    "state_to_flux": {
+      "function": "euler",
+      "arguments": {"r": "state.rho", "u": "state.u0", "v": "state.u1", "p": "state.p",
+                    "f0": "flux.rho", "f1": "flux.m0", "f2": "flux.m1", "f3": "flux.E"},
+      "absent": ["direction"]
+    }
+  },
+  "g": "7/5",
+  "floors": "none"
+}

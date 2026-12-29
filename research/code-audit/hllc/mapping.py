@@ -1,0 +1,292 @@
+"""The mapping file of `judge.py`: which name in the C code is which quantity. Names and positions only.
+
+There is no field for a formula, an expected verdict, a tolerance or a list of paths to skip, and an unknown key is
+refused. `load(path)` returns a plain dict; every mistake it can see raises `BadMapping`.
+
+    {"file": "face.c", "sources": [], "include": ["."], "defines": [], "cflags": [],
+     "entry": {"function": "face_flux",
+               "arguments": {"ql": "left", "qr": "right", "dim": "direction", "at": "position", "out": "flux"}},
+     "state": {"rho": "rho", "u[0]": "u0", "u[1]": "u1", "p": "p"},       or rho, m0, m1, E for a conserved state
+     "flux": {"f[0]": "rho", "f[1]": "m0", "f[2]": "m1", "f[3]": "E"},
+     "directions": [0, 1],                                                the values that mean "along u0", "along u1"
+     "pieces": {"estimator": {"function": ..., "arguments": {..., "sl": "SL", "sm": "S*", "sr": "SR"}},
+                "sampler": {...}, "vacuum_test": {..., "returns": "1=vacuum"}, "vacuum_solution": {...},
+                "state_to_flux": {...}},                                  only if the vacuum solution returns a state
+     "g": "5/3", "floors": {"rho": "1e-6", "p": "1e-6"}}                  or "none"
+
+A state in plain numbers: give each argument the role "left.rho", "left.u0", ... and "state": "none"; the same for the
+flux with "flux": "none". Speeds in a struct or an array: "s.sl": "SL", "speed[0]": "SL". A role that a function really
+does not have (say, no sampling position) must be listed in its "absent". "other" is for an input of a piece that the
+entry function computes from the rest; its formula is read from the entry function.
+"""
+import hashlib
+import json
+import os
+import sys
+from fractions import Fraction as Q
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if os.path.dirname(HERE) not in sys.path:
+    sys.path.insert(0, os.path.dirname(HERE))
+
+import branches  # noqa: E402
+from cvalues import Refused, leaves  # noqa: E402
+
+TOP = {"file", "sources", "include", "defines", "cflags", "entry", "state", "flux", "directions", "pieces", "g",
+       "floors"}
+OPTIONAL = {"sources", "include", "defines", "cflags"}
+PIECES = ("estimator", "sampler", "vacuum_test", "vacuum_solution", "state_to_flux")
+CONSERVED = ("rho", "m0", "m1", "E")
+STATES = (("rho", "u0", "u1", "p"), CONSERVED)
+ROLES = {  # function -> (inputs, outputs)
+    "entry": (("left", "right", "direction", "position"), ("flux",)),
+    "estimator": (("left", "right", "direction"), ("SL", "S*", "SR")),
+    "sampler": (("left", "right", "direction", "position", "SL", "S*", "SR"), ("flux",)),
+    "vacuum_test": (("left", "right", "direction"), ()),
+    "vacuum_solution": (("left", "right", "direction", "position"), ("flux", "state")),
+    "state_to_flux": (("state", "direction"), ("flux",)),
+}
+PARTS = {f"{side}.{m}" for side in ("left", "right") for m in ("u0", "u1")}  # maybe unused by speeds and test
+NEVER_ABSENT = {"left", "right", "flux", "state", "SL", "SR"}
+
+
+class BadMapping(Exception):
+    pass
+
+
+def bad(text):
+    raise BadMapping(text)
+
+
+def once(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            bad(f"the key {k!r} is there twice")
+        out[k] = v
+    return out
+
+
+def keys(d, allowed, needed, where):
+    if not isinstance(d, dict):
+        bad(f"{where}: expected an object")
+    if set(d) - set(allowed):
+        bad(f"{where}: unknown keys {sorted(set(d) - set(allowed))}")
+    if set(needed) - set(d):
+        bad(f"{where}: missing keys {sorted(set(needed) - set(d))}")
+
+
+def members(d, wanted, where):
+    """{member: component}, a one-to-one map onto one of the tuples in wanted; None for "none"."""
+    if d == "none":
+        return None
+    if not isinstance(d, dict):
+        bad(f"{where}: expected an object or \"none\"")
+    values = list(d.values())
+    if any(not isinstance(v, str) for v in values):
+        bad(f"{where}: a component is a name")
+    twice = sorted({v for v in values if values.count(v) > 1})
+    if twice:
+        bad(f"{where}: {twice} used twice")
+    if set(values) not in [set(w) for w in wanted]:
+        bad(f"{where}: the components are {sorted(values)}, not one of {[list(w) for w in wanted]}")
+    return dict(d)
+
+
+def rational(text, where):
+    if not isinstance(text, str):
+        bad(f"{where}: write it as a string, so that it stays exact")
+    try:
+        return Q(text)
+    except (ValueError, ZeroDivisionError):
+        bad(f"{where}: {text!r} is not a number")
+
+
+def bind(cfile, what, spec, state, flux, directions):
+    """One function: {"function", "inputs": {symbol of the reader: role}, "outputs": [parameters],
+    "out": {output name of the reader: role}, "direction": parameter or None, "components"}."""
+    keys(spec, {"function", "arguments", "absent", "state", "flux"} | ({"returns"} if what == "vacuum_test" else set()),
+         {"function", "arguments"}, what)
+    state = members(spec["state"], STATES, f"{what}.state") if "state" in spec else state
+    flux = members(spec["flux"], (CONSERVED,), f"{what}.flux") if "flux" in spec else flux
+    fn, arguments = spec["function"], spec["arguments"]
+    if fn not in cfile.functions:
+        bad(f"{what}: no function {fn!r} in the C files")
+    if not isinstance(arguments, dict) or any(not isinstance(r, str) for r in arguments.values()):
+        bad(f"{what}.arguments: expected names and roles")
+    params = {p.name: p for p in cfile.params(fn)}
+    wanted_in, wanted_out = ROLES[what]
+    out = {"function": fn, "inputs": {}, "outputs": [], "out": {}, "direction": None}
+    used, roles, groups = set(), [], {}
+
+    def give(symbol, role, is_output, name):
+        kind = role.split(".")[0]
+        if role != "other":
+            if role in roles:
+                bad(f"{what}: the role {role!r} is used twice")
+            roles.append(role)
+        if is_output and kind not in wanted_out:
+            bad(f"{what}: {symbol} is written by the function, it cannot be {role!r}")
+        if not is_output and kind not in wanted_in and role != "other":
+            bad(f"{what}: {symbol} is only read by the function, it cannot be {role!r}")
+        out["out" if is_output else "inputs"][name] = role
+
+    for key, role in arguments.items():
+        base = key if key in params else key.split(".")[0].split("[")[0]
+        if base not in params:
+            bad(f"{what}: {fn} has no argument {key!r}")
+        p = params[base]
+        used.add(base)
+        is_output = not p.const
+        if is_output and base not in out["outputs"]:
+            out["outputs"].append(base)
+        there = leaves(p.struct) if p.struct else None
+        name = (lambda m, p=p, o=is_output: (m if o else f"{p.name}.{m}") if p.struct else f"{p.name}{m}")
+        if key != base:  # one member or one element
+            member = key[len(base) + 1:] if p.struct else key[len(base):]
+            if p.struct and member not in there:
+                bad(f"{what}: {base} has no member {member!r}")
+            if not p.struct and not p.array:
+                bad(f"{what}: {base} is a plain number")
+            if role in ("left", "right", "state", "flux"):
+                bad(f"{what}: {key} is one number, the role {role!r} needs a whole state")
+            give(key, role, is_output, name(member))
+            groups.setdefault(base, set()).add(member)
+        elif role in ("left", "right", "state", "flux"):
+            m = flux if role == "flux" else state
+            if m is None:
+                bad(f"{what}: {key} is {role!r}, but the mapping says \"none\" for its members")
+            if not (p.struct or p.array):
+                bad(f"{what}: {key} is a plain number, the role {role!r} needs a struct or an array")
+            for member, component in m.items():
+                if p.struct and member not in there:
+                    bad(f"{what}: {key} has no member {member!r}")
+                if not p.struct and not (member.startswith("[") and member.endswith("]") and member[1:-1].isdigit()):
+                    bad(f"{what}: {key} is an array, its members are written \"[0]\", not {member!r}")
+                give(key, f"{role}.{component}", is_output, name(member))
+            groups[base] = set(m)
+        elif role == "direction":
+            if not p.integer:
+                bad(f"{what}: {key} is not an integer, it cannot be the direction")
+            if directions is None:
+                bad(f"{what}: {key} is the direction, but \"directions\" is \"none\"")
+            if "direction" in roles:
+                bad(f"{what}: the role 'direction' is used twice")
+            roles.append("direction")
+            out["direction"] = key
+        else:
+            if p.struct:
+                bad(f"{what}: {key} is a struct, give the roles of its members")
+            if p.integer:
+                bad(f"{what}: {key} is an integer, it cannot be {role!r}")
+            give(key, role, is_output, f"{key}[0]" if p.array else key)
+    left_out = sorted(set(params) - used)
+    if left_out:
+        bad(f"{what}: no role for the arguments {left_out} of {fn}")
+    for base, given in groups.items():
+        p = params[base]
+        if p.struct and set(leaves(p.struct)) - given:
+            bad(f"{what}: no role for the members {sorted(set(leaves(p.struct)) - given)} of {base}")
+    absent = spec.get("absent", [])
+    if not isinstance(absent, list) or len(set(map(str, absent))) != len(absent):
+        bad(f"{what}.absent: expected a list of different roles")
+    for role in absent:
+        if role in PARTS and what in ("estimator", "vacuum_test") and role not in roles:
+            continue
+        if role not in wanted_in + wanted_out or role in NEVER_ABSENT:
+            bad(f"{what}.absent: {role!r} cannot be absent")
+        if any(role in (r, r.split(".")[0]) for r in roles):
+            bad(f"{what}: {role!r} is given and listed as absent")
+    for role in wanted_in + wanted_out:
+        if role in ("flux", "state") and what == "vacuum_solution":
+            continue
+        mine = {r.split(".")[1] for r in roles if r.startswith(role + ".")}
+        if role in ("left", "right", "state", "flux"):
+            mine |= {r.split(".")[1] for r in absent if r.startswith(role + ".")}
+            if mine not in [set(w) for w in ((CONSERVED,) if role == "flux" else STATES)]:
+                bad(f"{what}: the role {role!r} is missing or not complete (found {sorted(mine)})")
+        elif role not in roles and role not in absent:
+            bad(f"{what}: the role {role!r} is missing; if the function has none, list it in \"absent\"")
+    if what == "vacuum_solution":
+        got = {r.split(".")[0] for r in out["out"].values()}
+        if len(got) != 1:
+            bad("vacuum_solution: it gives either a flux or a state")
+        out["gives"] = got.pop()
+        mine = {r.split(".")[1] for r in out["out"].values()}
+        if mine not in [set(w) for w in ((CONSERVED,) if out["gives"] == "flux" else STATES)]:
+            bad(f"vacuum_solution: its {out['gives']} is not complete (found {sorted(mine)})")
+    if what == "vacuum_test":
+        if spec.get("returns") not in ("1=vacuum", "0=vacuum"):
+            bad('vacuum_test: "returns" is "1=vacuum" or "0=vacuum"')
+        if cfile._returns(fn) != "int":
+            bad(f"vacuum_test: {fn} does not return an int")
+        out["one_is_vacuum"] = spec["returns"] == "1=vacuum"
+    return out
+
+
+def sha(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def load(path: str) -> dict:
+    with open(path) as f:
+        text = f.read()
+    try:
+        m = json.loads(text, object_pairs_hook=once)
+    except json.JSONDecodeError as e:
+        bad(f"not JSON: {e}")
+    keys(m, TOP, TOP - OPTIONAL, "mapping")
+    for k in OPTIONAL & set(m):
+        if not isinstance(m[k], list) or any(not isinstance(x, str) for x in m[k]):
+            bad(f"{k}: expected a list of strings")
+    base = os.path.dirname(os.path.abspath(path))
+    for name in (m["file"], *m.get("sources", ()), *m.get("include", ())):
+        if not isinstance(name, str) or not os.path.exists(os.path.join(base, name)):
+            bad(f"cannot read the C files: {name!r} does not exist")
+    cfile = branches.load(base, m)  # Refused if the reader cannot read them
+    state, flux = members(m["state"], STATES, "state"), members(m["flux"], (CONSERVED,), "flux")
+    d = m["directions"]
+    if d == "none":
+        d = None
+    elif not (isinstance(d, list) and len(d) == 2 and all(type(x) is int for x in d) and d[0] != d[1]):
+        bad('directions: two different integers, or "none"')
+    keys(m["pieces"], PIECES, PIECES[:4], "pieces")
+    out = {"path": os.path.abspath(path), "base": base, "case": {k: m[k] for k in ("file", *OPTIONAL) if k in m},
+           "cfile": cfile, "directions": d, "pieces": {}}
+    out["entry"] = bind(cfile, "entry", m["entry"], state, flux, d)
+    for name, spec in m["pieces"].items():
+        if spec == "none" and name in ("vacuum_test", "vacuum_solution"):
+            continue
+        if spec == "none":
+            bad(f"pieces: {name} cannot be \"none\"")
+        out["pieces"][name] = bind(cfile, name, spec, state, flux, d)
+    names = [x["function"] for x in (out["entry"], *out["pieces"].values())]
+    if len(set(names)) != len(names):
+        bad(f"one function has two jobs: {names}")
+    solution = out["pieces"].get("vacuum_solution")
+    if ("state_to_flux" in out["pieces"]) != bool(solution and solution["gives"] == "state"):
+        bad("state_to_flux is there exactly when the vacuum solution gives a state")
+    if solution and "vacuum_test" not in out["pieces"]:
+        bad("there is a vacuum solution but no vacuum test")
+    out["g"] = rational(m["g"], "g")
+    if out["g"] <= 1:
+        bad("g: it is larger than 1")
+    floors = m["floors"]
+    if floors != "none":
+        keys(floors, {"rho", "u", "p"}, (), "floors")
+        if not floors:
+            bad('floors: write "none" if there are none')
+    out["floors"] = {} if floors == "none" else {k: rational(v, f"floors.{k}") for k, v in floors.items()}
+    if any(v <= 0 for v in out["floors"].values()):
+        bad("floors: a floor is positive")
+    files = [m["file"], *m.get("sources", ())]
+    out["sha256"] = {"mapping": sha(path), **{f: sha(os.path.join(base, f)) for f in files}}
+    for d in m.get("include", ()):  # the headers beside them
+        for f in sorted(os.listdir(os.path.join(base, d))):
+            if f.endswith(".h"):
+                out["sha256"][os.path.normpath(os.path.join(d, f))] = sha(os.path.join(base, d, f))
+    return out
+
+
+__all__ = ["BadMapping", "Refused", "load"]

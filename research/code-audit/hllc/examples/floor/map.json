@@ -1,0 +1,29 @@
+{
+  "file": "face.c",
+  "sources": ["../struct/estimate.c"],
+  "include": ["../struct"],
+  "entry": {
+    "function": "face",
+    "arguments": {"ql": "left", "qr": "right", "dim": "direction", "out": "flux"},
+    "absent": ["position"]
+  },
+  "state": {"rho": "rho", "u[0]": "u0", "u[1]": "u1", "p": "p"},
+  "flux": {"f[0]": "rho", "f[1]": "m0", "f[2]": "m1", "f[3]": "E"},
+  "directions": [0, 1],
+  "pieces": {
+    "estimator": {
+      "function": "estimate",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction", "sl": "SL", "sm": "S*", "sr": "SR"}
+    },
+    "sampler": {
+      "function": "sample",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction", "sl": "SL", "sm": "S*", "sr": "SR",
+                    "out": "flux"},
+      "absent": ["position"]
+    },
+    "vacuum_test": "none",
+    "vacuum_solution": "none"
+  },
+  "g": "5/3",
+  "floors": {"rho": "0.001", "p": "0.0001"}
+}
