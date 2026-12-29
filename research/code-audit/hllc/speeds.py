@@ -4,11 +4,10 @@ Two tools. Numbers: the exact view of the C at sample states, against formulas o
 and they give the states of a FAULT. Proofs (`symbolic.py`): for all states of one path. Only they give VERIFIED.
 """
 import math
-import signal
 import time
-from contextlib import contextmanager
 from fractions import Fraction as Q
 
+import clock
 import ieee
 import proofs
 import reals as R
@@ -30,27 +29,16 @@ class Late(BaseException):
     """The time limit of one path. Not an Exception, so nothing on the way swallows it."""
 
 
-@contextmanager
-def limit(seconds):
-    def stop(*_):
-        raise Late
-    old = signal.signal(signal.SIGALRM, stop)
-    signal.setitimer(signal.ITIMER_REAL, seconds)
-    try:
-        yield
-    finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
-        signal.signal(signal.SIGALRM, old)
-
-
 def timed(J, what, f, seconds):
     """(result, None) or (None, reason). The time goes into J["times"]."""
-    start = time.time()
+    start, mine = time.time(), type("Mine", (Late,), {})           # a limit around this one is not caught here
     try:
-        with limit(seconds):
+        with clock.limit(seconds, mine):
             return f(), None
-    except Late:
-        return None, f"time limit of {seconds} s"
+    except mine as e:
+        return None, str(e)
+    except proofs.Late:
+        raise
     except Exception as e:  # noqa: BLE001  one path that cannot be judged does not stop the others
         return None, f"{type(e).__name__}: {e}"[:200]
     finally:

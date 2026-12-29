@@ -14,10 +14,10 @@ A scan proves nothing about a path it does not hit. What it finds goes through t
 import math
 import random
 import struct
-import time
 from fractions import Fraction as Q
 
 import branches as b
+import clock
 from reading import inputs
 
 BESIDE = 25                                        # numbers on either side of a change
@@ -69,7 +69,7 @@ class Scan:
         moving = {n for n, x in self.F["inputs"].items() if x.split(".")[-1] not in ("rho", "p")}
         still = {c for p in self.paths for c, _ in p.conditions if not moving & set(self.t.variables([c.left, c.right]))}
         self.still = sorted(still, key=lambda c: (c.line, c.column, c.left, c.right))
-        self.stop = math.inf
+        self.stop = None
 
     def env(self, L, W, uL, uR):
         """L, W: (rho, p). The numbers are already of the C type where the input is the state itself."""
@@ -78,8 +78,8 @@ class Scan:
 
     def path(self, L, W, uL, uR):
         """The path taken, kept in `found`. None where C meets inf or NaN."""
-        if time.monotonic() > self.stop:
-            raise TimeoutError
+        if self.stop and (over := self.stop.over()):
+            raise TimeoutError(over)
         self.runs += 1
         at, memo = self.tree, {}
         try:
@@ -167,7 +167,7 @@ class Scan:
         """Rounds of a line, its mirror image and TIES ties, until every wanted path is hit, QUIET rounds in a row hit no
         new one, or the time is over. tried: states found in another direction. proved: wanted paths shown empty there; we do
         not go on for these alone."""
-        self.stop, rng, quiet = time.monotonic() + seconds, random.Random(seed), 0
+        self.stop, rng, quiet = clock.End(seconds), random.Random(seed), 0
         self.lines, wanted, need = 0, set(wanted), set(wanted) - set(proved)
         self.ended = "every path was hit" + (" or shown empty before" if proved else "")
         try:
@@ -185,8 +185,8 @@ class Scan:
                     self.line(*two)
                     self.lines += 1
                 quiet = 0 if len(wanted & set(self.found)) > before else quiet + 1
-        except TimeoutError:
-            self.ended = f"the time limit of {seconds} s was reached"
+        except TimeoutError as e:
+            self.ended = str(e)
         return {k: x for k, x in self.found.items() if k in wanted}
 
 

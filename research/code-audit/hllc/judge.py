@@ -22,6 +22,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
+import clock
 import gate
 import ieee
 import mapping
@@ -35,7 +36,7 @@ import witness
 from cvalues import Refused
 
 HERE = Path(__file__).resolve().parent
-LIMITS = {"path": 60, "property": 300}  # seconds: one path in one proof; one proof or one search for witnesses
+LIMITS = {"path": 60, "property": 300}  # CPU seconds (clock.py): one path in one proof; one proof or one search for witnesses
 FAULTS = ("H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H10", "H11", "H13", "H15", "V1", "V2", "V3")
 FACTS = ("H9", "H12", "H14", "V4", "V5")
 RANK = {"FAULT": 0, "FACT": 0, "UNKNOWN": 1, "VERIFIED": 2, "empty": 3, "not applicable": 3}
@@ -57,8 +58,9 @@ SMOOTH, STATES = ("any", "equal", "contact"), ("any", "equal", "contact", "vacuu
 
 def limited(seconds, f):
     """(result, None), or (None, message) if f raised or ran out of time. Never raises, except for a user's interrupt."""
-    P.CLOCK.update(path=LIMITS["path"], end=time.monotonic() + seconds)
-    P.alarm(seconds + P.GRACE, f"{seconds} s per property")
+    end = clock.End(seconds)
+    P.CLOCK.update(path=LIMITS["path"], end=end)
+    P.alarm([x + P.GRACE for x in end.seconds], [f"{x} s per property" for x in end.seconds])
     try:
         return f(), None
     except P.Late as e:
@@ -66,7 +68,7 @@ def limited(seconds, f):
     except Exception as e:
         return None, f"stopped by {type(e).__name__}: {e}"
     finally:
-        P.signal.setitimer(P.signal.ITIMER_REAL, 0)
+        clock.silence()
         P.CLOCK.update(path=None, end=None)
 
 
@@ -78,11 +80,11 @@ def collect(hunt, *args, **kw):
         early["why"] = yield from hunt(*args, **kw)
 
     def run():
-        end = time.monotonic() + LIMITS["property"]
+        end = clock.End(LIMITS["property"])
         for k, x in steps():
             found.setdefault(k if k is not None else f"estimator {x.get('estimator_path')}", witness.Found()).add(x)
-            if time.monotonic() > end:
-                raise P.Late(f"time limit of {LIMITS['property']} s per search reached")
+            if over := end.over(" per search"):
+                raise P.Late(over)
     message = limited(LIMITS["property"], run)[1]
     why = early.get("why")
     for k, x in found.items():
@@ -477,8 +479,9 @@ def v_all(J):
 
 def judge(path):
     """The record that is written. Raises mapping.BadMapping for a wrong mapping."""
-    began = time.monotonic()
-    record = {"judge_commit": commit(), "mapping": Path(path).name, "limits_in_seconds": LIMITS, "compiler": wiring.gcc_version()}
+    began = time.monotonic(), time.process_time()
+    record = {"judge_commit": commit(), "mapping": Path(path).name, "limits_in_seconds": LIMITS, "limits_count": clock.MEANING,
+              "compiler": wiring.gcc_version()}
     try:
         m = mapping.load(path)
     except Refused as e:
@@ -488,11 +491,16 @@ def judge(path):
                "not in the mapping: the audited flags are those of the reader and `cflags`", "notes": list(m["notes"]), "directions": []}
     memory = {"known": {}, "first": None}
     for d in m["directions"] or [None]:
-        t = time.monotonic()
+        t = time.monotonic(), time.process_time()
         with tempfile.TemporaryDirectory() as build:
             r = judge_direction(m, d, build, memory)
-        record["directions"].append({**r, "seconds": round(time.monotonic() - t, 1)})
-    return {**record, "seconds": round(time.monotonic() - began, 1)}
+        record["directions"].append({**r, **took(*t)})
+    return {**record, **took(*began)}
+
+
+def took(t, cpu):
+    """Seconds of clock time, and CPU seconds of this process, since a moment."""
+    return {"seconds": round(time.monotonic() - t, 1), "cpu_seconds": round(time.process_time() - cpu, 1)}
 
 
 def git(*args):
@@ -520,9 +528,10 @@ def summary(record):
     lines = [f"{record['mapping']}  gcc: {record['compiler']}"]
     lines += [f"not audited: {record['not_audited']}"] if "not_audited" in record else [f"audited flags: {' '.join(record['flags'])}",
                                                                                         f"build in the mapping: {record['build']}"]
+    lines += [f"time limits: {record['limits_in_seconds']}, in {record['limits_count']}"] * ("limits_count" in record)
     lines += [f"note: {n}" for n in record.get("notes", [])]
     for r in record["directions"]:
-        lines.append(f"direction {r['direction']}" + (f", {r['seconds']} s" if "seconds" in r else ""))
+        lines.append(f"direction {r['direction']}" + (f", {r['seconds']} s, {r.get('cpu_seconds')} CPU s" if "seconds" in r else ""))
         lines += [f"  THE AUDIT IS BLOCKED ({k}): {x[:1000]}" for k, x in zip(r.get("blocked_kinds", []), r.get("blocked", []))]
         for g in r.get("gates", []):
             lines += [f"  build {g['function']}, {k}: {v}" for k, v in g["commands"].items()]

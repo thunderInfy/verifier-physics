@@ -19,6 +19,7 @@ from fractions import Fraction as Q
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [p for p in (HERE, os.path.dirname(HERE)) if p not in sys.path]
 
+import clock  # noqa: E402
 import gate  # noqa: E402
 import ieee  # noqa: E402
 import mapping  # noqa: E402
@@ -152,7 +153,7 @@ def states_for(J, states=STATES):
 
 def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=None):
     """(all verdicts for one direction, facts of the run, what judge_speeds returned)."""
-    start = time.time()
+    start, cpu = time.time(), time.process_time()
     try:
         J, S = w.reading_of(m, d, folder), reading.read(m, d)
         J["shared"] = {} if known is None else known.setdefault("shared", {})
@@ -180,8 +181,9 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
                          "reason": f"at {sum(g.number_blocked for g in gates)} states our reading of {first_one['function']} is not the C: {first_one['reason']}"}
     skipped = max([J.get("skipped", 0), *(x.get("skipped", 0) for x in out.values())])
     return {c: {"skipped inputs": skipped, **not_excluded(out[c])} for c in CHECKS}, {
-        "remarks": remarks, "inputs": len(given), "seconds": round(time.time() - start, 1), "commands": J["commands"],
-        "paths": len(sp.paths_of(S)) if of_speeds[1] else None, "time limit": seconds, "gates": [g.report() for g in gates], "not checked in double": undoubled,
+        "remarks": remarks, "inputs": len(given), "seconds": round(time.time() - start, 1),
+        "cpu_seconds": round(time.process_time() - cpu, 1), "commands": J["commands"],
+        "paths": len(sp.paths_of(S)) if of_speeds[1] else None, "time limit": seconds, "time limit counts": clock.MEANING, "gates": [g.report() for g in gates], "not checked in double": undoubled,
         "slowest": sorted(J.get("times", {}).items(), key=lambda x: -x[1])[:3]}, of_speeds
 
 
@@ -236,8 +238,8 @@ def shown_double(facts):
 def show(out):
     lines = [f"{out['file']}  gcc: {out['gcc']}", *(f"note: {n}" for n in out["notes"])]
     for d, x in out["directions"].items():
-        lines.append(f"\ndirection {d}: {x.get('inputs')} inputs, {x.get('paths')} estimator paths, {x.get('seconds')} s, slowest {x.get('slowest')}, "
-                     f"limit {x.get('time limit')} s for each step of a path")
+        lines.append(f"\ndirection {d}: {x.get('inputs')} inputs, {x.get('paths')} estimator paths, {x.get('seconds')} s, {x.get('cpu_seconds')} CPU s, slowest {x.get('slowest')}, "
+                     f"limit {x.get('time limit')} s for each step of a path, in {x.get('time limit counts')}")
         lines += [f"  build {k}: {v}" for k, v in x.get("commands", {}).items()]
         lines += [f"  REMARK: {r}" for r in x.get("remarks", [])]
         lines += [f"  {line}" for line in shown_double(x)]

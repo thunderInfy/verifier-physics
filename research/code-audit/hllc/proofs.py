@@ -4,17 +4,16 @@ A proof covers all admissible states of the path (rule 2): SL and SR are free, S
 S* is a free number between them (condition G) wherever the code uses the textbook S*. What the code's own speeds satisfy
 is proved apart, on the estimator. "Not proved" is never a verdict against the code.
 """
-import signal
-import time
 from math import lcm
 
+import clock
 import reals as R
 from reading import component, inputs, nodes_of
 from textbook import T
 
 GEN = R.G
 TERMS = 8  # on the estimator longer values get a letter of their own
-CLOCK = {"path": None, "end": None}  # seconds for one path; the moment the whole property must stop
+CLOCK = {"path": None, "end": None}  # seconds for one path; the moment the whole property must stop (clock.End)
 GRACE = 5  # seconds after which work outside the paths is stopped too
 
 
@@ -23,24 +22,24 @@ class Late(Exception):
 
 
 def alarm(seconds, what):
-    def ring(*_):
-        raise Late(f"time limit of {what} reached")
-    signal.signal(signal.SIGALRM, ring)
-    signal.setitimer(signal.ITIMER_REAL, max(seconds, 1e-3))
+    """seconds, what: of the CPU limit and of the clock limit."""
+    for k in (0, 1):
+        clock.ring(k, seconds[k], lambda k=k: Late(clock.late(k, what[k])))
 
 
 def in_time(prove, p):
     """prove(p) within the limit of a path and what is left of the limit of the property."""
     if CLOCK["path"] is None:
         return prove(p)
-    left = CLOCK["end"] - time.monotonic()
-    if left <= 0:
-        raise Late("time limit of the property reached before this path")
-    alarm(min(left, CLOCK["path"]), f"{CLOCK['path']} s per path" if CLOCK["path"] < left else "the property")
+    left, path = CLOCK["end"].left(), (CLOCK["path"], clock.FACTOR * CLOCK["path"])
+    for k in (0, 1):
+        if left[k] <= 0:
+            raise Late(clock.late(k, "the property", "reached before this path"))
+    alarm([min(x) for x in zip(left, path)], [f"{y} s per path" if y < x else "the property" for x, y in zip(left, path)])
     try:
         return prove(p)
     finally:
-        alarm(CLOCK["end"] - time.monotonic() + GRACE, "the property")
+        alarm([x + GRACE for x in CLOCK["end"].left()], ["the property"] * 2)
 
 
 def setting(S, kind="any"):

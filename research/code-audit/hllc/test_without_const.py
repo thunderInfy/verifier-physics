@@ -60,7 +60,7 @@ def plain(x):
     """The report without times ("slowest": the three slowest steps with their seconds), and without the names of the temporary
     folders in the gcc commands (the flags stay)."""
     if isinstance(x, dict):
-        return {str(k): plain(v) for k, v in x.items() if k not in ("seconds", "slowest")}
+        return {str(k): plain(v) for k, v in x.items() if k not in ("seconds", "cpu_seconds", "slowest")}
     if isinstance(x, (list, tuple)):
         return [plain(v) for v in x]
     return re.sub(r"\btmp[a-z0-9_]{8}/", "", re.sub(r"/\S*?/(True|False)/", "", str(x)))
