@@ -57,9 +57,10 @@ def part_b(folder, m, d):
 
 
 def plain(x):
-    """The report without times, and without the names of the temporary folders in the gcc commands (the flags stay)."""
+    """The report without times ("slowest": the three slowest steps with their seconds), and without the names of the temporary
+    folders in the gcc commands (the flags stay)."""
     if isinstance(x, dict):
-        return {str(k): plain(v) for k, v in x.items() if k != "seconds"}
+        return {str(k): plain(v) for k, v in x.items() if k not in ("seconds", "slowest")}
     if isinstance(x, (list, tuple)):
         return [plain(v) for v in x]
     return re.sub(r"\btmp[a-z0-9_]{8}/", "", re.sub(r"/\S*?/(True|False)/", "", str(x)))
@@ -70,6 +71,15 @@ def test_plain_keeps_the_flags():
             for x, y in (("True", "ks4owsla"), ("False", "ghg0r_sw"))]
     assert [plain(x) for x in made] == ["gcc -O2 -Istruct -c struct/e.c -o d0/e.o"] * 2
     assert plain(made[0]) != plain(made[1].replace("-O2", "-O3"))
+
+
+def test_plain_drops_only_the_times():
+    def report(slowest, verdict="VERIFIED", limit=60):
+        return {"joining_facts": {"slowest": slowest, "time limit": limit}, "verdicts": {"H1": {"verdict": verdict, "seconds": slowest[0][1]}}}
+    one, two = [["path 86: reading", 12.9]], [["path 8: (ii-a) empty", 2.7]]
+    assert plain(report(one)) == plain(report(two))
+    assert plain(report(one)) != plain(report(two, verdict="UNKNOWN"))
+    assert plain(report(one)) != plain(report(two, limit=30))
 
 
 def test_every_example_is_here():
