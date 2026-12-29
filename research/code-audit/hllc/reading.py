@@ -55,10 +55,10 @@ def nodes_of(p):
 
 
 def read(m, d):
-    """Never raises Refused: S["refused"] = {piece: message}, S["entry"] is None if the entry function was refused."""
+    """Never raises Refused: S["refused"] = {piece: message}, S["paths"] is None if the entry function was refused."""
     f, t, E, P = m["cfile"], m["cfile"].table, m["entry"], m["pieces"]
     S = {"d": d, "g": m["g"], "floors": m["floors"], "table": t, "cfile": f, "map": m, "refused": {}, "pieces": {},
-         "roles": [], "paths": None, "est": [], "notes": []}
+         "paths": None, "est": [], "notes": [], "raw": {}, "unchecked": []}
 
     def take(F, opaque=()):
         return f.extract_paths(F["function"], {F["direction"]: d} if F["direction"] else None, F["outputs"], opaque)
@@ -69,12 +69,13 @@ def read(m, d):
                 S["notes"].append("the vacuum test returns an int: it is read inside the entry function")
                 continue
             r = take(F)
+            S["raw"][name] = r
             S["pieces"][name] = [plain(exact_path(t, p), r["out_names"]) for p in r["paths"]]
         except Refused as e:
             S["refused"][name] = str(e)
     est = P["estimator"]["function"]
     try:
-        r = take(E, [est])
+        r = S["raw"]["entry"] = take(E, [est])
     except Refused as e:
         S["refused"]["entry"] = str(e)
         return S
@@ -138,16 +139,15 @@ def _names(S, piece):
 
 def _arguments(S, take, est):
     """[(piece, role, node, estimator symbols)]: what each piece receives in the entry function, to check the mapping."""
-    P, out, t = S["map"]["pieces"], [], S["table"]
-    opaque = [est, *(P[n]["function"] for n in ("sampler", "vacuum_solution", "state_to_flux")
-                     if n in P and P[n]["function"] != S["map"]["entry"]["function"])]
-    try:
-        r = take(S["map"]["entry"], opaque)
-    except Refused as e:
-        S["notes"].append(f"the arguments of the pieces were not checked: {e}")
-        return out
+    P, out, t, paths = S["map"]["pieces"], [], S["table"], list(S["raw"]["entry"]["paths"])
+    for n in ("sampler", "vacuum_solution", "state_to_flux"):
+        if n in P and P[n]["function"] != S["map"]["entry"]["function"]:
+            try:
+                paths += take(S["map"]["entry"], [est, P[n]["function"]])["paths"]
+            except Refused as e:
+                S["unchecked"].append(f"{n}: that its arguments have the roles in the mapping was not checked: {e}")
     by = {P[n]["function"]: n for n in P}
-    for p in r["paths"]:
+    for p in paths:
         symbols = {role: x for c in p.calls if c.function == est for a in c.arguments for n, x in a.after.items()
                    for role in [P["estimator"]["out"].get(n)] if role}
         for c in p.calls:

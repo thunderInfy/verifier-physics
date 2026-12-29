@@ -1,0 +1,453 @@
+"""The verdicts H1-H15 and V1-V5 of PROPERTIES.md on an HLLC flux in C.
+
+    python judge.py mapping.json [output.json]
+
+The mapping (mapping.py) holds names and positions only. For each value of the direction the pieces are read (reading.py),
+proofs are tried (proofs.py) and witnesses are searched on the compiled C, through the entry function (hunts.py).
+
+VERIFIED: a proof for all states of the path, and of everything the property rests on. FAULT, or FACT for a property that
+an HLLC flux may fail: a witness that counts by rule 6. UNKNOWN: anything else, with the reason and the number of states
+tested. Nothing else decides a verdict. The verdict of a property is the worst one of its paths. A proof is about the
+formulas in real numbers, not about rounding.
+"""
+import json
+import subprocess
+import sys
+import tempfile
+import time
+from collections import Counter
+from pathlib import Path
+
+import mapping
+import hunts as H
+import proofs as P
+import reading
+from cvalues import Refused
+from evaluate import FLAGS
+from proofs import sstar_status  # noqa: F401  (the place where other forms of S* are to be admitted)
+
+HERE = Path(__file__).resolve().parent
+LIMITS = {"path": 60, "property": 300}  # seconds: one path in one proof; one proof or one search for witnesses
+FAULTS = ("H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H10", "H11", "H13", "H15", "V1", "V2", "V3")
+FACTS = ("H9", "H12", "H14", "V4", "V5")
+RANK = {"FAULT": 0, "FACT": 0, "UNKNOWN": 1, "VERIFIED": 2, "empty": 3, "not applicable": 3}
+TITLES = {
+    "H1": "outside the fan the flux is F(W)", "H2": "equal states give F(W)", "H3": "the flux is the HLLC flux, in G",
+    "H4": "jump conditions of the three waves", "H5": "no jump where a speed is 0", "H6": "a contact is kept exactly",
+    "H7": "mirror", "H8": "the speeds enclose u-a and u+a at equal states", "H9": "density, energy, pressure of the star states",
+    "H10": "upwind derivative at equal states", "H11": "Jacobian outside the fan", "H12": "scaling of the units",
+    "H13": "no undefined operation", "H14": "the code's speeds satisfy G", "H15": "shift of the transverse velocity",
+    "V1": "exact flux when vacuum forms", "V2": "mirror, vacuum", "V3": "no undefined operation, vacuum",
+    "V4": "size of the jump at the border of vacuum", "V5": "the vacuum test is the exact condition"}
+# the pieces whose refusal leaves a property undecided (the entry function is always needed)
+NEEDS = {**{h: ("estimator",) for h in TITLES if h[0] == "H"}, "V1": (), "V2": (), "V3": (), "V4": (), "V5": ()}
+SMOOTH, STATES = ("any", "equal", "contact"), ("any", "equal", "contact", "vacuum")
+
+
+# ---------------------------------------------------------------- time limits
+
+def limited(seconds, f):
+    """(result, None), or (None, message) if f raised or ran out of time. Never raises, except for a user's interrupt."""
+    P.CLOCK.update(path=LIMITS["path"], end=time.monotonic() + seconds)
+    P.alarm(seconds + P.GRACE, f"{seconds} s per property")
+    try:
+        return f(), None
+    except P.Late as e:
+        return None, str(e)
+    except Exception as e:
+        return None, f"stopped by {type(e).__name__}: {e}"
+    finally:
+        P.signal.setitimer(P.signal.ITIMER_REAL, 0)
+        P.CLOCK.update(path=None, end=None)
+
+
+def collect(hunt, *args, **kw):
+    """({path: first witness}, message or None). What was found before a time limit stays."""
+    found = {}
+
+    def run():
+        end = time.monotonic() + LIMITS["property"]
+        for k, x in hunt(*args, **kw):
+            found.setdefault(k if k is not None else f"estimator {x.get('estimator_path')}", x)
+            if time.monotonic() > end:
+                raise P.Late(f"time limit of {LIMITS['property']} s per search reached")
+    return found, limited(LIMITS["property"], run)[1]
+
+
+# ---------------------------------------------------------------- one verdict
+
+def decide(kind, paths, proof, found, unmet, tested, empty):
+    """{path: {verdict, reason, ...}}. proof: {path: (proved, reason)}; unmet: why a proof of the formula would not be
+    enough, or None."""
+    out = {}
+    for k in [*paths, *(k for k in found if k not in paths)]:
+        proved, reason = proof.get(k, (False, "no proof was tried"))
+        row = {"tested": tested[k]} if k in tested else {}
+        if k in found:
+            row |= {"verdict": kind, "reason": "witness on the compiled C", "witness": found[k]}
+            if proved and not unmet:
+                row |= {"verdict": "UNKNOWN", "reason": f"the judge contradicts itself: proved ({reason}) and a witness"}
+        elif k in empty:
+            row |= {"verdict": "empty", "reason": empty[k]}
+        elif proved and not unmet:
+            row |= {"verdict": "VERIFIED", "reason": reason}
+        else:
+            why = unmet if proved else reason if not unmet or proof.get(k) else unmet
+            row |= {"verdict": "UNKNOWN", "reason": why}
+        out[k] = row
+    return out
+
+
+def worst(rows, none="no path"):
+    if not rows:
+        return "UNKNOWN", none
+    k = min(rows, key=lambda k: RANK[rows[k]["verdict"]])
+    if rows[k]["verdict"] == "empty":
+        return "UNKNOWN", "every path is empty"
+    same = [j for j in rows if rows[j]["verdict"] == rows[k]["verdict"]]
+    if rows[k]["verdict"] == "VERIFIED":
+        return "VERIFIED", "; ".join(sorted({rows[j]["reason"] for j in same}, key=lambda r: (r.startswith("no "), r)))
+    return rows[k]["verdict"], f"path {', '.join(map(str, same[:12]))}{' ...' if len(same) > 12 else ''}: {rows[k]['reason']}"
+
+
+def all_proved(proof):
+    return bool(proof) and all(ok for ok, _ in proof.values())
+
+
+# ---------------------------------------------------------------- one direction
+
+def judge_direction(m, d, build):
+    """{"verdicts": {...}, "paths": ..., ...}"""
+    S, message = limited(LIMITS["property"], lambda: reading.read(m, d))
+    if S is None or S["paths"] is None:
+        why = message or f"not audited: {m['entry']['function']}: {S['refused']['entry']}"
+        return {"direction": d, "refused": S["refused"] if S else {}, "notes": S["notes"] if S else [],
+                "verdicts": {n: unknown(n, why) for n in TITLES}}
+    J = {"S": S, "m": m, "out": {}, "proofs": {}, "notes": list(S["notes"]), "seconds": Counter()}
+    status, message = limited(LIMITS["property"], lambda: sstar_status(S))
+    S["sstar"] = status or (False, message)
+    J["L"], message = limited(LIMITS["property"], lambda: H.lab(S, build))
+    if message:
+        J["notes"].append(f"no witness can be searched, the entry function was not compiled: {message}")
+    elif J["L"]["note"]:
+        J["notes"].append(J["L"]["note"])
+    J["roles"], message = limited(LIMITS["property"], lambda: P.roles(S))
+    if message:
+        J["roles"] = [f"the arguments of the pieces could not be checked: {message}"]
+    joined = join_check(J)
+    J["ordered"] = all_proved(prove(J, "H14", P.order))
+    J["empty"] = limited(LIMITS["property"], lambda: P.empty(S, J["ordered"]))[0] or {}
+    for step in (h_flux, h_speeds, h_changes, h_derivatives, v_all):
+        step(J)
+    for name, piece in S["refused"].items():
+        for n, needs in NEEDS.items():
+            if name in needs:
+                J["out"][n] |= {"verdict": "UNKNOWN", "reason": f"not audited: {name}: {piece}"}
+    if J["roles"] or joined["differ"]:
+        why = J["roles"][0] if J["roles"] else "the reading and the compiled entry function differ"
+        for r in J["out"].values():
+            for x in (r, *r.get("paths", {}).values()):
+                if x["verdict"] == "VERIFIED":
+                    x |= {"verdict": "UNKNOWN", "reason": f"the mapping and the code disagree: {why}"}
+    return {"direction": d, "sstar": {"textbook": S["sstar"][0], "how": S["sstar"][1]}, "refused": S["refused"],
+            "notes": J["notes"], "role_check": J["roles"], "roles_not_checked": S["unchecked"], "join_check": joined,
+            "verdicts": {n: J["out"][n] for n in sorted(J["out"], key=place)}, "paths": listed(J, joined["hit"])}
+
+
+def place(n):
+    head = n.split()[0]
+    return head[0], int(head[1:]), n
+
+
+def unknown(name, why):
+    return {"title": TITLES[name], "kind": "FAULT" if name in FAULTS else "FACT", "verdict": "UNKNOWN", "reason": why}
+
+
+def join_check(J):
+    """Rule 2 (ii), at position 0."""
+    if not J["L"]:
+        return {"compared": 0, "differ": 0, "first": None, "hit": {}}
+    r, message = limited(LIMITS["property"], lambda: H.joined(J["S"], J["L"]))
+    hit, bad, n = r or ({}, [], 0)
+    return {"compared": n, "differ": len(bad), "first": bad[0] if bad else None, "hit": hit,
+            **({"message": message} if message else {})}
+
+
+def listed(J, hit):
+    """Every path of every piece, with its conditions."""
+    S, out = J["S"], {}
+    out["entry"] = {p["k"]: {"route": p["route"], "conditions": [c[3] for c in p["conds"]], "hit": hit.get(p["k"], 0),
+                             **({"empty": J["empty"][p["k"]]} if p["k"] in J["empty"] else {})} for p in S["paths"]}
+    for name, paths in S["pieces"].items():
+        rows = out[name] = {}
+        for k, p in enumerate(paths):
+            rows[k] = {"conditions": [c[3] for c in p["conds"]]}
+            if name == "estimator":
+                rows[k]["hit"] = sum(hit.get(f"{n}.{k}", 0) for n in range(len(S["est"])))
+    return out
+
+
+def prove(J, name, f, *args, **kw):
+    """The proof, once; a failure of the whole proof is a reason for every path."""
+    if name not in J["proofs"]:
+        t = time.monotonic()
+        r, message = limited(LIMITS["property"], lambda: f(J["S"], *args, **kw))
+        J["seconds"][name.split()[0]] += time.monotonic() - t
+        J["proofs"][name] = Unproved(message) if message else r
+    return J["proofs"][name]
+
+
+class Unproved(dict):
+    """The result of a proof that stopped as a whole: every path has the same reason."""
+    def __init__(self, reason):
+        super().__init__()
+        self.reason = reason
+
+    def get(self, k, default=None):
+        return False, self.reason
+
+
+def write(J, name, paths, proof, hunt=None, args=(), kw=None, unmet=None, kinds=("any",), low=True, notes=None, kind=None):
+    """One entry of the output: search, decide, and the second verdict where a declared floor acts (rule 7)."""
+    S, L, kw, t = J["S"], J["L"], kw or {}, time.monotonic()
+    kind = kind or ("FAULT" if name.split()[0] in FAULTS else "FACT")
+    found, message, notes = {}, None, list(notes or [])
+    if hunt and L:
+        found, message = collect(hunt, S, L, *args, **kw)
+        if message:
+            notes.append(f"search for witnesses: {message}")
+    elif hunt:
+        notes.append("no search for witnesses")
+    tested = H.tested(S, L, kinds) if hunt and L else {}
+    if any(isinstance(k, str) for k in paths):
+        tested = {}
+        for kk in kinds if L else ():
+            for r in L["pools"].get((kk, False), {"out": []})["out"]:
+                tested[r["est"]] = tested.get(r["est"], 0) + 1
+    rows = decide(kind, paths, proof, found, unmet, tested, J["empty"] if not any(isinstance(k, str) for k in paths) else {})
+    verdict, reason = worst(rows)
+    out = {"title": TITLES[name.split()[0]], "kind": kind, "verdict": verdict, "reason": reason, "paths": rows}
+    if hunt and L and S["floors"] and low:
+        below, message = collect(hunt, S, L, *args, **kw, low=True)
+        region = "states with " + " or ".join(f"{n} < {float(x):g}" for n, x in S["floors"].items())
+        if below:
+            k, x = next(iter(below.items()))
+            out["with_floors"] = {"verdict": "REFUTED", "region": region, "path": k, "witness": x}
+        else:
+            out["with_floors"] = {"verdict": "UNKNOWN", "region": region, "reason": message or "tested, no witness"}
+    if notes:
+        out["notes"] = notes
+    J["seconds"][name.split()[0]] += time.monotonic() - t
+    out["seconds"] = round(J["seconds"].pop(name.split()[0]), 1)
+    J["out"][name] = out
+    return out
+
+
+def rests(J, *names):
+    """None if all are VERIFIED, else the reason that a property resting on them is not."""
+    bad = [n for n in names if J["out"][n]["verdict"] != "VERIFIED"]
+    return f"it rests on {' and '.join(bad)}, which {'is' if len(bad) == 1 else 'are'} not verified" if bad else None
+
+
+def passed(paths, why):
+    return {k: (True, why) for k in paths}
+
+
+def hllc(J):
+    return [p["k"] for p in J["S"]["paths"] if p["route"] == "hllc"]
+
+
+def smooth(J):
+    """All paths: a state without vacuum may also be sent to the vacuum route (rule 10)."""
+    return [p["k"] for p in J["S"]["paths"]]
+
+
+def estimators(J, *proofs):
+    keys = [k for p in proofs for k in p]
+    return list(dict.fromkeys(keys)) or ["estimator"]
+
+
+def one_side(J):
+    """SL <= uL - aL and SR >= uR + aR, or H14: enough for SL < uL and SR > uR."""
+    return J["ordered"] or all_proved(prove(J, "H8 (i)", P.order, False))
+
+
+def h_speeds_equal(J):
+    e = prove(J, "H8", P.h8_equal)
+    write(J, "H8", estimators(J, e), e, H.h8, kinds=("equal",))
+
+
+def h_flux(J):
+    h_speeds_equal(J)
+    h3 = prove(J, "H3", P.h3)
+    write(J, "H3", smooth(J), h3, H.h3, kinds=SMOOTH)
+    write(J, "H1", smooth(J), prove(J, "H1", P.h1), H.h1, kinds=SMOOTH)
+    write(J, "H2", smooth(J), prove(J, "H2", P.h2), H.h2, unmet=rests(J, "H8"), kinds=("equal",))
+    write(J, "H4", hllc(J), passed(hllc(J), "follows from H3"), H.h4, unmet=rests(J, "H3"))
+    write(J, "H5", hllc(J), passed(hllc(J), "follows from H3: the exact fluxes meet at SL = 0, S* = 0, SR = 0"), H.h5,
+          unmet=rests(J, "H3"))
+    write(J, "H7", hllc(J), passed(hllc(J), "follows from H3, for the flux as a function of the states and the speeds"), H.h7,
+          unmet=rests(J, "H3"), notes=[mirrors(J)])
+    write(J, "H6", smooth(J), prove(J, "H6", P.h6), H.h6, kinds=("contact",),
+          unmet=None if one_side(J) else "SL < u < SR at a contact is not shown for the code's speeds")
+    inside = None if J["ordered"] else "that the code's speeds satisfy G (H14) is not shown"
+    write(J, "H3 outside G", smooth(J), passed(smooth(J), "no state: the code's speeds satisfy G"), H.h3, kw={"inside": False},
+          unmet=inside, kinds=SMOOTH, kind="FACT", low=False)
+    write(J, "H5 estimate jumps", hllc(J), {k: (False, "the estimates may jump; no proof is tried") for k in hllc(J)}, H.h5,
+          kw={"ties": False}, kind="FACT", low=False)
+
+
+def mirrors(J):
+    """The remark of H7: do the code's own estimates mirror?"""
+    L, S = J["L"], J["S"]
+
+    def count():
+        n = bad = 0
+        for r in list(H.pool(S, L, "any")):
+            try:
+                q = H.at(S, L, H.mirror(r["WR"]), H.mirror(r["WL"]))
+            except H.Skip:
+                continue
+            if r["SL"] is not None and q["SL"] is not None:
+                n += 1
+                bad += (r["SL"], r["SR"]) != (-q["SR"], -q["SL"])
+        return f"the code's own SL and SR mirror at {n - bad} of {n} states (exact formulas)"
+    r, message = limited(LIMITS["property"], count) if L else (None, "nothing compiled")
+    return r or f"whether the code's own SL and SR mirror was not tested: {message}"
+
+
+def h_speeds(J):
+    both, own = prove(J, "H14", P.order), prove(J, "H8 (i)", P.order, False)
+    write(J, "H14", estimators(J, both), both, H.h14, kinds=("any", "equal"),
+          unmet=None if J["S"]["sstar"][0] else f"S* is not shown to be the textbook S*: {J['S']['sstar'][1]}")
+    write(J, "H8 (i)", estimators(J, own), own, H.h8_unequal, kind="FACT", low=False)
+    keys = estimators(J, own)
+    write(J, "H8 (ii)", keys, {k: (False, "whether the speeds bound the exact ones: only searched for a witness") for k in keys},
+          H.h8_exact, kind="FACT", low=False)
+    unmet = rests(J, "H3", "H14")
+    for what, why in (("density", "SK - uK and SK - S* have one sign in G"),
+                      ("energy", "|SK - uK| >= aK (H14 is proved by it) is enough for every S*")):
+        write(J, f"H9 {what}", hllc(J), passed(hllc(J), why), H.h9, (what,), unmet=unmet, low=False)
+    write(J, "H9 pressure", hllc(J), {k: (False, "may be negative: only searched for a witness") for k in hllc(J)}, H.h9,
+          ("pressure",), low=False)
+    needs = prove(J, "H13 estimator", P.est_needs, one_side(J))
+    flux = prove(J, "H13", P.h13, J["ordered"])
+    e = {f"estimator {k}": r for k, r in needs.items()} if needs else {"estimator": needs.get("estimator")}
+    paths = smooth(J)
+    proof = {**{k: flux.get(k, (False, "no proof")) for k in paths}, **e}
+    write(J, "H13", [*paths, *e], proof, H.h13, kinds=SMOOTH)
+
+
+def h_changes(J):
+    """H12 and H15: the flux follows the change of the states and speeds, and the code's speeds follow it too."""
+    S = J["S"]
+    parts = [("s", P.scaling(S["g"])), ("shift", P.shift())]
+    sides = None if one_side(J) else "that SL < uL and SR > uR hold for the code's speeds is not shown"
+    for name, letter, change, hunt in (("H12", *parts[0], H.h12), ("H15", *parts[1], H.h15)):
+        speeds = prove(J, f"{name} speeds", P.unchanged, change[0], change[1], change[3])
+        flux = prove(J, name, P.follows, *change)
+        unmet = sides if all_proved(speeds) else next((r for ok, r in speeds.values() if not ok), None) or (
+            speeds.reason if isinstance(speeds, Unproved) else "the estimator was not read")
+        write(J, name, smooth(J), flux, hunt, unmet=unmet)
+
+
+def h_derivatives(J):
+    r = prove(J, "H10", P.continuous)
+    good = r if isinstance(r, tuple) else (False, r.reason)
+    unmet = rests(J, "H2", "H3", "H8") or (None if good[0] else f"continuity of SL and SR at equal states: {good[1]}")
+    write(J, "H10", hllc(J), passed(hllc(J), f"follows from H2, H3 and H8; {good[1]}"), H.h10, unmet=unmet,
+          kinds=("smooth",), low=False)
+    write(J, "H11", hllc(J), passed(hllc(J), "follows from H1"), H.h11, unmet=rests(J, "H1"), kinds=("smooth",), low=False)
+
+
+def v_all(J):
+    S, L, paths = J["S"], J["L"], smooth(J)
+    write(J, "V1", paths, prove(J, "V1", P.v1), H.v1, kinds=("vacuum",))
+    vacuum = [p["k"] for p in S["paths"] if p["route"] == "vacuum"]
+    if "vacuum_solution" in J["m"]["pieces"] or vacuum:
+        write(J, "V2", vacuum, passed(vacuum, "follows from V1"), H.v2, unmet=rests(J, "V1"), kinds=("vacuum",))
+        write(J, "V3", paths, prove(J, "V3", P.v3), H.v3, kinds=("vacuum",))
+    else:
+        for n in ("V2", "V3"):
+            J["out"][n] = {**unknown(n, "the code has no vacuum solution (V1 judges what it does instead)"),
+                           "verdict": "not applicable"}
+    write(J, "V5", paths, prove(J, "V5", P.v5), H.v5, kinds=("any", "vacuum"))
+    r, message = limited(LIMITS["property"], lambda: H.v4(S, L)) if L else (None, "nothing compiled")
+    J["out"]["V4"] = {**unknown("V4", message or "no pair of states across the border was found")}
+    if r:
+        J["out"]["V4"] |= {"verdict": "FACT", "witness": r,
+                           "reason": f"the flux jumps by {r['jump_over_size']:.3g} of the size of the fluxes (largest one found)"}
+    r, message = limited(LIMITS["property"], lambda: H.v1_empty(S, L)) if L else (None, "nothing compiled")
+    J["out"]["V1 rho = 0"] = {**unknown("V1", message or "no such state could be used"), "kind": "FACT"}
+    if r and r[0]:
+        n, bad, first = r
+        J["out"]["V1 rho = 0"] |= {"verdict": "FACT" if bad else "UNKNOWN", "witness": first, "reason": (
+            f"with rho = 0 on one or both sides the flux is not the exact one at {bad} of {n} states" if bad
+            else f"tested at {n} states with rho = 0 on one or both sides, no witness")}
+
+
+# ---------------------------------------------------------------- the whole
+
+def judge(path):
+    """The record that is written. Raises mapping.BadMapping for a wrong mapping."""
+    began = time.monotonic()
+    record = {"judge_commit": commit(), "mapping": Path(path).name, "limits_in_seconds": LIMITS, "compiler": compiler(),
+              "flags": FLAGS}
+    try:
+        m = mapping.load(path)
+    except Refused as e:
+        return {**record, "not_audited": str(e), "directions": [{"direction": None, "verdicts": {
+            n: unknown(n, f"not audited: {e}") for n in TITLES}}]}
+    record |= {"sha256": m["sha256"], "flags": [*FLAGS, *m["cfile"].cflags], "directions": []}
+    for d in m["directions"] or [None]:
+        t = time.monotonic()
+        with tempfile.TemporaryDirectory() as build:
+            r = judge_direction(m, d, build)
+        record["directions"].append({**r, "seconds": round(time.monotonic() - t, 1)})
+    return {**record, "seconds": round(time.monotonic() - began, 1)}
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", str(HERE), *args], capture_output=True, text=True).stdout.strip()
+
+
+def commit():
+    """The commit of the judge, and whether its files were changed since."""
+    changed = git("status", "--porcelain", "--untracked-files=no", "--", str(HERE.parent))
+    return git("rev-parse", "HEAD") + (" with changes" if changed else "")
+
+
+def compiler():
+    r = subprocess.run(["gcc", "--version"], capture_output=True, text=True)
+    return (r.stdout.splitlines() or ["unknown"])[0]
+
+
+def summary(record):
+    lines = []
+    for r in record["directions"]:
+        lines.append(f"direction {r['direction']}" + (f", {r['seconds']} s" if "seconds" in r else ""))
+        lines += [f"  {x}" for x in r.get("role_check", []) + r.get("roles_not_checked", [])]
+        if r.get("join_check", {}).get("differ"):
+            lines.append(f"  the reading and the compiled code differ at {r['join_check']['differ']} states")
+        for n, x in r["verdicts"].items():
+            lines.append(f"  {n:18} {x['kind']:5} {x['verdict']:9} {x['reason'][:150]}")
+            if "with_floors" in x:
+                lines.append(f"  {'':18} {'':5} {x['with_floors']['verdict']} where a floor acts ({x['with_floors']['region']})")
+    return "\n".join(lines)
+
+
+def main(args):
+    if not 1 <= len(args) <= 2:
+        sys.exit(__doc__.split("\n\n")[1])
+    record = judge(args[0])
+    out = Path(args[1] if len(args) == 2 else Path(args[0]).with_suffix(".verdicts.json").name)
+    out.write_text(json.dumps(record, indent=1, default=str) + "\n")
+    print(summary(record))
+    print(f"written to {out}")
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except mapping.BadMapping as e:
+        sys.exit(f"the mapping is wrong: {e}")

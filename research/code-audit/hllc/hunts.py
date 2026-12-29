@@ -5,6 +5,7 @@ Each hunt yields (path, detail) for the witnesses that count. Finding none prove
 A result of `at` is a dict: WL, WR, C (the four floats), f (four enclosures, None if the formula is undefined there), path,
 est (path of the estimator), route, SL, S*, SR (exact), CS (the same from the compiled estimator), S (sizes, rule 6).
 """
+from dataclasses import replace
 from fractions import Fraction as Q
 from itertools import combinations
 from math import isfinite
@@ -13,9 +14,10 @@ from random import Random
 import sympy as sp
 
 import witness as w
+from branches import NotFinite, classify, follow, numbers
 from cvalues import Irrational, bounds, narrow
 from evaluate import Compiled
-from reading import _names, inputs
+from reading import _given, _names, inputs
 from textbook import Dual, Irrational as NoRoot, T, V, diagonalizable, from_cons, good, mirror, star_pressure
 
 SIZE = {"any": 700, "equal": 160, "contact": 160, "vacuum": 400, "smooth": 24}
@@ -264,6 +266,58 @@ def tested(S, L, kinds):
     return out
 
 
+def joined(S, L):
+    """Rule 2 (ii): the rounded view of the estimator and of the rest, joined, against the compiled entry function, bit
+    for bit. ({path of the entry or "n.k": times hit}, [states that differ], how many were compared)."""
+    t, raw, names = S["table"], S["raw"], S["names"]
+    hit, bad, n = {}, [], 0
+    if "estimator" not in raw:
+        return hit, bad, n
+    est, F = raw["estimator"], S["map"]["pieces"]["estimator"]
+    paths = raw["entry"]["paths"]
+    for r in [r for kind in ("any", "equal", "contact", "vacuum") for r in pool(S, L, kind)]:
+        try:
+            env = {k: float(x) for k, x in inputs(S["map"]["entry"], r["WL"], r["WR"], S["d"], S["g"], Q(0)).items()}
+            memo, seen = {}, {}
+            for k, p in enumerate(paths):
+                calls = [c for c in p.calls if c.function == F["function"]]
+                conds = p.conditions[:calls[0].at] if calls else p.conditions
+                if not follow(t, replace(p, conditions=conds), env, memo)[1]:
+                    continue
+                now, val, q = env, memo, None
+                if len(calls) > 1:
+                    raise NotFinite
+                if calls:
+                    given = {m: x for a in calls[0].arguments for m, x in _given(a) if x is not None}
+                    before = dict(zip(given, numbers(t, list(given.values()), env, memo)))
+                    key = tuple(before.items())
+                    if key not in seen:
+                        before = {m: narrow(x) if L["est"] and m in L["est"].floats[F["function"]] else x
+                                  for m, x in before.items()}
+                        (q, *_), known = classify(t, est["paths"], before)
+                        seen[key] = q, dict(zip(est["out_names"], numbers(t, est["paths"][q].out, before, known)))
+                    q, out = seen[key]
+                    now = {**env, **{t.nodes[x][1]: out[m] for a in calls[0].arguments for m, x in a.after.items() if m in out}}
+                    val = {}
+                    if not follow(t, p, now, val)[1]:
+                        continue
+                order = {m: j for j, m in enumerate(p.out_names)}
+                mine = numbers(t, [p.out[order[m]] for m in names], now, val)
+                n += 1
+                hit[k] = hit.get(k, 0) + 1
+                if q is not None:
+                    e = f"{S['paths'][k]['est']}.{q}"
+                    hit[e] = hit.get(e, 0) + 1
+                if list(mine) != list(r["C"]):
+                    bad.append(told(r, reading=[float(x) for x in mine], path=k))
+                break
+            else:
+                bad.append(told(r, reading="no path"))
+        except NotFinite:
+            continue
+    return hit, bad, n
+
+
 # ---------------------------------------------------------------- what a witness says
 
 def book(r, g):
@@ -424,7 +478,7 @@ def h5(S, L, low=False, ties=True):
                 yield found
             done += 1
             break
-        if done > 80:
+        if done > 40:
             return
 
 

@@ -4,6 +4,8 @@ A proof covers all admissible states of the path (rule 2): SL and SR are free, S
 S* is a free number between them (condition G) wherever the code uses the textbook S*. What the code's own speeds satisfy
 is proved apart, on the estimator. "Not proved" is never a verdict against the code.
 """
+import signal
+import time
 from math import lcm
 
 import reals as R
@@ -12,6 +14,33 @@ from textbook import T
 
 GEN = R.G
 TERMS = 8  # on the estimator longer values get a letter of their own
+CLOCK = {"path": None, "end": None}  # seconds for one path; the moment the whole property must stop
+GRACE = 5  # seconds after which work outside the paths is stopped too
+
+
+class Late(Exception):
+    """A time limit was reached."""
+
+
+def alarm(seconds, what):
+    def ring(*_):
+        raise Late(f"time limit of {what} reached")
+    signal.signal(signal.SIGALRM, ring)
+    signal.setitimer(signal.ITIMER_REAL, max(seconds, 1e-3))
+
+
+def in_time(prove, p):
+    """prove(p) within the limit of a path and what is left of the limit of the property."""
+    if CLOCK["path"] is None:
+        return prove(p)
+    left = CLOCK["end"] - time.monotonic()
+    if left <= 0:
+        raise Late("time limit of the property reached before this path")
+    alarm(min(left, CLOCK["path"]), f"{CLOCK['path']} s per path" if CLOCK["path"] < left else "the property")
+    try:
+        return prove(p)
+    finally:
+        alarm(CLOCK["end"] - time.monotonic() + GRACE, "the property")
 
 
 def setting(S, kind="any"):
@@ -36,19 +65,25 @@ def finish(S, s):
     s["cache"] = {}
     s["env"] = inputs(S["map"]["entry"], s["WL"], s["WR"], S["d"], s["g"], R.F(0))
     room = 2 * (s["aL"] + s["aR"]) / (s["g"] - 1) - (s["WR"][1] - s["WL"][1])
-    fl = S["floors"]
-    s["floor"] = [(W[k] - R.num(fl[n]), ">=") for W in (s["WL"], s["WR"]) for n, k in (("rho", 0), ("p", 3)) if n in fl]
+    s["floor"] = above(S, s)
     s["novac"], s["vac"] = [(room, ">"), *s["floor"]], [(-room, ">="), *s["floor"]]
     s["G"] = [(s["Ss"] - s["SL"], ">"), (s["SR"] - s["Ss"], ">")]
     s["same"] = [(T.sstar(s["WL"], s["WR"], s["SL"], s["SR"]), s["Ss"])] if s["kind"] == "any" else []
     return s
 
 
-def moved(S, s, state, speed, sstar=None):
+def above(S, s):
+    """No floor of rho or p acts at the two states."""
+    fl = S["floors"]
+    return [(W[k] - R.num(fl[n]), ">=") for W in (s["WL"], s["WR"]) for n, k in (("rho", 0), ("p", 3)) if n in fl]
+
+
+def moved(S, s, state, speed):
     """The same setting at other states: state maps (rho, u, v, p), speed maps a velocity along the normal."""
     n = dict(s, WL=state(s["WL"]), WR=state(s["WR"]), SL=speed(s["SL"]), SR=speed(s["SR"]), Ss=speed(s["Ss"]))
     n["env"] = inputs(S["map"]["entry"], n["WL"], n["WR"], S["d"], s["g"], R.F(0))
     n["same"] = [(T.sstar(n["WL"], n["WR"], n["SL"], n["SR"]), n["Ss"])] if s["kind"] == "any" else []
+    n["floor"] = above(S, n)
     return n
 
 
@@ -99,13 +134,17 @@ def per_path(paths, prove):
     out = {}
     for p in paths:
         try:
-            out[p["k"]] = prove(p)
+            out[p["k"]] = in_time(prove, p)
+        except Late as e:
+            out[p["k"]] = (False, str(e))
         except R.Undefined as e:
             out[p["k"]] = (False, f"undefined at every state: {e}")
         except R.Split:
             out[p["k"]] = (False, "an fmin, fmax or fabs may change its side")
         except R.Unproved as e:
             out[p["k"]] = (False, str(e))
+        except Exception as e:
+            out[p["k"]] = (False, f"stopped by {type(e).__name__}: {e}")
     return out
 
 
@@ -244,7 +283,7 @@ def unchanged(S, state, speed, letter):
 
     def prove(ctx, v, f, q):
         nodes = nodes_of({**q, "conds": []}) + [x for c in S["est"][0]["pre"] + q["conds"] for x in c[1:3]]
-        w = R.evaluate(ctx, S["table"], nodes, n["env"], f, twin=v)
+        w = R.evaluate(ctx, S["table"], nodes, n["env"], [*f, *n["floor"]], twin=v)
         for role in ("SL", "SR"):
             x = q["role"][role]
             if w[x] != speed(v[x]):
@@ -326,7 +365,8 @@ def h6(S):
 
 
 def follows(S, state, speed, change, letter):
-    """The flux follows a change of the states (H12, H15), with SL and SR changed in the same way."""
+    """The flux follows a change of the states (H12, H15), with SL and SR changed in the same way. No floor acts before or
+    after the change."""
     s = setting(S)
     n = moved(S, s, state, speed)
 
@@ -337,7 +377,7 @@ def follows(S, state, speed, change, letter):
         seen = flux_view(S, p, s, s["novac"])
         for ctx, v, f in seen:
             env = {**n["env"], **speeds_env(S, p, n)}
-            w = R.evaluate(ctx, S["table"], nodes_of(p), env, f, None, n["same"])
+            w = R.evaluate(ctx, S["table"], nodes_of(p), env, [*f, *n["floor"]], None, n["same"])
             if not equal([w[x] for x in p["out"]], change([v[x] for x in p["out"]])):
                 return False, f"the flux does not follow {letter} by an identity"
             if why := _same_side(v, w, p["conds"]):
