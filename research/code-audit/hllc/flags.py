@@ -198,8 +198,8 @@ class _Constants(c_ast.NodeVisitor):
 
     def narrowed(self, n):
         """A constant of type double that is converted to float without any arithmetic before it."""
-        while isinstance(n, c_ast.UnaryOp) and n.op in "+-":
-            n = n.expr
+        while isinstance(n, (c_ast.NamedInitializer, c_ast.CompoundLiteral)) or isinstance(n, c_ast.UnaryOp) and n.op in "+-":
+            n = n.init if isinstance(n, c_ast.CompoundLiteral) else n.expr
         if isinstance(n, c_ast.TernaryOp):
             self.narrowed(n.iftrue)
             self.narrowed(n.iffalse)

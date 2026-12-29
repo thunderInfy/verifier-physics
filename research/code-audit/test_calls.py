@@ -114,7 +114,7 @@ REFUSED = [
     ("index on a double member", on("const state *s, double *f", "f[0] = s->p[0];", STATE), {}, "index on s->p, which is not an array"),
     ("array member as a pointer", on("const state *s, double *f", "g(s->u, f);", STATE + " static void g(const double *u, double *f) { f[0] = u[0]; }"),
      {}, "neither a parameter nor &local"),
-    ("struct copied through a pointer", on("const state *s, double *f", "state t; t = *s; f[0] = t.p;", STATE), {}, "index on something"),
+    ("struct copied and never set", on("const state *s, double *f", "state t, w; t = w; f[0] = t.p + s->p;", STATE), {}, "w is copied before all of it is set"),
     # 3 and 4 calls
     ("write inside an expression", on("double x, double *f", "double t = 1.0; f[0] = t + w(x, &t);", ADD), {}, "write through a pointer in w"),
     ("deeper write inside an expression", on("double x, double *f", "f[0] = 1.0 + v(x, f);",

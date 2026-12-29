@@ -14,6 +14,11 @@ Local pointers to structs and numbers (`_aim`): set to another pointer, to `&x` 
 also again on a branch. On a path the target is known, so such a pointer is one more name for it, and what is written
 through it is written there. Refused: a pointer used before it is set or after the block of its target, pointer
 arithmetic, comparisons and casts of pointers, pointers to pointers and to members.
+Lists and copies (`_whole`, `_listed`): `T a = {x, y};`, `{.f = x}`, `{0}`, local arrays `double v[3] = {...};` or without a
+value, `*p = (T){...};`, `a = b;`, `*out = *in;`, `T a = *p;`. The right side is read in full before anything is stored, each
+value is converted to the type of its member, and a member that is not named is 0. Refused: a member set twice, values of an
+inner struct or array without braces of their own (but `{0}`), `.a.b = x`, a copy of something that is not all set, structs
+with other members than numbers, and structs passed or returned by value.
 Everywhere `double` may also be `float`, and `sqrtf`, `fabsf`, `fminf`, `fmaxf` are read.
 
 Types. Each operation is done in the type C uses: float with float (or with an int) in float, anything with a double in
@@ -211,6 +216,9 @@ class _Uses(c_ast.NodeVisitor):
             self.generic_visit(n)
         if n.op == "&" and (p := self.base(n.expr)):
             self.unclear.add(p)
+
+    def visit_NamedInitializer(self, n):  # nor is it here
+        self.visit(n.expr)
 
     def visit_StructRef(self, n):  # the name of a member is not a variable
         if not isinstance(n.name, c_ast.ID):
@@ -812,6 +820,8 @@ class CFile:
         inner = env.new_child()
         returned = any(self._statement(s, inner, name) for s in items)  # any() stops at the first return
         for x in inner.maps[0].values():
+            if isinstance(x, Ref) and not isinstance(x, Pointer):  # an array of this block; a pointer's target may live on
+                x = x.store
             if isinstance(x, Store):
                 x.dead = True
         return returned
@@ -841,6 +851,8 @@ class CFile:
             env[st.name] = new = Pointer(to, "const" in st.type.type.quals, "const" in st.type.quals)
             if st.init is not None:  # in scope, and not set, inside its own initial value
                 self._aim(new, st.init, env, st)
+        elif isinstance(st, c_ast.Decl) and isinstance(st.type, c_ast.ArrayDecl):
+            self._local_array(st, env)
         elif isinstance(st, c_ast.Decl):
             kind = self._plain(st.type)
             if kind is None and not self._int(st.type) or st.storage:
@@ -851,10 +863,12 @@ class CFile:
                 env[st.name] = new = cell(None, kind or "int", "const" in st.type.quals)
                 if st.init is not None:
                     self._keep(new, 0, self._assigned(st.init, env, new), st.init)
-            elif st.init is None:
-                env[st.name] = fresh(kind, None, self.table)
             else:
-                raise Refused(f"{_where(st)}: struct {st.name} is declared with a value")
+                env[st.name] = new = fresh(kind, None, self.table)
+                new.const = "const" in st.type.quals
+                if st.init is not None:
+                    listed = isinstance(st.init, c_ast.InitList)
+                    self._fill(new, self._listed(st.init, kind, env) if listed else self._whole(st.init, kind, env))
         elif isinstance(st, c_ast.Assignment):
             if st.op not in ("=", "+=", "-=", "*=", "/="):
                 raise Refused(f"{_where(st)}: assignment with {st.op}")
@@ -864,6 +878,14 @@ class CFile:
                     raise Refused(f"{_where(st)}: assignment to {st.lvalue.name}; only a local pointer that is not const can be set "
                                   "to another place")
                 self._aim(target, st.rvalue, env, st)
+                return False
+            if st.op == "=" and isinstance(kind := self._stored(st.lvalue, env), Struct):
+                values = self._whole(st.rvalue, kind, env)  # in full, before anything is stored
+                store = self._object(st.lvalue, env, write=True)
+                if store is None:
+                    raise Refused(f"{_where(st)}: {_text(st.lvalue)} as the place of a whole struct; only a, *p, p[0], a.b or p->b is read")
+                self._fill(store, values)
+                self._touch(store, st, True)
                 return False
             if st.op == "=":
                 self._assigned(st, env)
@@ -903,6 +925,8 @@ class CFile:
         while isinstance(node, c_ast.Assignment):
             if node.op != "=":
                 raise Refused(f"{_where(node)}: operator {node.op} inside another assignment")
+            if isinstance(self._stored(node.lvalue, env), Struct):
+                raise Refused(f"{_where(node)}: a whole struct is assigned inside another assignment")
             links.append(node)
             node = node.rvalue
         value = self._expr(node, env, all(isinstance(x.lvalue, c_ast.ID) for x in links))
@@ -932,6 +956,134 @@ class CFile:
                 if isinstance(part, c_ast.ID) and part.name in names:
                     raise Refused(f"{_where(x)}: {_text(x.lvalue)} depends on {part.name}, which is assigned in the same expression")
                 todo += [c for _, c in part.children() if not (isinstance(part, c_ast.StructRef) and c is part.field)]
+
+    def _local_array(self, st, env):
+        """T v[n]; or T v[n] = {...}; for doubles or floats. v is then a name for the n elements, as an array parameter is."""
+        kind, size, listed = self._plain(st.type.type), getattr(st.type.dim, "value", ""), isinstance(st.init, c_ast.InitList)
+        if st.type.dim is None and listed and not any(isinstance(x, c_ast.NamedInitializer) for x in st.init.exprs):
+            size = str(len(st.init.exprs))
+        if kind not in REAL or st.storage or st.type.dim_quals or not re.fullmatch("[1-9][0-9]{0,3}", size):
+            raise Refused(f"{_where(st)}: declaration of {st.name}: a local array is read if it has doubles or floats and one size, "
+                          "written as a number")
+        if st.name in env.maps[0]:
+            raise Refused(f"{_where(st)}: {st.name} is declared twice")
+        if st.init is not None and not listed:
+            raise Refused(f"{_where(st)}: the array {st.name} is declared with a value that is not a list in braces")
+        store = Store(None, None, element=kind)
+        store.update(dict.fromkeys(range(int(size))))  # not set
+        env[st.name] = Ref(store, "const" in st.type.type.quals, (int(size),))
+        if listed:
+            self._fill(store, self._listed(st.init, (kind, int(size)), env))
+
+    def _object(self, node, env, write=False) -> Store | None:
+        """The storage of the struct that a place names (a, *p, p[0], a.b, p->b), or None if the place is no struct."""
+        if isinstance(node, c_ast.ID):
+            store = env.get(node.name)
+            if not isinstance(store, Store) or not store.struct:
+                return None
+            if write and store.const:
+                raise Refused(f"{_where(node)}: write to {node.name}, which is const")
+            return store
+        if isinstance(node, c_ast.StructRef):
+            if not isinstance(self._stored(node, env), Struct):
+                return None
+            store, key = self._place(node, env, write)
+            return store[key]
+        star = isinstance(node, c_ast.UnaryOp) and node.op == "*"
+        first = isinstance(node, c_ast.ArrayRef) and isinstance(node.subscript, c_ast.Constant) and node.subscript.value == "0"
+        ref = self._ref(node.expr if star else node.name, env) if star or first else None
+        if ref is None or not ref.store.struct:
+            return None
+        if write:
+            self._may_write(ref, node)
+        return ref.store
+
+    def _whole(self, node, struct: Struct, env) -> dict:
+        """The value of an expression that is a whole struct: {member: node}, where a member that is a struct or an array has such
+        a dictionary itself. Everything is read and converted here, so the caller may store into what was read."""
+        node = self._chosen(node, env)
+        if isinstance(node, c_ast.CompoundLiteral):
+            if self._plain(node.type.type) != struct:
+                raise Refused(f"{_where(node)}: {_text(node)} has another type than the struct {struct.name} it is stored in")
+            return self._listed(node.init, struct, env)
+        store = self._object(node, env)
+        if store is None:
+            raise Refused(f"{_where(node)}: {_text(node)} as the value of a struct; only a, *p, a.b, p->b, a list (T){{...}}, or ?: "
+                          "between these is read")
+        if store.struct != struct:
+            raise Refused(f"{_where(node)}: {_text(node)} has another type than the struct {struct.name} it is stored in")
+
+        def read(part):
+            if None in part.values():
+                raise Refused(f"{_where(node)}: {_text(node)} is copied before all of it is set")
+            return {k: read(v) if isinstance(v, dict) else v for k, v in part.items()}
+        values = read(store)
+        self._touch(store, node, False)
+        return values
+
+    def _listed(self, node, kind, env) -> dict:
+        """The value of a list in braces for a Struct or for (type, size) of an array, in the form of `_whole`. A value without a
+        name goes to the member after the last one; each is converted to the type of its member (C11 6.7.9p11, p17); a member
+        that is not listed is 0 (p19, p21). C fixes no order between the values, and none has an effect (p23)."""
+        fields = dict(kind.fields) if isinstance(kind, Struct) else dict.fromkeys(range(kind[1]), kind[0])
+        order, out, at = list(fields), {}, 0
+        if not node.exprs:
+            raise Refused(f"{_where(node)}: a list in braces without a value is not C11")
+        first = node.exprs[0]
+        if len(node.exprs) == 1 and isinstance(first, c_ast.Constant) and first.type in ("int", *REAL) \
+                and not isinstance(fields[order[0]], str) and self._expr(first, ChainMap({}))[1] == self.table.num(0):
+            return self._zero(kind)  # {0} for a struct that starts with a struct or an array: the first number in it, and the rest
+        for item in node.exprs:
+            if isinstance(item, c_ast.NamedInitializer):
+                name = getattr(item.name[0], "expr", item.name[0])  # an index may come in a node of its own
+                key = name.name if isinstance(name, c_ast.ID) and isinstance(kind, Struct) else None
+                if isinstance(name, c_ast.Constant) and not isinstance(kind, Struct) and re.fullmatch("0|[1-9][0-9]*", name.value):
+                    key = int(name.value)
+                if len(item.name) != 1 or key not in fields:
+                    raise Refused(f"{_where(item.expr)}: {_text(item)} in a list; only one name of a member, or one index that is a "
+                                  "number inside the array, is read")
+                at, item = order.index(key), item.expr
+            if at >= len(order):
+                raise Refused(f"{_where(item)}: more values in the list than members")
+            key = order[at]
+            if key in out:
+                raise Refused(f"{_where(item)}: {key} is set twice in one list")
+            out[key] = self._item(item, key, fields[key], kind, env)
+            at += 1
+        return {key: out[key] if key in out else self._zero(fields[key], key, kind) for key in order}
+
+    def _item(self, node, key, kind, owner, env):
+        """One value of a list, for the member `key` of this kind."""
+        if kind is None:
+            self._zero(kind, key, owner)
+        if isinstance(kind, str):
+            if isinstance(node, c_ast.InitList):
+                raise Refused(f"{_where(node)}: braces around the value of the single number {key}")
+            return self._to(kind, self._expr(node, env))
+        if isinstance(node, c_ast.InitList):
+            return self._listed(node, kind, env)
+        if isinstance(kind, Struct) and (isinstance(node, c_ast.CompoundLiteral) or self._stored(node, env) == kind):
+            return self._whole(node, kind, env)
+        raise Refused(f"{_where(node)}: {_text(node)} for the member {key}, which is a struct or an array; its values need braces of "
+                      "their own here")
+
+    def _zero(self, kind, key="", owner=None):
+        """What C puts in a member that a list does not name: the number 0, in every number of it."""
+        if kind is None:
+            raise Refused(f"struct {owner.name}: member {key} is not a double or float, an array of these or a struct of these")
+        if isinstance(kind, Struct):
+            return {name: self._zero(k, name, kind) for name, k in kind.fields}
+        zero = self._to(kind[0] if isinstance(kind, tuple) else kind, ("int", self.table.num(0)))  # as for `= 0`
+        return dict.fromkeys(range(kind[1]), zero) if isinstance(kind, tuple) else zero
+
+    def _fill(self, store: Store, values: dict):
+        """Store a whole struct or array."""
+        for key, value in values.items():
+            if isinstance(value, dict):
+                self._fill(store[key], value)
+            else:
+                store[key] = value
+                store.written |= {key}
 
     def _keep(self, store, key, value: tuple, node):
         """Store a value (type, node), converted to the type of the place."""
@@ -1039,7 +1191,7 @@ class CFile:
         name = node.name if isinstance(node, c_ast.ArrayRef) else getattr(node, "expr", None)
         if isinstance(name, c_ast.ID):
             at = env.get(name.name)
-            return at.to if isinstance(at, Ref) and at.to in REAL else None
+            return at.to if isinstance(at, Ref) else None
         kind = self._stored(name, env) if isinstance(name, c_ast.StructRef) else None
         return kind[0] if isinstance(kind, tuple) else None
 
@@ -1109,14 +1261,19 @@ class CFile:
             raise Refused(f"{_where(node)}: pointer {node.name} is used after the end of the block of the variable it points to")
         return ref
 
-    def _aim(self, q: Pointer, node, env, st):
-        """q = node, for a local pointer q. What q names then is the same object, with its size. It stays const if the pointer it
-        is made from is const, also where that is only because `stores` found no write through it."""
+    def _chosen(self, node, env):
+        """The arm of ?: (also in an arm) that this path takes, for a value that is a pointer or a struct."""
         while isinstance(node, c_ast.TernaryOp):  # with equal arms the compiler may leave the condition out
             same = _text(node.iftrue) == _text(node.iffalse)
             if not self.path_now:
                 raise Refused(f"{_where(node)}: expression of kind TernaryOp")
             node = node.iftrue if self._condition(node.cond, env, same) else node.iffalse
+        return node
+
+    def _aim(self, q: Pointer, node, env, st):
+        """q = node, for a local pointer q. What q names then is the same object, with its size. It stays const if the pointer it
+        is made from is const, also where that is only because `stores` found no write through it."""
+        node = self._chosen(node, env)
         name = _text(st.lvalue) if isinstance(st, c_ast.Assignment) else st.name
         address = isinstance(node, c_ast.UnaryOp) and node.op == "&" and isinstance(node.expr, c_ast.ID)
         if not address and not isinstance(node, c_ast.ID):
@@ -1182,6 +1339,8 @@ class CFile:
                 store = base.store
             elif isinstance(node.name, c_ast.ID):
                 store = env.get(node.name.name)
+                if write and isinstance(store, Store) and store.const:
+                    raise Refused(f"{_where(node)}: write to {node.name.name}, which is const")
             else:
                 inner, key = self._place(node.name, env, write)
                 store = inner[key]
