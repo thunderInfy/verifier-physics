@@ -67,6 +67,8 @@ SL, SR and S* are the code's own unless stated. Outside G, a failure of H3, H5 o
   H10 can fail. FACT for unequal states: (i) SL <= uL-aL and SR >= uR+aR; (ii) whether they bound the exact solution's
   speeds. (ii) fails even for min(uL-aL, uR-aR): g = 5/3, WL = (5/3,0,0,1), WR = (380/3,-9/8,0,19/4) has a left
   shock at -2, while SL = -11/8. Decided: all states or witness. Prediction: equal states hold, (i) holds, (ii) fails.
+  (Added 29 December 2026, still before any formula was seen: a witness needs the speeds the compiled code computed, by
+  point 5 of "Our reading at the witness" in rule 6.)
 - **H9 Positive star states. FACT.** Star states only. Density: with SL < uL and SR > uR, the star density of the path in
   use is positive; both are positive in G. Internal energy, with d = S*-uK and w = SK-uK: `eK + d pK/(rhoK w) + d^2/2 > 0`.
   This holds for every S* exactly when `w^2 > (g-1) pK/(2 rhoK) = (g-1)/(2g) aK^2`, so |w| >= aK is enough. The pressure
@@ -190,14 +192,16 @@ p), a direction 0 or 1 and a sampling position x/t; g fixed at compile time; flo
 an adaptive speed estimate; a separate route for vacuum, tested first. Paths, counted by hand and not measured: 3653 =
 224 x 16 (speed estimator x sampler) + 3 x 23 (vacuum test x vacuum solution). The factoring is ours.
 
-The text above is unchanged, except for the pointer in its first paragraph. Where the two disagree, this section holds.
+The text above is unchanged, except for the pointer in its first paragraph and the dated note in H8. Where the two disagree,
+this section holds.
 **(+)** marks a point we added because the rule was wrong or incomplete without it.
 
 ### Rules
 
 **1. Build.** *New.* Verdicts are for the main build only: its own makefile and flags, g = 5/3, adaptive estimate on,
-floors 1e-6. **Added 29 December 2026, still before any formula was seen.** The second build of rule 6, H13, gets no verdict
-of its own. It can only keep a witness from counting.
+floors 1e-6. **Added 29 December 2026, still before any formula was seen.** The second build of rule 6 gets no verdict
+of its own. It can only keep a witness from counting or block the audit. The copy in double (rules 5 and 6) gets none either.
+It can do the same two things, and without it a verdict that needs it is UNKNOWN.
 
 **2. Pieces.** *Replaces "each path of the whole function" as the unit we read.* The reader handles 256 paths, so we
 read four pieces: speed estimator, sampler, vacuum test, vacuum solution.
@@ -254,7 +258,27 @@ operations as the compiled code, or the test does not pass.
   meets inf or NaN are skipped", which would hide a wrong reading where only the C gives inf or NaN.
 - A skipped input confirms nothing. It does not count as a hit of its path, and the second reading gives no C value there
   for rule 6. This is about our reading only. A witness is judged by rule 6 and is not an input of this test: under H13,
-  inf or NaN from the C can still confirm it, as that rule says.
+  inf or NaN from the C can still confirm it, as that rule says. **Added 29 December 2026, still before any
+  formula was seen:** our reading is compared with the C at the witness too, inf and NaN included, by "Our reading at the
+  witness" in rule 6.
+- **The test is also run in double.** **Added 29 December 2026, still before any formula was seen.** The test is run a
+  third time, on the copy of the source in double described in point 3 of "Our reading at the witness" (rule 6), with our
+  second reading also carried out in double, on the same inputs. It must pass there too, with the same treatment of inf, NaN
+  and zero. A mismatch blocks the audit until it is explained. Why: a term that float loses at ordinary inputs passes the
+  float test everywhere. Then not only a FAULT but also a VERIFIED would be about the wrong formula. Example:
+  `(u - a) + 1e12f*((1.0f + 1e-12f*a) - 1.0f)` read as `u - a` gives no mismatch in float on 20,000 inputs, and 12,846 in
+  double (gcc 13.3, -O2).
+  - *Paths.* An input that hits an equality branch in float often misses it in double. So inputs are also drawn for the
+    reading in double, besides the float inputs. A path hit in float but not in double does not block; the report prints "not
+    checked in double" for it. Only a mismatch blocks. The demand that every path is hit stays for float only.
+  - *Same reading.* The reading in double is the same second reading with its types changed: each operation in double, each
+    constant from its exact decimal. The double source is not read again, because that would check another reading than the
+    one the verdict uses.
+  - *The conversion* of the source works on the tokens after preprocessing, so constants from headers and `-D` are covered. A
+    float function with no known double version stops the conversion, and the report names it. Then what needed the check in
+    double is UNKNOWN: every VERIFIED about the C, and every witness.
+  - In "Joining the pieces" this third run belongs to (ii-a). (ii-b) stays in float: a mismatch there is a fault in the code
+    and does not block the audit.
 
 **6. When a witness counts on float C.** *Replaces "A violation below 1e-6 relative is not a counterexample".* The inputs
 are exact floats. Per output row:
@@ -268,13 +292,84 @@ R has a floor because |C - formula| can be 0 by luck. D > 0 is asked because a r
 counts, |C - textbook| >= 0.99 D: the compiled code shows the mistake. If none counts, the verdict for the C is UNKNOWN,
 with the exact difference in the formula beside it. Never VERIFIED.
 
+**Our reading at the witness.** **Added 29 December 2026, still before any formula was seen.** The states of the bit-for-bit
+test are not the states of the witnesses, so a wrong reading could be hidden there. Before a state is used as a witness, for
+any property, our rounded reading (the second reading of rule 5) is compared with the compiled C at that state.
+
+*The IEEE build* is the audited build plus `-fno-finite-math-only` and `-fsigned-zeros`, both after the audited flags,
+because the last one wins. It is the audited build itself only if that build neither assumes finite math nor has
+`-fno-signed-zeros`, alone or through a flag that implies it, such as `-ffast-math`. *The same output* means the same bits
+(either zero is accepted), or inf or NaN in both.
+
+1. *Our reading meets no inf or NaN at any step.* The audited build must give the same bits (either zero is accepted).
+   Otherwise the audit is blocked until the difference is explained. If the IEEE build gives inf or NaN there, the witness
+   does not count: UNKNOWN, both outputs reported.
+2. *Our reading meets inf or NaN at some step.* It is carried on to the outputs by the IEEE rules.
+   - If our tool cannot do that: UNKNOWN. The audit is not blocked.
+   - `fminf` and `fmaxf` of +0 and -0 may return either zero. If our reading divides by such a zero and the outputs depend on
+     which one it is: UNKNOWN. The audit is not blocked.
+   - The IEEE build must give the same output as our reading. Otherwise the audit is blocked. We compare with this build
+     because the audited flags let the compiler assume that inf and NaN never occur and ignore the sign of a zero, so
+     there the audited build may differ without any misreading.
+   - Then the audited build must give the same output as the IEEE build, also where both are finite. Otherwise the witness
+     does not count: UNKNOWN, both outputs reported.
+3. *The same check in double, for every witness.* Double is compared with double everywhere, never with float: in double the
+   witness may take another path.
+   - The copy: in the tokens of the source after preprocessing, `float` is replaced by `double`, the `f` is taken off
+     constants, and each float math function is replaced by its double version. Nothing else is changed. It is compiled with
+     the flags of the IEEE build. If a float function has no known double version, there is no copy: UNKNOWN, and the report
+     names the function.
+   - Our reading in double is the second reading of rule 5 with its types changed: each operation in double, each constant
+     from its exact decimal. The copy is not read again.
+   - At the same input floats the two must give the same output. For H8, H9 and H14, and any other case of point 5, the
+     values that point 5 names must be the same too. Otherwise the witness does not count: UNKNOWN. The audit is not blocked.
+   - If our reading in double meets inf or NaN, it is carried on as in point 2, and the first two cases there are UNKNOWN
+     here too.
+   - This finds a term that we overlooked and that float loses, by rounding, underflow or overflow, at run time or in the
+     compiler. A term that double loses too is not found.
+4. *A witness for "undefined" (H13, V3) also needs the IEEE exception flags*, whether the output is inf, NaN, or finite and
+   off by the rule. A small C driver clears them just before the call and reads them just after (`feclearexcept`,
+   `fetestexcept`); in Python, converting the arguments can raise flags. In both builds DIVBYZERO or INVALID must be raised,
+   and neither OVERFLOW nor UNDERFLOW. Otherwise UNKNOWN. For finite inputs and without overflow or division by zero, the
+   first inf or NaN can only come from an operation that is undefined at finite operands.
+   - The flags are an extra condition, not a proof. They do not say which operation raised them, and INVALID also comes
+     from a cast of a too large float to int. Our reading must still have the exact zero denominator, or the undefined root
+     or power, on its path.
+   - A constant that becomes 0 or inf when compiled leaves no flag. If one is on the path: UNKNOWN.
+   - INEXACT is printed, not required. If it is absent, nothing was rounded at run time. That does not show that the zero is
+     exact: the compiler rounds constants, and sums of constants, without a flag.
+   - If the output is finite, that the C used the undefined operation rests on our reading. The report says so.
+5. *Whatever a verdict is computed from is compared with the C.* Some values never reach the output: at equal states with
+   u > a the flux is FL whatever SL is. We know three such cases, H8, H9 and H14; whoever writes the judge lists any others.
+   There the speeds, or the star values, are taken as the compiled code computed them at the witness. They must have the same
+   bits as our second reading. Otherwise the audit is blocked.
+   - They come from a direct call of the estimator, if it is a function of its own, or from a copy of the source that stores
+     them, compiled with the audited command. If neither is possible: UNKNOWN.
+   - The copy may only have added lines (checked by a diff). Its outputs must have the same bits as the audited build at the
+     witness and on the inputs of rule 5. Equal outputs cannot show that the stored value is the original one, exactly at the
+     states where it is not used. That rests on the added lines and the same flags.
+   - The values are compared in double too, because the outputs do not show SL at a supersonic equal state in double either.
+     With SL read as in the example of rule 5, at u = 3, a = 1, the output is 9 in both, but SL is 2 in our reading and
+     3.00009 in the double source. So for H8, H9 and H14 the values stored by the double copy of point 3, with the same added
+     lines (or returned by its estimator, called directly), are compared with our reading in double. A difference there means
+     UNKNOWN. The audit is not blocked.
+   - `C_margin` of `inequality` is computed from the values of the audited build, never from those in double.
+6. The remark "rounding" (inf or NaN from the C where the exact formula has a value) is made only after 1 and 2 have passed.
+
+What stays open: a term that we overlooked and that double loses too. For REFUTED this is about the witness: with
+`x/(d + (1.0f + 1e-20f))` read as `x/(d + 1)`, d = -1 passes every check. Every REFUTED says "an overlooked term lost to
+rounding in double is not excluded". A VERIFIED is about our reading. The bit-for-bit test compares that reading with the C
+only at the inputs tried, so a term that double loses at every one of them is not found. On a path "not checked in double",
+a term that float loses at every input tried is not found either.
+
 - **Vacuum route.** It has no SL, SR. We use the largest size among the exact wave speeds uL-aL, uL+2aL/(g-1),
   uR-2aR/(g-1), uR+aR. With one side vacuum, only the two speeds of the gas side, and U = F = 0 on the empty side. With
   both, the flux is exactly 0 and S = 0, so a nonzero formula counts when the C reproduces it to D/100. **(+)** If the code
   and the exact condition disagree about vacuum, we take the largest size over both sets of speeds.
 - **Inequalities (H8, H9, H14).** The amount of the violation replaces D, and S is the sum of the sizes of the terms
-  compared. **(+)** The C value of a quantity that is not an output comes from the second reading of rule 5, once that
-  reading is bit for bit right. A strict inequality that fails only by equality has D = 0 and does not count.
+  compared. **(+)** The C value of a quantity that is not an output is the one the compiled code computed, by point 5 of "Our
+  reading at the witness". **Changed 29 December 2026, still before any formula was seen:** it was taken from the second
+  reading of rule 5. A strict inequality that fails only by equality has D = 0 and does not count.
 - **H13.** An exact zero denominator in the formula, and the C gives inf or NaN or a value off by this rule; otherwise
   "formula only". **(+)** The formula has no value there, so here `D = |C - textbook|` and `R = 2^-24 S`.
   **Corrected 29 December 2026, still before any formula was seen:** this needs a textbook value, and outside G the
@@ -283,14 +378,15 @@ with the exact difference in the formula beside it. Never VERIFIED.
   undefined if the exponent as stored is not whole. **Corrected 29 December 2026, still before any formula was seen:**
   2/(g-1) is 3 for g = 5/3 but may not be exactly 3 in float, depending on how it is computed. With g stored as float it
   is 3.0000002; computed in double and then stored as float it is exactly 3. `powf` of a negative number gives NaN when
-  the stored exponent is not whole. inf or NaN where the exact formula has a value is rounding: a remark.
+  the stored exponent is not whole. inf or NaN where the exact formula has a value is rounding: a remark, but only
+  after "Our reading at the witness" above (added 29 December 2026).
   **Added 29 December 2026, still before any formula was seen.** `-ffinite-math-only` lets the compiler assume that inf and
   NaN never occur. If the audited build uses it, or a flag that implies it, such as `-ffast-math`:
-  - inf or NaN from the C confirms an exact zero denominator only if it appears both in the audited build and in the same
-    build without that assumption (the same flags plus `-fno-finite-math-only`). The same holds for an undefined power (V3).
-  - If it appears in only one of the two, H13 (or V3) is UNKNOWN for that witness, and we report both outputs. This holds
-    even if the finite value of the other build is off by this rule. If both values are finite, the rule above applies to
-    the audited build.
+  - inf or NaN from the C confirms an exact zero denominator, or an undefined power (V3), only by "Our reading at the
+    witness" above: the audited build and the IEEE build give the same output, and the flags of point 4 are right.
+  - If both values are finite and the same, the rule above applies, with the same flags. If they differ: UNKNOWN.
+    **Changed 29 December 2026, still before any formula was seen:** this rule was written here for H13 and V3 only,
+    with a second build that kept `-fno-signed-zeros`.
 
   In every build, no verdict rests on a test for inf or NaN inside the compiled C, or on the sign of a zero
   (`-fno-signed-zeros`).
@@ -301,7 +397,10 @@ with the exact difference in the formula beside it. Never VERIFIED.
 - **(+)** Irrational values (a, powers) are enclosed between two fractions; D is then rounded down and R up.
 
 `witness.py` has these rules, `test_witness.py` the tests. (Added 29 December 2026: except the comparison of two builds
-under H13. `undefined` judges one output of one build, so it is called once for each.) TESTED on the textbook in float32:
+in rule 6. `undefined` judges one output of one build, so it is called once for each. "Our reading at the witness" is not
+in `witness.py` either. Its callers check first: the bit-for-bit test of rule 5, the run in double included, before anything
+else; points 1 to 3 before `row`, `rows`, `counts`, `undefined`, `inequality` and `jump`, for `jump` at both x0 and x1;
+point 4 before `undefined`; point 5, in float and in double, before `inequality`.) TESTED on the textbook in float32:
 no counted witness in 2000 star states and 1500 vacuum states. The largest |C - formula| there was 3.4 and 4.4 times
 2^-24 S, so 100 R leaves room. With g rounded to float the formula differs from the textbook, and that never counts. Every
 planted mistake that H3 sees is counted, except the 1e-12 one.
@@ -320,6 +419,8 @@ is the first; it comes later if the code keeps the speeds in double. The textboo
 6e-5 at k = 2 and 6e-7 at k = 3, so the floor 1e-6 acts for every k >= 3 and the probe may show the floor and not
 rounding. So we also run it in the build without floors, labelled as that build: TESTED, a remark only. The probe states
 do not form vacuum: uR - uL = 2, and the limit is 3(1 + 10^-k).
+**Added 29 December 2026, still before any formula was seen:** here too, inf or NaN from the C is called rounding only
+after points 1 and 2 of "Our reading at the witness" in rule 6 have passed at that state, for the build that is run.
 
 **(+) 10. Which list applies.** The exact vacuum condition decides, not the route the code takes. A state that does not
 form vacuum but is sent to the vacuum route is judged by H3 (and V5 shows it); one that forms vacuum but is sent to the
@@ -337,7 +438,7 @@ every piece comes from the audited file.
 **(ii-a) Joined as the file joins them.** The pieces must equal the compiled entry function bit for bit, with every path
 of every piece hit, except paths shown empty. This tests our reading. A mismatch blocks the audit. Agreement says nothing
 about the code. (Added 29 December 2026: inf, NaN and the sign of a zero are treated as in rule 5, here and in (ii-b). A path
-hit only by skipped inputs is not hit.)
+hit only by skipped inputs is not hit. (ii-a) is also run in double, by rule 5. There not every path has to be hit.)
 
 **(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
 mismatch is a wiring fault in the code: FAULT, with the state. The states of (ii-a) and (ii-b) must have different normal
@@ -714,7 +815,8 @@ region with its own verdicts" by stated properties.*
   treatment and V2 and V3 hold. **FACT** for inputs with rho = 0. Decided: all states, per path. Prediction: holds.
 - **V2 Mirror. FAULT for admissible states.** H7 on the vacuum route. Decided: all states. Prediction: holds.
 - **V3 No undefined operation on the path in use. FAULT for admissible states.** Denominators, roots, and powers of
-  negative numbers (rule 6). Decided: all states or witness. Prediction: holds.
+  negative numbers (rule 6). Decided: all states or witness. Prediction: holds. (Added 29 December 2026: a witness is
+  first checked by "Our reading at the witness" in rule 6, the exception flags included.)
 - **V4 Agreement with the star flux at the border. FACT.** At `uR - uL = 2(aL+aR)/(g-1)` the vacuum flux equals the HLLC
   flux. HLLC is not exact there, so this fails for the textbook too: g = 5/3, WL = (1,-3,0,3/5), WR = (1,3,0,3/5) give the
   exact flux (0,0,0,0) and the HLLC flux (0,-12/5,0,0). We report the size of the jump. Prediction: fails.
