@@ -1,0 +1,661 @@
+"""How the pieces of a flux are joined: checks (i), (ii-a), (ii-b) of PROPERTIES.md, the two builds, and what counts as
+evidence for a division by zero (H13). `judge_join.py` calls this.
+
+A piece is run on numbers in the rounded view, so its result is what the C computes, bit for bit. `joined` runs the entry
+function piece by piece: as the file joins them, or with every argument that is not what its role says replaced.
+"""
+import copy
+import ctypes
+import math
+import os
+import random
+import subprocess
+import sys
+from dataclasses import replace
+from fractions import Fraction as Q
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [p for p in (HERE, os.path.dirname(HERE)) if p not in sys.path]
+
+import branches as b  # noqa: E402
+import pieces as pc  # noqa: E402
+import proofs  # noqa: E402
+import reals as R  # noqa: E402
+import witness  # noqa: E402
+from cvalues import Refused, exact_path, exact_view, nearest  # noqa: E402
+from evaluate import FLAGS, Compiled  # noqa: E402
+from reading import component, inputs, plain  # noqa: E402
+
+FINITE = "-ffinite-math-only"
+NAN = float("nan")
+SPEEDS = ("SL", "S*", "SR")
+OTHER = 0.75                                    # the value of an input with the role "other"
+CLOSE = Q(1, 10**4)                             # relative distance from the vacuum boundary where rounding may decide
+
+
+# the builds --------------------------------------------------------------------------------------------------------
+def gcc_version():
+    return subprocess.run(["gcc", "--version"], capture_output=True, text=True, check=True).stdout.splitlines()[0]
+
+
+def audited_flags(m):
+    return list(m["build"]) if m["build"] is not None else [*FLAGS, *m["cfile"].cflags]
+
+
+def rebuilt(code, folder, flags):
+    """The wrapper of `code` compiled again with these flags alone: (the new library, the commands)."""
+    f = code.cfile
+    stem = os.path.splitext(os.path.basename(f.path))[0]
+    source = os.path.join(code.folder, stem + "_wrap.c")
+    home = next(k for k, x in enumerate(f.sources) if f'#include "{x}"' in open(source).read())
+    os.makedirs(folder, exist_ok=True)
+    options = ["gcc", *flags, *f.include, *(f"-D{x}" for x in f.defines), "-fPIC", "-w"]
+    others = [(x, os.path.join(folder, f"other{k}.o")) for k, x in enumerate(f.sources) if k != home]
+    commands = [[*options, "-c", x, "-o", o] for x, o in others]
+    commands.append([*options, "-shared", source, *(o for _, o in others), "-o", os.path.join(folder, stem + ".so"), "-lm"])
+    for c in commands:
+        subprocess.run(c, check=True, capture_output=True, text=True)
+    new = copy.copy(code)
+    new.folder, new.lib = folder, ctypes.CDLL(os.path.join(folder, stem + ".so"))
+    return new, [" ".join(c) for c in commands]
+
+
+def compiled(m, function, fixed, folder, outputs=None, writes=None, test=False):
+    """evaluate.py's build of one function, wherever it is defined."""
+    f = copy.copy(m["cfile"])
+    home = next(k for k, names in enumerate(f.defined) if function in names)
+    order = [home, *(k for k in range(len(f.sources)) if k != home)]
+    f.sources, f.defined = [f.sources[k] for k in order], [f.defined[k] for k in order]
+    code = Compiled(f, [] if test else [function], [function] if test else [], folder, (), outputs=outputs, fixed=fixed,
+                    writes=writes)
+    code.folder = folder
+    return code
+
+
+# the reading of one direction ----------------------------------------------------------------------------------------
+def reading_of(m, d, folder):
+    """The rounded paths of the entry function with its pieces opaque, the pieces, and the builds."""
+    f, E, P = m["cfile"], m["entry"], m["pieces"]
+    by = {x["function"]: n for n, x in P.items() if n != "vacuum_test"}
+    fixed = {E["direction"]: d} if E["direction"] else None
+    entry = f.extract_paths(E["function"], fixed, E["outputs"], list(by))
+    J = {"m": m, "d": d, "table": f.table, "entry": entry, "by": by, "cache": {}, "hits": {}, "folder": folder,
+         "names": sorted(entry["out_names"], key=lambda n: ("rho", "n", "t", "E").index(_row(E["out"][n], d)))}
+    J["pieces"] = pc.read_pieces(f, entry, {x["function"]: x["outputs"] for x in P.values()})
+    for piece in P:
+        if piece != "vacuum_test":
+            _at(J, piece, d)
+    where = os.path.join(folder, f"d{d}")
+    first = compiled(m, E["function"], entry["fixed"], os.path.join(where, "reading"), entry["paths"][0].out_names,
+                     entry["outputs"])
+    J["code"] = {"reading": first}
+    J["commands"] = {}
+    for name, flags in (("audited", audited_flags(m)), ("no finite", [x for x in audited_flags(m) if x != FINITE])):
+        J["code"][name], J["commands"][name] = rebuilt(first, os.path.join(where, name.replace(" ", "_")), flags)
+    flags = {*m["cfile"].cflags, *(m["build"] or ())}
+    used = {f.table.nodes[i][0] for p in entry["paths"] for i in f.table.reach(p.out)}
+    used |= {f.table.nodes[i][0] for rs in J["pieces"].values() for r in rs for p in r["paths"] for i in f.table.reach(p.out)}
+    J["either zero"] = "-fno-signed-zeros" in flags or bool(used & {"fmin", "fmax", "fminf", "fmaxf"})
+    J["test"] = None
+    if T := P.get("vacuum_test"):
+        J["test"] = compiled(m, T["function"], {T["direction"]: d} if T["direction"] else None, os.path.join(where, "test"),
+                             test=True)
+    return J
+
+
+def _row(role, d):
+    part = role.split(".")[1]
+    return part if part in ("rho", "E") else "n" if int(part[1]) == (d or 0) else "t"
+
+
+def _at(J, piece, d):
+    """The piece read for direction d."""
+    F = J["m"]["pieces"][piece]
+    want, done = {F["direction"]: d} if F["direction"] else {}, J["pieces"].setdefault(F["function"], [])
+    for r in done:
+        if r["fixed"] == want:
+            return r
+    done.append(J["m"]["cfile"].extract_paths(F["function"], want or None, F["outputs"]))
+    return done[-1]
+
+
+# running it on numbers -------------------------------------------------------------------------------------------------
+def narrowed(F, kinds, values):
+    return {n: nearest(Q(x), "float" if n in kinds else "double") if not isinstance(x, float) else x for n, x in values.items()}
+
+
+def entry_input(J, WL, WR, at):
+    """The inputs of the entry function for two states (rho, normal, transverse velocity, p), as the C receives them."""
+    F, code = J["m"]["entry"], J["code"]["reading"]
+    env = inputs(F, WL, WR, J["d"], J["m"]["g"], at, {"other": Q(OTHER)})
+    return narrowed(F, code.floats[F["function"]], env)
+
+
+def states_of(F, env, d, g):
+    """The exact states that these inputs are: rounding a conserved state gives another state."""
+    out = []
+    for side in ("left", "right"):
+        got = {r.split(".")[1]: Q(env[n]) for n, r in F["inputs"].items() if r.split(".")[0] == side}
+        k = d or 0
+        u = [got[f"u{i}"] if f"u{i}" in got else got.get(f"m{i}", Q(0)) / got["rho"] for i in (k, 1 - k)]
+        p = got["p"] if "p" in got else (g - 1) * (got["E"] - got["rho"] * (u[0]**2 + u[1]**2) / 2)
+        out.append((got["rho"], u[0], u[1], p))
+    return out
+
+
+def full(code, function, env):
+    return {**{n: NAN for n in code.slots[function][0]}, **env}
+
+
+def call(J, which, env):
+    """The outputs of the compiled entry function: mass, normal and transverse momentum, energy. More, if it wrote more."""
+    code, fn = J["code"][which], J["m"]["entry"]["function"]
+    out = code.call(fn, full(code, fn, env))
+    order = {n: k for k, n in enumerate(J["entry"]["paths"][0].out_names)}
+    return [out[order[n]] for n in J["names"]] + out[len(order):]
+
+
+def same(J, x, y):
+    return len(x) == len(y) and all(b.bits(i) == b.bits(j) or (i == j == 0 and J["either zero"]) for i, j in zip(x, y))
+
+
+def _piece(J, function, result, values):
+    """({output: value}, number of the path taken) of a piece at these inputs."""
+    key = function, tuple(result["fixed"].items()), tuple(sorted(values.items()))
+    if key not in J["cache"]:
+        hit, memo = b.classify(J["table"], result["paths"], values)
+        if len(hit) != 1:
+            raise Refused(f"{function}: {len(hit)} paths are taken at one input")
+        p = result["paths"][hit[0]]
+        J["cache"][key] = dict(zip(p.out_names, b.numbers(J["table"], p.out, values, memo))), hit[0]
+    return J["cache"][key]
+
+
+def _take(J, call):
+    """The reading of the piece for the integers this call passes."""
+    t, found = J["table"], J["pieces"][call.function]
+    given = {n: a.value for a, n in zip(call.arguments, found[0]["parameters"])}
+    return next(r for r in found if all(t.nodes[given[k]] == ("num", v) for k, v in r["fixed"].items()))
+
+
+def joined(J, env, wires=None, route=None, entry=None):
+    """Run the pieces as the entry function joins them: {"out", "path", "hits": [(piece, path)], "est", "route"}.
+
+    wires: {(path, call, input of the piece): the node it should get}, with ("direction") for the integer. route: take the
+    entry path of this route whatever the conditions before its first call say. Raises NotFinite where C meets inf or NaN."""
+    t, paths = J["table"], (entry or J["entry"])["paths"]
+    for k, p in enumerate(paths):
+        kind = route_of(J, p)
+        if route and kind != route:
+            continue
+        env2, memo, start, hits, est = dict(env), {}, 0, [], None
+        stop = False
+        for n, c in enumerate(p.calls):
+            if not (route and n == 0) and not _all(t, p.conditions[start:c.at], env2, memo):
+                stop = True
+                break
+            start, piece, r = c.at, J["by"][c.function], _take(J, c)
+            given, after = pc._bind(t, c, r, {})
+            for name in given:
+                given[name] = (wires or {}).get((k, n, name), given[name])
+            if (wires or {}).get((k, n, "direction")):
+                r = _at(J, piece, J["d"])
+            values = {name: b.numbers(t, [x], env2, memo)[0] for name, x in given.items() if x is not None}
+            out, hit = _piece(J, c.function, r, values)
+            hits.append((piece, tuple(r["fixed"].items()), hit))
+            if piece == "estimator":
+                est = {J["m"]["pieces"]["estimator"]["out"][x]: v for x, v in out.items()}
+            for name, (symbol, before) in after.items():
+                if name in out:
+                    env2[t.nodes[symbol][1]] = out[name]
+                elif before is not None:
+                    env2[t.nodes[symbol][1]] = b.numbers(t, [before], env2, memo)[0]
+        if stop or not (route and not p.calls) and not _all(t, p.conditions[start:], env2, memo):
+            continue
+        order = {n: i for i, n in enumerate(p.out_names)}
+        out = b.numbers(t, [x for _, x in p.needs] + p.out, env2, memo)[len(p.needs):]
+        return {"out": [out[order[n]] for n in J["names"]], "path": k, "hits": hits, "est": est, "route": kind}
+    raise Refused("no path of the entry function is taken")
+
+
+def _all(t, conditions, env, memo):
+    return all((b.side(t, c, env, memo) in b.TRUE[c.op]) == taken for c, taken in conditions)
+
+
+def route_of(J, p):
+    return "hllc" if any(J["by"][c.function] == "estimator" for c in p.calls) else "vacuum"
+
+
+# the states -----------------------------------------------------------------------------------------------------------
+def small(x, lowest=None, grid=64):
+    x = Q(round(Q(x) * grid), grid)
+    return x if lowest is None else max(x, lowest)
+
+
+def some_states(cases, count=150, seed=3):
+    """Pairs of states with different normal and transverse velocities, exact in a float: the given ones on a coarse grid,
+    equal states, strong shocks, vacuum, and random ones."""
+    rng, out = random.Random(seed), []
+    for WL, WR in cases:
+        L, W = ((small(x[0], Q(1, 64)), small(x[1]), small(v), small(x[3], Q(1, 64))) for x, v in ((WL, Q(3, 8)), (WR, Q(-5, 8))))
+        out.append((L, W))
+    for k in range(count):
+        size = rng.choice((1, 1, 4, 12))
+        L, W = ((small(rng.uniform(0.1, 4)), small(size * rng.uniform(-1, 1)), small(rng.uniform(-2, 2)),
+                 small(rng.uniform(0.05, 5) * rng.choice((1, 1, 20)), Q(1, 64))) for _ in "LR")
+        out.append((L, L if k % 10 == 0 else (W[0], W[1], W[2], L[3]) if k % 10 == 1 else W))
+    return out
+
+
+def positions(J, env, F):
+    """Values of x/t that meet every branch of a sampler: each speed itself, and both sides of it."""
+    where = [n for n, r in F["inputs"].items() if r == "position"]
+    if not where:
+        return []
+    try:
+        r = joined(J, env)
+    except (b.NotFinite, Refused):
+        r = None
+    speeds = sorted((r["est"] or {}).values()) if r else []
+    a = [math.sqrt(1.4 * max(W[3], 0) / W[0]) if W[0] > 0 else 0.0 for W in map(lambda W: tuple(map(float, W)), J["now"])]
+    u = [float(W[1]) for W in J["now"]]
+    marks = [u[0] - a[0], u[0] + 3 * a[0], u[1] - 3 * a[1], u[1] + a[1], *speeds]
+    kind = "float" if where[0] in J["code"]["reading"].floats[F["function"]] else "double"
+    more = [*speeds, *((x + y) / 2 for x, y in zip(speeds, speeds[1:])), min(marks) - 1, max(marks) + 1,
+            (u[0] - a[0] + u[0] + 3 * a[0]) / 2, (u[1] + a[1] + u[1] - 3 * a[1]) / 2, (u[0] + 3 * a[0] + u[1] - 3 * a[1]) / 2]
+    return [nearest(Q(x), kind) for x in more]
+
+
+def inputs_for(J, states):
+    """[(env, WL, WR)] with the exact states of the rounded inputs."""
+    F, g, out = J["m"]["entry"], J["m"]["g"], []
+    where = [n for n, r in F["inputs"].items() if r == "position"]
+    for WL, WR in states:
+        env = entry_input(J, WL, WR, Q(0))
+        J["now"] = states_of(F, env, J["d"], g)
+        if not all(W[0] > 0 and W[3] >= 0 for W in J["now"]):
+            continue
+        out.append((env, *J["now"]))
+        for x in positions(J, env, F):
+            out.append(({**env, where[0]: x}, *J["now"]))
+    return out
+
+
+# (ii-a) ---------------------------------------------------------------------------------------------------------------
+def as_joined(J, given, S=None, ordered=False):
+    """(ii-a): the pieces as the file joins them against both builds, bit for bit, every path hit or shown empty.
+
+    ordered: SL < uL and SR > uR is proved, so an argument that needs it may show a path of the sampler empty."""
+    skipped, bad, hit, tested = 0, None, {}, 0
+    for env, WL, WR in given:
+        try:
+            r = joined(J, env)
+        except b.NotFinite:
+            skipped += 1
+            continue
+        hit.setdefault("entry", set()).add(r["path"])
+        for piece, fixed, k in r["hits"]:
+            hit.setdefault((piece, fixed), set()).add(k)
+        tested += 1
+        for name in ("reading", "audited"):
+            got = call(J, name, env)
+            if not same(J, got, r["out"]) and bad is None:
+                bad = {"build": name, "inputs": env, "C": got, "read": r["out"]}
+    J["skipped"] = skipped
+    J["not hit"] = []
+    wanted = {("entry", ()): J["entry"]["paths"]} | {(J["by"][f], tuple(r["fixed"].items())): r["paths"]
+                                                     for f, rs in J["pieces"].items() for r in rs}
+    used = {(J["by"][c.function], tuple(_take(J, c)["fixed"].items())) for p in J["entry"]["paths"] for c in p.calls}
+    counts, open_paths = {}, []
+    for (piece, fixed), paths in wanted.items():
+        if piece != "entry" and (piece, fixed) not in used:
+            continue
+        seen = hit.get("entry" if piece == "entry" else (piece, fixed), set())
+        none = [k for k in range(len(paths)) if k not in seen]
+        why = {k: _empty(J, S, piece, fixed, k, paths[k], ordered) for k in none}
+        counts[piece] = f"{len(seen)} hit, {sum(x is True for x in why.values())} empty, {len(paths)} in all"
+        open_paths += [f"{piece} path {k}: {x}" for k, x in why.items() if x is not True]
+    out = {"tested": tested, "skipped": skipped, "paths": counts}
+    if bad:
+        return {**out, "verdict": "BLOCKED", "reason": f"the pieces as we read them differ from the {bad['build']} build",
+                "witness": bad}
+    if open_paths:
+        return {**out, "verdict": "UNKNOWN", "reason": "not hit and not shown empty: " + "; ".join(open_paths)}
+    return {**out, "verdict": "TESTED", "reason": "bit for bit in both builds, every path hit or shown empty"}
+
+
+def _empty(J, S, piece, fixed, k, path, ordered):
+    """True, or why the path is not shown empty."""
+    if S is None:
+        return "no proof was tried"
+    m, d = J["m"], J["d"]
+    try:
+        if piece == "entry":
+            s, p = proofs.setting(S), plain(exact_path(J["table"], path))
+            n = path.calls[0].at if path.calls else len(p["conds"])
+            return True if not _view(S, p["conds"][:n], s, s["floor"], None) else "no state found"
+        if dict(fixed) != ({m["pieces"][piece]["direction"]: d} if m["pieces"][piece]["direction"] else {}):
+            return "read for another direction"
+        s = proofs.setting(S)
+        if piece == "estimator":
+            for e in S["est"]:
+                if e["paths"] is None or _view(S, e["pre"] + e["paths"][k]["conds"], s, s["novac"], None):
+                    return "no state found"
+            return True
+        F, p = m["pieces"][piece], S["pieces"][piece][k]
+        env = inputs(F, s["WL"], s["WR"], d, s["g"], R.G["sh"], {"SL": s["SL"], "S*": s["Ss"], "SR": s["SR"]})
+        if _view(S, p["conds"], s, s["novac"] if piece == "sampler" else s["vac"], env):
+            return "no state found"
+        return True if piece != "sampler" or ordered else "empty only if SL < uL and SR > uR, which is not proved"
+    except (R.Unproved, R.Undefined, KeyError) as e:
+        return f"no state found, and undecided: {e}"
+
+
+def _view(S, conds, s, facts, env):
+    return proofs.view(S, {"conds": conds, "needs": [], "out": []}, s, facts, env, s["same"])
+
+
+# (i) and (ii-b) --------------------------------------------------------------------------------------------------------
+def arguments(J, S, entry=None):
+    """(i): for every call on every path, what each input of a piece receives against the role it has.
+
+    [{"path", "call", "piece", "name", "role", "ok": True, False or None, "node", "wire", "why"}]"""
+    m, d, t = J["m"], J["d"], J["table"]
+    s, E = proofs.setting(S), m["entry"]
+    here = R.G["sh"] if "position" in E["inputs"].values() else R.F(0)
+    base = inputs(E, s["WL"], s["WR"], d, s["g"], here, {"other": R.G["c0"]})
+    speeds, cache, out = {"SL": s["SL"], "S*": s["Ss"], "SR": s["SR"]}, {}, []
+
+    def value(node, env, sym):
+        """The field element of a node, or the reason why there is none."""
+        key = node, sym
+        if key not in cache:
+            try:
+                x = exact_view(t, [node])[0]
+                got = {v[x] for v, f in R.cases(R.context(), t, [x], env, s["floor"], None, s["same"])
+                       if not proofs.floored(S, R.context(), s, f)}
+                cache[key] = got.pop() if len(got) == 1 else "it has more than one formula"
+            except (R.Unproved, R.Undefined) as e:
+                cache[key] = str(e)
+        return cache[key]
+
+    def wanted(role):
+        if role == "position":
+            return here
+        if role in speeds:
+            return speeds[role]
+        side, _, part = role.partition(".")
+        return component(part, s["WL" if side == "left" else "WR"], d, s["g"]) if side in ("left", "right") else None
+
+    for k, p in enumerate((entry or J["entry"])["paths"]):
+        env, offer, sym = dict(base), [t.var(n, "float" if n in J["code"]["reading"].floats[E["function"]] else "double")
+                                       for n in E["inputs"]], ()
+        for n, c in enumerate(p.calls):
+            piece = J["by"][c.function]
+            F, r = m["pieces"][piece], _take(J, c)
+            given, after = pc._bind(t, c, r, {})
+            rows = [(name, F["inputs"][name], x) for name, x in given.items() if name in F["inputs"] and x is not None]
+            mirror = _mirror(J)
+            nodes = offer + [x for _, _, x in rows]
+            nodes += [y for x in nodes for y in t.substitute([x], mirror) if y != x]
+            if F["direction"] and dict(r["fixed"]).get(F["direction"]) != d:
+                out.append({"path": k, "call": n, "piece": piece, "name": "direction", "role": "direction", "ok": False,
+                            "wire": True, "why": f"it gets {r['fixed'][F['direction']]} where the direction is {d}"})
+            for name, role, x in rows:
+                want = wanted(role)
+                if want is None:
+                    continue                    # "other", and the state between the vacuum solution and its flux
+                now = value(x, env, sym)
+                item = {"path": k, "call": n, "piece": piece, "name": name, "role": role, "node": x, "wire": None, "why": ""}
+                if isinstance(now, str):
+                    item.update(ok=None, why=now)
+                elif now == want:
+                    item["ok"] = True
+                else:
+                    item.update(ok=False, wire=next((y for y in nodes if value(y, env, sym) == want), None),
+                                why="it gets " + pc.text(t, exact_view(t, [x])[0]))
+                out.append(item)
+            for name, (symbol, _) in after.items():
+                role = F["out"].get(name)
+                if piece == "estimator" and role in speeds:
+                    env[t.nodes[symbol][1]] = speeds[role]
+                    offer.append(symbol)
+                    sym = sym + (symbol,)
+    return out
+
+
+def _mirror(J):
+    """{left input: right input and back}, to find what the other side should get."""
+    t, E = J["table"], J["m"]["entry"]
+    by, floats = {r: n for n, r in E["inputs"].items()}, J["code"]["reading"].floats[E["function"]]
+
+    def var(n):
+        return t.var(n, "float" if n in floats else "double")
+
+    out = {}
+    for r, n in by.items():
+        side, _, part = r.partition(".")
+        if side in ("left", "right"):
+            other = by.get({"left": "right", "right": "left"}[side] + "." + part)
+            if other:
+                out[var(n)] = var(other)
+    return out
+
+
+def wires(found):
+    return {(x["path"], x["call"], x["name"]): x["wire"] for x in found if x["ok"] is False and x["wire"] is not None}
+
+
+def named(found):
+    return sorted({f"{x['piece']}: {x['name']} has the role {x['role']}, but {x['why']}" for x in found if x["ok"] is False})
+
+
+def flux_sizes(J, env, WL, WR, est):
+    speeds = [Q(x) for x in (est or {}).values()] or [Q(abs(W[1])) + 4 * Q(math.sqrt(2 * W[3] / W[0])) for W in (WL, WR)]
+    return witness.sizes(WL, WR, J["m"]["g"], speeds)
+
+
+def off(got, want, S):
+    """Two results of the C differ by more than rounding can explain."""
+    if not all(map(math.isfinite, [*got, *want])):
+        return False
+    return any(abs(Q(x) - Q(y)) >= witness.FACTOR * witness.ULP * z and x != y for x, y, z in zip(got, want, S))
+
+
+def as_intended(J, given, found):
+    """(ii-b): the pieces joined as their roles say, against the same compiled function."""
+    m, w = J["m"], wires(found)
+    lost = [x for x in found if x["ok"] is None or (x["ok"] is False and x["wire"] is None)]
+    skipped, tested, small_only, test_open, best = 0, 0, None, None, None
+    for env, WL, WR in given:
+        try:
+            r = joined(J, env, w)
+            route = _wanted_route(J, WL, WR)
+            if route and route != r["route"]:
+                try:
+                    r = joined(J, env, w, route)
+                except Refused as e:
+                    test_open = test_open or {"inputs": env, "why": str(e)}
+                    continue
+        except b.NotFinite:
+            skipped += 1
+            continue
+        tested += 1
+        for name in ("reading", "audited"):
+            got = call(J, name, env)
+            if same(J, got, r["out"]):
+                continue
+            S = flux_sizes(J, env, WL, WR, r["est"])
+            item = {"build": name, "inputs": env, "WL": WL, "WR": WR, "C": got, "intended": r["out"]}
+            if off(got, r["out"], S):
+                size = max(abs(Q(x) - Q(y)) / z for x, y, z in zip(got, r["out"], S) if z)
+                if best is None or size > best[0]:
+                    best = size, item
+            else:
+                small_only = small_only or item
+    out = {"tested": tested, "skipped": skipped}
+    if best:
+        why = named(found) or ["the vacuum test decides something else than its piece says at the intended arguments"]
+        return {**out, "verdict": "FAULT", "reason": "; ".join(why), "witness": best[1]}
+    if lost:
+        return {**out, "verdict": "UNKNOWN", "reason": "not joined as intended: " + "; ".join(sorted(
+            {f"{x['piece']} {x['name']} ({x['role']}): {x['why']}" for x in lost}))}
+    if test_open:
+        return {**out, "verdict": "UNKNOWN", "reason": f"the vacuum route could not be run: {test_open['why']}"}
+    if small_only:
+        return {**out, "verdict": "UNKNOWN", "reason": "it differs, but not by more than rounding can explain",
+                "witness": small_only}
+    if w:
+        return {**out, "verdict": "UNKNOWN", "reason": "an argument is not what its role says, but no state shows it: "
+                                                       + "; ".join(named(found))}
+    return {**out, "verdict": "TESTED", "reason": "bit for bit in both builds"}
+
+
+def _wanted_route(J, WL, WR):
+    """The route the vacuum test's piece asks for at the intended arguments. None: no test, or too near the boundary."""
+    if J["test"] is None:
+        return None
+    m, F = J["m"], J["m"]["pieces"]["vacuum_test"]
+    aL, aR = (math.sqrt(float(m["g"] * W[3] / W[0])) for W in (WL, WR))
+    front, dv = 2 * (aL + aR) / float(m["g"] - 1), float(WR[1] - WL[1])
+    if abs(front - dv) <= CLOSE * (abs(front) + abs(dv) + 1):
+        return None
+    env = narrowed(F, J["test"].floats[F["function"]], inputs(F, WL, WR, J["d"], m["g"], Q(0), {"other": Q(OTHER)}))
+    says = J["test"].check(F["function"], full(J["test"], F["function"], env))
+    return "vacuum" if says == F["one_is_vacuum"] else "hllc"
+
+
+def judge_arguments(found, intended):
+    """The verdict of (i)."""
+    wrong, open_ones = named(found), sorted({f"{x['piece']} {x['name']}: {x['why']}" for x in found if x["ok"] is None})
+    if wrong:
+        shown = intended["verdict"] == "FAULT"
+        return {"verdict": "FAULT" if shown else "UNKNOWN",
+                "reason": "; ".join(wrong) + ("" if shown else " (no state shows that it changes the flux)")}
+    if open_ones:
+        return {"verdict": "UNKNOWN", "reason": "; ".join(open_ones)}
+    return {"verdict": "VERIFIED", "reason": f"all {len(found)} arguments are what their roles say"}
+
+
+# (iii) wiring plants ---------------------------------------------------------------------------------------------------
+def _new_arguments(J, c, change):
+    """The call with other nodes. change: (input name, role, node, {role: node}) -> node."""
+    F, r = J["m"]["pieces"][J["by"][c.function]], _take(J, c)
+    given, _ = pc._bind(J["table"], c, r, {})
+    roles = {F["inputs"][n]: x for n, x in given.items() if n in F["inputs"] and x is not None}
+
+    def new(name, x):
+        return change(F["inputs"][name], x, roles) if x is not None and name in F["inputs"] else x
+
+    out = []
+    for a, param in zip(c.arguments, r["parameters"]):
+        if a.value is not None and param not in r["fixed"]:
+            out.append(replace(a, value=new(param, a.value)))
+        else:
+            out.append(replace(a, before={k: new(param + k[len(a.name):], x) for k, x in a.before.items()}))
+    return replace(c, arguments=out)
+
+
+def swapped(one, two):
+    """A change of arguments that exchanges two roles, or two sides ("left", "right")."""
+    def change(role, x, roles):
+        head, dot, part = role.partition(".")
+        other = {one: two, two: one}.get(head)
+        return roles.get(other + dot + part, x) if other else x
+    return change
+
+
+def instead(role, by):
+    def change(r, x, roles):
+        return by(roles) if r == role else x
+    return change
+
+
+def wiring_plants(J):
+    """[(name, piece, change)]; change None: the wrong direction."""
+    t, out = J["table"], []
+    for piece, F in J["m"]["pieces"].items():
+        if piece in ("vacuum_test", "state_to_flux"):
+            continue
+        out.append((f"{piece}: left and right state exchanged", piece, swapped("left", "right")))
+        if piece == "sampler":
+            out.append(("sampler: SL and SR exchanged", piece, swapped("SL", "SR")))
+            if "S*" in F["inputs"].values():
+                out.append(("sampler: S* in place of SR", piece, instead("SR", lambda roles: roles["S*"])))
+        if "position" in F["inputs"].values():
+            out.append((f"{piece}: sampling position replaced by 0", piece, instead("position", lambda roles: t.num(0))))
+        if F["direction"] and J["m"]["directions"]:
+            out.append((f"{piece}: wrong direction", piece, None))
+    return out
+
+
+def planted(J, piece, change):
+    """The entry function as we read it, with the calls of one piece changed."""
+    F, t, d, paths = J["m"]["pieces"][piece], J["table"], J["d"], []
+    wrong = next((x for x in J["m"]["directions"] or () if x != d), None)
+    if change is None:
+        _at(J, piece, wrong)
+    for p in J["entry"]["paths"]:
+        calls = []
+        for c in p.calls:
+            if J["by"][c.function] == piece:
+                if change is None:
+                    names = J["pieces"][c.function][0]["parameters"]
+                    c = replace(c, arguments=[replace(a, value=t.num(wrong)) if n == F["direction"] else a
+                                              for a, n in zip(c.arguments, names)])
+                else:
+                    c = _new_arguments(J, c, change)
+            calls.append(c)
+        paths.append(replace(p, calls=calls))
+    return {**J["entry"], "paths": paths}
+
+
+def plants(J, S, given):
+    """(iii) for the wiring: {plant: {"changes the flux", "seen by", "state"}}."""
+    out = {}
+    for name, piece, change in wiring_plants(J):
+        entry = planted(J, piece, change)
+        found, state, seen = arguments(J, S, entry), None, []
+        if any(x["ok"] is False for x in found):
+            seen.append("(i)")
+        w = wires(found)
+        for env, WL, WR in given:
+            try:
+                now, bad = joined(J, env), joined(J, env, entry=entry)
+            except b.NotFinite:
+                continue
+            if off(bad["out"], now["out"], flux_sizes(J, env, WL, WR, now["est"])):
+                state = env
+                try:
+                    if off(joined(J, env, w, entry=entry)["out"], bad["out"], flux_sizes(J, env, WL, WR, now["est"])):
+                        seen.append("(ii-b)")
+                except b.NotFinite:
+                    pass
+                break
+        out[name] = {"changes the flux": state is not None, "seen by": seen, "state": state}
+    return out
+
+
+# H13 -------------------------------------------------------------------------------------------------------------------
+def division_by_zero(audited, no_finite, textbook=None, S=None):
+    """What the C shows at a state where a formula on the path in use divides by an exact zero: (verdict, reason).
+
+    audited, no_finite: the outputs of the audited build and of the same build without -ffinite-math-only. textbook: the
+    exact flux there, or None if it has no value either; S: the sizes of rule 6. This is the only use of inf or NaN as
+    evidence, and it needs both builds. The other way of rule 6 is a finite value that is off the textbook."""
+    one, two = (any(not math.isfinite(x) for x in out) for out in (audited, no_finite))
+    if one and two:
+        return "FAULT", "inf or NaN comes out of the audited build and of the same build without -ffinite-math-only"
+    if textbook is not None and any(math.isfinite(x) and witness.undefined(x, w, s) for x, w, s in zip(audited, textbook, S)):
+        return "FAULT", "the audited build gives a finite value that is off the textbook flux by the rule"
+    if one or two:
+        return "UNKNOWN", ("inf or NaN comes out of the " + ("audited build" if one else "build without -ffinite-math-only")
+                           + " only, so it is not evidence")
+    return "UNKNOWN", "the formula divides by zero, but neither build shows it"
+
+
+def shown_division(J, env, textbook=None, S=None):
+    """`division_by_zero` at these inputs of the entry function, with both outputs."""
+    outs = call(J, "audited", env), call(J, "no finite", env)
+    verdict, reason = division_by_zero(*outs, textbook, S)
+    return {"verdict": verdict, "reason": reason, "witness": {"inputs": env, "audited": outs[0], "no finite": outs[1]}}
