@@ -126,7 +126,7 @@ REFUSED = [
     ("no value on one path", on("double x, double *f", "f[0] = h(x);", "static double h(double x) { if (x > 0.0) return x; }"), {}, "h returns no value here"),
     ("recursion", on("double x, double *f", "f[0] = h(x);", "static double h(double x) { return h(x); }"), {}, "nested more than 20 deep"),
     ("double as condition", on("double x, double *f", "if (h(x)) f[0] = 1.0; else f[0] = 2.0;", "static double h(double x) { return x; }"), {}, "only comparisons of doubles and own int functions"),
-    ("float result", on("double x, double *f", "f[0] = h(x);", "static float h(double x) { return x; }"), {}, "h returns float"),
+    ("long double result", on("double x, double *f", "f[0] = h(x);", "static long double h(double x) { return x; }"), {}, "h returns long double"),
     # 5 scalar pointers
     ("local not set by the callee", on("double x, double *f", "double t; h(x, &t); f[0] = t;",
                                        "static void h(double x, double *o) { if (x > 0.0) *o = x; }"), {}, "value read before it is set"),
@@ -138,7 +138,7 @@ REFUSED = [
     # 6 globals
     *((f"global {text}", on("double x, double *f", "f[0] = x * K;", text), {}, "K is a global that is not one static const double")
       for text in ("double K = 2.0;", "static double K = 2.0;", "const double K = 2.0;", "static const double K;", "extern const double K;",
-                   "static const float K = 2.0;", "static const double K = sqrt(2.0);", "static const volatile double K = 2.0;")),
+                   "static const long double K = 2.0;", "static const double K = sqrt(2.0);", "static const volatile double K = 2.0;")),
     # 8 pointers that are not const
     ("array never written", on("double *u, double *f", "f[0] = u[0];"), {}, "never writes to u, which is not const; name the expected outputs"),
 ]

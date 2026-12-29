@@ -13,9 +13,10 @@ from collections import Counter
 
 import branches
 from creader import MAX_PATHS
-from cvalues import Comparison, Path, Refused, Table, place
+from cvalues import LEAVES, SINGLE, Comparison, Path, Refused, Table, place
 
 INFIX = {"+": "({} + {})", "-": "({} - {})", "*": "({} * {})", "/": "({} / {})", "neg": "(-{})"}
+INFIX |= {"+f": "({} +f {})", "-f": "({} -f {})", "*f": "({} *f {})", "/f": "({} /f {})", "negf": "(-{})"}  # in float
 
 
 def text(table: Table, root: int) -> str:
@@ -23,7 +24,7 @@ def text(table: Table, root: int) -> str:
     memo = {}
     for i in table.reach([root]):
         op, *a = table.nodes[i]
-        memo[i] = str(a[0]) if op in ("num", "var") else INFIX[op].format(*(memo[j] for j in a)) if op in INFIX \
+        memo[i] = str(a[0]) if op in LEAVES else INFIX[op].format(*(memo[j] for j in a)) if op in INFIX \
             else f"{op}({', '.join(memo[j] for j in a)})"
     return memo[root]
 
@@ -106,11 +107,14 @@ def compose(table: Table, caller: dict, pieces: dict) -> dict:
                     if p.calls:
                         raise Refused(f"{at}: its piece has opaque calls itself; compose that first")
                     inside = {}
-                    for v in table.variables([*p.out, *(x for c, _ in p.conditions for x in (c.left, c.right)),
-                                              *(x for _, x in p.needs)]):
+                    for i in table.reach([*p.out, *(x for c, _ in p.conditions for x in (c.left, c.right)),
+                                          *(x for _, x in p.needs)]):
+                        op, v, *_ = table.nodes[i]
+                        if op != "var":
+                            continue
                         if given.get(v) is None:
                             raise Refused(f"{at}: the piece reads {v}, which is not given")
-                        inside[table.var(v)] = given[v]
+                        inside[i] = given[v]
                     out = dict(zip(p.out_names, table.substitute(p.out, inside), strict=True))
                     if not out.keys() <= after.keys():
                         raise Refused(f"{at}: the piece writes {sorted(out.keys() - after.keys())}, which the cut does not have")
@@ -157,6 +161,7 @@ def differences(one: dict, two: dict) -> list[str]:
 
 def in_terms_of(table: Table, paths: list, target: str, given: dict) -> dict:
     """The output `target` with the formulas of other outputs replaced by symbols. given: {output name: symbol}.
+    A formula in float is replaced by a float symbol, so the result still has both views.
 
     On each path: "formula" (a node) and "text"; "inputs", the variables left in it; "shared", the largest values left in
     it that are also computed on the way to a given output; "notes". A given output that is a plain number is not
@@ -170,22 +175,23 @@ def in_terms_of(table: Table, paths: list, target: str, given: dict) -> dict:
         for name, symbol in given.items():
             node = out[name]
             op, *a = table.nodes[node]
-            if op == "num":
+            if op in ("num", "decimal"):
                 notes.append(f"{name} is the number {a[0]}; not replaced")
                 continue
             if op == "var":
                 notes.append(f"{name} is the input {a[0]}; all of its uses are replaced")
             if node in env:
                 notes.append(f"{name} is the same formula as {table.nodes[env[node]][1]}; that symbol is used")
-            env.setdefault(node, table.var(symbol))
+            single = op in SINGLE or "float" in (op, a[-1])
+            env.setdefault(node, table.var(symbol, "float" if single else "double"))
         formula, = table.substitute([out[target]], env)
-        shared, inner = [], {i for i in table.reach(env) if table.nodes[i][0] not in ("num", "var")}
+        shared, inner = [], {i for i in table.reach(env) if table.nodes[i][0] not in LEAVES}
         todo = [formula]
         while todo:
             i = todo.pop()
             if i in inner:
                 shared.append(i)
-            elif table.nodes[i][0] not in ("num", "var"):
+            elif table.nodes[i][0] not in LEAVES:
                 todo += table.nodes[i][1:]
         rows.append({"path": p.name(), "formula": formula, "text": text(table, formula), "notes": notes,
                      "inputs": sorted(table.variables([formula]) - set(given.values())),

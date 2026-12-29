@@ -25,12 +25,15 @@ def nonzero(ring, p) -> bool:
 
 
 def defined(ring, table, nodes) -> bool:
-    """Every denominator is nonzero and every radicand not negative, from the signs of the inputs alone."""
+    """Every denominator is nonzero, every radicand not negative and every base of a power positive, from the signs of
+    the inputs alone."""
     for i in table.reach(nodes):
         op, *a = table.nodes[i]
         if op == "/" and not nonzero(ring, value(ring, table, a[1])[0]):
             return False
         if op == "sqrt" and not ring.nonneg(ring.plain(value(ring, table, a[0]))):
+            return False
+        if op == "pow" and not ring.positive(ring.plain(value(ring, table, a[0]))):
             return False
     return True
 
@@ -42,7 +45,7 @@ def _cleared(ring, table, c, p):
     M is an atom that is not negative or an even power: M >= 0 for all inputs, whatever the divisors looked like before
     they were cancelled. Hence p >= 0 gives p M >= 0 and p = 0 gives p M = 0 wherever c can be evaluated. p M has no
     divisor and only variables as atoms, so it is continuous, and both statements also hold at every limit."""
-    if any(table.nodes[i][0] in ("sqrt", "fmin", "fmax", "fabs") for i in table.reach([c.left, c.right])):
+    if any(table.nodes[i][0] in ("sqrt", "pow", "fmin", "fmax", "fabs") for i in table.reach([c.left, c.right])):
         return None
     low: dict = {}
     for m in p:
@@ -238,6 +241,8 @@ def surface(ring, table, left, right) -> list:
             inside.append(("a divisor is not 0", (value(ring, table, a[1])[0], "!=")))
         elif op == "sqrt":
             inside.append(("a radicand is not negative", (ring.plain(value(ring, table, a[0])), ">=")))
+        elif op == "pow":
+            inside.append(("a base is positive", (ring.plain(value(ring, table, a[0])), ">")))
     return [[("the two sides are equal", (ring.fadd(value(ring, table, x), value(ring, table, y), -1)[0], "="))] + inside
             for x, y in zero_sets(table, left, right)]
 
@@ -269,15 +274,19 @@ def vanishes(ring, d, facts, depth=3) -> bool:
 
 def agree(ring, table, parts, facts, outs) -> str:
     """'' if every pair of outputs is shown defined and equal where one of parts and all facts hold, else the reason."""
-    needs = [table.nodes[i] for i in table.reach([n for pair in outs for n in pair]) if table.nodes[i][0] in ("/", "sqrt")]
+    reach = table.reach([n for pair in outs for n in pair])
+    needs = [table.nodes[i] for i in reach if table.nodes[i][0] in ("/", "sqrt", "pow")]
     try:
         for part in parts:
             here = facts + [f for _, f in part]
             for op, *args in needs:
-                num, den = value(ring, table, args[-1])
+                num, den = value(ring, table, args[0] if op == "pow" else args[-1])
                 if op == "/":
                     if not nonzero(ring, num) and not infeasible(ring, here + [(num, "=")]):
                         return f"the denominator {ring.show(num)} is not shown to be nonzero there"
+                elif op == "pow":
+                    if den != ONE or not (ring.positive(num) or infeasible(ring, here + [(ring.scale(num, -1), ">=")])):
+                        return f"the base {ring.show(num)} is not shown to be positive there"
                 elif den != ONE or not (ring.nonneg(num) or infeasible(ring, here + [(ring.scale(num, -1), ">")])):
                     return f"the radicand {ring.show(num)} is not shown to be non-negative there"
             for a, b in outs:

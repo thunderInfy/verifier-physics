@@ -149,6 +149,7 @@ void member(const given *a, result *o) { given t; t.x = a->x; t.x /= a->y; t.x -
 void cast_literal(double x, double *o) { o[0] = (double)1 / 3 * x; o[1] = x * (double)-3; o[2] = x + (double)0; }
 void cast_double(double x, double y, double *o) { o[0] = (double)x * y; o[1] = (double)(x * y) / (double)(double)y; }
 void cast_minus(double x, double *o) { o[0] = -(double)0 + x; o[1] = -(double)x; o[2] = (double)-0.0 * x; }
+void cast_float(double x, double *o) { o[0] = (float)x; o[1] = (float)(x / 3) * x; }
 """
 
 
@@ -223,8 +224,8 @@ REFUSED = [
     ("size is a name", on("double n, double *f", "f[0] = n;", "#define N (1+1)\nstatic void g(double u[N]) { }")
      .replace("f[0] = n;", "g(f); f[0] = n;"), "size 1 \\+ 1 is not a decimal"),
     ("static size", on("const double u[static 3], double *f", "f[0] = u[0];"), "line 6: parameter u of f is not"),
-    ("float array", on("const float *u, double *f", "f[0] = u[0];"), "line 6: parameter u of f is not"),
-    ("float", on("float x, double *f", "f[0] = x;"), "line 6: parameter x of f is not"),
+    ("long double array", on("const long double *u, double *f", "f[0] = u[0];"), "line 6: parameter u of f is not"),
+    ("long double", on("long double x, double *f", "f[0] = x;"), "line 6: parameter x of f is not"),
     ("integer parameter", on("int x, double *f", "f[0] = x;"), "line 6: parameter x of f is not"),
     ("volatile", on("volatile double *u, double *f", "f[0] = u[0];"), "line 6: parameter u of f is not"),
     ("pointer to pointer", on("double **u, double *f", "f[0] = u[0][0];"), "line 6: parameter u of f is not"),
@@ -255,7 +256,6 @@ REFUSED = [
     ("increment", on("double x, double *f", "x++; f[0] = x;"), "line 7: statement of kind UnaryOp"),
     ("cast of integer arithmetic", on("double x, double *f", "f[0] = x * (double)(1 / 2);"), "line 7: integer arithmetic"),
     ("cast to int", on("double x, double *f", "f[0] = (int)x;"), "line 7: cast to int"),
-    ("cast to float", on("double x, double *f", "f[0] = (float)x;"), "line 7: cast to float"),
     ("cast to long double", on("double x, double *f", "f[0] = (long double)x * x;"), "line 7: cast to long double"),
     ("cast to a pointer", on("double x, double *f", "f[0] = x; g((double *)f);", "static void g(double *f) { f[0] = 1.0; }"),
      "line 7: pointer argument that is neither"),
@@ -312,29 +312,32 @@ def changed_reader(old, new):
     return module
 
 
-COMPOUND = "value = self._arithmetic(st.op[0], self._double(st.lvalue, env), value)"
+COMPOUND = "value = self._arithmetic(st.op[0], self._expr(st.lvalue, env), value)"
+ELEMENT = 'self.table.var(f"{base.store.root}[{i}]", base.store.element)'
 UNKNOWN_CALL = "            if fn in MATH:\n                raise Refused(f\"{_where(st)}: the value of"
 FAULTS = [  # (name, text of the reader, planted text, function that shows it or C text of a function f)
     ("1 a called function changes the caller's double", "out.append([value])",
      "out.append(env[a.name] if isinstance(a, c_ast.ID) else [value])", "passed"),
-    ("2 the index is off by one", 'self.table.var(f"{base.store.root}[{i}]")', 'self.table.var(f"{base.store.root}[{max(i - 1, 0)}]")',
+    ("2 the index is off by one", ELEMENT, 'self.table.var(f"{base.store.root}[{max(i - 1, 0)}]", base.store.element)',
      "sized"),
-    ("2 an element read before it is written is taken as 0", 'self.table.var(f"{base.store.root}[{i}]")', "self.table.num(0)", "in_place"),
+    ("2 an element read before it is written is taken as 0", ELEMENT, "self.table.num(0)", "in_place"),
     ("2 an element read before it is written is not listed as input", "base.store.read.add(i)", "pass", "in_place"),
     ("2 an element is read as its value from before the call", "if not write and i not in base.store:", "if not write:",
      "read_after_write"),
     ("2 an unwritten element silently gets a value", 'raise Refused(f"{name} never sets {p.element(i)}{label}")',
      "s[i] = self.table.num(0)", on("double x, double *f", "f[0] = x; if (x > 0.0) f[1] = x;")),
     ("3 a *= b + c is read as a * b + c", COMPOUND,
-     "v = st.rvalue; value = self._arithmetic(st.op[0], self._double(st.lvalue, env), value) if not isinstance(v, c_ast.BinaryOp) else "
-     "self._arithmetic(v.op, self._arithmetic(st.op[0], self._double(st.lvalue, env), self._double(v.left, env)), self._double(v.right, env))",
+     "v = st.rvalue; value = self._arithmetic(st.op[0], self._expr(st.lvalue, env), value) if not isinstance(v, c_ast.BinaryOp) else "
+     "self._arithmetic(v.op, self._arithmetic(st.op[0], self._expr(st.lvalue, env), self._expr(v.left, env)), self._expr(v.right, env))",
      "times_sum"),
-    ("3 a -= b is read as b - a", COMPOUND, "value = self._arithmetic(st.op[0], value, self._double(st.lvalue, env))", "minus_difference"),
+    ("3 a -= b is read as b - a", COMPOUND, "value = self._arithmetic(st.op[0], value, self._expr(st.lvalue, env))", "minus_difference"),
     ("3 a += b is read as a = b", 'if st.op != "=":', 'if st.op not in ("=", "+="):', "plus_all"),
     ("4 (double)(1 / 2) is read as 1/2", 'raise Refused(f"{_where(node)}: integer arithmetic")', "pass",
      on("double x, double *f", "f[0] = x * (double)(1 / 2);")),
-    ("4 a cast to float is ignored", 'if self._plain(node.to_type.type) != "double":', "if False:",
-     on("double x, double *f", "f[0] = (float)x;")),
+    ("4 a cast to float is ignored", "return kind, self._to(kind, self._expr(node.expr, env))", "return self._expr(node.expr, env)",
+     "cast_float"),
+    ("4 a cast to long double is ignored", "if kind not in REAL:\n                raise Refused(f\"{_where(node)}: cast to", "if False:\n                raise Refused(f\"{_where(node)}: cast to",
+     on("double x, double *f", "f[0] = (long double)x * x / 3.0;")),
     ("5 the difference from the real headers and options is ignored", "if own.get(at) != theirs.get(at):", "if False:",
      on("double x, double *f", "\n#ifdef __OPTIMIZE__\nf[0] = x;\n#else\nf[0] = -x;\n#endif\n")),
     ("6 a call of an unknown function is skipped", UNKNOWN_CALL,

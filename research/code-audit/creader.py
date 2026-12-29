@@ -1,4 +1,4 @@
-"""A strict reader for C over doubles: straight-line code, and code with branches as a finite list of paths.
+"""A strict reader for C over doubles and floats: straight-line code, and code with branches as a finite list of paths.
 
 The C text goes through `gcc -E` (with the tiny headers written here, so no system header is parsed) and pycparser.
 Function bodies are then executed on symbols. The result is a table of expression nodes, one node per distinct
@@ -9,6 +9,15 @@ Accepted: local doubles, structs of doubles (nested structs and arrays in them t
 + - * /, unary minus, casts to double, `sqrt`, `fabs`, `fmin`, `fmax`, file-scope `static const double`, calls to other
 functions of the source files as a statement or inside an expression, `return` as the last statement. Parameters:
 numbers by value, pointers to structs, and `double *f` or `double u[3]`; `*f` is `f[0]`. `&x` of a local is an argument.
+Everywhere `double` may also be `float`, and `sqrtf`, `fabsf`, `fminf`, `fmaxf` are read.
+
+Types. Each operation is done in the type C uses: float with float (or with an int) in float, anything with a double in
+double. A store, an argument, a return or a cast that makes a float of another type is a node of its own. So one table
+holds the rounded view (cvalues.doubles) and the exact view (cvalues.exact, exact_view), where a decimal literal is the
+decimal. `long double` is refused, and so is a compiler whose FLT_EVAL_METHOD is not 0.
+
+Powers. `extract_paths` reads `pow` and `powf` if the exponent is a constant expression with a rational value. The base
+must be positive (Path.needs), unless the exponent is a whole number; then it must not be 0 if the exponent is negative.
 
 Integers. An `int` is a number known while reading: a literal, a parameter whose value the caller of `extract` fixes,
 a local, `+ - * %` of these, or what an own `int` function returns. It can be an index, and C converts it to double
@@ -26,7 +35,7 @@ sees the value from before the call, so the formulas also hold if they overlap. 
 the files may not refer to the same object if one of them is written to.
 
 `extract` accepts nothing else. `extract_paths` also accepts `if`, `else`, `?:`, blocks with C scope, and `return` in a
-branch. It runs the function once per path. A condition is built from `< <= > >= == !=` between double expressions and
+branch. It runs the function once per path. A condition is built from `< <= > >= == !=` between float expressions and
 calls of own `int` functions with `&& || !`; only the comparisons C would evaluate are recorded, in order. All paths are
 kept, also impossible ones. The formulas are over the reals, where "not a < b" is "a >= b". With NaN that is false in C
 (both are false), so inputs that produce NaN or infinity are outside what the paths describe.
@@ -48,26 +57,36 @@ from fractions import Fraction
 
 from pycparser import c_ast, c_generator, c_parser
 
-from cvalues import (Argument, Call, Comparison, Param, Path, Ref, Refused, Store, Struct, Table, cell, describe, flat,
-                     fresh, leaves, own_lines, place)
+from cvalues import (KINKS, MAX_POWER, Argument, Call, Comparison, Irrational, Param, Path, Ref, Refused, Store, Struct,
+                     Table, cell, describe, exact, exact_view, flat, fresh, leaves, nearest, own_lines, place,
+                     typed_leaves)
 from cvalues import where as _where
 
-__all__ = ["CFile", "Comparison", "Param", "Path", "Refused", "Struct", "Table", "describe", "formula", "leaves"]
+__all__ = ["CFile", "Comparison", "KINKS", "Param", "Path", "Refused", "Struct", "Table", "describe", "formula", "leaves"]
 
 HEADERS = {
-    "math.h": "double sqrt(double); double fabs(double); double fmin(double, double); double fmax(double, double);\n",
+    "math.h": "double sqrt(double); double fabs(double); double fmin(double, double); double fmax(double, double);\n"
+              "float sqrtf(float); float fabsf(float); float fminf(float, float); float fmaxf(float, float);\n"
+              "double pow(double, double); float powf(float, float);\n",
     "stdlib.h": "\n",
     "stdbool.h": "#define bool _Bool\n#define true 1\n#define false 0\n",
     "stddef.h": "#define NULL ((void *)0)\ntypedef unsigned long size_t;\n",
     "stdio.h": "typedef struct audit_file FILE;\n",
 }
 BUILDS = (["-O2", "-fPIC"], ["-O0", "-fPIC"])  # how evaluate.py and branches.py compile the original
-MATH = {"sqrt": 1, "fabs": 1, "fmin": 2, "fmax": 2}
-KINKS = ("fabs", "fmin", "fmax")
+CFLAGS = ("-std=c11", "-O0", "-O2", "-O3", "-ffinite-math-only", "-fno-signed-zeros", "-fsignaling-nans")  # may be added
+MATH = {"sqrt": 1, "fabs": 1, "fmin": 2, "fmax": 2, "pow": 2}
+MATH |= {fn + "f": n for fn, n in MATH.items()}  # the same in float
+REAL = ("double", "float")
 COMPARE = ("<", "<=", ">", ">=", "==", "!=")
 INT = (-2**31, 2**31 - 1)
 MAX_PATHS = 256
 STOP_COUNTING = 4096
+
+
+def _common(a, b):
+    """The type in which C computes with two numbers. None if one is not known."""
+    return None if None in (a, b) else next(k for k in ("double", "float", "int") if k in (a, b))
 
 
 def _text(node) -> str:
@@ -81,11 +100,13 @@ class CFile:
     globals: dict = {}
     opaque: tuple = ()  # functions whose calls are recorded, not read
     inside: str | None = None  # the outermost call inside an expression that is being read
+    textbook = False  # reading a formula, not C code
     unexpected: frozenset = frozenset()  # non-const pointer parameters that are not among the expected outputs
 
-    def __init__(self, path: str, table: Table | None = None, defines=(), sources=(), include=()):
+    def __init__(self, path: str, table: Table | None = None, defines=(), sources=(), include=(), cflags=()):
         """defines: "NAME" or "NAME=VALUE", given to gcc as -D here and wherever the original is compiled. sources: the
-        other C files of the program; include: folders for -I. A name with two meanings is refused, here or when used."""
+        other C files of the program; include: folders for -I. A name with two meanings is refused, here or when used.
+        cflags: options from CFLAGS, given to gcc here and wherever the original is compiled."""
         self.path = os.path.abspath(path)
         self.sources = [self.path, *map(os.path.abspath, sources)]
         self.include = [f"-I{os.path.abspath(d)}" for d in include]
@@ -94,6 +115,16 @@ class CFile:
         for d in self.defines:
             if not re.fullmatch(r"[A-Za-z_]\w*(=[^\n]*)?", d):
                 raise Refused(f"option -D {d!r} is not NAME or NAME=VALUE")
+        self.cflags = list(cflags)
+        for x in self.cflags:
+            if x not in CFLAGS:
+                raise Refused(f"compiler option {x!r} is not one of {' '.join(CFLAGS)}")
+        self.builds = [*BUILDS[0], *self.cflags], [*self.cflags, *BUILDS[1]]
+        for flags in self.builds:
+            r = subprocess.run(["gcc", "-E", "-P", *flags, "-x", "c", "-"], input="__FLT_EVAL_METHOD__",
+                               capture_output=True, text=True)
+            if r.stdout.strip() != "0":
+                raise Refused(f"FLT_EVAL_METHOD is {r.stdout.strip() or 'not known'} with {' '.join(flags)}; only 0 is read")
         if len(set(self.sources)) < len(self.sources):
             raise Refused("a source file is named twice")
         for folder in {*map(os.path.abspath, include), *map(os.path.dirname, self.sources)}:
@@ -107,7 +138,7 @@ class CFile:
         self.prototypes: dict[str, list] = {}
         self.seen: list[dict] = []  # per source file: {function or global: position of its first full declaration}
         self.defined: list[dict] = []  # per source file: {function: position of its definition}
-        self.inexact: list[str] = []  # decimal literals that are not equal to their double
+        self.inexact: list[str] = []  # decimal literals that their type rounds
         self.differs: dict[str, str] = {}  # functions and globals whose text depends on what the stub headers hide
         with tempfile.TemporaryDirectory() as d:
             for name, text in HEADERS.items():
@@ -119,7 +150,7 @@ class CFile:
     def _load(self, source: str, stubs: str):
         options = [f"-D{d}" for d in self.defines]
         r, *real = (subprocess.run(["gcc", "-E", *flags, *self.include, *options, source], capture_output=True, text=True)
-                    for flags in (["-nostdinc", "-I", stubs], *BUILDS))
+                    for flags in ([*self.cflags, "-nostdinc", "-I", stubs], *self.builds))
         for x in (r, *real):
             if x.returncode:
                 raise Refused("gcc -E failed: " + x.stderr.strip()[:400])
@@ -189,18 +220,18 @@ class CFile:
             raise Refused(f"{_where(t)}: type {t.name} is not the same in all source files")
 
     def _member(self, d):
-        """'double', a Struct, the size of an array of doubles, or None if the reader does not know the member."""
+        """'double', 'float', a Struct, (type, size) of an array, or None if the reader does not know the member."""
         if isinstance(d.type, c_ast.ArrayDecl):
-            size = getattr(d.type.dim, "value", "")
-            return int(size) if self._plain(d.type.type) == "double" and re.fullmatch("[1-9][0-9]*", size) else None
+            size, kind = getattr(d.type.dim, "value", ""), self._plain(d.type.type)
+            return (kind, int(size)) if kind in REAL and re.fullmatch("[1-9][0-9]*", size) else None
         return self._plain(d.type)
 
     def _plain(self, t):
-        """'double', a Struct, or None if the type is something else."""
+        """'double', 'float', a Struct, or None if the type is something else."""
         if isinstance(t, c_ast.TypeDecl) and isinstance(t.type, c_ast.IdentifierType) and set(t.quals) <= {"const"}:
             names = t.type.names
-            if names == ["double"]:
-                return "double"
+            if names in (["double"], ["float"]):
+                return names[0]
             if len(names) == 1:
                 return self.structs.get(names[0])
         return None
@@ -231,19 +262,20 @@ class CFile:
             what = f"{_where(p)}: parameter {getattr(p, 'name', '?')} of {name}"
             if pointer and isinstance(kind, Struct) and set(t.quals) <= {"const", "restrict"}:
                 out.append(Param(p.name, kind, "const" in t.type.quals))
-            elif self._int(t) or kind == "double" and not pointer and not array:
-                out.append(Param(p.name, None, True, integer=self._int(t), readonly="const" in t.quals))
-            elif kind == "double" and set(t.quals if pointer else t.dim_quals) <= ({"const"} if pointer else set()):
+            elif self._int(t) or kind in REAL and not pointer and not array:
+                out.append(Param(p.name, None, True, integer=self._int(t), readonly="const" in t.quals, kind=kind or "int"))
+            elif kind in REAL and set(t.quals if pointer else t.dim_quals) <= ({"const"} if pointer else set()):
                 size = self._literal(t.dim, f"{what}: size") if array and t.dim is not None else None
-                out.append(Param(p.name, None, "const" in t.type.quals, True, size))
+                out.append(Param(p.name, None, "const" in t.type.quals, True, size, kind=kind))
             else:
-                raise Refused(f"{what} is not a double, an int, a plain array of doubles, or a pointer to a double or a struct")
+                raise Refused(f"{what} is not a double, float or int, a plain array of doubles or floats, or a pointer to one "
+                              "or to a struct")
         return out
 
     def _returns(self, name: str, decl=None) -> str:
         t = (decl or self._decl(name)).type.type
         names = getattr(getattr(t, "type", None), "names", None)
-        return names[0] if names in (["void"], ["double"], ["int"]) else _text(t)
+        return names[0] if names in (["void"], ["double"], ["float"], ["int"]) else _text(t)
 
     def _declared(self, name: str, caller: str) -> bool:
         """Whether the compiler has seen `name` in full where caller uses it, in every file that has caller."""
@@ -253,7 +285,7 @@ class CFile:
     def _agree(self, fn: str, at):
         """The compiler trusts the declaration it sees, so every one of them must fit the definition."""
         def shape(decl):
-            return self._returns(fn, decl), [(p.struct, p.const, p.array, p.integer) for p in self._params(decl, fn)]
+            return self._returns(fn, decl), [(p.struct, p.const, p.array, p.kind) for p in self._params(decl, fn)]
 
         for d in self.prototypes.get(fn, []):
             if self._returns(fn, d) != self._returns(fn) or d.type.args and shape(d) != shape(self._decl(fn)):
@@ -293,7 +325,7 @@ class CFile:
         fixed: {int parameter: value}; outputs: the pointer parameters expected to be written, None for no check.
         "inputs": (parameter, members or indices read, nothing for a double); "names": the same as symbol names;
         "out_names", "out"; "outputs": the parameters written; "assumes": pairs of parameters that must not overlap;
-        "defines": the -D options; "fixed"."""
+        "defines": the -D options; "cflags"; "fixed"."""
         self.path_now = None
         self._set_up(name, fixed, outputs, ())
         result, outs = self._finish(name, [self._run(name)], [""])
@@ -341,9 +373,9 @@ class CFile:
             if p.struct:
                 args.append(Ref(fresh(p.struct, p.name, self.table, p.name if const else None), const))
             elif p.array:
-                args.append(Ref(Store(None, p.name), const))
+                args.append(Ref(Store(None, p.name, element=p.kind), const))
             else:
-                args.append(cell(self.table.num(self.fixed[p.name]), "int") if p.integer else cell(self.table.var(p.name)))
+                args.append(cell(self.table.num(self.fixed[p.name]) if p.integer else self.table.var(p.name, p.kind), p.kind))
         if self._call(name, args, None) is not None:
             raise Refused(f"{name} returns a value; only output through a pointer is read here")
         for p, a in zip(self.params(name), args):
@@ -398,7 +430,7 @@ class CFile:
         order = [p.name for p in ps]
         assumes = [{"apart": sorted(pair, key=order.index), "why": why} for pair, why in self.assumes.items()]
         return {"parameters": order, "inputs": inputs, "names": names, "out_names": out_names, "assumes": assumes,
-                "defines": list(self.defines), "fixed": dict(self.fixed), "outputs": outputs}, outs
+                "defines": list(self.defines), "cflags": self.cflags, "fixed": dict(self.fixed), "outputs": outputs}, outs
 
     def _touch(self, store, node, write: bool):
         """Note an access to what a parameter of the function under study points to, for the overlap rule."""
@@ -427,24 +459,25 @@ class CFile:
                 out.append(cell(self._known(a, env), "int"))
                 continue
             if not p.struct and not p.array:
-                is_int, value = self._expr(a, env)
-                if is_int and not declared:
-                    raise Refused(f"{_where(st)}: integer argument of {fn}, which is defined later; without a prototype "
-                                  "C would not convert it")
+                kind, value = self._expr(a, env)
+                if not declared and (kind != "double" or p.kind != "double"):
+                    raise Refused(f"{_where(st)}: {'integer' if kind == 'int' else kind} argument of {fn}, which is defined "
+                                  "later; without a prototype C would not convert it to the type of the parameter")
+                value = self._to(p.kind, (kind, value))
                 out.append([value])
                 continue
             ref = self._pointer(a, env)
-            if ref.store.struct != p.struct:
+            if ref.store.struct != p.struct or not p.struct and ref.store.element != p.kind:
                 raise Refused(f"{_where(st)}: argument for {p.name} of {fn} points to another type")
             out.append(Ref(ref.store, ref.const, ref.sizes))
         refs = [a for a in out if isinstance(a, Ref)]
         for x in refs:
             if not x.const and sum(y.store is x.store for y in refs) > 1:
                 raise Refused(f"{_where(st)}: {fn}: a struct or array that is written to is passed twice")
-        return [cell(*a) if isinstance(a, list) else a for a in out]
+        return [cell(*a, p.kind) if isinstance(a, list) else a for p, a in zip(ps, out)]
 
     def _call(self, name, args, at):
-        """args: a Ref for a pointer, a cell for a number. Returns (is_int, node), or None without a returned value."""
+        """args: a Ref for a pointer, a cell for a number. Returns (type, node), or None without a returned value."""
         if name not in self.functions:
             raise Refused(f"no function {name} in the file")
         if name in self.differs:
@@ -474,7 +507,7 @@ class CFile:
         return result
 
     def _value(self, node, fn: str, args: list, env):
-        """(is_int, node) of a call inside an expression. C fixes no order there, so nothing in it may write out."""
+        """(type, node) of a call inside an expression. C fixes no order there, so nothing in it may write out."""
         if fn not in self.functions and fn not in self.opaque:
             raise Refused(f"{_where(node)}: call of {fn} inside an expression, and it is not defined in the file")
         caller = self.running
@@ -484,10 +517,10 @@ class CFile:
         before, self.inside = self.inside, self.inside or f"{fn}, called inside an expression at {_where(node)}"
         if fn not in self.opaque:
             result = self._call(fn, given, node)
-        elif self._returns(fn) == "double":
-            result = False, self._opaque(node, fn, args, given, True)
+        elif self._returns(fn) in REAL:
+            result = self._returns(fn), self._opaque(node, fn, args, given, True)
         else:
-            raise Refused(f"{_where(node)}: the value of {fn}, which is opaque and does not return a double")
+            raise Refused(f"{_where(node)}: the value of {fn}, which is opaque and does not return a double or float")
         self.inside, self.running = before, caller
         if result is None:
             raise Refused(f"{_where(node)}: {fn} returns no value here")
@@ -521,7 +554,7 @@ class CFile:
                     raise Refused(f"{_where(st)}: how many elements {arg.text} has for the opaque {fn} is not known")
                 for i in range(max(sizes)):
                     if i not in a.store:  # the callee may read it, so it counts as an input
-                        a.store[i] = T.var(f"{a.store.root}[{i}]")
+                        a.store[i] = T.var(f"{a.store.root}[{i}]", p.kind)
                         a.store.read.add(i)
                 keys = [f"{arg.name}[{i}]" for i in range(max(sizes))]
                 arg.before = {m: a.store[i] for i, m in enumerate(keys)}
@@ -529,7 +562,8 @@ class CFile:
                 if None in arg.before.values():
                     raise Refused(f"{_where(st)}: {arg.text} is passed to the opaque {fn} before it is set")
                 continue
-            arg.after = {m: T.var(f"{label}.{arg.name}.{m}" if p.struct else f"{label}.{m}") for m in keys}
+            arg.after = {m: T.var(f"{label}.{arg.name}.{m}" if p.struct else f"{label}.{m}", kind)
+                         for m, kind in (typed_leaves(p.struct) if p.struct else [(m, p.kind) for m in keys])}
             writes.append((a.store, fresh(p.struct, a.store.root, T, f"{label}.{arg.name}") if p.struct
                            else dict(enumerate(arg.after.values()))))
         for p, a in [*zip(ps, given)] * 2:  # reads and writes in any order: a written argument is apart from all others
@@ -541,7 +575,7 @@ class CFile:
             store.update(new)
             store.written.update(new)
         now.calls.append(call)
-        call.result = T.var(f"{label}.return") if used else None
+        call.result = T.var(f"{label}.return", self._returns(fn)) if used else None
         return call.result
 
     def _block(self, st, env, name) -> bool:
@@ -569,13 +603,13 @@ class CFile:
         if isinstance(st, c_ast.Decl):
             kind = self._plain(st.type)
             if kind is None and not self._int(st.type) or st.storage:
-                raise Refused(f"{_where(st)}: declaration of {st.name} is not a plain double, int or struct of doubles")
+                raise Refused(f"{_where(st)}: declaration of {st.name} is not a plain double, int or struct, nor a float")
             if st.name in env.maps[0]:
                 raise Refused(f"{_where(st)}: {st.name} is declared twice")
-            if kind == "double" or kind is None:  # in scope, and not set, inside its own initial value
+            if not isinstance(kind, Struct):  # in scope, and not set, inside its own initial value
                 env[st.name] = new = cell(None, kind or "int", "const" in st.type.quals)
                 if st.init is not None:
-                    new[0] = self._double(st.init, env) if kind else self._known(st.init, env)
+                    new[0] = self._to(kind, self._expr(st.init, env)) if kind else self._known(st.init, env)
             elif st.init is None:
                 env[st.name] = fresh(kind, None, self.table)
             else:
@@ -587,15 +621,15 @@ class CFile:
                 e = st.rvalue if st.op == "=" else c_ast.BinaryOp(st.op[0], st.lvalue, st.rvalue, st.coord)
                 env[st.lvalue.name][0] = self._known(e, env)
                 return False
-            value = self._double(st.rvalue, env)
+            value = self._expr(st.rvalue, env)
             if st.op != "=":
-                value = self._arithmetic(st.op[0], self._double(st.lvalue, env), value)
+                value = self._arithmetic(st.op[0], self._expr(st.lvalue, env), value)
             store, key = self._place(st.lvalue, env, write=True)
             if isinstance(store.get(key), dict):
                 raise Refused(f"{_where(st)}: assignment to a whole struct or array")
             store.written.add(key)
             self._touch(store, st, True)
-            store[key] = value
+            store[key] = self._to(store.type_of(key), value)
         elif isinstance(st, c_ast.FuncCall):
             fn, args = self._fn(st)
             if fn in MATH:
@@ -613,11 +647,11 @@ class CFile:
         kind = self._returns(name)
         if (st.expr is None) != (kind == "void"):
             raise Refused(f"{_where(st)}: return with{'' if st.expr else 'out'} a value in {name}, which returns {kind}")
-        if kind not in ("void", "double", "int"):
-            raise Refused(f"{_where(st)}: {name} returns {kind}, not a double or an int")
+        if kind not in ("void", "int", *REAL):
+            raise Refused(f"{_where(st)}: {name} returns {kind}, not a double, float or int")
         if kind == "void":
             return None
-        return (True, self._known(st.expr, env)) if kind == "int" else (False, self._double(st.expr, env))
+        return kind, self._known(st.expr, env) if kind == "int" else self._to(kind, self._expr(st.expr, env))
 
     def _condition(self, node, env) -> bool:
         """The outcome of a condition on the current path. Records each comparison that C evaluates."""
@@ -627,9 +661,11 @@ class CFile:
             left = self._condition(node.left, env)
             return left if left == (node.op == "||") else self._condition(node.right, env)
         if isinstance(node, c_ast.BinaryOp) and node.op in COMPARE:
-            (li, l), (ri, r) = self._expr(node.left, env), self._expr(node.right, env)
-            if li and ri:
+            left, right = self._expr(node.left, env), self._expr(node.right, env)
+            kind = _common(left[0], right[0])
+            if kind == "int":
                 raise Refused(f"{_where(node)}: comparison of integers")
+            l, r = self._to(kind, left), self._to(kind, right)
             seen = self.path_now.conditions
             taken = self.plan[len(seen)] if len(seen) < len(self.plan) else True
             seen.append((Comparison(node.op, l, r, node.coord.line, node.coord.column,
@@ -642,20 +678,48 @@ class CFile:
         what = f"operator {node.op}" if hasattr(node, "op") else f"expression of kind {type(node).__name__}"
         raise Refused(f"{_where(node)}: {what} used as a condition; only comparisons of doubles and own int functions are read")
 
-    def _is_int(self, node, env) -> bool:
-        """The C type of a number expression, which for ?: depends on both arms."""
+    def _kind(self, node, env):
+        """The C type of a number expression without reading it: "double", "float", "int", None if it is not known. For ?:
+        it depends on both arms, and only one is read on a path."""
+        if isinstance(node, c_ast.Constant):
+            return node.type if node.type in ("int", *REAL) else None
+        if isinstance(node, c_ast.Cast):
+            return self._plain(node.to_type.type)
         if isinstance(node, c_ast.TernaryOp):
-            return self._is_int(node.iftrue, env) and self._is_int(node.iffalse, env)
-        if isinstance(node, c_ast.UnaryOp):
-            return node.op in ("-", "+") and self._is_int(node.expr, env)
+            return _common(self._kind(node.iftrue, env), self._kind(node.iffalse, env))
+        if isinstance(node, c_ast.UnaryOp) and node.op in ("-", "+"):
+            return self._kind(node.expr, env)
         if isinstance(node, c_ast.BinaryOp):
-            return self._is_int(node.left, env) and self._is_int(node.right, env)
-        if isinstance(node, c_ast.ID):
-            return getattr(env.get(node.name), "kind", None) == "int"
+            return _common(self._kind(node.left, env), self._kind(node.right, env))
         if isinstance(node, c_ast.FuncCall) and isinstance(node.name, c_ast.ID):
             fn = node.name.name
-            return (fn in self.functions or fn in self.opaque) and self._returns(fn) == "int"
-        return isinstance(node, c_ast.Constant) and node.type == "int"
+            if fn in MATH:
+                return "float" if fn[-1] == "f" else "double"
+            kind = self._returns(fn) if fn in self.functions or fn in self.opaque else None
+            return kind if kind in ("int", *REAL) else None
+        if isinstance(node, c_ast.ID) and node.name not in env and self.globals.get(node.name):
+            return self._plain(self.globals[node.name].type)
+        kind = self._stored(node, env)
+        return kind if kind in ("int", *REAL) else None
+
+    def _stored(self, node, env):
+        """What an lvalue holds: a type of a number, a Struct, (type, size) of an array, or None."""
+        base = env.get(node.name) if isinstance(node, c_ast.ID) else None
+        if isinstance(node, c_ast.ID):
+            return getattr(base, "kind", None) or getattr(base, "struct", None)
+        if isinstance(node, c_ast.StructRef):
+            at = env.get(getattr(node.name, "name", None)) if node.type == "->" and isinstance(node.name, c_ast.ID) else None
+            struct = at.store.struct if isinstance(at, Ref) else self._stored(node.name, env) if node.type == "." else None
+            return dict(struct.fields).get(node.field.name) if isinstance(struct, Struct) else None
+        name = node.name if isinstance(node, c_ast.ArrayRef) else getattr(node, "expr", None)
+        if isinstance(name, c_ast.ID):
+            at = env.get(name.name)
+            return at.store.element if isinstance(at, Ref) and not at.store.struct else None
+        kind = self._stored(name, env) if isinstance(name, c_ast.StructRef) else None
+        return kind[0] if isinstance(kind, tuple) else None
+
+    def _is_int(self, node, env) -> bool:
+        return self._kind(node, env) == "int"
 
     def _number(self, v: int, node) -> int:
         """The value of an integer node, which must fit an int."""
@@ -666,9 +730,9 @@ class CFile:
 
     def _known(self, node, env) -> int:
         """The node of an integer expression."""
-        is_int, v = self._expr(node, env)
-        if not is_int:
-            raise Refused(f"{_where(node)}: {_text(node)} is a double where an int is needed")
+        kind, v = self._expr(node, env)
+        if kind != "int":
+            raise Refused(f"{_where(node)}: {_text(node)} is a {kind} where an int is needed")
         return self.table.num(self._number(v, node))
 
     def _integer(self, node, left: int, right: int) -> int:
@@ -716,20 +780,22 @@ class CFile:
         if self.inside:
             raise Refused(f"{_where(node)}: write through a pointer in {self.inside}")
 
-    def _constant(self, node) -> int:
-        """The value of a file-scope static const double."""
+    def _constant(self, node) -> tuple:
+        """(type, node) of a file-scope static const double or float."""
         def plain(n):
             return isinstance(n, c_ast.Constant) or isinstance(n, c_ast.Cast) and plain(n.expr) \
                 or isinstance(n, c_ast.UnaryOp) and n.op in ("-", "+") and plain(n.expr) \
                 or isinstance(n, c_ast.BinaryOp) and plain(n.left) and plain(n.right)
 
         d = self.globals[node.name]
-        if d is None or d.storage != ["static"] or self._plain(d.type) != "double" or "const" not in d.type.quals \
+        if d is None or d.storage != ["static"] or self._plain(d.type) not in REAL or "const" not in d.type.quals \
                 or not plain(d.init) or not self._declared(node.name, self.running):
-            raise Refused(f"{_where(node)}: {node.name} is a global that is not one static const double with a constant value")
+            raise Refused(f"{_where(node)}: {node.name} is a global that is not one static const double "
+                          "or float with a constant value")
         if node.name in self.differs:
             raise Refused(self.differs[node.name])
-        return self._double(d.init, ChainMap({}))
+        kind = self._plain(d.type)
+        return kind, self._to(kind, self._expr(d.init, ChainMap({})))
 
     def _place(self, node, env, write=False):
         """(container, key) of an lvalue."""
@@ -772,7 +838,7 @@ class CFile:
             if write:
                 self._may_write(base, node)
             if not write and i not in base.store:  # not written yet, so this is the value from before the call
-                base.store[i] = self.table.var(f"{base.store.root}[{i}]")
+                base.store[i] = self.table.var(f"{base.store.root}[{i}]", base.store.element)
                 base.store.read.add(i)
             return base.store, i
         if isinstance(node, c_ast.UnaryOp) and node.op == "*" and isinstance(node.expr, c_ast.ID):
@@ -781,39 +847,75 @@ class CFile:
             raise Refused(f"{_where(node)}: operator {node.op} on the left of an assignment")
         raise Refused(f"{_where(node)}: place of kind {type(node).__name__}")
 
-    def _arithmetic(self, op, left: int, right: int) -> int:
-        if op == "/" and self.path_now:
-            self.path_now.needs.append(("nonzero", right))
-        return self.table.add(op, left, right)
+    def _to(self, kind: str, value: tuple) -> int:
+        """The node of a value (type, node) after C converted it. Only a conversion to float can round: an int is exact."""
+        return self.table.add("float", value[1]) if kind == "float" and value[0] != "float" else value[1]
 
-    def _double(self, node, env) -> int:
-        return self._expr(node, env)[1]
+    def _arithmetic(self, op, left: tuple, right: tuple) -> tuple:
+        """+ - * / on two values (type, node), in the type C computes in."""
+        kind = _common(left[0], right[0])
+        a, b = self._to(kind, left), self._to(kind, right)
+        if op == "/" and self.path_now:
+            self.path_now.needs.append(("nonzero", b))
+        return kind, self.table.add(op + "f" if kind == "float" else op, a, b)
+
+    def _literal_value(self, node) -> int:
+        """The node of a literal with a decimal point, with an f or without."""
+        text = node.value.rstrip("fF")
+        try:
+            value = Fraction(text)
+        except ValueError:
+            raise Refused(f"{_where(node)}: constant {node.value} is not plain decimal") from None
+        try:
+            stored = Fraction(nearest(value, node.type))
+        except OverflowError:
+            raise Refused(f"{_where(node)}: constant {node.value} is too large for a {node.type}") from None
+        if stored == value:
+            return self.table.num(value)
+        self.inexact.append(f"{_where(node)}: {node.value}")
+        return self.table.add("decimal", value, node.type)
+
+    def _math(self, node, fn: str, args: list) -> tuple:
+        """A call of a function of math.h: the arguments are converted, then the call is one operation."""
+        kind, now = "float" if fn[-1] == "f" else "double", self.path_now
+        values = [self._to(kind, a) for a in args]
+        if fn in ("sqrt", "sqrtf") and now:
+            now.needs.append(("nonneg", values[0]))
+        if fn in ("pow", "powf"):
+            if not now and not self.textbook:
+                raise Refused(f"{_where(node)}: {fn} in straight-line reading, which records no condition on its base")
+            exponent = _text(node.args.exprs[1])
+            if self.table.variables([values[1]]):
+                raise Refused(f"{_where(node)}: the exponent {exponent} of {fn} is not constant")
+            try:
+                e, = exact(self.table, [values[1]], {})
+            except (Irrational, ZeroDivisionError):
+                raise Refused(f"{_where(node)}: the exponent {exponent} of {fn} is not a rational number") from None
+            if now and (e.denominator > 1 or abs(e) > MAX_POWER):
+                now.needs.append(("positive", values[0]))
+            elif now and e < 0:
+                now.needs.append(("nonzero", values[0]))
+        return kind, self.table.add(fn, *values)
 
     def _expr(self, node, env):
-        """(is_int, node number)."""
+        """(type, node number); the type is "double", "float" or "int"."""
         T = self.table
         if isinstance(node, c_ast.Constant):
-            if node.type == "double":
-                try:
-                    exact = Fraction(float(node.value))
-                    Fraction(node.value)
-                except ValueError:
-                    raise Refused(f"{_where(node)}: constant {node.value} is not plain decimal") from None
-                if exact != Fraction(node.value):
-                    self.inexact.append(f"{_where(node)}: {node.value}")
-                return False, T.num(exact)
+            if node.type in REAL:
+                return node.type, self._literal_value(node)
             if node.type == "int":
                 value = self._literal(node, f"{_where(node)}: constant")
                 if value > 2**53:
                     raise Refused(f"{_where(node)}: integer {value} is above 2^53; its conversion to double may round")
-                return True, T.num(value)
+                return "int", T.num(value)
             raise Refused(f"{_where(node)}: constant {node.value} of type {node.type}")
         if isinstance(node, c_ast.Cast):
-            if self._plain(node.to_type.type) != "double":
+            kind = self._plain(node.to_type.type)
+            if kind not in REAL:
                 raise Refused(f"{_where(node)}: cast to {_text(node.to_type)}")
-            return False, self._double(node.expr, env)  # an integer here is known, and exact
+            return kind, self._to(kind, self._expr(node.expr, env))
         if isinstance(node, c_ast.ID) and node.name not in env and node.name in self.globals:
-            return False, self._constant(node)
+            return self._constant(node)
         if isinstance(node, (c_ast.ID, c_ast.StructRef, c_ast.ArrayRef)) \
                 or isinstance(node, c_ast.UnaryOp) and node.op == "*" and isinstance(node.expr, c_ast.ID):
             store, key = self._place(node, env)
@@ -822,42 +924,44 @@ class CFile:
             if isinstance(store[key], dict):
                 raise Refused(f"{_where(node)}: a whole struct or array used as a number")
             self._touch(store, node, False)
-            return store.kind == "int", store[key]
+            return store.type_of(key), store[key]
         if isinstance(node, c_ast.UnaryOp) and node.op in ("-", "+"):
-            is_int, v = self._expr(node.expr, env)
-            if is_int and node.op == "-" and T.nodes[v][1] == INT[0]:
+            kind, v = self._expr(node.expr, env)
+            if kind == "int" and node.op == "-" and T.nodes[v][1] == INT[0]:
                 raise Refused(f"{_where(node)}: integer overflow: {_text(node)} is -({INT[0]})")
-            if is_int:  # a number again: the integer -0 is 0, not the double -0.0
-                return True, T.num((-1 if node.op == "-" else 1) * T.nodes[v][1])
-            return False, (T.add("neg", v) if node.op == "-" else v)
+            if kind == "int":  # a number again: the integer -0 is 0, not the double -0.0
+                return kind, T.num((-1 if node.op == "-" else 1) * T.nodes[v][1])
+            return kind, (T.add("negf" if kind == "float" else "neg", v) if node.op == "-" else v)
         if isinstance(node, c_ast.BinaryOp) and node.op in ("+", "-", "*", "/", "%"):
-            (li, l), (ri, r) = self._expr(node.left, env), self._expr(node.right, env)
-            if li and ri and node.op != "/":
-                return True, self._integer(node, l, r)
-            if li and ri:
+            left, right = self._expr(node.left, env), self._expr(node.right, env)
+            integers = left[0] == right[0] == "int"
+            if integers and node.op != "/":
+                return "int", self._integer(node, left[1], right[1])
+            if integers:
                 raise Refused(f"{_where(node)}: integer arithmetic")
             if node.op == "%":
                 raise Refused(f"{_where(node)}: % on doubles")
-            return False, self._arithmetic(node.op, l, r)
+            return self._arithmetic(node.op, left, right)
         if isinstance(node, c_ast.FuncCall):
             fn, args = self._fn(node)
             if fn in MATH:
                 if len(args) != MATH[fn]:
                     raise Refused(f"{_where(node)}: {fn} with {len(args)} arguments")
-                values = [self._double(a, env) for a in args]
-                if fn == "sqrt" and self.path_now:
-                    self.path_now.needs.append(("nonneg", values[0]))
-                return False, T.add(fn, *values)
+                return self._math(node, fn, [self._expr(a, env) for a in args])
             return self._value(node, fn, args, env)
         if isinstance(node, c_ast.TernaryOp) and self.path_now:
-            taken = self._condition(node.cond, env)
-            return self._is_int(node, env), self._double(node.iftrue if taken else node.iffalse, env)
+            arm = node.iftrue if self._condition(node.cond, env) else node.iffalse
+            value = self._expr(arm, env)
+            if self._kind(arm, env) != value[0]:
+                raise Refused(f"{_where(node)}: the type of {_text(arm)} is not clear")
+            kind = self._kind(node, env) or value[0]  # None: the path through the other arm is refused, just above
+            return kind, self._to(kind, value)
         what = f"operator {node.op}" if hasattr(node, "op") else f"expression of kind {type(node).__name__}"
         raise Refused(f"{_where(node)}: {what}")
 
 
 def formula(table: Table, text: str) -> int:
-    """Read one expression of a mapping file (names, numbers, + - * /, sqrt) with the same parser."""
+    """The exact view of one expression of a mapping file (names, numbers, + - * /, sqrt, pow), read by the same parser."""
     tree = c_parser.CParser().parse("double f(void) { return " + text + "; }")
     ret = tree.ext[0].body.block_items[0].expr
     names = set()
@@ -868,5 +972,5 @@ def formula(table: Table, text: str) -> int:
 
     V().visit(ret)
     reader = object.__new__(CFile)
-    reader.table, reader.inexact, reader.functions = table, [], {}
-    return reader._double(ret, {n: cell(table.var(n)) for n in names if n not in MATH})
+    reader.table, reader.inexact, reader.functions, reader.textbook = table, [], {}, True
+    return exact_view(table, [reader._expr(ret, {n: cell(table.var(n)) for n in names if n not in MATH})[1]])[0]

@@ -34,7 +34,7 @@ def show(T, root, names) -> str:
     memo = {}
     for i in T.reach([root]):
         op, *a = T.nodes[i]
-        if op == "num":
+        if op in ("num", "decimal"):
             memo[i] = num(a[0])
         elif op == "var":
             memo[i] = names[a[0]]
@@ -51,7 +51,7 @@ def laurent(T, root, env) -> dict:
     memo = {}
     for i in T.reach([root]):
         op, *a = T.nodes[i]
-        if op == "num":
+        if op in ("num", "decimal"):
             r = {0: a[0]}
         elif op == "var":
             r = {1: F(1)} if env[a[0]] is None else {0: env[a[0]]}

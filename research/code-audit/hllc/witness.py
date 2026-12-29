@@ -16,8 +16,6 @@ from fractions import Fraction as Q
 from math import isfinite, isqrt
 from typing import NamedTuple
 
-from textbook import T
-
 ULP, FACTOR = Q(1, 2**24), 100          # half the gap between floats, over the value
 
 
@@ -76,6 +74,8 @@ def counts(C, formula, textbook, S):
 
 def sizes(WL, WR, g, speeds):
     """|FL| + |FR| + max|speed| (|UL| + |UR|) per row. A side with rho = 0 adds nothing, whatever its u and p say."""
+    from textbook import T  # here, so that the rule itself needs nothing but the standard library
+
     top = max((abs(Q(s)) for s in speeds), default=Q(0))
     out = [Q(0)] * 4
     for W in (WL, WR):

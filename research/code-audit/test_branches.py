@@ -263,7 +263,7 @@ REFUSED = [
     ("chained comparison", "if (0.0 < a->x < 1.0) o->f = 1.0; else o->f = 2.0;", "line 6: operator <"),
     ("?: between integers in arithmetic", "o->f = a->x * ((a->x > 0.0 ? 1 : 2) / 2);", "line 6: integer arithmetic"),
     ("integer flag from a double", "int s = a->x; o->f = 1.0;", "line 6: "),
-    ("float", "float s = 1.0f; o->f = 1.0;", "line 6: declaration of s"),
+    ("long double", "long double s = 1.0; o->f = 1.0;", "line 6: declaration of s"),
     ("array", "double s[2]; o->f = 1.0;", "line 6: declaration of s"),
     ("function pointer", "double (*s)(double) = sqrt; o->f = 1.0;", "line 6: declaration of s"),
     ("call through a pointer", "if (a->x > 0.0) (*o->g)(a); o->f = 1.0;", "line 6: call through a function pointer"),

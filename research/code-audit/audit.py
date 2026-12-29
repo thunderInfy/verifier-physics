@@ -26,7 +26,7 @@ sys.path[:0] = [p for p in (HERE, os.path.dirname(os.path.dirname(HERE))) if p n
 import algebra  # noqa: E402
 import evaluate  # noqa: E402
 from creader import KINKS, CFile, Refused, formula  # noqa: E402
-from cvalues import leaves  # noqa: E402
+from cvalues import has_float, leaves  # noqa: E402
 from physverify.schemes import wavespeeds as ws  # noqa: E402
 
 F = Fraction
@@ -58,6 +58,8 @@ class Model:
             raise Refused(f"{sorted(both)} in the state and in the parameters")
         for role in ROLES:
             got = self.c.extract(mapping[role])
+            if has_float(T, got["out"]):
+                raise Refused(f"{mapping[role]} computes in float; the audit of a mapping is for code in double")
             self.assumes += [{"function": mapping[role], **x} for x in got["assumes"]]
             self.out_names[role] = got["out_names"]
             env = {c: m + TAG[kind] for p in self.c.params(mapping[role]) for kind, names in [self.given(mapping[role], p)]

@@ -1,13 +1,15 @@
 """Exact normal forms for the extracted formulas, and a small positivity prover.
 
 A value is a pair (num, den) of Laurent polynomials over atoms. An atom is a variable, a square root r with the rule
-r*r = radicand, or a minimum. `fmax(a,b)` becomes a + b - fmin(a,b) and `fabs(a)` becomes a - 2 fmin(a,0). If the
+r*r = radicand, a power with a constant exponent (a free symbol, positive where it is defined), or a minimum. `fmax(a,b)` becomes a + b - fmin(a,b) and `fabs(a)` becomes a - 2 fmin(a,0). If the
 numerator of a difference reduces to 0, the two sides are equal for all reals where the denominators are nonzero and
 the radicands are not negative. If it does not reduce to 0 nothing follows: the normal form is not complete.
 """
 from __future__ import annotations
 
 from fractions import Fraction
+
+from cvalues import SINGLE
 
 
 class Unsupported(Exception):
@@ -19,7 +21,7 @@ class Ring:
 
     def __init__(self, signs: dict[str, str]):
         self.signs = signs
-        self.atoms: list[tuple] = []  # ('var', name) | ('sqrt', frozen radicand) | ('min', a, b)
+        self.atoms: list[tuple] = []  # ('var', name) | ('sqrt', frozen radicand) | ('pow', base, exponent) | ('min', a, b)
         self.rad: dict[int, dict] = {}
         self.sign: list[str] = []
         self.index: dict = {}
@@ -130,6 +132,15 @@ class Ring:
             self.rad[self.atom(key, "pos" if pos else "nonneg")] = p
         return {((self.index[key], 1),): Fraction(1)}, {(): Fraction(1)}
 
+    def pow(self, x, e: Fraction):
+        """x^e for x > 0. Nothing is known about the atom but its sign: what is shown with it holds for the power too, but
+        numbers that break a statement about it need not be a power and its base."""
+        p = self.plain(x)
+        key = ("pow", frozenset(p.items()), e)
+        if key not in self.index and not self.positive(p):
+            self.unshown.append("base " + self.show(p) + " is positive")
+        return {((self.atom(key, "pos"), 1),): Fraction(1)}, {(): Fraction(1)}
+
     def fmin(self, x, y):
         p, q = self.plain(x), self.plain(y)
         if p == q or self.nonneg(self.add(q, p, -1)):
@@ -147,10 +158,14 @@ class Ring:
         one, val = {(): Fraction(1)}, {}
         for i in table.reach(roots):
             op, *a = table.nodes[i]
-            if op == "num":
+            if op in ("num", "decimal"):
                 val[i] = self.const(a[0]), one
             elif op == "var":
                 val[i] = env[a[0]] if env and a[0] in env else (self.var(a[0]), one)
+            elif op == "pow":
+                val[i] = self.pow(val[a[0]], table.nodes[a[1]][1])
+            elif op in SINGLE or op == "float":
+                raise ValueError(f"{op} is not in the exact view")
             else:
                 x = [val[j] for j in a]
                 val[i] = (self.fadd(*x) if op == "+" else self.fadd(*x, -1) if op == "-" else self.fmul(*x) if op == "*"
@@ -218,7 +233,8 @@ class Ring:
             f = [str(c)] if c != 1 or not m else []
             for a, e in m:
                 key = self.atoms[a]
-                name = key[1] if key[0] == "var" else f"sqrt({self.show(self.rad[a], 4)})" if key[0] == "sqrt" else f"min#{a}"
+                name = key[1] if key[0] == "var" else f"sqrt({self.show(self.rad[a], 4)})" if key[0] == "sqrt" \
+                    else f"({self.show(dict(key[1]), 4)})^({key[2]})" if key[0] == "pow" else f"min#{a}"
                 f.append(name + (f"^{e}" if e != 1 else ""))
             return "*".join(f)
         terms = [one(m, c) for m, c in sorted(p.items())[:limit]]
@@ -298,7 +314,7 @@ def derivative(table, root: int, name: str) -> int:
 
     for i in table.reach([root]):
         op, *a = table.nodes[i]
-        if op == "num":
+        if op in ("num", "decimal"):
             d[i] = zero
         elif op == "var":
             d[i] = one if a[0] == name else zero
@@ -315,6 +331,8 @@ def derivative(table, root: int, name: str) -> int:
             d[i] = table.add("neg", d[a[0]])
         elif op == "sqrt":
             d[i] = table.add("/", d[a[0]], table.add("*", table.num(2), i))
+        elif op == "pow":  # e x^e / x, where x > 0
+            d[i] = table.add("/", add("*", table.add("*", a[1], i), d[a[0]]), a[0])
         else:
             raise Unsupported(f"the flux contains {op}, which has a kink")
     return d[root]

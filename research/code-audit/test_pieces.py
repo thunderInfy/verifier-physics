@@ -122,7 +122,7 @@ IN_OUT = on("double x, double *f", "double a = x; double b = x; if (x > 0.0) a =
 READER_FAULTS = [
     ("the value from before the call is kept", "store.update(new)", "pass", None, "value read before it is set"),
     ("a pointer argument is recorded as after the call", "arg.before = {m: a.store[i] for i, m in enumerate(keys)}",
-     'arg.before = {m: T.var(f"{label}.{m}") for m in keys}', IN_OUT, "is used but not set"),
+     'arg.before = {m: T.var(f"{label}.{m}", a.store.type_of(i)) for i, m in enumerate(keys)}', IN_OUT, "is used but not set"),
     ("conditions are placed before the call", "[], len(now.conditions), st.coord.line", "[], 0, st.coord.line", IN_OUT, "order"),
     ("the second call gets the symbols of the first", "1 + sum(c.function == fn for c in now.calls)", "1", TWO_CALLS, "values"),
 ]
@@ -263,7 +263,7 @@ def test_symbols_that_would_mix_things_up_are_refused(tmp_path, given):
 
 def test_planted_fault_10_a_number_is_replaced(tmp_path):
     """2 as the value of A is not the factor 2; the replaced text would say A * A."""
-    wrong = changed_pieces('if op == "num":', 'if op == "none":')
+    wrong = changed_pieces('if op in ("num", "decimal"):', 'if op == "none":')
     text = on("double x, double *a, double *c", "*a = 2.0; *c = x * 2.0;")
     f = CFile(source(tmp_path, text))
     paths = f.extract_paths("f")["paths"]
