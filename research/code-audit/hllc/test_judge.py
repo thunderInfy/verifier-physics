@@ -189,7 +189,12 @@ CORRECT = {"struct": SEARCHED, "plain": {**SEARCHED, "V1 rho = 0": "UNKNOWN"}, "
 @pytest.mark.parametrize("name,d", [(n, d) for n in CORRECT for d in (0, 1) if n != "plain" or d == 0])
 def test_correct(tmp_path, name, d):
     r = judged(tmp_path, name, d=d)
-    assert {n: v for n, v in short(r).items() if v != "VERIFIED"} == CORRECT[name]
+    said = {n: x.get("without_the_block", x["verdict"]) for n, x in r["verdicts"].items()}
+    assert {n: v for n, v in said.items() if v != "VERIFIED"} == CORRECT[name]
+    # adaptive has 128 paths, and the proofs that some are empty have a time limit: on a slow machine one may stay open, and
+    # then, and only then, nothing is VERIFIED
+    assert bool(r["blocked"]) == ("VERIFIED" not in short(r).values())
+    assert not r["blocked"] or name == "adaptive" and all(x.startswith("(ii-a): not hit") for x in r["blocked"])
     assert {n.split()[0] for n in r["verdicts"]} == set(judge.TITLES)
     assert r["direction"] == (None if name == "plain" else d) and r["role_check"] == [] and r["refused"] == {}
     assert r["join_check"]["differ"] == 0 and r["join_check"]["compared"] > 1000
@@ -317,7 +322,7 @@ def test_a_failure_stops_one_property_only(tmp_path, monkeypatch):
 
 def test_the_record(tmp_path, monkeypatch, capsys):
     path = built(tmp_path, "struct")
-    monkeypatch.setattr(judge, "judge_direction", lambda m, d, build: {"direction": d, "verdicts": {}})
+    monkeypatch.setattr(judge, "judge_direction", lambda m, d, build, *_: {"direction": d, "verdicts": {}})
     judge.main([path, str(tmp_path / "out.json")])
     with open(tmp_path / "out.json") as f:
         r = json.load(f)

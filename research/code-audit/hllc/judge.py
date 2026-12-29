@@ -3,12 +3,16 @@
     python judge.py mapping.json [output.json]
 
 The mapping (mapping.py) holds names and positions only. For each value of the direction the pieces are read (reading.py),
-proofs are tried (proofs.py) and witnesses are searched on the compiled C, through the entry function (hunts.py).
+part B judges how they are joined and which speeds the estimator returns (judge_join.py), proofs are tried (proofs.py) and
+witnesses are searched on the compiled C, through the entry function (hunts.py). Every witness passes gate.py first.
 
 VERIFIED: a proof for all states of the path, and of everything the property rests on. FAULT, or FACT for a property that
 an HLLC flux may fail: a witness that counts by rule 6. UNKNOWN: anything else, with the reason and the number of states
 tested. Nothing else decides a verdict. The verdict of a property is the worst one of its paths. A proof is about the
 formulas in real numbers, not about rounding.
+
+BLOCKED: our reading is not the C at some state, a path is neither hit nor shown empty, or a planted mistake is missed. The
+reasons are printed first, and no property is VERIFIED; `without_the_block` keeps what its proof gave.
 """
 import json
 import subprocess
@@ -20,12 +24,12 @@ from pathlib import Path
 
 import mapping
 import hunts as H
+import judge_join
 import proofs as P
 import reading
 import speeds
+import wiring
 from cvalues import Refused
-from evaluate import FLAGS
-from proofs import sstar_status  # noqa: F401  (the place where other forms of S* are to be admitted)
 
 HERE = Path(__file__).resolve().parent
 LIMITS = {"path": 60, "property": 300}  # seconds: one path in one proof; one proof or one search for witnesses
@@ -42,6 +46,7 @@ TITLES = {
     "V4": "size of the jump at the border of vacuum", "V5": "the vacuum test is the exact condition"}
 # the pieces whose refusal leaves a property undecided (the entry function is always needed)
 NEEDS = {**{h: ("estimator",) for h in TITLES if h[0] == "H"}, "V1": (), "V2": (), "V3": (), "V4": (), "V5": ()}
+OVERLOOKED = "an overlooked term lost to rounding in double is not excluded"
 SMOOTH, STATES = ("any", "equal", "contact"), ("any", "equal", "contact", "vacuum")
 
 
@@ -85,7 +90,7 @@ def decide(kind, paths, proof, found, unmet, tested, empty):
         proved, reason = proof.get(k, (False, "no proof was tried"))
         row = {"tested": tested[k]} if k in tested else {}
         if k in found:
-            row |= {"verdict": kind, "reason": "witness on the compiled C", "witness": found[k]}
+            row |= {"verdict": kind, "reason": "witness on the compiled C" + (f"; {OVERLOOKED}" if kind == "FAULT" else ""), "witness": found[k]}
             if proved and not unmet:
                 row |= {"verdict": "UNKNOWN", "reason": f"the judge contradicts itself: proved ({reason}) and a witness"}
         elif k in empty:
@@ -117,16 +122,37 @@ def all_proved(proof):
 
 # ---------------------------------------------------------------- one direction
 
-def judge_direction(m, d, build):
-    """{"verdicts": {...}, "paths": ..., ...}"""
+def textbook_sstar(S):
+    """(may the proofs use that S* is the textbook S* of the SL and SR outputs?, what part B says of S*)."""
+    if all("S*" not in p["symbols"] for p in S["paths"]):
+        return True, "S* is computed after the estimator: compared where it is used"
+    good, how = speeds.sstar_status(S)
+    if good and not how.startswith("textbook:"):        # accepted, but not an identity between the outputs
+        return False, f"accepted ({how}), but the proofs here need the identity for the clipped speeds"
+    return good is True, how
+
+
+def judge_direction(m, d, build, memory=None):
+    """{"verdicts": {...}, "joining": part B, "blocked": [...], "paths": ..., ...}. memory: kept between the directions."""
     S, message = limited(LIMITS["property"], lambda: reading.read(m, d))
     if S is None or S["paths"] is None:
         why = message or f"not audited: {m['entry']['function']}: {S['refused']['entry']}"
         return {"direction": d, "refused": S["refused"] if S else {}, "notes": S["notes"] if S else [],
                 "verdicts": {n: unknown(n, why) for n in TITLES}}
     J = {"S": S, "m": m, "out": {}, "proofs": {}, "notes": list(S["notes"]), "seconds": Counter()}
-    status, message = limited(LIMITS["property"], lambda: sstar_status(S))
-    S["sstar"] = status or (False, message)
+    memory = {"known": {}, "first": None} if memory is None else memory
+    apart = tempfile.mkdtemp(dir=build)              # part B builds files of the same names
+    try:
+        joining, facts, of_speeds = judge_join.direction(m, d, apart, known=memory["known"], first=memory["first"])
+    except Exception as e:
+        stop = {"verdict": "UNKNOWN", "reason": f"stopped by {type(e).__name__}: {e}"[:300], "skipped inputs": 0}
+        joining, facts, of_speeds = {c: stop for c in judge_join.CHECKS}, {}, None
+    memory["first"] = memory["first"] or of_speeds
+    J["outside"] = joining["(ii-c)(2)"]["verdict"] == "VERIFIED"
+    try:
+        S["sstar"] = textbook_sstar(S)               # it has its own time limits, so it is not inside `limited`
+    except Exception as e:
+        S["sstar"] = False, f"stopped by {type(e).__name__}: {e}"
     J["L"], message = limited(LIMITS["property"], lambda: H.lab(S, build))
     if message:
         J["notes"].append(f"no witness can be searched, the entry function was not compiled: {message}")
@@ -153,15 +179,39 @@ def judge_direction(m, d, build):
             if name in NEEDS[n.split()[0]]:
                 for x in (r, *r.get("paths", {}).values()):
                     x |= {"verdict": "UNKNOWN", "reason": f"not audited: {name}: {piece}"}
-    if J["roles"] or joined["differ"]:
-        why = J["roles"][0] if J["roles"] else "the reading and the compiled entry function differ"
-        for r in J["out"].values():
-            for x in (r, *r.get("paths", {}).values()):
-                if x["verdict"] == "VERIFIED":
-                    x |= {"verdict": "UNKNOWN", "reason": f"the mapping and the code disagree: {why}"}
-    return {"direction": d, "sstar": {"textbook": S["sstar"][0], "how": S["sstar"][1]}, "refused": S["refused"],
+    gates = [g for g in (J["L"]["gate"], J["L"].get("est gate")) if g] if J["L"] else []
+    blocked = why_blocked(joining, joined, gates)
+    if J["roles"]:
+        demote(J, f"the mapping and the code disagree: {J['roles'][0]}")
+    if blocked:
+        demote(J, f"the audit is blocked: {blocked[0]}")
+    elif joining["(ii-a)"]["verdict"] != "TESTED":
+        demote(J, f"the joining of the pieces was not checked: {joining['(ii-a)']['reason']}")
+    skipped = max([J["L"].get("skipped", 0), *(g.met for g in gates)] if J["L"] else [0])
+    for r in J["out"].values():
+        r["skipped_inputs"] = skipped
+    return {"direction": d, "blocked": blocked, "joining": judge_join.plain(joining), "joining_facts": judge_join.plain(facts),
+            "gates": [g.report() for g in gates], "sstar": {"textbook": S["sstar"][0], "how": S["sstar"][1]}, "refused": S["refused"],
             "notes": J["notes"], "remarks": remarks, "role_check": J["roles"], "roles_not_checked": S["unchecked"], "join_check": joined,
             "verdicts": {n: J["out"][n] for n in sorted(J["out"], key=place)}, "paths": listed(J, joined["hit"])}
+
+
+def why_blocked(joining, joined, gates):
+    out = judge_join.blocked(joining)
+    if joined["differ"]:
+        out.append(f"the reading and the compiled entry function differ at {joined['differ']} states; first state: {joined['first']}")
+    for g in gates:
+        if g.blocked:
+            out.append(f"at {g.number_blocked} states our reading of {g.function} is not the C; first state: {g.blocked[0]}")
+    return out
+
+
+def demote(J, why):
+    """No property is VERIFIED. What its proof gave is kept beside it."""
+    for r in J["out"].values():
+        for x in (r, *r.get("paths", {}).values()):
+            if x["verdict"] == "VERIFIED":
+                x |= {"verdict": "UNKNOWN", "without_the_block": "VERIFIED", "reason": why, "proof": x["reason"]}
 
 
 def place(n):
@@ -242,9 +292,12 @@ def write(J, name, paths, proof, hunt=None, args=(), kw=None, unmet=None, kinds=
         region = "states with " + " or ".join(f"{n} < {float(x):g}" for n, x in S["floors"].items())
         if below:
             k, x = next(iter(below.items()))
-            out["with_floors"] = {"verdict": "REFUTED", "region": region, "path": k, "witness": x}
+            out["with_floors"] = {"verdict": "REFUTED", "region": region, "path": k, "witness": x, "reason": OVERLOOKED}
         else:
             out["with_floors"] = {"verdict": "UNKNOWN", "region": region, "reason": message or "tested, no witness"}
+    if name in ("H13", "V3") and verdict == "UNKNOWN" and L:
+        notes += [f"undefined in our reading, but it does not count: {x['reason']} (inputs {x['inputs']}, audited {x['audited']}, "
+                  f"IEEE {x['IEEE']}, flags {x['flags']})" for x in L["gate"].undecided[:1]]
     if notes:
         out["notes"] = notes
     J["seconds"][name.split()[0]] += time.monotonic() - t
@@ -278,8 +331,8 @@ def estimators(J, *proofs):
 
 
 def one_side(J):
-    """SL <= uL - aL and SR >= uR + aR, or H14: enough for SL < uL and SR > uR."""
-    return J["ordered"] or all_proved(prove(J, "H8 (i)", P.order, False))
+    """SL < uL and SR > uR: (ii-c)(2) of part B. H14, or SL <= uL - aL and SR >= uR + aR, is enough for it too."""
+    return J["outside"] or J["ordered"] or all_proved(prove(J, "H8 (i)", P.order, False))
 
 
 def h_speeds_equal(J):
@@ -401,18 +454,19 @@ def v_all(J):
 def judge(path):
     """The record that is written. Raises mapping.BadMapping for a wrong mapping."""
     began = time.monotonic()
-    record = {"judge_commit": commit(), "mapping": Path(path).name, "limits_in_seconds": LIMITS, "compiler": compiler(),
-              "flags": FLAGS}
+    record = {"judge_commit": commit(), "mapping": Path(path).name, "limits_in_seconds": LIMITS, "compiler": wiring.gcc_version()}
     try:
         m = mapping.load(path)
     except Refused as e:
         return {**record, "not_audited": str(e), "directions": [{"direction": None, "verdicts": {
             n: unknown(n, f"not audited: {e}") for n in TITLES}}]}
-    record |= {"sha256": m["sha256"], "flags": [*FLAGS, *m["cfile"].cflags], "directions": []}
+    record |= {"sha256": m["sha256"], "flags": wiring.audited_flags(m), "build": m["build"] if m["build"] is not None else
+               "not in the mapping: the audited flags are those of the reader and `cflags`", "notes": list(m["notes"]), "directions": []}
+    memory = {"known": {}, "first": None}
     for d in m["directions"] or [None]:
         t = time.monotonic()
         with tempfile.TemporaryDirectory() as build:
-            r = judge_direction(m, d, build)
+            r = judge_direction(m, d, build, memory)
         record["directions"].append({**r, "seconds": round(time.monotonic() - t, 1)})
     return {**record, "seconds": round(time.monotonic() - began, 1)}
 
@@ -427,21 +481,29 @@ def commit():
     return git("rev-parse", "HEAD") + (" with changes" if changed else "")
 
 
-def compiler():
-    r = subprocess.run(["gcc", "--version"], capture_output=True, text=True)
-    return (r.stdout.splitlines() or ["unknown"])[0]
-
-
 def summary(record):
-    lines = []
+    lines = [f"{record['mapping']}  gcc: {record['compiler']}"]
+    lines += [f"not audited: {record['not_audited']}"] if "not_audited" in record else [f"audited flags: {' '.join(record['flags'])}",
+                                                                                        f"build in the mapping: {record['build']}"]
+    lines += [f"note: {n}" for n in record.get("notes", [])]
     for r in record["directions"]:
         lines.append(f"direction {r['direction']}" + (f", {r['seconds']} s" if "seconds" in r else ""))
+        lines += [f"  THE AUDIT IS BLOCKED: {x[:1000]}" for x in r.get("blocked", [])]
+        for g in r.get("gates", []):
+            lines += [f"  build {g['function']}, {k}: {v}" for k, v in g["commands"].items()]
+            lines += [f"  {g['function']}: constants that are 0 or inf once compiled: {g['constants lost in compilation']}"] * bool(g["constants lost in compilation"])
+            if "not checked" in g:
+                lines.append(f"  {g['function']}: NOT COMPARED WITH THE C: {g['not checked']}")
+            lines.append(f"  {g['function']}: {g['states']} states compared, our reading meets inf or NaN at {g['states where our reading meets inf or NaN']}, "
+                         f"{g['states that do not count']} do not count")
         lines += [f"  {x}" for x in r.get("role_check", []) + r.get("roles_not_checked", [])]
         lines += [f"  REMARK: {x}" for x in r.get("remarks", [])]
-        if r.get("join_check", {}).get("differ"):
-            lines.append(f"  the reading and the compiled code differ at {r['join_check']['differ']} states")
+        for n, x in r.get("joining", {}).items():
+            lines.append(f"  {n:18} {x['verdict']:9} [{x['skipped inputs']} skipped] {x['reason'][:300]}")
         for n, x in r["verdicts"].items():
-            lines.append(f"  {n:18} {x['kind']:5} {x['verdict']:9} {x['reason'][:150]}")
+            was = f" (without the block: {x['without_the_block']})" if "without_the_block" in x else ""
+            lines.append(f"  {n:18} {x['kind']:5} {x['verdict']:9} [{x.get('skipped_inputs', 0)} skipped]{was} {x['reason'][:150]}")
+            lines += [f"  {'':18} {'':5} {y[:600]}" for y in x.get("notes", []) if y.startswith("undefined in our reading")]
             if "with_floors" in x:
                 lines.append(f"  {'':18} {'':5} {x['with_floors']['verdict']} where a floor acts ({x['with_floors']['region']})")
     return "\n".join(lines)
