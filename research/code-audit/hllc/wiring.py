@@ -25,7 +25,7 @@ import proofs  # noqa: E402
 import reals as R  # noqa: E402
 import scan  # noqa: E402
 import witness  # noqa: E402
-from cvalues import Refused, exact_path, exact_view, nearest  # noqa: E402
+from cvalues import Refused, exact_path, exact_view, nearest, place  # noqa: E402
 from evaluate import FLAGS, Compiled  # noqa: E402
 from mapping import axis_of, integers  # noqa: E402
 from reading import along, component, inputs, plain  # noqa: E402
@@ -128,7 +128,8 @@ def _not_the(F, name, got, want):
 
 def _cut(f, E, fixed, by):
     """The entry function with as many pieces opaque as the reader can leave out: (its paths, {piece: why it could not}).
-    A piece that is not left out is read as a part of the entry function. `by` keeps the others."""
+    A piece that is not left out is read as a part of the entry function. `by` keeps the others. A piece whose returned
+    number is used is not left out: `joined` has only what a piece writes through its pointers."""
     why, uncut = "", {}
     for n in range(len(by), 0, -1):
         for some in combinations(by, n):
@@ -136,6 +137,8 @@ def _cut(f, E, fixed, by):
                 continue
             try:
                 entry = f.extract_paths(E["function"], fixed, E["outputs"], list(some))
+                for c in (c for p in entry["paths"] for c in p.calls if c.result is not None):
+                    raise Refused(f"{place(c.line, c.file)}: the number that {c.function} returns is used")
             except Refused as e:
                 why = why or str(e)
                 continue
@@ -158,7 +161,7 @@ def _at(J, piece, axis):
     for r in done:
         if r["fixed"] == want:
             return r
-    done.append(J["m"]["cfile"].extract_paths(F["function"], want or None, F["outputs"]))
+    done.append(J["m"]["cfile"].extract_paths(F["function"], want or None, F["outputs"], without_return=True))
     return done[-1]
 
 

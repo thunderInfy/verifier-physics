@@ -6,7 +6,7 @@ the order of `names`), route "hllc" (the estimator was called) or "vacuum", at (
 symbols {role: node} of the estimator's outputs, bases (what pow is applied to), est (which reading of the estimator belongs to it).
 """
 import reals as R
-from cvalues import Refused, exact_path, exact_view
+from cvalues import Refused, exact_path, exact_view, place
 from mapping import axis_of, integers
 from textbook import T
 
@@ -68,22 +68,26 @@ def read(m, d):
     S = {"d": d, "axis": axis_of(m, d), "g": m["g"], "floors": m["floors"], "table": t, "cfile": f, "map": m, "refused": {}, "pieces": {},
          "paths": None, "est": [], "notes": [], "raw": {}, "unchecked": []}
 
-    def take(F, opaque=()):
-        return f.extract_paths(F["function"], integers(F, S["axis"]) or None, F["outputs"], opaque)
+    def take(F, opaque=(), piece=False):            # a number that a piece also returns is no part of its formulas
+        return f.extract_paths(F["function"], integers(F, S["axis"]) or None, F["outputs"], opaque, piece)
 
     for name, F in P.items():
         try:
             if name == "vacuum_test":
                 S["notes"].append("the vacuum test returns an int: it is read inside the entry function")
                 continue
-            r = take(F)
+            r = take(F, piece=True)
             S["raw"][name] = r
             S["pieces"][name] = [plain(exact_path(t, p), r["out_names"]) for p in r["paths"]]
         except Refused as e:
             S["refused"][name] = str(e)
     est = P["estimator"]["function"]
     try:
-        r = S["raw"]["entry"] = take(E, [est])
+        r = take(E, [est])
+        for c in (c for p in r["paths"] for c in p.calls if c.result is not None):
+            raise Refused(f"{place(c.line, c.file)}: the number that the estimator {est} returns is used; only the speeds "
+                          "that it writes through its pointers are read here")
+        S["raw"]["entry"] = r
     except Refused as e:
         S["refused"]["entry"] = str(e)
         return S
@@ -141,12 +145,13 @@ def _composed(S, before):
 
 def _names(S, piece):
     F, f = S["map"]["pieces"][piece], S["cfile"]
-    r = f.extract_paths(F["function"], integers(F, S["axis"]) or None, F["outputs"], [])
+    r = f.extract_paths(F["function"], integers(F, S["axis"]) or None, F["outputs"], [], True)
     return list(r["out_names"])
 
 
 def _arguments(S, take, est):
-    """[(piece, role, node, estimator symbols)]: what each piece receives in the entry function, to check the mapping."""
+    """[(piece, role, node, estimator symbols)]: what each piece receives in the entry function, to check the mapping.
+    A number that a left out piece returned is only a symbol here, so an argument made from it is not compared."""
     P, out, t, paths = S["map"]["pieces"], [], S["table"], list(S["raw"]["entry"]["paths"])
     for n in ("sampler", "vacuum_solution", "state_to_flux"):
         if n in P and P[n]["function"] != S["map"]["entry"]["function"]:
@@ -158,11 +163,16 @@ def _arguments(S, take, est):
     for p in paths:
         symbols = {role: x for c in p.calls if c.function == est for a in c.arguments for n, x in a.after.items()
                    for role in [P["estimator"]["out"].get(n)] if role}
+        returned = {t.nodes[c.result][1] for c in p.calls if c.result is not None}
         for c in p.calls:
             F = P[by[c.function]]
             for a in c.arguments:
                 for n, x in _given(a):
-                    if x is not None and n in F["inputs"]:
+                    if x is not None and n in F["inputs"] and returned & t.variables([x]):
+                        why = f"{by[c.function]}: that {n} has the role {F['inputs'][n]} was not checked: it depends on a " \
+                              "number that a piece returns"
+                        S["unchecked"] += [why] * (why not in S["unchecked"])
+                    elif x is not None and n in F["inputs"]:
                         item = (by[c.function], F["inputs"][n], exact_view(t, [x])[0], tuple(sorted(symbols.items())))
                         if item not in out:
                             out.append(item)
