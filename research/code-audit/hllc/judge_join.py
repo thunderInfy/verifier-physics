@@ -104,17 +104,25 @@ def in_double(J, given):
     for function, fixed, values in J["cache"]:
         if len(seen.setdefault((function, fixed), [])) < PIECE_INPUTS:
             seen[function, fixed].append(dict(values))
-    P, G = J["m"]["pieces"], [(J["gate"], J["m"]["entry"], [e for e, _, _ in given])]
+    P, G, why = J["m"]["pieces"], [(J["gate"], J["m"]["entry"], [e for e, _, _ in given])], None
+    stopped = lambda F, e: f"{F['function']}: the check in double stopped: {type(e).__name__}: {e}"[:300]  # noqa: E731
     names = list(J["by"].values()) if J["gate"].paths is None else ["estimator"]
-    for piece in names:
-        r = w._at(J, piece, J["axis"])
-        g = w.estimator_gate(J) if piece == "estimator" else gate.Gate(
-            J["m"], P[piece], r, os.path.join(J["folder"], f"d{J['d']}", f"{piece}_gate"), J["table"], r["paths"])
+    for piece in names:                              # one that stops leaves what the others found: a mismatch there still blocks
+        try:
+            r = w._at(J, piece, J["axis"])
+            g = w.estimator_gate(J) if piece == "estimator" else gate.Gate(
+                J["m"], P[piece], r, os.path.join(J["folder"], f"d{J['d']}", f"{piece}_gate"), J["table"], r["paths"])
+        except Exception as e:  # noqa: BLE001
+            why = why or stopped(P[piece], e)
+            continue
         if g:
             G.append((g, P[piece], seen.get((P[piece]["function"], tuple(r["fixed"].items())), [])))
-    why = None
     for g, F, envs in G:
-        c = g.in_double(envs, signs(F), DOUBLE_SAMPLES)
+        try:
+            c = g.in_double(envs, signs(F), DOUBLE_SAMPLES)
+        except Exception as e:  # noqa: BLE001
+            why = why or stopped(F, e)
+            continue
         if c.status == ieee.UNKNOWN and not (g is J["gate"] and g.paths is None):
             why = why or f"{F['function']}: {c.reason}"
     return [g for g, _, _ in G], why

@@ -178,3 +178,32 @@ def test_an_entry_function_too_large_to_be_read_whole(tmp_path, monkeypatch):
     assert done["face"]["status"] == "UNKNOWN" and "not compared whole in double" in done["face"]["reason"]
     assert {done[f]["status"] for f in ("sample", "estimate", "vacuum")} == {"agrees"} and not jj.blocked(x)
     assert any("not compared whole in double" in line for line in jj.shown_double(facts))
+
+
+@pytest.mark.parametrize("where", ["the check", "the build"])
+def test_a_piece_that_stops_does_not_lose_a_mismatch_of_another(tmp_path, monkeypatch, where):
+    """The double check of one piece raises after another piece was found misread: blocked, and nothing is VERIFIED."""
+    monkeypatch.setattr(gate, "MOST", 2)
+    m = mapping.load(str(own.solver(tmp_path, own.c_file("min/max"))))
+    check, build, done = gate.Gate.in_double, gate.Gate.__init__, []
+
+    def in_double(self, *a):
+        c = check(self, *a)
+        if self.function == "sample":
+            self.blocked.append({"function": "sample", "reason": "a planted mismatch", "inputs": None})
+            self.number_blocked += 1
+            done.append("sample")
+        if self.function == "vacuum" and where == "the check":
+            raise ValueError("planted stop")
+        return c
+
+    def init(self, m, F, r, folder, *a, **k):
+        if folder.endswith("vacuum_solution_gate") and where == "the build":
+            raise ValueError("planted stop")
+        build(self, m, F, r, folder, *a, **k)
+    monkeypatch.setattr(gate.Gate, "in_double", in_double)
+    monkeypatch.setattr(gate.Gate, "__init__", init)
+    x, facts, _ = jj.direction(m, 0, str(tmp_path / "b"), states=30)
+    assert done and x["(ii-a)"]["verdict"] == "BLOCKED" and "a planted mismatch" in x["(ii-a)"]["reason"]
+    assert "vacuum: the check in double stopped: ValueError: planted stop" in facts["not checked in double"]
+    assert any("a planted mismatch" in line for line in jj.blocked(x)) and "VERIFIED" not in {v["verdict"] for v in x.values()}
