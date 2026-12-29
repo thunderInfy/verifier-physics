@@ -147,6 +147,8 @@ def _run(table: Table, roots, env: dict, rounded: bool, sides=None, val=None) ->
     A float operation is done in double and then rounded to float. For + - * / and sqrt of floats that gives the same
     bits as rounding once, because a double has more than twice the digits of a float and two to spare."""
     val = {} if val is None else val
+    if sides is None and all(r in val for r in roots):  # the paths of a function share their comparisons
+        return [val[r] for r in roots]
     for i in table.reach(roots):
         if i in val:
             continue
