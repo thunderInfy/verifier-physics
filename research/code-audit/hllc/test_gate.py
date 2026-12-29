@@ -5,6 +5,7 @@ a witness.
 """
 import math
 import pathlib
+import random
 import sys
 from fractions import Fraction as Q
 
@@ -15,6 +16,7 @@ pytest.importorskip("sympy")
 HERE = pathlib.Path(__file__).parent
 sys.path[:0] = [str(HERE), str(HERE.parent)]
 try:
+    import double
     import gate
     import ieee
     from creader import CFile
@@ -139,10 +141,18 @@ def test_one_build_is_enough_without_the_flags(lab):
 
 
 # the exception flags -------------------------------------------------------------------------------------------------
-def test_an_overflow_read_as_a_division_by_zero(lab):
-    G = lab("x d", "x/(d + 2e-38f)", "x/d")
+def without_double(monkeypatch, G):
+    """The flags alone: the check in double also stops what they stop."""
+    monkeypatch.setattr(G, "further", lambda seen: None)
+    return G
+
+
+def test_an_overflow_read_as_a_division_by_zero(lab, monkeypatch):
+    G = without_double(monkeypatch, lab("x d", "x/(d + 2e-38f)", "x/d"))
     seen, verdict, reason = at(G, x=10.0, d=0.0)
     assert seen.counts and verdict == "UNKNOWN" and "OVERFLOW" in reason and len(G.undecided) == 1
+    seen, verdict, reason = at(lab("x d", "x/(d + 2e-38f)", "x/d"), x=10.0, d=0.0)
+    assert not seen.counts and verdict == "UNKNOWN" and "differ in double" in reason
 
 
 def test_an_overflow_read_as_a_division_by_zero_and_clipped(lab):
@@ -151,16 +161,75 @@ def test_an_overflow_read_as_a_division_by_zero_and_clipped(lab):
     assert seen.counts and seen.C == [5.0] and verdict == "UNKNOWN" and "OVERFLOW" in reason
 
 
-def test_a_term_that_rounds_away_passes_here(lab):
-    """A gap that is known: the check in double, which belongs in `Gate.further`, has to stop it."""
-    seen, verdict, _ = at(lab("x a b", "x/((a + 1e-12f) - b)", "x/(a - b)"), x=1.0, a=1.0, b=1.0)
+def test_a_term_that_rounds_away_passes_the_flags_and_not_double(lab, monkeypatch):
+    args = "x a b", "x/((a + 1e-12f) - b)", "x/(a - b)"
+    seen, verdict, _ = at(without_double(monkeypatch, lab(*args)), x=1.0, a=1.0, b=1.0)
     assert verdict == "FAULT" and seen.said()["flags"] == {"audited": ["DIVBYZERO", "INEXACT"], "IEEE": ["DIVBYZERO", "INEXACT"]}
+    seen, verdict, reason = at(lab(*args), x=1.0, a=1.0, b=1.0)
+    assert seen.status == ieee.UNKNOWN and verdict == "UNKNOWN" and "differ in double" in reason
 
 
-def test_a_constant_that_is_zero_once_compiled(lab):
-    G = lab("x a b", "x/((a - b) + 1e-60f)", "x/(a - b)")
+def test_a_constant_that_is_zero_once_compiled(lab, monkeypatch):
+    G = without_double(monkeypatch, lab("x a b", "x/((a - b) + 1e-60f)", "x/(a - b)"))
     _, verdict, reason = at(G, x=1.0, a=1.0, b=1.0)
     assert verdict == "UNKNOWN" and "1e-60f" in reason and "1e-60f" in str(G.report()["constants lost in compilation"])
+    assert at(lab("x a b", "x/((a - b) + 1e-60f)", "x/(a - b)"), x=1.0, a=1.0, b=1.0)[1] == "UNKNOWN"
+
+
+# our reading in double -----------------------------------------------------------------------------------------------
+def ints(G, names, most=3):
+    """Small whole numbers: at these a float sum loses a term of 1e-12, and a - b is often 0."""
+    rng = random.Random(1)
+    return [{n: float(rng.randint(-most, most)) for n in names.split()} for _ in range(60)]
+
+
+def test_a_constant_rounded_away_without_a_flag(lab):
+    args = "x d", "x/(d + (1.0f + 1e-12f))", "x/(d + 1.0f)"
+    G = lab(*args)
+    seen, verdict, reason = at(G, x=1.0, d=-1.0)
+    assert seen.status == ieee.UNKNOWN and verdict == "UNKNOWN" and "differ in double" in reason and not G.blocked
+    assert not math.isfinite(seen.C[0]) and seen.raised["audited"] == {"DIVBYZERO"}     # nothing else shows it
+
+
+def test_rule_5_in_double_blocks(lab):
+    G = lab("u a", "(u - a) + 1e12f*((1.0f + 1e-12f*a) - 1.0f)", "u - a")
+    envs = ints(G, "u a")
+    assert all(ieee.compare(ieee.carry(G.table, G.paths, e), G.run("audited", e)[0], G.run("IEEE", e)[0]).status == ieee.AGREES for e in envs)
+    assert not G.blocked
+    c = G.in_double(envs, {}, 50)
+    assert c.status == ieee.BLOCKED and "differ in double" in G.blocked[0]["reason"] and G.number_blocked == len(c.mismatches) > 0
+    assert G.report()["rule 5 in double"]["status"] == ieee.BLOCKED
+
+
+def test_a_term_that_double_loses_too_is_still_open(lab):
+    """Documents the gap: 1.0f + 1e-20f read as 1 passes everything."""
+    G = lab("x d", "x/(d + (1.0f + 1e-20f))", "x/(d + 1.0f)")
+    assert G.in_double(ints(G, "x d"), {}, 200).status == ieee.AGREES
+    assert at(G, x=1.0, d=-1.0)[1] == "FAULT"
+
+
+def test_no_copy_in_double(lab, monkeypatch):
+    def stop(*_):
+        raise double.Stopped("j0f has no known double")
+    monkeypatch.setattr(double, "doubled", stop)
+    G = lab("x d", "x/d")
+    seen, verdict, reason = at(G, x=1.0, d=0.0)
+    assert seen.status == ieee.UNKNOWN and verdict == "UNKNOWN" and "j0f" in reason
+    c = G.in_double(ints(G, "x d"), {}, 50)
+    assert c.status == ieee.UNKNOWN and "j0f" in c.reason and not G.blocked and "j0f" in str(G.report()["commands"])
+
+
+def test_a_path_that_only_float_takes_does_not_block(lab):
+    G = lab("x", "{ if (x + 1e-12f == x) return 2.0f*x; return x; }")
+    c = G.in_double([{"x": 1.0}, {"x": 2.0}], {"x": "pos"}, 0)
+    assert c.status != ieee.BLOCKED and not G.blocked and G.report()["rule 5 in double"].get("paths not checked in double", []) == c.not_checked
+    assert c.not_checked
+
+
+def test_a_correct_reading_has_no_mismatch_in_double(lab):
+    G = lab("x d", CLIP.format("sqrtf(fabsf(x))/d + 0.1f*x"))
+    assert G.in_double(ints(G, "x d"), {}, 200).status == ieee.AGREES and not G.blocked
+    assert all(G.see(e).counts for e in ints(G, "x d")[:20] if e["d"])
 
 
 @pytest.mark.parametrize("body, x", [("x/d", 1.0), ("x/d", 0.0), ("sqrtf(x) + d", -1.0), ("powf(x, 1.5f) + d", -0.5)])

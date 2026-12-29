@@ -11,7 +11,8 @@ and our rounded reading of the whole function, its pieces included.
     seen.C                            the outputs of the audited build
     gate.undefined(seen, right, S)    for a witness of H13 or V3: (FAULT or UNKNOWN, reason)
 
-`see` is where a further check of the same kind belongs (our reading in double, stored speeds): see `Gate.further`.
+A state that points 1 and 2 let pass is compared once more in double (point 3, `double.py`): `Gate.further`. `in_double` is
+rule 5 in double. Both only find misreadings. A term that double loses too, like the 1e-20f of 1.0f + 1e-20f, is not found.
 """
 import math
 import os
@@ -20,6 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [p for p in (HERE, os.path.dirname(HERE)) if p not in sys.path]
 
+import double  # noqa: E402
 import flags  # noqa: E402
 import ieee  # noqa: E402
 import pieces as pc  # noqa: E402
@@ -61,6 +63,16 @@ def whole(table, entry, pieces):
         return pc.compose(table, entry, pieces, MOST)["paths"], None
     except (Refused, ValueError, KeyError) as e:
         return None, f"our reading of the pieces could not be joined to one of the whole function: {e}"[:300]
+
+
+def said_in_double(c):
+    """For the report: one double.Checked."""
+    out = {"status": c.status, "reason": c.reason, "inputs": c.inputs, "inputs where our reading meets inf or NaN": c.skipped}
+    if c.not_checked:
+        out["paths not checked in double"] = c.not_checked
+    if c.mismatches:
+        out["mismatches"], out["first mismatches"] = len(c.mismatches), c.mismatches[:KEPT]
+    return out
 
 
 class Seen:
@@ -106,6 +118,11 @@ class Gate:
             else:
                 self.code[name], self.commands[name] = flags.flagged(first, self.function, os.path.join(folder, name), given)
         self.full = wiring.full
+        self.checked = None                                                  # rule 5 in double: a double.Checked
+        try:
+            self.double, self.commands["double"], _ = double.doubled(first, os.path.join(folder, "double"), audited)
+        except double.Stopped as e:
+            self.double, self.commands["double"] = e, [f"no copy in double: {e}"]
         self.floats = first.floats[self.function]
         self.lost = flags.lost_constants(self.cfile)
         ops = {table.nodes[i][0] for p in paths or () for i in table.reach([*p.out, *(x for c, _ in p.conditions for x in (c.left, c.right))])}
@@ -126,8 +143,29 @@ class Gate:
         return reading, ieee.compare(reading, outputs["audited"], outputs["IEEE"])
 
     def further(self, seen):
-        """More checks of the state, called once for each state that points 1 and 2 let pass. One may set seen.status to
-        ieee.UNKNOWN or ieee.BLOCKED with a seen.reason, or add a text to seen.further."""
+        """Point 3, called once for each state that points 1 and 2 let pass: our reading against the C, both in double. They
+        differ, or there is no copy in double: the state does not count. A check here sets seen.status to ieee.UNKNOWN or
+        ieee.BLOCKED with a seen.reason, or adds a text to seen.further."""
+        a = double.check_state(self.table, self.paths, self.double, self.function, self.whole_env(self.double, seen.env))
+        if a.status != ieee.AGREES:
+            seen.status = ieee.UNKNOWN
+            seen.reason = a.reason if isinstance(self.double, double.Stopped) else \
+                f"{a.reason} (ours {a.reading}, the C {a.outputs['double']}): a misreading that float does not show"
+
+    def whole_env(self, code, env):
+        return env if isinstance(code, double.Stopped) else self.full(code, self.function, env)
+
+    def in_double(self, envs, signs, samples):
+        """Rule 5 in double, on the inputs of the float test and on some drawn for the double reading. A mismatch blocks."""
+        if self.paths is None:
+            self.checked = double.Checked(ieee.UNKNOWN, f"{self.function} was not compared whole in double: {self.why}")
+            return self.checked
+        envs = [self.whole_env(self.double, e) for e in envs]
+        c = self.checked = double.check_reading(self.table, self.paths, self.double, self.function, envs, signs, samples)
+        if c.status == ieee.BLOCKED:
+            self.number_blocked += len(c.mismatches)
+            self.blocked.append({"function": self.function, "reason": f"{c.reason}: {c.mismatches[0]}", "inputs": None})
+        return c
 
     def see(self, env):
         key = tuple((n, float(x).hex()) for n, x in sorted(env.items()))
@@ -208,4 +246,6 @@ class Gate:
                 out[name] = kept
         if self.why:
             out["not checked"] = self.why
+        if self.checked:
+            out["rule 5 in double"] = said_in_double(self.checked)
         return out

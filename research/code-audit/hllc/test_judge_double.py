@@ -1,0 +1,180 @@
+"""The third build, in double, through the whole judge: what it does to the verdicts (rule 5, point 3 of PROPERTIES.md), and
+the check of our reading behind every difference that (ii-b) finds.
+
+A misreading is made by changing the C file on disk after the mapping (and with it our reading) was loaded. One direction.
+
+    uv run --with pycparser --with sympy==1.13.3 python -m pytest -q research/code-audit/hllc/test_judge_double.py
+"""
+import os
+import sys
+from fractions import Fraction as Q
+
+import pytest
+
+pytest.importorskip("pycparser")
+pytest.importorskip("sympy")
+HERE = os.path.dirname(os.path.abspath(__file__))
+before = list(sys.path)
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import gate  # noqa: E402
+import hunts  # noqa: E402
+import judge  # noqa: E402
+import judge_join as jj  # noqa: E402
+import mapping  # noqa: E402
+import own_estimates as own  # noqa: E402
+import wiring as w  # noqa: E402
+sys.path[:] = before
+
+SAMPLE = "    sample(ql, qr, dim, at, sl, sm, sr, out);\n"
+SWAP = SAMPLE, "    sample(ql, qr, dim, at, sr, sm, sl, out);\n"
+P0 = 3.0313720703125                                                             # no other state of the judge has this pressure: the draws are multiples of 1/64 or coarser
+STATE = {"left": (Q(1), Q(1, 4), Q(1, 2), Q(P0)), "right": (Q(1, 2), Q(-1, 2), Q(1, 4), Q(1))}   # rho, normal and transverse velocity, p
+ZERO_IN_DOUBLE = "((0.1f + 1e-30f) + 0.6f) - 0.7f"                         # 6e-8 in float, 1e-30 exactly
+
+
+def change(folder, name, *changes):
+    path = os.path.join(folder, name)
+    with open(path) as f:
+        text = f.read()
+    with open(path, "w") as f:
+        f.write(own.changed(text, *changes))
+
+
+def audit(folder, monkeypatch, face=(), misread=(), estimate=(), more=False, right=STATE["right"]):
+    """(the record of direction 0, its summary, J of the joining). misread: changes in face.c that our reading does not see;
+    estimate: the same in estimate.c. more: (ii-b) also gets one state that (ii-a) and rule 5 do not have."""
+    path, kept = str(own.solver(folder, own.c_file("min/max"), face=face)), {}
+    load, intended = mapping.load, w.as_intended
+
+    def loaded(p):
+        m = load(p)
+        m["directions"] = m["directions"][:1]
+        change(folder, "face.c", *misread)
+        change(folder, "estimate.c", *estimate)
+        return m
+
+    def with_one_more(J, given, found):
+        kept["J"] = J
+        if more:
+            extra = w.inputs_for(J, [(STATE["left"], right)])
+            assert extra and not any(e["ql.p"] == P0 for e, _, _ in given)
+            given = [*given, *extra]
+        return intended(J, given, found)
+    monkeypatch.setattr(hunts, "SIZE", dict.fromkeys(hunts.SIZE, 40))              # the hunts are not what these tests are about
+    monkeypatch.setattr(mapping, "load", loaded)
+    monkeypatch.setattr(w, "as_intended", with_one_more)
+    record = judge.judge(path)
+    r = record["directions"][0]
+    for n, v in r["verdicts"].items():
+        print(n, v["verdict"], v["reason"][:250])
+    print(r["blocked"])
+    return r, judge.summary(record), kept["J"]
+
+
+def joining(r):
+    return {c: v for c, v in r["joining"].items()}
+
+
+def mismatches(r):
+    """What blocks the audit, without the paths that no input hit (rule 5 lists them too; a swapped call leaves some)."""
+    return [x for x in r["blocked"] if "not hit" not in x]
+
+
+def rest_agrees(r):
+    """(ii-a) and rule 5, float and double, have seen no misreading."""
+    assert joining(r)["(ii-a)"]["verdict"] != "BLOCKED"
+    assert all(g["rule 5 in double"]["status"] == "agrees" for g in r["joining_facts"]["gates"])
+    assert not any("rule 5" in x or "(ii-a):" in x for x in mismatches(r))
+
+
+# (ii-b) ---------------------------------------------------------------------------------------------------------------------
+def test_a_misreading_that_only_the_state_of_ii_b_shows(tmp_path, monkeypatch):
+    bad = SAMPLE, SAMPLE + "    if (ql->p == 3.0313720703125f) out->f[0] = 2.0f * out->f[0];\n"
+    r, text, _ = audit(tmp_path, monkeypatch, misread=[bad], more=True)
+    rest_agrees(r)
+    v = joining(r)["(ii-b)"]
+    assert v["verdict"] == "BLOCKED" and v["witness"]["inputs"]["ql.p"] == P0 and v["witness"]["build"] == "reading"
+    assert "FAULT" not in {x["verdict"] for x in (*joining(r).values(), *r["verdicts"].values())}
+    assert r["blocked"] and "THE AUDIT IS BLOCKED" in text and str(P0) in text
+
+
+def test_a_misreading_that_only_double_shows_beside_a_real_swap(tmp_path, monkeypatch):
+    bad = ("    sample(ql, qr, dim, at, sr, sm, sl, out);\n", "    sample(ql, qr, dim, at, sr, sm, sl, out);\n"
+           "    if (ql->p == 3.0313720703125f) out->f[0] = out->f[0] + 1e12f * ((1.0f + 1e-12f) - 1.0f);\n")
+    r, _, _ = audit(tmp_path, monkeypatch, face=[SWAP], misread=[bad], more=True)
+    rest_agrees(r)
+    v = joining(r)["(ii-b)"]
+    assert v["verdict"] == "BLOCKED" and v["witness"]["build"] == "double" and v["witness"]["inputs"]["ql.p"] == P0
+    assert joining(r)["(i)"]["verdict"] == "UNKNOWN" and "BLOCKED" in joining(r)["(i)"]["reason"] and mismatches(r)
+
+
+def test_a_real_swap(tmp_path, monkeypatch):
+    r, _, _ = audit(tmp_path, monkeypatch, face=[SWAP], more=True)
+    rest_agrees(r)
+    v = joining(r)["(ii-b)"]
+    assert v["verdict"] == "FAULT" and v["witness"]["inputs"] and joining(r)["(i)"]["verdict"] == "FAULT" and not mismatches(r)
+
+
+def test_a_real_swap_and_no_copy_in_double(tmp_path, monkeypatch):
+    """Then nothing is VERIFIED about the C and no witness counts, with the name of the function."""
+    other = "static int empties(", "float unused(float x);\nfloat unused(float x)\n{\n  return j0f(x);\n}\n\nstatic int empties("
+    r, text, _ = audit(tmp_path, monkeypatch, face=[SWAP, other])
+    out = {**joining(r), **r["verdicts"]}
+    assert joining(r)["(ii-b)"]["verdict"] == joining(r)["(i)"]["verdict"] == "UNKNOWN" and "j0f" in joining(r)["(ii-b)"]["reason"]
+    assert not {"FAULT", "BLOCKED", "VERIFIED"} & {v["verdict"] for v in out.values()} and not mismatches(r)
+    assert any(v.get("without_the_block") == "VERIFIED" and "j0f" in v["reason"] for v in out.values()) and "j0f" in text
+
+
+@pytest.mark.parametrize("zero", ["float", "double"])
+def test_a_difference_only_where_our_reading_meets_inf(tmp_path, monkeypatch, zero):
+    """One path of the entry function passes something else than SR. It is inf there: in both types, or in double only."""
+    by = {"float": "ql->p - 3.0313720703125f", "double": ZERO_IN_DOUBLE}[zero]
+    wrong = SAMPLE, ("    if (ql->p == 3.0313720703125f) {\n      sample(ql, qr, dim, at, sl, sm, 1.0f / (%s), out);\n    } else {\n  %s    }\n"
+                     % (by, SAMPLE))
+    r, _, J = audit(tmp_path, monkeypatch, face=[wrong], more=True, right=(Q(1), Q(-3, 2), Q(1, 4), Q(1)))
+    v = joining(r)["(ii-b)"]
+    assert v["verdict"] == "UNKNOWN" and f"our reading meets inf or NaN there in {zero}" in v["reason"] and str(P0) in v["reason"]
+    assert joining(r)["(i)"]["verdict"] == "UNKNOWN" and not mismatches(r)
+
+
+def test_all_correct(tmp_path, monkeypatch):
+    r, text, _ = audit(tmp_path, monkeypatch, more=True)
+    rest_agrees(r)
+    assert joining(r)["(ii-b)"]["verdict"] == "TESTED" and joining(r)["(i)"]["verdict"] == "VERIFIED"
+    assert not {"FAULT", "BLOCKED"} & {v["verdict"] for v in (*joining(r).values(), *r["verdicts"].values())}
+    assert not r["blocked"] and r["verdicts"]["H3"]["verdict"] == "VERIFIED" and "in double, face: agrees" in text
+
+
+def test_a_block_goes_before_a_fault(monkeypatch):
+    """The answers of (ii-a), in any order: one misreading blocks, a FAULT stands beside a state that says nothing."""
+    J = {"m": {}, "uncut": {}, "test": None, "gate": type("G", (), {"see": lambda *_: type("S", (), {"counts": True})})()}
+    monkeypatch.setattr(w, "joined", lambda J, env, *_: {"out": [1.0], "route": "hllc", "est": None})
+    monkeypatch.setattr(w, "call", lambda J, name, env: [2.0])
+    monkeypatch.setattr(w, "same", lambda J, x, y: x == y)
+    monkeypatch.setattr(w, "flux_sizes", lambda *_: [1])
+    monkeypatch.setattr(w, "read_right", lambda J, env: (env["is"], "why", {}))
+    for answers, verdict in ((["agrees", "blocked"], "BLOCKED"), (["blocked", "agrees", "inf or NaN"], "BLOCKED"),
+                             (["inf or NaN", "agrees"], "FAULT"), (["no copy", "inf or NaN"], "UNKNOWN"), (["agrees"], "FAULT")):
+        assert w.as_intended(J, [({"is": x}, None, None) for x in answers], [])["verdict"] == verdict
+
+
+# rule 5 in double -----------------------------------------------------------------------------------------------------------
+def test_a_term_lost_in_float_blocks(tmp_path, monkeypatch):
+    """The C has a term in the flux that float drops at every input. In double our reading differs: a mismatch of rule 5."""
+    bad = "  float fl0 = ql->rho * ul;", "  float fl0 = ql->rho * ul + 1e6f * ((1.0f + 1e-9f * ql->rho) - 1.0f);"
+    r, text, _ = audit(tmp_path, monkeypatch, misread=[bad])
+    v = joining(r)["(ii-a)"]
+    assert v["verdict"] == "BLOCKED" and "they differ in double" in v["reason"] and mismatches(r)
+    assert not {"FAULT", "VERIFIED"} & {v["verdict"] for v in r["verdicts"].values()}
+    assert r["verdicts"]["H3"]["without_the_block"] == "VERIFIED" and "in double, face: blocked" in text
+
+
+def test_an_entry_function_too_large_to_be_read_whole(tmp_path, monkeypatch):
+    """Its pieces are compared one by one, and the report says that the whole was not."""
+    monkeypatch.setattr(gate, "MOST", 2)
+    m = mapping.load(str(own.solver(tmp_path, own.c_file("min/max"))))
+    x, facts, _ = jj.direction(m, 0, str(tmp_path / "b"), states=30)
+    done = {g["function"]: g.get("rule 5 in double", {}) for g in facts["gates"]}
+    assert done["face"]["status"] == "UNKNOWN" and "not compared whole in double" in done["face"]["reason"]
+    assert {done[f]["status"] for f in ("sample", "estimate", "vacuum")} == {"agrees"} and not jj.blocked(x)
+    assert any("not compared whole in double" in line for line in jj.shown_double(facts))

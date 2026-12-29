@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [p for p in (HERE, os.path.dirname(HERE)) if p not in sys.path]
 
 import branches as b  # noqa: E402
+import double  # noqa: E402
 import empties  # noqa: E402
 import gate  # noqa: E402
 import ieee  # noqa: E402
@@ -625,8 +626,46 @@ def off(got, want, S):
     return any(abs(Q(x) - Q(y)) >= witness.FACTOR * witness.ULP * z and x != y for x, y, z in zip(got, want, S))
 
 
+def _double(J):
+    """J with every float of our reading made double, for `joined`. The C beside it is `J["gate"].double`."""
+    if "in double" not in J:
+        def view(r):
+            return {**r, "paths": double.double_paths(J["table"], r["paths"])}
+        J["in double"] = {**J, "cache": {}, "entry": view(J["entry"]),
+                          "pieces": {fn: [view(r) for r in rs] for fn, rs in J["pieces"].items()}}
+    return J["in double"]
+
+
+def read_right(J, env):
+    """(ii-a) at one state where (ii-b) differs from the C, in float and in double: (answer, reason, what to show).
+
+    "agrees": the difference is the C's. "blocked": our reading of the pieces is not the C there. "inf or NaN": our reading
+    meets one in float or in double, so (ii-a) says nothing. "no copy": there is no copy in double."""
+    copied, fn, met = J["gate"].double, J["m"]["entry"]["function"], None
+    for build in ("reading", "audited", "double"):
+        if build == "double" and isinstance(copied, double.Stopped):
+            return ("inf or NaN", met, {}) if met else ("no copy", f"not checked in double: {copied}", {})
+        try:
+            out = joined(_double(J) if build == "double" else J, env)["out"]
+        except b.NotFinite:
+            met = met or f"our reading meets inf or NaN there in {'double' if build == 'double' else 'float'}"
+            continue
+        except Refused as e:                         # finite, but it fits no path or several: a misreading
+            return "blocked", f"the pieces as we read them cannot be run ({build} build): {e}", {"build": build}
+        if build == "double":
+            got, order = list(copied.call(fn, full(copied, fn, env))), {n: k for k, n in enumerate(J["entry"]["paths"][0].out_names)}
+            got = [got[order[n]] for n in J["names"]] + got[len(order):]
+        else:
+            got = call(J, build, env)
+        if not same(J, got, out):
+            return "blocked", f"the pieces as we read them differ from the {build} build", {"build": build, "C": got, "read": out}
+    return ("inf or NaN", met, {}) if met else ("agrees", "", {})
+
+
 def as_intended(J, given, found):
-    """(ii-b): the pieces joined as their roles say, against the same compiled function."""
+    """(ii-b): the pieces joined as their roles say, against the same compiled function. A misreading of a piece gives a
+    difference too, so a difference is a FAULT only where (ii-a) passes at the same state, and one misreading blocks."""
+    misread, open_states = None, []
     m, w = J["m"], wires(found)
     lost = [x for x in found if x["ok"] is None or (x["ok"] is False and x["wire"] is None)]
     lost += [{"piece": x, "name": "all arguments", "role": "not read", "why": why} for x, why in J["uncut"].items()]
@@ -645,11 +684,20 @@ def as_intended(J, given, found):
             skipped += 1
             continue
         tested += 1
-        for name in ("reading", "audited"):
-            got = call(J, name, env)
+        results = {name: call(J, name, env) for name in ("reading", "audited")}
+        if all(same(J, got, r["out"]) for got in results.values()):
+            continue
+        answer, why, shown = read_right(J, env)       # our reading comes first
+        if answer == "blocked":
+            misread = misread or (why, {"inputs": env, "WL": WL, "WR": WR, **shown})
+            continue
+        if answer != "agrees":
+            open_states.append((why, env))
+            continue
+        for name, got in results.items():
             if same(J, got, r["out"]):
                 continue
-            if not J["gate"].see(env).counts:         # our reading comes first: it may block the audit
+            if not J["gate"].see(env).counts:         # it may block the audit too
                 unread += 1
                 break
             S = flux_sizes(J, env, WL, WR, r["est"])
@@ -660,10 +708,17 @@ def as_intended(J, given, found):
                     best = size, item
             else:
                 small_only = small_only or item
-    out = {"tested": tested, "skipped": skipped}
+    out = {"tested": tested, "skipped": skipped, "differences that do not count": len(open_states) + unread}
+    if misread:
+        return {**out, "verdict": "BLOCKED", "witness": misread[1], "reason": "it differs from the C at a state where (ii-a) fails too, so "
+                                                                             f"our reading is wrong there: {misread[0]}"}
     if best:
         why = named(found) or ["the vacuum test decides something else than its piece says at the intended arguments"]
         return {**out, "verdict": "FAULT", "reason": "; ".join(why), "witness": best[1]}
+    if open_states:
+        why, env = open_states[0]
+        return {**out, "verdict": "UNKNOWN", "reason": f"it differs from the C at {len(open_states)} states where (ii-a) cannot confirm our "
+                                                       f"reading: {why}; first state: {env}"}
     if lost:
         return {**out, "verdict": "UNKNOWN", "reason": "agrees, but an argument is not settled: " + "; ".join(sorted(
             {f"{x['piece']} {x['name']} ({x['role']}): {x['why']}" for x in lost}))}
@@ -699,10 +754,11 @@ def judge_arguments(found, intended, uncut=(), test=False):
     """The verdict of (i). uncut: J["uncut"]; test: the mapping has a vacuum test."""
     wrong, open_ones = named(found), sorted({f"{x['piece']} {x['name']}: {x['why']}" for x in found if x["ok"] is None})
     open_ones += [f"{x}: its arguments could not be read apart: {uncut[x]}" for x in uncut]
+    open_b = intended["verdict"] == "BLOCKED" or intended.get("differences that do not count")
     if wrong:
         shown = intended["verdict"] == "FAULT"
-        return {"verdict": "FAULT" if shown else "UNKNOWN",
-                "reason": "; ".join(wrong) + ("" if shown else " (no state shows that it changes the flux)")}
+        why = f"(ii-b) is {intended['verdict']}: {intended['reason']}" if open_b else "no state shows that it changes the flux"
+        return {"verdict": "FAULT" if shown else "UNKNOWN", "reason": "; ".join(wrong) + ("" if shown else f" ({why})")}
     if open_ones:
         return {"verdict": "UNKNOWN", "reason": "; ".join(open_ones)}
     said = f"all {len(found)} arguments are what their roles say"
@@ -710,6 +766,9 @@ def judge_arguments(found, intended, uncut=(), test=False):
         if intended["verdict"] == "FAULT":
             return {"verdict": "UNKNOWN", "reason": f"{said}, but those of the vacuum test are not read, and (ii-b) finds that it "
                                                      "decides something else than at the intended arguments"}
+        if open_b:
+            return {"verdict": "UNKNOWN", "reason": f"{said}, but those of the vacuum test are not read, and (ii-b) is "
+                                                     f"{intended['verdict']}: {intended['reason']}"}
         said += ". Not read, so not in this verdict: the arguments of the vacuum test; (ii-b) compares its decision at the states tried"
     return {"verdict": "VERIFIED", "reason": said}
 

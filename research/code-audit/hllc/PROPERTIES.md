@@ -451,7 +451,8 @@ and transverse velocities, both directions, and sampling positions other than 0.
 **Added 29 December 2026, still before any formula was seen:** a mismatch is a FAULT only if (ii-a) passes at that same
 state, in float and in double. At a new state a misreading of ours could look like a wiring fault. If (ii-a) fails there, in
 either, the audit is blocked, as (ii-a) says. If there is no copy in double: UNKNOWN. The comparison of (ii-b) itself stays
-in float.
+in float. (Added 29 December 2026, still before any formula was seen: where our reading meets inf or NaN in (ii-a) at that
+state, in float or in double, the mismatch is UNKNOWN and does not block, and the other states still decide.)
 
 **(ii-c) The estimator's own outputs.** On every path, with the three outputs taken by name and position, for all states
 of the path. Sample states do not decide it.

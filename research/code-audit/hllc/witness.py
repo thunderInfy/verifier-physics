@@ -18,6 +18,8 @@ from typing import NamedTuple
 
 ULP, FACTOR = Q(1, 2**24), 100          # half the gap between floats, over the value
 
+OVERLOOKED = "an overlooked term lost to rounding in double is not excluded"       # every REFUTED and every FAULT says it
+
 
 class Row(NamedTuple):
     D: Q

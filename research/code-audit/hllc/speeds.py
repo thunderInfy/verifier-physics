@@ -524,7 +524,7 @@ def judge_sstar(J, S, rs, seconds=60):
     if good:
         if bent:
             return {"verdict": "REFUTED", "reason": f"only where a floor acts ({floors_text(S)}): S* is then that of the floored "
-                    f"state. Where no floor acts: VERIFIED, {how}", "state": _state(bent[0]), **floor}
+                    f"state. Where no floor acts: VERIFIED, {how}; {witness.OVERLOOKED}", "state": _state(bent[0]), **floor}
         return {"verdict": "VERIFIED", "reason": how + (f". States where a floor acts are left out ({floors_text(S)})" if S["floors"] else "")}
     if good is False:
         return {"verdict": "FACT", "reason": how}
@@ -668,7 +668,7 @@ def judge_estimate(J, S, rs, seconds=60):
         if kind == "variant":
             return {**out, "verdict": "FACT", "swaps covered": True, "reason": f"variant: \"{name}\" on all paths (proved), no swap"}
         return {**out, "verdict": "REFUTED", "where no floor acts": "VERIFIED", "swaps covered": True, "reason": f"only where the floor "
-                f"acts ({floor}, and the pressure it bounds is below that). Where no floor acts: VERIFIED, \"{name}\" on all paths"}
+                f"acts ({floor}, and the pressure it bounds is below that). Where no floor acts: VERIFIED, \"{name}\" on all paths; {witness.OVERLOOKED}"}
     return _one_swap(J, S, rs, seconds) or other_speeds(S, rs, n)
 
 

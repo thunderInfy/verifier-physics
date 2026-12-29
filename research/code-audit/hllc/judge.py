@@ -29,6 +29,7 @@ import proofs as P
 import reading
 import speeds
 import wiring
+import witness
 from cvalues import Refused
 
 HERE = Path(__file__).resolve().parent
@@ -46,7 +47,7 @@ TITLES = {
     "V4": "size of the jump at the border of vacuum", "V5": "the vacuum test is the exact condition"}
 # the pieces whose refusal leaves a property undecided (the entry function is always needed)
 NEEDS = {**{h: ("estimator",) for h in TITLES if h[0] == "H"}, "V1": (), "V2": (), "V3": (), "V4": (), "V5": ()}
-OVERLOOKED = "an overlooked term lost to rounding in double is not excluded"
+OVERLOOKED = witness.OVERLOOKED
 SMOOTH, STATES = ("any", "equal", "contact"), ("any", "equal", "contact", "vacuum")
 
 
@@ -148,7 +149,7 @@ def judge_direction(m, d, build, memory=None):
         stop = {"verdict": "UNKNOWN", "reason": f"stopped by {type(e).__name__}: {e}"[:300], "skipped inputs": 0}
         joining, facts, of_speeds = {c: stop for c in judge_join.CHECKS}, {}, None
     memory["first"] = memory["first"] or of_speeds
-    J["outside"] = joining["(ii-c)(2)"]["verdict"] == "VERIFIED"
+    J["outside"] = "VERIFIED" in (joining["(ii-c)(2)"]["verdict"], joining["(ii-c)(2)"].get("without_the_block"))
     try:
         S["sstar"] = textbook_sstar(S)               # it has its own time limits, so it is not inside `limited`
     except Exception as e:
@@ -187,6 +188,8 @@ def judge_direction(m, d, build, memory=None):
         demote(J, f"the audit is blocked: {blocked[0]}")
     elif joining["(ii-a)"]["verdict"] != "TESTED":
         demote(J, f"the joining of the pieces was not checked: {joining['(ii-a)']['reason']}")
+    elif facts.get("not checked in double"):
+        demote(J, facts["not checked in double"])
     skipped = max([J["L"].get("skipped", 0), *(g.met for g in gates)] if J["L"] else [0])
     for r in J["out"].values():
         r["skipped_inputs"] = skipped
@@ -481,6 +484,11 @@ def commit():
     return git("rev-parse", "HEAD") + (" with changes" if changed else "")
 
 
+def cut(reason, n):
+    """The first n characters. What rounding can hide is printed always, also when it is said after them."""
+    return reason[:n] + (f" ...; {OVERLOOKED}" if OVERLOOKED in reason and OVERLOOKED not in reason[:n] else "")
+
+
 def summary(record):
     lines = [f"{record['mapping']}  gcc: {record['compiler']}"]
     lines += [f"not audited: {record['not_audited']}"] if "not_audited" in record else [f"audited flags: {' '.join(record['flags'])}",
@@ -496,16 +504,18 @@ def summary(record):
                 lines.append(f"  {g['function']}: NOT COMPARED WITH THE C: {g['not checked']}")
             lines.append(f"  {g['function']}: {g['states']} states compared, our reading meets inf or NaN at {g['states where our reading meets inf or NaN']}, "
                          f"{g['states that do not count']} do not count")
+        lines += [f"  {x}" for x in judge_join.shown_double(r.get("joining_facts", {}))]
         lines += [f"  {x}" for x in r.get("role_check", []) + r.get("roles_not_checked", [])]
         lines += [f"  REMARK: {x}" for x in r.get("remarks", [])]
         for n, x in r.get("joining", {}).items():
-            lines.append(f"  {n:18} {x['verdict']:9} [{x['skipped inputs']} skipped] {x['reason'][:300]}")
+            lines.append(f"  {n:18} {x['verdict']:9} [{x['skipped inputs']} skipped] {cut(x['reason'], 300)}")
         for n, x in r["verdicts"].items():
             was = f" (without the block: {x['without_the_block']})" if "without_the_block" in x else ""
-            lines.append(f"  {n:18} {x['kind']:5} {x['verdict']:9} [{x.get('skipped_inputs', 0)} skipped]{was} {x['reason'][:150]}")
+            lines.append(f"  {n:18} {x['kind']:5} {x['verdict']:9} [{x.get('skipped_inputs', 0)} skipped]{was} {cut(x['reason'], 150)}")
             lines += [f"  {'':18} {'':5} {y[:600]}" for y in x.get("notes", []) if y.startswith("undefined in our reading")]
             if "with_floors" in x:
-                lines.append(f"  {'':18} {'':5} {x['with_floors']['verdict']} where a floor acts ({x['with_floors']['region']})")
+                lines.append(f"  {'':18} {'':5} {x['with_floors']['verdict']} where a floor acts ({x['with_floors']['region']})"
+                             + (f"; {OVERLOOKED}" if x['with_floors']['verdict'] == "REFUTED" else ""))
     return "\n".join(lines)
 
 

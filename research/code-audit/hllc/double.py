@@ -205,6 +205,13 @@ def double_nodes(table, roots, done=None):
 
 def double_paths(table, paths):
     """The paths of a reading with every float made double: conditions, needs, outputs and the arguments of opaque calls."""
+    known = table.__dict__.setdefault("_double_paths", {})  # by the list itself, which is kept, so its id stays its own
+    if id(paths) not in known:
+        known[id(paths)] = paths, _double_paths(table, paths)
+    return known[id(paths)][1]
+
+
+def _double_paths(table, paths):
     done = table.__dict__.setdefault("_doubles", {})        # nodes never change, so this holds for later calls too
 
     def view(i):
@@ -278,10 +285,11 @@ def check_state(table, paths, code, fn, env):
     """Point 3 at one state: our reading against the C, both in double. An Answer, "agrees" or UNKNOWN, never "blocked".
     paths and code as in `check_reading`. The two may take another path than in float.
     For a stored value (point 5) give paths with the stored value as output, `replace(p, out=[node])`, and the double copy of
-    the code that puts it out: the estimator alone, or the copy with added lines."""
+    the code that puts it out: the estimator alone, or the copy with added lines. Only the outputs of the paths are
+    compared, as in float: what the function writes besides comes after them in `code.call`."""
     if isinstance(code, Stopped):
         return Answer(UNKNOWN, f"not checked in double: {code}")
-    reading, theirs = ieee.carry(table, double_paths(table, paths), env), code.call(fn, env)
+    reading, theirs = ieee.carry(table, double_paths(table, paths), env), code.call(fn, env)[:len(paths[0].out)]
     out = {"double": list(theirs)}
     if stop := ieee.cannot(reading):
         return Answer(UNKNOWN, f"in double {stop}", reading.outputs, out)

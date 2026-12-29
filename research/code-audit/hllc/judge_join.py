@@ -19,16 +19,22 @@ from fractions import Fraction as Q
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [p for p in (HERE, os.path.dirname(HERE)) if p not in sys.path]
 
+import gate  # noqa: E402
+import ieee  # noqa: E402
 import mapping  # noqa: E402
 import reading  # noqa: E402
 import speeds as sp  # noqa: E402
 import textbook  # noqa: E402
 import wiring as w  # noqa: E402
+import witness  # noqa: E402
 from speeds import sstar_status  # noqa: E402, F401  part A calls these two
 from wiring import division_by_zero, shown_division  # noqa: E402, F401
 
 SECONDS = 60                  # for one step (reading, (ii-c), (ii-d)) on one path
 STATES = 100                  # random states, besides those of the property list and those aimed at the estimator's paths
+DOUBLE_SAMPLES = 300          # inputs drawn for the double reading, besides those of the float test
+PIECE_INPUTS = 1000           # of the inputs that a piece got in the float test, for its own check in double
+STILL_OPEN = "still open: a term that double loses too, like the 1e-20f of 1.0f + 1e-20f, is not found by the check in double"
 CHECKS = ("(i)", "(ii-a)", "(ii-b)", "(ii-c)(1)", "(ii-c)(2)", "(ii-d)", "H13 at the speeds", "(iii) wiring", "(iii) speeds")
 SPEED_CHECKS = ("(ii-c)(1)", "(ii-c)(2)", "(ii-d)", "H13 at the speeds", "(iii) speeds")
 
@@ -90,6 +96,42 @@ def judge_wiring(J, S, given, ordered):
     return out
 
 
+def in_double(J, given):
+    """Rule 5 again in double: (the gates it was run on, why nothing is proved about the C, or None). The entry function as a
+    whole and the estimator; if the entry function could not be read whole, its pieces one by one."""
+    signs = lambda F: {n: "pos" for n, x in F["inputs"].items() if x.split(".")[-1] in ("rho", "p", "E")}  # noqa: E731
+    seen = {}                                        # the inputs the pieces got in (ii-a)
+    for function, fixed, values in J["cache"]:
+        if len(seen.setdefault((function, fixed), [])) < PIECE_INPUTS:
+            seen[function, fixed].append(dict(values))
+    P, G = J["m"]["pieces"], [(J["gate"], J["m"]["entry"], [e for e, _, _ in given])]
+    names = list(J["by"].values()) if J["gate"].paths is None else ["estimator"]
+    for piece in names:
+        r = w._at(J, piece, J["axis"])
+        g = w.estimator_gate(J) if piece == "estimator" else gate.Gate(
+            J["m"], P[piece], r, os.path.join(J["folder"], f"d{J['d']}", f"{piece}_gate"), J["table"], r["paths"])
+        if g:
+            G.append((g, P[piece], seen.get((P[piece]["function"], tuple(r["fixed"].items())), [])))
+    why = None
+    for g, F, envs in G:
+        c = g.in_double(envs, signs(F), DOUBLE_SAMPLES)
+        if c.status == ieee.UNKNOWN and not (g is J["gate"] and g.paths is None):
+            why = why or f"{F['function']}: {c.reason}"
+    return [g for g, _, _ in G], why
+
+
+def not_proved(verdicts, why):
+    """Without the check in double nothing is VERIFIED about the C. What the proof gave is kept beside it."""
+    return {c: {**v, "verdict": "UNKNOWN", "without_the_block": "VERIFIED", "reason": why, "proof": v["reason"]}
+            if v["verdict"] == "VERIFIED" else v for c, v in verdicts.items()}
+
+
+def not_excluded(row):
+    """Every REFUTED and every FAULT says what the comparison with the C can miss."""
+    says = row["verdict"] not in ("REFUTED", "FAULT") or witness.OVERLOOKED in row["reason"]
+    return row if says else {**row, "reason": f"{row['reason']}; {witness.OVERLOOKED}"}
+
+
 def states_for(J, states=STATES):
     return w.inputs_for(J, w.some_states([(c[0], c[1]) for c in textbook.SWAP_CASES], states) + w.aimed(J))
 
@@ -112,15 +154,20 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
     if not (first and of_speeds[1] == first[1]):     # a proof holds for another direction only if the formulas are the same
         J["shared"].pop("proofs", None)
     out = {**of_speeds[0], **judge_wiring(J, S, given, of_speeds[0]["(ii-c)(2)"]["verdict"] == "VERIFIED")}
-    gates = [g for g in (J["gate"], J.get("est gate")) if g]
+    try:
+        gates, undoubled = in_double(J, given)
+    except Exception as e:  # noqa: BLE001
+        gates, undoubled = [g for g in (J["gate"], J.get("est gate")) if g], f"the check in double stopped: {type(e).__name__}: {e}"[:300]
+    if undoubled:
+        out = not_proved(out, undoubled)
     if stopped := [x for g in gates for x in g.blocked]:        # a state of a witness, compared like the others: rule 6
         first_one = stopped[0]
         out["(ii-a)"] = {**out["(ii-a)"], "verdict": "BLOCKED", "witness": first_one,
                          "reason": f"at {sum(g.number_blocked for g in gates)} states our reading of {first_one['function']} is not the C: {first_one['reason']}"}
     skipped = max([J.get("skipped", 0), *(x.get("skipped", 0) for x in out.values())])
-    return {c: {"skipped inputs": skipped, **out[c]} for c in CHECKS}, {
+    return {c: {"skipped inputs": skipped, **not_excluded(out[c])} for c in CHECKS}, {
         "remarks": remarks, "inputs": len(given), "seconds": round(time.time() - start, 1), "commands": J["commands"],
-        "paths": len(sp.paths_of(S)) if of_speeds[1] else None, "time limit": seconds, "gates": [g.report() for g in gates],
+        "paths": len(sp.paths_of(S)) if of_speeds[1] else None, "time limit": seconds, "gates": [g.report() for g in gates], "not checked in double": undoubled,
         "slowest": sorted(J.get("times", {}).items(), key=lambda x: -x[1])[:3]}, of_speeds
 
 
@@ -145,6 +192,20 @@ def blocked(verdicts):
             for c, v in verdicts.items() if v["verdict"] == "BLOCKED" or v.get("not hit")]
 
 
+def shown_double(facts):
+    """The lines of the report on rule 5 in double."""
+    lines = []
+    for g in facts.get("gates", []):
+        if c := g.get("rule 5 in double"):
+            lines.append(f"in double, {g['function']}: {c['status']}: {c['reason']} [{c['inputs']} inputs, "
+                         f"{c['inputs where our reading meets inf or NaN']} skipped]")
+            if x := c.get("paths not checked in double"):
+                lines.append(f"  not checked in double, though the float inputs hit them in float: paths {x} of {g['function']}")
+    if facts.get("not checked in double"):
+        lines.append(f"nothing is VERIFIED about the C: {facts['not checked in double']}")
+    return lines + [STILL_OPEN] * bool(lines)
+
+
 def show(out):
     lines = [f"{out['file']}  gcc: {out['gcc']}", *(f"note: {n}" for n in out["notes"])]
     for d, x in out["directions"].items():
@@ -152,6 +213,7 @@ def show(out):
                      f"limit {x.get('time limit')} s for each step of a path")
         lines += [f"  build {k}: {v}" for k, v in x.get("commands", {}).items()]
         lines += [f"  REMARK: {r}" for r in x.get("remarks", [])]
+        lines += [f"  {line}" for line in shown_double(x)]
         lines += [f"  THE AUDIT IS BLOCKED: {r}" for r in blocked(x["verdicts"])]
         for c, v in x["verdicts"].items():
             lines.append(f"  {c}: {v['verdict']} [{v['skipped inputs']} skipped] {v['reason']}")
