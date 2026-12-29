@@ -109,9 +109,12 @@ def undefined(C, textbook, S):
     """H13, one row: the formula divides by an exact zero, so it has no value to compare the C with.
 
     Counts if the C gives inf or NaN, or a value off the textbook by the rule with R = 2^-24 S. If not: "formula only".
+    textbook=None: the textbook has no value at this state either. Then only inf or NaN counts, and S is not used.
     """
     if not isfinite(C):
         return True
+    if textbook is None:
+        return False
     D = gap(Q(float(C)), textbook)
     return D > 0 and D >= FACTOR * ULP * ends(S)[1]
 

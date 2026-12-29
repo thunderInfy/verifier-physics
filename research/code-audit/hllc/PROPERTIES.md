@@ -257,9 +257,14 @@ with the exact difference in the formula beside it. Never VERIFIED.
   compared. **(+)** The C value of a quantity that is not an output comes from the second reading of rule 5, once that
   reading is bit for bit right. A strict inequality that fails only by equality has D = 0 and does not count.
 - **H13.** An exact zero denominator in the formula, and the C gives inf or NaN or a value off by this rule; otherwise
-  "formula only". **(+)** The formula has no value there, so here `D = |C - textbook|` and `R = 2^-24 S`. **(+)** A power
-  of a negative number counts as undefined if the exponent as stored is not whole: 2/(g-1) is 3 for g = 5/3 but not
-  exactly 3 in float, and `powf` then gives NaN. inf or NaN where the exact formula has a value is rounding: a remark.
+  "formula only". **(+)** The formula has no value there, so here `D = |C - textbook|` and `R = 2^-24 S`.
+  **Corrected 29 December 2026, still before any formula was seen:** this needs a textbook value, and outside G the
+  textbook can divide by zero at the same state (mL = mR with SL < 0 < SR). If the textbook has no value there either,
+  only inf or NaN from the C counts; a finite value is "formula only". **(+)** A power of a negative number counts as
+  undefined if the exponent as stored is not whole. **Corrected 29 December 2026, still before any formula was seen:**
+  2/(g-1) is 3 for g = 5/3 but may not be exactly 3 in float, depending on how it is computed. With g stored as float it
+  is 3.0000002; computed in double and then stored as float it is exactly 3. `powf` of a negative number gives NaN when
+  the stored exponent is not whole. inf or NaN where the exact formula has a value is rounding: a remark.
 - **H5.** *Replaces the tie check up to 2^-29 away, which float cannot represent near 1.* Two neighbouring floats x0, x1
   on the two sides of the tie; formula A holds at x0 and B at x1. It counts if
   `|B(x1) - A(x0)| > 100 R + |A(x1) - A(x0)| + |B(x1) - B(x0)|`. **(+)** At each point the exact path and the path of the C

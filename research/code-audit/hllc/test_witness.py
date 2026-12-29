@@ -94,6 +94,22 @@ def test_not_finite():
     assert not w.undefined(0.0, 0, 0)
 
 
+def test_undefined_without_a_textbook_value():
+    """mL = mR with SL < 0 < SR: the textbook divides by zero too. Only inf or NaN counts."""
+    WL, WR = (Q(5), Q(2), Q(0), Q(3)), (Q(15), Q(2), Q(0), Q(3))
+    with pytest.raises(ZeroDivisionError):
+        t.T.F(WL, WR, Q(-1), Q(1), G)                                  # mL = 5 (-1 - 2) = mR = 15 (1 - 2); SR < uR
+    assert all(w.undefined(float(x), None, 1) for x in ("nan", "inf", "-inf"))
+    assert not any(w.undefined(x, None, 1) for x in (0.0, 1.0, -1e30))
+
+
+def test_stored_exponent_may_or_may_not_be_whole():
+    """2/(g-1) for g = 5/3: g stored as float, and computed in double and then stored as float."""
+    assert F32(2) / (G32 - F32(1)) == F32(3.0000002) != 3 and F32(2.0 / (5.0 / 3.0 - 1.0)) == 3
+    with np.errstate(invalid="ignore"):
+        assert np.isnan(F32(-2) ** F32(3.0000002)) and F32(-2) ** F32(3) == -8
+
+
 def test_enclosures():
     lo, hi = w.sqrt_ends(2)
     assert lo * lo < 2 < hi * hi and hi - lo < Q(1, 2**79) and w.sqrt_ends(Q(9, 4)) == (Q(3, 2), Q(3, 2))
@@ -209,8 +225,9 @@ def test_correct_float_vacuum_gives_no_witness():
 def test_planted_vacuum_mistakes_in_float(c):
     """The two mistakes in the vacuum test alone do not change the flux at these states.
 
-    The wrong sign in the sound speed makes the base of a power negative. The exact exponents 3 and 5 allow that; the
-    float ones are not whole, so the C gives NaN. That is a failure of V3, found by `undefined`, not of V1.
+    The wrong sign in the sound speed makes the base of a power negative. The exact exponents 3 and 5 allow that.
+    A float exponent may not be whole, depending on how it is computed. Here g is stored as float and 2/(g-1) is
+    3.0000002, so the C gives NaN. That is a failure of V3, found by `undefined`, not of V1.
     """
     n = lost = 0
     for WL, aL, WR, aR in vacuum_pairs(300, 4):
