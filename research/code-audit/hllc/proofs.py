@@ -400,14 +400,17 @@ def shift():
             lambda F: [F[0], F[1], F[2] + h * F[0], F[3] + h * F[2] + h**2 * F[0] / 2], "the shift of v")
 
 
-def h13(S, ordered):
-    """ordered: the code's speeds are proved to satisfy G."""
+def h13(S, ordered, sides):
+    """ordered: the code's speeds are proved to satisfy G. sides: SL < uL and SR > uR are proved for them. `setting` assumes
+    these two, so without them only a path that needs nothing is proved."""
     s = setting(S)
 
     def prove(p):
         if p["route"] == "vacuum":
             seen = view(S, p, s, s["novac"])
             return (not seen, "no state without vacuum reaches it" if not seen else "states without vacuum may reach it")
+        if p["needs"] and not sides:
+            return False, "that SL < uL and SR > uR hold for the code's speeds is not shown"
         seen = flux_view(S, p, s, s["novac"] + (s["G"] if ordered else []))
         for ctx, v, f in seen:
             if why := _needs(ctx, v, f, p["needs"]):
@@ -459,6 +462,8 @@ def v3(S):
     s = setting(S)
 
     def prove(p):
+        # The stored exponent of a power may miss a whole number, so what is raised must not be negative either.
+        p = {**p, "needs": list(p["needs"]) + [("nonneg", x) for x in p["bases"]]}
         pre = {"conds": p["conds"][:p["at"]], "needs": [], "out": []}
         seen = view(S, p if p["route"] == "vacuum" else pre, s, s["vac"])
         if p["route"] == "hllc":

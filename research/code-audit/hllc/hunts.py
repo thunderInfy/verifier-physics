@@ -15,7 +15,7 @@ import sympy as sp
 
 import witness as w
 from branches import NotFinite, classify, follow, numbers
-from cvalues import Irrational, bounds, narrow
+from cvalues import Irrational, Refused, bounds, narrow
 from evaluate import Compiled
 from reading import _given, _names, inputs
 from textbook import Dual, Irrational as NoRoot, T, V, diagonalizable, from_cons, good, mirror, star_pressure
@@ -45,6 +45,30 @@ def lab(S, build):
         except Exception as e:
             L["note"] = f"the estimator was not compiled alone, so H8, H9 and H14 have no witness: {e}"
     return L
+
+
+def vacuum_roles(S, L, build):
+    """Messages if the vacuum test, called with the roles in the mapping, does not say which route the entry function takes.
+    No verdict uses these roles, so nothing else would show a mistake in them. Raises if it cannot be called alone."""
+    P, d = S["map"]["pieces"], S["d"]
+    if "vacuum_test" not in P:
+        return []
+    F = P["vacuum_test"]
+    home = next(x for x in S["cfile"].defined if F["function"] in x)
+    G = next((G for G in (S["map"]["entry"], *P.values()) if G["function"] in home and G["outputs"]), None)
+    if not G:
+        raise Refused("no function with an output is in its source file")
+    test = Compiled(S["cfile"], [G["function"]], [F["function"]], f"{build}/test", (), None,
+                    {x["direction"]: d for x in (F, G) if x["direction"]}, G["outputs"])
+    n = bad = 0
+    for r in [r for kind in ("any", "equal", "vacuum") for r in pool(S, L, kind)]:
+        full = 2 * (sound(r["WL"], S["g"]) + sound(r["WR"], S["g"])) / (S["g"] - 1)
+        if r["route"] and abs(r["WR"][1] - r["WL"][1] - full) > full / 2**10:       # at the border rounding decides
+            env = {k: float(x) for k, x in inputs(F, r["WL"], r["WR"], d, S["g"], Q(0)).items()}
+            n += 1
+            bad += (test.check(F["function"], env) == F["one_is_vacuum"]) != (r["route"] == "vacuum")
+    return [f"vacuum_test: with the roles in the mapping it does not give the route of the entry function at {bad} of {n} "
+            "states"] if bad else []
 
 
 # ---------------------------------------------------------------- one state
@@ -83,12 +107,19 @@ def middle(x):
 
 
 def speeds_at(S, L, e, env, val):
-    """(path, SL, S*, SR, the same from the C) of one reading of the estimator, or the text of what is undefined."""
+    """(path, {SL, S*, SR}, the same from the C) of one reading of the estimator. If something is undefined, its text is under
+    "undefined", and a speed without a value is None."""
     q = chosen(S, e["paths"], env, val)
-    if why := broken(S, q["needs"], env, val):
-        return q, why, None
-    exact = {role: middle(bounds(S["table"], [x], env, val)[0]) for role, x in q["role"].items()}
-    C = None
+    exact, C, why = {}, None, broken(S, q["needs"], env, val)
+    for role, x in q["role"].items():
+        try:
+            exact[role] = middle(bounds(S["table"], [x], env, val)[0])
+        except (ZeroDivisionError, Irrational, ValueError):
+            if not why:
+                raise
+            exact[role] = None
+    if why:
+        exact["undefined"] = why
     if L["est"]:
         given = {n: bounds(S["table"], [x], env, val)[0] for n, x in e["before"].items()}
         try:
@@ -149,8 +180,8 @@ def _follow(S, L, env, r):
                     raise Skip("the estimator was not read")
                 q, exact, C = speeds_at(S, L, e, env, mine)
                 r["est"] = f"{p['est']}.{q['k']}"
-                if isinstance(exact, str):
-                    r["undefined"] = exact
+                if "undefined" in exact:
+                    r["undefined"], r["ends"] = exact["undefined"], {"SL": exact["SL"], "SR": exact["SR"], "CS": C}
                     return
                 r["CS"] = C
                 r.update({k: exact.get(k) for k in ("SL", "S*", "SR")})
@@ -187,7 +218,9 @@ def pair(kind, g, rnd):
     def scale():
         return rnd.choice((1, 1, 1, 1, Q(1, 2**17), 2**10))
     if kind == "smooth":
-        W = gas(g, rnd, rnd.choice((1, 1, 1, Q(1, 2**17))), Q(rnd.randint(8, 32), 16), Q(rnd.randint(-48, 48), 16))
+        a = Q(rnd.randint(8, 32), 16)
+        slow = rnd.choice((-1, 1)) * a / 8                       # a wrong derivative may show only where |u| is small
+        W = gas(g, rnd, rnd.choice((1, 1, 1, Q(1, 2**17))), a, rnd.choice((Q(rnd.randint(-48, 48), 16),) * 2 + (slow,)))
         return W, W
     one = scale()
     WL = gas(g, rnd, one)
@@ -417,7 +450,7 @@ def borrowed(S, L, r):
         for e in S["est"]:
             if e["paths"]:
                 exact = speeds_at(S, L, e, env, {})[1]
-                if not isinstance(exact, str):
+                if "undefined" not in exact:
                     r["SL"], r["SR"] = exact["SL"], exact["SR"]
                     r["S"] = w.sizes(r["WL"], r["WR"], S["g"], [r["SL"], r["SR"]])
                     return r
@@ -573,8 +606,16 @@ def has_speeds(r):
     return r["SL"] is not None and r["CS"] and all(isfinite(x) for x in r["CS"].values())
 
 
+def with_ends(r):
+    """H8 is about SL and SR alone, which may have values where S* has none."""
+    x = r.get("ends")
+    if not x or not x["CS"] or None in (x["SL"], x["SR"]):
+        return r
+    return {**r, **x, "CS": {k: x["CS"][k] for k in ("SL", "SR")}}
+
+
 def h8(S, L, low=False):
-    for r in pool(S, L, "equal", low):
+    for r in map(with_ends, pool(S, L, "equal", low)):
         u, a = r["WL"][1], sound(r["WL"], S["g"])
         if has_speeds(r):
             for name, x, c in margins(r, [("u - a - SL", lambda SL, SR: (u, -a, -SL)), ("SR - u - a", lambda SL, SR: (SR, -u, -a))]):
@@ -738,8 +779,10 @@ def derivatives(S, r, right):
     U = T.cons(W, g)
     a, b = (from_cons([Dual(x, [Q(j == i + m) for j in range(8)]) for i, x in enumerate(U)], g) for m in (0, 4))
     env, val = inputs(S["map"]["entry"], a, b, S["d"], g, Q(0)), {}
-    out = dual(S, list(q["role"].values()), env, val, right)
-    val.update({p["symbols"][role]: x for role, x in zip(q["role"], out) if role in p["symbols"]})
+    used = set(S["table"].reach(p["out"]))                       # an irrational speed does not matter where it is not used
+    role = {n: x for n, x in q["role"].items() if p["symbols"].get(n) in used}
+    out = dual(S, list(role.values()), env, val, right)
+    val.update({p["symbols"][n]: x for n, x in zip(role, out)})
     rows = dual(S, p["out"], env, val, right)
     return [[x.d[:4] for x in rows], [x.d[4:] for x in rows]]
 
@@ -888,6 +931,8 @@ def v1(S, L, low=False):
     for r, want in vacuum_states(S, L, low):
         if off(r, [want]):
             yield r["path"], told(r, want, route=r["route"])
+        elif why := no_value(S, r, want):
+            yield r["path"], told(r, want, route=r["route"], undefined=why)
 
 
 def v1_empty(S, L):
@@ -920,10 +965,17 @@ def v2(S, L, low=False):
 
 def v3(S, L, low=False):
     for r, want in vacuum_states(S, L, low):
-        if nothing(r, want):
-            yield r["path"], told(r, want, undefined=r["undefined"])
-        elif r["f"] and r["route"] == "vacuum" and not all(map(isfinite, r["C"])) and negative_power(S, r):
-            yield r["path"], told(r, want, undefined="a power of a negative number whose stored exponent is not whole")
+        if why := no_value(S, r, want):
+            yield r["path"], told(r, want, undefined=why)
+
+
+def no_value(S, r, want):
+    """What is undefined at a state with vacuum, if the C shows it."""
+    if nothing(r, want):
+        return r["undefined"]
+    if r["f"] and r["route"] == "vacuum" and not all(map(isfinite, r["C"])) and negative_power(S, r):
+        return "a power of a negative number whose stored exponent is not whole"
+    return None
 
 
 def negative_power(S, r):

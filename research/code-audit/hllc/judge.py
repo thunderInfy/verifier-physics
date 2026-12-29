@@ -134,15 +134,20 @@ def judge_direction(m, d, build):
     J["roles"], message = limited(LIMITS["property"], lambda: P.roles(S))
     if message:
         J["roles"] = [f"the arguments of the pieces could not be checked: {message}"]
+    if J["L"]:
+        differ, message = limited(LIMITS["property"], lambda: H.vacuum_roles(S, J["L"], build))
+        S["unchecked"] += [f"vacuum_test: that its arguments have the roles in the mapping was not checked: {message}"] * bool(message)
+        J["roles"] = [*J["roles"], *(differ or [])]
     joined = join_check(J)
     J["ordered"] = all_proved(prove(J, "H14", P.order))
     J["empty"] = limited(LIMITS["property"], lambda: P.empty(S, J["ordered"]))[0] or {}
     for step in (h_flux, h_speeds, h_changes, h_derivatives, v_all):
         step(J)
     for name, piece in S["refused"].items():
-        for n, needs in NEEDS.items():
-            if name in needs:
-                J["out"][n] |= {"verdict": "UNKNOWN", "reason": f"not audited: {name}: {piece}"}
+        for n, r in J["out"].items():
+            if name in NEEDS[n.split()[0]]:
+                for x in (r, *r.get("paths", {}).values()):
+                    x |= {"verdict": "UNKNOWN", "reason": f"not audited: {name}: {piece}"}
     if J["roles"] or joined["differ"]:
         why = J["roles"][0] if J["roles"] else "the reading and the compiled entry function differ"
         for r in J["out"].values():
@@ -331,7 +336,7 @@ def h_speeds(J):
     write(J, "H9 pressure", hllc(J), {k: (False, "may be negative: only searched for a witness") for k in hllc(J)}, H.h9,
           ("pressure",), low=False)
     needs = prove(J, "H13 estimator", P.est_needs, one_side(J))
-    flux = prove(J, "H13", P.h13, J["ordered"])
+    flux = prove(J, "H13", P.h13, J["ordered"], one_side(J))
     e = {f"estimator {k}": r for k, r in needs.items()} if needs else {"estimator": needs.get("estimator")}
     paths = smooth(J)
     proof = {**{k: flux.get(k, (False, "no proof")) for k in paths}, **e}
