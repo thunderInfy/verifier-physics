@@ -248,10 +248,13 @@ operations as the compiled code, or the test does not pass.
 
 - The test is also run with the audited build's exact command, plus only what a shared library needs. It must pass there
   too. The compiler version is recorded.
-- Inputs where either side meets inf or NaN are skipped and counted, and the verdict prints the count. Either zero is
-  accepted (+0 = -0).
+- Inputs where our reading meets inf or NaN are skipped and counted, and the verdict prints the count. If our reading is
+  finite and the compiled C gives inf or NaN, that is a mismatch, and the test does not pass. Either zero is accepted
+  (+0 = -0). **Corrected 29 December 2026, still before any formula was seen:** the rule said "Inputs where either side
+  meets inf or NaN are skipped", which would hide a wrong reading where only the C gives inf or NaN.
 - A skipped input confirms nothing. It does not count as a hit of its path, and the second reading gives no C value there
-  for rule 6.
+  for rule 6. This is about our reading only. A witness is judged by rule 6 and is not an input of this test: under H13,
+  inf or NaN from the C can still confirm it, as that rule says.
 
 **6. When a witness counts on float C.** *Replaces "A violation below 1e-6 relative is not a counterexample".* The inputs
 are exact floats. Per output row:
