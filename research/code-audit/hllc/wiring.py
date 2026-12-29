@@ -577,8 +577,8 @@ def _wanted_route(J, WL, WR):
     return "vacuum" if says == F["one_is_vacuum"] else "hllc"
 
 
-def judge_arguments(found, intended, uncut=()):
-    """The verdict of (i). uncut: J["uncut"]."""
+def judge_arguments(found, intended, uncut=(), test=False):
+    """The verdict of (i). uncut: J["uncut"]; test: the mapping has a vacuum test."""
     wrong, open_ones = named(found), sorted({f"{x['piece']} {x['name']}: {x['why']}" for x in found if x["ok"] is None})
     open_ones += [f"{x}: its arguments could not be read apart: {uncut[x]}" for x in uncut]
     if wrong:
@@ -587,7 +587,13 @@ def judge_arguments(found, intended, uncut=()):
                 "reason": "; ".join(wrong) + ("" if shown else " (no state shows that it changes the flux)")}
     if open_ones:
         return {"verdict": "UNKNOWN", "reason": "; ".join(open_ones)}
-    return {"verdict": "VERIFIED", "reason": f"all {len(found)} arguments are what their roles say"}
+    said = f"all {len(found)} arguments are what their roles say"
+    if test:                                    # its code is read as part of the entry function, not as a call
+        if intended["verdict"] == "FAULT":
+            return {"verdict": "UNKNOWN", "reason": f"{said}, but those of the vacuum test are not read, and (ii-b) finds that it "
+                                                     "decides something else than at the intended arguments"}
+        said += ". Not read, so not in this verdict: the arguments of the vacuum test; (ii-b) compares its decision at the states tried"
+    return {"verdict": "VERIFIED", "reason": said}
 
 
 # (iii) wiring plants ---------------------------------------------------------------------------------------------------
@@ -665,7 +671,7 @@ def planted(J, piece, change):
 
 def plants(J, S, given):
     """(iii) for the wiring: {plant: {"changes the flux", "seen by", "state"}}."""
-    out = {}
+    out, at_fault = {}, bool(named(arguments(J, S)))
     for name, piece, change in wiring_plants(J):
         entry = planted(J, piece, change)
         found, state, seen = arguments(J, S, entry), None, []
@@ -686,6 +692,8 @@ def plants(J, S, given):
                     pass
                 break
         out[name] = {"changes the flux": state is not None, "seen by": seen, "state": state}
+        if at_fault and all(x["ok"] for x in found):     # the code has this swap itself, and the plant takes it away
+            out[name]["undoes"] = True
     return out
 
 

@@ -42,12 +42,14 @@ def attempt(f):
 
 
 def wiring_plants(plants):
-    missed = [n for n, x in plants.items() if x["changes the flux"] and not x["seen by"]]
+    missed = [n for n, x in plants.items() if x["changes the flux"] and not x["seen by"] and not x.get("undoes")]
+    undone = [n for n, x in plants.items() if x.get("undoes")]
     active = sum(x["changes the flux"] for x in plants.values())
     out = {"plants": plants}
     if missed:
         return {**out, "verdict": "BLOCKED", "reason": f"these plants change the flux and no check sees them: {missed}"}
-    return {**out, "verdict": "TESTED", "reason": f"{active} of {len(plants)} plants change the flux, and each of these is seen"}
+    return {**out, "verdict": "TESTED", "reason": f"{active} of {len(plants)} plants change the flux, and each of these is seen"
+            + (f", except {undone}: the code has this swap itself, and the plant takes it away" if undone else "")}
 
 
 def judge_speeds(J, S, given, seconds=SECONDS, known=None, first=None):
@@ -83,7 +85,7 @@ def judge_wiring(J, S, given, ordered):
         out |= {"(i)": found, "(ii-b)": found}
     else:
         out["(ii-b)"] = attempt(lambda: w.as_intended(J, given, found))
-        out["(i)"] = attempt(lambda: w.judge_arguments(found, out["(ii-b)"], J["uncut"]))
+        out["(i)"] = attempt(lambda: w.judge_arguments(found, out["(ii-b)"], J["uncut"], J["test"] is not None))
     out["(iii) wiring"] = attempt(lambda: wiring_plants(w.plants(J, S, given)))
     return out
 
@@ -135,7 +137,7 @@ def show(out):
             lines.append(f"  {c}: {v['verdict']} [{v['skipped inputs']} skipped] {v['reason']}")
             lines += [f"      {k}: {v[k]}" for k in ("same as", "state", "witness") if v.get(k)]
             for name, p in v.get("plants", {}).items():
-                lines.append(f"      plant {name}: " + ("changes the flux, seen by " + (", ".join(p["seen by"]) or "NONE") if p["changes the flux"] else "no change of the flux")
+                lines.append(f"      plant {name}: " + ("changes the flux, seen by " + (", ".join(p["seen by"]) or ("nothing: it takes away the code's own swap" if p.get("undoes") else "NONE")) if p["changes the flux"] else "no change of the flux")
                              + (f" ({p['planted in']})" if "planted in" in p else ""))
     return "\n".join(lines)
 

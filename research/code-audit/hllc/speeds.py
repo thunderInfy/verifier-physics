@@ -3,6 +3,7 @@
 Two tools. Numbers: the exact view of the C at sample states, against formulas of the textbook. They choose what to prove,
 and they give the states of a FAULT. Proofs (`symbolic.py`): for all states of one path. Only they give VERIFIED.
 """
+import math
 import signal
 import time
 from contextlib import contextmanager
@@ -56,8 +57,13 @@ def timed(J, what, f, seconds):
 
 
 # numbers --------------------------------------------------------------------------------------------------------------
+class NegativeRoot(ZeroDivisionError):
+    """No value either, but not a division by zero: inf or NaN from the C is no evidence for it."""
+
+
 def value(t, nodes, env, memo):
-    """The exact view on fractions, roots to 60 digits. ZeroDivisionError where a formula divides by an exact zero."""
+    """The exact view on fractions, roots to 60 digits. ZeroDivisionError where a formula divides by an exact zero,
+    NegativeRoot where it takes a root or a power of a negative number."""
     for i in t.reach(nodes):
         if i in memo:
             continue
@@ -71,8 +77,10 @@ def value(t, nodes, env, memo):
         x = [memo[j] for j in a]
         if op in ("sqrt", "pow"):
             e = Q(1, 2) if op == "sqrt" else x[1]
-            if x[0] < 0 or (x[0] == 0 and e < 0):
-                raise ZeroDivisionError(f"{op} of {float(x[0])}")
+            if x[0] < 0:
+                raise NegativeRoot(f"{op} of {float(x[0])}")
+            if x[0] == 0 and e < 0:
+                raise ZeroDivisionError(f"0 to the power {float(e)}")
             memo[i] = Q(1) if e == 0 else textbook.root(x[0], e.numerator, e.denominator)
         else:
             memo[i] = {"float": lambda y: y, "+": lambda y, z: y + z, "-": lambda y, z: y - z, "*": lambda y, z: y * z,
@@ -158,7 +166,8 @@ def extra_states(g):
 
 
 def readings(J, S, given):
-    """The exact speeds at up to EACH states per path, in use at position 0. "zero": states where a formula divides by 0."""
+    """The exact speeds at up to EACH states per path, in use at position 0. "zero": states where a formula has no value,
+    with the error."""
     given = [*w.inputs_for(J, extra_states(S["g"]) + floor_states(S)), *given]
     out, zero, count, seen, paths = [], [], {}, set(), paths_of(S)
     for env, WL, WR in given:
@@ -168,8 +177,8 @@ def readings(J, S, given):
         env = {n: Q(0) if S["map"]["entry"]["inputs"].get(n) == "position" else x for n, x in env.items()}
         try:
             r = read_at(S, env, WL, WR, paths)
-        except ZeroDivisionError:
-            zero.append((env, WL, WR))
+        except ZeroDivisionError as e:
+            zero.append((env, WL, WR, e))
             continue
         if r and count.get((r["id"], r["acts"], WL == WR), 0) < EACH:
             count[r["id"], r["acts"], WL == WR] = count.get((r["id"], r["acts"], WL == WR), 0) + 1
@@ -676,7 +685,7 @@ def other_speeds(S, rs, n):
 def judge_division(J, S, rs, zero, found):
     """H13 for the speeds in use: states tried at which a formula of the path in use divides by an exact zero."""
     states = [(r, None) for r in rs] + [(None, z) for z in zero]
-    hits, pair = 0, found.get("pair")
+    hits, roots, pair = 0, 0, found.get("pair")
     if pair and found.get("clipped"):
         pair = found["base"].outer
     first = None
@@ -685,12 +694,13 @@ def judge_division(J, S, rs, zero, found):
             if r:
                 flux_at(S, r)
                 continue
-        except ZeroDivisionError:
-            pass
+        except ZeroDivisionError as e:
+            z = r["env"], r["WL"], r["WR"], e
         except ValueError:
             continue
-        hits += 1
-        env, WL, WR = z or (r["env"], r["WL"], r["WR"])
+        env, WL, WR, e = z
+        root = isinstance(e, NegativeRoot)
+        hits, roots = hits + (not root), roots + root
         right = size = None
         if pair:
             try:
@@ -700,11 +710,16 @@ def judge_division(J, S, rs, zero, found):
             except ZeroDivisionError:
                 right = size = None
         shown = w.shown_division(J, {n: float(x) for n, x in env.items()}, right, size)
+        what = "takes the root of a negative number" if root else "divides by an exact zero"
+        if root and shown["verdict"] == "FAULT" and not all(map(math.isfinite, shown["witness"]["audited"])):
+            shown = {**shown, "verdict": "UNKNOWN", "reason": f"{shown['reason']}, but that is evidence for an exact zero denominator only"}
+        shown["reason"] = f"H13: the path in use {what}, and {shown['reason']}"
         if shown["verdict"] == "FAULT":
-            return {**shown, "reason": f"H13: the path in use divides by an exact zero, and {shown['reason']}"}
-        first = first or shown
-    if hits:
-        return {**first, "reason": f"{hits} states with a division by an exact zero: {first['reason']}"}
+            return shown
+        if first is None or first[0] > root:             # a zero denominator is shown before a root
+            first = root, shown
+    if first:
+        return {**first[1], "reason": f"{hits} states with a division by an exact zero, {roots} with the root of a negative number. {first[1]['reason']}"}
     return {"verdict": "TESTED", "reason": f"no division by an exact zero at the {len(rs)} states tried"}
 
 
@@ -846,6 +861,11 @@ def _as_formula(S, r, pair):
 
 def _seen(S, rs, plant, found):
     """Does the plant change the exact flux at a sample, and which checks see it at the samples."""
+    def textbook_star(r):
+        return _same(r, lambda r: star(r["L"], r["R"], r["SL"], r["SR"]))
+
+    def outside(r):
+        return r["SL"] < r["WL"][1] and r["SR"] > r["WR"][1]
     seen, state, new = set(), None, []
     for r in rs:
         try:
@@ -857,25 +877,28 @@ def _seen(S, rs, plant, found):
             seen.add("(ii-c)(2)")
             continue
         new.append(x)
-        try:
-            if state is None and not close(flux_at(S, r, x), flux_at(S, r)):
+        try:                      # at the same speeds nothing changes, also where the code's own flux is 0/0
+            if state is None and not close([x[k] for k in SPEEDS], [r[k] for k in SPEEDS]) and not close(flux_at(S, r, x), flux_at(S, r)):
                 state = _state(x)
         except ZeroDivisionError:
             state = state or _state(x)
         except ValueError:
             continue
-        if not _same(x, lambda r: star(r["L"], r["R"], r["SL"], r["SR"])) and _same(r, lambda r: star(r["L"], r["R"], r["SL"], r["SR"])):
+        if not textbook_star(x) and textbook_star(r):
             seen.add("(ii-c)(1)")
-        if (x["SL"] >= x["WL"][1] or x["SR"] <= x["WR"][1]) and r["SL"] < r["WL"][1] and r["SR"] > r["WR"][1]:
+        if outside(r) and not outside(x):
             seen.add("(ii-c)(2)")
     if found.get("pair") and new and not name_estimate(S, new):
         seen.add("(ii-d)")
-    return {"changes the flux": state is not None, "seen by": sorted(seen), "state": state}
+    # the code has a fault itself and the plant takes it away: every sample is then right, so there is nothing to see
+    undoes = not seen and bool(new) and all(map(textbook_star, new)) and not all(map(textbook_star, rs))
+    return {"changes the flux": state is not None, "seen by": sorted(seen), "state": state, **({"undoes": True} if undoes else {})}
 
 
 def judge_plants(plants, found):
     """(iii): a plant that changes the flux and that no check sees blocks the audit, except where (ii-d) covers no swaps."""
-    missed = [n for n, x in plants.items() if x["changes the flux"] and not x["seen by"]]
+    missed = [n for n, x in plants.items() if x["changes the flux"] and not x["seen by"] and not x.get("undoes")]
+    undone = [n for n, x in plants.items() if x.get("undoes")]
     active = sum(x["changes the flux"] for x in plants.values())
     if missed and found.get("swaps covered", True):
         return {"verdict": "BLOCKED", "reason": f"these plants change the flux and no check sees them: {missed}"}
@@ -883,7 +906,8 @@ def judge_plants(plants, found):
     if not found.get("swaps covered", True):
         return {"verdict": "TESTED", "reason": f"{said}. Gap: speed swaps are NOT covered on paths whose speeds are not identified"
                 + (f"; not seen: {missed}" if missed else "")}
-    return {"verdict": "TESTED", "reason": f"{said}, and each of these is seen"}
+    return {"verdict": "TESTED", "reason": f"{said}, and each of these is seen"
+            + (f", except {undone}: the code has this swap itself, and the plant takes it away" if undone else "")}
 
 
 # one direction like the other --------------------------------------------------------------------------------------------
