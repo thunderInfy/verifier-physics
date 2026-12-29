@@ -99,6 +99,7 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
     start = time.time()
     try:
         J, S = w.reading_of(m, d, folder), reading.read(m, d)
+        J["shared"] = {} if known is None else known.setdefault("shared", {})
         given = states_for(J, states)
     except Exception as e:  # noqa: BLE001
         stop = {"verdict": "UNKNOWN", "reason": f"not read: {type(e).__name__}: {e}"[:300], "skipped inputs": 0}
@@ -108,6 +109,8 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
     except Exception as e:  # noqa: BLE001
         remarks = [f"whether the floors of the mapping act as floors was not checked: {type(e).__name__}: {e}"]
     of_speeds = judge_speeds(J, S, given, seconds, known, first)
+    if not (first and of_speeds[1] == first[1]):     # a proof holds for another direction only if the formulas are the same
+        J["shared"].pop("proofs", None)
     out = {**of_speeds[0], **judge_wiring(J, S, given, of_speeds[0]["(ii-c)(2)"]["verdict"] == "VERIFIED")}
     skipped = max([J.get("skipped", 0), *(x.get("skipped", 0) for x in out.values())])
     return {c: {"skipped inputs": skipped, **out[c]} for c in CHECKS}, {
@@ -141,6 +144,7 @@ def show(out):
         for c, v in x["verdicts"].items():
             lines.append(f"  {c}: {v['verdict']} [{v['skipped inputs']} skipped] {v['reason']}")
             lines += [f"      {k}: {v[k]}" for k in ("same as", "state", "witness") if v.get(k)]
+            lines += [f"      open: estimator path {k}: " + "; ".join(x) for k, x in v.get("open", {}).items()]
             for name, p in v.get("plants", {}).items():
                 lines.append(f"      plant {name}: " + ("changes the flux, seen by " + (", ".join(p["seen by"]) or ("nothing: it takes away the code's own swap" if p.get("undoes") else "NONE")) if p["changes the flux"] else "no change of the flux")
                              + (f" ({p['planted in']})" if "planted in" in p else ""))

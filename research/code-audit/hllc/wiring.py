@@ -13,15 +13,17 @@ import subprocess
 import sys
 from dataclasses import replace
 from fractions import Fraction as Q
-from itertools import combinations
+from itertools import chain, combinations
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [p for p in (HERE, os.path.dirname(HERE)) if p not in sys.path]
 
 import branches as b  # noqa: E402
+import empties  # noqa: E402
 import pieces as pc  # noqa: E402
 import proofs  # noqa: E402
 import reals as R  # noqa: E402
+import scan  # noqa: E402
 import witness  # noqa: E402
 from cvalues import Refused, exact_path, exact_view, nearest  # noqa: E402
 from evaluate import FLAGS, Compiled  # noqa: E402
@@ -31,6 +33,7 @@ FINITE = "-ffinite-math-only"
 NAN = float("nan")
 SPEEDS = ("SL", "S*", "SR")
 OTHER = 0.75                                    # the value of an input with the role "other"
+PROOF = 30                                      # seconds for the proof that one path of the estimator is empty
 CLOSE = Q(1, 10**4)                             # relative distance from the vacuum boundary where rounding may decide
 
 
@@ -336,9 +339,10 @@ def inputs_for(J, states):
 def as_joined(J, given, S=None, ordered=False):
     """(ii-a): the pieces as the file joins them against both builds, bit for bit, every path hit or shown empty.
 
-    ordered: SL < uL and SR > uR is proved, so an argument that needs it may show a path of the sampler empty."""
-    skipped, bad, hit, tested = 0, None, {}, 0
-    for env, WL, WR in given:
+    ordered: SL < uL and SR > uR is proved, so an argument that needs it may show a path of the sampler empty. Paths of the
+    estimator that `given` misses are looked for by `scan.py`; its states go through the same comparison."""
+    skipped, bad, hit, tested, scanned = 0, None, {}, 0, {}
+    for env, WL, WR in chain(given, _scanned(J, hit, scanned)):
         try:
             r = joined(J, env)
         except b.NotFinite:
@@ -366,13 +370,35 @@ def as_joined(J, given, S=None, ordered=False):
         why = {k: _empty(J, S, piece, fixed, k, paths[k], ordered) for k in none}
         counts[piece] = f"{len(seen)} hit, {sum(x is True for x in why.values())} empty, {len(paths)} in all"
         open_paths += [f"{piece} path {k}: {x}" for k, x in why.items() if x is not True]
-    out = {"tested": tested, "skipped": skipped, "paths": counts}
+        if piece == "estimator":
+            J["open"] = {k: [c[3] for c in S["pieces"][piece][k]["conds"]] if S and piece in S["pieces"] else [] for k, x in why.items() if x is not True}
+            scanned["empty"] = [k for k, x in why.items() if x is True]
+    said = scanned.get("said", "")
+    if scanned.get("empty"):
+        said += f"; estimator paths {scanned['empty']} are shown empty over the reals, which does not cover rounding"
+    out = {"tested": tested, "skipped": skipped, "paths": counts, "open": J.get("open", {}), "scan": scanned}
     if bad:
         return {**out, "verdict": "BLOCKED", "reason": f"the pieces as we read them differ from the {bad['build']} build",
                 "witness": bad}
     if open_paths:
-        return {**out, "verdict": "UNKNOWN", "reason": "not hit and not shown empty: " + "; ".join(open_paths)}
-    return {**out, "verdict": "TESTED", "reason": "bit for bit in both builds, every path hit or shown empty"}
+        return {**out, "verdict": "UNKNOWN", "reason": "not hit and not shown empty: " + "; ".join(open_paths) + said}
+    return {**out, "verdict": "TESTED", "reason": "bit for bit in both builds, every path hit or shown empty" + said}
+
+
+def _scanned(J, hit, note):
+    """States of the scan for the paths of the estimator that are not in `hit` when the other states are done. note: gets
+    what was done. J["shared"], if there: states and proofs of the direction judged first."""
+    r = _at(J, "estimator", J["d"])
+    seen = hit.get(("estimator", tuple(r["fixed"].items())), set())
+    missing = [k for k in range(len(r["paths"])) if k not in seen]
+    if not seen or not missing:                     # none seen: the file calls it for another direction, or not at all
+        return
+    shared = J.get("shared", {})
+    found, said = scan.states(J, r, missing, shared.get("states", ()),
+                              [k for k, x in shared.get("proofs", {}).items() if x[0]])
+    shared.setdefault("states", []).extend(x for some in found.values() for x in some)
+    note |= {"missing": missing, "hit": sorted(found), "said": f"; scan for {len(missing)} paths of the estimator that the other states miss: {said}"}
+    yield from inputs_for(J, [x for some in found.values() for x in some])
 
 
 def _empty(J, S, piece, fixed, k, path, ordered):
@@ -389,10 +415,14 @@ def _empty(J, S, piece, fixed, k, path, ordered):
             return "read for another direction"
         s = proofs.setting(S)
         if piece == "estimator":
-            for e in S["est"]:
-                if e["paths"] is None or _view(S, e["pre"] + e["paths"][k]["conds"], s, s["novac"], None):
-                    return "a proof that no state reaches it was not found"
-            return True
+            from speeds import timed                # speeds imports this module
+            known = J.get("shared", {}).setdefault("proofs", {})
+            if k not in known:
+                known[k] = timed(J, f"path {k}: (ii-a) empty", lambda: all(
+                    e["paths"] is not None and (not _view(S, e["pre"] + e["paths"][k]["conds"], s, s["novac"], None)
+                                                or empties.no_state(S, e, k)) for e in S["est"]), PROOF)
+            empty, why = known[k]
+            return True if empty else "a proof that no state reaches it was not found" + (f": {why}" if why else "")
         F, p = m["pieces"][piece], S["pieces"][piece][k]
         env = inputs(F, s["WL"], s["WR"], d, s["g"], R.G["sh"], {"SL": s["SL"], "S*": s["Ss"], "SR": s["SR"]})
         if _view(S, p["conds"], s, s["novac"] if piece == "sampler" else s["vac"], env):
