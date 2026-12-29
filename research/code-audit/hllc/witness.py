@@ -19,6 +19,29 @@ from typing import NamedTuple
 ULP, FACTOR = Q(1, 2**24), 100          # half the gap between floats, over the value
 
 OVERLOOKED = "an overlooked term lost to rounding in double is not excluded"       # every REFUTED and every FAULT says it
+KEEP = 20                       # witnesses kept for one path and one property
+
+
+class Found:
+    """The witnesses of one search on one path: the first KEEP of them, and how many there were in all."""
+    def __init__(self):
+        self.kept, self.seen, self.cut = [], 0, None        # cut: why the search stopped before its end
+
+    def add(self, x):
+        self.seen += 1
+        if len(self.kept) < KEEP:
+            self.kept.append(x)
+
+    def row(self):
+        """What the report gets. `witness` is the one that decides, and the first of `witnesses`."""
+        out = {"witness": self.kept[0], "witnesses": self.kept, "witnesses seen": self.seen}
+        return out | ({"witnesses seen is a lower bound": self.cut} if self.cut else {})
+
+
+def how_many(row):
+    """The witnesses of a row in one line."""
+    cut = row.get("witnesses seen is a lower bound")
+    return f"{len(row['witnesses'])} kept of {'at least ' if cut else ''}{row['witnesses seen']} seen" + (f" ({cut})" if cut else "")
 
 
 class Row(NamedTuple):

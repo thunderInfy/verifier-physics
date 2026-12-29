@@ -71,16 +71,23 @@ def limited(seconds, f):
 
 
 def collect(hunt, *args, **kw):
-    """({path: first witness}, message or None). What was found before a time limit stays."""
-    found = {}
+    """({path: witness.Found}, message or None). What was found before a time limit stays."""
+    found, early = {}, {}
+
+    def steps():
+        early["why"] = yield from hunt(*args, **kw)
 
     def run():
         end = time.monotonic() + LIMITS["property"]
-        for k, x in hunt(*args, **kw):
-            found.setdefault(k if k is not None else f"estimator {x.get('estimator_path')}", x)
+        for k, x in steps():
+            found.setdefault(k if k is not None else f"estimator {x.get('estimator_path')}", witness.Found()).add(x)
             if time.monotonic() > end:
                 raise P.Late(f"time limit of {LIMITS['property']} s per search reached")
-    return found, limited(LIMITS["property"], run)[1]
+    message = limited(LIMITS["property"], run)[1]
+    why = early.get("why")
+    for k, x in found.items():
+        x.cut = message or (why.get(k) if isinstance(why, dict) else why)
+    return found, message
 
 
 # ---------------------------------------------------------------- one verdict
@@ -93,7 +100,7 @@ def decide(kind, paths, proof, found, unmet, tested, empty):
         proved, reason = proof.get(k, (False, "no proof was tried"))
         row = {"tested": tested[k]} if k in tested else {}
         if k in found:
-            row |= {"verdict": kind, "reason": "witness on the compiled C" + (f"; {OVERLOOKED}" if kind == "FAULT" else ""), "witness": found[k]}
+            row |= {"verdict": kind, "reason": "witness on the compiled C" + (f"; {OVERLOOKED}" if kind == "FAULT" else ""), **found[k].row()}
             if proved and not unmet:
                 row |= {"verdict": "UNKNOWN", "reason": f"the judge contradicts itself: proved ({reason}) and a witness"}
         elif k in empty:
@@ -307,7 +314,9 @@ def write(J, name, paths, proof, hunt=None, args=(), kw=None, unmet=None, kinds=
         region = "states with " + " or ".join(f"{n} < {float(x):g}" for n, x in S["floors"].items())
         if below:
             k, x = next(iter(below.items()))
-            out["with_floors"] = {"verdict": "REFUTED", "region": region, "path": k, "witness": x, "reason": OVERLOOKED}
+            out["with_floors"] = {"verdict": "REFUTED", "region": region, "path": k, **x.row(), "reason": OVERLOOKED}
+            if len(below) > 1:
+                out["with_floors"]["other paths"] = {j: y.row() for j, y in below.items() if j != k}
         else:
             out["with_floors"] = {"verdict": "UNKNOWN", "region": region, "reason": message or "tested, no witness"}
     if name in ("H13", "V3") and verdict == "UNKNOWN" and L:
@@ -501,6 +510,12 @@ def cut(reason, n):
     return reason[:n] + (f" ...; {OVERLOOKED}" if OVERLOOKED in reason and OVERLOOKED not in reason[:n] else "")
 
 
+def kept(rows, most=6):
+    """[one line with the number of witnesses], or []. rows: {path: row}."""
+    some = [f"{witness.how_many(x)}, path {k}" for k, x in rows.items() if "witnesses" in x]
+    return ["witnesses: " + "; ".join(some[:most]) + (f"; and on {len(some) - most} more paths" if len(some) > most else "")] if some else []
+
+
 def summary(record):
     lines = [f"{record['mapping']}  gcc: {record['compiler']}"]
     lines += [f"not audited: {record['not_audited']}"] if "not_audited" in record else [f"audited flags: {' '.join(record['flags'])}",
@@ -521,13 +536,17 @@ def summary(record):
         lines += [f"  REMARK: {x}" for x in r.get("remarks", [])]
         for n, x in r.get("joining", {}).items():
             lines.append(f"  {n:18} {x['verdict']:9} [{x['skipped inputs']} skipped] {cut(x['reason'], 300)}")
+            lines += [f"  {'':18} witnesses: {witness.how_many(x)}"] if "witnesses" in x else []
         for n, x in r["verdicts"].items():
             was = f" (without the block: {x['without_the_block']})" if "without_the_block" in x else ""
             lines.append(f"  {n:18} {x['kind']:5} {x['verdict']:9} [{x.get('skipped_inputs', 0)} skipped]{was} {cut(x['reason'], 150)}")
             lines += [f"  {'':18} {'':5} {y[:600]}" for y in x.get("notes", []) if y.startswith("undefined in our reading")]
+            lines += [f"  {'':18} {'':5} {y}" for y in kept(x.get("paths", {}))]
             if "with_floors" in x:
                 lines.append(f"  {'':18} {'':5} {x['with_floors']['verdict']} where a floor acts ({x['with_floors']['region']})"
                              + (f"; {OVERLOOKED}" if x['with_floors']['verdict'] == "REFUTED" else ""))
+                floored = x["with_floors"]
+                lines += [f"  {'':18} {'':5} {y}" for y in kept({floored.get("path"): floored, **floored.get("other paths", {})})]
     return "\n".join(lines)
 
 

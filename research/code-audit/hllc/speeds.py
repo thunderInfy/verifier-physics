@@ -230,25 +230,51 @@ def flux_at(S, r, speeds=None):
     raise ValueError("no path of the entry function is taken")
 
 
-def find_witness(J, S, rs, wanted):
-    """The first state at which the compiled entry function is off by rule 6. wanted(r): the textbook flux."""
+def all_witnesses(J, rs, shows):
+    """What the row of a FAULT gets from the states at which shows(J, r) gives a witness, or None if none does.
+
+    The first one decides. The states after it are only looked at for more witnesses, so they go to copies of the gates: they
+    can neither block the audit nor change what is counted in it. One that our reading misreads is said in the row."""
+    found, mine = witness.Found(), J
     for r in rs:
+        try:
+            x = shows(mine, r)
+        except Exception as e:  # noqa: BLE001  after the first witness nothing here may change the verdict
+            if not found.seen:
+                raise
+            found.cut = f"the search stopped by {type(e).__name__}: {e}"
+            break
+        if x:
+            found.add(x)
+            if mine is J:
+                mine = {**J, "cache": dict(J["cache"]), **{k: J[k].aside() for k in ("gate", "est gate") if J.get(k)}}
+    if not found.seen:
+        return None
+    misread = sum(mine[k].number_blocked - J[k].number_blocked for k in ("gate", "est gate") if J.get(k))
+    return found.row() | ({"states after the first witness where our reading is not the C": misread} if misread else {})
+
+
+def find_witness(J, S, rs, wanted):
+    """The states at which the compiled entry function is off by rule 6, as `all_witnesses` gives them. wanted(r): the
+    textbook flux."""
+    def shows(J, r):
         if r["acts"]:
-            continue
+            return None
         try:
             right, formula = wanted(r), flux_at(S, r)
             seen = J["gate"].see({n: float(x) for n, x in r["env"].items()})
         except (ZeroDivisionError, ValueError):
-            continue
+            return None
         if not seen.counts:
-            continue
+            return None
         C = seen.C
         size = witness.sizes(r["WL"], r["WR"], S["g"], [r[x] for x in SPEEDS])
         if len(C) == len(right) and witness.counts(C, formula, right, size):
             return {"inputs": {n: float(x) for n, x in r["env"].items()}, "WL": r["WL"], "WR": r["WR"], "C": C,
                     "formula": [float(x) for x in formula], "textbook": [float(x) for x in right],
                     "speeds": {x: float(r[x]) for x in SPEEDS}}
-    return None
+        return None
+    return all_witnesses(J, rs, shows)
 
 
 # formulas -------------------------------------------------------------------------------------------------------------
@@ -542,7 +568,7 @@ def judge_sstar(J, S, rs, seconds=60):
     at = f"S* is not the textbook S* of SL and SR on paths {sorted({r['id'][1] for r in wrong})}" + (f"; {names[0]}" if names else "")
     found = find_witness(J, S, wrong, lambda r: T.F(r["WL"], r["WR"], r["SL"], r["SR"], S["g"]))
     if found:
-        return {"verdict": "FAULT", "reason": f"H3/H4: {at}", "witness": found}
+        return {"verdict": "FAULT", "reason": f"H3/H4: {at}", **found}
     return {"verdict": "UNKNOWN", "reason": f"{at}, but no state shows it in the compiled flux by rule 6", "state": _state(wrong[0])}
 
 
@@ -558,7 +584,7 @@ def _star_raw(r):
 
 
 def _state(r):
-    return {"WL": r["WL"], "WR": r["WR"], **{x: float(r[x]) for x in SPEEDS}}
+    return {"WL": r["WL"], "WR": r["WR"], **{x: float(r[x]) for x in SPEEDS}, "inputs": {n: float(x) for n, x in r["env"].items()}}
 
 
 def floors_text(S):
@@ -572,6 +598,27 @@ def _outside(S, key, kind, views=None):
     views = seen_as(S, e, q, (SL, SR), kind) if views is None else views
     return all(R.impossible(ctx, f, [(v[SL] - s["WL"][1], ">=")]) and R.impossible(ctx, f, [(s["WR"][1] - v[SR], ">=")])
                for ctx, v, f in views)
+
+
+def _not_outside(J, r):
+    """A witness that SL < u < SR fails at equal states in the speeds of the C, or None."""
+    if r["WL"] != r["WR"]:
+        return None
+    u = r["WL"][1]
+    terms = [u, -r["SL"]] if r["SL"] >= u else [r["SR"], -u]
+    try:
+        env = {n: float(x) for n, x in r["env"].items()}
+        near, direct = w.joined(J, env), w.estimator_gate(J)
+        if near["est"] is None or direct is None or not (whole := J["gate"].see(env)).counts:
+            return None
+        seen = direct.see(near["est inputs"])
+        if not seen.counts:
+            return None
+        est = {J["m"]["pieces"]["estimator"]["out"][n]: x for n, x in zip(direct.names, seen.C)}
+        C = float(u) - est["SL"] if r["SL"] >= u else est["SR"] - float(u)
+    except (w.b.NotFinite, w.Refused):
+        return None
+    return {**_state(r), "C": whole.C, "speeds in C": est} if witness.inequality(C, terms).counts else None
 
 
 def judge_outside(J, S, rs, seconds=60):
@@ -588,24 +635,8 @@ def judge_outside(J, S, rs, seconds=60):
         note = f", where no floor acts ({floors_text(S)})" if S["floors"] else ""
         return {"verdict": "VERIFIED", "reason": f"SL < uL and SR > uR on every path{note}"}
     bad = [r for r in rs if not r["acts"] and (r["SL"] >= r["WL"][1] or r["SR"] <= r["WR"][1])]
-    for r in bad:
-        if r["WL"] == r["WR"]:
-            u = r["WL"][1]
-            terms = [u, -r["SL"]] if r["SL"] >= u else [r["SR"], -u]
-            try:
-                env = {n: float(x) for n, x in r["env"].items()}
-                near, direct = w.joined(J, env), w.estimator_gate(J)
-                if near["est"] is None or direct is None or not J["gate"].see(env).counts:
-                    continue
-                seen = direct.see(near["est inputs"])
-                if not seen.counts:
-                    continue
-                est = {J["m"]["pieces"]["estimator"]["out"][n]: x for n, x in zip(direct.names, seen.C)}
-                C = float(u) - est["SL"] if r["SL"] >= u else est["SR"] - float(u)
-            except (w.b.NotFinite, w.Refused):
-                continue
-            if witness.inequality(C, terms).counts:
-                return {"verdict": "FAULT", "reason": "H8: at equal states SL < u < SR fails", "witness": {**_state(r), "speeds in C": est}}
+    if found := all_witnesses(J, bad, _not_outside):
+        return {"verdict": "FAULT", "reason": "H8: at equal states SL < u < SR fails", **found}
     if any(r["WL"] == r["WR"] for r in bad):
         return {"verdict": "UNKNOWN", "reason": "it fails at equal states, but not by more than rule 6 asks", "state": _state(bad[0])}
     if bad:
@@ -702,7 +733,7 @@ def _one_swap(J, S, rs, seconds):
     out = {"name": name, "pair": right, "base": base, "clipped": cut, "swaps covered": True}
     found = find_witness(J, S, [r for r in rs if r["id"] in bad], textbook_flux(S, right))
     if found:
-        return {**out, "verdict": "FAULT", "reason": said, "witness": found}
+        return {**out, "verdict": "FAULT", "reason": said, **found}
     return {**out, "verdict": "UNKNOWN", "reason": said + "; no state shows it in the compiled flux by rule 6"}
 
 

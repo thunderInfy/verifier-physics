@@ -245,6 +245,7 @@ def show(out):
         for c, v in x["verdicts"].items():
             lines.append(f"  {c}: {v['verdict']} [{v['skipped inputs']} skipped] {v['reason']}")
             lines += [f"      {k}: {v[k]}" for k in ("same as", "state", "witness") if v.get(k)]
+            lines += [f"      witnesses: {witness.how_many(v)}"] if "witnesses" in v else []
             lines += [f"      open: estimator path {k}: " + "; ".join(x) for k, x in v.get("open", {}).items()]
             for name, p in v.get("plants", {}).items():
                 lines.append(f"      plant {name}: " + ("changes the flux, seen by " + (", ".join(p["seen by"]) or ("nothing: it takes away the code's own swap" if p.get("undoes") else "NONE")) if p["changes the flux"] else "no change of the flux")

@@ -672,7 +672,7 @@ def as_intended(J, given, found):
     m, w = J["m"], wires(found)
     lost = [x for x in found if x["ok"] is None or (x["ok"] is False and x["wire"] is None)]
     lost += [{"piece": x, "name": "all arguments", "role": "not read", "why": why} for x, why in J["uncut"].items()]
-    skipped, tested, unread, small_only, test_open, best = 0, 0, 0, None, None, None
+    skipped, tested, unread, small_only, test_open, shows = 0, 0, 0, None, None, []
     for env, WL, WR in given:
         try:
             r = joined(J, env, w)
@@ -697,6 +697,7 @@ def as_intended(J, given, found):
         if answer != "agrees":
             open_states.append((why, env))
             continue
+        here = []                                     # (size, witness) of each build that shows it
         for name, got in results.items():
             if same(J, got, r["out"]):
                 continue
@@ -707,17 +708,21 @@ def as_intended(J, given, found):
             item = {"build": name, "inputs": env, "WL": WL, "WR": WR, "C": got, "intended": r["out"]}
             if off(got, r["out"], S):
                 size = max(abs(Q(x) - Q(y)) / z for x, y, z in zip(got, r["out"], S) if z)
-                if best is None or size > best[0]:
-                    best = size, item
+                here.append((size, item))
             else:
                 small_only = small_only or item
+        if here:
+            shows.append(max(here, key=lambda x: x[0]))
     out = {"tested": tested, "skipped": skipped, "differences that do not count": len(open_states) + unread}
     if misread:
         return {**out, "verdict": "BLOCKED", "kind": ieee.MISREAD, "witness": misread[1], "reason": "it differs from the C at a state where (ii-a) fails too, so "
                                                                              f"our reading is wrong there: {misread[0]}"}
-    if best:
+    if shows:
+        best, found_here = max(shows, key=lambda x: x[0]), witness.Found()       # one for each state, the largest first
+        for x in (best, *(x for x in shows if x is not best)):
+            found_here.add(x[1])
         why = named(found) or ["the vacuum test decides something else than its piece says at the intended arguments"]
-        return {**out, "verdict": "FAULT", "reason": "; ".join(why), "witness": best[1]}
+        return {**out, "verdict": "FAULT", "reason": "; ".join(why), **found_here.row()}
     if open_states:
         why, env = open_states[0]
         return {**out, "verdict": "UNKNOWN", "reason": f"it differs from the C at {len(open_states)} states where (ii-a) cannot confirm our "
@@ -761,7 +766,9 @@ def judge_arguments(found, intended, uncut=(), test=False):
     if wrong:
         shown = intended["verdict"] == "FAULT"
         why = f"(ii-b) is {intended['verdict']}: {intended['reason']}" if open_b else "no state shows that it changes the flux"
-        return {"verdict": "FAULT" if shown else "UNKNOWN", "reason": "; ".join(wrong) + ("" if shown else f" ({why})")}
+        copied = {k: x for k, x in intended.items() if k.startswith("witness")} if shown else {}
+        return {"verdict": "FAULT" if shown else "UNKNOWN", "reason": "; ".join(wrong) + ("" if shown else f" ({why})"),
+                **copied, **({"witnesses from": "(ii-b)"} if copied else {})}
     if open_ones:
         return {"verdict": "UNKNOWN", "reason": "; ".join(open_ones)}
     said = f"all {len(found)} arguments are what their roles say"

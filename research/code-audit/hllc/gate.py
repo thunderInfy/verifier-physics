@@ -14,6 +14,7 @@ and our rounded reading of the whole function, its pieces included.
 A state that points 1 and 2 let pass is compared once more in double (point 3, `double.py`): `Gate.further`. `in_double` is
 rule 5 in double. Both only find misreadings. A term that double loses too, like the 1e-20f of 1.0f + 1e-20f, is not found.
 """
+import copy
 import math
 import os
 import sys
@@ -134,6 +135,12 @@ class Gate:
         self.powers = sorted(ops & {"pow", "powf"})
         self.memo, self.blocked, self.doubtful, self.undecided = {}, [], [], []
         self.states = self.doubts = self.met = self.notes = self.number_blocked = 0
+
+    def aside(self):
+        """A gate with the same builds, whose states are not counted here and do not block the audit."""
+        other = copy.copy(self)
+        other.memo, other.blocked, other.doubtful, other.undecided = dict(self.memo), [*self.blocked], [*self.doubtful], [*self.undecided]
+        return other
 
     def run(self, which, env):
         """(outputs in the order of our reading, then others that it wrote; the exception flags) of one build."""

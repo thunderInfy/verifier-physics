@@ -197,6 +197,7 @@ def _at(S, L, WL, WR):
     if not seen.counts:                 # no hunt gets this state. The gate keeps it for the report, or blocks the audit
         raise Skip(seen.reason)
     r["C"], r["changed"], r["seen"], r["gate"] = seen.C, seen.changed, seen, L["gate"]
+    r["inputs"] = given
     try:
         _follow(S, L, env, r)
     except ZeroDivisionError:
@@ -423,6 +424,7 @@ def number(x):
 
 
 def told(r, want=None, **more):
+    """A witness. Calling the compiled function with its `inputs` gives its `C`."""
     out = {"WL": [number(x) for x in r["WL"]], "WR": [number(x) for x in r["WR"]], "SL": number(r["SL"]),
            "S*": number(r["S*"]), "SR": number(r["SR"]), "C": [repr(x) for x in r["C"]],
            "formula": [number(x) for x in r["f"]] if r["f"] else f"undefined: {r['undefined']}"}
@@ -433,7 +435,7 @@ def told(r, want=None, **more):
         if r["f"]:
             out["rows"] = [{"D": float(x.D), "R": None if x.R is None else float(x.R), "counts": x.counts}
                            for x in w.rows(r["C"], r["f"], want, r["S"])]
-    return out | more
+    return out | more | {"inputs": r["inputs"]}
 
 
 def off(r, wants):
@@ -460,6 +462,7 @@ def apart(r1, r2, change):
 
 
 # ---------------------------------------------------------------- H1 to H15
+# A search that ends before its pool does returns why: a text, or {path: text}.
 
 def h1(S, L, low=False):
     for r in pool(S, L, "equal", low):
@@ -524,6 +527,7 @@ def h4(S, L, low=False):
                 fits |= most < w.FACTOR * w.ULP
         if smallest is not None and not fits:
             yield k, told(r, book(r, g)[0][1], residual_of_the_contact=float(smallest))
+    return {k: "the search tries the first 26 states of a path that fail H3" for k, n in left.items() if n > 25}
 
 
 def formulas(S, r):
@@ -555,7 +559,7 @@ def h5(S, L, low=False, ties=True):
             done += 1
             break
         if done > 40:
-            return
+            return "the search ends after 41 pairs of states"
 
 
 def tie(S, L, r, q, ties):
@@ -903,10 +907,11 @@ def flat(A):
 
 
 def h10(S, L):
-    g = S["g"]
+    g, cut = S["g"], None
     for r in pool(S, L, "equal"):
         if nothing(r, T.flux(r["WL"], g)):
             yield r["path"], told(r, T.flux(r["WL"], g), what="no value at equal states")
+            cut = "the search ends at the first state without a value at equal states"
             break
     for r in pool(S, L, "smooth"):
         if r["f"] is None or r["route"] != "hllc" or r["SL"] is None:
@@ -926,6 +931,7 @@ def h10(S, L):
                 yield r["path"], told(r, what=bad[0], eigenvalues=eigenvalues(part))
         except (Skip, NoRoot, ZeroDivisionError):
             continue
+    return cut
 
 
 def eigenvalues(A):
