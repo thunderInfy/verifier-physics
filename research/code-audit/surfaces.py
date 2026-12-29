@@ -96,7 +96,13 @@ def _solve(ring, eq, t):
 
 
 def _put(ring, p, t, v):
+    """p with the atom t replaced by its value v, also in the bases of powers."""
     out: dict = {}
+    for a in {a for m in p for a, _ in m if ring.atoms[a][0] == "pow"}:
+        _, base, e = ring.atoms[a]
+        base = dict(base)
+        if any(b == t for m in base for b, _ in m):
+            p = _put(ring, p, a, ring.pow((_put(ring, base, t, v), ONE), e)[0])
     for e, rest in _parts(p, t).items():
         out = ring.add(out, ring.mul(rest, ring.power(v, e)) if e else rest)
     return out

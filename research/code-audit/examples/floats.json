@@ -1,0 +1,7 @@
+[
+{"name": "settle", "file": "floats.c", "function": "settle"},
+{"name": "settle, other options", "file": "floats.c", "function": "settle", "cflags": ["-std=c11", "-O3", "-ffinite-math-only", "-fno-signed-zeros"]},
+{"name": "grown", "file": "floats.c", "function": "grown", "positive": ["r", "s"]},
+{"name": "dropped", "file": "floats.c", "function": "dropped", "positive": ["r", "s"]},
+{"name": "split", "file": "floats.c", "function": "split", "positive": ["r", "s"]}
+]
