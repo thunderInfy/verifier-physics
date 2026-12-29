@@ -88,11 +88,11 @@ def reading_of(m, d, folder):
          "names": sorted(entry["out_names"], key=lambda n: ("rho", "n", "t", "E").index(_row(E["out"][n], axis)))}
     try:
         J["pieces"] = pc.read_pieces(f, entry, {x["function"]: x["outputs"] for x in P.values()})
+        for piece in P:
+            if piece in by.values():
+                _at(J, piece, axis)
     except Refused as e:                            # a wrong index often leaves an element of the flux unset
         raise Refused("; ".join([*_wrong_integers(J), str(e)])) from e
-    for piece in P:
-        if piece in by.values():
-            _at(J, piece, axis)
     where = os.path.join(folder, f"d{d}")
     first = compiled(m, E["function"], entry["fixed"], os.path.join(where, "reading"), entry["paths"][0].out_names,
                      entry["outputs"])
