@@ -110,6 +110,65 @@ def test_a_kept_address_of_an_element_is_refused():
         stored.place(function, "v[1]")
 
 
+# Pointers that `place` does not follow. It is called without the reader, which may refuse the C before it comes to this.
+MORE = ("typedef struct { float x, y; } two; typedef struct { two in; two w[2]; float v[2]; } deep; typedef struct { two *p; float *f; } holder;"
+        "typedef two *ptr; two *keep; void g(float *); void aim(two **, two *); two *pick(two *);")
+VALUE, VOID, TAKEN, SET = "takes a pointer that is not followed", "points to void", "the address of the pointer q is taken", "the parameter s is set"
+NOT_FOLLOWED = {  # name: (statements of f(deep *s, two *t, float u), variable, message)
+    "an alias's member": ("deep *r = s; two *q = &r->in; q->x = u;", "s->in.x", VALUE),
+    "an array member": ("two *q = s->w; q->x = u;", "s->w[0].x", VALUE),
+    "an alias's array member": ("deep *r = s; two *q = r->w; q->x = u;", "s->w[0].x", VALUE),
+    "an assignment": ("two *q; q = s->w; q->x = u;", "s->w[0].x", VALUE),
+    "the second arm": ("two *q = u > 0 ? t : s->w; q->x = u;", "s->w[0].x", VALUE),
+    "the first arm": ("two *q = u > 0 ? s->w : t; q->x = u;", "s->w[0].x", VALUE),
+    "a chain": ("two *p, *q; p = q = s->w; p->x = u;", "s->w[0].x", VALUE),
+    "a comma": ("two *q = (u = 1, s->w); q->x = u;", "s->w[0].x", VALUE),
+    "a cast": ("two *q = (two *)s; q->x = u;", "s->in.x", VALUE),
+    "the address of an element": ("deep *r = s; float *q = &r->v[0]; *q = u;", "s->v[0]", VALUE),
+    "an array of numbers": ("float *q = s->v; *q = u;", "s->v[0]", VALUE),
+    "arithmetic": ("deep *r = s; float *q = r->v + 1; *q = u;", "s->v[1]", VALUE),
+    "a star": ("deep *r = s; two *q = (*r).w; q->x = u;", "s->w[0].x", VALUE),
+    "a function's result": ("two *q = pick(t); q->x = u;", "t->x", VALUE),
+    "a list of pointers": ("two *a[2] = {t, 0}; a[0]->x = u;", "t->x", VALUE),
+    "an element that is a pointer": ("two *a[2]; a[0] = t; a[0]->x = u;", "t->x", VALUE),
+    "a list with a pointer": ("holder h = {t}; h.p->x = u;", "t->x", VALUE),
+    "a list with a named pointer": ("holder h = {.p = s->w}; h.p->x = u;", "s->w[0].x", VALUE),
+    "a member that is a pointer": ("holder h; h.p = t; h.p->x = u;", "t->x", VALUE),
+    "a member, an array": ("holder h; h.p = s->w; h.p->x = u;", "s->w[0].x", VALUE),
+    "a member, from an alias": ("two *q = t; holder h; h.p = q; h.p->x = u;", "t->x", VALUE),
+    "a compound literal": ("holder h; h = (holder){.p = t}; h.p->x = u;", "t->x", VALUE),
+    "a number, by a member": ("float left = u; float *q = &left; holder h; h.f = q; *h.f = 2;", "left", VALUE),
+    "a local array, by a member": ("float v[2] = {u}; holder h; h.f = v; *h.f = 2;", "v[0]", VALUE),
+    "a type that is a pointer": ("ptr q = t; q->x = u;", "t->x", VALUE),
+    "a global": ("keep = t; keep->x = u;", "t->x", VALUE),
+    "a pointer to const, copied": ("const two *k = t; two *q = k; q->x = u;", "t->x", VALUE),
+    "a pointer to void": ("void *k = s; two *q = k; q->x = u;", "s->in.x", VOID),
+    "a pointer to a pointer": ("two *q; two **m = &q; *m = t; q->x = u;", "t->x", TAKEN),
+    "a pointer set by a function": ("two *q; aim(&q, t); q->x = u;", "t->x", TAKEN),
+    "the parameter itself": ("s->v[0] = u; s = s + 1; s->v[0] = 2;", "s->v[0]", SET),
+}
+
+
+@pytest.mark.parametrize("form", list(NOT_FOLLOWED))
+def test_a_pointer_that_is_not_followed_is_refused(form):
+    body, name, message = NOT_FOLLOWED[form]
+    function = CParser().parse(f"{MORE} void f(deep *s, two *t, float u) {{ {body} }}").ext[-1]
+    with pytest.raises(Refused, match=message):
+        stored.place(function, name)
+
+
+@pytest.mark.parametrize("body,name,at", [
+    ("two *q = t; q->x = u; u = 2;", "t->x", 1), ("deep *r = s; r->in.x = u; u = 2;", "s->in.x", 1),
+    ("two w; two *q = u > 0 ? t : &w; q->x = u; u = 2;", "t->x", 2),
+    ("two *r = t; r->x = 1; t->x = u; u = 2;", "r->x", 2),                             # the variable named by the local pointer
+    ("s->in.x = u; two w = s->in; w = s->w[0]; float z[2] = {s->v[0], w.x}; u = 2;", "s->in.x", 1),                   # copies are
+    ("s->in.x = u; deep d = *s; u = 2;", "s->in.x", 1),                                # not refused; later than needed, which is safe
+], ids=["plain", "plain, a member in a member", "a choice", "the other way round", "values are copied", "the whole struct is copied"])
+def test_what_is_followed_is_still_read(body, name, at):
+    function = CParser().parse(f"{MORE} void f(deep *s, two *t, float u) {{ {body} }}").ext[-1]
+    assert stored.place(function, name) == (function.body, at)
+
+
 # double.py: the C and our reading change alike ----------------------------------------------------------------------------
 IN_DOUBLE = {
     "chain": "float f; double d; d = f = 0.1; return x*d + f;",

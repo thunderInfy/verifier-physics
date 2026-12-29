@@ -200,8 +200,7 @@ SPREAD = "                if q in self.direct:\n                    self.direct.
     (CHOICE, "node = (self._condition(node.cond, env, same), node.iftrue)[1]", "a choice"),
     (CHOICE, "node = node.iffalse if self._condition(node.cond, env, same) else node.iftrue", "a choice"),
     ("                self._aim(target, st.rvalue, env, st)\n", "                target.store or self._aim(target, st.rvalue, env, st)\n", "set again on a branch"),
-    ("            if isinstance(node, c_ast.TernaryOp):", "            if False:", None),
-][:3], ids=["both arms the same", "the arms exchanged", "the second target forgotten"])
+], ids=["both arms the same", "the arms exchanged", "the second target forgotten"])
 def test_a_broken_rule_is_seen(tmp_path, now, wrong, form):
     path = source(tmp_path, text("double", one=FORMS[form][0]))
     r = (reader := changed_reader(now, wrong).CFile(path)).extract_paths("one")

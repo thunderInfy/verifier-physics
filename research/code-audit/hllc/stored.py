@@ -64,8 +64,9 @@ def only_added(old, new):
 
 
 def _aliases(everything, base):
-    """The local pointers through which `base`, or what it points to, can be written: those connected with it by `q = ...` or by
-    initial values, in any order. A pointer to const is not followed: nothing is written through it (creader refuses it)."""
+    """(the local pointers through which `base`, or what it points to, can be written: those connected with it by `q = ...` or by
+    initial values, in any order; the pointers to const that can point there). Nothing is written through a pointer to const, and
+    `_followed` refuses to copy it to another pointer."""
     pointers = [x for x in everything if isinstance(x, c_ast.Decl) and isinstance(x.type, c_ast.PtrDecl)]
     const = {x.name for x in pointers} - {x.name for x in pointers if "const" not in getattr(x.type.type, "quals", ())} - {base}
     links = [(x.name, x.init) for x in pointers if x.init is not None]
@@ -83,7 +84,77 @@ def _aliases(everything, base):
         for q, others in links:
             if q not in const and (q in found or others & found):
                 found |= {q} | others - const
-    return found & {p.name for p in pointers} - {base}
+    readers, before = set(), None
+    while readers != before:
+        before = set(readers)
+        readers |= {q for q, others in links if q in const and others & (found | readers)}
+    names = {p.name for p in pointers}
+    return (found if base in names else found & names) - {base}, readers      # what a local pointer points to has a name of its own
+
+
+def _points(value, inside, base, pointers, path=""):
+    """Does this value hold a pointer from which the variable can be reached? inside: the way from base to the variable, with [] for
+    each pointer or array on it (s->w[0].x is [].w[].x). pointers: the other names that can point there. path: what is done to the
+    value, in the same form. What a called function returns is not seen."""
+    def at(node, path=path):
+        return _points(node, inside, base, pointers, path)
+    if isinstance(value, c_ast.ID):
+        if value.name in pointers or value.name == base and inside.startswith("[]"):
+            return not path or inside.removeprefix("[]").startswith(path.removeprefix("[]") + "[]")
+        return value.name == base and inside.startswith(path + "[]")
+    if isinstance(value, c_ast.StructRef):
+        return at(value.name, ("[]." if value.type == "->" else ".") + value.field.name + path)
+    if isinstance(value, c_ast.ArrayRef) or isinstance(value, c_ast.UnaryOp) and value.op == "*":
+        return at(value.name if isinstance(value, c_ast.ArrayRef) else value.expr, "[]" + path)
+    if isinstance(value, c_ast.UnaryOp) and value.op == "&":
+        return at(value.expr, path.removeprefix("[]")) if path else _base(value.expr) in {base, *pointers}
+    if isinstance(value, c_ast.BinaryOp) and value.op not in ("+", "-"):
+        return False
+    if isinstance(value, c_ast.ExprList):
+        return at(value.exprs[-1])
+    if isinstance(value, c_ast.InitList):
+        return any(at(x, "") for x in value.exprs or ())
+    if isinstance(value, c_ast.Assignment):
+        return at(value.rvalue)
+    parts = {c_ast.BinaryOp: ("left", "right"), c_ast.TernaryOp: ("iftrue", "iffalse"), c_ast.Cast: ("expr",),
+             c_ast.NamedInitializer: ("expr",), c_ast.CompoundLiteral: ("init",)}
+    return any(at(getattr(value, x)) for x in parts.get(type(value), ()))
+
+
+def _followed(everything, name, base, params, aliases, readers):
+    """Refused if a pointer that can reach the variable goes where `_aliases` does not follow it. A local pointer may take the value of
+    a plain name, `&name`, or a choice between these; nothing else that has the base or an alias in it. No other place (a member, an
+    element, a list, a global, a parameter) may take a pointer into the variable."""
+    inside = re.sub(r"\[\w+\]", "[]", name.lstrip("*")[len(base):]).replace("->", "[].") + "[]"*(len(name) - len(name.lstrip("*")))
+    local = {x.name: x for x in everything if isinstance(x, c_ast.Decl) and isinstance(x.type, c_ast.PtrDecl)}
+    pointers = {*local, *(p.name for p in params if isinstance(p.type, (c_ast.PtrDecl, c_ast.ArrayDecl)))}
+    linked = {base, *aliases, *readers}
+
+    def plain(value):
+        if isinstance(value, c_ast.TernaryOp):
+            return plain(value.iftrue) and plain(value.iffalse)
+        if isinstance(value, c_ast.UnaryOp) and value.op == "&" and isinstance(value.expr, c_ast.ID):
+            return value.expr.name != base or not inside.startswith("[]")                      # not the address of an array
+        if isinstance(value, c_ast.ID):
+            return value.name not in readers
+        return not any(isinstance(x, c_ast.ID) and x.name in linked for x in nodes(value))
+
+    for q in aliases & {*local}:
+        if getattr(local[q].type.type, "type", None) and getattr(local[q].type.type.type, "names", None) == ["void"]:
+            raise Refused(f"{q} points to void, so what is written through it is not known")
+    for x in everything:
+        if isinstance(x, c_ast.UnaryOp) and x.op == "&" and isinstance(x.expr, c_ast.ID) and x.expr.name in pointers:
+            raise Refused(f"the address of the pointer {x.expr.name} is taken, so it can point to {base} unseen")
+        if isinstance(x, c_ast.Decl) and x.init is not None:
+            target, value, follow = x.name, x.init, isinstance(x.type, c_ast.PtrDecl)
+        elif isinstance(x, c_ast.Assignment) and x.op == "=":
+            target, value, follow = text(x.lvalue), x.rvalue, isinstance(x.lvalue, c_ast.ID) and x.lvalue.name in local
+        else:
+            continue
+        if target == base and inside.startswith("[]") and base in pointers - {*local}:
+            raise Refused(f"the parameter {base} is set to another pointer")
+        if not (target in readers or plain(value)) if follow else _points(value, inside, base, linked & pointers):
+            raise Refused(f"{target} takes a pointer that is not followed and can reach {base}: {text(value)}")
 
 
 def _member(node):
@@ -151,7 +222,8 @@ def place(function, name):
     everything = list(nodes(function.body))
     if any(isinstance(x, (c_ast.Goto, c_ast.Label)) for x in everything):
         raise Refused(f"{function.decl.name} has a goto")
-    params = [p.name for p in (function.decl.type.args.params if function.decl.type.args else ()) if isinstance(p, c_ast.Decl)]
+    given = [p for p in (function.decl.type.args.params if function.decl.type.args else ()) if isinstance(p, c_ast.Decl)]
+    params = [p.name for p in given]
     declared = [x for x in everything if isinstance(x, c_ast.Decl) and x.name == base]
     if len(declared) + params.count(base) != 1:
         raise Refused(f"{base} is declared {len(declared) + params.count(base)} times in {function.decl.name}")
@@ -175,7 +247,8 @@ def place(function, name):
     block = function.body if base in params else next((x for x in blocks if any(d is y for y in x.block_items for d in declared)), None)
     if block is None:
         raise Refused(f"{base} is not declared in a block of its own")
-    aliases = _aliases(everything, base)
+    aliases, readers = _aliases(everything, base)
+    _followed(everything, name, base, given, aliases, readers)
     at = [k for k, x in enumerate(block.block_items) if _touches(x, name, base, aliases)]
     if not at:
         raise Refused(f"nothing sets {name} in {function.decl.name}")
