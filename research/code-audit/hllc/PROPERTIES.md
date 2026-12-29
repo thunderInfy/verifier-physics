@@ -265,9 +265,11 @@ operations as the compiled code, or the test does not pass.
   third time, on the copy of the source in double described in point 3 of "Our reading at the witness" (rule 6), with our
   second reading also carried out in double, on the same inputs. It must pass there too, with the same treatment of inf, NaN
   and zero. A mismatch blocks the audit until it is explained. Why: a term that float loses at ordinary inputs passes the
-  float test everywhere. Then not only a FAULT but also a VERIFIED would be about the wrong formula. Example:
-  `(u - a) + 1e12f*((1.0f + 1e-12f*a) - 1.0f)` read as `u - a` gives no mismatch in float on 20,000 inputs, and 12,846 in
-  double (gcc 13.3, -O2).
+  float test everywhere. Then not only a FAULT but also a VERIFIED would be about the wrong formula. Example: a function
+  computes SL = `(u - a) + 1e12f*((1.0f + 1e-12f*a) - 1.0f)` and returns `u*u` if SL > 0, and `u*u - SL` otherwise. We
+  misread SL as `u - a`. The output of the function then has no mismatch in float on 20,000 inputs, and 12,846 in double
+  (gcc 13.3, -O2). At the other inputs the output hides SL. (**Corrected 29 December 2026, still before any formula was
+  seen:** the counts were given as if they were for SL itself.)
   - *Paths.* An input that hits an equality branch in float often misses it in double. So inputs are also drawn for the
     reading in double, besides the float inputs. A path hit in float but not in double does not block; the report prints "not
     checked in double" for it. Only a mismatch blocks. The demand that every path is hit stays for float only.
@@ -277,8 +279,9 @@ operations as the compiled code, or the test does not pass.
   - *The conversion* of the source works on the tokens after preprocessing, so constants from headers and `-D` are covered. A
     float function with no known double version stops the conversion, and the report names it. Then what needed the check in
     double is UNKNOWN: every VERIFIED about the C, and every witness.
-  - In "Joining the pieces" this third run belongs to (ii-a). (ii-b) stays in float: a mismatch there is a fault in the code
-    and does not block the audit.
+  - In "Joining the pieces" this third run belongs to (ii-a). The comparison of (ii-b) stays in float. A mismatch there is a
+    fault in the code, and does not block the audit, only if (ii-a) passes at that same state, in float and in double.
+    (**Corrected 29 December 2026, still before any formula was seen:** the condition was missing. See (ii-b).)
 
 **6. When a witness counts on float C.** *Replaces "A violation below 1e-6 relative is not a counterexample".* The inputs
 are exact floats. Per output row:
@@ -341,18 +344,20 @@ because the last one wins. It is the audited build itself only if that build nei
    - If the output is finite, that the C used the undefined operation rests on our reading. The report says so.
 5. *Whatever a verdict is computed from is compared with the C.* Some values never reach the output: at equal states with
    u > a the flux is FL whatever SL is. We know three such cases, H8, H9 and H14; whoever writes the judge lists any others.
-   There the speeds, or the star values, are taken as the compiled code computed them at the witness. They must have the same
-   bits as our second reading. Otherwise the audit is blocked.
+   There the speeds, or the star values, are taken as the compiled code computed them at the witness. They must be the same
+   as in our second reading, with "the same" as defined above for outputs: the same bits (either zero is accepted), or inf
+   or NaN in both. Otherwise the audit is blocked. (**Corrected 29 December 2026, still before any formula was seen:** the
+   rule asked for the same bits, so two NaNs with different bits would have blocked the audit.)
    - They come from a direct call of the estimator, if it is a function of its own, or from a copy of the source that stores
      them, compiled with the audited command. If neither is possible: UNKNOWN.
-   - The copy may only have added lines (checked by a diff). Its outputs must have the same bits as the audited build at the
-     witness and on the inputs of rule 5. Equal outputs cannot show that the stored value is the original one, exactly at the
-     states where it is not used. That rests on the added lines and the same flags.
+   - The copy may only have added lines (checked by a diff). Its outputs must be the same, by the same definition, as those of
+     the audited build at the witness and on the inputs of rule 5. Equal outputs cannot show that the stored value is the
+     original one, exactly at the states where it is not used. That rests on the added lines and the same flags.
    - The values are compared in double too, because the outputs do not show SL at a supersonic equal state in double either.
-     With SL read as in the example of rule 5, at u = 3, a = 1, the output is 9 in both, but SL is 2 in our reading and
-     3.00009 in the double source. So for H8, H9 and H14 the values stored by the double copy of point 3, with the same added
-     lines (or returned by its estimator, called directly), are compared with our reading in double. A difference there means
-     UNKNOWN. The audit is not blocked.
+     With the function of the example in rule 5 and the same misreading of SL, at u = 3, a = 1, the output `u*u` is 9 in
+     both, but SL is 2 in our reading and 3.00009 in the double source. So for H8, H9 and H14 the values stored by the double
+     copy of point 3, with the same added lines (or returned by its estimator, called directly), are compared with our reading
+     in double. A difference there means UNKNOWN. The audit is not blocked.
    - `C_margin` of `inequality` is computed from the values of the audited build, never from those in double.
 6. The remark "rounding" (inf or NaN from the C where the exact formula has a value) is made only after 1 and 2 have passed.
 
@@ -443,6 +448,10 @@ hit only by skipped inputs is not hit. (ii-a) is also run in double, by rule 5. 
 **(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
 mismatch is a wiring fault in the code: FAULT, with the state. The states of (ii-a) and (ii-b) must have different normal
 and transverse velocities, both directions, and sampling positions other than 0.
+**Added 29 December 2026, still before any formula was seen:** a mismatch is a FAULT only if (ii-a) passes at that same
+state, in float and in double. At a new state a misreading of ours could look like a wiring fault. If (ii-a) fails there, in
+either, the audit is blocked, as (ii-a) says. If there is no copy in double: UNKNOWN. The comparison of (ii-b) itself stays
+in float.
 
 **(ii-c) The estimator's own outputs.** On every path, with the three outputs taken by name and position, for all states
 of the path. Sample states do not decide it.
