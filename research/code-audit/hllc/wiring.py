@@ -32,7 +32,7 @@ from cvalues import Refused, exact_path, exact_view, nearest, place  # noqa: E40
 from evaluate import FLAGS, Compiled  # noqa: E402
 from gate import division_by_zero  # noqa: E402,F401
 from mapping import axis_of, integers  # noqa: E402
-from reading import along, component, inputs, plain  # noqa: E402
+from reading import along, component, inputs, on_speeds, plain  # noqa: E402
 
 NAN = float("nan")
 SPEEDS = ("SL", "S*", "SR")
@@ -242,7 +242,8 @@ def _take(J, call):
 
 
 def joined(J, env, wires=None, route=None, entry=None):
-    """Run the pieces as the entry function joins them: {"out", "path", "hits": [(piece, path)], "est", "est inputs", "route"}.
+    """Run the pieces as the entry function joins them: {"out", "path", "hits": [(piece, path)], "est", "est inputs", "route",
+    "got": {(path, call, input): number}}.
 
     wires: {(path, call, input of the piece): the node it should get}, True for an integer. route: take the
     entry path of this route whatever the conditions before its first call say. Raises NotFinite where C meets inf or NaN."""
@@ -255,7 +256,7 @@ def joined(J, env, wires=None, route=None, entry=None):
         kind = route_of(J, p)
         if route and kind != route:
             continue
-        env2, memo, start, hits, est = dict(env), {}, 0, [], None
+        env2, memo, start, hits, est, got = dict(env), {}, 0, [], None, {}
         stop = False
         for n, c in enumerate(p.calls):
             if not (route and n == 0) and not _all(t, p.conditions[start:c.at], env2, memo):
@@ -268,6 +269,7 @@ def joined(J, env, wires=None, route=None, entry=None):
             if any((k, n, x) in (wires or {}) for x in r["fixed"]):
                 r = _at(J, piece, J["axis"])
             values = {name: b.numbers(t, [x], env2, memo)[0] for name, x in given.items() if x is not None and not unset(x, env2)}
+            got.update({(k, n, name): x for name, x in values.items()})
             out, hit = _piece(J, c.function, r, values)
             hits.append((piece, tuple(r["fixed"].items()), hit))
             if piece == "estimator":
@@ -282,7 +284,8 @@ def joined(J, env, wires=None, route=None, entry=None):
             continue
         order = {n: i for i, n in enumerate(p.out_names)}
         out = b.numbers(t, [x for _, x in p.needs] + p.out, env2, memo)[len(p.needs):]
-        return {"out": [out[order[n]] for n in J["names"]], "path": k, "hits": hits, "est": est, "est inputs": given_est, "route": kind}
+        return {"out": [out[order[n]] for n in J["names"]], "path": k, "hits": hits, "est": est, "est inputs": given_est, "route": kind,
+                "got": got}
     raise Refused("no path of the entry function is taken")
 
 
@@ -504,7 +507,8 @@ def _view(S, conds, s, facts, env):
 def arguments(J, S, entry=None):
     """(i): for every call on every path, what each input of a piece receives against the role it has.
 
-    [{"path", "call", "piece", "name", "role", "ok": True, False or None, "node", "wire", "why"}]"""
+    [{"path", "call", "piece", "name", "role", "ok": True, False or None, "node", "wire", "why"}]. An SL or SR that the entry
+    function may have clipped at zero has "clip" as well: see `_clips`."""
     m, axis, t = J["m"], J["axis"], J["table"]
     s, E = proofs.setting(S), m["entry"]
     here = R.G["sh"] if "position" in E["inputs"].values() else R.F(0)
@@ -547,6 +551,7 @@ def arguments(J, S, entry=None):
 
     for k, p in enumerate((entry or J["entry"])["paths"]):
         state = {}
+        speed, conds = {}, plain(exact_path(t, p))["conds"]
         env, offer, sym = dict(base), [t.var(n, "float" if n in J["code"]["reading"].floats[E["function"]] else "double")
                                        for n in E["inputs"]], ()
         for n, c in enumerate(p.calls):
@@ -578,6 +583,9 @@ def arguments(J, S, entry=None):
                 else:
                     item.update(ok=False, wire=next((y for y in nodes if value(y, env, sym) == want), None),
                                 why="it gets " + pc.text(t, exact_view(t, [x])[0]))
+                if role in ("SL", "SR") and role in speed:
+                    item.update(speed=speed[role], exact=exact_view(t, [x])[0], symbols=dict(speed), env=env,
+                                conds=on_speeds(t, conds[:c.at], speed))
                 out.append(item)
             for name, (symbol, _) in after.items():
                 role = F["out"].get(name)
@@ -585,8 +593,52 @@ def arguments(J, S, entry=None):
                     state[normal_form(role)] = symbol
                 if piece == "estimator" and role in speeds:
                     env[t.nodes[symbol][1]] = speeds[role]
+                    speed[role] = symbol
                     offer.append(symbol)
                     sym = sym + (symbol,)
+    return _clips(J, S, out)
+
+
+def _clips(J, S, found):
+    """Decide each SL and SR that the entry function changes and may have clipped at zero, over all the calls of the piece.
+
+    "clip": True: it is min(SL, 0) or max(SR, 0) on every path, proved from the conditions of the path; ok is True.
+    "clip": None: that is not proved, and ok is None. (ii-b) then asks for a state where it is neither the speed nor the clipped
+    speed, and sets "shown"."""
+    groups = {}
+    for x in found:
+        if "speed" in x:
+            groups.setdefault((x["piece"], x["name"]), []).append(x)
+    for rows in groups.values():
+        if not any(x["ok"] is not True and proofs.may_clip(S, x["exact"], x["conds"]) for x in rows):
+            continue
+        role = rows[0]["role"]
+        ok, why = proofs.clipped_everywhere(role, [proofs.clip(S, role, x["exact"], {r: exact_view(J["table"], [y])[0] for r, y in
+                                                                                    x["symbols"].items()}, x["conds"], x["env"]) for x in rows])
+        for x in rows:
+            gets = "it gets " + pc.text(J["table"], x["exact"])
+            x.update(ok=ok, clip=ok, wire=None, gets=gets, why=why and f"{gets}, and {why}")
+    return found
+
+
+def _options(J, found):
+    """The wires of (ii-b): one set, and one more for each choice between SL and min(SL, 0), SR and max(SR, 0), where it is
+    not proved which one an argument is. A state shows a fault only if the C differs from all of them."""
+    t, w, open_ones = J["table"], wires(found), [x for x in found if "clip" in x and not x["clip"]]
+    names = sorted({(x["piece"], x["name"]) for x in open_ones})
+    return [{**w, **{(x["path"], x["call"], x["name"]):
+                     t.add("fmin" if x["role"] == "SL" else "fmax", x["speed"], t.num(0)) if (x["piece"], x["name"]) in cut else x["speed"]
+                     for x in open_ones}} for n in range(len(names) + 1) for cut in combinations(names, n)]
+
+
+def _neither(found, r):
+    """The arguments that are neither the speed nor the clipped speed in this run of the pieces as the C joins them."""
+    out = []
+    for x in found:
+        if "clip" in x and not x["clip"] and x["path"] == r["path"]:
+            now, speed = r["got"][x["path"], x["call"], x["name"]], r["est"][x["role"]]
+            if now != speed and now != (min if x["role"] == "SL" else max)(speed, 0):
+                out.append(x)
     return out
 
 
@@ -613,7 +665,8 @@ def wires(found):
 
 
 def named(found):
-    return sorted({f"{x['piece']}: {x['name']} has the role {x['role']}, but {x['why']}" for x in found if x["ok"] is False})
+    return sorted({f"{x['piece']}: {x['name']} has the role {x['role']}, but {x['gets'] if x.get('shown') else x['why']}"
+                   for x in found if x["ok"] is False or x.get("shown")})
 
 
 def flux_sizes(J, env, WL, WR, est):
@@ -669,26 +722,25 @@ def as_intended(J, given, found):
     difference too, so a difference is a FAULT only where (ii-a) passes at the same state, and one misreading blocks."""
     misread, open_states = None, []
     J["misread"] = None                              # as in as_joined
-    m, w = J["m"], wires(found)
+    m, w, options = J["m"], wires(found), _options(J, found)
     lost = [x for x in found if x["ok"] is None or (x["ok"] is False and x["wire"] is None)]
     lost += [{"piece": x, "name": "all arguments", "role": "not read", "why": why} for x, why in J["uncut"].items()]
     skipped, tested, unread, small_only, test_open, shows = 0, 0, 0, None, None, []
     for env, WL, WR in given:
         try:
-            r = joined(J, env, w)
+            rs = [joined(J, env, x) for x in options]
             route = _wanted_route(J, WL, WR)
-            if route and route != r["route"]:
-                try:
-                    r = joined(J, env, w, route)
-                except Refused as e:
-                    test_open = test_open or {"inputs": env, "why": str(e)}
-                    continue
+            try:
+                rs = [joined(J, env, x, route) if route and route != r["route"] else r for x, r in zip(options, rs)]
+            except Refused as e:
+                test_open = test_open or {"inputs": env, "why": str(e)}
+                continue
         except b.NotFinite:
             skipped += 1
             continue
         tested += 1
         results = {name: call(J, name, env) for name in ("reading", "audited")}
-        if all(same(J, got, r["out"]) for got in results.values()):
+        if any(all(same(J, got, r["out"]) for got in results.values()) for r in rs):
             continue
         answer, why, shown = read_right(J, env)       # our reading comes first
         if answer == "blocked":
@@ -699,19 +751,21 @@ def as_intended(J, given, found):
             continue
         here = []                                     # (size, witness) of each build that shows it
         for name, got in results.items():
-            if same(J, got, r["out"]):
+            if any(same(J, got, r["out"]) for r in rs):
                 continue
             if not J["gate"].see(env).counts:         # it may block the audit too
                 unread += 1
                 break
-            S = flux_sizes(J, env, WL, WR, r["est"])
-            item = {"build": name, "inputs": env, "WL": WL, "WR": WR, "C": got, "intended": r["out"]}
-            if off(got, r["out"], S):
-                size = max(abs(Q(x) - Q(y)) / z for x, y, z in zip(got, r["out"], S) if z)
-                here.append((size, item))
+            S = flux_sizes(J, env, WL, WR, rs[0]["est"])
+            if all(off(got, r["out"], S) for r in rs):
+                size, near = min(((max(abs(Q(x) - Q(y)) / z for x, y, z in zip(got, r["out"], S) if z), r["out"]) for r in rs),
+                                 key=lambda x: x[0])
+                here.append((size, {"build": name, "inputs": env, "WL": WL, "WR": WR, "C": got, "intended": near}))
             else:
-                small_only = small_only or item
+                small_only = small_only or {"build": name, "inputs": env, "WL": WL, "WR": WR, "C": got, "intended": rs[0]["out"]}
         if here:
+            for x in _neither(found, joined(J, env)):
+                x["shown"] = True
             shows.append(max(here, key=lambda x: x[0]))
     out = {"tested": tested, "skipped": skipped, "differences that do not count": len(open_states) + unread}
     if misread:
@@ -758,8 +812,9 @@ def _wanted_route(J, WL, WR):
     return "vacuum" if says == F["one_is_vacuum"] else "hllc"
 
 
-def judge_arguments(found, intended, uncut=(), test=False):
-    """The verdict of (i). uncut: J["uncut"]; test: the mapping has a vacuum test."""
+def judge_arguments(found, intended, uncut=(), test=False, entry=""):
+    """The verdict of (i). uncut: J["uncut"]; test: the mapping has a vacuum test; entry: the name of the entry function.
+    FACT: SL or SR is clipped at zero before the call, and every other argument is what its role says."""
     wrong, open_ones = named(found), sorted({f"{x['piece']} {x['name']}: {x['why']}" for x in found if x["ok"] is None})
     open_ones += [f"{x}: its arguments could not be read apart: {uncut[x]}" for x in uncut]
     open_b = intended["verdict"] == "BLOCKED" or intended.get("differences that do not count")
@@ -771,7 +826,12 @@ def judge_arguments(found, intended, uncut=(), test=False):
                 **copied, **({"witnesses from": "(ii-b)"} if copied else {})}
     if open_ones:
         return {"verdict": "UNKNOWN", "reason": "; ".join(open_ones)}
-    said = f"all {len(found)} arguments are what their roles say"
+    said, clips = f"all {len(found)} arguments are what their roles say", [x for x in found if x.get("clip")]
+    if clips:
+        which = " and ".join(dict.fromkeys(f"{'min(SL, 0)' if x['role'] == 'SL' else 'max(SR, 0)'} as the {x['role']} of the "
+                                           f"{x['piece']}" for x in clips))
+        said = (f'variant: clipped at zero. "{entry}", the entry function, passes {which} on all {len({x["path"] for x in clips})} paths '
+                f"(proved); the other {len(found) - len(clips)} arguments are what their roles say")
     if test:                                    # its code is read as part of the entry function, not as a call
         if intended["verdict"] == "FAULT":
             return {"verdict": "UNKNOWN", "reason": f"{said}, but those of the vacuum test are not read, and (ii-b) finds that it "
@@ -780,7 +840,7 @@ def judge_arguments(found, intended, uncut=(), test=False):
             return {"verdict": "UNKNOWN", "reason": f"{said}, but those of the vacuum test are not read, and (ii-b) is "
                                                      f"{intended['verdict']}: {intended['reason']}"}
         said += ". Not read, so not in this verdict: the arguments of the vacuum test; (ii-b) compares its decision at the states tried"
-    return {"verdict": "VERIFIED", "reason": said}
+    return {"verdict": "FACT" if clips else "VERIFIED", "reason": said}
 
 
 # (iii) wiring plants ---------------------------------------------------------------------------------------------------
@@ -858,26 +918,29 @@ def planted(J, piece, change):
 
 def plants(J, S, given):
     """(iii) for the wiring: {plant: {"changes the flux", "seen by", "state"}}."""
-    out, at_fault = {}, bool(named(arguments(J, S)))
+    out, at_fault = {}, any(x["ok"] is False or "clip" in x and not x["clip"] for x in arguments(J, S))
     for name, piece, change in wiring_plants(J):
         entry = planted(J, piece, change)
         found, state, seen = arguments(J, S, entry), None, []
         if any(x["ok"] is False for x in found):
             seen.append("(i)")
-        w = wires(found)
+        options = _options(J, found)
         for env, WL, WR in given:
             try:
                 now, bad = joined(J, env), joined(J, env, entry=entry)
             except b.NotFinite:
                 continue
             if off(bad["out"], now["out"], flux_sizes(J, env, WL, WR, now["est"])):
-                state = env
+                state = state or env
                 try:
-                    if off(joined(J, env, w, entry=entry)["out"], bad["out"], flux_sizes(J, env, WL, WR, now["est"])):
-                        seen.append("(ii-b)")
+                    if all(off(joined(J, env, w, entry=entry)["out"], bad["out"], flux_sizes(J, env, WL, WR, now["est"]))
+                           for w in options):
+                        seen += ["(i)"] * bool("(i)" not in seen and _neither(found, bad)) + ["(ii-b)"]
+                        state = env
                 except b.NotFinite:
                     pass
-                break
+                if len(options) == 1 or "(ii-b)" in seen:
+                    break
         out[name] = {"changes the flux": state is not None, "seen by": seen, "state": state}
         if at_fault and all(x["ok"] for x in found):     # the code has this swap itself, and the plant takes it away
             out[name]["undoes"] = True

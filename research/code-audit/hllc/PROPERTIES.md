@@ -629,6 +629,9 @@ is computed before the clip, it is not the textbook S* of the SL and SR outputs,
 
 **Rule.** FACT "variant: clipped at zero", on top of any accepted estimate.
 
+**Added 30 December 2026, after the rehearsal files were seen, before the audited code was:** the clip may sit in the estimator
+or in the entry function, between the estimator and the sampler; both are read the same way.
+
 - (1) and (ii-d) use the speeds before the clip. If S* is computed after the clip, (1) uses the clipped speeds.
 - (2), H8 and the sampler properties use the outputs, which are clipped.
 - **(+)** H4 is read with the speeds that S* was computed from. With S* before the clip, the contact condition fails for the

@@ -149,8 +149,15 @@ def _names(S, piece):
     return list(r["out_names"])
 
 
+def on_speeds(t, conds, symbols):
+    """The conditions that depend on what the estimator returned. symbols: {role: node}."""
+    names = {t.nodes[x][1] for x in symbols.values()}
+    return tuple(c for c in conds if names & t.variables(c[1:3]))
+
+
 def _arguments(S, take, est):
-    """[(piece, role, node, estimator symbols)]: what each piece receives in the entry function, to check the mapping.
+    """[(piece, role, node, estimator symbols, conditions)]: what each piece receives in the entry function, to check the
+    mapping. conditions: for SL and SR, those before the call that depend on what the estimator returned.
     A number that a left out piece returned is only a symbol here, so an argument made from it is not compared."""
     P, out, t, paths = S["map"]["pieces"], [], S["table"], list(S["raw"]["entry"]["paths"])
     for n in ("sampler", "vacuum_solution", "state_to_flux"):
@@ -164,6 +171,7 @@ def _arguments(S, take, est):
         symbols = {role: x for c in p.calls if c.function == est for a in c.arguments for n, x in a.after.items()
                    for role in [P["estimator"]["out"].get(n)] if role}
         returned = {t.nodes[c.result][1] for c in p.calls if c.result is not None}
+        conds = plain(exact_path(t, p))["conds"]
         for c in p.calls:
             F = P[by[c.function]]
             for a in c.arguments:
@@ -173,7 +181,8 @@ def _arguments(S, take, est):
                               "number that a piece returns"
                         S["unchecked"] += [why] * (why not in S["unchecked"])
                     elif x is not None and n in F["inputs"]:
-                        item = (by[c.function], F["inputs"][n], exact_view(t, [x])[0], tuple(sorted(symbols.items())))
+                        item = (by[c.function], F["inputs"][n], exact_view(t, [x])[0], tuple(sorted(symbols.items())),
+                                on_speeds(t, conds[:c.at], symbols) if F["inputs"][n] in ("SL", "SR") else ())
                         if item not in out:
                             out.append(item)
     return out

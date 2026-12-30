@@ -96,7 +96,8 @@ def judge_wiring(J, S, given, ordered):
         out |= {"(i)": found, "(ii-b)": found}
     else:
         out["(ii-b)"] = attempt(lambda: w.as_intended(J, given, found), J)
-        out["(i)"] = attempt(lambda: w.judge_arguments(found, out["(ii-b)"], J["uncut"], J["test"] is not None))
+        out["(i)"] = attempt(lambda: w.judge_arguments(found, out["(ii-b)"], J["uncut"], J["test"] is not None,
+                                                          J["m"]["entry"]["function"]))
     out["(iii) wiring"] = attempt(lambda: wiring_plants(w.plants(J, S, given)))
     return out
 

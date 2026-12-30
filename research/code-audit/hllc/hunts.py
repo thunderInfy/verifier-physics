@@ -14,6 +14,7 @@ from types import SimpleNamespace
 
 import sympy as sp
 
+import proofs
 import stored
 import witness as w
 from branches import NotFinite, classify, follow, make_inputs, numbers
@@ -638,12 +639,16 @@ def h7(S, L, low=False):
             yield r["path"], told(r, mirrored=told(q))
 
 
-def margins(r, rows):
-    """rows: [(name, terms(speeds))], each sum of terms >= 0. The names that fail, by rule 6."""
+def margins(S, r, rows, star=lambda SL, SR: 0):
+    """rows: [(name, terms(SL, SR, S*))], each sum of terms >= 0. The names that fail, by rule 6. SL and SR are those that the
+    sampler gets; star gives S* from those of the estimator, or from the clipped ones if S* is computed after the clip."""
+    def of(SL, SR):
+        ends = proofs.clipped_speeds(S, SL, SR)
+        return *ends, star(*(ends if r["S*"] is None else (SL, SR)))
     out = []
     for name, terms in rows:
-        exact = terms(r["SL"], r["SR"])
-        C = terms(Q(r["CS"]["SL"]), Q(r["CS"]["SR"]))
+        exact = terms(*of(r["SL"], r["SR"]))
+        C = terms(*of(Q(r["CS"]["SL"]), Q(r["CS"]["SR"])))
         if w.inequality(float(sum(C)), exact).counts:
             out.append((name, float(sum(exact)), float(sum(C))))
     return out
@@ -665,7 +670,7 @@ def h8(S, L, low=False):
     for r in map(with_ends, pool(S, L, "equal", low)):
         u, a = r["WL"][1], sound(r["WL"], S["g"])
         if has_speeds(r):
-            for name, x, c in margins(r, [("u - a - SL", lambda SL, SR: (u, -a, -SL)), ("SR - u - a", lambda SL, SR: (SR, -u, -a))]):
+            for name, x, c in margins(S, r, [("u - a - SL", lambda SL, SR, _: (u, -a, -SL)), ("SR - u - a", lambda SL, SR, _: (SR, -u, -a))]):
                 yield r["est"], told(r, violated=name, exact=x, from_C=c)
 
 
@@ -674,8 +679,8 @@ def h8_unequal(S, L):
         (_, uL, *_), (_, uR, *_) = r["WL"], r["WR"]
         aL, aR = sound(r["WL"], S["g"]), sound(r["WR"], S["g"])
         if has_speeds(r):
-            for name, x, c in margins(r, [("uL - aL - SL", lambda SL, SR: (uL, -aL, -SL)),
-                                          ("SR - uR - aR", lambda SL, SR: (SR, -uR, -aR))]):
+            for name, x, c in margins(S, r, [("uL - aL - SL", lambda SL, SR, _: (uL, -aL, -SL)),
+                                             ("SR - uR - aR", lambda SL, SR, _: (SR, -uR, -aR))]):
                 yield r["est"], told(r, violated=name, exact=x, from_C=c)
 
 
@@ -697,8 +702,8 @@ def h8_exact(S, L):
             except Skip:
                 continue
             if has_speeds(r):
-                row = ("left shock - SL", lambda SL, SR: (x, -SL)) if left else ("SR - right shock", lambda SL, SR: (SR, -x))
-                for name, y, c in margins(r, [row]):
+                row = ("left shock - SL", lambda SL, SR, _: (x, -SL)) if left else ("SR - right shock", lambda SL, SR, _: (SR, -x))
+                for name, y, c in margins(S, r, [row]):
                     yield r["est"], told(r, violated=name, exact=y, from_C=c, shock=number(x))
 
 
@@ -792,8 +797,8 @@ def h14(S, L, low=False):
             def Ss(SL, SR):
                 return T.sstar(WL, WR, SL, SR)
             try:
-                rows = margins(r, [("uL - SL", lambda SL, SR: (WL[1], -SL)), ("SR - uR", lambda SL, SR: (SR, -WR[1])),
-                                   ("S* - SL", lambda SL, SR: (Ss(SL, SR), -SL)), ("SR - S*", lambda SL, SR: (SR, -Ss(SL, SR)))])
+                rows = margins(S, r, [("uL - SL", lambda SL, SR, _: (WL[1], -SL)), ("SR - uR", lambda SL, SR, _: (SR, -WR[1])),
+                                      ("S* - SL", lambda SL, SR, M: (M, -SL)), ("SR - S*", lambda SL, SR, M: (SR, -M))], Ss)
             except ZeroDivisionError:
                 continue
             for name, x, c in rows:

@@ -507,11 +507,64 @@ def empty(S, ordered):
     return out
 
 
+def may_clip(S, node, conds):
+    """The entry function does something with SL or SR before it passes this node on, so it may have clipped it. conds: those
+    of reading.on_speeds."""
+    t = S["table"]
+    return bool(conds) or t.nodes[node] == ("num", 0) or any(t.nodes[i][0] in ("fmin", "fmax", "fabs") for i in t.reach([node]))
+
+
+def clip(S, role, node, symbols, conds, env):
+    """What the node is on its entry path, for all real numbers that the estimator may return and that satisfy conds:
+    (it is the speed itself, it is min(SL, 0) or max(SR, 0)). A text: why this is not known. conds, node: the exact view."""
+    s, t, free = setting(S), S["table"], {"SL": R.G["c21"], "S*": R.G["c22"], "SR": R.G["c23"]}
+    env = {**env, **{t.nodes[x][1]: free[r] for r, x in symbols.items()}}
+    x, sign = free[role], 1 if role == "SL" else -1
+    itself = clipped = True
+    try:
+        for ctx, v, f in R.walk(R.context(), t, conds, [node], env, s["floor"]):
+            if floored(S, ctx, s, f):
+                continue
+            itself &= v[node] == x
+            clipped &= (v[node] == x and R.impossible(ctx, f, [(sign * x, ">")])
+                        or v[node] == R.F(0) and R.impossible(ctx, f, [(-sign * x, ">")]))
+    except (R.Unproved, R.Undefined, R.Split) as e:
+        return str(e) or "an fmin, fmax or fabs may change its side"
+    return itself, clipped
+
+
+def clipped_everywhere(role, answers):
+    """(True or None, why) for the answers of `clip` at all the calls of a piece. Never False: only a state can show that."""
+    want = "min(SL, 0)" if role == "SL" else "max(SR, 0)"
+    if why := next((x for x in answers if isinstance(x, str)), None):
+        return None, f"that this is {want} is not proved: {why}"
+    if all(clipped for _, clipped in answers):
+        return True, ""
+    if all(map(any, answers)):
+        return None, f"it is {want} on some paths only, and {role} itself on others"
+    return None, f"that this is {want} does not follow from the conditions of the path"
+
+
+def clips(S):
+    """The speeds that the entry function clips at zero, or may clip, before the sampler gets them: a part of ("SL", "SR").
+    A clip moves SL down and SR up, so what fails with the clipped speeds fails with those of the estimator too."""
+    if "clips" not in S:
+        roles(S)
+    return S["clips"]
+
+
+def clipped_speeds(S, SL, SR):
+    """What the sampler gets for these two speeds of the estimator."""
+    acts = clips(S)
+    return min(SL, 0) if "SL" in acts else SL, max(SR, 0) if "SR" in acts else SR
+
+
 def roles(S):
-    """Where a piece receives something else than the mapping says, at states where no floor acts."""
-    s, bad = setting(S), []
+    """Where a piece receives something else than the mapping says, at states where no floor acts. SL and SR may also be
+    clipped at zero."""
+    s, bad, speeds, acts = setting(S), [], {}, []
     others = {"SL": s["SL"], "SR": s["SR"], "S*": s["Ss"]}
-    for piece, role, node, symbols in S["arguments"]:
+    for piece, role, node, symbols, conds in S["arguments"]:
         ctx = R.context()
         env = dict(s["env"])
         for r, x in symbols:
@@ -525,11 +578,24 @@ def roles(S):
             want = component(part, s["WL" if side == "left" else "WR"], S["axis"], s["g"])
         else:
             continue
+        why = ""
         try:
             for v, f in R.cases(ctx, S["table"], [node], env, s["floor"], None, s["same"]):
                 if v[node] != want and not floored(S, ctx, s, f):
-                    bad.append(f"{piece}: the argument with the role {role} receives something else in the entry function")
+                    why = f"{piece}: the argument with the role {role} receives something else in the entry function"
                     break
         except (R.Unproved, R.Undefined) as e:
-            bad.append(f"{piece}: the argument with the role {role} could not be checked: {e}")
+            why = f"{piece}: the argument with the role {role} could not be checked: {e}"
+        if role in ("SL", "SR") and role in dict(symbols):
+            speeds.setdefault((piece, role), []).append((node, dict(symbols), conds, why))
+        elif why:
+            bad.append(why)
+    for (piece, role), rows in speeds.items():
+        whys = [why for *_, why in rows if why]
+        if any(why and may_clip(S, node, conds) for node, _, conds, why in rows):
+            ok, why = clipped_everywhere(role, [clip(S, role, node, symbols, conds, s["env"]) for node, symbols, conds, _ in rows])
+            whys = [] if ok else [f"{piece}: the argument with the role {role} could not be checked: {why}"]
+            acts += [role] * (piece == "sampler")
+        bad += whys
+    S["clips"] = tuple(acts)
     return sorted(set(bad))

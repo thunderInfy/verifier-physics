@@ -588,7 +588,13 @@ def _outside(S, key, kind, views=None):
                for ctx, v, f in views)
 
 
-def _not_outside(J, r):
+def _ends(S, r):
+    """r with the SL and SR that the sampler gets, which the entry function may have clipped at zero."""
+    SL, SR = proofs.clipped_speeds(S, r["SL"], r["SR"])
+    return {**r, "SL": SL, "SR": SR}
+
+
+def _not_outside(J, S, r):
     """A witness that SL < u < SR fails at equal states in the speeds of the C, or None."""
     if r["WL"] != r["WR"]:
         return None
@@ -603,6 +609,7 @@ def _not_outside(J, r):
         if not seen.counts:
             return None
         est = {J["m"]["pieces"]["estimator"]["out"][n]: x for n, x in zip(direct.names, seen.C)}
+        est["SL"], est["SR"] = proofs.clipped_speeds(S, est["SL"], est["SR"])
         C = float(u) - est["SL"] if r["SL"] >= u else est["SR"] - float(u)
     except (w.b.NotFinite, w.Refused):
         return None
@@ -610,7 +617,8 @@ def _not_outside(J, r):
 
 
 def judge_outside(J, S, rs, seconds=60):
-    """(2) of (ii-c): SL < uL and SR > uR."""
+    """(2) of (ii-c): SL < uL and SR > uR. A clip in the entry function moves SL down and SR up: the proof is for the speeds
+    before it, a state has to fail with the clipped ones."""
     open_ = {}
     for key in paths_of(S):
         views, why = view_of(J, S, key, seconds)
@@ -622,8 +630,8 @@ def judge_outside(J, S, rs, seconds=60):
     if not open_:
         note = f", where no floor acts ({floors_text(S)})" if S["floors"] else ""
         return {"verdict": "VERIFIED", "reason": f"SL < uL and SR > uR on every path{note}"}
-    bad = [r for r in rs if not r["acts"] and (r["SL"] >= r["WL"][1] or r["SR"] <= r["WR"][1])]
-    if found := all_witnesses(J, bad, _not_outside):
+    bad = [r for r in map(lambda r: _ends(S, r), rs) if not r["acts"] and (r["SL"] >= r["WL"][1] or r["SR"] <= r["WR"][1])]
+    if found := all_witnesses(J, bad, lambda J, r: _not_outside(J, S, r)):
         return {"verdict": "FAULT", "reason": "H8: at equal states SL < u < SR fails", **found}
     if any(r["WL"] == r["WR"] for r in bad):
         return {"verdict": "UNKNOWN", "reason": "it fails at equal states, but not by more than rule 6 asks", "state": _state(bad[0])}
@@ -924,6 +932,7 @@ def _seen(S, rs, plant, found):
         return _same(r, lambda r: star(r["L"], r["R"], r["SL"], r["SR"]))
 
     def outside(r):
+        r = _ends(S, r)
         return r["SL"] < r["WL"][1] and r["SR"] > r["WR"][1]
     seen, state, new = set(), None, []
     for r in rs:
