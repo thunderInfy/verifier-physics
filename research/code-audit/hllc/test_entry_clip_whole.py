@@ -1,7 +1,8 @@
 """One whole solver with SL and SR clipped at zero in the entry function, the same with the clip as the last lines of the
-estimator, and the same without a clip: every check and every property of the first two compared, path by path.
+estimator, and the same without a clip: every check and every property of the first two compared, path by path. The first two
+also with one-sided speeds, which cross when gas collides (test_colliding.py), so that states reach every path of the clip.
 
-About 5 minutes of CPU: each version goes through the whole judge once, in one direction."""
+About 7 minutes of CPU: each version goes through the whole judge once, in one direction."""
 import os
 import sys
 
@@ -34,6 +35,16 @@ WHY = ("the proofs here need the identity for the clipped speeds", "it rests on 
 # path of the entry version: path of the estimator version. The clip cuts paths in the entry function, not in the estimator.
 PATHS = {**{k: k for k in range(5)}, 9: 5, 17: 5, 14: 6, 18: 6, 19: 7, 20: 8}
 EMPTY = {5, 6, 7, 8, 10, 11, 12, 13, 15, 16}
+# On a path that no state reaches every property holds, and the judge says so, except where it proves the property on no path.
+NO_PROOF = {"H5 estimate jumps": "the estimates may jump; no proof is tried", "H9 pressure": "may be negative: only searched for a witness"}
+CASES = {
+    "min/max": (PATHS, EMPTY, NEEDS_SSTAR, NO_PROOF),
+    # SL > 0 and SR < 0 at x = 0 and SL > 0 with x >= SR > 0 are reached. SL <= SR is false at some states (H14), whoever
+    # clips, and three properties rest on it.
+    "one-sided": ({**PATHS, 5: 5, 13: 5}, EMPTY - {5, 13}, tuple(k for k in NEEDS_SSTAR if k not in ("H9 density", "H9 energy", "H14")),
+                  {**NO_PROOF, "H3 outside G": "that the code's speeds satisfy G (H14) is not shown",
+                   **{k: "it rests on H14, which is not verified" for k in ("H9 density", "H9 energy")}}),
+}
 
 PLAIN = {
     "(i)": "VERIFIED", "(ii-a)": "TESTED", "(ii-b)": "TESTED", "(ii-c)(1)": "VERIFIED", "(ii-c)(2)": "VERIFIED",
@@ -41,20 +52,20 @@ PLAIN = {
 }
 
 
-def loaded(folder, name):
+def loaded(folder, name, speeds="min/max"):
     estimate, face = VERSIONS[name]
-    return mapping.load(str(own.solver(folder, own.c_file("min/max", *estimate), face=face)))
+    return mapping.load(str(own.solver(folder, own.c_file(speeds, *estimate), face=face)))
 
 
 @pytest.fixture(scope="module")
 def reports(tmp_path_factory):
     made = {}
 
-    def get(name):
-        if name not in made:
+    def get(name, speeds="min/max"):
+        if (name, speeds) not in made:
             d = tmp_path_factory.mktemp(name)
-            made[name] = judge.judge_direction(loaded(d / "s", name), 0, str(d))
-        return made[name]
+            made[name, speeds] = judge.judge_direction(loaded(d / "s", name, speeds), 0, str(d))
+        return made[name, speeds]
     return get
 
 
@@ -62,38 +73,46 @@ def verdicts(r):
     return {k: v["verdict"] for k, v in {**r["joining"], **r["verdicts"]}.items()}
 
 
-def test_every_verdict(reports):
-    one, two = reports("entry"), reports("estimator")
+@pytest.mark.parametrize("speeds", list(CASES))
+def test_every_verdict(reports, speeds):
+    one, two = reports("entry", speeds), reports("estimator", speeds)
+    needs = CASES[speeds][2]
     assert not one["blocked"] and not two["blocked"] and one["role_check"] == two["role_check"] == []
     a, c = verdicts(one), verdicts(two)
     for k in a:
         print(f"{k:20} {a[k]:9} {c[k]}")
     assert list(a) == list(c) and len(a) == len(one["joining"]) + len(one["verdicts"])
-    assert {k: (a[k], c[k]) for k in a if a[k] != c[k]} == {**MOVED, **{k: ("VERIFIED", "UNKNOWN") for k in NEEDS_SSTAR}}
-    for k in NEEDS_SSTAR:
+    assert {k: (a[k], c[k]) for k in a if a[k] != c[k]} == {**MOVED, **{k: ("VERIFIED", "UNKNOWN") for k in needs}}
+    for k in needs:
         assert any(x in two["verdicts"][k]["reason"] for x in WHY), k
     assert one["joining"]["(i)"]["reason"].startswith("variant: clipped at zero. ")
     assert two["joining"]["(ii-d)"]["reason"].startswith("variant: clipped at zero. ")
-    assert "entry paths [1] are shown empty over the reals" in one["joining"]["(ii-a)"]["reason"]
+    assert ("entry paths [1] are shown empty over the reals" in one["joining"]["(ii-a)"]["reason"]) == (speeds == "min/max")
+    assert ("shown empty over the reals" in one["joining"]["(ii-a)"]["reason"]) == (speeds == "min/max")
 
 
-def test_every_path(reports):
-    one, two = reports("entry"), reports("estimator")
+@pytest.mark.parametrize("speeds", list(CASES))
+def test_every_path(reports, speeds):
+    one, two = reports("entry", speeds), reports("estimator", speeds)
+    paths, empty, needs, no_proof = CASES[speeds]
     hit = [{str(k): n for k, n in r["join_check"]["hit"].items()} for r in (one, two)]
     assert one["join_check"]["differ"] == two["join_check"]["differ"] == 0
-    for k in set(PATHS.values()):
-        assert sum(hit[0][str(i)] for i, j in PATHS.items() if j == k) == hit[1][str(k)]
+    assert not any(hit[0].get(str(k)) for k in empty)
+    for k in set(paths.values()):
+        assert sum(hit[0].get(str(i), 0) for i, j in paths.items() if j == k) == hit[1].get(str(k), 0)
+    # path 2 is in the vacuum solution. This sample misses it, with a clip or without; the states of (ii-a) hit it.
+    assert {k for k in paths.values() if not hit[1].get(str(k))} == {2}
     compared = 0
     for name, r in one["verdicts"].items():
         got, other = [{str(k): v["verdict"] for k, v in x.get("paths", {}).items()} for x in (r, two["verdicts"][name])]
         for k, v in got.items():
-            if k.isdigit() and int(k) in EMPTY:
-                assert v in ("empty", "VERIFIED"), (name, k)
+            if k.isdigit() and int(k) in empty:
+                assert v == "UNKNOWN" and r["paths"][k]["reason"] == no_proof[name] if name in no_proof else v in ("empty", "VERIFIED"), (name, k)
             elif k.isdigit():
-                same = other[str(PATHS[int(k)])]
-                assert v == same or name in NEEDS_SSTAR and (v, same) == ("VERIFIED", "UNKNOWN") and int(k) >= 5, (name, k)
+                same = other[str(paths[int(k)])]
+                assert v == same or name in needs and (v, same) == ("VERIFIED", "UNKNOWN") and int(k) >= 5, (name, k)
                 compared += 1
-        assert {int(k) for k in got if k.isdigit()} - EMPTY == {i for i, j in PATHS.items() if str(j) in other}, name
+        assert {int(k) for k in got if k.isdigit()} - empty == {i for i, j in paths.items() if str(j) in other}, name
     assert compared > 100
     # the one path of the estimator without a clip against the three that states reach with it
     for name in ("H8", "H8 (i)", "H8 (ii)"):
