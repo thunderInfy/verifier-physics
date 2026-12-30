@@ -824,10 +824,10 @@ def _clips(J, S, found):
 def _options(J, found):
     """The wires of (ii-b): one set, and one more for each choice between SL and min(SL, 0), SR and max(SR, 0), where it is
     not proved which one an argument is. A state shows a fault only if the C differs from all of them."""
-    t, w, open_ones = J["table"], wires(found), [x for x in found if "clip" in x and not x["clip"]]
+    w, open_ones = wires(found), [x for x in found if "clip" in x and not x["clip"]]
     names = sorted({(x["piece"], x["name"]) for x in open_ones})
     return [{**w, **{(x["path"], x["call"], x["name"]):
-                     t.add("fmin" if x["role"] == "SL" else "fmax", x["speed"], t.num(0)) if (x["piece"], x["name"]) in cut else x["speed"]
+                     J["table"].add("fmin" if x["role"] == "SL" else "fmax", x["speed"], J["table"].num(0)) if (x["piece"], x["name"]) in cut else x["speed"]
                      for x in open_ones}} for n in range(len(names) + 1) for cut in combinations(names, n)]
 
 
