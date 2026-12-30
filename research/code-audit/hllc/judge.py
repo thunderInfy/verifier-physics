@@ -528,7 +528,7 @@ def summary(record):
     lines = [f"{record['mapping']}  gcc: {record['compiler']}"]
     lines += [f"not audited: {record['not_audited']}"] if "not_audited" in record else [f"audited flags: {' '.join(record['flags'])}",
                                                                                         f"build in the mapping: {record['build']}"]
-    lines += [f"time limits: {record['limits_in_seconds']}, in {record['limits_count']}"] * ("limits_count" in record)
+    lines += [f"time limits: {record['limits_in_seconds']}, in {record['limits_count']}"] if "limits_count" in record else []
     lines += [f"note: {n}" for n in record.get("notes", [])]
     for r in record["directions"]:
         lines.append(f"direction {r['direction']}" + (f", {r['seconds']} s, {r.get('cpu_seconds')} CPU s" if "seconds" in r else ""))
