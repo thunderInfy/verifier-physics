@@ -27,6 +27,11 @@ def alarm(seconds, what):
         clock.ring(k, seconds[k], lambda k=k: Late(clock.late(k, what[k])))
 
 
+def grace(seconds):
+    """What is left on the two clocks, with GRACE CPU seconds more and the same factor for the clock behind them."""
+    return seconds[0] + GRACE, seconds[1] + clock.FACTOR * GRACE
+
+
 def in_time(prove, p):
     """prove(p) within the limit of a path and what is left of the limit of the property."""
     if CLOCK["path"] is None:
@@ -39,7 +44,7 @@ def in_time(prove, p):
     try:
         return prove(p)
     finally:
-        alarm([x + GRACE for x in CLOCK["end"].left()], ["the property"] * 2)
+        alarm(grace(CLOCK["end"].left()), ["the property"] * 2)
 
 
 def setting(S, kind="any"):

@@ -60,7 +60,7 @@ def limited(seconds, f):
     """(result, None), or (None, message) if f raised or ran out of time. Never raises, except for a user's interrupt."""
     end = clock.End(seconds)
     P.CLOCK.update(path=LIMITS["path"], end=end)
-    P.alarm([x + P.GRACE for x in end.seconds], [f"{x} s per property" for x in end.seconds])
+    P.alarm(P.grace(end.seconds), [f"{x} s per property" for x in end.seconds])
     try:
         return f(), None
     except P.Late as e:

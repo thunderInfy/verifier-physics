@@ -86,6 +86,13 @@ def test_a_child_that_hangs_is_stopped_by_the_clock(run, monkeypatch):
     assert message.startswith("clock limit of 2 s") and message.endswith("the machine was busy or a child process hung")
 
 
+def test_the_grace_has_the_same_factor(monkeypatch):
+    """With the same 5 s on both clocks, a limit of 1 s was 6 s of CPU and 15 s of clock time: the clock ended it on a busy machine."""
+    monkeypatch.setattr(proofs, "GRACE", 5)
+    cpu, by_clock = proofs.grace(clock.End(1).seconds)
+    assert cpu == 6 and by_clock == clock.FACTOR * cpu
+
+
 def steps(wait):
     def hunt():
         while True:

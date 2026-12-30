@@ -297,9 +297,9 @@ def test_time_limit():
     def spin():
         while True:
             pass
-    t = time.monotonic()
+    t = time.process_time()
     result, message = judge.limited(1, spin)
-    assert result is None and "1 s" in message and time.monotonic() - t < 30
+    assert result is None and message.startswith("time limit of 1 s") and time.process_time() - t < 30
     assert judge.limited(1, lambda: 5) == (5, None)
 
 
