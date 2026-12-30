@@ -149,7 +149,8 @@ def not_excluded(row):
 
 
 def states_for(J, states=STATES):
-    return w.inputs_for(J, w.some_states([(c[0], c[1]) for c in textbook.SWAP_CASES], states) + w.colliding(J["m"]["g"]) + w.aimed(J))
+    return w.inputs_for(J, w.some_states([(c[0], c[1]) for c in textbook.SWAP_CASES], states) + w.colliding(J["m"]["g"]) + w.aimed(J)
+                        + w.nearly_empty(J))
 
 
 def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=None):

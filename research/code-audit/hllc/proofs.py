@@ -67,7 +67,7 @@ def _setting(S, kind):
 
 def finish(S, s):
     s["cache"] = {}
-    s["env"] = inputs(S["map"]["entry"], s["WL"], s["WR"], S["axis"], s["g"], R.F(0))
+    s["env"] = inputs(S["map"]["entry"], s["WL"], s["WR"], S["axis"], s["g"], GEN["sh"] if S.get("anywhere") else R.F(0))
     room = 2 * (s["aL"] + s["aR"]) / (s["g"] - 1) - (s["WR"][1] - s["WL"][1])
     s["floor"] = above(S, s)
     s["novac"], s["vac"] = [(room, ">"), *s["floor"]], [(-room, ">="), *s["floor"]]

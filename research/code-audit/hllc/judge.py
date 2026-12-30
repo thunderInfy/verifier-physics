@@ -209,7 +209,8 @@ def judge_direction(m, d, build, memory=None):
     return {"direction": d, "blocked": blocked, "blocked_kinds": [k for k, _ in why], "kinds": sorted(kinds), "joining": judge_join.plain(joining), "joining_facts": judge_join.plain(facts),
             "gates": [g.report() for g in gates], "sstar": {"textbook": S["sstar"][0], "how": S["sstar"][1]}, "refused": S["refused"],
             "notes": J["notes"], "remarks": remarks, "role_check": J["roles"], "roles_not_checked": S["unchecked"], "join_check": joined,
-            "verdicts": {n: J["out"][n] for n in sorted(J["out"], key=place)}, "paths": listed(J, joined["hit"])}
+            "verdicts": {n: J["out"][n] for n in sorted(J["out"], key=place)}, "paths": listed(J, joined["hit"]),
+            "path labels": {"paths": WHOLE, "hit": HIT, "joining": judge_join.w.CUT}}
 
 
 def reasons(joining, joined, gates):
@@ -257,8 +258,12 @@ def join_check(J):
             **({"message": message} if message else {})}
 
 
+WHOLE = "entry with only the estimator left out"        # not the numbers of "not hit: entry path k": those are of wiring.CUT
+HIT = "hit at position 0, separate comparison"          # not the hits of (ii-a), which has more states and positions
+
+
 def listed(J, hit):
-    """Every path of every piece, with its conditions."""
+    """Every path of every piece, with its conditions. "path labels" says what the numbers and "hit" are."""
     S, out = J["S"], {}
     out["entry"] = {p["k"]: {"route": p["route"], "conditions": [c[3] for c in p["conds"]], "hit": hit.get(p["k"], 0),
                              **({"empty": J["empty"][p["k"]]} if p["k"] in J["empty"] else {})} for p in S["paths"]}

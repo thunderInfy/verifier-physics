@@ -37,6 +37,7 @@ from reading import _composed, _given, along, component, inputs, nodes_of, on_sp
 NAN = float("nan")
 SPEEDS = ("SL", "S*", "SR")
 OTHER = 0.75                                    # the value of an input with the role "other"
+NOT_FOUND = "a proof that no state reaches it was not found"
 PROOF = 30                                      # seconds for the proof that one path of the estimator is empty
 CLOSE = Q(1, 10**4)                             # relative distance from the vacuum boundary where rounding may decide
 
@@ -367,6 +368,62 @@ def aimed(J, samples=150, each=2):
     return [x for some in hit.values() for x in some]
 
 
+def thresholds(J, most=4):
+    """[(0 for rho or 3 for p, constant)]: what conditions of the entry function and of its pieces, but for the estimator,
+    compare the rho or the p of an input state with. The first `most` of them. A path that needs another one stays "not hit".
+    A bound on something else, such as p*, is not one of these."""
+    m, t, found = J["m"], J["table"], []
+    L, W = (Q(3, 7), Q(5, 11), Q(2, 13), Q(17, 19)), (Q(23, 29), Q(7, 31), Q(11, 37), Q(41, 43))      # no two parts are equal
+    own = [(m["entry"], J["entry"]["paths"])] + [(m["pieces"][J["by"][f]], r["paths"]) for f, rs in J["pieces"].items()
+                                                 if J["by"][f] != "estimator" for r in rs]
+    for F, paths in own:
+        sides = [[R.num(x) for x in state] for state in (L, W)]
+        env = inputs(F, *sides, J["axis"], R.num(m["g"]), R.num(Q(1, 47)), {"state": sides[0]})
+        for c in dict.fromkeys(tuple(c[1:3]) for p in paths for c in plain(exact_path(t, p))["conds"]):
+            for x, y in (c, c[::-1]):
+                if t.nodes[y][0] != "num" or t.nodes[y][1] <= 0 or not t.variables([x]):
+                    continue
+                try:
+                    value = R.evaluate(R.context(), t, [x], env)[x]
+                except (R.Unproved, R.Undefined, R.Split):
+                    continue
+                found += [(k, t.nodes[y][1]) for k in (0, 3) if any(value == state[k] for state in sides)]
+    return list(dict.fromkeys(found))[:most]
+
+
+def nearly_empty(J):
+    """States with a rho or a p below, equal to and above each of the `thresholds`, in one cell or in both, with equal
+    velocities and with a vacuum between the cells; then all of them below at once, also with a small difference of the
+    velocities and faster than the sound of the low cell; then the rho of one cell and the p of the other. 18 for each
+    constant and 16 more. Exact in a float, and not on the grid of `some_states`."""
+    found, g, out = thresholds(J), float(J["m"]["g"]), []
+
+    def add(low, apart, both=()):
+        for left, right in both or ((low, {}), ({}, low), (low, low)):
+            (r, p), (n, q) = (left.get(0, Q(1)), left.get(3, Q(1))), (right.get(0, Q(1)), right.get(3, Q(3, 4)))
+            room = 2 * (math.sqrt(g * p / r) + math.sqrt(g * q / n)) / (g - 1)
+            for gap in apart:
+                u = Q(1, 4) if gap != "vacuum" else -Q(math.ceil(4 * room), 4)
+                if gap == "fast":                   # out of the low cell; `positions` may stay inside its fan
+                    a, sign = (math.sqrt(g * p / r), 1) if left else (math.sqrt(g * q / n), -1)
+                    u = Q(nearest(Q(sign * (math.ceil(a) + 1)), "float"))
+                v = {"near": u + Q(1, 8), "vacuum": -u}.get(gap, u)
+                out.append(((r, u, Q(3, 8), p), (n, v, Q(-5, 8), q)))
+    try:
+        for k, x in found:
+            for much in (Q(1, 2), 1, 2):
+                add({k: Q(nearest(x * much, "float"))}, ("equal", "vacuum"))
+        if found:
+            low = {k: Q(nearest(min(x for n, x in found if n == k) / 2, "float")) for k, _ in found}
+            add(low, ("equal", "near", "vacuum", "fast"))
+            if len(low) == 2:
+                one, other = ({k: x} for k, x in low.items())
+                add(low, ("equal", "vacuum"), ((one, other), (other, one)))
+    except OverflowError:                           # a constant that no float comes near
+        return []
+    return [x for x in out if all(W[k] > 0 for W in x for k in (0, 3))]
+
+
 def positions(J, env, F):
     """Values of x/t that meet every branch of a sampler: each speed itself, and both sides of it."""
     where = [n for n, r in F["inputs"].items() if r == "position"]
@@ -429,7 +486,7 @@ def as_joined(J, given, S=None, ordered=False):
     wanted = {("entry", ()): J["entry"]["paths"]} | {(J["by"][f], tuple(r["fixed"].items())): r["paths"]
                                                      for f, rs in J["pieces"].items() for r in rs}
     used = {(J["by"][c.function], tuple(_take(J, c)["fixed"].items())) for p in J["entry"]["paths"] for c in p.calls}
-    counts, open_paths, unreached = {}, [], []
+    counts, open_paths, unreached, others = {}, [], [], ""
     for (piece, fixed), paths in wanted.items():
         if piece != "entry" and (piece, fixed) not in used:
             continue
@@ -437,25 +494,37 @@ def as_joined(J, given, S=None, ordered=False):
         none = [k for k in range(len(paths)) if k not in seen]
         why = {k: _empty(J, S, piece, fixed, k, paths[k], ordered) for k in none}
         counts[piece] = f"{len(seen)} hit, {sum(x is True for x in why.values())} empty, {len(paths)} in all"
-        open_paths += [f"{piece} path {k}: {x}" for k, x in why.items() if x is not True]
+        open_paths += [f"{piece} path {k}: {x}{conditions(J, paths[k], piece)}" for k, x in why.items() if x is not True]
         if piece == "entry":
             unreached = [k for k, x in why.items() if x is True and paths[k].calls]
         if piece == "estimator":
             J["open"] = {k: [c[3] for c in S["pieces"][piece][k]["conds"]] if S and piece in S["pieces"] else [] for k, x in why.items() if x is not True}
             scanned["empty"] = [k for k, x in why.items() if x is True]
+        elif piece != "entry" and True in why.values():
+            others += f"; {piece} paths {[k for k, x in why.items() if x is True]} are shown empty over the reals, which does not cover rounding"
     said = scanned.get("said", "")
     if scanned.get("empty"):
         who = "no state without vacuum; none with vacuum reaches the estimator" if J.get("no vacuum") else "no state with or without vacuum"
         said += f"; estimator paths {scanned['empty']} are shown empty over the reals, which does not cover rounding ({who})"
     if unreached:
         said += f"; entry paths {unreached} are shown empty over the reals, which does not cover rounding"
-    out = {"tested": tested, "skipped": skipped, "paths": counts, "open": J.get("open", {}), "scan": scanned}
+    said += others
+    out = {"tested": tested, "skipped": skipped, "paths": counts, "paths of the entry": CUT, "open": J.get("open", {}), "scan": scanned}
     if bad:
         return {**out, "verdict": "BLOCKED", "kind": ieee.MISREAD, "reason": f"the pieces as we read them differ from the {bad['build']} build",
                 "witness": bad, **({"not hit": open_paths} if open_paths else {})}
     if open_paths:
         return {**out, "not hit": open_paths, "verdict": "UNKNOWN", "kind": ieee.NOT_HIT, "reason": "not hit and not shown empty: " + "; ".join(open_paths) + said}
     return {**out, "verdict": "TESTED", "reason": "bit for bit in both builds, every path hit or shown empty" + said}
+
+
+CUT = "entry with its pieces left out"              # which numbers the paths of the entry function have here: see judge.listed
+
+
+def conditions(J, path, piece):
+    """The conditions of a path as C text, beside its number in a reason."""
+    text = " and ".join(c[3] for c in plain(exact_path(J["table"], path))["conds"]) or "no condition"
+    return f" [{f'{CUT}: ' if piece == 'entry' else ''}{text}]"
 
 
 def _scanned(J, hit, note):
@@ -474,43 +543,95 @@ def _scanned(J, hit, note):
     yield from inputs_for(J, [x for some in found.values() for x in some])
 
 
+def _anywhere(S):
+    """S for a proof that no state at all reaches a path: the position x/t is any number, not 0, and no fact says that the
+    declared floors do not act. The proofs of the properties keep both."""
+    if S.get("anywhere"):
+        return S
+    if "everywhere" not in S:
+        S["everywhere"] = {**{n: x for n, x in S.items() if n not in ("settings", "nine")}, "floors": {}, "anywhere": True}
+    return S["everywhere"]
+
+
 def _empty(J, S, piece, fixed, k, path, ordered):
     """True, or why the path is not shown empty."""
     if S is None:
         return "no proof was tried"
-    m, axis = J["m"], J["axis"]
+    m, axis, floors, S = J["m"], J["axis"], S["floors"], _anywhere(S)
     try:
+        s = proofs.setting(S)
         if piece == "entry":
-            s, p = proofs.setting(S), plain(exact_path(J["table"], path))
+            p = plain(exact_path(J["table"], path))
             n = path.calls[0].at if path.calls else len(p["conds"])
-            if not _view(S, p["conds"][:n], s, s["floor"], None):
+            if not _view(S, p["conds"][:n], s, [], None):
                 return True
-            return _empty_after_estimator(J, S, k, p["conds"], path, s)
+            return _empty_after_estimator(J, S, k, p["conds"], path, s, floors)
         if dict(fixed) != integers(m["pieces"][piece], axis):
             return "read for another direction"
-        s = proofs.setting(S)
-        if piece == "estimator":
-            from speeds import timed                # speeds imports this module
-            known = J.get("shared", {}).setdefault("proofs", {})
-            if k not in known:
-                known[k] = timed(J, f"path {k}: (ii-a) empty", lambda: all(_no_state(S, e, k, s, "novac") for e in S["est"]), PROOF)
-            empty, why = known[k]
-            if empty and not no_vacuum(J, S, s):
-                empty, why = timed(J, f"path {k}: (ii-a) empty with vacuum", lambda: all(_no_state(S, e, k, s, "vac") for e in S["est"]), PROOF)
-                why = f"no state without vacuum reaches it, but states with vacuum reach the estimator{f' ({why})' if why else ''}"
-            return True if empty else "a proof that no state reaches it was not found" + (f": {why}" if why else "")
-        F, p = m["pieces"][piece], S["pieces"][piece][k]
-        env = inputs(F, s["WL"], s["WR"], axis, s["g"], R.G["sh"], {"SL": s["SL"], "S*": s["Ss"], "SR": s["SR"]})
-        if _view(S, p["conds"], s, s["novac"] if piece == "sampler" else s["vac"], env):
-            return "a proof that no state reaches it was not found"
-        if piece == "sampler" and not no_vacuum(J, S, s):
-            return "no state without vacuum reaches it, but it is not shown that states with vacuum do not reach the sampler"
-        return True if piece != "sampler" or ordered else "empty only if SL < uL and SR > uR, which is not proved"
+        if piece != "estimator":
+            return _empty_as_called(J, S, piece, fixed, k, path, s, ordered and not floors)
+        from speeds import timed                    # speeds imports this module
+        if not S["est"] or any(sum(J["by"][c.function] == "estimator" for c in p.calls) > 1 for p in J["entry"]["paths"]):
+            return NOT_FOUND + ": not every call of the estimator is read"
+        if any(x := _unknown(S, e["before"], s) for e in S["est"]):
+            return NOT_FOUND + x
+        known = J.get("shared", {}).setdefault("proofs", {})
+        if k not in known:
+            known[k] = timed(J, f"path {k}: (ii-a) empty", lambda: all(_no_state(S, e, k, s, "novac") for e in S["est"]), PROOF)
+        empty, why = known[k]
+        if empty and not no_vacuum(J, S, s):
+            empty, why = timed(J, f"path {k}: (ii-a) empty with vacuum", lambda: all(_no_state(S, e, k, s, "vac") for e in S["est"]), PROOF)
+            why = f"no state without vacuum reaches it, but states with vacuum reach the estimator{f' ({why})' if why else ''}"
+        return True if empty else NOT_FOUND + (f": {why}" if why else "")
     except (R.Unproved, R.Undefined, KeyError) as e:
         return f"undecided: {e}"
 
 
-def _empty_after_estimator(J, S, k, conds, path, s):
+def _empty_as_called(J, S, piece, fixed, k, path, s, ordered):
+    """`_empty` for a path of the sampler, of the vacuum solution or of its flux: at every call of this reading of the piece in
+    the entry function, the conditions of the entry path up to the call and those of the piece, with what the call really
+    passes put in for its inputs, contradict each other. No role of an argument is taken for granted, nor which states get to
+    the call: the states with and those without vacuum are two cases. A condition on a number that is not known is left out.
+
+    ordered: SL < uL and SR > uR is proved, for all states without vacuum: for those, what the estimator returned is uL - dL,
+    S* and uR + dR with positive dL and dR. The S* is the textbook one only if that is proved too. Both proofs are made at the
+    position 0, so they are not used where a condition on the position decides about the estimator."""
+    from speeds import sstar_status, timed          # speeds imports this module
+    t, speeds, floating = J["table"], {"SL": s["SL"], "S*": s["Ss"], "SR": s["SR"]}, "SL < uL and SR > uR is not proved for all states that get there"
+    outputs, own, calls = J["m"]["pieces"]["estimator"]["out"], plain(exact_path(t, path))["conds"], []
+    var = {n[1]: i for i, n in enumerate(t.nodes) if n[0] == "var"}
+    place = {n for n, x in S["map"]["entry"]["inputs"].items() if x == "position"}
+    ordered = ordered and not any(t.variables(x[1:3]) & place for e in S["est"] for q in e["paths"] or [] for x in e["pre"] + q["conds"])
+    for p in J["entry"]["paths"]:
+        before = plain(exact_path(t, p))["conds"]
+        for c in p.calls:
+            if J["by"][c.function] != piece or tuple(_take(J, c)["fixed"].items()) != tuple(fixed):
+                continue
+            given = {n: exact_view(t, [x])[0] for a in c.arguments for n, x in _given(a) if x is not None}
+            first = [q for q in p.calls if J["by"][q.function] == "estimator"]
+            env = {t.nodes[exact_view(t, [x])[0]][1]: speeds[outputs[n]] for q in first for a in q.arguments
+                   for n, x in a.after.items() if outputs.get(n) in speeds} if len(first) == 1 and ordered else {}
+            put = {var[n]: x for n, x in given.items() if n in var}
+            conds = [(x[0], *exact_view(t, t.substitute(list(x[1:3]), put)), x[3]) for x in own if t.variables(x[1:3]) <= set(given)]
+            calls.append(([*before[:c.at], *conds], env, bool(first)))
+    if not calls:
+        return NOT_FOUND
+    same = s["same"] if any(env for _, env, _ in calls) and (sstar_status(S)[1] or "").startswith("textbook:") else []
+
+    def none(conds, env):
+        for states, more in (("vac", {}), ("novac", env)):
+            known = [x for x in conds if t.variables(x[1:3]) <= {*s["env"], *more}]
+            if proofs.view(S, {"conds": known, "needs": [], "out": []}, s, s[states], more, same):
+                return False
+        return True
+    for conds, env, loose in calls:
+        empty, why = timed(J, f"{piece} path {k}: (ii-a) empty", lambda: none(conds, env), PROOF)
+        if not empty:
+            return NOT_FOUND + (f": {why}" if why else f": {floating}" if loose else "")
+    return True
+
+
+def _empty_after_estimator(J, S, k, conds, path, s, floors):
     """`_empty` for a path of the entry function with conditions on the speeds, such as SL > 0 and SR < 0 where it clips both:
     they are read with the formulas of each path of the estimator. Conditions that need the position, or what another
     piece returned, are left out, so the proof covers at least the states that reach the path.
@@ -520,11 +641,11 @@ def _empty_after_estimator(J, S, k, conds, path, s):
     speeds: SL < SR, or `s["G"]`, is not a premise, as SL = uL - aL and SR = uR + aR cross when gas collides (rho = 5,
     p = 3, u = 6 and -6 with a pressure factor: SL = 3, SR = -3). Only a condition of the C itself says anything about it."""
     from speeds import timed                        # speeds imports this module
-    t, E, left = J["table"], J["m"]["entry"], "a proof that no state reaches it was not found"
+    t, E, left = J["table"], J["m"]["entry"], NOT_FOUND
     calls = [c for c in path.calls if J["by"][c.function] == "estimator"]
     if len(calls) != 1:
         return left
-    if S["floors"]:                                 # the proof would say nothing about states below a floor
+    if floors:                                      # the proof would say nothing about states below a floor
         return left + ": floors are declared"
     given = {n: exact_view(t, [x])[0] for a in calls[0].arguments for n, x in _given(a) if x is not None}
     symbols = {role: exact_view(t, [x])[0] for a in calls[0].arguments for n, x in a.after.items()
@@ -532,9 +653,8 @@ def _empty_after_estimator(J, S, k, conds, path, s):
     if not on_speeds(t, conds, symbols):
         return left
     known = {n for n in s["env"] if E["inputs"].get(n) != "position"}
-    unknown = t.variables([x for q in S["pieces"].get("estimator", []) for x in nodes_of(q)]) - set(given)
-    if unknown & known:                             # it keeps its name, which is that of another number here
-        return left + f": it is not known what the estimator gets as {', '.join(sorted(unknown & known))}"
+    if x := _unknown(S, given, s):
+        return left + x
 
     def paths():
         read = _composed(S, given)
@@ -552,15 +672,25 @@ def _empty_after_estimator(J, S, k, conds, path, s):
     return True
 
 
+def _unknown(S, given, s):
+    """An input of the estimator that is not in `given` keeps its name, which may be that of another number in the entry
+    function: "" or what to say about it."""
+    names = S["table"].variables([x for q in S["pieces"].get("estimator", []) for x in nodes_of(q)]) - set(given)
+    both = sorted(names & set(s["env"]))
+    return f": it is not known what the estimator gets as {', '.join(both)}" if both else ""
+
+
 def _no_state(S, e, k, s, states):
     """No state of this kind ("novac", "vac") takes path k of the estimator, in the real numbers."""
     return e["paths"] is not None and (not _view(S, e["pre"] + e["paths"][k]["conds"], s, s[states], None)
                                        or empties.no_state(S, e, k, states))
 
 
-def no_vacuum(J, S, s):
+def no_vacuum(J, S, s=None):
     """Is it shown that no state which forms vacuum gets as far as the call of the estimator? Not so if the file has no
     vacuum route, or calls the estimator before its vacuum test."""
+    S = _anywhere(S)
+    s = proofs.setting(S)
     if "no vacuum" not in J:
         try:
             J["no vacuum"] = bool(S["est"]) and all(not _view(S, e["pre"], s, s["vac"], None) for e in S["est"])
