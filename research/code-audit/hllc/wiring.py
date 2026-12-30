@@ -32,7 +32,7 @@ from cvalues import Refused, exact_path, exact_view, nearest, place  # noqa: E40
 from evaluate import FLAGS, Compiled  # noqa: E402
 from gate import division_by_zero  # noqa: E402,F401
 from mapping import axis_of, integers  # noqa: E402
-from reading import _composed, _given, along, component, inputs, on_speeds, plain  # noqa: E402
+from reading import _composed, _given, along, component, inputs, nodes_of, on_speeds, plain  # noqa: E402
 
 NAN = float("nan")
 SPEEDS = ("SL", "S*", "SR")
@@ -326,6 +326,28 @@ def some_states(cases, count=150, seed=3):
     return out
 
 
+def colliding(g, count=4, seed=7):
+    """Pairs of gases that collide so fast that common estimates cross zero, without vacuum: uL - aL > 0 > uR + aR for all;
+    for the first two thirds also uL - aL fL > 0 > uR + aR fR with the shock factors fL, fR of the linearised pressure; not
+    for the others. Each with its mirror image. Exact in a float. Chosen from these formulas, not from the file."""
+    def ends(L, W):
+        (r, u, _, p), (n, v, _, q) = [[float(x) for x in side] for side in (L, W)]
+        a, c = math.sqrt(g * p / r), math.sqrt(g * q / n)
+        mid = (p + q) / 2 - (v - u) * (r + n) * (a + c) / 8
+        fl, fr = (math.sqrt(1 + (g + 1) / (2 * g) * max(mid / x - 1, 0)) for x in (p, q))
+        return min(u - a, -v - c) > 0.01, min(u - a * fl, -v - c * fr)
+    rng, g, found = random.Random(seed), float(g), {True: [], False: []}
+    while min(len(found[True]) - count, len(found[False])) < count:
+        L, W = ((Q(rng.randint(8, 384), 64), sign * Q(rng.randint(32, 768), 64), v, Q(rng.randint(8, 384), 64))
+                for sign, v in ((1, Q(3, 8)), (-1, Q(-5, 8))))
+        plain_, least = ends(L, W)
+        kind = found[least > 0]
+        if plain_ and abs(least) > 0.01 and len(kind) < (2 * count if least > 0 else count):
+            kind.append((L, W))
+    fixed = [((Q(5), Q(6), Q(3, 8), Q(3)), (Q(5), Q(-6), Q(-5, 8), Q(3)))]
+    return [x for L, W in fixed + found[True] + found[False] for x in ((L, W), ((W[0], -W[1], *W[2:]), (L[0], -L[1], *L[2:])))]
+
+
 def aimed(J, samples=150, each=2):
     """States for the paths of the estimator, ties of its conditions and states just beside them among these."""
     F, t, axis = J["m"]["pieces"]["estimator"], J["table"], J["axis"]
@@ -491,18 +513,28 @@ def _empty(J, S, piece, fixed, k, path, ordered):
 def _empty_after_estimator(J, S, k, conds, path, s):
     """`_empty` for a path of the entry function with conditions on the speeds, such as SL > 0 and SR < 0 where it clips both:
     they are read with the formulas of each path of the estimator. Conditions that need the position, or what another
-    piece returned, are left out, so the proof covers at least the states that reach the path."""
+    piece returned, are left out, so the proof covers at least the states that reach the path.
+
+    What the proof takes for granted, in `proofs.view` and in `empties`: rho > 0 and p > 0; no vacuum forms, or it does
+    (both are proved, unless no state with vacuum gets as far as the call); what S* stands for (`same`). No order of the
+    speeds: SL < SR, or `s["G"]`, is not a premise, as SL = uL - aL and SR = uR + aR cross when gas collides (rho = 5,
+    p = 3, u = 6 and -6 with a pressure factor: SL = 3, SR = -3). Only a condition of the C itself says anything about it."""
     from speeds import timed                        # speeds imports this module
     t, E, left = J["table"], J["m"]["entry"], "a proof that no state reaches it was not found"
     calls = [c for c in path.calls if J["by"][c.function] == "estimator"]
     if len(calls) != 1:
         return left
-    given = {n: exact_view(t, [x])[0] for a in calls[0].arguments for n, x in _given(a)}
+    if S["floors"]:                                 # the proof would say nothing about states below a floor
+        return left + ": floors are declared"
+    given = {n: exact_view(t, [x])[0] for a in calls[0].arguments for n, x in _given(a) if x is not None}
     symbols = {role: exact_view(t, [x])[0] for a in calls[0].arguments for n, x in a.after.items()
                for role in [J["m"]["pieces"]["estimator"]["out"].get(n)] if role}
     if not on_speeds(t, conds, symbols):
         return left
     known = {n for n in s["env"] if E["inputs"].get(n) != "position"}
+    unknown = t.variables([x for q in S["pieces"].get("estimator", []) for x in nodes_of(q)]) - set(given)
+    if unknown & known:                             # it keeps its name, which is that of another number here
+        return left + f": it is not known what the estimator gets as {', '.join(sorted(unknown & known))}"
 
     def paths():
         read = _composed(S, given)
