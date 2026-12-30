@@ -171,7 +171,12 @@ def _touches(item, name, base, aliases=frozenset()):
     store comes later, never too early."""
     plain, parts = name == base, re.findall(r"\w+|\[", name)
     member = parts[1] if re.match(r"\w+(->|\.)\w", name) else None
-    number = len(parts) == 2                                                  # base->m or base.m, and nothing after it
+    field = re.match(r"\(*\**\w+\)*(?:\[\w+\])*(?:->|\.)(\w+)(.*)", name)      # the first member on the way: v of a[0].v[1]
+    rows = re.match(r"\w+\[\w+\]\[", name)                                    # what an alias points to is an array itself
+
+    def pointed(node):                                                        # *r or r[i], for an alias r
+        return isinstance(node, c_ast.UnaryOp) and node.op == "*" and _named(node.expr, aliases) \
+            or isinstance(node, c_ast.ArrayRef) and _named(node.name, aliases)
 
     def look(node):
         if isinstance(node, c_ast.Decl) and node.name == base:
@@ -181,12 +186,11 @@ def _touches(item, name, base, aliases=frozenset()):
                 return True                                                   # s->in = w changes s->in.x, and s->v[i] may be s->v[0]
         if isinstance(node, c_ast.UnaryOp) and node.op in ("++", "--", "p++", "p--", "&") and _base(node.expr) in aliases:
             return True
-        if isinstance(node, c_ast.UnaryOp) and node.op == "*" and isinstance(node.expr, c_ast.ID) and node.expr.name in aliases:
-            return False                                                      # a read
-        if isinstance(node, c_ast.ArrayRef) and isinstance(node.name, c_ast.ID) and node.name.name in aliases:
-            return look(node.subscript)
-        if isinstance(node, c_ast.StructRef) and isinstance(node.name, c_ast.ID) and node.name.name in aliases:
-            return not number and node.field.name == member                   # an array in it may go to a function
+        if isinstance(node, c_ast.StructRef) and (pointed(node.name) or _named(node.name, aliases)):
+            index = isinstance(node.name, c_ast.ArrayRef) and look(node.name.subscript)
+            return index or field is None or bool(field[2]) and node.field.name == field[1]       # an array may go to a function
+        if pointed(node):
+            return bool(rows) or isinstance(node, c_ast.ArrayRef) and look(node.subscript)       # a read, but for an array
         if isinstance(node, c_ast.ID) and node.name in aliases:
             return True
         if isinstance(node, c_ast.UnaryOp) and node.op in ("++", "--", "p++", "p--", "&") and _base(node.expr) == base:
@@ -202,6 +206,10 @@ def _touches(item, name, base, aliases=frozenset()):
                 return True                                                   # the pointer itself goes somewhere
         return any(look(x) for _, x in node.children())
     return look(item)
+
+
+def _named(node, names):
+    return isinstance(node, c_ast.ID) and node.name in names
 
 
 def _base(node):

@@ -315,6 +315,33 @@ def test_the_store_comes_after_a_change_in_every_form(params, body, name, at):
     assert block is function.body and k == at
 
 
+DEEP = "typedef struct { float x, v[2]; } in; typedef struct { float x, y, v[2]; in in; } S; void g(float *); void h(float); void copy(S);\n"
+ELEMENT = "s->v[0] = 1; S *r = s; {} u = 2;"           # which statement changes s->v[0]: 2 if the one in the middle can, else 1 (S *r = s)
+INNER = "s->in.v[0] = 1; S *r = s; {} u = 2;"
+READS = [  # (statements, the one in the middle, variable, the statement after which it is stored)
+    *[(ELEMENT, f"g({x});", "s->v[0]", 2) for x in ("r->v", "(*r).v", "((*r)).v", "r[0].v", "r[1].v", "(*(r)).v", "&(*r).v[0]", "(*r).v + 1",
+                                                    "s->v", "(*s).v", "((*s)).v", "s[0].v", "s[1].v")],
+    *[(INNER, f"g({x});", "s->in.v[0]", 2) for x in ("r->in.v", "(*r).in.v", "r[0].in.v", "s->in.v", "(*s).in.v", "s[0].in.v")],
+    *[(ELEMENT, f"g({x});", "s->v[0]", 1) for x in ("r->in.v", "(*r).in.v", "r[0].in.v", "s->in.v")],     # another array
+    *[(ELEMENT, f"h({x});", "s->v[0]", 2) for x in ("r->v[0]", "(*r).v[0]", "r[0].v[0]", "(*s).v[0]", "s[0].v[0]")],   # reads, stored too late
+    (ELEMENT, "h(s->v[0]);", "s->v[0]", 1), (ELEMENT, "copy(*r);", "s->v[0]", 1), (ELEMENT, "copy(r[0]);", "s->v[0]", 1),
+    (ELEMENT, "copy(*s);", "s->v[0]", 2),
+    *[("s->x = 1; S *r = s; {} u = 2;", f"h({x});", "s->x", 1) for x in ("r->x", "(*r).x", "r[0].x", "(*r).y", "(*r).v[0]", "s->x")],
+    *[(ELEMENT, f"h(r[{x}].x);", "s->v[0]", at) for x, at in (("0", 1), ("*r[0].v", 2))],                 # in the index
+    # the variable is in an array: of structs, or of arrays
+    *[("S a[2]; a[0].v[0] = 1; S *r = a; {} u = 2;", f"g({x});", "a[0].v[0]", 3) for x in ("r->v", "(*r).v", "r[0].v", "a[0].v", "a->v", "(*a).v")],
+    *[("S a[2]; a[0].x = 1; S *r = a; {} u = 2;", f"h({x});", "a[0].x", 2) for x in ("r->x", "(*r).x", "r[0].y")],
+    *[("float a[2][2]; a[0][1] = 1; float (*r)[2] = a; {} u = 2;", f"g({x});", "a[0][1]", 3) for x in ("*r", "r[0]", "a[0]", "*a")],
+]
+
+
+@pytest.mark.parametrize("body,middle,name,at", READS)
+def test_an_array_that_goes_to_a_function_is_no_plain_read(body, middle, name, at):
+    """`(*r).v` and `r[0].v` are `r->v`: g may write the array. Too late is allowed, too early is not."""
+    function = CParser().parse(f"{DEEP}void f(S *s, float u) {{ {body.format(middle)} }}").ext[-1]
+    assert stored.place(function, name) == (function.body, at)
+
+
 THROUGH = ["float *p = &left;\n  *p = u - a;", "float *p = &left, z;\n  z = *p = u - a;", "left = u;\n  float *p = u > 0.0f ? &left : &left;\n  p[0] -= a;"]
 
 
