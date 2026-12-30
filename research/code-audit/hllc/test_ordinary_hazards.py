@@ -22,6 +22,7 @@ import stored  # noqa: E402
 from creader import CFile  # noqa: E402
 from cvalues import Refused  # noqa: E402
 from pycparser.c_parser import CParser  # noqa: E402
+import test_double  # noqa: E402
 from test_double import Lab  # noqa: E402
 sys.path[:] = before
 
@@ -63,6 +64,29 @@ def test_a_lost_constant_is_seen_in_every_form(tmp_path, name):
     assert paths
     if lost:                                                     # and it is known to be on the path that runs it
         assert any(flags.on_path(f, "entry", p) for p in paths)
+
+
+@pytest.mark.parametrize("first, second, lost", [("x + 1e-60f", "x", [True, True]), ("x", "x + 1e-60f", [False, True])])
+def test_a_constant_lost_in_the_condition_of_an_if(tmp_path, first, second, lost):
+    """`if (side(x, out)) return;`: the statements of side belong to the paths that run them."""
+    path = tmp_path / "c.c"
+    path.write_text(f"""static int side(float x, float *o)
+{{
+  *o = {first};
+  if (x > 1.0f) return 1;
+  *o = {second};
+  return 0;
+}}
+void entry(float x, float *out)
+{{
+  if (side(x, out)) return;
+  out[0] = -out[0];
+}}
+""")
+    f = CFile(str(path))
+    assert {x.text for x in flags.lost_constants(f)} == {"1e-60f"}
+    paths = f.extract_paths("entry")["paths"]                                     # the first returns inside the if
+    assert [p.conditions[0][1] for p in paths] == [True, False] and [bool(flags.on_path(f, "entry", p)) for p in paths] == lost
 
 
 def test_a_field_of_double_is_counted_as_lost(tmp_path):
@@ -187,6 +211,34 @@ def test_our_reading_in_double_is_the_c_in_double(tmp_path, name):
     assert L.in_float(L.inputs()) == 0
     assert L.rule5().status == ieee.AGREES
     assert L.at(x=3.0)[1].status == ieee.AGREES
+
+
+SIDE = """static int side(float x, float *o) {{ o[0] = x * 0.1; o[1] = 0; if (x > 1.0f) {{ o[1] = {}; return 1; }} return 0; }}
+void entry(float x, float *out)
+{{
+  float v[2];
+  out[0] = 0;
+  if (side(x, v)) {{ out[0] = (v[0] - x*0.1)*1e6 + v[1]; return; }}
+  out[0] = (v[0] - x*0.1)*1e6;
+}}
+"""
+
+
+def test_what_a_condition_writes_goes_in_double(tmp_path, monkeypatch):
+    """The value that side writes is the double one on both paths, and a term that only double shows is seen if we misread it."""
+    def written(tmp, args, body, name="c", before=""):
+        path = tmp / f"{name}.c"
+        path.write_text(SIDE.format(body))
+        return str(path)
+    monkeypatch.setattr(test_double, "source", written)
+    term = "(1.0f + 1e-12f - 1.0f)*1e12f"
+    L = Lab(tmp_path, "x", term)
+    assert L.in_float(L.inputs()) == 0 and L.rule5().status == ieee.AGREES
+    assert L.at(x=3.0)[1].status == ieee.AGREES and L.at(x=0.5)[1].status == ieee.AGREES
+    (one, ), (other, ) = L.double.call("entry", {"x": 3.0}), L.double.call("entry", {"x": 0.5})
+    assert abs(one - 1) < 1e-3 and other == 0
+    wrong = Lab(tmp_path, "x", term, "0.0f")
+    assert wrong.in_float(wrong.inputs()) == 0 and wrong.rule5().status == ieee.BLOCKED
 
 
 def test_the_float_of_a_chain_goes_in_double(tmp_path):

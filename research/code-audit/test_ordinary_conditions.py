@@ -151,6 +151,19 @@ void one(double x, double *f) { double y; int v = x > 0; set(x, &y); f[0] = v ? 
     assert branches.test_paths(f, "one", f.table, made["paths"], made["names"], {}, 60)["bad"] == []
 
 
+def test_a_piece_called_in_the_condition_of_an_if(tmp_path):
+    """The helper that is the condition calls an opaque piece, and what is read after the if depends on what the piece wrote."""
+    import pieces
+    f = CFile(source(tmp_path, """static void set(double x, double *o) { *o = x > 1 ? 2 : x; }
+static int side(double x, double *o) { double y; set(x, &y); *o = y; if (y > 0.5) { o[1] = x; return 1; } o[1] = -x; return 0; }
+void one(double x, double *f) { if (side(x, f)) return; double z; set(f[1], &z); if (f[0] < -3) f[0] = z; }"""))
+    whole, cut, piece = f.extract_paths("one"), f.extract_paths("one", opaque=["set"]), f.extract_paths("set")
+    assert all(p.calls for p in cut["paths"])
+    made = pieces.compose(f.table, cut, {"set": [piece]})
+    assert pieces.differences(made, whole) == [] and len(whole["paths"]) > 3
+    assert branches.test_paths(f, "one", f.table, made["paths"], made["names"], {}, 60)["bad"] == []
+
+
 # one rule broken at a time
 @pytest.mark.parametrize("now, wrong, form", [
     ('return "int", T.num(int(self._condition(node, env, True)))', 'return "int", T.num(1 - int(self._condition(node, env, True)))', "an int variable"),

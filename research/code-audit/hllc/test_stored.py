@@ -231,6 +231,31 @@ def test_inside_not_stored_on_the_path(inside):
     assert G.see({"u": 0.5, "a": 1.0}).counts
 
 
+EARLY = """static int early(float u, float a, float *l, float *out)
+{
+  *l = u - a;
+  if (u > 2.0f) { out[0] = u; return 1; }
+  return 0;
+}
+void entry("""
+
+
+@pytest.mark.parametrize("first", ["", "left = 0.0f;\n  "], ids=["", "set before"])
+@pytest.mark.parametrize("misread", [False, True])
+def test_inside_written_in_the_condition_of_an_if(inside, first, misread):
+    """`if (early(u, a, &left, out)) return;`: the store comes after the if. The path that returns has no value, not an old one."""
+    c = [("void entry(", EARLY), ("  left = u - a;\n  right", f"  {first}if (early(u, a, &left, out)) return;\n  right")]
+    wrong = [("*l = u - a;", "*l = u - 0.5f * a;")] if misread else []
+    whole, G = inside(c=c + wrong, names=("left",), read=[("float *sl, float *sr", "float *sl"), ("  sr[0] = u + a;\n", "")])
+    seen = G.see(AT)
+    assert whole.see(AT).counts and seen.status == ieee.UNKNOWN and "not stored on the path" in seen.reason and not G.blocked
+    seen = G.see({"u": 0.5, "a": 1.0})
+    if misread:
+        assert seen.status == ieee.BLOCKED and G.blocked[0]["audited"] == [0.0]
+    else:
+        assert seen.counts and seen.C == [-0.5]
+
+
 def test_inside_other_bits(inside, monkeypatch):
     whole, G = inside()
     run = gate.Gate.run
