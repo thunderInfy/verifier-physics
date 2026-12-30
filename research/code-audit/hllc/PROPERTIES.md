@@ -634,6 +634,12 @@ or in the entry function, between the estimator and the sampler; the same rule a
 clip and the estimator does the clipping, the proofs that need the textbook S* of its outputs are not available and those
 properties stay UNKNOWN; with the clip in the entry function they are available.
 
+**Note added 30 December 2026. It changes no rule and no verdict.** "Available" does not mean VERIFIED: with one-sided speeds
+H14 is a FACT also with the clip in the entry function, because S* can lie outside SL and SR, and H9 density and H9 energy, which
+rest on H14, stay UNKNOWN. In the judge's list of paths, "no admissible state reaches it" is about the flux at x/t = 0 and
+about real numbers, not rounded ones. Where it adds "as SL < S* < SR", that order is proved for states without vacuum; for
+states with vacuum it is assumed.
+
 - (1) and (ii-d) use the speeds before the clip. If S* is computed after the clip, (1) uses the clipped speeds.
 - (2), H8 and the sampler properties use the outputs, which are clipped.
 - **(+)** H4 is read with the speeds that S* was computed from. With S* before the clip, the contact condition fails for the
