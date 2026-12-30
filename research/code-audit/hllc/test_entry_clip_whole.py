@@ -79,7 +79,7 @@ def test_every_verdict(reports):
 
 def test_every_path(reports):
     one, two = reports("entry"), reports("estimator")
-    hit = one["join_check"]["hit"], two["join_check"]["hit"]
+    hit = [{str(k): n for k, n in r["join_check"]["hit"].items()} for r in (one, two)]
     assert one["join_check"]["differ"] == two["join_check"]["differ"] == 0
     for k in set(PATHS.values()):
         assert sum(hit[0][str(i)] for i, j in PATHS.items() if j == k) == hit[1][str(k)]
@@ -118,7 +118,10 @@ def test_the_compiled_versions_agree_bit_for_bit(tmp_path):
 def test_without_a_clip_nothing_changed(reports):
     r = reports("plain")
     got = verdicts(r)
-    assert not r["blocked"] and "clipped" not in str({**r["joining"], **r["verdicts"]})
+    rows = {**r["joining"], **r["verdicts"]}
+    said = [x["reason"] for v in rows.values() for x in (v, *v.get("paths", {}).values()) if "reason" in x]
+    assert not r["blocked"] and len(said) >= len(rows) and not any("clipped" in x for x in said)
+    assert r["joining"]["(ii-d)"]["clipped"] is False
     assert {k: got[k] for k in r["joining"]} == PLAIN
     facts = {"H8 (ii)", "H9 pressure", "V1 rho = 0", "V4"}
     assert {k: got[k] for k in r["verdicts"]} == {k: "FACT" if k in facts else "UNKNOWN" if k == "H5 estimate jumps" else "VERIFIED"
