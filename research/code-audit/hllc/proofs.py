@@ -508,10 +508,11 @@ def empty(S, ordered):
 
 
 def may_clip(S, node, conds):
-    """The entry function does something with SL or SR before it passes this node on, so it may have clipped it. conds: those
-    of reading.on_speeds."""
+    """The node may be min(SL, 0) or max(SR, 0). Not if it is made by + - * / alone, without a condition on the speeds: such an
+    expression that is SL wherever SL < 0 is SL everywhere. conds: those of reading.on_speeds."""
     t = S["table"]
-    return bool(conds) or t.nodes[node] == ("num", 0) or any(t.nodes[i][0] in ("fmin", "fmax", "fabs") for i in t.reach([node]))
+    return bool(conds) or t.nodes[node] == ("num", 0) or any(t.nodes[i][0] not in ("var", "num", "+", "-", "*", "/", "neg")
+                                                              for i in t.reach([node]))
 
 
 def clip(S, role, node, symbols, conds, env):
