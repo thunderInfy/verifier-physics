@@ -228,6 +228,193 @@ def test_an_argument_that_is_written_is_not_passed_twice(tmp_path, const):
             CFile(source(tmp_path, text)).extract_paths("f", {}, ["f"], opaque)
 
 
+# the same whole array passed twice to a function that is read and writes through one of the two parameters
+
+HALF = "static void h(const REAL *p, REAL *f) { f[0] = p[1] + p[2]; f[1] = p[0] * 2; f[2] = p[1] - p[0]; }\n"
+IN_PLACE = {  # name: (other functions, body of in(w); in apart(w), the first argument NAME is a copy of w made before)
+    "read after the write": ("static void g(const REAL *p, int i, REAL *f) { REAL u = p[i] / p[0]; f[0] = p[1]; f[1] = p[1] * u + p[0]; f[2] = p[2] * u - p[1]; }",
+                             "g(NAME, 1, w);"),
+    "read before and after": ("static void g(const REAL *p, REAL *f) { REAL a = p[1]; f[1] = a * p[0]; f[0] = p[1] - a; f[2] = p[2] + p[1] * p[0]; }", "g(NAME, w);"),
+    "written in one arm": ("static void g(const REAL *p, REAL *f) { if (p[0] > 0) f[1] = p[0] * 3; f[0] = p[1] + 1; f[1] = p[1] - p[2]; f[2] = p[0]; }", "g(NAME, w);"),
+    "a condition after the write": ("static void g(const REAL *p, REAL *f) { f[0] = p[1] - p[2]; if (p[0] > 0) f[1] = p[0]; else f[1] = p[2]; f[2] = p[1]; }", "g(NAME, w);"),
+    "swap without a temporary": ("static void g(const REAL *p, REAL *f) { f[0] = p[1]; f[1] = p[0]; f[2] = p[2]; }", "g(NAME, w);"),
+    "swap with a late temporary": ("static void g(const REAL *p, REAL *f) { f[0] = p[1]; REAL t = p[0]; f[1] = t; f[2] = p[2]; }", "g(NAME, w);"),
+    "both passed on": (HALF + "static void g(const REAL *p, REAL *f) { f[1] = p[0] + p[1]; h(p, f); f[2] += p[1]; }", "g(NAME, w);"),
+    "the written one passed on twice": (HALF + "static void g(const REAL *p, REAL *f) { f[0] = p[1] * 3; h(f, f); f[2] = p[1] - p[0]; }", "g(NAME, w);"),
+    "the written one first": ("static void g(REAL *f, const REAL *p) { f[2] = p[0]; f[1] = p[2]; f[0] = p[1]; }", "g(w, NAME);"),
+    "without const": ("static void g(REAL *p, REAL *f) { f[0] = p[1]; f[1] = p[0] * p[2]; f[2] = p[1]; }", "g(NAME, w);"),
+    "compound": ("static void g(const REAL *p, REAL *f) { f[0] += p[0]; f[0] *= p[0]; f[1] -= p[0]; f[2] /= p[1]; }", "g(NAME, w);"),
+    "through a local pointer": ("static void g(const REAL *p, REAL *f) { const REAL *k = p; REAL *m = f; m[0] = k[1]; m[1] = k[0]; m[2] = p[1]; }",
+                                "REAL *q = w; g(NAME, q);"),
+    "twice in a row": ("static void g(const REAL *p, REAL *f) { f[0] = p[1]; f[1] = p[0] + p[2]; f[2] = p[1]; }",
+                       "g(NAME, w); w[0] *= 2; g(NAME, w); w[2] -= w[0];"),
+    "a returned number": ("static REAL g(const REAL *p, REAL *f) { f[0] = p[1]; f[1] = p[2]; f[2] = p[0]; return p[0] + p[1]; }", "REAL x = g(NAME, w); w[2] += x;"),
+    "the condition of an if": ("static int g(const REAL *p, REAL *f) { f[0] = p[1]; f[1] = p[2]; f[2] = p[1]; return p[0] > 0; }",
+                               "if (g(NAME, w)) return; w[2] = w[0] * 3;"),
+}
+ORDER_FREE = {
+    "copied to locals first": ("static void g(const REAL *p, int i, REAL *f) { REAL a = p[0], b = p[1], c = p[2], u = p[i] / p[0]; f[0] = b; f[1] = b * u + a; f[2] = c * u; }",
+                               "g(NAME, 1, w);"),
+    "swap with a temporary": ("static void g(const REAL *p, REAL *f) { REAL t = p[0]; f[0] = p[1]; f[1] = t; f[2] = p[2]; }", "g(NAME, w);"),
+}
+ALL_IN_PLACE = {**IN_PLACE, **ORDER_FREE}
+
+
+def in_place(tmp_path, name, real, reader=CFile):
+    """(the correct reader, the two functions in(w) and apart(w), read by `reader`). Only the arguments of the call differ."""
+    others, body = ALL_IN_PLACE[name]
+    text = (f"{others}\nvoid in(REAL *w) {{ {body.replace('NAME', 'w')} }}\n"
+            f"void apart(REAL *w) {{ REAL c[3] = {{w[0], w[1], w[2]}}; {body.replace('NAME', 'c')} }}")
+    path = source(tmp_path, text.replace("REAL", real), f"{len(list(tmp_path.iterdir()))}.c")
+    f = reader(path)
+    return CFile(path), {fn: (f.table, f.extract_paths(fn)) for fn in ("in", "apart")}
+
+
+def formulas(r):
+    return [([(c.op, c.left, c.right, taken) for c, taken in p.conditions], p.out) for p in r["paths"]]
+
+
+@pytest.mark.parametrize("real", ["double", "float"])
+@pytest.mark.parametrize("name", list(ALL_IN_PLACE))
+def test_a_call_that_works_in_place_against_the_compiler(tmp_path, name, real):
+    """Bit for bit, at -O0 and -O2. The formulas for two arrays apart, tried on the call in place, must fail if the order counts."""
+    f, r = in_place(tmp_path, name, real)
+    bad, used = disagreements(tmp_path, f, r)
+    assert bad == [] and min(used["in"], used["apart"]) > 60 and r["in"][1]["assumes"] == []
+    assert (formulas(r["in"][1]) == formulas(r["apart"][1])) == (name in ORDER_FREE)
+    assert bool(disagreements(tmp_path, f, {"in": r["apart"]})[0]) == (name not in ORDER_FREE)
+
+
+BEFORE = "and (why := self._in_place(fn, x.store, twice)):", 'and (why := "") == "":'
+COPIED = ("return [cell(*a, p.kind) if isinstance(a, list) else a for p, a in zip(ps, out)]",
+          "return [cell(*a, p.kind) if isinstance(a, list) else Ref(copy.copy(a.store), a.const, a.sizes) if not p.struct and "
+          "isinstance(a, Ref) and p.name not in self._may_store(fn) and sum(y.store is a.store for y in refs) > 1 else a for p, a in zip(ps, out)]")
+
+
+@pytest.mark.parametrize("name", list(ALL_IN_PLACE))
+def test_the_reader_before_this_refused_a_call_in_place(tmp_path, name):
+    with pytest.raises(Refused, match="is passed twice$"):
+        in_place(tmp_path, name, "double", changed_reader(*BEFORE).CFile)
+
+
+@pytest.mark.parametrize("name", list(ALL_IN_PLACE))
+def test_planted_fault_the_array_that_is_read_is_a_copy_made_at_the_call(tmp_path, name):
+    f, r = in_place(tmp_path, name, "double", changed_reader(*COPIED).CFile)
+    assert bool(disagreements(tmp_path, f, {"in": r["in"]})[0]) == (name not in ORDER_FREE)
+
+
+CALLED = "static void g(const double p[2], double f[2]) { f[0] = p[1]; f[1] = p[0]; }"
+OPAQUE_TWICE = on("double w[2]", "g(w, w);", CALLED)
+
+
+def test_planted_fault_the_call_in_place_may_be_opaque(tmp_path):
+    """The formulas of g alone, p and f apart, put in at this call, are not what the C does."""
+    wrong = changed_reader('if fn in self.opaque:\n            return f", and the', 'if False:\n            return f", and the').CFile(source(tmp_path, OPAQUE_TWICE))
+    cut = wrong.extract_paths("f", {}, None, ("g",))
+    r = pieces.compose(wrong.table, cut, pieces.read_pieces(wrong, cut, {}))
+    assert disagreements(tmp_path, wrong, {"f": (wrong.table, r)})[0]
+
+
+def twice(callee, body="g(w, w);", params="double *w"):
+    return on(params, body, callee)
+
+
+DEEP = "static void g(const double *p, double *f) { f[0] = p[1]; BODY }"
+WRITTEN, READ, NAMED = "passed twice, and g may write through p and f", "the body of g is not read here", "neither a parameter nor &local"
+STILL_REFUSED = {  # name: (text, opaque, message)
+    "opaque": (OPAQUE_TWICE, ("g",), READ),
+    "opaque without a body": (twice("void g(const double p[2], double f[2]);", params="double w[2]"), ("g",), READ),
+    "opaque further down": (twice(CALLED + "\nstatic void k(const double *a, double *b) { b[0] = a[1]; g(a, b); }", "k(w, w);", "double w[2]"), ("g",), READ),
+    "an offset": (twice(CALLED, "g(w + 1, w);"), (), NAMED),
+    "an offset by address": (twice(CALLED, "g(&w[1], w);"), (), NAMED),
+    "partial overlap": (twice(CALLED, "g(w, w + 1);"), (), NAMED),
+    "partial overlap by a local pointer": (twice(CALLED, "double *q = w + 1; g(w, q);"), (), "line 7"),
+    "both written": (twice("static void g(double *p, double *f) { f[0] = p[1]; p[1] = f[0]; }"), (), WRITTEN),
+    "both written further down": (twice(CALLED.replace(" g(", " h(") + "\nstatic void g(double *p, double *f) { h(p, f); h(f, p); }"), (), WRITTEN),
+    "a pointer that is one or the other": (twice("static void g(double *p, double *f) { double *q = p[0] > 0 ? p : f; q[0] = 1.0; }"), (), WRITTEN),
+    "none written": (twice("static double g(const double *p, const double *q) { return p[0] * q[1]; }", "w[0] = g(w, w);"), (), "g may write through neither"),
+    "three times": (twice("static void g(const double *p, const double *q, double *f) { f[0] = p[1] + q[1]; }", "g(w, w, w);"), (), "twice, to 3 parameters"),
+    "three times by another name": (twice("static void g(const double *p, const double *q, double *f) { f[0] = p[1] + q[1]; }", "double *q = w; g(w, q, w);"), (),
+                                    "twice, to 3 parameters"),
+    "a struct": (twice(STATE + "\nstatic void g(const state *p, state *f) { f->p = p->u[0]; }", "w->u[0] = 1.0; w->u[1] = 2.0; w->p = 3.0; g(w, w);", "state *w"), (),
+                 "it is not an array of numbers"),
+    "a single number": (twice("static void g(const double *p, double *q) { *q = *p * 2.0; }", "double t = w[0]; g(&t, &t); w[0] = t;"), (), "it is not an array of numbers"),
+    "an array of the other type": (twice("static void g(const float *p, double *f) { f[0] = p[1]; }"), (), "points to another type"),
+    "a loop": (twice("static void g(const double *p, double *f) { for (int k = 0; k < 2; k++) f[k] = p[k] * 2.0; }"), (), "line 5: .*[Ff]or"),
+    "restrict on the one that is read": (twice(CALLED.replace("const double p[2]", "const double *restrict p")), (), "parameter p of g is not a double"),
+    "restrict on the one that is written": (twice(CALLED.replace("double f[2]", "double *restrict f")), (), "parameter f of g is not a double"),
+    "restrict in brackets": (twice(CALLED.replace("double f[2]", "double f[restrict 2]")), (), "parameter f of g is not a double"),
+    "__restrict": (twice(CALLED.replace("double f[2]", "double *__restrict f")), (), "the C parser failed"),
+    "restrict in a typedef": (twice("typedef double *restrict alone;\n" + CALLED.replace("double f[2]", "alone f")), (), "parameter f of g is not a double"),
+    "restrict only in the prototype": (twice("static void g(const double *p, double *restrict f);\n" + CALLED), (), "parameter f of g is not a double"),
+    "restrict on a parameter further down": (twice("static void h(double *restrict q) { q[1] = 1.0; }\n" + DEEP.replace("BODY", "h(f);")), (), "parameter q of h is not a double"),
+    "restrict on both further down": (twice("static void h(const double *restrict a, double *restrict q) { q[1] = a[1]; }\n" + DEEP.replace("BODY", "h(p, f);")), (),
+                                      "parameter a of h is not a double"),
+    "restrict on a local pointer further down": (twice(DEEP.replace("BODY", "double *restrict q = f; q[1] = p[0];")), (), "line 5"),
+    "restrict on a local pointer of the caller": (twice(CALLED, "double *restrict q = w; g(w, q);"), (), "line 7"),
+    "restrict on the caller's own parameter": (twice(CALLED, params="double *restrict w"), (), "parameter w of f is not a double"),
+    "unset before it is read": (twice(CALLED, "double v[2]; g(v, v); w[0] = v[0];"), (), "value read before it is set"),
+    "inside an expression": (twice("static double g(const double *p, double *f) { f[0] = p[1]; return p[0]; }", "w[1] = 1.0 + g(w, w);"), (), "write through a pointer in g"),
+    "in a condition with more": (twice("static int g(const double *p, double *f) { f[0] = p[1]; f[1] = p[0]; return 1; }", "if (g(w, w) && w[0] > 0.0) w[1] = 2.0;"), (),
+                                 "write through a pointer in g"),
+}
+
+
+@pytest.mark.parametrize("text, opaque, message", STILL_REFUSED.values(), ids=list(STILL_REFUSED))
+def test_a_call_in_place_that_is_still_refused(tmp_path, text, opaque, message):
+    with pytest.raises(Refused, match=message):
+        CFile(source(tmp_path, text)).extract_paths("f", {}, None, opaque)
+
+
+def test_a_write_that_was_missed_through_the_array_that_is_read_is_refused(tmp_path, monkeypatch):
+    """The two names of one array have a const of their own."""
+    f = CFile(source(tmp_path, twice("static void g(double *p, double *f) { f[0] = p[1]; p[1] = f[0]; }")))
+    found = CFile._may_store
+    monkeypatch.setattr(CFile, "_may_store", lambda self, name: found(self, name) - ({"p"} if name == "g" else set()))
+    with pytest.raises(Refused, match="line 5.*const"):
+        f.extract_paths("f")
+
+
+SIZES = {  # name: (parameters of g, size of w, body of g, the message or None)
+    "both inside": ("const double p[2], double f[3]", 3, "f[2] = p[1]; f[1] = p[0]; f[0] = f[2];", None),
+    "read past the smaller": ("const double p[2], double f[3]", 3, "f[2] = p[1]; f[1] = 1.0; f[0] = p[2];", "index 2 is outside p, declared with 2 elements"),
+    "write past the smaller": ("const double p[3], double f[2]", 3, "f[0] = p[2]; f[1] = 1.0; f[2] = 1.0;", "index 2 is outside f, declared with 2 elements"),
+    "past the size of the caller": ("const double p[3], double f[4]", 2, "f[0] = p[1]; f[1] = p[2];", "index 2 is outside p, declared with 2 elements"),
+    "written past the size of the caller": ("const double p[3], double f[4]", 2, "f[0] = p[1]; f[2] = p[1];", "index 2 is outside f, declared with 2 elements"),
+}
+
+
+@pytest.mark.parametrize("params, size, body, message", SIZES.values(), ids=list(SIZES))
+def test_each_name_of_an_array_keeps_its_own_size(tmp_path, params, size, body, message):
+    """As for two arrays apart. The size of one name is not that of the other, nor that of the caller afterwards."""
+    after = f"w[{size - 1}] += w[0];"
+    apart = f"double c[{size}] = {{{', '.join(f'w[{k}]' for k in range(size))}}}; g(c, w);"
+    for call in ("g(w, w);", apart):
+        f = CFile(source(tmp_path, twice(f"static void g({params}) {{ {body} }}", f"{call} {after}", f"double w[{size}]")))
+        if message:
+            with pytest.raises(Refused, match=message):
+                f.extract_paths("f")
+        else:
+            assert disagreements(tmp_path, f, {"f": (f.table, f.extract_paths("f"))})[0] == []
+
+
+def test_a_call_in_place_keeps_the_pairs_with_other_parameters(tmp_path):
+    f = CFile(source(tmp_path, """
+static void g(const double *p, const double *q, double *f) { f[0] = p[1]; f[1] = p[0] * q[0]; }
+void one(double *w, const double *z) { g(w, z, w); }
+void two(double *w, const double *z) { double c[2] = {w[0], w[1]}; g(c, z, w); }"""))
+    assert [[set(x["apart"]) for x in f.extract_paths(fn)["assumes"]] for fn in ("one", "two")] == [[{"w", "z"}]] * 2
+
+
+def test_the_same_function_in_place_and_with_two_arrays(tmp_path):
+    text = twice(CALLED, "g(a, o); g(w, w); o[0] += w[1]; g(o, w);", "const double a[2], double w[2], double o[2]")
+    f = CFile(source(tmp_path, text))
+    bad, used = disagreements(tmp_path, f, {"f": (f.table, f.extract_paths("f"))})
+    assert bad == [] and used["f"] > 60
+    with pytest.raises(Refused, match=READ):
+        f.extract_paths("f", {}, None, ("g",))
+
+
 # 7: several files
 
 HEADER = "typedef struct { double u[2]; } pair;\ndouble mean(const pair *a);\nvoid f(const pair *a, double *o);\n"

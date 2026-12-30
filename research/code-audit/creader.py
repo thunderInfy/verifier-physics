@@ -45,7 +45,10 @@ write that `stores` missed is then a write through a const pointer, which is ref
 Overlap. The formulas treat what two parameters point to as separate. This matters if a path writes through one and then
 reads or writes through the other. Each such pair is listed under "assumes" in the result. For all other pairs every read
 sees the value from before the call, so the formulas also hold if they overlap. Two pointer arguments of a call inside
-the files may not refer to the same object if one of them is written to.
+the files may not refer to the same object if one of them is written to, with one exception (`_in_place`): a whole array
+of numbers that goes to exactly two parameters of a function whose body is read here, which can write through exactly one
+of them, as in `to_flux(f, i, f)`. The body then runs on one array with two names, in C's order. With `restrict` this
+would be undefined (C11 6.7.3.1), but a pointer to numbers with `restrict` is refused everywhere.
 
 `extract` accepts nothing else. `extract_paths` also accepts `if`, `else`, `?:`, blocks with C scope, and `return` in a
 branch. It runs the function once per path. A condition is built from `< <= > >= == !=` between float expressions and
@@ -712,9 +715,22 @@ class CFile:
             out.append(Ref(ref.store, ref.const, ref.sizes))
         refs = [a for a in out if isinstance(a, Ref)]
         for x in refs:
-            if not x.const and sum(y.store is x.store for y in refs) > 1:
-                raise Refused(f"{_where(st)}: {fn}: a struct or array that is written to is passed twice")
+            twice = [p.name for p, y in zip(ps, out) if isinstance(y, Ref) and y.store is x.store]
+            if not x.const and len(twice) > 1 and (why := self._in_place(fn, x.store, twice)):
+                raise Refused(f"{_where(st)}: {fn}: a struct or array that is written to is passed twice{why}")
         return [cell(*a, p.kind) if isinstance(a, list) else a for p, a in zip(ps, out)]
+
+    def _in_place(self, fn: str, store: Store, names: list) -> str:
+        """Why the same memory may not go to these parameters of fn; "" if it may. The formulas of an opaque function are
+        read with its parameters apart, so they do not hold here. `_pointer` takes no offset: the names mean the same place."""
+        if fn in self.opaque:
+            return f", and the body of {fn} is not read here"
+        if store.struct or store.kind:
+            return ", and it is not an array of numbers"
+        if len(names) != 2:
+            return f", to {len(names)} parameters"
+        written = [x for x in names if x in self._may_store(fn)]
+        return "" if len(written) == 1 else f", and {fn} may write through {' and '.join(written) or 'neither'}"
 
     def _call(self, name, args, at):
         """args: a Ref for a pointer, a cell for a number. Returns (type, node), or None without a returned value."""

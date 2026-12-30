@@ -20,7 +20,8 @@ with the count (from 4096 on, "at least"); loops, `long double`, `switch`, `goto
 | arrays | of `double` or `float`: parameters `double *f`, `double u[]`, `double u[3]`, with or without `const`; `u[2]`, `u[d]`, `u[1 - d]` | an index that is not a known integer or is outside the size, local arrays, `u + 1`, `&u[1]`, `u++`, `[N]` unless `N` is a literal, `[static 3]`, two indices, writing through `const` |
 | structs | members `double`, `float`, struct, `double u[3]`, `float u[3]`, also mixed: `s->u[d]`, `s.u[1]` | a whole array member as argument, `t = *s`, any other member type |
 | integers | `int` locals, literals, `+ - * %` with C's sign; to `double` or `float` only where C converts | `/`, `% 0`, overflow, a value not known on some path, `++`, `%=`, a double or float made an `int` |
-| scalar pointers | `*s = ...`, `&x` of a `double` or `float` local | `*s` read before it is set, the same pointer passed twice, `&` of anything else |
+| scalar pointers | `*s = ...`, `&x` of a `double` or `float` local | `*s` read before it is set, the same local passed twice, `&` of anything else |
+| the same array twice | `g(f, f)` with a whole array of `double` or `float`, if the body of `g` is read and can write through exactly one of the two parameters: it runs on one array with two names, in C's order | `g` opaque; three times; both written; an offset; a struct; `restrict` on a pointer to numbers, everywhere |
 | own calls | as a statement; in an expression; `if (f(a, b))` with `f` an `int` function that returns known numbers; each path of the callee is a path of the caller | in an expression, if the callee or anything it calls writes through a pointer; recursion |
 | constants | file-scope `static const double` or `float` with a constant initialiser | every other global, also if only read |
 | assignment | `=`, `+=`, `-=`, `*=`, `/=` on doubles and floats, the right side taken as a whole | `<<=`, ..., an assignment inside an expression |

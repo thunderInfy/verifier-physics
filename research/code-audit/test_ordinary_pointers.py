@@ -165,12 +165,15 @@ def test_a_write_counts_for_every_parameter_that_the_pointer_can_be(tmp_path, fo
 def test_the_overlap_and_the_same_place_twice_are_seen_through_other_names(tmp_path):
     f = CFile(source(tmp_path, """
 static void g(const double *p, double *q) { *q = *p * 2; *q += *p; }
+static void put(double *p, double *q) { *q = *p * 2; *p = 1; }
 void apart(const double *a, double *o) { const double *k = a; double *m = o; m[0] = k[0]; m[1] = k[1]; }
-void twice(double *o) { double *k = o; o[0] = 1; g(k, o); }
+void twice(double *o) { double *k = o; o[0] = o[1]; g(k, o); }
+void both(double *o) { double *k = o; o[0] = 1; put(k, o); }
 void local(double x, double *o) { double t = x; const double *k = &t; g(k, &t); o[0] = t; }
 void same(double x, double *o) { double t = x; double *k = &t; g(k, &t); o[0] = t; }"""))
     assert [set(x["apart"]) for x in f.extract_paths("apart")["assumes"]] == [{"a", "o"}]
-    for fn in ("twice", "local", "same"):
+    assert disagreements(tmp_path, f, {"twice": (f.table, f.extract_paths("twice"))}, 100)[0] == []  # one whole array, read in place
+    for fn in ("both", "local", "same"):
         with pytest.raises(Refused, match="passed twice"):
             f.extract_paths(fn)
 

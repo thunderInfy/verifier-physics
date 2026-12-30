@@ -241,7 +241,7 @@ REFUSED = [
      r"f never sets u\[0\] \[path: line 7: u\[0\] > 1.0 is false\]"),
     ("element unset in a declared size", on("double x, double f[3]", "f[0] = x; f[2] = x;"), r"f never sets f\[1\]"),
     ("no output", on("double x, const double *u", "x = u[0];"), "there is no output to read"),
-    ("one array passed twice", on("double *f", "g(f, f);", "static void g(const double *a, double *b) { b[0] = a[1]; }"),
+    ("one array passed twice", on("double *f", "g(f, f);", "static void g(double *a, double *b) { b[0] = a[1]; a[1] = 2.0; }"),
      "line 7: g: a struct or array that is written to is passed twice"),
     ("array for a struct", on("const double *u, double *f", "g(u, f);", "static void g(const given *a, double *f) { f[0] = a->y; }"),
      "line 7: argument for a of g points to another type"),
