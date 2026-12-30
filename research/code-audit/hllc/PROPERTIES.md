@@ -445,6 +445,28 @@ of every piece hit, except paths shown empty. This tests our reading. A mismatch
 about the code. (Added 29 December 2026: inf, NaN and the sign of a zero are treated as in rule 5, here and in (ii-b). A path
 hit only by skipped inputs is not hit. (ii-a) is also run in double, by rule 5. There not every path has to be hit.)
 
+**Added 30 December 2026, after the rehearsal files were seen, before the audited code was:** the scan for paths of the
+estimator also starts at the constants of the code. A path may be open only to states whose pressure or density is at or
+next to such a constant, for example a floor on a guessed pressure, and the scan drew none there.
+*Which constants.* We read the conditions of all paths of the estimator, of the entry function and of its other pieces. A
+constant is a side of a comparison that contains no variable, compared with a side that does, whether that is an input or a
+computed number. Every positive one counts, rounded to the C type of the estimator's inputs. Names play no part, and no value is
+given by us. 0 and negative constants do not count: nothing lies within a ratio of 0, and no density or pressure is negative.
+1, 2, or the limit of a pressure ratio count like any other, because we cannot tell from the code that they are no pressure.
+They cost time only.
+*Which states.* A density, a pressure or both are put at the constant, at the numbers of the C type just below and above
+it, and within a small ratio of it: in one cell with the other at an ordinary ratio, and in both cells. From there we scan
+in uR - uL as before, and with both cells near the constant we also try velocity differences of the size of a rounding.
+*Order and cost.* The old scan runs first, with the same states, draws and time limit. If a path is then still sought, the
+constants are taken in turn, those of the estimator first, with a time limit of their own of the same length (120 s for a
+direction). The first 8 different constants are used; more would leave each too little time. The row names the constants
+used, those left out, and those the time did not reach.
+*What it can show.* A hit counts as before: the state gets past the conditions of the entry function, reaches the estimator, and
+goes through the same bit for bit comparison. A path whose states were all turned away by the entry function is still sought.
+*What it cannot show.* A path that is not hit stays "not hit", however many states were tried; the scan never calls a path
+empty. It misses constants that only appear inside a longer expression (`p0 < 0.01*pL`), those passed in as arguments, and
+places where a computed number meets the constant only for inputs far from it.
+
 **(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
 mismatch is a wiring fault in the code: FAULT, with the state. The states of (ii-a) and (ii-b) must have different normal
 and transverse velocities, both directions, and sampling positions other than 0.
