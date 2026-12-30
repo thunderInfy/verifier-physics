@@ -157,7 +157,7 @@ void one(double x, double *f) { double y; int v = x > 0; set(x, &y); f[0] = v ? 
     ('return "int", T.num(int(self._condition(node, env, True)))', 'return "int", T.num(int(self._condition(node, env, True)) or -1)', "times a number"),
     ('return left if left == (node.op == "||") else', 'return left if left == (node.op == "&&") else', "and"),
     ('arm = node.iftrue if self._condition(node.cond, env, plain) else node.iffalse', 'self._condition(node.cond, env, plain); arm = node.iftrue', "values with or"),
-    ('return not self._condition(node.expr, env, value)', 'return self._condition(node.expr, env, value)', "not of or"),
+    ('return not self._condition(node.expr, env, value, whole)', 'return self._condition(node.expr, env, value, whole)', "not of or"),
 ], ids=["the opposite", "not 0", "short circuit", "both arms the same", "not"])
 def test_a_broken_rule_is_seen(tmp_path, now, wrong, form):
     path = source(tmp_path, text("double", one=FORMS[form][0]))

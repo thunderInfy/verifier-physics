@@ -62,8 +62,12 @@ number, or the whole expression of a `return` (also in parentheses or under a ca
 expression (C11 6.8p4), and nothing else in it has an effect or reads what the callee can write: the arguments are
 evaluated before the body runs (6.5.2.2p10), and they may not write either. The number is stored after the callee has
 returned it (6.5.16p3), so if the callee also writes to the variable that is assigned, as in `E = phys(q, f, &E)`, the
-returned number is what stays. `extract_paths` can read a function that both writes and returns a number alone, without
-the number, if the caller asks for that (`without_return`); "returns" in the result is then its type.
+returned number is what stays. The condition of an `if` is a full expression too, with a sequence point before the
+branch. A call of an int function may write if it is that whole condition, also after `!`, or is compared there with an
+integer constant, which reads and writes nothing: `if (side(q, f))`, `if (!side(q, f))`, `if (side(q, f) != 0)`. The
+branch is taken after the call has returned, so both arms see what it wrote. `extract_paths` can read a function that
+both writes and returns a number alone, without the number, if the caller asks for that (`without_return`); "returns"
+in the result is then its type.
 
 Opaque calls. `extract_paths` does not read the body of a function named in `opaque`. It records the arguments
 (Path.calls) and puts a fresh symbol, such as `estimate#1.speed[0]`, in everything the callee can write through its
@@ -133,6 +137,15 @@ def _fixed(node) -> bool:
     """Whether an expression is made of literals only, so that the compiler can decide it."""
     return isinstance(node, c_ast.Constant) or isinstance(node, (c_ast.UnaryOp, c_ast.BinaryOp, c_ast.TernaryOp)) \
         and all(_fixed(c) for _, c in node.children())
+
+
+def _call_and_constant(a, b) -> bool:
+    """Whether one of two expressions is a call and the other a constant, also with a sign."""
+    if isinstance(a, c_ast.FuncCall):
+        a, b = b, a
+    while isinstance(a, c_ast.UnaryOp) and a.op in ("-", "+"):
+        a = a.expr
+    return isinstance(a, c_ast.Constant) and isinstance(b, c_ast.FuncCall)
 
 
 def _nodes(node):
@@ -738,8 +751,9 @@ class CFile:
 
         whole: the call is all of a full expression, but for casts and the store of its value into a local number. Then
         nothing is left that could come before or after it: the arguments are evaluated before the body, and the value is
-        converted and stored after it (C11 6.8p4, 6.5.2.2p10, 6.5.16p3). So it may write, unless the function in which
-        it stands was itself called inside an expression."""
+        converted and stored after it (C11 6.8p4, 6.5.2.2p10, 6.5.16p3). The same holds for the condition of an `if` that
+        is the call, also after `!` or compared with an integer constant (_condition). So it may write, unless the
+        function in which it stands was itself called inside an expression."""
         if fn not in self.functions and fn not in self.opaque:
             raise Refused(f"{_where(node)}: call of {fn} inside an expression, and it is not defined in the file")
         caller = self.running
@@ -836,7 +850,7 @@ class CFile:
             return True
         if self.path_now:
             if isinstance(st, c_ast.If):
-                arm = st.iftrue if self._condition(st.cond, env) else st.iffalse
+                arm = st.iftrue if self._condition(st.cond, env, whole=True) else st.iffalse
                 return arm is not None and self._block(arm, env, name)
             if isinstance(st, c_ast.Compound):
                 return self._block(st, env, name)
@@ -1114,13 +1128,16 @@ class CFile:
         self._keep(given, 0, self._assigned(st.expr, env), st.expr)
         return kind, given[0]
 
-    def _condition(self, node, env, value=False) -> bool:
+    def _condition(self, node, env, value=False, whole=False) -> bool:
         """The outcome of a condition on the current path. Records each comparison that C evaluates.
 
         value: the outcome is used as a number, 0 or 1. The compiler may then compute a comparison without a branch, and
-        Path.loose says so. An operand of && or || is branched on also then, unless the other one is a literal."""
+        Path.loose says so. An operand of && or || is branched on also then, unless the other one is a literal.
+
+        whole: the condition is all of the condition of an `if`, but for `!`. A call of an int function that is all of it,
+        or is compared with an integer constant, may then write (_value). Nothing else here passes that on."""
         if isinstance(node, c_ast.UnaryOp) and node.op == "!":
-            return not self._condition(node.expr, env, value)
+            return not self._condition(node.expr, env, value, whole)
         if isinstance(node, c_ast.BinaryOp) and node.op in ("&&", "||"):
             value = _fixed(node.left) or _fixed(node.right)
             left = self._condition(node.left, env, value)
@@ -1131,7 +1148,8 @@ class CFile:
         if value or _fixed(node):
             self.path_now.loose.add((node.coord.file, node.coord.line, node.coord.column, _text(node)))
         if isinstance(node, c_ast.BinaryOp) and node.op in COMPARE:
-            left, right = self._expr(node.left, env), self._expr(node.right, env)
+            alone = whole and _call_and_constant(node.left, node.right) and self._is_int(node.left, env) and self._is_int(node.right, env)
+            left, right = self._expr(node.left, env, alone), self._expr(node.right, env, alone)
             kind = _common(left[0], right[0])
             if kind == "int":  # decided by known numbers, so no condition on the input
                 return self._decided(node, COMPARE[node.op](self._number(left[1], node.left), self._number(right[1], node.right)))
@@ -1142,7 +1160,7 @@ class CFile:
                                     _text(node), node.coord.file), taken))
             return taken
         if self._is_int(node, env):
-            return self._decided(node, self._number(self._known(node, env), node) != 0)
+            return self._decided(node, self._number(self._known(node, env, whole), node) != 0)
         what = f"operator {node.op}" if hasattr(node, "op") else f"expression of kind {type(node).__name__}"
         raise Refused(f"{_where(node)}: {what} used as a condition; only comparisons of doubles and own int functions are read, "
                       "and other int values")
