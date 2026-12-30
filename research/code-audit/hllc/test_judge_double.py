@@ -129,9 +129,10 @@ def test_a_real_swap_and_no_copy_in_double(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("zero", ["float", "double"])
 def test_a_difference_only_where_our_reading_meets_inf(tmp_path, monkeypatch, zero):
-    """One path of the entry function passes something else than SR. It is inf there: in both types, or in double only."""
+    """One path of the entry function passes something else than SR. It is inf there: in both types, or in double only.
+    The sum hides the pressure from `wiring.thresholds`: with ql->p == P0 the judge finds the state itself, before (ii-b)."""
     by = {"float": "ql->p - 3.0313720703125f", "double": ZERO_IN_DOUBLE}[zero]
-    wrong = SAMPLE, ("    if (ql->p == 3.0313720703125f) {\n      sample(ql, qr, dim, at, sl, sm, 1.0f / (%s), out);\n    } else {\n  %s    }\n"
+    wrong = SAMPLE, ("    if (ql->p + ql->p == 6.062744140625f) {\n      sample(ql, qr, dim, at, sl, sm, 1.0f / (%s), out);\n    } else {\n  %s    }\n"
                      % (by, SAMPLE))
     r, _, J = audit(tmp_path, monkeypatch, face=[wrong], more=True, right=(Q(1), Q(-3, 2), Q(1, 4), Q(1)))
     v = joining(r)["(ii-b)"]
