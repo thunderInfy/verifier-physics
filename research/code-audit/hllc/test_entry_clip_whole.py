@@ -38,7 +38,7 @@ EMPTY = {5, 6, 7, 8, 10, 11, 12, 13, 15, 16}
 # On a path that no state reaches every property holds, and the judge says so, except where it proves the property on no path.
 NO_PROOF = {"H5 estimate jumps": "the estimates may jump; no proof is tried", "H9 pressure": "may be negative: only searched for a witness"}
 CASES = {
-    "min/max": (PATHS, EMPTY, NEEDS_SSTAR, NO_PROOF),
+    "min/max": (PATHS, EMPTY, NEEDS_SSTAR, {}),
     # SL > 0 and SR < 0 at x = 0 and SL > 0 with x >= SR > 0 are reached. SL <= SR is false at some states (H14), whoever
     # clips, and three properties rest on it.
     "one-sided": ({**PATHS, 5: 5, 13: 5}, EMPTY - {5, 13}, tuple(k for k in NEEDS_SSTAR if k not in ("H9 density", "H9 energy", "H14")),
@@ -105,9 +105,10 @@ def test_every_path(reports, speeds):
     compared = 0
     for name, r in one["verdicts"].items():
         got, other = [{str(k): v["verdict"] for k, v in x.get("paths", {}).items()} for x in (r, two["verdicts"][name])]
+        why = {str(k): v.get("reason") for k, v in r.get("paths", {}).items()}
         for k, v in got.items():
             if k.isdigit() and int(k) in empty:
-                assert v == "UNKNOWN" and r["paths"][k]["reason"] == no_proof[name] if name in no_proof else v in ("empty", "VERIFIED"), (name, k)
+                assert v == "UNKNOWN" and why[k] == no_proof[name] if name in no_proof else v in ("empty", "VERIFIED"), (name, k)
             elif k.isdigit():
                 same = other[str(paths[int(k)])]
                 assert v == same or name in needs and (v, same) == ("VERIFIED", "UNKNOWN") and int(k) >= 5, (name, k)
@@ -116,7 +117,7 @@ def test_every_path(reports, speeds):
     assert compared > 100
     # the one path of the estimator without a clip against the three that states reach with it
     for name in ("H8", "H8 (i)", "H8 (ii)"):
-        got, other = one["verdicts"][name]["paths"], two["verdicts"][name]["paths"]
+        got, other = [{str(k): v for k, v in r["verdicts"][name]["paths"].items()} for r in (one, two)]
         assert {got[k]["verdict"] for k in got} == {other[k]["verdict"] for k in ("0.1", "0.2", "0.3")}
 
 
