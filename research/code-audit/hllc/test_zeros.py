@@ -198,6 +198,7 @@ def test_a_stopped_search_is_used_and_never_begun_again(tmp_path, monkeypatch):
     assert list(hunts.at_zeros(S, L, False)) and begun == [1]
     assert "found before that are used" in zeros.stopped(S)
     J = {"m": m, "gate": L["gate"]}
+    monkeypatch.setattr(zeros, "missed", lambda *_: None)
     assert jj.not_in_floats(J, S) == "" and begun == [1]
     monkeypatch.setattr(zeros, "missed", lambda *_: (Q(1, 8), None))
     text = jj.not_in_floats(J, S)
