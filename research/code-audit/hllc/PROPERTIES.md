@@ -104,13 +104,19 @@ SL, SR and S* are the code's own unless stated. Outside G, a failure of H3, H5 o
     the zero is found by halving. A divisor may be any one that the path needs, in the estimator or after it. No estimate is
     named, and none is looked for.
   - The numerical zero is only a guess. It is read as a fraction with a small denominator, and rho and p of both sides are
-    multiplied by the odd part of that denominator, so that all inputs are floats without rounding. The state counts as a zero
-    only if the exact view of the code's formula gives exactly 0 there. A value near 0 does not count, however small.
+    multiplied by the odd part of that denominator, and by its square (which keeps a rational sqrt(rho) rational), so that all
+    inputs are floats without rounding. The state counts as a zero only if the exact view of the code's formula gives exactly 0
+    there. A value near 0 does not count, however small.
+  - "Exactly 0" is decided with sums c1 sqrt(d1) + c2 sqrt(d2) + ..., where the c are rational and the d different whole numbers
+    without a square factor. Such a sum is 0 only if every c is 0, since these roots are independent over the rationals. So a
+    file that squares its rounded-looking `a = sqrt(g p / rho)` again is read like one that uses a^2. Enclosures alone cannot
+    do this: around an irrational root they never close on 0. The searches of rule 6 ask the same arithmetic at a state where
+    their enclosures do not decide.
   - Then it goes the way of every other state: rule 6, with both builds and the exception flags, decides.
   - Finding none proves nothing. Not covered: a zero that the divisor touches without changing its sign, two zeros between
     neighbours, a zero at the border of a path, unequal states outside the families, and a zero whose pressure is not a
-    fraction with a denominator up to 4096. If the formula passes through an irrational root, its enclosure does not close on
-    0, and the state is not counted either.
+    fraction with a denominator up to 4096. If the formula takes the root of a sum that is itself irrational, or another power
+    that is not rational, nothing is decided and the state is not counted either.
   - **A zero is not always a mistake in the code.** Some accepted estimates have such states themselves: with the Roe average,
     rhoL = rhoR and uR = -uL = c give SL = uL and SR = uR, and S* is 0/0. H13 says FAULT all the same, since the compiled function
     returns NaN for admissible inputs. The row then says what the textbook formula of the matched estimate gives at that state:
