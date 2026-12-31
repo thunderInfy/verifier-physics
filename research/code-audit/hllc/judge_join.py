@@ -248,6 +248,7 @@ def show(out):
         lines += [f"  THE AUDIT IS BLOCKED ({k}): {r}" for k, r in reasons(x["verdicts"])]
         for c, v in x["verdicts"].items():
             lines.append(f"  {c}: {v['verdict']} [{v['skipped inputs']} skipped] {v['reason']}")
+            lines += [f"      paths of {x}" for x in w.ran(v)]
             lines += [f"      {k}: {v[k]}" for k in ("same as", "state", "witness") if v.get(k)]
             lines += [f"      witnesses: {witness.how_many(v)}"] if "witnesses" in v else []
             lines += [f"      open: estimator path {k}: " + "; ".join(x) for k, x in v.get("open", {}).items()]

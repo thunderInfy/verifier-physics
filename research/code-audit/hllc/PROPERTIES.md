@@ -491,6 +491,11 @@ places where a computed number meets the constant only for inputs far from it.
 - *What a TESTED row of (ii-a) rests on.* Two different things: paths that were run, and paths that were never run but are
   empty over the reals. The report gives both counts for each direction and piece, and calls the second "never run, empty over
   the reals".
+- *What stays open, and why.* In the record of a run, "open paths" lists every open path of every piece, with its fixed
+  arguments, its number and one of three causes: "time limit", "no proof found", or "error" for a proof that stopped with an
+  exception, whose text is given. "scans" has an entry for each scan: whether it stopped at its time limit, whether the code
+  has more constants than we start at, and what was left out. The causes are set where the proof or the scan stops. No
+  verdict depends on them. A check (ii-a) that could not run has none of these fields, only its reason.
 - *A path shown empty can still be taken by the compiled code, through rounding.* We saw it in three rehearsal files (a10,
   c07, d04). In 29 cases, each a path in one direction, the proofs alone call a path empty and the scan hits it. We
   evaluated one stored state for each in exact fractions, with roots to 60 digits. None of the 29 takes the path, so all

@@ -30,17 +30,17 @@ class Late(BaseException):
 
 
 def timed(J, what, f, seconds):
-    """(result, None) or (None, reason). The time goes into J["times"]."""
+    """(result, None) or (None, reason), a `wiring.Reason` with its cause. The time goes into J["times"]."""
     start, mine = time.time(), type("Mine", (Late,), {})           # a limit around this one is not caught here
     try:
         with clock.limit(seconds, mine):
             return f(), None
     except mine as e:
-        return None, str(e)
+        return None, w.Reason(e, w.LIMIT)
     except proofs.Late:
         raise
     except Exception as e:  # noqa: BLE001  one path that cannot be judged does not stop the others
-        return None, f"{type(e).__name__}: {e}"[:200]
+        return None, w.Reason(f"{type(e).__name__}: {e}"[:200], w.ERROR)
     finally:
         J.setdefault("times", {})[what] = round(time.time() - start, 1)
 

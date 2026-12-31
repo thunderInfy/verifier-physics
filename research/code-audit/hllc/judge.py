@@ -550,6 +550,7 @@ def summary(record):
         lines += [f"  REMARK: {x}" for x in r.get("remarks", [])]
         for n, x in r.get("joining", {}).items():
             lines.append(f"  {n:18} {x['verdict']:9} [{x['skipped inputs']} skipped] {cut(x['reason'], 300)}")
+            lines += [f"  {'':18} paths of {y}" for y in judge_join.w.ran(x)]
             lines += [f"  {'':18} witnesses: {witness.how_many(x)}"] if "witnesses" in x else []
         for n, x in r["verdicts"].items():
             was = f" (without the block: {x['without_the_block']})" if "without_the_block" in x else ""

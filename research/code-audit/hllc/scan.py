@@ -67,6 +67,12 @@ def constants(J, r, kind):
     """([number of the C type], [text of one left out]): the positive constants that a condition of the estimator (r), of the
     entry function or of another piece compares with something that has a variable, an input or not. Those of the estimator
     first, then in the order of the code."""
+    found, unusable = _constants(J, r, kind)
+    return found[:MOST], [f"{x:.9g}" for x in found[MOST:]] + unusable
+
+
+def _constants(J, r, kind):
+    """`constants` before the first MOST are taken: ([all numbers], [text of one that cannot be used])."""
     t, found, left = J["table"], [], []
     others = [x for f, rs in J["pieces"].items() if J["by"][f] != "estimator" for x in rs]
     for paths in (r["paths"], J["entry"]["paths"], *(x["paths"] for x in others)):
@@ -81,12 +87,13 @@ def constants(J, r, kind):
                         found.append(near) if near > 0 else left.append(f"one too small for a {kind} in {c[2]}")
                 except (Irrational, ZeroDivisionError, OverflowError) as e:
                     left.append(f"one without a value we can use in {c[2]}: {type(e).__name__}")
-    found = list(dict.fromkeys(found))
-    return found[:MOST], [f"{x:.9g}" for x in found[MOST:]] + list(dict.fromkeys(left))
+    return list(dict.fromkeys(found)), list(dict.fromkeys(left))
 
 
 class Scan:
-    """The estimator of one direction on numbers. found: {path: [states (WL, WR)]}."""
+    """The estimator of one direction on numbers. found: {path: [states (WL, WR)]}. late: the last scan stopped at its time
+    limit. begun, beyond: how many constants `at_constants` got to, and {constant: how often it was cut short there}."""
+    late, begun, beyond = False, 0, {}
     stop = sought = arrives = None                 # the last two: see `at_constants`
 
     def __init__(self, J, r):
@@ -208,6 +215,7 @@ class Scan:
         new one, or the time is over. tried: states found in another direction. proved: wanted paths shown empty there; we do
         not go on for these alone."""
         self.stop, rng, quiet = clock.End(seconds), random.Random(seed), 0
+        self.late = False
         self.lines, wanted, need = 0, set(wanted), set(wanted) - set(proved)
         self.ended = "every path was hit" + (" or shown empty before" if proved else "")
         try:
@@ -226,7 +234,7 @@ class Scan:
                     self.lines += 1
                 quiet = 0 if len(wanted & set(self.found)) > before else quiet + 1
         except TimeoutError as e:
-            self.ended = str(e)
+            self.ended, self.late = str(e), True
         return {k: x for k, x in self.found.items() if k in wanted}
 
     def beside(self, rng, c, what, how):
@@ -267,13 +275,14 @@ class Scan:
         what was done."""
         self.stop, self.found, self.sought, self.arrives = clock.End(seconds), {}, set(sought), arrives
         rng, runs, lines, quiet, begun = random.Random(seed), self.runs, 0, 0, 0
-        beyond = {}
+        self.late, self.begun, self.beyond = False, 0, {}
+        beyond = self.beyond
         ended = "every path was hit"
         try:
             while quiet < QUIET and not self.sought <= set(self.found):
                 before = len(self.found)
                 for n, c in enumerate(some):
-                    begun = max(begun, n + 1)
+                    self.begun = begun = max(begun, n + 1)
                     for what, how in AT:
                         try:
                             for _ in range(FEW if how == "both cells" else 0):
@@ -292,7 +301,7 @@ class Scan:
             if not self.sought <= set(self.found):
                 ended = f"{QUIET} turns hit no new path"
         except TimeoutError as e:
-            ended = str(e)
+            ended, self.late = str(e), True
         said = f"{len(self.found)} of {len(self.sought)} paths still sought hit on {lines} lines, {self.runs - runs} runs: {ended}"
         if begun < len(some):
             said += f"; not begun: {', '.join(f'{x:.9g}' for x in some[begun:])}"
@@ -301,23 +310,38 @@ class Scan:
         return self.found, said
 
 
-def states(J, r, wanted, tried=(), proved=(), seconds=SECONDS, arrives=None):
+def states(J, r, wanted, tried=(), proved=(), seconds=SECONDS, arrives=None, notes=None):
     """({path: [(WL, WR)]} for the wanted paths of the estimator that were hit, what was done). arrives: see `at_constants`,
-    which goes on for the paths that no state of the first scan gets to through the entry function."""
+    which goes on for the paths that no state of the first scan gets to through the entry function.
+
+    notes: a list that gets one entry for each scan, the one from random states and the one at the constants of the code. "ran":
+    False if it could not begin, and "error" says why. "stopped at time limit"; "stopped at constant limit": the code has
+    more than MOST constants. The rest is what it did and what was left out."""
+    def note(name, sought, found, s=None, over=False, **more):
+        if notes is not None:
+            notes.append({"scan": name, "ran": s is not None, "stopped at time limit": s is not None and s.late, "stopped at constant limit": over,
+                          "time limit in seconds": seconds, "paths sought": sorted(sought), "paths not hit": sorted(set(sought) - set(found)), **more})
     try:
         s = Scan(J, r)
     except (ValueError, KeyError) as e:
+        note("random states", wanted, (), error=f"{type(e).__name__}: {e}")
         return {}, f"no scan: {type(e).__name__}: {e}"
     found = s.run(wanted, tried, proved, seconds)
+    note("random states", wanted, found, s)
     said = f"{len(found)} of {len(wanted)} paths hit on {s.lines} lines, {s.runs} runs: {s.ended}"
     sought = {k for k in set(wanted) - set(proved) if not any(arrives is None or k in arrives(x) for x in found.get(k, ()))}
     if not sought:
         return found, said
     some, left = constants(J, r, s.kind)
+    every, unusable = _constants(J, r, s.kind)
+    about = {"over": len(every) > MOST, "constants used": some, "constants left out": every[MOST:], "constants that cannot be used": unusable}
     if some:
         more, what = s.at_constants(some, sought, arrives, seconds)
+        note("constants of the code", sought, more, s, **about, **{"constants not begun": some[s.begun:], "constants cut short": sorted(s.beyond)})
         found = {k: found.get(k, []) + more.get(k, []) for k in sorted({*found, *more})}
         said += f"; then at the constants {', '.join(f'{x:.9g}' for x in some)} of the code: {what}"
+    elif left:
+        note("constants of the code", sought, (), error="no constant that can be used", **about)
     if left:
         said += f"; constants left out: {', '.join(left)}"
     return found, said

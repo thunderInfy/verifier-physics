@@ -39,6 +39,8 @@ SPEEDS = ("SL", "S*", "SR")
 OTHER = 0.75                                    # the value of an input with the role "other"
 NOT_FOUND = "a proof that no state reaches it was not found"
 PROOF = 30                                      # seconds for the proof that one path of the estimator is empty
+LIMIT, NO_PROOF, ERROR = "time limit", "no proof found", "error"        # why a path is open: the only causes there are
+NEVER_RUN = "never run, empty over the reals"
 CLOSE = Q(1, 10**4)                             # relative distance from the vacuum boundary where rounding may decide
 
 
@@ -459,14 +461,26 @@ def inputs_for(J, states):
 
 
 # (ii-a) ---------------------------------------------------------------------------------------------------------------
+class Reason(str):
+    """Why a path is not shown empty. cause: LIMIT, NO_PROOF or ERROR, set where the proof stopped and never read from the text."""
+    def __new__(cls, text, cause=None):
+        """cause: one of the three, or the reason of the proof that this text goes on about; NO_PROOF if that says nothing."""
+        self = super().__new__(cls, text)
+        self.cause = cause.cause if isinstance(cause, Reason) else cause if cause in (LIMIT, ERROR) else NO_PROOF
+        return self
+
+
 def as_joined(J, given, S=None, ordered=False):
     """(ii-a): the pieces as the file joins them against both builds, bit for bit, every path hit or shown empty.
 
     ordered: SL < uL and SR > uR is proved, so an argument that needs it may show a path of the sampler empty. Paths of the
-    estimator that `given` misses are looked for by `scan.py`; its states go through the same comparison."""
-    skipped, bad, hit, tested, scanned = 0, None, {}, 0, {}
+    estimator that `given` misses are looked for by `scan.py`; its states go through the same comparison.
+
+    For a program that reads the result: "open paths", why each path is open; "scans", which scans stopped at a limit and what
+    they left out; "counts", the numbers of "paths". See PROPERTIES.md, "Joining the pieces"."""
+    skipped, bad, hit, tested, scanned, scans = 0, None, {}, 0, {}, []
     J["misread"] = None                              # (why, state), for a check that stops later: judge_join.attempt
-    for env, WL, WR in chain(given, _scanned(J, hit, scanned)):
+    for env, WL, WR in chain(given, _scanned(J, hit, scanned, scans)):
         try:
             r = joined(J, env)
         except b.NotFinite:
@@ -486,7 +500,7 @@ def as_joined(J, given, S=None, ordered=False):
     wanted = {("entry", ()): J["entry"]["paths"]} | {(J["by"][f], tuple(r["fixed"].items())): r["paths"]
                                                      for f, rs in J["pieces"].items() for r in rs}
     used = {(J["by"][c.function], tuple(_take(J, c)["fixed"].items())) for p in J["entry"]["paths"] for c in p.calls}
-    counts, open_paths, unreached, others = {}, [], [], ""
+    counts, open_paths, unreached, others, causes, numbers = {}, [], [], "", [], []
     for (piece, fixed), paths in wanted.items():
         if piece != "entry" and (piece, fixed) not in used:
             continue
@@ -495,6 +509,10 @@ def as_joined(J, given, S=None, ordered=False):
         why = {k: _empty(J, S, piece, fixed, k, paths[k], ordered) for k in none}
         counts[piece] = f"{len(seen)} hit, {sum(x is True for x in why.values())} empty, {len(paths)} in all"
         open_paths += [f"{piece} path {k}: {x}{conditions(J, paths[k], piece)}" for k, x in why.items() if x is not True]
+        causes += [{"piece": piece, "fixed": dict(fixed), "path": k, "cause": getattr(x, "cause", NO_PROOF), "text": str(x)}
+                   for k, x in why.items() if x is not True]
+        numbers.append({"piece": piece, "fixed": dict(fixed), "hit": len(seen), NEVER_RUN: sum(x is True for x in why.values()),
+                        "open": sum(x is not True for x in why.values()), "in all": len(paths)})
         if piece == "entry":
             unreached = [k for k, x in why.items() if x is True and paths[k].calls]
         if piece == "estimator":
@@ -509,7 +527,8 @@ def as_joined(J, given, S=None, ordered=False):
     if unreached:
         said += f"; entry paths {unreached} are shown empty over the reals, which does not cover rounding, nor states where a formula is undefined"
     said += others
-    out = {"tested": tested, "skipped": skipped, "paths": counts, "paths of the entry": CUT, "open": J.get("open", {}), "scan": scanned}
+    out = {"tested": tested, "skipped": skipped, "paths": counts, "paths of the entry": CUT, "open": J.get("open", {}), "scan": scanned,
+           "open paths": causes, "scans": scans, "counts": numbers}
     if bad:
         return {**out, "verdict": "BLOCKED", "kind": ieee.MISREAD, "reason": f"the pieces as we read them differ from the {bad['build']} build",
                 "witness": bad, **({"not hit": open_paths} if open_paths else {})}
@@ -527,6 +546,15 @@ def _assumed(J, S, empty):
         f"; for paths {split} the lower pressure is taken below, at and above {', '.join(f'{float(c):g}' for c in at)}" if split else "")
 
 
+def ran(row):
+    """Lines for a report of (ii-a): how many paths of each piece were run, and how many never were but are empty over the reals."""
+    lines = []
+    for x in row.get("counts", []):
+        fixed = ", ".join(f"{n} = {v}" for n, v in x["fixed"].items())
+        lines.append(f"{x['piece']}{f' ({fixed})' if fixed else ''}: {x['hit']} hit, {x[NEVER_RUN]} {NEVER_RUN}, {x['open']} open, {x['in all']} in all")
+    return lines
+
+
 CUT = "entry with its pieces left out"              # which numbers the paths of the entry function have here: see judge.listed
 
 
@@ -536,9 +564,9 @@ def conditions(J, path, piece):
     return f" [{f'{CUT}: ' if piece == 'entry' else ''}{text}]"
 
 
-def _scanned(J, hit, note):
+def _scanned(J, hit, note, scans=None):
     """States of the scan for the paths of the estimator that are not in `hit` when the other states are done. note: gets
-    what was done. J["shared"], if there: states and proofs of the direction judged first."""
+    what was done; scans: one entry for each scan, see `scan.states`. J["shared"], if there: states and proofs of the direction judged first."""
     r = _at(J, "estimator", J["axis"])
     seen = hit.get(("estimator", tuple(r["fixed"].items())), set())
     missing = [k for k in range(len(r["paths"])) if k not in seen]
@@ -556,7 +584,7 @@ def _scanned(J, hit, note):
                 continue
         return got
     found, said = scan.states(J, r, missing, shared.get("states", ()),
-                              [k for k, x in shared.get("proofs", {}).items() if x[0]], arrives=arrives)
+                              [k for k, x in shared.get("proofs", {}).items() if x[0]], arrives=arrives, notes=scans)
     shared.setdefault("states", []).extend(x for some in found.values() for x in some)
     note |= {"missing": missing, "hit": sorted(found), "said": f"; scan for {len(missing)} paths of the estimator that the other states miss: {said}"}
     yield from inputs_for(J, [x for some in found.values() for x in some])
@@ -573,7 +601,7 @@ def _anywhere(S):
 
 
 def _empty(J, S, piece, fixed, k, path, ordered):
-    """True, or why the path is not shown empty."""
+    """True, or why the path is not shown empty: a `Reason`, or a text for "no proof found"."""
     if S is None:
         return "no proof was tried"
     m, axis, floors, S = J["m"], J["axis"], S["floors"], _anywhere(S)
@@ -606,10 +634,10 @@ def _empty(J, S, piece, fixed, k, path, ordered):
         if empty and not no_vacuum(J, S, s):
             empty, why = timed(J, f"path {k}: (ii-a) empty with vacuum", lambda: all(_no_state(S, e, k, s, "vac", used) for e in S["est"]), PROOF)
             J["split"][k] = sorted(used)
-            why = f"no state without vacuum reaches it, but states with vacuum reach the estimator{f' ({why})' if why else ''}"
-        return True if empty else NOT_FOUND + (f": {why}" if why else "")
+            why = Reason(f"no state without vacuum reaches it, but states with vacuum reach the estimator{f' ({why})' if why else ''}", why)
+        return True if empty else Reason(NOT_FOUND + (f": {why}" if why else ""), why)
     except (R.Unproved, R.Undefined, KeyError) as e:
-        return f"undecided: {e}"
+        return Reason(f"undecided: {e}", ERROR)
 
 
 def _empty_as_called(J, S, piece, fixed, k, path, s, ordered):
@@ -652,7 +680,7 @@ def _empty_as_called(J, S, piece, fixed, k, path, s, ordered):
     for conds, env, loose in calls:
         empty, why = timed(J, f"{piece} path {k}: (ii-a) empty", lambda: none(conds, env), PROOF)
         if not empty:
-            return NOT_FOUND + (f": {why}" if why else f": {floating}" if loose else "")
+            return Reason(NOT_FOUND + (f": {why}" if why else f": {floating}" if loose else ""), why)
     return True
 
 
@@ -693,7 +721,7 @@ def _empty_after_estimator(J, S, k, conds, path, s, floors):
     for states, what in (("novac", ""), *(() if no_vacuum(J, S, s) else (("vac", " with vacuum"),))):
         empty, why = timed(J, f"entry path {k}: (ii-a) empty{what}", lambda: all(_no_state(S, e, 0, s, states) for e in paths()), PROOF)
         if not empty:
-            return left + (f": {why}" if why else "")
+            return Reason(left + (f": {why}" if why else ""), why)
     return True
 
 
