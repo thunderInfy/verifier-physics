@@ -76,10 +76,10 @@ def test_a_floor_is_reached(tmp_path, monkeypatch, double, c, least):
     kind = "double" if double else "float"
     floor, limit = (w.nearest(Q(x.rstrip("f")), kind) for x in (c, least))
     old, s = old_scan(J, r)
-    assert s.kind == kind and scan.constants(J, r, kind) == ([floor, limit], [])
     out, given = joined(J, S)
     new = set(range(len(r["paths"]))) - hits(J, given) - set(old)
     assert new and new <= set(out["scan"]["hit"]) and out["verdict"] == "TESTED" and not out["open"]
+    assert s.kind == kind and scan.constants(J, r, kind) == ([floor, limit], [])
     assert f"then at the constants {floor:.9g}, {limit:.9g} of the code" in out["reason"]
     k = max(new, key=lambda k: sum(taken for _, taken in r["paths"][k].conditions))
     found, _ = s.at_constants([floor, limit], new)
