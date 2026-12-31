@@ -23,6 +23,7 @@ import double  # noqa: E402
 import empties  # noqa: E402
 import gate  # noqa: E402
 import ieee  # noqa: E402
+import order  # noqa: E402
 import pieces as pc  # noqa: E402
 import proofs  # noqa: E402
 import reals as R  # noqa: E402
@@ -513,13 +514,15 @@ def as_joined(J, given, S=None, ordered=False):
                    for k, x in why.items() if x is not True]
         numbers.append({"piece": piece, "fixed": dict(fixed), "hit": len(seen), NEVER_RUN: sum(x is True for x in why.values()),
                         "open": sum(x is not True for x in why.values()), "in all": len(paths)})
+        by_proof, by_order = _said_by_order(J, piece, fixed, [k for k, x in why.items() if x is True])
+        others += by_order
         if piece == "entry":
-            unreached = [k for k, x in why.items() if x is True and paths[k].calls]
+            unreached = [k for k in by_proof if paths[k].calls]
         if piece == "estimator":
             J["open"] = {k: [c[3] for c in S["pieces"][piece][k]["conds"]] if S and piece in S["pieces"] else [] for k, x in why.items() if x is not True}
-            scanned["empty"] = [k for k, x in why.items() if x is True]
-        elif piece != "entry" and True in why.values():
-            others += f"; {piece} paths {[k for k, x in why.items() if x is True]} are shown empty over the reals, which does not cover rounding, nor states where a formula is undefined"
+            scanned["empty"] = by_proof
+        elif piece != "entry" and by_proof:
+            others += f"; {piece} paths {by_proof} are shown empty over the reals, which does not cover rounding, nor states where a formula is undefined"
     said = scanned.get("said", "")
     if scanned.get("empty"):
         who = "no state without vacuum; none with vacuum reaches the estimator" if J.get("no vacuum") else "no state with or without vacuum"
@@ -601,7 +604,11 @@ def _anywhere(S):
 
 
 def _empty(J, S, piece, fixed, k, path, ordered):
-    """True, or why the path is not shown empty: a `Reason`, or a text for "no proof found"."""
+    """True, or why the path is not shown empty: a `Reason`, or a text for "no proof found". J["by order"] gets the paths whose
+    conditions contradict each other whatever the formulas are, see `_by_order`."""
+    if (x := _by_order(J, piece, fixed, path)) is not None:
+        J.setdefault("by order", {})[piece, fixed, k] = x
+        return True
     if S is None:
         return "no proof was tried"
     m, axis, floors, S = J["m"], J["axis"], S["floors"], _anywhere(S)
@@ -638,6 +645,80 @@ def _empty(J, S, piece, fixed, k, path, ordered):
         return True if empty else Reason(NOT_FOUND + (f": {why}" if why else ""), why)
     except (R.Unproved, R.Undefined, KeyError) as e:
         return Reason(f"undecided: {e}", ERROR)
+
+
+def _by_order(J, piece, fixed, path):
+    """None, or ([values that must be numbers], [those of them that take the path as NaN]) if the conditions of this path
+    contradict each other by order alone: ([], []) if they do so for every float. No condition is left out, and nothing is known
+    about a value but where it is compared. For a piece: at every call, with the conditions of the entry path up to the call.
+    An input of the piece that the call does not give keeps a letter of its own, whatever the entry function calls so."""
+    t, m = J["table"], J["m"]
+    names, inside = {}, {} if piece == "entry" else m["pieces"][piece]["inputs"]
+
+    def bare(x):
+        while t.nodes[x][0] in ("float", "double"):
+            x = t.nodes[x][1]
+        return t.nodes[x]
+
+    def rows(conditions, letter, roles):
+        """The conditions with letters for the values; `names` gets what a report calls them."""
+        for c, taken in conditions:
+            sides = c.text.split(c.op)
+            for x, text in zip((c.left, c.right), sides if len(sides) == 2 else [f"a value in ({c.text})"] * 2):
+                names.setdefault(letter(x), roles.get(bare(x)[1] if bare(x)[0] == "var" else None) or text.strip())
+        return [(c.op, letter(c.left), letter(c.right), taken) for c, taken in conditions]
+
+    def numbers(conds, inputs):
+        """The letters that no NaN can be put in for: constants and inputs of the entry function."""
+        return {x for c in conds for x in c[1:3] if isinstance(x, int)
+                and (bare(x)[0] in ("num", "decimal") or bare(x)[0] == "var" and bare(x)[1] in inputs)}
+
+    def outputs(p):
+        return {t.nodes[x][1]: role for c in p.calls if J["by"][c.function] == "estimator" for a in c.arguments
+                for n, x in a.after.items() for role in [m["pieces"]["estimator"]["out"].get(n)] if role}
+    if piece == "entry":
+        ways = [(rows(path.conditions, lambda x: x, outputs(path)), m["entry"]["inputs"])]
+    else:
+        alone = rows(path.conditions, lambda x: x, inside)
+        if order.empty(alone, numbers(alone, ())) == ():
+            return [], []
+        ways = []
+        for p in J["entry"]["paths"]:
+            for c in p.calls:
+                if J["by"][c.function] != piece or tuple(_take(J, c)["fixed"].items()) != tuple(fixed):
+                    continue
+                given = {n: x for a in c.arguments for n, x in _given(a) if x is not None}
+                put = {i: given[n[1]] for i, n in enumerate(t.nodes) if n[0] == "var" and n[1] in given}
+
+                def passed(x):
+                    return t.substitute([x], put)[0] if t.variables([x]) <= set(given) else ("not given", x)
+                own = rows(path.conditions, passed, inside)
+                ways.append((rows(p.conditions[:c.at], lambda x: x, outputs(p)) + own, m["entry"]["inputs"]))
+        ways = ways or [(alone, ())]
+    need, nan = [], []
+    for conds, given in ways:
+        known = numbers(conds, given)
+        found = order.empty(conds, known)
+        if found is None:
+            return None
+        need += [names[x] for x in found]
+        nan += [names[x] for x in found if order.takes(conds, x, known)]
+    return list(dict.fromkeys(need)), list(dict.fromkeys(nan))
+
+
+def _said_by_order(J, piece, fixed, ks):
+    """(the paths among ks that other proofs show empty, what (ii-a) says about those that are empty by order alone)."""
+    how = {k: J.get("by order", {}).get((piece, fixed, k)) for k in ks}
+    every, groups = [k for k in ks if how[k] is not None and not how[k][0]], {}
+    for k in ks:
+        if how[k] is not None and how[k][0]:
+            groups.setdefault((tuple(how[k][0]), tuple(how[k][1])), []).append(k)
+    said = f"; {piece} paths {every} are shown empty for every float, NaN included: their conditions contradict each other" if every else ""
+    for (need, nan), some in groups.items():
+        said += (f"; {piece} paths {some} are shown empty where {' and '.join(need)} {'is a number' if len(need) == 1 else 'are numbers'}, "
+                 + (f"and a NaN for {' or '.join(nan)} takes them by these comparisons" if nan else "and nothing is shown for NaN")
+                 + ": such a state belongs to H13")
+    return [k for k in ks if how[k] is None], said
 
 
 def _empty_as_called(J, S, piece, fixed, k, path, s, ordered):
