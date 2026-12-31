@@ -257,8 +257,9 @@ def test_the_whole_judge_names_a_finite_witness_first(tmp_path, wrong):
     assert rows["verdict"] == "FAULT"
     shown = [k for k, r in rows["paths"].items() if "witness" in r and "class" not in r["witness"]]
     assert bool(shown) == wrong
-    first = re.match(r"path (\d+)", rows["reason"])[1]
-    assert not wrong or (first in map(str, shown) and finite(rows["paths"][shown[list(map(str, shown)).index(first)]]["witness"]))
+    first = re.match(r"path (estimator [\d.]+|\d+)", rows["reason"])[1]        # "estimator": its own division has no value there
+    first = next(k for k in rows["paths"] if str(k) == first)
+    assert (first in shown and finite(rows["paths"][first]["witness"])) if wrong else rows["paths"][first]["witness"]["class"]
 
 
 def test_an_undefined_state_of_the_ordinary_pool_has_a_class(tmp_path, monkeypatch):

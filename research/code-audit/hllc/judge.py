@@ -309,9 +309,10 @@ def join_check(J):
         return {"compared": 0, "differ": 0, "first": None, "hit": {}}
     found, hits = [], {}                             # what differs before a stop still blocks, and what was hit counts
     r, message = searched(lambda: H.joined(J["S"], J["L"], found, hits))
-    hit, bad, n = r or (hits, found, max(len(found), sum(x for k, x in hits.items() if isinstance(k, int))))
+    before = max(len(found), sum(x for k, x in hits.items() if isinstance(k, int)))
+    hit, bad, n = r or (hits, found, len(found))     # "compared" is the count of a finished comparison: a stopped one has its own
     return {"compared": n, "differ": len(bad), "first": bad[0] if bad else None, "hit": hit,
-            **({"message": message} if message else {})}
+            **({"message": message, "compared before the stop": before} if message else {})}
 
 
 WHOLE = "entry with only the estimator left out"        # not the numbers of "not hit: entry path k": those are of wiring.CUT

@@ -153,7 +153,7 @@ def test_the_comparison_keeps_what_differs(tmp_path, monkeypatch):
     list(islice(hunts.pool(S, L, "any"), 12))[3]["C"] = (1.0, 2.0, 3.0, 4.0)
     stop_at(monkeypatch, hunts, "inputs", 10)
     r = judge.join_check({"S": S, "L": L})
-    assert r["compared"] == 10 and r["differ"] == 1 and r["first"] and r["message"] == STOP
+    assert r["compared before the stop"] == 10 and r["differ"] == 1 and r["first"] and r["message"] == STOP
     assert sum(n for k, n in r["hit"].items() if isinstance(k, int)) == 10
 
 
