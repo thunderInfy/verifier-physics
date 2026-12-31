@@ -110,7 +110,21 @@ def at_the_speeds(J, S, rs, zero, found):
     if shown := row.get("witness"):
         name, (_, WL, WR, _) = next(x for x in named if {n: float(v) for n, v in x[1][0].items()} == shown["inputs"])
         row = {**row, "class": name, "textbook": zeros.of_the_textbook(found, WL, WR, S["g"])}
-    return row
+    return {**row, "reason": row["reason"] + not_in_floats(J, S)} if row["verdict"] == "UNKNOWN" else row
+
+
+def not_in_floats(J, S):
+    """What happened at the states found by solving whose divisor floats miss, or "" (PROPERTIES.md, "Zeros that floats miss")."""
+    states = sp.exact_zeros(J, S)
+    some = [(env, x) for env, WL, WR, _ in states if (x := zeros.missed(S, WL, WR))]
+    if not some:
+        return ""
+    env, (divisor, quotient) = some[0]
+    who = "the compiled code computes" if J["gate"].see({n: float(x) for n, x in env.items()}).counts else "our rounded reading gives"
+    by = "" if quotient is None else f", and {float(quotient):.7g} for the quotient by it (S*, if the divisor is mL - mR)"
+    return (f". At {len(some)} of the {len(states)} states found by solving, the divisor is 0 over the reals but not in floats: at the first one, "
+            f"{who} {float(divisor):.7g} for it{by}. So floats do not reach the zero there, and such a state shows nothing. "
+            f"{S['tries']} scaled states were tried from the states like this, {S['hits']} with a divisor of 0 in our rounded reading")
 
 
 def judge_wiring(J, S, given, ordered):

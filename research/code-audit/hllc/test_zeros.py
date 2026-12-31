@@ -277,6 +277,73 @@ def test_the_speeds_ask_the_classes_in_order(monkeypatch):
     assert row["class"] == witness.ORDINARY and row["textbook"] == "text of ordinary" and row["witness"]["inputs"] == {"x": 7.0}
 
 
+# zeros that floats miss (PROPERTIES.md, same section) ------------------------------------------------------------------
+# the jump of the normal velocity where that of the transverse one is meant: right in direction 0, counted twice in direction 1
+TWICE = "ql->u[1 - dim], vr = qr->u[1 - dim]", "ql->u[1], vr = qr->u[1]"
+
+
+def twice(folder):
+    m = mapping.load(own.solver(str(folder), own.c_file(ROE, TWICE)))
+    S = reading.read(m, 1)
+    return m, S, hunts.lab(S, str(folder / "b"))
+
+
+def undefined(L, S, W):
+    r = hunts.at(S, L, *W)
+    return r["seen"].counts, [any(not math.isfinite(float(x)) for x in r["seen"].outputs[b]) for b in ("audited", "IEEE")]
+
+
+def test_a_zero_that_floats_miss_leads_to_one_they_reach(tmp_path, monkeypatch):
+    """The rounded reading says which zeros floats miss. Both builds are asked at every state, and at every scaled one."""
+    m, S, L = twice(tmp_path)
+    with monkeypatch.context() as c:
+        c.setattr(zeros, "SCALES", [])
+        plain = list(zeros.states(S))
+    assert S["tries"] == 0
+    lost = [W for W in plain if zeros.missed(S, *W)]
+    assert lost and len(lost) < len(plain)
+    for W in lost:                                                # 0 over the reals; a tiny number and a finite flux in the C
+        divisor, _ = zeros.missed(S, *W)
+        assert zeros.exact(S, *W) and 0 < abs(divisor) < 1e-4 and undefined(L, S, W) == (True, [False, False])
+    more = list(zeros.relatives(S, lost))
+    assert S["hits"] == len(more) > 0 and S["hits"] <= S["tries"] <= len(zeros.SCALES) * len(lost)
+    for W in more:
+        assert zeros.exact(S, *W) and undefined(L, S, W)[1] == [True, True]
+
+
+def test_no_exact_zero_gives_no_try_and_no_hit(tmp_path):
+    m, S, L = lab(tmp_path, "one-sided")
+    assert zeros.states(S) == [] and (S["tries"], S["hits"]) == (0, 0)
+    for W in ((Q(5), Q(-3), Q(0), Q(18)), (Q(5), Q(3), Q(0), Q(18))), ((Q(5), Q(-1), Q(0), Q(1)), (Q(5), Q(1), Q(0), Q(1))):
+        assert zeros.missed(S, *W) is None and list(zeros.relatives(S, [W])) == []
+
+
+@pytest.mark.parametrize("scaled", [False, True], ids=["no scaled states", "with them"])
+def test_the_row_says_what_floats_did(tmp_path, monkeypatch, scaled):
+    """Only the zeros that floats miss are given. Alone they leave H13 at the speeds open; a scaled one shows it."""
+    solve = zeros.states
+
+    def only(S):
+        if "only" not in S:
+            with monkeypatch.context() as c:
+                c.setattr(zeros, "SCALES", [])
+                lost = [W for W in solve(S) if zeros.missed(S, *W)]
+            S["tries"] = S["hits"] = 0
+            S["zeros"] = S["only"] = lost + (list(zeros.relatives(S, lost)) if scaled else [])
+        return S["only"]
+    monkeypatch.setattr(zeros, "states", only)
+    m = mapping.load(own.solver(str(tmp_path), own.c_file(ROE, TWICE)))
+    rows = jj.judge(m, 30, 30)["directions"][1]["verdicts"]        # not m["directions"] = [1]: that is the axis 0 again
+    v = rows["H13 at the speeds"]
+    assert rows["(ii-d)"]["verdict"] != "VERIFIED"
+    if scaled:
+        assert v["verdict"] == "FAULT" and v["class"] == witness.ORDINARY and "no accepted estimate matched" in v["reason"]
+    else:
+        assert v["verdict"] == "UNKNOWN" and "the divisor is 0 over the reals but not in floats" in v["reason"], v["reason"]
+        assert "the compiled code computes 2.980232e-07 for it, and 3355443 for the quotient" in v["reason"]
+        assert "0 scaled states were tried" in v["reason"]
+
+
 # H15 with the planted mean --------------------------------------------------------------------------------------------
 def test_the_planted_speeds_follow_the_shift():
     """The planted term is the mean of the squares less the square of the mean: a b / (a + b)^2 (uR - uL)^2, and the same for v.

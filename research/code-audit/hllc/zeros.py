@@ -8,16 +8,19 @@ import math
 from fractions import Fraction as Q
 from itertools import product
 
+import ieee
 import surds
 import textbook
 import witness
 from cvalues import Irrational, exact_view, narrow
+from gate import whole
 from reading import inputs
 from textbook import T
 
 GRID = [2.0 ** (k / 2) for k in range(-20, 21)]
 SMALL = 4096                                                     # the largest denominator of a pressure that is recognised
 CLOSE = 1e-9                                                     # how near the guess is to that fraction
+SCALES = [(r, s) for r in (1, 3, 5, 7) for s in range(1, 16, 2)][1:]    # rho r^2, p r^2 s^2, u s: 31 tries for a state
 NOTHING = Q(1, 10**40)                                           # of the size of its terms: the textbook's 60 digits show a 0
 OPS = {"<": lambda a, b: a < b, "<=": lambda a, b: a <= b, ">": lambda a, b: a > b, ">=": lambda a, b: a >= b,
        "==": lambda a, b: a == b, "!=": lambda a, b: a != b}
@@ -173,8 +176,57 @@ def states(S):
                     if (WL, WR) in found or exact(S, WL, WR):
                         found[WL, WR] = True
                         break
+        found.update(dict.fromkeys(relatives(S, list(found))))
         S["zeros"] = sorted(found, key=lambda x: x[0][2] != x[1][2])    # first those that `gap` can say something about
     return S["zeros"]
+
+
+# the same zeros in floats ----------------------------------------------------------------------------------------------
+def in_floats(S, WL, WR):
+    """[(divisor, quotient by it)] of our rounded reading, for the divisors on its path that are exactly 0 over the reals. None
+    if there is no such reading. The quotient is the largest one, None if nothing is divided by this node directly."""
+    t, raw = S["table"], S["raw"]
+    if "rounded" not in S:
+        P = {S["map"]["pieces"][n]["function"]: [r] for n, r in raw.items() if n != "entry"}
+        S["rounded"] = whole(t, raw["entry"], P)[0] if "entry" in raw else None
+    if S["rounded"] is None:
+        return None
+    env, memo, val, out = inputs(S["map"]["entry"], WL, WR, S["axis"], S["g"], Q(0)), {}, {}, []
+    reading = ieee.carry(t, S["rounded"], env)
+    if len(reading.ways) != 1:                                   # not one path, or fmin or fmax of +0 and -0 decides
+        return None
+    p = S["rounded"][reading.ways[0][0]]
+    ieee.values(t, [n for _, n in p.needs] + p.out, env, memo)
+    for n in dict.fromkeys(n for kind, n in p.needs if kind == "nonzero"):
+        try:
+            if surds.values(t, [n], env, val) != [{}]:
+                continue
+        except (ZeroDivisionError, ValueError, Irrational):      # it has no value itself, or is not decided
+            continue
+        by = [memo[i] for i in t.reach([x for _, x in p.needs] + p.out) if t.nodes[i][0] in ("/", "/f") and t.nodes[i][2] == n]
+        out.append((memo[n], max(by, key=abs, default=None)))
+    return out
+
+
+def missed(S, WL, WR):
+    """The first (divisor, quotient) of `in_floats` if no divisor that is 0 over the reals is 0 in floats; else None."""
+    got = in_floats(S, WL, WR)
+    return got[0] if got and all(x != 0 for x, _ in got) else None
+
+
+def relatives(S, found):
+    """For each state whose zero the rounded reading misses, the first scaled one where it does not ("Zeros that floats miss")."""
+    S["tries"] = S["hits"] = 0
+    for WL, WR in found:
+        if not missed(S, WL, WR):
+            continue
+        for r, s in SCALES:
+            S["tries"] += 1
+            new = tuple((W[0] * r**2, W[1] * s, W[2] * s, W[3] * (r * s) ** 2) for W in (WL, WR))
+            if any(x == 0 for x, _ in in_floats(S, *new) or ()) and exact(S, *new):
+                S["hits"] += 1
+                yield new
+                break
 
 
 # the textbook at such a state ------------------------------------------------------------------------------------------
