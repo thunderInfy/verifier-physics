@@ -61,12 +61,16 @@ def all_plants_seen(v):
 
 # the speeds -----------------------------------------------------------------------------------------------------------
 NO_PROOF_OF_H8 = {"Roe average", "Einfeldt"}      # alone they do not promise SL < uL and SR > uR
-SAME_GAP, OWN_GAP = "the estimate itself has this gap", "has a value at this state: the code does not follow it there"
+OWN_GAP = "ordinary", "has a value at this state: the code does not follow it there"
+# Our Roe formula is written for equal transverse velocities, and the states with unequal ones come first
+SAME_GAP = {"Roe average": ("not compared", "not compared with the textbook"),
+            "Einfeldt": ("textbook gap", "the estimate itself has this gap")}
 
 
-def exact_zero(v, word):
-    """H13 at the speeds is a FAULT with a state at which S* = 0/0, and says whose gap it is."""
-    return v["verdict"] == "FAULT" and "divides by an exact zero" in v["reason"] and word in v["reason"] and bool(v["witness"])
+def exact_zero(v, gap):
+    """H13 at the speeds is a FAULT with a state at which S* = 0/0, and says whose gap it is, in the class and in words."""
+    return (v["verdict"] == "FAULT" and "divides by an exact zero" in v["reason"] and v["class"] == gap[0] and gap[1] in v["reason"]
+            and bool(v["witness"]))
 
 
 @pytest.mark.parametrize("name", list(own.C))
@@ -75,7 +79,7 @@ def test_accepted_estimate(tmp_path, name):
     gap = name in NO_PROOF_OF_H8                                     # at some states SL = uL and SR = uR exactly: `zeros.py`
     assert verdicts(out) == {ONE: "VERIFIED", TWO: "FACT" if gap else "VERIFIED", EST: "VERIFIED",
                              H13: "FAULT" if gap else "TESTED", PLANTS: "TESTED"}
-    assert not gap or exact_zero(out[H13], SAME_GAP)
+    assert not gap or exact_zero(out[H13], SAME_GAP[name])
     assert f'"{name}"' in out[EST]["reason"]
     all_plants_seen(out[PLANTS])
 
@@ -142,7 +146,7 @@ def test_exchange_that_changes_nothing(tmp_path, row):
     out = speeds_of(tmp_path, *own.HARMLESS[row])
     assert out[EST]["verdict"] == out[ONE]["verdict"] == "VERIFIED"
     if own.HARMLESS[row][0] in NO_PROOF_OF_H8:                       # the gap of the estimate itself, with or without the exchange
-        assert exact_zero(out.pop(H13), SAME_GAP)
+        assert exact_zero(out.pop(H13), SAME_GAP[own.HARMLESS[row][0]])
     assert not {"FAULT", "BLOCKED"} & set(verdicts(out).values())
 
 
