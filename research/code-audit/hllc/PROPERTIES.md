@@ -486,8 +486,10 @@ places where a computed number meets the constant only for inputs far from it.
   only of states where every formula is defined. If a root has a negative base or a divisor is 0, the C gets NaN or inf, a
   comparison with NaN is false and the else branch is taken. That is not rounding and is not covered either, and the verdict
   says so. Rule 5 skips such inputs when hits are counted.
-- *Constants stored in a float.* The proofs take a constant as the decimal number in the text. The C may store it as a float,
-  which is another number: 1e-6 is one example. A path that is only reachable where the two differ stays open, and it blocks.
+- *Constants stored in a float.* The proofs take a constant as the decimal number in the text. The C may store it as a
+  float, which is another number: 1e-6 is one example. A path that needs a number to equal the decimal exactly stays open
+  unless a state is run, and it blocks. A path that the C takes only for numbers between the decimal and its float value,
+  the float value included, can be shown empty; that belongs to the rounding below, and is not covered.
 - *What a TESTED row of (ii-a) rests on.* Two different things: paths that were run, and paths that were never run but are
   empty over the reals. The report gives both counts for each direction and piece, and calls the second "never run, empty over
   the reals".
@@ -496,19 +498,23 @@ places where a computed number meets the constant only for inputs far from it.
   exception, whose text is given. "scans" has an entry for each scan: whether it stopped at its time limit, whether the code
   has more constants than we start at, and what was left out. The causes are set where the proof or the scan stops. No
   verdict depends on them. A check (ii-a) that could not run has none of these fields, only its reason.
-- *A path shown empty can still be taken by the compiled code, through rounding.* We saw it in three rehearsal files (a10,
-  c07, d04). In 29 cases, each a path in one direction, the proofs alone call a path empty and the scan hits it. We
-  evaluated one stored state for each in exact fractions, with roots to 60 digits. None of the 29 takes the path, so all
-  are explained by rounding, the float value of 1e-6 included. The two sides of a condition that rounding turned differ
-  by up to 3e-7 of their size, and not all of these states are near the floor. This supports the prover. It does not bound
-  how many such paths the scan missed: a path called empty that no state hit could be one of them.
-  `empty_control_scan.py` makes the same comparison for every state that the scan keeps for such a path (at most two from each
-  part of the scan). One state that is not explained by rounding would mean that the prover is wrong.
+- *A path shown empty can still be taken by the compiled code, through rounding.* We saw it in four rehearsal files: 79
+  paths, each in one direction, that the proofs alone call empty and a state hits. In direction 0 and direction 1 they are
+  6 and 6 in a10, 4 and 4 in b01, 16 and 15 in c07, 15 and 13 in d04. The counts come from the control, which searches
+  each direction afresh. All 79 are also hit in the run of the judge, none only in the control. Every state we compared is
+  explained by rounding, the float value of 1e-6 included: evaluated in exact fractions, with roots to 60 digits, it does
+  not take the path. The two sides of a turned condition differ by up to 4.525e-7 of the sum of their sizes. This supports
+  the prover. It does not bound how many such paths were missed: a path called empty that no state hit could be one of
+  them. For two more paths that the judge hits, one in c07 and one in d04, the control never asked the prover, so it says
+  nothing about the prover on them. `empty_control_scan.py` makes the same comparison for every state that the scan keeps
+  for a path that it alone hits (at most two from each part of the scan). One state that is not explained by rounding
+  would mean that the prover is wrong.
 - *How the proofs are tested.* `test_empty_floor.py` is a cut version: 16 of the 56 paths of its estimator with a floor, without
   the branch `ps <= high`. In four of its changed cases only the 8 paths with the changed condition are asked. `empty_control.py`
   asks the prover about paths that states do hit.
-- *What this limits.* What we say about the compiled code. H1-H15 are statements over the reals, and their verdicts do not
-  depend on it.
+- *What this limits.* What we say about the compiled code. H1-H15 are statements over the reals about the formulas as we
+  read them, so rounding does not change their verdicts. That the compiled code computes these formulas is tested only on
+  the paths that were run; for a path only shown empty it is not tested.
 
 **(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
 mismatch is a wiring fault in the code: FAULT, with the state. The states of (ii-a) and (ii-b) must have different normal

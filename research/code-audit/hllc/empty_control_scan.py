@@ -1,6 +1,7 @@
 """The control of `empty_control.py` over the states of the scan, for the files that are named.
 
-    python empty_control_scan.py map.json [map.json ...] [--direction D] [--out rows.json]
+    PYTHONPATH=research/code-audit uv run --with pycparser --with sympy==1.13.3 python
+        research/code-audit/hllc/empty_control_scan.py map.json [map.json ...] [--direction D] [--out rows.json]
 
 In check (ii-a) the scan hits a path first, and then the prover is not asked about it. Here it is asked, alone, with the limits
 of the judge: about every path of the estimator that the scan hits and the other states do not. Where it says "empty",
