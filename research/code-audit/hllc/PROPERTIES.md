@@ -96,6 +96,29 @@ SL, SR and S* are the code's own unless stated. Outside G, a failure of H3, H5 o
   (both star states computed first) is a FACT. On the C file each denominator needs a proof that it is not 0 on its
   path, or an exact witness. `h13` in `textbook.py` only samples states; passing samples is TESTED, never VERIFIED.
   Decided: all states or witness. Prediction: holds.
+  **Added 31 December 2026, before its code: a search for exact zeros.** Drawn states almost never make a divisor exactly 0.
+  So for each divisor on the path in use we also solve "divisor = 0" with the code's own formulas:
+  - The states are small families: rhoL = 1, rhoR = 1, 4 or 1/4 (so that averages weighted with sqrt(rho) stay rational),
+    pR/pL = 1, 4 or 1/4, uL and uR = u0 -+ 1 or u0 +- 1 with u0 = 0 or 1/2, transverse velocities 0 or -1/4 and 3/4. The one
+    unknown is pL. It runs over half powers of two; between two neighbours on the same path where a divisor changes its sign
+    the zero is found by halving. A divisor may be any one that the path needs, in the estimator or after it. No estimate is
+    named, and none is looked for.
+  - The numerical zero is only a guess. It is read as a fraction with a small denominator, and rho and p of both sides are
+    multiplied by the odd part of that denominator, so that all inputs are floats without rounding. The state counts as a zero
+    only if the exact view of the code's formula gives exactly 0 there. A value near 0 does not count, however small.
+  - Then it goes the way of every other state: rule 6, with both builds and the exception flags, decides.
+  - Finding none proves nothing. Not covered: a zero that the divisor touches without changing its sign, two zeros between
+    neighbours, a zero at the border of a path, unequal states outside the families, and a zero whose pressure is not a
+    fraction with a denominator up to 4096. If the formula passes through an irrational root, its enclosure does not close on
+    0, and the state is not counted either.
+  - **A zero is not always a mistake in the code.** Some accepted estimates have such states themselves: with the Roe average,
+    rhoL = rhoR and uR = -uL = c give SL = uL and SR = uR, and S* is 0/0. H13 says FAULT all the same, since the compiled function
+    returns NaN for admissible inputs. The row then says what the textbook formula of the matched estimate gives at that state:
+    no value either (the estimate has this gap, it is not a coding mistake), or a value, or that no accepted estimate matched.
+    The textbook is computed to 60 digits, so "no value" there means mL - mR = 0 to 40 digits.
+  - H12 and H15 compare two states, and an undefined value counts as a failure there (rule 6). So the states found are also
+    given to these two searches. Such a witness says that the flux has no value, not that scaling or the shift changes it, and
+    its row says so.
 - **H14 Order of the waves. FACT (added to the first draft).** The code's speeds satisfy G for all admissible states. FACT
   because one-sided speeds are a known choice. It decides where H3, H5 and H7 apply. Prediction: unsure.
 - **H15 Transverse shift. FAULT (added to the first draft).** v -> v+s on both sides changes the flux to
