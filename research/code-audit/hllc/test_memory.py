@@ -176,6 +176,26 @@ def test_the_caches_are_dropped_when_a_step_begins_high(small):
     assert in_judge(lambda: len(kept)) == (0, None)
 
 
+@ALL
+def test_a_proof_near_the_limit_may_depend_on_what_came_before(run, small):
+    """It needs 150 of the 200 MB that are left. Caches of earlier steps change nothing. Data of earlier steps do: the proof
+    is stopped, which is UNKNOWN and nothing else. PROPERTIES.md has the same on a real proof."""
+    def proof():
+        held, end = bytearray(b"x") * (150 * MB), time.process_time() + 0.5        # long enough for a look at the memory
+        while time.process_time() < end:
+            pass
+        return "done" if held else None
+    assert run(proof) == ("done", None)
+    kept, data = clock.Cache(), []
+    assert run(lambda: kept.setdefault(1, bytearray(b"x") * (100 * MB)) and "done") == ("done", None)
+    assert run(proof) == ("done", None) and not kept
+    assert run(lambda: data.append(bytearray(b"x") * (100 * MB)) or "done") == ("done", None)
+    r, why = run(proof)
+    assert r is None and str(why) == small and data
+    data.clear()
+    assert run(proof) == ("done", None)
+
+
 # a real proof, stopped in the middle ----------------------------------------------------------------------------------
 def plain(r):
     return {n: {k: v for k, v in x.items() if k not in ("seconds", "peak_memory_mb")} for n, x in r["verdicts"].items()}

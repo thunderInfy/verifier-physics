@@ -1124,6 +1124,11 @@ can cost a later proof time, but cannot make it show something false.
 that are data stay, and Python does not give all freed memory back. A proof that ends just below the soft limit when it runs alone
 may then be stopped after others. This can turn a verdict into UNKNOWN, or into BLOCKED if the test of a planted mistake is stopped,
 but never into VERIFIED. The record gives the order of the proofs.
+Measured on the proof of H3 of one real code with 141 paths, whose process has 84 MB at its peak, in a fresh process each time. With a
+soft limit of 83 MB it proved 124 paths alone and 123 after the proofs of H1, H2, H6, V1 and V3, in two runs of two: one path more
+was stopped by the limit. With 84 MB it proved 124 alone, and after the others 124 in one run and none in the other, where the whole
+proof was stopped. With 85, 86 and 87 MB there was no difference. So the verdict of a path does depend on the order near the limit. The limit
+of a full run is far above what this code needs, about 230 MB in the whole judge.
 
 *The searches added on 31 December 2026* (order of the conditions, speeds side by side, small sizes, exact zeros of the speeds) are
 steps with both limits like the others: 60 CPU seconds for the conditions of one path, 300 for a search. A stopped comparison of
@@ -1175,7 +1180,7 @@ For r >= 2, r^k = n needs k < bits(n), so that no other power is computed. Neith
 functions give the same values as before. Two codes on which the judge had been killed at 25 and at 32 GB now
 need 191 and 175 MB, and no limit of memory is reached on them.
 
-Tests: `test_memory.py`.
+Tests: `test_memory.py`, `test_search_limits.py` (the searches of 31 December) and `test_runs.py` (what the record says of the run).
 
 ### Running the tests
 
