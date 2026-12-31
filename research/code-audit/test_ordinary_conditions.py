@@ -166,10 +166,11 @@ void one(double x, double *f) { if (side(x, f)) return; double z; set(f[1], &z);
 
 # one rule broken at a time
 @pytest.mark.parametrize("now, wrong, form", [
-    ('return "int", T.num(int(self._condition(node, env, True)))', 'return "int", T.num(1 - int(self._condition(node, env, True)))', "an int variable"),
-    ('return "int", T.num(int(self._condition(node, env, True)))', 'return "int", T.num(int(self._condition(node, env, True)) or -1)', "times a number"),
+    ('return "int", T.num(int(self._condition(node, env, True, whole)))', 'return "int", T.num(1 - int(self._condition(node, env, True, whole)))', "an int variable"),
+    ('return "int", T.num(int(self._condition(node, env, True, whole)))', 'return "int", T.num(int(self._condition(node, env, True, whole)) or -1)', "times a number"),
     ('return left if left == (node.op == "||") else', 'return left if left == (node.op == "&&") else', "and"),
-    ('arm = node.iftrue if self._condition(node.cond, env, plain) else node.iffalse', 'self._condition(node.cond, env, plain); arm = node.iftrue', "values with or"),
+    ('            arm = node.iftrue if self._condition(node.cond, env, plain, whole) else node.iffalse\n            value =',
+     '            self._condition(node.cond, env, plain, whole); arm = node.iftrue\n            value =', "values with or"),
     ('return not self._condition(node.expr, env, value, whole)', 'return self._condition(node.expr, env, value, whole)', "not of or"),
 ], ids=["the opposite", "not 0", "short circuit", "both arms the same", "not"])
 def test_a_broken_rule_is_seen(tmp_path, now, wrong, form):

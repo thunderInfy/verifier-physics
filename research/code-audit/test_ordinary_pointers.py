@@ -124,7 +124,7 @@ REFUSED = {  # name: (body, message)
     "an index outside": ("REAL x = s; REAL *k = &x; f->a = k[1];", "outside|is not in the array"), "a member of a number": ("REAL *k = r; f->a = k->x;", "field|member|has no|struct"),
     "an index into a struct": ("const gas *k = p; f->a = k[0].r;", "index on something that is not an array"),
     "a star on a struct": ("const gas *k = p; f->a = *k;", "index on something that is not an array|whole struct"),
-    "a real choice": ("const gas *k = s ? p : q; f->a = k->r;", "used as a condition"), "a choice as an argument": ("fill(s > 0 ? p : q, f);", "pointer argument that is neither"),
+    "a real choice": ("const gas *k = s ? p : q; f->a = k->r;", "used as a condition"), "a choice with NULL as an argument": ("fill(s > 0 ? p : 0, f);", "0 as an arm of"),
     "declared twice": ("const gas *k = p; const gas *k = q; f->a = k->r;", "k is declared twice"), "a write in an address": ("REAL *k; f->a = *(k = r);", "operator|index|not|kind"),
     "twice in one chain": ("REAL *k = r; k[1] = r[1] = s; f->a = s;", "writes the same object twice"), "a loop": ("REAL *k = r; for (;;) *k = s;", "kind For"),
 }
