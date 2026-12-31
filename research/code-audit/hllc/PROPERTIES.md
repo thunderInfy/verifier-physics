@@ -486,6 +486,19 @@ places where a computed number meets the constant only for inputs far from it.
   only of states where every formula is defined. If a root has a negative base or a divisor is 0, the C gets NaN or inf, a
   comparison with NaN is false and the else branch is taken. That is not rounding and is not covered either, and the verdict
   says so. Rule 5 skips such inputs when hits are counted.
+- *Constants stored in a float.* The proofs take a constant as the decimal number in the text. The C may store it as a float,
+  which is another number: 1e-6 is one example. A path that is only reachable where the two differ stays open, and it blocks.
+- *What a TESTED row of (ii-a) rests on.* Two different things: paths that were run, and paths that were never run but are
+  empty over the reals. The report gives both counts for each direction and piece, and calls the second "never run, empty over
+  the reals".
+- *A path shown empty can still be taken by the compiled code, through rounding.* We saw it in three rehearsal files (a10,
+  c07, d04). In 29 cases, each a path in one direction, the proofs alone call a path empty and the scan hits it. We
+  evaluated one stored state for each in exact fractions, with roots to 60 digits. None of the 29 takes the path, so all
+  are explained by rounding, the float value of 1e-6 included. The two sides of a condition that rounding turned differ
+  by up to 3e-7 of their size, and not all of these states are near the floor. This supports the prover. It does not bound
+  how many such paths the scan missed: a path called empty that no state hit could be one of them.
+- *What this limits.* What we say about the compiled code. H1-H15 are statements over the reals, and their verdicts do not
+  depend on it.
 
 **(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
 mismatch is a wiring fault in the code: FAULT, with the state. The states of (ii-a) and (ii-b) must have different normal
@@ -594,6 +607,7 @@ the estimator changes the flux and is not seen:
 - *What it does not show:* that (1) sees it in the code as it is. There (1) fails with and without it, so if the code had this
   mistake too, the FAULT of (1) would not say so. After S* is corrected the audit has to be run again.
 - A plant that takes away a swap the code has itself is still judged on the code as it is.
+- Whether a plant "changes the flux" is measured on the code as it is, not on the code with the textbook S* put in.
 
 **Still not covered.**
 
