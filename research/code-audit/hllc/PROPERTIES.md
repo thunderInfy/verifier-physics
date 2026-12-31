@@ -544,6 +544,22 @@ places where a computed number meets the constant only for inputs far from it.
     and says that a NaN there takes the path. A state that makes the value NaN belongs to H13 (rule 6), not to (ii-a). The
     inputs of the entry function are numbers in every state we speak of, so they are not named.
   A path that the rule does not show empty goes to the other proofs as before.
+- *Speeds that cannot cross, shown side by side.* **Added 31 December 2026, before its code.** A path of the entry function
+  asks for SL > c and SR < c with the same c, for instance 0. So uL - uR is larger than the two distances uL - SL and SR - uR
+  together. Where the speeds come from a guessed pressure p* that is a power of a quotient B of the velocities (as in the
+  estimate with two rarefactions), this can be refuted exactly, as follows. Everything is read from the formulas of the code.
+  - B becomes a letter Q > 0. B must be linear in D = uR - uL, so B = Q gives D by Q and the two sound speeds and pressures.
+    Q > 0 is itself shown: B falls as D grows, and is not negative at the border of vacuum, D = 2 (aL + aR)/(g - 1).
+  - With this D the sum of the two conditions reads aL FL + aR FR > 0. Each F must depend on one number only, qK = Q / pK^e for
+    its side K; otherwise the rule says nothing. A condition of the path that depends on one qK only is a premise for it.
+  - FL <= 0 and FR <= 0 are shown for all q > 0 that satisfy the premises: exactly, for the g of the file, by the real roots of
+    polynomials in q (a root in F is squared away) and the sign at one rational point between two neighbours.
+  For two rarefactions with g = 5/3: pK = yK^5, qK = (p*/pK)^(1/5), and the definition of p* gives
+  uL - uR = 3 aL (qL - 1) + 3 aR (qR - 1). So F = 3 (q - 1) - w(q), with w = 1 for q <= 1, and w = sqrt(1/5 + 4/5 q^5) above.
+  F < 0 is clear for q <= 1. For q = 1 + z, z > 0, it is
+  1/5 + 4/5 (1 + z)^5 - 9 z^2 = 1 + 4 z - z^2 + 8 z^3 + 4 z^4 + 4/5 z^5 > 0, true as 4 z + 8 z^3 > z^2.
+  The rule covers states without vacuum. For states with vacuum the path needs another proof, as before. The report says for
+  which g the proof was made, since it is a proof for that g only. "Not shown" says nothing, as everywhere in (ii-a).
 - *A path shown empty can still be taken by the compiled code, through rounding.* We saw it in four rehearsal files: 79
   paths, each in one direction, that the proofs alone call empty and a state hits. In direction 0 and direction 1 they are
   6 and 6 in a10, 4 and 4 in b01, 16 and 15 in c07, 15 and 13 in d04. The counts come from the control, which searches
