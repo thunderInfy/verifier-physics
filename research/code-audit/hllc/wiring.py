@@ -39,7 +39,7 @@ SPEEDS = ("SL", "S*", "SR")
 OTHER = 0.75                                    # the value of an input with the role "other"
 NOT_FOUND = "a proof that no state reaches it was not found"
 PROOF = 30                                      # seconds for the proof that one path of the estimator is empty
-LIMIT, NO_PROOF, ERROR = "time limit", "no proof found", "error"        # why a path is open: the only causes there are
+LIMIT, NO_PROOF, ERROR, MEMORY = "time limit", "no proof found", "error", "memory limit"   # why a path is open: the only causes there are
 NEVER_RUN = "never run, empty over the reals"
 CLOSE = Q(1, 10**4)                             # relative distance from the vacuum boundary where rounding may decide
 
@@ -462,11 +462,11 @@ def inputs_for(J, states):
 
 # (ii-a) ---------------------------------------------------------------------------------------------------------------
 class Reason(str):
-    """Why a path is not shown empty. cause: LIMIT, NO_PROOF or ERROR, set where the proof stopped and never read from the text."""
+    """Why a path is not shown empty. cause: LIMIT, MEMORY, NO_PROOF or ERROR, set where the proof stopped and never read from the text."""
     def __new__(cls, text, cause=None):
-        """cause: one of the three, or the reason of the proof that this text goes on about; NO_PROOF if that says nothing."""
+        """cause: one of the four, or the reason of the proof that this text goes on about; NO_PROOF if that says nothing."""
         self = super().__new__(cls, text)
-        self.cause = cause.cause if isinstance(cause, Reason) else cause if cause in (LIMIT, ERROR) else NO_PROOF
+        self.cause = cause.cause if isinstance(cause, Reason) else cause if cause in (LIMIT, ERROR, MEMORY) else NO_PROOF
         return self
 
 

@@ -22,6 +22,7 @@ import sys
 import tempfile
 
 import branches as b
+import clock
 import empty_control as ec
 import judge_join as jj
 import mapping
@@ -125,5 +126,11 @@ def main(args):
     return 1 if bad else 0
 
 
+def limited(args):
+    clock.cap()
+    with clock.watched():
+        return main(args)
+
+
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(limited(sys.argv[1:]))

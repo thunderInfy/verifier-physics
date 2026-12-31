@@ -6,13 +6,15 @@
 people. Here the texts are parsed, only to compare. One line for each disagreement; the exit code is 1 if there is one, or if no
 row was compared.
 """
-import json
 import re
 import sys
 
-LIMIT, NO_PROOF, ERROR = "time limit", "no proof found", "error"
+import records
+
+LIMIT, NO_PROOF, ERROR, MEMORY = "time limit", "no proof found", "error", "memory limit"
 NEVER_RUN = "never run, empty over the reals"
 OVER = re.compile(r"\b(time|clock) limit of ")
+FULL = re.compile(r"\bmemory limit of ")
 RAISED = re.compile(r"(^undecided: |[:(] ?[A-Z]\w*: )")        # "ValueError: ..." after our own words
 COUNTS = re.compile(r"(\d+) hit, (\d+) empty, (\d+) in all")
 AT = "; then at the constants "
@@ -20,7 +22,7 @@ LEFT = "; constants left out: "
 
 
 def cause(text):
-    return ERROR if RAISED.search(text) else LIMIT if OVER.search(text) else NO_PROOF
+    return MEMORY if FULL.search(text) else ERROR if RAISED.search(text) else LIMIT if OVER.search(text) else NO_PROOF
 
 
 def disagree(row):
@@ -79,8 +81,7 @@ def scans(said, entries):
 def main(files):
     n = bad = 0
     for name in files:
-        with open(name) as f:
-            record = json.load(f)
+        record = records.read(name)
         for r in record.get("directions", []):
             row = r.get("joining", {}).get("(ii-a)")
             said = disagree(row) if row else None

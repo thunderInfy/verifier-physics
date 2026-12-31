@@ -13,13 +13,15 @@ formulas in real numbers, not about rounding.
 
 BLOCKED: our reading is not the C at some state, a path is neither hit nor shown empty, or a planted mistake is missed. The
 reasons are printed first, and no property is VERIFIED; `without_the_block` keeps what its proof gave.
+
+The output file is written after each step. Until the end it is marked as not complete (records.py).
 """
-import json
 import subprocess
 import sys
 import tempfile
 import time
 from collections import Counter
+from contextlib import contextmanager
 from pathlib import Path
 
 import clock
@@ -30,6 +32,7 @@ import hunts as H
 import judge_join
 import proofs as P
 import reading
+import records
 import speeds
 import wiring
 import witness
@@ -54,26 +57,52 @@ OVERLOOKED = witness.OVERLOOKED
 SMOOTH, STATES = ("any", "equal", "contact"), ("any", "equal", "contact", "vacuum")
 
 
-# ---------------------------------------------------------------- time limits
+# ---------------------------------------------------------------- limits of time and memory
 
 def limited(seconds, f):
-    """(result, None), or (None, message) if f raised or ran out of time. Never raises, except for a user's interrupt."""
+    """(result, None), or (None, message) if f raised or ran out of time or memory. Never raises, except for a user's interrupt."""
     end = clock.End(seconds)
     P.CLOCK.update(path=LIMITS["path"], end=end)
     P.alarm(P.grace(end.seconds), [f"{x} s per property" for x in end.seconds])
     try:
-        return f(), None
+        with clock.guard(P.Late):
+            return f(), None
     except P.Late as e:
-        return None, str(e)
+        clock.silence()
+        return None, clock.stopped(e) or str(e)
     except Exception as e:
-        return None, f"stopped by {type(e).__name__}: {e}"
+        clock.silence()
+        return None, stop_text(e)
     finally:
         clock.silence()
         P.CLOCK.update(path=None, end=None)
 
 
+def stop_text(e):
+    return clock.stopped(e) or f"stopped by {type(e).__name__}: {e}"
+
+
+@contextmanager
+def measured(J, name):
+    """Adds the seconds to those of the property, and keeps the largest peak of the memory."""
+    head, t = name.split()[0], time.monotonic()
+    clock.mark()
+    try:
+        yield
+    finally:
+        J["seconds"][head] += time.monotonic() - t
+        J["peak"][head] = max(J["peak"][head], clock.peak())
+
+
+def done(J, name):
+    """The property is judged, but for what the end of the direction can withdraw: its seconds and its peak, and the record so far."""
+    r, head = J["out"][name], name.split()[0]
+    r |= {"seconds": round(J["seconds"].pop(head, 0), 1), "peak_memory_mb": J["peak"].pop(head, 0)}
+    J["tell"](name, r, J["out"])
+
+
 def collect(hunt, *args, **kw):
-    """({path: witness.Found}, message or None). What was found before a time limit stays."""
+    """({path: witness.Found}, message or None). What was found before a limit stays."""
     found, early = {}, {}
 
     def steps():
@@ -151,20 +180,26 @@ def judge_direction(m, d, build, memory=None):
         why = message or f"not audited: {m['entry']['function']}: {S['refused']['entry']}"
         return {"direction": d, "refused": S["refused"] if S else {}, "notes": S["notes"] if S else [],
                 "verdicts": {n: unknown(n, why) for n in TITLES}}
-    J = {"S": S, "m": m, "out": {}, "proofs": {}, "notes": list(S["notes"]), "seconds": Counter()}
+    J = {"S": S, "m": m, "out": {}, "proofs": {}, "notes": list(S["notes"]), "seconds": Counter(), "peak": Counter()}
     memory = {"known": {}, "first": None} if memory is None else memory
+    tell = memory.get("tell") or (lambda *_: None)
     apart = tempfile.mkdtemp(dir=build)              # part B builds files of the same names
     try:
-        joining, facts, of_speeds = judge_join.direction(m, d, apart, known=memory["known"], first=memory["first"])
+        with clock.guard(), measured(J, "joining"):
+            joining, facts, of_speeds = judge_join.direction(m, d, apart, known=memory["known"], first=memory["first"])
     except Exception as e:
-        stop = {"verdict": "UNKNOWN", "reason": f"stopped by {type(e).__name__}: {e}"[:300], "skipped inputs": 0}
+        stop = {"verdict": "UNKNOWN", "reason": stop_text(e)[:300], "skipped inputs": 0}
         joining, facts, of_speeds = {c: stop for c in judge_join.CHECKS}, {}, None
     memory["first"] = memory["first"] or of_speeds
+    of_joining = {"seconds": round(J["seconds"].pop("joining"), 1), "peak_memory_mb": J["peak"].pop("joining")}
+    J["tell"] = lambda name, r, out: tell(d, name, r, {"joining": judge_join.plain(joining), "verdicts": out})
+    J["tell"]("joining", of_joining, {})
     J["outside"] = "VERIFIED" in (joining["(ii-c)(2)"]["verdict"], joining["(ii-c)(2)"].get("without_the_block"))
     try:
-        S["sstar"] = textbook_sstar(S)               # it has its own time limits, so it is not inside `limited`
+        with clock.guard():
+            S["sstar"] = textbook_sstar(S)           # it has its own time limits, so it is not inside `limited`
     except Exception as e:
-        S["sstar"] = False, f"stopped by {type(e).__name__}: {e}"
+        S["sstar"] = False, stop_text(e)
     J["L"], message = limited(LIMITS["property"], lambda: H.lab(S, build))
     if message:
         J["notes"].append(f"no witness can be searched, the entry function was not compiled: {message}")
@@ -183,7 +218,10 @@ def judge_direction(m, d, build, memory=None):
         remarks = remarks or [f"whether the floors of the mapping act as floors was not checked: {message}"] * bool(message)
     joined = join_check(J)
     J["ordered"] = all_proved(prove(J, "H14", P.order))
-    J["empty"] = limited(LIMITS["property"], lambda: P.empty(S, J["ordered"]))[0] or {}
+    J["empty"], message = limited(LIMITS["property"], lambda: P.empty(S, J["ordered"]))
+    J["empty"] = J["empty"] or {}
+    if message:
+        J["notes"].append(f"no path is shown to be empty: {message}")
     for step in (h_flux, h_speeds, h_changes, h_derivatives, v_all):
         step(J)
     for name, piece in S["refused"].items():
@@ -206,7 +244,7 @@ def judge_direction(m, d, build, memory=None):
     for r in J["out"].values():
         r["skipped_inputs"] = skipped
     kinds = {*judge_join.kinds(joining, facts.get("not checked in double")), *(k for k, _ in why)}
-    return {"direction": d, "blocked": blocked, "blocked_kinds": [k for k, _ in why], "kinds": sorted(kinds), "joining": judge_join.plain(joining), "joining_facts": judge_join.plain(facts),
+    return {"direction": d, "blocked": blocked, "blocked_kinds": [k for k, _ in why], "kinds": sorted(kinds), "joining": judge_join.plain(joining), "joining_run": of_joining, "joining_facts": judge_join.plain(facts),
             "gates": [g.report() for g in gates], "sstar": {"textbook": S["sstar"][0], "how": S["sstar"][1]}, "refused": S["refused"],
             "notes": J["notes"], "remarks": remarks, "role_check": J["roles"], "roles_not_checked": S["unchecked"], "join_check": joined,
             "verdicts": {n: J["out"][n] for n in sorted(J["out"], key=place)}, "paths": listed(J, joined["hit"]),
@@ -279,9 +317,8 @@ def listed(J, hit):
 def prove(J, name, f, *args, **kw):
     """The proof, once; a failure of the whole proof is a reason for every path."""
     if name not in J["proofs"]:
-        t = time.monotonic()
-        r, message = limited(LIMITS["property"], lambda: f(J["S"], *args, **kw))
-        J["seconds"][name.split()[0]] += time.monotonic() - t
+        with measured(J, name):
+            r, message = limited(LIMITS["property"], lambda: f(J["S"], *args, **kw))
         J["proofs"][name] = Unproved(message) if message else r
     return J["proofs"][name]
 
@@ -296,9 +333,16 @@ class Unproved(dict):
         return False, self.reason
 
 
-def write(J, name, paths, proof, hunt=None, args=(), kw=None, unmet=None, kinds=("any",), low=True, notes=None, kind=None):
-    """One entry of the output: search, decide, and the second verdict where a declared floor acts (rule 7)."""
-    S, L, kw, t = J["S"], J["L"], kw or {}, time.monotonic()
+def write(J, name, *args, **kw):
+    """One entry of the output."""
+    with measured(J, name):
+        J["out"][name] = entry(J, name, *args, **kw)
+    done(J, name)
+
+
+def entry(J, name, paths, proof, hunt=None, args=(), kw=None, unmet=None, kinds=("any",), low=True, notes=None, kind=None):
+    """Search, decide, and the second verdict where a declared floor acts (rule 7)."""
+    S, L, kw = J["S"], J["L"], kw or {}
     kind = kind or ("FAULT" if name.split()[0] in FAULTS else "FACT")
     found, message, notes = {}, None, list(notes or [])
     if hunt and L:
@@ -331,9 +375,6 @@ def write(J, name, paths, proof, hunt=None, args=(), kw=None, unmet=None, kinds=
                   f"IEEE {x['IEEE']}, flags {x['flags']})" for x in L["gate"].undecided[:1]]
     if notes:
         out["notes"] = notes
-    J["seconds"][name.split()[0]] += time.monotonic() - t
-    out["seconds"] = round(J["seconds"].pop(name.split()[0]), 1)
-    J["out"][name] = out
     return out
 
 
@@ -465,27 +506,38 @@ def v_all(J):
         for n in ("V2", "V3"):
             J["out"][n] = {**unknown(n, "the code has no vacuum solution (V1 judges what it does instead)"),
                            "verdict": "not applicable"}
+            done(J, n)
     write(J, "V5", paths, prove(J, "V5", P.v5), H.v5, kinds=("any", "vacuum"))
-    r, message = limited(LIMITS["property"], lambda: H.v4(S, L)) if L else (None, "nothing compiled")
+    with measured(J, "V4"):
+        r, message = limited(LIMITS["property"], lambda: H.v4(S, L)) if L else (None, "nothing compiled")
     J["out"]["V4"] = {**unknown("V4", message or "no pair of states across the border was found")}
     if r:
         J["out"]["V4"] |= {"verdict": "FACT", "witness": r,
                            "reason": f"the flux jumps by {r['jump_over_size']:.3g} of the size of the fluxes (largest one found)"}
-    r, message = limited(LIMITS["property"], lambda: H.v1_empty(S, L)) if L else (None, "nothing compiled")
+    done(J, "V4")
+    with measured(J, "V1 rho = 0"):
+        r, message = limited(LIMITS["property"], lambda: H.v1_empty(S, L)) if L else (None, "nothing compiled")
     J["out"]["V1 rho = 0"] = {**unknown("V1", message or "no such state could be used"), "kind": "FACT"}
     if r and r[0]:
         n, bad, first = r
         J["out"]["V1 rho = 0"] |= {"verdict": "FACT" if bad else "UNKNOWN", "witness": first, "reason": (
             f"with rho = 0 on one or both sides the flux is not the exact one at {bad} of {n} states" if bad
             else f"tested at {n} states with rho = 0 on one or both sides, no witness")}
+    done(J, "V1 rho = 0")
 
 
 # ---------------------------------------------------------------- the whole
 
-def judge(path):
-    """The record that is written. Raises mapping.BadMapping for a wrong mapping."""
+def judge(path, progress=None):
+    """The record that is written. Raises mapping.BadMapping for a wrong mapping. progress: gets the record so far after each step;
+    it is not complete, has no key "directions", and its verdicts are provisional."""
+    with clock.watched():
+        return {**judged(path, progress or (lambda record: None)), "complete": True}
+
+
+def judged(path, progress):
     began = time.monotonic(), time.process_time()
-    record = {"judge_commit": commit(), "mapping": Path(path).name, "limits_in_seconds": LIMITS, "limits_count": clock.MEANING,
+    record = {"judge_commit": commit(), "mapping": Path(path).name, "limits_in_seconds": LIMITS, "limits_count": clock.MEANING, "memory_limits": clock.limits(),
               "compiler": wiring.gcc_version()}
     try:
         m = mapping.load(path)
@@ -494,13 +546,38 @@ def judge(path):
             n: unknown(n, f"not audited: {e}") for n in TITLES}}]}
     record |= {"sha256": m["sha256"], "flags": wiring.audited_flags(m), "build": m["build"] if m["build"] is not None else
                "not in the mapping: the audited flags are those of the reader and `cflags`", "notes": list(m["notes"]), "directions": []}
-    memory = {"known": {}, "first": None}
-    for d in m["directions"] or [None]:
+    everything, ended = m["directions"] or [None], record["directions"]
+
+    def so_far(d=None, now=None):
+        """now: what direction d has until now."""
+        rest = [f"direction {x}" for x in everything[len(ended) + (now is not None):]]
+        here = [f"direction {d}: {n}" for n in [*(n for n in TITLES if n not in now["verdicts"]), "what can still withdraw a verdict"]] if now else []
+        head = {k: v for k, v in record.items() if k != "directions"}
+        progress({**head, "complete": False, "open": here + rest, "finished directions": records.provisional(ended),
+                  "in progress": {"direction": d, **records.provisional(now)} if now else None})
+
+    def tell(d, name, r, now):
+        print(f"direction {d}, {name}: {r['seconds']} s, peak {r['peak_memory_mb']} MB", file=sys.stderr, flush=True)
+        so_far(d, now)
+
+    memory, peaks = {"known": {}, "first": None, "tell": tell}, []
+    so_far()
+    for d in everything:
         t = time.monotonic(), time.process_time()
+        clock.mark()
+        clock.MEMORY.most = 0
         with tempfile.TemporaryDirectory() as build:
-            r = judge_direction(m, d, build, memory)
-        record["directions"].append({**r, **took(*t)})
-    return {**record, **took(*began)}
+            try:
+                r = judge_direction(m, d, build, memory)
+            except (MemoryError, clock.Full) as e:       # outside every step that has a limit of its own
+                why = clock.stopped(e)
+                r = {"direction": d, "refused": {}, "notes": [f"the direction was stopped: {why}"],
+                     "verdicts": {n: unknown(n, why) for n in TITLES}}
+        clock.peak()
+        peaks.append(clock.MEMORY.most)
+        ended.append({**r, **took(*t), "peak_memory_mb": peaks[-1]})
+        so_far()
+    return {**record, **took(*began), "peak_memory_mb": max(peaks)}
 
 
 def took(t, cpu):
@@ -530,10 +607,12 @@ def kept(rows, most=6):
 
 
 def summary(record):
+    records.check(record)
     lines = [f"{record['mapping']}  gcc: {record['compiler']}"]
     lines += [f"not audited: {record['not_audited']}"] if "not_audited" in record else [f"audited flags: {' '.join(record['flags'])}",
                                                                                         f"build in the mapping: {record['build']}"]
     lines += [f"time limits: {record['limits_in_seconds']}, in {record['limits_count']}"] if "limits_count" in record else []
+    lines += [f"memory limits: {record['memory_limits']}, peak {record.get('peak_memory_mb')} MB"] if "memory_limits" in record else []
     lines += [f"note: {n}" for n in record.get("notes", [])]
     for r in record["directions"]:
         lines.append(f"direction {r['direction']}" + (f", {r['seconds']} s, {r.get('cpu_seconds')} CPU s" if "seconds" in r else ""))
@@ -568,14 +647,15 @@ def summary(record):
 def main(args):
     if not 1 <= len(args) <= 2:
         sys.exit(__doc__.split("\n\n")[1])
-    record = judge(args[0])
     out = Path(args[1] if len(args) == 2 else Path(args[0]).with_suffix(".verdicts.json").name)
-    out.write_text(json.dumps(record, indent=1, default=str) + "\n")
+    record = judge(args[0], lambda x: records.write(out, x))
+    records.write(out, record)
     print(summary(record))
     print(f"written to {out}")
 
 
 if __name__ == "__main__":
+    clock.cap()
     try:
         main(sys.argv[1:])
     except mapping.BadMapping as e:

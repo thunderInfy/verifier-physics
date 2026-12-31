@@ -18,6 +18,8 @@ import random
 import numpy as np
 import sympy as sp
 
+import clock
+
 
 # ---------------------------------------------------------------- numbers
 
@@ -1122,6 +1124,8 @@ def iroot(n, k):
     """Whole part of the k-th root of a whole number n >= 0."""
     if n < 2 or k == 1:
         return n
+    if n.bit_length() <= k:     # n < 2^k. With g = 1.6666666666666667 k is 33333333333333334: no power may be computed
+        return 1
     x = 1 << -(-n.bit_length() // k)
     while (y := ((k - 1) * x + n // x ** (k - 1)) // k) < x:
         x = y
@@ -1141,6 +1145,9 @@ def root(x, m=1, k=2):
         y = (Decimal(x.numerator) / Decimal(x.denominator)) ** (Decimal(m) / k)
         c.prec = 60
         return Q(+y)
+
+
+clock.DROP.append(root.cache_clear)
 
 
 def near(A, B):
@@ -1542,6 +1549,9 @@ def accepted_speeds(accepted, case):
     return accepted(*case)[::2]
 
 
+clock.DROP.append(accepted_speeds.cache_clear)
+
+
 def differs(est, accepted, cases):
     """(ii-d): at how many cases SL or SR is not that of one accepted estimate, its branch conditions included."""
     return sum(not near(est(*c)[::2], accepted_speeds(accepted, c)) for c in cases)
@@ -1562,6 +1572,9 @@ def listed(est):
     """The properties H1-H15 that fail with this estimate. H12 fails on roots cut at 60 digits, so see new_failures()."""
     c = Joined(est)
     return [k for k in CHECKS if run(k, c, stop=True)[1]]
+
+
+clock.DROP.append(listed.cache_clear)
 
 
 def new_failures(est):

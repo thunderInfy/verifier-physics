@@ -25,6 +25,7 @@ sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import judge  # noqa: E402
 import mapping  # noqa: E402
 import proofs  # noqa: E402
+import records  # noqa: E402
 
 sys.path[:] = before
 
@@ -326,6 +327,7 @@ def test_the_record(tmp_path, monkeypatch, capsys):
     judge.main([path, str(tmp_path / "out.json")])
     with open(tmp_path / "out.json") as f:
         r = json.load(f)
+    assert r["complete"] is True and records.read(tmp_path / "out.json") == r
     assert re.fullmatch("[0-9a-f]{40}( with changes)?", r["judge_commit"])
     assert "gcc" in r["compiler"] and r["limits_in_seconds"] == judge.LIMITS and r["flags"]
     assert {os.path.basename(k) for k in r["sha256"]} >= {"mapping", "face.c", "estimate.c", "gas.h"}

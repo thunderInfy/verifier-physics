@@ -9,7 +9,6 @@ Verdicts: VERIFIED (proved for all states of every path), TESTED (at the sample 
 where a floor acts, with the verdict elsewhere), FACT, UNKNOWN (with the reason), BLOCKED (the audit cannot go on).
 """
 import argparse
-import json
 import os
 import sys
 import tempfile
@@ -24,6 +23,7 @@ import gate  # noqa: E402
 import ieee  # noqa: E402
 import mapping  # noqa: E402
 import reading  # noqa: E402
+import records  # noqa: E402
 import speeds as sp  # noqa: E402
 import textbook  # noqa: E402
 import wiring as w  # noqa: E402
@@ -44,9 +44,10 @@ def attempt(f, J=None):
     """An exception in one check gives UNKNOWN there and does not stop the others. J: for a check that keeps the first state
     where our reading is not the C in J["misread"]; that state blocks, whatever stopped the check later."""
     try:
-        return f()
+        with clock.guard():
+            return f()
     except Exception as e:  # noqa: BLE001
-        why = f"the check stopped: {type(e).__name__}: {e}"[:300]
+        why = f"the check stopped: {clock.said(e)}"[:300]
         if J and J.get("misread"):
             return {"verdict": "BLOCKED", "reason": f"{J['misread'][0]}; then {why}", "kind": ieee.MISREAD, "witness": J["misread"][1]}
         return {"verdict": "UNKNOWN", "reason": why}
@@ -111,13 +112,14 @@ def in_double(J, given):
         if len(seen.setdefault((function, fixed), [])) < PIECE_INPUTS:
             seen[function, fixed].append(dict(values))
     P, G, why = J["m"]["pieces"], [(J["gate"], J["m"]["entry"], [e for e, _, _ in given])], None
-    stopped = lambda F, e: f"{F['function']}: the check in double stopped: {type(e).__name__}: {e}"[:300]  # noqa: E731
+    stopped = lambda F, e: f"{F['function']}: the check in double stopped: {clock.said(e)}"[:300]  # noqa: E731
     names = list(J["by"].values()) if J["gate"].paths is None else ["estimator"]
     for piece in names:                              # one that stops leaves what the others found: a mismatch there still blocks
         try:
-            r = w._at(J, piece, J["axis"])
-            g = w.estimator_gate(J) if piece == "estimator" else gate.Gate(
-                J["m"], P[piece], r, os.path.join(J["folder"], f"d{J['d']}", f"{piece}_gate"), J["table"], r["paths"])
+            with clock.guard():
+                r = w._at(J, piece, J["axis"])
+                g = w.estimator_gate(J) if piece == "estimator" else gate.Gate(
+                    J["m"], P[piece], r, os.path.join(J["folder"], f"d{J['d']}", f"{piece}_gate"), J["table"], r["paths"])
         except Exception as e:  # noqa: BLE001
             why = why or stopped(P[piece], e)
             continue
@@ -125,7 +127,8 @@ def in_double(J, given):
             G.append((g, P[piece], seen.get((P[piece]["function"], tuple(r["fixed"].items())), [])))
     for g, F, envs in G:
         try:
-            c = g.in_double(envs, signs(F), DOUBLE_SAMPLES)
+            with clock.guard():
+                c = g.in_double(envs, signs(F), DOUBLE_SAMPLES)
         except Exception as e:  # noqa: BLE001
             why = why or stopped(F, e)
             continue
@@ -157,16 +160,18 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
     """(all verdicts for one direction, facts of the run, what judge_speeds returned)."""
     start, cpu = time.time(), time.process_time()
     try:
-        J, S = w.reading_of(m, d, folder), reading.read(m, d)
-        J["shared"] = {} if known is None else known.setdefault("shared", {})
-        given = states_for(J, states)
+        with clock.guard():
+            J, S = w.reading_of(m, d, folder), reading.read(m, d)
+            J["shared"] = {} if known is None else known.setdefault("shared", {})
+            given = states_for(J, states)
     except Exception as e:  # noqa: BLE001
-        stop = {"verdict": "UNKNOWN", "reason": f"not read: {type(e).__name__}: {e}"[:300], "skipped inputs": 0}
+        stop = {"verdict": "UNKNOWN", "reason": f"not read: {clock.said(e)}"[:300], "skipped inputs": 0}
         return {c: stop for c in CHECKS}, {}, None
     try:
-        remarks = sp.floor_remarks(S, J["code"]["audited"])
+        with clock.guard():
+            remarks = sp.floor_remarks(S, J["code"]["audited"])
     except Exception as e:  # noqa: BLE001
-        remarks = [f"whether the floors of the mapping act as floors was not checked: {type(e).__name__}: {e}"]
+        remarks = [f"whether the floors of the mapping act as floors was not checked: {clock.said(e)}"]
     of_speeds = judge_speeds(J, S, given, seconds, known, first)
     if not (first and of_speeds[1] == first[1]):     # a proof holds for another direction only if the formulas are the same
         J["shared"].pop("proofs", None)
@@ -174,7 +179,7 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
     try:
         gates, undoubled = in_double(J, given)
     except Exception as e:  # noqa: BLE001
-        gates, undoubled = [g for g in (J["gate"], J.get("est gate")) if g], f"the check in double stopped: {type(e).__name__}: {e}"[:300]
+        gates, undoubled = [g for g in (J["gate"], J.get("est gate")) if g], f"the check in double stopped: {clock.said(e)}"[:300]
     if undoubled:
         out = not_proved(out, undoubled)
     if stopped := [x for g in gates for x in g.blocked]:        # a state of a witness, compared like the others: rule 6
@@ -273,12 +278,13 @@ def main():
     a.add_argument("--seconds", type=float, default=SECONDS)
     a.add_argument("--json")
     a = a.parse_args()
-    out = judge(mapping.load(a.map), a.seconds)
+    with clock.watched():
+        out = judge(mapping.load(a.map), a.seconds)
     print(show(out))
     if a.json:
-        with open(a.json, "w") as f:
-            json.dump(plain(out), f, indent=1)
+        records.write(a.json, {**plain(out), "complete": True})
 
 
 if __name__ == "__main__":
+    clock.cap()
     main()

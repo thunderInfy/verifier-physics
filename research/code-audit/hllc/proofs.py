@@ -18,7 +18,7 @@ GRACE = 5  # seconds after which work outside the paths is stopped too
 
 
 class Late(Exception):
-    """A time limit was reached."""
+    """A limit of time or memory was reached."""
 
 
 def alarm(seconds, what):
@@ -66,7 +66,7 @@ def _setting(S, kind):
 
 
 def finish(S, s):
-    s["cache"] = {}
+    s["cache"] = clock.Cache()
     s["env"] = inputs(S["map"]["entry"], s["WL"], s["WR"], S["axis"], s["g"], GEN["sh"] if S.get("anywhere") else R.F(0))
     room = 2 * (s["aL"] + s["aR"]) / (s["g"] - 1) - (s["WR"][1] - s["WL"][1])
     s["floor"] = above(S, s)
@@ -140,7 +140,7 @@ def per_path(paths, prove):
         try:
             out[p["k"]] = in_time(prove, p)
         except Late as e:
-            out[p["k"]] = (False, str(e))
+            out[p["k"]] = (False, clock.stopped(e) or str(e))
         except R.Undefined as e:
             out[p["k"]] = (False, f"undefined at every state: {e}")
         except R.Split:
@@ -148,7 +148,7 @@ def per_path(paths, prove):
         except R.Unproved as e:
             out[p["k"]] = (False, str(e))
         except Exception as e:
-            out[p["k"]] = (False, f"stopped by {type(e).__name__}: {e}")
+            out[p["k"]] = (False, clock.stopped(e) or f"stopped by {type(e).__name__}: {e}")
     return out
 
 

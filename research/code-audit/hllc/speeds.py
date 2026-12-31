@@ -26,7 +26,7 @@ OTHER_SSTAR = "(uL+uR)/2 - (pR-pL)/(2 r c), r and c the means of rho and a (not 
 
 
 class Late(BaseException):
-    """The time limit of one path. Not an Exception, so nothing on the way swallows it."""
+    """The limit of one path, in time or memory. Not an Exception, so nothing on the way swallows it."""
 
 
 def timed(J, what, f, seconds):
@@ -36,11 +36,13 @@ def timed(J, what, f, seconds):
         with clock.limit(seconds, mine):
             return f(), None
     except mine as e:
-        return None, w.Reason(e, w.LIMIT)
+        full = clock.stopped(e)
+        return None, w.Reason(full or e, w.MEMORY if full else w.LIMIT)
     except proofs.Late:
         raise
     except Exception as e:  # noqa: BLE001  one path that cannot be judged does not stop the others
-        return None, w.Reason(f"{type(e).__name__}: {e}"[:200], w.ERROR)
+        full = clock.stopped(e)
+        return None, w.Reason(full or f"{type(e).__name__}: {e}"[:200], w.MEMORY if full else w.ERROR)
     finally:
         J.setdefault("times", {})[what] = round(time.time() - start, 1)
 

@@ -75,12 +75,12 @@ def explain(S, e, k, env):
 
 def ask(J, S, e, k, kind, seconds=w.PROOF):
     """{prover: (answer, more)}. S is what `wiring._empty` gives to the prover. Answers: "empty"; "gave up" after the full
-    search; "limit" of time, which says nothing about the prover; "exception"."""
+    search; "limit" of time or memory, which says nothing about the prover; "exception"."""
     s, out = proofs.setting(S), {}
     for name, prove in PROVERS.items():
         empty, why = speeds.timed(J, f"control {name}", lambda prove=prove: prove(S, e, k, s, kind), seconds)
         out[name] = (("empty", None) if empty else ("gave up", None) if why is None else
-                     ("limit", why) if why.startswith(("time limit", "clock limit")) else ("exception", why))
+                     ("limit", why) if why.cause in (w.LIMIT, w.MEMORY) else ("exception", why))
     return out
 
 

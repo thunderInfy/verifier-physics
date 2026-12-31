@@ -20,6 +20,7 @@ if os.path.dirname(HERE) not in sys.path:
 from sympy import QQ  # noqa: E402
 from sympy.polys.fields import field  # noqa: E402
 
+import clock  # noqa: E402
 import surfaces  # noqa: E402
 from algebra import Ring  # noqa: E402
 
@@ -104,6 +105,7 @@ def letters(p):
 
 
 MEMO = {}
+clock.DROP.append(MEMO.clear)
 
 
 def impossible(ctx, facts, extra=()) -> bool:
@@ -154,6 +156,9 @@ def _split(n, B, q, m):
             [(to_ring(polynomial(G[n]**2 - B)), "=")] if q == 2 and m == 1 else [])
 
 
+clock.DROP.append(_split.cache_clear)
+
+
 # ---------------------------------------------------------------- roots and powers
 
 def reduced(ctx, x):
@@ -181,7 +186,8 @@ def rational_root(c, q):
     out = []
     for n in (int(c.numerator), int(c.denominator)):
         r = round(n ** (1 / q)) if n < 2**1000 else 0
-        r = next((k for k in (r - 1, r, r + 1) if k >= 0 and k**q == n), None)
+        # k^q >= 2^q > n for k > 1 and q >= n.bit_length(): such a power is not computed, q may have 17 digits
+        r = next((k for k in (r - 1, r, r + 1) if k >= 0 and (k < 2 or q < n.bit_length()) and k**q == n), None)
         if r is None:
             return None
         out.append(r)
