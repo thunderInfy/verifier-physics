@@ -1231,3 +1231,24 @@ of these the order found stays. The order is applied before the cut at 20, so a 
 undefined one, and "witnesses seen" still counts all. Between paths with the same verdict, a path is named by its first witness in
 the same order. H13 has no finite witness; the order of the classes still applies. "H13 at the speeds" shows one state: those where
 the class is `ordinary` are asked first, then `not compared`, then `textbook gap`.
+
+**Zeros that floats miss.** Added 31 December 2026, before its code. At a state found by solving, the divisor is 0 over the reals. The
+compiled code can still compute a tiny number that is not 0, because its own steps round, and then both builds give finite values.
+
+- Such a state shows nothing, so H13 stays UNKNOWN if there are only such states. The row of "H13 at the speeds" then says what
+  happened: at how many states the divisor is 0 over the reals but not in floats, and for one of them the divisor and the quotient by
+  it (S*, if the divisor is mL - mR) of our
+  rounded reading. These two numbers are called the numbers of the compiled code only if both builds give the outputs of that reading
+  there. A small divisor is no witness, however large S* is.
+- From each such state we look for a relative of it where the rounded divisor is 0 too. With whole numbers r and s, both sides are
+  scaled: rho by r^2, p by r^2 s^2, all velocities by s. Every formula in the right units keeps its zero, since each divisor is only
+  multiplied by powers of r and s. We do not rely on that: `exact` decides the zero again at the new state.
+- r and s are odd: r = 1, 3, 5, 7 and s = 1, 3, ..., 15. A power of 2 in a velocity or a density only moves the exponents, so the
+  steps round in the same way and the same number that is not 0 comes back. An odd factor changes the digits. r^2 and not r, so that a
+  rational sqrt(rho) stays rational.
+- That is 31 tries for a state besides itself, and the first hit ends them. The number is a choice, not a proof: if one try in ten
+  hits, by chance and independently, 31 tries all miss for 4 states in 100. There are at most 72 states to start from, so at most
+  2232 tries for a direction. The numbers are the same for every file.
+- A hit is only a new state. It joins the states found by solving, with no other standing: rule 6 must show it on the compiled C,
+  and it gets its class like the others. No hit proves nothing.
+- A formula without an exact zero has no state to start from, so there is no try and no hit.
