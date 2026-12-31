@@ -581,6 +581,20 @@ in this list, because it cannot see a fault in the code.
 | inside the sampler | H3, H5, H10 |
 | inside the vacuum test or solution | V1, V2, V5; see "Planted vacuum mistakes" |
 
+**Added 31 December 2026, after the rehearsal files were seen, before the audited code was:** a plant may move S* alone. If SL
+and SR are symmetric in the two states, exchanging the states at the estimator's entry is one. Only (1) of (ii-c) can see
+it, and (1) cannot tell the plant from the code if it fails without the plant already. So, if (1) is a FAULT and a plant in
+the estimator changes the flux and is not seen:
+
+- The code's S* is replaced by the textbook S* of the code's own SL and SR, and then the same plant is made again. With the
+  states exchanged at the entry, the planted S* is the textbook formula of the exchanged states, with the planted SL and SR.
+- The plant counts as seen only if, at one of the states, (1) holds before this second plant and fails after it. If it does
+  not, the plant is missed and blocks, as above. The result names the plants that were seen only in this way.
+- *What it shows:* (1) would see this mistake in an estimator with these SL and SR and the right S*.
+- *What it does not show:* that (1) sees it in the code as it is. There (1) fails with and without it, so if the code had this
+  mistake too, the FAULT of (1) would not say so. After S* is corrected the audit has to be run again.
+- A plant that takes away a swap the code has itself is still judged on the code as it is.
+
 **Still not covered.**
 
 - Speed swaps on paths with "other speeds" or UNKNOWN.
