@@ -2,8 +2,10 @@
 
 The entry function clips SL > 0 and SR < 0 to 0, so it has paths that ask for both. For each changed code a state is searched
 that crosses, and the formulas read from the code are evaluated there: where one crosses, the rule must say "not shown"."""
+import json
 import os
 import sys
+import time
 from fractions import Fraction as Q
 from itertools import product
 
@@ -107,6 +109,56 @@ def test_a_floor_on_the_pressure(tmp_path, floor):
 def test_another_estimate_says_nothing(tmp_path, name):
     _, S = read(tmp_path, name=name)
     assert not any(shown(S))
+
+
+@pytest.mark.parametrize("g, tried", [("7/5", True), ("1.40000001", False), ("1.666667", False)])
+def test_a_g_with_many_digits_is_refused(tmp_path, monkeypatch, g, tried):
+    """With g = 1.40000001 the power z = (g - 1) / (2 g) has a denominator far above LARGEST. The answer is "not shown", at once:
+    the part whose work grows with N is not entered. With g = 7/5 (N = 7) it is."""
+    path = own.solver(tmp_path, own.c_file(FAN), face=[(CALL, CLIP)], g=g)
+    text = (tmp_path / "gas.h").read_text()
+    (tmp_path / "gas.h").write_text(own.changed(text, ("(5.0f / 3.0f)", f"({float(Q(g))!r}f)")))
+    S, asked = reading.read(mapping.load(str(path)), 0), []
+    real = sides.contradiction
+    monkeypatch.setattr(sides, "contradiction", lambda *a: asked.append(a[-1]) or tried and real(*a))
+    rows = list(crossing(S))[:1 if tried else None]
+    start = time.process_time()
+    got = [sides.no_state(S, x) for x in rows]
+    seconds = time.process_time() - start
+    print(g, got, asked, seconds)
+    assert tried or seconds < 5
+    assert rows and bool(asked) == tried and all(n <= sides.LARGEST for n in asked)
+    assert all(got) if tried else not any(got)
+
+
+NO_ROUTE = ("  if (empties(ql, qr, dim)) {\n    vacuum(ql, qr, dim, at, out);\n  } else {\n", "  {\n")
+TURNED = ("  float ps = fan(ul, pl, al, ur, pr, ar);\n" + own.OUTER,
+          "  if (ur - ul >= 2.0f * (al + ar) / (GAMMA - 1.0f)) {\n    left = ur + ar;\n    right = ul - al;\n  } else {\n"
+          "  float ps = fan(ul, pl, al, ur, pr, ar);\n" + own.OUTER + "\n  }")
+
+
+@pytest.mark.parametrize("route", [True, False])
+def test_a_crossing_that_only_vacuum_reaches(tmp_path, route):
+    """Two rarefactions, but where vacuum forms SL = uR + aR > 0 > uL - aL = SR. The proof side by side covers the states without
+    vacuum. In a file without a vacuum route the others reach the estimator: the entry path with both clips is not empty."""
+    with open(os.path.join(own.STRUCT, "map.json")) as f:
+        pieces = {n: x if route or not n.startswith("vacuum") else "none" for n, x in json.load(f)["pieces"].items()}
+    path = own.solver(tmp_path, own.c_file(FAN, TURNED), face=[(CALL, CLIP), *(() if route else (NO_ROUTE,))], pieces=pieces)
+    m = mapping.load(str(path))
+    S, J = reading.read(m, 0), w.reading_of(m, 0, str(tmp_path))
+    J["S"] = S
+    got = [w._empty(J, S, "entry", (), i, p, False) for i, p in enumerate(J["entry"]["paths"])]
+    print(got, J.get("by sides"))
+    assert J.get("by sides"), "the proof without vacuum is not reached: the test shows nothing"
+    k, = J["by sides"]
+    WL, WR = (Q(1), Q(-10), Q(0), Q(1)), (Q(1), Q(10), Q(0), Q(1))
+    if route:
+        assert got[k] is True
+        return
+    r = sp.read_at(S, sp.entry_env(S, WL, WR), WL, WR)
+    taken = w.joined(J, sp.entry_env(S, WL, WR))["path"]
+    print(float(r["SL"]), float(r["SR"]), taken)
+    assert got[k] is not True and taken == k and r["SL"] > 0 > r["SR"]
 
 
 def q_only(text):
