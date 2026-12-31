@@ -333,6 +333,14 @@ because the last one wins. It is the audited build itself only if that build nei
 `-fno-signed-zeros`, alone or through a flag that implies it, such as `-ffast-math`. *The same output* means the same bits
 (either zero is accepted), or inf or NaN in both.
 
+*The flags of the two builds.* The audited build has the flags that the mapping gives under "build". Without them it has
+`-O2 -ffp-contract=off -fno-builtin-pow -fno-builtin-powf -fno-strict-aliasing -w` and then the mapping's `cflags`. The IEEE
+build has the same flags and then the two above. *Contraction* of a product and a sum into one operation (FMA) is off in both: of
+the flags for it the mapping may only give `-ffp-contract=off`, and `-ffp-contract=fast`, `-Ofast`, `-ffast-math`, `-mfma` and
+`-march=...` are refused. If "build" does not say `-ffp-contract=off`, gcc may allow contraction, but on x86-64 it has no
+instruction for it without `-mfma` or `-march`, so none is made. This last step does not hold on machines where FMA is part of the
+basic instructions, such as ARM64: there the mapping must say `-ffp-contract=off`.
+
 1. *Our reading meets no inf or NaN at any step.* The audited build must give the same bits (either zero is accepted).
    Otherwise the audit is blocked until the difference is explained. If the IEEE build gives inf or NaN there, the witness
    does not count: UNKNOWN, both outputs reported.
@@ -510,8 +518,9 @@ places where a computed number meets the constant only for inputs far from it.
   a linearised P the gases must be moving apart. A path that needs P < f and colliding gases is then empty.
 - *What it cannot show.* If a pressure is exactly f, the floor can act and p0 is not below that pressure: such paths can be
   reached, and they stay open until a state is run. All of this is about real numbers. Rounding may still lead a state to a
-  path shown empty, for instance where two pressures are nearly equal, and the verdict says that this is not covered. It
-  may say that rounding is covered only with a proof about the float operations of the C themselves. The proofs also speak
+  path shown empty, for instance where two pressures are nearly equal, and so may underflow and overflow, which are something
+  else than rounding (see below). The verdict names all three as not covered. It may say that they are covered only with a
+  proof about the float operations of the C themselves. The proofs also speak
   only of states where every formula is defined. If a root has a negative base or a divisor is 0, the C gets NaN or inf, a
   comparison with NaN is false and the else branch is taken. That is not rounding and is not covered either, and the verdict
   says so. Rule 5 skips such inputs when hits are counted.
@@ -521,7 +530,8 @@ places where a computed number meets the constant only for inputs far from it.
   the float value included, can be shown empty; that belongs to the rounding below, and is not covered.
 - *What a TESTED row of (ii-a) rests on.* Two different things: paths that were run, and paths that were never run but are
   empty over the reals. The report gives both counts for each direction and piece, and calls the second "never run, empty over
-  the reals".
+  the reals". Paths that are empty for every float are in the second count too, since they are also empty over the reals; the text of
+  the verdict lists them on their own.
 - *What stays open, and why.* In the record of a run, "open paths" lists every open path of every piece, with its fixed
   arguments, its number and one of four causes: "time limit", "memory limit", "no proof found", or "error" for a proof that
   stopped with an exception, whose text is given. "scans" has an entry for each scan: whether it stopped at its time limit, whether the code
@@ -602,8 +612,15 @@ places where a computed number meets the constant only for inputs far from it.
   the branch `ps <= high`. In four of its changed cases only the 8 paths with the changed condition are asked. `empty_control.py`
   asks the prover about paths that states do hit.
 - *What this limits.* What we say about the compiled code. H1-H15 are statements over the reals about the formulas as we
-  read them, so rounding does not change their verdicts. That the compiled code computes these formulas is tested only on
+  read them, so rounding, underflow and overflow do not change their verdicts, and their verdicts say nothing about states that
+  floats take to a path that is empty over the reals. That the compiled code computes these formulas is tested only on
   the paths that were run; for a path only shown empty it is not tested.
+- *Limits of the rules added on 31 December 2026.*
+  - The proof for two rarefactions, side by side, is for g = 5/3 only. For another g the code makes the proof for that g or gives none.
+  - That a floor on p* only raises p*, and so only moves the speeds outward, is argued and not proved.
+  - There is no search for overflow, only for underflow.
+  - The split of a product into its factors is not used for the paths of the entry function.
+  - "Floats reach it", for a path that only skipped states take, is said of our reading. It was not compared with the compiled C.
 
 **(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
 mismatch is a wiring fault in the code: FAULT, with the state. The states of (ii-a) and (ii-b) must have different normal
@@ -1063,13 +1080,17 @@ memory ran out first, and because the record was written only at the end.
 
 *What is measured.* The resident memory of the judge's process (`/proc/self/statm`), at every 0.1 s of its CPU time, by a timer
 beside those of the time limits. It is the memory of the whole process, since the objects of one proof cannot be told from
-those that others share.
+those that others share. So neither limit below is a limit for one proof: what earlier steps left in memory counts too.
 
 *Two limits.* Four judges must fit into 31 GB, with room for the system and the compilers. That gives 6 GB for each, in
 all. This hard limit is set in the kernel, on the address space (`RLIMIT_AS`), which is never smaller than the resident
 memory. The soft limit is two thirds of it, 4 GB, and the timer looks after it. A process that already has a smaller hard
 limit keeps it, and gets two thirds of that one as its soft limit. The numbers come from the machine and not from any file
-we judged.
+we judged. So the soft limit is two thirds of the smaller of 6 GB and an existing kernel limit: 4 GB in a full run, 2.67 GB in a
+test run under a kernel limit of 4 GB. Verdicts from a run under such a smaller limit are never compared with scored ones.
+
+*Known gap.* One long call into C that stays below 6 GB is stopped by neither the limit of memory nor the limits of time until it
+ends.
 
 *Why both.* A handler of a signal runs only between two steps of the interpreter. One long call into C, such as a power of an
 integer, is not interrupted: it can grow past the soft limit until it ends or an allocation fails at the hard limit. Python
@@ -1096,7 +1117,18 @@ computed again: what is infeasible, how an integer splits, the states after a co
 is complete. Nothing that is data and only looks like a cache is dropped (`J["cache"]` in `wiring.py` holds the inputs that
 the pieces got). If the memory is above half the soft limit when a step begins, and a quarter above what the
 last drop left, the caches are dropped as well. So a stop
-can cost a later proof time, but cannot change what it shows.
+can cost a later proof time, but cannot make it show something false.
+
+*The order of the proofs.* An UNKNOWN by the limit of memory may depend on what was proved before it: tables, readings and states
+that are data stay, and Python does not give all freed memory back. A proof that ends just below the soft limit when it runs alone
+may then be stopped after others. This can turn a verdict into UNKNOWN, or into BLOCKED if the test of a planted mistake is stopped,
+but never into VERIFIED. The record gives the order of the proofs.
+
+*The searches added on 31 December 2026* (order of the conditions, speeds side by side, small sizes, exact zeros of the speeds) are
+steps with both limits like the others: 60 CPU seconds for the conditions of one path, 300 for a search. A stopped comparison of
+the order leaves the path to the other proofs. A stopped search at small sizes keeps the states it had found, and they go through
+the same comparison with the C as all others. A stopped search for exact zeros of the speeds keeps none, since it gives its states
+only at the end; the other states are judged all the same. The stop is written into the record with its cause.
 
 *Why not a child process for each proof.* A child gives its memory back for certain. But the proofs share their caches, the
 tables of nodes, the readings and the states of the searches, and a child's additions are lost or have to be sent back.
@@ -1111,8 +1143,20 @@ roles or a block can still withdraw it. The key "directions" is missing until th
 `"complete": true`. `records.read` refuses a record that is not complete, and everything here that reads a record uses it.
 Records without the key are older: they were written only at the end.
 
-*In the record of a run*: the two limits, and for each property the peak of the resident memory while it was proved and searched.
-One line for each goes to stderr when it is done.
+*In the record of a run*: the two limits in force and the standard ones (4 and 6 GB), whether they are the same, and for each property
+the peak of the resident memory while it was proved and searched. One line for each goes to stderr when it is done. Also the order of
+the proofs within the file, the number of judges that ran side by side (from the environment variable `JUDGE_JOBS`, "not told"
+without it), the swap space (`/proc/swaps`), and sympy's version and its ground types. The judge refuses to start unless the ground
+types are Python's own: with gmpy2 an allocation that fails aborts the process and no `MemoryError` is raised.
+For each file the record also has how many paths were hit, shown empty, and neither, summed over directions and pieces.
+
+*Rule for scored runs.*
+- UNKNOWN by the limit of memory: no rerun.
+- The whole judge was killed on a file: the file is not audited, and there is no rerun. The one exception: the kernel log shows an
+  out-of-memory kill of the judge AND gives the judge's own resident size as below 6 GB. Then there is one rerun, alone on the
+  machine. If the size is not in the log, there is none.
+- The result of the rerun stands, whatever it is. Both are kept.
+- The kernel log of every scored run is kept.
 
 *Measured, after the code was written.* How far above the soft limit the process got before it was stopped, with soft limits of
 0.5 and 1 GB: 34 MB while a polynomial grew, 40 to 55 MB while a list of lists grew, and 390 and 650 MB while one list was

@@ -17,7 +17,7 @@ with the count (from 4096 on, "at least"); loops, `long double`, `switch`, `goto
 | | read | refused, with the line |
 |---|---|---|
 | by value | `double x`, `float x`; `int d` if the job fixes it, or a known integer as argument | other types, wrong number of arguments |
-| arrays | of `double` or `float`: parameters `double *f`, `double u[]`, `double u[3]`, with or without `const`; `u[2]`, `u[d]`, `u[1 - d]` | an index that is not a known integer or is outside the size, local arrays, `u + 1`, `&u[1]` unless it is an argument, `u++`, `[N]` unless `N` is a literal, `[static 3]`, two indices, writing through `const` |
+| arrays | of `double` or `float`: parameters `double *f`, `double u[]`, `double u[3]`, with or without `const`; local arrays `double v[3];` and `double v[3] = {...};` with one size written as a number (or left out before a list); `u[2]`, `u[d]`, `u[1 - d]` | an index that is not a known integer or is outside the size, every other local array (`static`, of `int` or structs, two sizes, a size that is no literal), `u + 1`, `&u[1]` unless it is an argument, `u++`, `[N]` unless `N` is a literal, `[static 3]`, two indices, writing through `const` |
 | structs | members `double`, `float`, struct, `double u[3]`, `float u[3]`, also mixed: `s->u[d]`, `s.u[1]` | a whole array member as argument, `t = *s`, any other member type |
 | integers | `int` locals, literals, `+ - * %` with C's sign; to `double` or `float` only where C converts | `/`, `% 0`, overflow, a value not known on some path, `++`, `%=`, a double or float made an `int` |
 | scalar pointers | `*s = ...`, `&x` of a `double` or `float` local | `*s` read before it is set, the same local passed twice, `&` of anything else but an array element (next row) |
@@ -41,6 +41,12 @@ or one of them not, is refused. Without it a non-`const` array that is never wri
 path writes it; it can be both. A struct that is written to must not be read first. Every path must write every output;
 otherwise the function is refused, naming the element and the path, also where C would keep the old value. If one element of
 `double f[3]` is written, all three must be. Of an array without a size, only the elements that are written are outputs.
+
+**Two limits of what is read.** For `&a[i]` on an array parameter without a size (`double *a`, `double a[]`) the reader has no upper
+bound to compare `i` with: it refuses a negative `i`, and an `i` outside a size that is written in the C, and nothing else.
+Whether the callers' array is long enough is not checked. The list of the places where a call that writes may stand (row
+"own calls") is argued from the order of evaluation in C11 (the sequence points of its Annex C). It is not tested against
+compilers: a test on some compilers could not show that another one must keep the order.
 
 **Overlap.** The formulas take every pointer parameter as memory of its own. When a path reads or writes through one
 pointer after writing through another, that can be false, and the result lists the pair under `assumes`; `branches.py` and
