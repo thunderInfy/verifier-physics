@@ -494,8 +494,8 @@ places where a computed number meets the constant only for inputs far from it.
   empty over the reals. The report gives both counts for each direction and piece, and calls the second "never run, empty over
   the reals".
 - *What stays open, and why.* In the record of a run, "open paths" lists every open path of every piece, with its fixed
-  arguments, its number and one of three causes: "time limit", "no proof found", or "error" for a proof that stopped with an
-  exception, whose text is given. "scans" has an entry for each scan: whether it stopped at its time limit, whether the code
+  arguments, its number and one of four causes: "time limit", "memory limit", "no proof found", or "error" for a proof that
+  stopped with an exception, whose text is given. "scans" has an entry for each scan: whether it stopped at its time limit, whether the code
   has more constants than we start at, and what was left out. The causes are set where the proof or the scan stops. No
   verdict depends on them. A check (ii-a) that could not run has none of these fields, only its reason.
 - *A path shown empty can still be taken by the compiled code, through rounding.* We saw it in four rehearsal files: 79
@@ -953,6 +953,64 @@ the box.
 A vacuum test without its factor 2 fires too early. V1 does not see it, because those states do not form vacuum: H3 judges
 them. None of these mistakes breaks V3 in exact arithmetic. In float the wrong sign in the sound speed does: it takes a
 power of a negative number.
+
+## Limits of memory, and the record as it comes
+
+Fixed on 31 December 2026, before the code. Time limits (`clock.py`): 60 CPU seconds for a path in a proof, 300 for a proof
+or a search, and ten times as many seconds of clock time behind each. A run could still end without any record, because the
+memory ran out first, and because the record was written only at the end.
+
+*What is measured.* The resident memory of the judge's process (`/proc/self/statm`), at every 0.1 s of its CPU time, by a timer
+beside those of the time limits. It is the memory of the whole process, since the objects of one proof cannot be told from
+those that others share.
+
+*Two limits.* Four judges must fit into 31 GB, with room for the system and the compilers. That gives 6 GB for each, in
+all. This hard limit is set in the kernel, on the address space (`RLIMIT_AS`), which is never smaller than the resident
+memory. The soft limit is two thirds of it, 4 GB, and the timer looks after it. A process that already has a smaller hard
+limit keeps it, and gets two thirds of that one as its soft limit. The numbers come from the machine and not from any file
+we judged.
+
+*Why both.* A handler of a signal runs only between two steps of the interpreter. One long call into C, such as a power of an
+integer, is not interrupted: it can grow past the soft limit until it ends or an allocation fails at the hard limit. Python
+then raises `MemoryError`, which we treat like the soft limit, with the hard limit in the text. A C library that aborts when
+it gets no memory would end the process, so none may be under the proofs: the polynomials and integers are Python's own. The
+record written so far survives that too.
+
+*What a stop does.* It ends the innermost step that has a limit: one path of a proof, one proof of a whole property, one search for
+witnesses, one check of the joining, or one proof on one path of the estimator. Its text is "memory limit of 4 GB reached".
+From there on it is treated as a stop by the time limit:
+- A path or a property whose proof was stopped is UNKNOWN, never VERIFIED. A path whose proof of emptiness was stopped is open,
+  with the cause "memory limit"; it is never "empty" and never left out.
+- The search for witnesses still runs after a stopped proof. A search that is stopped keeps the witnesses it found, and its
+  message is in the notes of the property.
+- A check of the joining that is stopped is UNKNOWN, or BLOCKED if it had already met a state where our reading is not the C.
+  Then (ii-a) is not TESTED and nothing is VERIFIED. A stop inside the test of a planted mistake leaves the plant missed,
+  which blocks, or, if it ends the whole row of plants, makes that row UNKNOWN: the row then says that the plants were
+  not tested.
+- A stop outside every step ends the direction: all its properties are UNKNOWN.
+
+*The next proof.* After a stop the memory must come down, or every later proof would start at the limit. The stack of the
+stopped step is cleared and the caches are dropped, each one whole. A cache here only keeps results that would be
+computed again: what is infeasible, how an integer splits, the states after a condition. An entry is put in when its result
+is complete. Nothing that is data and only looks like a cache is dropped (`J["cache"]` in `wiring.py` holds the inputs that
+the pieces got). If the memory is above half the soft limit when a step begins, the caches are dropped as well. So a stop
+can cost a later proof time, but cannot change what it shows.
+
+*Why not a child process for each proof.* A child gives its memory back for certain. But the proofs share their caches, the
+tables of nodes, the readings and the states of the searches, and a child's additions are lost or have to be sent back.
+It would also make a new kind of failure (a child that dies
+without a word) in every proof. We take the child's one advantage, a kernel limit, for the process as a whole.
+
+*The record as it comes.* The output file is written when the mapping is read, after the joining, after each property and after each
+direction: to a temporary file beside it, which then replaces it, so at each moment the file is whole. Until the end it has
+`"complete": false`, the names that are "open", the finished directions under "finished directions", and the current one under
+"in progress". There each verdict is called "provisional verdict", because a refused piece, a disagreement in the
+roles or a block can still withdraw it. The key "directions" is missing until the last write, which has
+`"complete": true`. `records.read` refuses a record that is not complete, and everything here that reads a record uses it.
+Records without the key are older: they were written only at the end.
+
+*In the record of a run*: the two limits, and for each property the peak of the resident memory while it was proved and searched.
+One line for each goes to stderr when it is done.
 
 ### Running the tests
 
