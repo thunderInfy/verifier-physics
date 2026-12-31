@@ -494,10 +494,10 @@ They cost time only.
 *Which states.* A density, a pressure or both are put at the constant, at the numbers of the C type just below and above
 it, and within a small ratio of it: in one cell with the other at an ordinary ratio, and in both cells. From there we scan
 in uR - uL as before, and with both cells near the constant we also try velocity differences of the size of a rounding.
-*Order and cost.* The old scan runs first, with the same states, draws and time limit. If a path is then still sought, the
-constants are taken in turn, those of the estimator first, with a time limit of their own of the same length (120 s for a
-direction). The first 8 different constants are used; more would leave each too little time. The row names the constants
-used, those left out, and those the time did not reach.
+*Order and cost.* The old scan runs first, with the same states and draws. If a path is then still sought, the
+constants are taken in turn, those of the estimator first, with a number of runs of their own ("Searches and the load of the
+machine"). The first 8 different constants are used; more would leave each too few runs. The row names the constants
+used, those left out, and those the runs did not reach.
 *What it can show.* A hit counts as before: the state gets past the conditions of the entry function, reaches the estimator, and
 goes through the same bit for bit comparison. A path whose states were all turned away by the entry function is still sought.
 *What it cannot show.* A path that is not hit stays "not hit", however many states were tried; the scan never calls a path
@@ -534,7 +534,7 @@ places where a computed number meets the constant only for inputs far from it.
   the verdict lists them on their own.
 - *What stays open, and why.* In the record of a run, "open paths" lists every open path of every piece, with its fixed
   arguments, its number and one of four causes: "time limit", "memory limit", "no proof found", or "error" for a proof that
-  stopped with an exception, whose text is given. "scans" has an entry for each scan: whether it stopped at its time limit, whether the code
+  stopped with an exception, whose text is given. "scans" has an entry for each scan: what ended it, whether it stopped at its safety limit, whether the code
   has more constants than we start at, and what was left out. The causes are set where the proof or the scan stops. No
   verdict depends on them. A check (ii-a) that could not run has none of these fields, only its reason.
 - *Conditions that contradict each other by order alone.* **Added 31 December 2026, before its code.** Before any other proof,
@@ -1075,8 +1075,8 @@ power of a negative number.
 
 ## Limits of memory, and the record as it comes
 
-Fixed on 31 December 2026, before the code. Time limits (`clock.py`): 60 CPU seconds for a path in a proof, 300 for a proof
-or a search, and ten times as many seconds of clock time behind each. A run could still end without any record, because the
+Fixed on 31 December 2026, before the code. Time limits (`clock.py`): 60 CPU seconds for a path in a proof, 300 for a proof,
+a safety limit for a search (next section), and ten times as many seconds of clock time behind each. A run could still end without any record, because the
 memory ran out first, and because the record was written only at the end.
 
 *What is measured.* The resident memory of the judge's process (`/proc/self/statm`), at every 0.1 s of its CPU time, by a timer
@@ -1131,7 +1131,7 @@ proof was stopped. With 85, 86 and 87 MB there was no difference. So the verdict
 of a full run is far above what this code needs, about 230 MB in the whole judge.
 
 *The searches added on 31 December 2026* (order of the conditions, speeds side by side, small sizes, exact zeros of the speeds) are
-steps with both limits like the others: 60 CPU seconds for the conditions of one path, 300 for a search. A stopped comparison of
+steps with both limits like the others: 60 CPU seconds for the conditions of one path, the safety limit for a search. A stopped comparison of
 the order leaves the path to the other proofs. A stopped search at small sizes keeps the states it had found, and they go through
 the same comparison with the C as all others. A stopped search for exact zeros keeps its states too. They are judged with the
 others, and all who use them (H12, H13 and H15 in both parts) take this list: the search is made once per direction and is not begun
@@ -1252,3 +1252,42 @@ compiled code can still compute a tiny number that is not 0, because its own ste
 - A hit is only a new state. It joins the states found by solving, with no other standing: rule 6 must show it on the compiled C,
   and it gets its class like the others. No hit proves nothing.
 - A formula without an exact zero has no state to start from, so there is no try and no hit.
+
+## Searches and the load of the machine
+
+Fixed on 31 December 2026, before the code. No hit, witness or verdict may depend on how busy the machine is. CPU seconds are not
+enough for that: the same work takes more of them when other jobs share the caches. The only exception is a proof: whether it
+ends within its limit may depend on the load, and then the answer is UNKNOWN on one side and decided on the other, never two decided
+answers that differ.
+
+*The scan* (`scan.py`; it had 120 CPU seconds). `Scan.run` and `Scan.at_constants` each stop at a fixed number of runs, **400,000**,
+the same for every file. A run is one state given to the estimator; the states taken over from the other direction count too. The other
+ends stay: 15 rounds or turns without a new path, and every path hit. The number, the seeds (5 and 6) and the order of the states are
+constants of the judge. The record gives the number asked for, the number done, and what ended the scan.
+The reason for the number: the largest count that any recorded development run reached is 317,963, so no file is scanned less than
+before. It is not chosen from the paths it hits. If a file is too slow with it, we report the time and do not lower the number.
+
+*Safety stop.* 1,200 CPU seconds for each scan. When it is reached the result stands, and the record says so and that the list of hits
+may not repeat.
+
+*The other searches* are finite already and need no new number. They have a safety limit of their own, `clock.SEARCH`, apart from the
+limits of the proofs and well above the slowest search with four judges side by side: 3,600 CPU seconds. These are the searches
+for witnesses, the comparison of the joined reading with the compiled function, the search at small sizes (its count of 20,000 runs
+stays), the search for exact zeros, and every other step that yields states, hits or witnesses. The record names the search when the limit is
+reached. A limit of memory stops a search as before.
+
+*What a stopped search leaves.* All that it had found is kept and used. A confirmed witness is never thrown away. This holds for the
+search for exact zeros too, whose states are judged like those of a finished search.
+
+*What one search may take from another.* Nothing that depends on time.
+- The scan of the second direction gets the states found in the first, which are the same in every run unless the first scan met its safety
+  stop. In that case the entry of the second scan says so.
+- It does not get the list of paths that the first direction showed empty. That list comes from proofs with a time limit, and the
+  scan used to stop earlier when only such paths were left.
+- The pool of random states is shared by all searches for witnesses. A state drawn when a search is stopped is drawn again by the next
+  one, so the pool is the same wherever the stop fell.
+- The search at small sizes leaves out the paths whose conditions contradict each other by order alone, a proof with a limit. Its
+  states and their order do not depend on that list. If the proof is stopped, the search goes on longer for a path that is most likely
+  empty, and what it finds for the others is the same.
+- The class of a witness at an exact zero may rest on (ii-d), a proof. If that proof is stopped, the class, and with it the order in
+  which witnesses are named, can differ. The list of witnesses and the verdict do not.
