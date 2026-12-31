@@ -28,6 +28,7 @@ import pieces as pc  # noqa: E402
 import proofs  # noqa: E402
 import reals as R  # noqa: E402
 import scan  # noqa: E402
+import sides  # noqa: E402
 import witness  # noqa: E402
 from cvalues import Refused, exact_path, exact_view, nearest, place  # noqa: E402
 from evaluate import FLAGS, Compiled  # noqa: E402
@@ -529,6 +530,8 @@ def as_joined(J, given, S=None, ordered=False):
         said += f"; estimator paths {scanned['empty']} are shown empty over the reals, which does not cover rounding, nor states where a formula is undefined ({who})" + _assumed(J, S, scanned["empty"])
     if unreached:
         said += f"; entry paths {unreached} are shown empty over the reals, which does not cover rounding, nor states where a formula is undefined"
+        if some := [k for k in unreached if k in J.get("by sides", {})]:
+            said += f" (paths {some}: the speeds cannot cross, shown side by side for g = {J['by sides'][some[0]]} only)"
     said += others
     out = {"tested": tested, "skipped": skipped, "paths": counts, "paths of the entry": CUT, "open": J.get("open", {}), "scan": scanned,
            "open paths": causes, "scans": scans, "counts": numbers}
@@ -801,6 +804,11 @@ def _empty_after_estimator(J, S, k, conds, path, s, floors):
 
     for states, what in (("novac", ""), *(() if no_vacuum(J, S, s) else (("vac", " with vacuum"),))):
         empty, why = timed(J, f"entry path {k}: (ii-a) empty{what}", lambda: all(_no_state(S, e, 0, s, states) for e in paths()), PROOF)
+        if not empty and states == "novac":         # "Speeds that cannot cross, shown side by side"
+            empty, _ = timed(J, f"entry path {k}: (ii-a) empty, side by side",
+                             lambda: all(sides.no_state(S, e["paths"][0]["conds"]) or _no_state(S, e, 0, s, states) for e in paths()), PROOF)
+            if empty:
+                J.setdefault("by sides", {})[k] = S["g"]
         if not empty:
             return Reason(left + (f": {why}" if why else ""), why)
     return True
