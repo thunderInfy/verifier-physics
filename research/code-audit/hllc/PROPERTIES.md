@@ -467,6 +467,23 @@ goes through the same bit for bit comparison. A path whose states were all turne
 empty. It misses constants that only appear inside a longer expression (`p0 < 0.01*pL`), those passed in as arguments, and
 places where a computed number meets the constant only for inputs far from it.
 
+**Added 31 December 2026, after the rehearsal files were seen, before the audited code was:** a path of the estimator is
+"shown empty" only by a proof that its conditions contradict each other. That no state was found is never a reason.
+
+- *What is assumed.* rho > 0 and p > 0 in both cells, and the conditions under which the entry function calls the estimator,
+  read from its own paths. If it returns early for p below a constant, the proof covers only states with p at or above it,
+  and the verdict names these conditions. A floor that is only declared in the mapping is never assumed.
+- *Constants.* If a condition compares with a positive constant, such as a floor on the guessed pressure p0, the lower
+  pressure is taken above, at and below that constant, and each case needs its own proof. The constants come from the
+  conditions; the prover has none of its own. Other splits and inequalities may be used if they hold for all positive
+  numbers and their proof is written beside them.
+- *What it can show.* Take p0 = max(f, P) with both pressures at least f. If P < f then P is below both pressures, and with
+  a linearised P the gases must be moving apart. A path that needs P < f and colliding gases is then empty.
+- *What it cannot show.* If a pressure is exactly f, the floor can act and p0 is not below that pressure: such paths can be
+  reached, and they stay open until a state is run. All of this is about real numbers. Rounding may still lead a state to a
+  path shown empty, for instance where two pressures are nearly equal, and the verdict says that this is not covered. It
+  may say that rounding is covered only with a proof about the float operations of the C themselves.
+
 **(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
 mismatch is a wiring fault in the code: FAULT, with the state. The states of (ii-a) and (ii-b) must have different normal
 and transverse velocities, both directions, and sampling positions other than 0.
