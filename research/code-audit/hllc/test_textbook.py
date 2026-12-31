@@ -2,6 +2,7 @@
 
     uv run --with sympy==1.13.3 pytest -q research/code-audit/hllc/test_textbook.py
 """
+import math
 import pathlib
 import sys
 from fractions import Fraction as Q
@@ -176,6 +177,37 @@ def test_floor_on_p0():
         taken = [c for c in cases if adaptive.branch(*adaptive.sides(*c)) == "shocks"]
         assert len(taken) > 50 and all(t.BASE.linear(*t.BASE.sides(*c)) >= f for c in taken)
         assert all(chosen(*c) == adaptive(*c) for c in cases)
+
+
+def test_floor_equal_to_the_lower_pressure():
+    """Code that chooses the adaptive branch by max(f, P). At f = pmin the branch changes where P < pmin, the speeds only if
+    the two-rarefaction p* is above pmin; for f < pmin nothing changes."""
+    adaptive, g = t.ACCEPTED[3], Q(5, 3)
+
+    def speeds(left, right, f):
+        L, R = ((*x, Q(math.sqrt(g * x[2] / x[0]))) for x in (left, right))
+        p, lo, hi = t.BASE.linear(L, R), min(L[2], R[2]), max(L[2], R[2])
+
+        def branch(x):
+            return "linearised" if hi <= 2 * lo and lo <= x <= hi else "rarefactions" if x < lo else "shocks"
+        al, ar, z = float(L[3]), float(R[3]), 0.2
+
+        def ps(x):
+            if branch(x) == "linearised":
+                return float(x)
+            if branch(x) == "rarefactions":
+                return ((al + ar - float(R[1] - L[1]) / 3) / (al / float(L[2])**z + ar / float(R[2])**z))**5
+            G = [math.sqrt(0.75 / float(s[0]) / (max(0, float(x)) + float(s[2]) / 4)) for s in (L, R)]
+            return (G[0] * float(L[2]) + G[1] * float(R[2]) - float(R[1] - L[1])) / sum(G)
+        assert adaptive.branch(L, R) == branch(p)
+        return [(branch(x), max(ps(x), float(L[2])), max(ps(x), float(R[2]))) for x in (p, max(f, p))]
+    moves = (Q(1, 4), Q(-1, 2), Q(1, 4)), (Q(1, 8), Q(1, 2), Q(5, 8))
+    a, b = speeds(*moves, Q(1, 4))
+    assert (a[0], b[0]) == ("rarefactions", "shocks") and abs(a[1] - b[1]) > 0.005
+    a, b = speeds(*moves, Q(249, 1000))
+    assert a == b
+    a, b = speeds((Q(1), Q(-1), Q(1)), (Q(1), Q(1), Q(1)), Q(1))
+    assert (a[0], b[0]) == ("rarefactions", "linearised") and a[1:] == b[1:]
 
 
 # Speeds clipped at zero.

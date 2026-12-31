@@ -608,6 +608,18 @@ matter, because p0 sits in the weights of the two-shock pressure.
   pressures at least f).
 - *Adaptive*: it cannot act if f <= pmin. The two-shock branch is taken only if P >= pmin, so max(f, P) = P there. TESTED at
   the same states: no change. If f > pmin it can act: rule 7.
+  **Corrected 31 December 2026: it cannot act if f < pmin.** "f <= pmin" is right only for code that chooses the branch by P
+  itself and puts the floor in the weights, which is what was tested. Code may also choose by the floored value max(f, P).
+  For f < pmin that is the same choice: P < pmin exactly if max(f, P) < pmin. At f = pmin it is not. If P < pmin, then
+  max(f, P) = pmin, and the code takes the linearised branch with p* = pmin (pmax/pmin <= 2) or the two-shock branch with
+  p0 = pmin, where P asks for two rarefactions. The *branch* changes at each such state. The *speeds* depend on p* only
+  through max(p*, pL) and max(p*, pR), so they stay the same if both values of p* are at most pmin, and else they change
+  unless the two values agree there. TESTED in doubles at 66013 random states with g = 5/3, f = pmin and P < f: the speeds
+  are the same at all 53355 states where the two-rarefaction p* is at most pmin, and change at all 12658 others. With
+  f = 0.999 pmin nothing changes at any of 189288 states. One that changes: (rho, u, p) = (0.25, -0.5, 0.25) and
+  (0.125, 0.5, 0.625), f = 0.25: P = 0.2417, p* = 0.3051 by two rarefactions and 0.3136 by two shocks with p0 = f, SL = -1.9001
+  and -1.9162. For f = pmin both verdicts of rule 7 are given, as for f > pmin. No code of the judge used "<=": the estimate
+  "adaptive, p0 is at least f" puts the floor in the weights only, and `empties.py` splits at pmin = f.
 
 *Constants.* Stored constants are read as exact rationals (rule 5). A limit Q other than 2 in the adaptive choice is FACT
 "variant", with its value. A different exponent, or a different factor in q, is "other speeds".
