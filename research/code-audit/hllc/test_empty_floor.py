@@ -2,7 +2,11 @@
 
 The estimators are ours. In each the same proof has to close paths that are empty, and leave open those that a state reaches
 after a small change: no guard in the entry function, another comparison, another coefficient. Every path shown empty is also
-tried with many states: at the constant, beside it, and ordinary ones."""
+tried with many states: at the constant, beside it, and ordinary ones.
+
+This is a cut version, to keep it short. The estimator with the floor has 16 of its 56 paths: the branch `ps <= high` is taken
+out (`TWO`). In four changed cases ("no guard", "guard lower than the floor", "guard turned", "coefficient turned") the prover is
+asked only about the 8 paths that have the changed condition (`ASKED`). The other paths are not tested here."""
 import functools
 import math
 import os

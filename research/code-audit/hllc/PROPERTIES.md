@@ -502,6 +502,11 @@ places where a computed number meets the constant only for inputs far from it.
   are explained by rounding, the float value of 1e-6 included. The two sides of a condition that rounding turned differ
   by up to 3e-7 of their size, and not all of these states are near the floor. This supports the prover. It does not bound
   how many such paths the scan missed: a path called empty that no state hit could be one of them.
+  `empty_control_scan.py` makes the same comparison for every state that the scan keeps for such a path (at most two from each
+  part of the scan). One state that is not explained by rounding would mean that the prover is wrong.
+- *How the proofs are tested.* `test_empty_floor.py` is a cut version: 16 of the 56 paths of its estimator with a floor, without
+  the branch `ps <= high`. In four of its changed cases only the 8 paths with the changed condition are asked. `empty_control.py`
+  asks the prover about paths that states do hit.
 - *What this limits.* What we say about the compiled code. H1-H15 are statements over the reals, and their verdicts do not
   depend on it.
 
