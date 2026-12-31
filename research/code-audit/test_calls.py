@@ -119,7 +119,7 @@ REFUSED = [
     ("write inside an expression", on("double x, double *f", "double t = 1.0; f[0] = t + w(x, &t);", ADD), {}, "write through a pointer in w"),
     ("deeper write inside an expression", on("double x, double *f", "f[0] = 1.0 + v(x, f);",
                                              ADD + " static double v(double x, double *o) { return w(x, o); }"), {}, "write through a pointer in v, called inside"),
-    ("write inside a condition", on("double x, double *f", "if (w(x, f) && x > 0.0) f[0] = 2.0;", ADD.replace("double w", "int w").replace("return x", "return 1")),
+    ("write inside a condition", on("double x, double *f", "if (w(x, f) + 1 && x > 0.0) f[0] = 2.0;", ADD.replace("double w", "int w").replace("return x", "return 1")),
      {}, "write through a pointer in w"),
     ("no value on one path", on("double x, double *f", "f[0] = h(x);", "static double h(double x) { if (x > 0.0) return x; }"), {}, "h returns no value here"),
     ("recursion", on("double x, double *f", "f[0] = h(x);", "static double h(double x) { return h(x); }"), {}, "nested more than 20 deep"),
@@ -326,7 +326,7 @@ STILL_REFUSED = {  # name: (text, opaque, message)
     "opaque without a body": (twice("void g(const double p[2], double f[2]);", params="double w[2]"), ("g",), READ),
     "opaque further down": (twice(CALLED + "\nstatic void k(const double *a, double *b) { b[0] = a[1]; g(a, b); }", "k(w, w);", "double w[2]"), ("g",), READ),
     "an offset": (twice(CALLED, "g(w + 1, w);"), (), NAMED),
-    "an offset by address": (twice(CALLED, "g(&w[1], w);"), (), NAMED),
+    "an offset by address": (twice(CALLED, "g(&w[1], w);"), (), "index 1 on p, which points to one element of an array here"),
     "partial overlap": (twice(CALLED, "g(w, w + 1);"), (), NAMED),
     "partial overlap by a local pointer": (twice(CALLED, "double *q = w + 1; g(w, q);"), (), "line 7"),
     "both written": (twice("static void g(double *p, double *f) { f[0] = p[1]; p[1] = f[0]; }"), (), WRITTEN),
@@ -355,7 +355,7 @@ STILL_REFUSED = {  # name: (text, opaque, message)
     "restrict on the caller's own parameter": (twice(CALLED, params="double *restrict w"), (), "parameter w of f is not a double"),
     "unset before it is read": (twice(CALLED, "double v[2]; g(v, v); w[0] = v[0];"), (), "value read before it is set"),
     "inside an expression": (twice("static double g(const double *p, double *f) { f[0] = p[1]; return p[0]; }", "w[1] = 1.0 + g(w, w);"), (), "write through a pointer in g"),
-    "in a condition with more": (twice("static int g(const double *p, double *f) { f[0] = p[1]; f[1] = p[0]; return 1; }", "if (g(w, w) && w[0] > 0.0) w[1] = 2.0;"), (),
+    "in a condition with more": (twice("static int g(const double *p, double *f) { f[0] = p[1]; f[1] = p[0]; return 1; }", "if (g(w, w) > w[0]) w[1] = 2.0;"), (),
                                  "write through a pointer in g"),
 }
 

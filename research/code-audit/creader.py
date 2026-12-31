@@ -9,7 +9,15 @@ Accepted: local doubles, structs of doubles (nested structs and arrays in them t
 statement, an initial value or a returned value (see `_assigned`), `+= -= *= /=`,
 + - * /, unary minus, casts to double, `sqrt`, `fabs`, `fmin`, `fmax`, file-scope `static const double`, calls to other
 functions of the source files as a statement or inside an expression, `return` as the last statement. Parameters:
-numbers by value, pointers to structs, and `double *f` or `double u[3]`; `*f` is `f[0]`. `&x` of a local is an argument.
+numbers by value, pointers to structs, and `double *f` or `double u[3]`; `*f` is `f[0]`.
+Pointer arguments (`_pointer`): a parameter, a local array, a local pointer, `&x` of a local, `&a[i]`, and `?:` between these.
+`&a[i]` is the address of one element of an array of numbers (C11 6.5.3.2p3), with i a known integer inside the array. In the
+callee it stands for this element alone: `*p` and `p[0]` are read, and `p[1]`, `p[-1]` and `p + 1` are refused, also where the
+array goes on. The element is no copy: another argument may be the same element, another one or the whole array, and every
+read sees what was written before. It is const if the array is. For `c ? p : q` the path takes one arm (6.5.15p4), so the
+argument is that pointer, and the condition is one of the path. Both arms must be pointers of these kinds to the same type,
+and the argument is const if one of them is (6.5.15p6). Refused: `&p->x`, `&p->m[i]`, `&p[i]` of structs, `&*p`, `&a[n]`
+just behind the end, casts, NULL, and `&a[i]` as the value of a local pointer or as an argument of an opaque function.
 Local pointers to structs and numbers (`_aim`): set to another pointer, to `&x` of a local, or with `?:` to one of these,
 also again on a branch. On a path the target is known, so such a pointer is one more name for it, and what is written
 through it is written there. Refused: a pointer used before it is set or after the block of its target, pointer
@@ -45,9 +53,10 @@ write that `stores` missed is then a write through a const pointer, which is ref
 Overlap. The formulas treat what two parameters point to as separate. This matters if a path writes through one and then
 reads or writes through the other. Each such pair is listed under "assumes" in the result. For all other pairs every read
 sees the value from before the call, so the formulas also hold if they overlap. Two pointer arguments of a call inside
-the files may not refer to the same object if one of them is written to, with one exception (`_in_place`): a whole array
+the files may not be the same whole object if one of them is written to, with one exception (`_in_place`): a whole array
 of numbers that goes to exactly two parameters of a function whose body is read here, which can write through exactly one
-of them, as in `to_flux(f, i, f)`. The body then runs on one array with two names, in C's order. With `restrict` this
+of them, as in `to_flux(f, i, f)`. The body then runs on one array with two names, in C's order. The same holds for `&a[i]`,
+which may go to any number of parameters of such a function, also next to a itself. With `restrict` this
 would be undefined (C11 6.7.3.1), but a pointer to numbers with `restrict` is refused everywhere.
 
 `extract` accepts nothing else. `extract_paths` also accepts `if`, `else`, `?:`, blocks with C scope, and `return` in a
@@ -58,18 +67,25 @@ also numbers, as in `return x > 0;` or `(a > b) * c`: each path takes one outcom
 kept, also impossible ones. The formulas are over the reals, where "not a < b" is "a >= b". With NaN that is false in C
 (both are false), so inputs that produce NaN or infinity are outside what the paths describe.
 
-Order. C fixes no order between the parts of an expression, so a function called in one may not write through a pointer.
-Comparisons in it have no effect, so their order does not matter either: the same ones are recorded, and all must hold.
-The exception is a call that is the whole initial value of a declared number, the whole right side of `=` to a local
-number, or the whole expression of a `return` (also in parentheses or under a cast). Such an expression is a full
-expression (C11 6.8p4), and nothing else in it has an effect or reads what the callee can write: the arguments are
-evaluated before the body runs (6.5.2.2p10), and they may not write either. The number is stored after the callee has
-returned it (6.5.16p3), so if the callee also writes to the variable that is assigned, as in `E = phys(q, f, &E)`, the
-returned number is what stays. The condition of an `if` is a full expression too, with a sequence point before the
-branch. A call of an int function may write if it is that whole condition, also after `!`, or is compared there with an
-integer constant, which reads and writes nothing: `if (side(q, f))`, `if (!side(q, f))`, `if (side(q, f) != 0)`. The
-branch is taken after the call has returned, so both arms see what it wrote. `extract_paths` can read a function that
-both writes and returns a number alone, without the number, if the caller asks for that (`without_return`); "returns"
+Order. C fixes no order between the operands of an operator or the arguments of a call (C11 6.5p2, 6.5.2.2p10), so a
+function called there may not write through a pointer. Comparisons have no effect, so their order does not matter: the same
+ones are recorded, and all must hold.
+A call may write where C fixes its order against everything else in the same full expression (6.8p4). These are: the whole
+condition of an `if`, the whole expression of a `return`, the whole initial value of a declared number, and the whole right
+side of `=` to a local number. From such a place it may also be reached through
+  - parentheses and casts, and `!`: one operand, and the operation comes after it;
+  - both operands of `&&` and `||`: there is a sequence point after the left one (6.5.13p4, 6.5.14p4). If the left one
+    decides, the right one is not evaluated: no call, no write, no condition of the path;
+  - the condition and both arms of `?:`: a sequence point after the condition, and only one arm is evaluated (6.5.15p4);
+  - a comparison with a literal number, also with a sign or a cast: the other side reads and writes nothing.
+So `if (a > 0 && f(x, out)) return;` is read. What a call wrote stays, whatever it returns, and what stands behind it in
+`&&`, `||` or `?:`, the arms of the `if` and the statements after it see that. The arguments of the call are evaluated before
+its body runs, and they may not write. The number is stored after the callee has returned it (6.5.16p3), so if the callee
+also writes to the variable that is assigned, as in `E = phys(q, f, &E)`, the returned number is what stays.
+Everywhere else a call that writes is refused: `f(&x) + x`, `-f(&x)`, `f(&x) == x`, `f(&x) > g(&x)`, `h(f(&x), x)`,
+`a[f(&i)]`, `x += f(&y)`, `*p = f(&y)`, in a list in braces, in the condition of a `?:` that gives a pointer or a struct, and
+in every function called from such a place. `extract_paths` can read a function
+that both writes and returns a number alone, without the number, if the caller asks for that (`without_return`); "returns"
 in the result is then its type.
 
 Opaque calls. `extract_paths` does not read the body of a function named in `opaque`. It records the arguments
@@ -142,13 +158,11 @@ def _fixed(node) -> bool:
         and all(_fixed(c) for _, c in node.children())
 
 
-def _call_and_constant(a, b) -> bool:
-    """Whether one of two expressions is a call and the other a constant, also with a sign."""
-    if isinstance(a, c_ast.FuncCall):
-        a, b = b, a
-    while isinstance(a, c_ast.UnaryOp) and a.op in ("-", "+"):
-        a = a.expr
-    return isinstance(a, c_ast.Constant) and isinstance(b, c_ast.FuncCall)
+def _literal_number(node) -> bool:
+    """Whether an expression is a literal number, also with a sign or a cast. It reads nothing and has no effect."""
+    while isinstance(node, c_ast.Cast) or isinstance(node, c_ast.UnaryOp) and node.op in ("-", "+"):
+        node = node.expr
+    return isinstance(node, c_ast.Constant)
 
 
 def _nodes(node):
@@ -248,14 +262,26 @@ class _Uses(c_ast.NodeVisitor):
     def visit_FuncCall(self, n):
         callee = n.name.name if isinstance(n.name, c_ast.ID) else None
         for k, a in enumerate(n.args.exprs if n.args else []):
-            if isinstance(a, c_ast.ID) and a.name in self.pointers and callee:
-                self.passed.append((a.name, callee, k))
-            else:
-                self.visit(a)
-                if callee and (p := self.base(a)):
-                    self.inside.append((p, callee, k))
+            self.argument(a, callee, k)
         if not callee:
             self.visit(n.name)
+
+    def argument(self, a, callee, k):
+        """Argument k of a call. For p and &p[i], also as an arm of ?:, a write through the parameter is one through p."""
+        element = isinstance(a, c_ast.UnaryOp) and a.op == "&" and isinstance(a.expr, c_ast.ArrayRef)
+        at = a.expr.name if element else a
+        if callee and isinstance(a, c_ast.TernaryOp):
+            self.visit(a.cond)
+            self.argument(a.iftrue, callee, k)
+            self.argument(a.iffalse, callee, k)
+        elif callee and isinstance(at, c_ast.ID) and at.name in self.pointers:
+            self.passed.append((at.name, callee, k))
+            if element:
+                self.visit(a.expr.subscript)
+        else:
+            self.visit(a)
+            if callee and (p := self.base(a)):
+                self.inside.append((p, callee, k))
 
     def visit_Decl(self, n):
         if n.name in self.parameters:  # another variable of the same name
@@ -712,17 +738,18 @@ class CFile:
             ref = self._pointer(a, env)
             if ref.store.struct != p.struct or not p.struct and ref.store.element != p.kind:
                 raise Refused(f"{_where(st)}: argument for {p.name} of {fn} points to another type")
-            out.append(Ref(ref.store, ref.const, ref.sizes))
-        refs = [a for a in out if isinstance(a, Ref)]
+            out.append(Ref(ref.store, ref.const, ref.sizes, ref.at))
+        refs = [a for a in out if isinstance(a, Ref) and a.at is None]
         for x in refs:
-            twice = [p.name for p, y in zip(ps, out) if isinstance(y, Ref) and y.store is x.store]
+            twice = [p.name for p, y in zip(ps, out) if isinstance(y, Ref) and y.at is None and y.store is x.store]
             if not x.const and len(twice) > 1 and (why := self._in_place(fn, x.store, twice)):
                 raise Refused(f"{_where(st)}: {fn}: a struct or array that is written to is passed twice{why}")
         return [cell(*a, p.kind) if isinstance(a, list) else a for p, a in zip(ps, out)]
 
     def _in_place(self, fn: str, store: Store, names: list) -> str:
         """Why the same memory may not go to these parameters of fn; "" if it may. The formulas of an opaque function are
-        read with its parameters apart, so they do not hold here. `_pointer` takes no offset: the names mean the same place."""
+        read with its parameters apart, so they do not hold here. Pointers to one element are not counted: `_opaque` refuses
+        them, and a body that is read finds the element in the array itself, in C's order."""
         if fn in self.opaque:
             return f", and the body of {fn} is not read here"
         if store.struct or store.kind:
@@ -763,13 +790,11 @@ class CFile:
         return result
 
     def _value(self, node, fn: str, args: list, env, whole=False):
-        """(type, node) of a call inside an expression. C fixes no order there, so nothing in it may write out.
+        """(type, node) of a call inside an expression. In general C fixes no order there, so nothing in it may write out.
 
-        whole: the call is all of a full expression, but for casts and the store of its value into a local number. Then
-        nothing is left that could come before or after it: the arguments are evaluated before the body, and the value is
-        converted and stored after it (C11 6.8p4, 6.5.2.2p10, 6.5.16p3). The same holds for the condition of an `if` that
-        is the call, also after `!` or compared with an integer constant (_condition). So it may write, unless the
-        function in which it stands was itself called inside an expression."""
+        whole: C fixes the order of the call against everything else in its full expression ("Order" at the top of this
+        file): from there it is reached only through casts, `!`, `&&`, `||`, `?:` and comparisons with a literal. So it
+        may write, unless the function in which it stands was itself called where it may not."""
         if fn not in self.functions and fn not in self.opaque:
             raise Refused(f"{_where(node)}: call of {fn} inside an expression, and it is not defined in the file")
         caller = self.running
@@ -792,6 +817,9 @@ class CFile:
 
     def _opaque(self, st, fn: str, args: list, given: list, used: bool = False) -> int | None:
         """Record a call without reading the callee, and put fresh symbols where it can write."""
+        for a, node in zip(given, args):
+            if isinstance(a, Ref) and a.at is not None:
+                raise Refused(f"{_where(st)}: {_text(node)} points to one element of an array, and the body of {fn} is not read here")
         for x, d in self.globals.items():
             t = d and (d.type.type if isinstance(d.type, c_ast.ArrayDecl) else d.type)
             if not isinstance(t, c_ast.TypeDecl) or "const" not in t.quals:
@@ -1150,21 +1178,23 @@ class CFile:
         value: the outcome is used as a number, 0 or 1. The compiler may then compute a comparison without a branch, and
         Path.loose says so. An operand of && or || is branched on also then, unless the other one is a literal.
 
-        whole: the condition is all of the condition of an `if`, but for `!`. A call of an int function that is all of it,
-        or is compared with an integer constant, may then write (_value). Nothing else here passes that on."""
+        whole: a call that is all of the condition may write (_value). Then it may also do so in every part of `!`, `&&`,
+        `||` and `?:`, since C fixes the order of the parts and evaluates only those read here, and in one side of a
+        comparison if the other is a literal."""
         if isinstance(node, c_ast.UnaryOp) and node.op == "!":
             return not self._condition(node.expr, env, value, whole)
         if isinstance(node, c_ast.BinaryOp) and node.op in ("&&", "||"):
             value = _fixed(node.left) or _fixed(node.right)
-            left = self._condition(node.left, env, value)
-            return left if left == (node.op == "||") else self._condition(node.right, env, value)
+            left = self._condition(node.left, env, value, whole)
+            return left if left == (node.op == "||") else self._condition(node.right, env, value, whole)
         if isinstance(node, c_ast.TernaryOp):
-            arm = node.iftrue if self._condition(node.cond, env, _fixed(node.iftrue) and _fixed(node.iffalse)) else node.iffalse
-            return self._condition(arm, env, value)
+            plain = _fixed(node.iftrue) and _fixed(node.iffalse)
+            arm = node.iftrue if self._condition(node.cond, env, plain, whole) else node.iffalse
+            return self._condition(arm, env, value, whole)
         if value or _fixed(node):
             self.path_now.loose.add((node.coord.file, node.coord.line, node.coord.column, _text(node)))
         if isinstance(node, c_ast.BinaryOp) and node.op in COMPARE:
-            alone = whole and _call_and_constant(node.left, node.right) and self._is_int(node.left, env) and self._is_int(node.right, env)
+            alone = whole and (_literal_number(node.left) or _literal_number(node.right))
             left, right = self._expr(node.left, env, alone), self._expr(node.right, env, alone)
             kind = _common(left[0], right[0])
             if kind == "int":  # decided by known numbers, so no condition on the input
@@ -1316,16 +1346,54 @@ class CFile:
         ref = self._pointer(node, env)
         if ref.to != q.to:
             raise Refused(f"{_where(st)}: pointer {name} is set to {_text(node)}, which points to another type")
-        q.store, q.const, q.sizes = ref.store, q.readonly or ref.const, ref.sizes
+        q.store, q.const, q.sizes, q.at = ref.store, q.readonly or ref.const, ref.sizes, ref.at
+
+    def _pointed(self, node, env) -> list:
+        """[(type pointed to, const)] for every arm of a pointer argument with ?:, without evaluating anything."""
+        if isinstance(node, c_ast.TernaryOp):
+            return self._pointed(node.iftrue, env) + self._pointed(node.iffalse, env)
+        address = isinstance(node, c_ast.UnaryOp) and node.op == "&"
+        element = address and isinstance(node.expr, c_ast.ArrayRef)
+        at = node.expr.name if element else node.expr if address else node
+        x = env.get(at.name) if isinstance(at, c_ast.ID) else None
+        if isinstance(x, Ref) and (not isinstance(x.to, Struct) if element else not address):
+            return [(x.to, x.const)]
+        if isinstance(x, Store) and address and not element and x.kind != "int":
+            return [(x.struct or x.kind, x.const)]
+        raise Refused(f"{_where(node)}: {_text(node)} as an arm of ?: in a pointer argument; only a pointer, &x of a local "
+                      "variable and &a[i] of an array of numbers are read there")
 
     def _pointer(self, node, env) -> Ref:
+        """What a pointer argument points to: a whole object, or one element of an array (Ref.at)."""
+        if isinstance(node, c_ast.TernaryOp):
+            arms = self._pointed(node, env)
+            if any(to != arms[0][0] for to, _ in arms):
+                raise Refused(f"{_where(node)}: the arms of {_text(node)} point to different types")
+            ref = self._pointer(self._chosen(node, env), env)
+            return Ref(ref.store, any(const for _, const in arms), ref.sizes, ref.at)
         if ref := self._ref(node, env):
             return ref
         if isinstance(node, c_ast.UnaryOp) and node.op == "&" and isinstance(node.expr, c_ast.ID) \
                 and isinstance(env.get(node.expr.name), Store) and env[node.expr.name].kind != "int":
             store = env[node.expr.name]
             return Ref(store, store.const, (1,) if store.kind else ())
-        raise Refused(f"{_where(node)}: pointer argument that is neither a parameter nor &local, nor a local pointer")
+        if isinstance(node, c_ast.UnaryOp) and node.op == "&" and isinstance(node.expr, c_ast.ArrayRef):
+            ref = self._ref(node.expr.name, env)
+            if ref and not ref.store.struct:
+                i = self._index(node.expr, env)
+                self._in_range(ref, i, node.expr)
+                return Ref(ref.store, ref.const, (1,), (ref.at or 0) + i)
+        raise Refused(f"{_where(node)}: pointer argument that is neither a parameter nor &local, nor a local pointer, nor &a[i] of "
+                      "an array of numbers")
+
+    @staticmethod
+    def _in_range(ref: Ref, i: int, node):
+        """Refuse the element `node` if its index i is not in what the pointer points to."""
+        name = node.name.name
+        if ref.at is not None and i > 0:
+            raise Refused(f"{_where(node)}: index {i} on {name}, which points to one element of an array here; only {name}[0] is read")
+        if ref.sizes and i >= min(ref.sizes):
+            raise Refused(f"{_where(node)}: index {i} is outside {name}, declared with {min(ref.sizes)} elements")
 
     def _may_write(self, ref: Ref, node):
         if ref.store.root in self.unexpected:
@@ -1394,8 +1462,8 @@ class CFile:
             if base is None or base.store.struct:
                 raise Refused(f"{_where(node)}: index on something that is not an array parameter")
             i = self._index(node, env)
-            if base.sizes and i >= min(base.sizes):
-                raise Refused(f"{_where(node)}: index {i} is outside {node.name.name}, declared with {min(base.sizes)} elements")
+            self._in_range(base, i, node)
+            i += base.at or 0
             if write:
                 self._may_write(base, node)
             if not write and i not in base.store:  # not written yet, so this is the value from before the call
@@ -1459,7 +1527,7 @@ class CFile:
         return kind, self.table.add(fn, *values)
 
     def _expr(self, node, env, whole=False):
-        """(type, node number); the type is "double", "float" or "int". whole: see _value; only a cast passes it on."""
+        """(type, node number); the type is "double", "float" or "int". whole: see _value."""
         T = self.table
         if isinstance(node, c_ast.Constant):
             if node.type in REAL:
@@ -1511,11 +1579,11 @@ class CFile:
                 return self._math(node, fn, [self._expr(a, env) for a in args])
             return self._value(node, fn, args, env, whole)
         if _truth(node) and self.path_now:
-            return "int", T.num(int(self._condition(node, env, True)))
+            return "int", T.num(int(self._condition(node, env, True, whole)))
         if isinstance(node, c_ast.TernaryOp) and self.path_now:
             plain = self._is_int(node, env)  # then the compiler may find the number without a branch
-            arm = node.iftrue if self._condition(node.cond, env, plain) else node.iffalse
-            value = self._expr(arm, env)
+            arm = node.iftrue if self._condition(node.cond, env, plain, whole) else node.iffalse
+            value = self._expr(arm, env, whole)
             if self._kind(arm, env) != value[0]:
                 raise Refused(f"{_where(node)}: the type of {_text(arm)} is not clear")
             kind = self._kind(node, env)

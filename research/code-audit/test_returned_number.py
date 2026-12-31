@@ -28,11 +28,14 @@ static void side_apart(const gas *q, flux *f, int *k) { f->r = q->r; f->E = q->p
 static REAL chain(const gas *q, flux *f) { return both(q, f); }
 static REAL chain2(const gas *q, flux *f) { REAL e = (chain(q, f)); f->r = f->r + e; return (REAL)(e); }
 static double wide(const gas *q, flux *f) { f->r = q->r; f->E = q->p; return (double)q->p / 3; }
+static REAL first(const REAL *x) { return x[0]; }
 static REAL twice(REAL x) { return x * 2; }
 static REAL scaled(REAL x, flux *f) { f->r = x; f->E = x; return x * 2; }
 static int outer(const gas *q, flux *f) { if (side(q, f)) return 1; f->E = f->E - f->r; return 0; }
 static REAL asks(const gas *q, flux *f) { if (side(q, f)) return 1; return 0; }
 static int sided(int k, flux *f) { f->r = k; f->E = 1; return k; }
+static REAL either(const gas *q, REAL s, flux *f) { return s > 0 ? both(q, f) : (REAL)wide(q, f); }
+static int joined(const gas *q, REAL s, flux *f) { return s > 0 && side(q, f); }
 #define YES 1
 """
 END = " f->E = f->E + s * e; f->r = f->r - e;"
@@ -64,6 +67,16 @@ FORMS = {  # name: (body, the same with no returned number)
     "an int": ("int k = side(q, f); f->E = f->E + s * k;", "if (q->u > 0) { f->r = q->p; f->E = q->p + s * 1; } else { f->r = q->r; f->E = q->p + s * 0; }"),
     "an int assigned": ("int k = 5; k = (side(q, f)); f->E = f->E + s * k;",
                         "if (q->u > 0) { f->r = q->p; f->E = q->p + s * 1; } else { f->r = q->r; f->E = q->p + s * 0; }"),
+    # the condition and the arms of ?:, and truth values: C fixes the order, and only one arm is evaluated
+    "the condition of a choice": ("REAL e = side(q, f) ? s : 1; f->E = e;", by_side("f->E = s;", "f->E = 1;")),
+    "a choice": ("f->r = s; f->E = s; REAL e = s > 0 ? both(q, f) : s;" + END,
+                 "REAL e; if (s > 0) apart(q, f, &e); else { f->r = s; f->E = s; e = s; }" + END),
+    "a choice that is returned": ("f->r = s; f->E = s; REAL e = either(q, s, f);" + END,
+                                  "REAL e; if (s > 0) apart(q, f, &e); else { f->r = q->r; f->E = q->p; e = (double)q->p / 3; }" + END),
+    "a truth value as a number": ("int k = !side(q, f); f->E = s * k;", by_side("f->E = s * 0;", "f->E = s * 1;")),
+    "a comparison as a number": ("int k; k = side(q, f) == 0; f->E = s * k;", by_side("f->E = s * 0;", "f->E = s * 1;")),
+    "&& that is returned": ("f->r = s; f->E = s; int k = joined(q, s, f); f->E = f->E + k;",
+                            "f->r = s; f->E = s; if (s > 0) { " + by_side("f->E = f->E + 1;", "f->E = f->E + 0;") + " } else f->E = f->E + 0;"),
     # the condition of an `if`: the branch comes after the call has returned
     "an int condition": ("if (side(q, f)) f->E = s;", by_side("f->E = s;")),
     "a condition in parentheses": ("if (((side(q, f)))) f->E = s; else f->r = s;", by_side("f->E = s;", "f->r = s;")),
@@ -92,8 +105,33 @@ FORMS = {  # name: (body, the same with no returned number)
     "nested": ("if (s > 1) { if (!side(q, f)) { if (side(q, f) == 0) f->E = s; } } else { f->r = s; f->E = s; }",
                "if (s > 1) { " + by_side("", by_side("", "f->E = s;")) + " } else { f->r = s; f->E = s; }"),
     "a condition in a callee": ("if (outer(q, f)) f->E = s; else f->r = s;", by_side("f->E = s;", "f->E = q->p - q->r; f->r = s;")),
+    "a double compared with a constant": ("if (both(q, f) > 0) f->E = s;", "REAL e; apart(q, f, &e); if (e > 0) f->E = s;"),
+    "an int call compared with 0.0": ("if (side(q, f) != 0.0) f->E = s;", by_side("if (1 != 0.0) f->E = s;", "if (0 != 0.0) f->E = s;")),
+    "compared with a cast constant": ("if (both(q, f) <= -(REAL)2) f->E = s;", "REAL e; apart(q, f, &e); if (e <= -(REAL)2) f->E = s;"),
+    "not, compared": ("if (!side(q, f) == 1) f->E = s;", by_side("", "f->E = s;")),
+    # && and ||: the call on the right is made only if the left side does not decide, and what it wrote stays if it returns 0
+    "and": ("if (side(q, f) && s > 0) f->E = s;", by_side("if (s > 0) f->E = s;")),
+    "and, on the right": ("f->r = s; f->E = s; if (s > 0 && side(q, f)) f->E = s;", "f->r = s; f->E = s; if (s > 0) { " + by_side("f->E = s;") + " }"),
+    "and, on the right, with an early return": ("f->r = s; f->E = s; if (s > 0 && q->r > 0 && side(q, f)) return; f->E = f->E - f->r;",
+                                                "f->r = s; f->E = s; if (s > 0) { if (q->r > 0) { " + by_side("return;") + " } } f->E = f->E - f->r;"),
+    "and with a constant": ("if (side(q, f) && 1) f->E = s;", by_side("f->E = s;")),
+    "and that never calls": ("f->r = s; f->E = 1; if (0 && side(q, f)) f->E = s;", "f->r = s; f->E = 1;"),
+    "or": ("if (side(q, f) || s > 0) f->E = s;", by_side("f->E = s;", "if (s > 0) f->E = s;")),
+    "or, on the right": ("f->r = s; f->E = s; if (s > 0 || side(q, f)) f->E = f->E * 2;",
+                         "f->r = s; f->E = s; if (s > 0) f->E = f->E * 2; else { " + by_side("f->E = f->E * 2;") + " }"),
+    "or with a constant": ("if (0 || side(q, f)) f->E = s;", by_side("f->E = s;")),
+    "or that never calls": ("f->r = s; f->E = 1; if (1 || side(q, f)) f->E = s;", "f->r = s; f->E = s;"),
+    "not of and": ("if (!(side(q, f) && s > 0)) f->E = s;", by_side("if (!(s > 0)) f->E = s;", "f->E = s;")),
+    "a comparison below and": ("if (side(q, f) == 1 && s > 0) f->E = s;", by_side("if (s > 0) f->E = s;")),
+    "the right side reads what the left wrote": ("if (side(q, f) && f->r > s) f->E = s;", by_side("if (q->p > s) f->E = s;")),
+    "two calls below and": ("if (sided(1, f) && side(q, f)) f->E = s;", by_side("f->E = s;")),
+    "two calls below or": ("if (side(q, f) || sided(1, f)) f->E = f->E + s;", by_side("f->E = f->E + s;", "f->r = 1; f->E = 1 + s;")),
+    "the condition of a choice in an if": ("if (side(q, f) ? 1 : 0) f->E = s;", by_side("f->E = s;")),
+    "an arm of a choice in an if": ("f->r = s; f->E = s; if (s > 0 ? side(q, f) : 0) f->E = s;", "f->r = s; f->E = s; if (s > 0) { " + by_side("f->E = s;") + " }"),
+    "both arms of a choice in an if": ("if (s > 0 ? side(q, f) : sided(0, f)) f->E = s;", "if (s > 0) { " + by_side("f->E = s;") + " } else { f->r = 0; f->E = 1; }"),
 }
-CONDITIONS = list(FORMS)[list(FORMS).index("an int condition"):]
+NEVER = ["and that never calls", "or that never calls"]
+CONDITIONS = [x for x in list(FORMS)[list(FORMS).index("an int condition"):] if x not in NEVER]
 
 
 def text(real, **functions):
@@ -128,18 +166,19 @@ REFUSED = {  # name: (body, message)
     "an argument of a function": ("REAL e = twice(both(q, f)); f->E = e;", INSIDE),
     "an argument of sqrt": ("REAL e = sqrt(both(q, f)); f->E = e;", INSIDE),
     "a condition": ("if (both(q, f) > s) f->E = s;", INSIDE),
-    "a double compared with a constant": ("if (both(q, f) > 0) f->E = s;", INSIDE),
-    "an int call compared with 0.0": ("if (side(q, f) != 0.0) f->E = s;", SIDE),
-    "and": ("if (side(q, f) && s > 0) f->E = s;", SIDE),
-    "and, on the right": ("f->r = s; f->E = s; if (s > 0 && side(q, f)) f->E = s;", SIDE),
-    "and with a constant": ("if (side(q, f) && 1) f->E = s;", SIDE),
-    "or": ("if (side(q, f) || s > 0) f->E = s;", SIDE),
-    "or with a constant": ("if (0 || side(q, f)) f->E = s;", SIDE),
-    "not of and": ("if (!(side(q, f) && s > 0)) f->E = s;", SIDE),
-    "a comparison below and": ("if (side(q, f) == 1 && s > 0) f->E = s;", SIDE),
-    "the condition of a choice": ("REAL e = side(q, f) ? s : 1; f->E = e;", SIDE),
-    "the condition of a choice in an if": ("if (side(q, f) ? 1 : 0) f->E = s;", SIDE),
-    "an arm of a choice in an if": ("f->r = s; f->E = s; if (s > 0 ? side(q, f) : 0) f->E = s;", SIDE),
+    "a comparison of a double with a variable, below and": ("f->r = s; f->E = s; if (s > 0 && both(q, f) > s) f->E = s;", INSIDE),
+    "a sum below and": ("if (side(q, f) + 1 && s > 0) f->E = s;", SIDE),
+    "an argument below and": ("if (s > 0 && sided(side(q, f), f)) f->E = s;", SIDE),
+    "an operand in an arm": ("REAL e = s > 0 ? both(q, f) + 1 : s; f->E = e;", INSIDE),
+    "a choice below an operand": ("f->r = s; REAL e = 1 + (s > 0 ? both(q, f) : s); f->E = e;", INSIDE),
+    "and below an operand": ("f->r = s; int k = 1 + (s > 0 && side(q, f)); f->E = k;", SIDE),
+    "a truth value as an argument": ("REAL e = twice(!side(q, f)); f->E = e;", SIDE),
+    "a truth value compared with a variable": ("int k = 0; if (!side(q, f) == k) f->E = s;", SIDE),
+    "a truth value in a member": ("f->r = s; f->E = s > 0 && side(q, f);", SIDE),
+    "a choice in a compound assignment": ("f->r = s; REAL e = s; e += s > 0 ? both(q, f) : s; f->E = e;", INSIDE),
+    "the condition of a chosen pointer": ("REAL a = 1, b = 2; REAL *m = side(q, f) ? &a : &b; f->E = *m;", SIDE),
+    "the condition of a chosen argument": ("REAL a = 1, b = 2; f->E = first(side(q, f) ? &a : &b);", SIDE),
+    "and in a function inside an expression": ("f->E = s; int k = 1 + joined(q, s, f); f->E = k;", INSIDE.replace("both", "joined")),
     "compared with a variable": ("int k = 0; if (side(q, f) == k) f->E = s;", SIDE),
     "compared with a member": ("if (side(q, f) < f->r) f->E = s;", SIDE),
     "compared with a call": ("if (side(q, f) == side(q, f)) f->E = s;", SIDE),
@@ -148,12 +187,8 @@ REFUSED = {  # name: (body, message)
     "a sum that is compared": ("if (side(q, f) - 1 == 0) f->E = s;", SIDE),
     "a sign in a condition": ("if (-side(q, f)) f->E = s;", SIDE),
     "a cast in a condition": ("if ((int)side(q, f)) f->E = s;", "expression of kind Cast used as a condition"),
-    "not, compared": ("if (!side(q, f) == 1) f->E = s;", SIDE),
     "an argument of the condition": ("if (sided(side(q, f), f)) f->E = s;", SIDE),
-    "a truth value as a number": ("int k = !side(q, f); f->E = s * k;", SIDE),
-    "a comparison as a number": ("int k = side(q, f) == 0; f->E = s * k;", SIDE),
     "an if in a function inside an expression": ("REAL e = s + asks(q, f); f->E = e;", INSIDE.replace("both", "asks")),
-    "a choice": ("REAL e = s > 0 ? both(q, f) : s; f->E = e;", INSIDE),
     "a call below an operand": ("REAL e = s + chain(q, f); f->E = e;", "write through a pointer in chain, called inside an expression"),
     "an argument that writes": ("REAL e = scaled(both(q, f), f); f->E = f->E + e;", INSIDE),
     "a const variable that is also written": ("const REAL e = onto(q, f, &e); f->E = e;", "const"),
@@ -242,17 +277,31 @@ def test_a_call_that_is_not_read(tmp_path):
 # the old line put back, for each place where the call may now write
 
 OLD = {  # name: (text now, text before, the forms that show it)
-    "all": ("        if whole:\n            self.inside = before\n", "", list(FORMS)),
+    "all": ("        if whole:\n            self.inside = before\n", "", [x for x in FORMS if x not in NEVER]),
     "value that is stored or returned": ("value = self._expr(node, env, all(isinstance(x.lvalue, c_ast.ID) for x in links))", "value = self._expr(node, env)",
                                          ["initial value", "an int", "assignment", "an int assigned", "return"]),
     "cast": ("return kind, self._to(kind, self._expr(node.expr, env, whole))", "return kind, self._to(kind, self._expr(node.expr, env))", ["cast"]),
     "if": ("self._condition(st.cond, env, whole=True)", "self._condition(st.cond, env)", CONDITIONS),
     "not": ("return not self._condition(node.expr, env, value, whole)", "return not self._condition(node.expr, env, value)",
-            ["not", "not not", "not of a comparison"]),
+            ["not", "not of and", "a truth value as a number", "not not", "not of a comparison"]),
     "comparison": ("alone = whole and ", "alone = False and ",
                    ["!=", "==", ">", ">=", "<", "<=", "a constant on the left", "not of a comparison"]),
     "a condition that is the call": ("self._known(node, env, whole)", "self._known(node, env)",
                                      ["an int condition", "not", "an early return", "else if"]),
+    "&& and ||, left": ("left = self._condition(node.left, env, value, whole)", "left = self._condition(node.left, env, value)",
+                        ["and", "and with a constant", "or", "not of and", "a comparison below and", "two calls below and"]),
+    "&& and ||, right": ("else self._condition(node.right, env, value, whole)", "else self._condition(node.right, env, value)",
+                         ["and, on the right", "or, on the right", "or with a constant", "two calls below or", "&& that is returned"]),
+    "the condition of ?: in an if": ("arm = node.iftrue if self._condition(node.cond, env, plain, whole) else node.iffalse\n            return",
+                                     "arm = node.iftrue if self._condition(node.cond, env, plain) else node.iffalse\n            return",
+                                     ["the condition of a choice in an if"]),
+    "the arms of ?: in an if": ("return self._condition(arm, env, value, whole)", "return self._condition(arm, env, value)",
+                                ["an arm of a choice in an if", "both arms of a choice in an if"]),
+    "the condition of ?:": ("arm = node.iftrue if self._condition(node.cond, env, plain, whole) else node.iffalse\n            value",
+                            "arm = node.iftrue if self._condition(node.cond, env, plain) else node.iffalse\n            value", ["the condition of a choice"]),
+    "the arms of ?:": ("value = self._expr(arm, env, whole)", "value = self._expr(arm, env)", ["a choice", "a choice that is returned"]),
+    "a truth value": ("T.num(int(self._condition(node, env, True, whole)))", "T.num(int(self._condition(node, env, True)))",
+                      ["a truth value as a number", "a comparison as a number", "&& that is returned", "not, compared"]),
 }
 
 
@@ -270,23 +319,56 @@ def test_the_old_line_refuses_the_form(tmp_path, old):
     ("        if whole:\n            self.inside = before", "        self.inside = None", ["an operand", "a condition", "compound assignment"]),
     ("all(isinstance(x.lvalue, c_ast.ID) for x in links)", "True", ["a member", "an element"]),
     ("value = self._expr(st.rvalue, env)\n", "value = self._expr(st.rvalue, env, True)\n", ["compound assignment"]),
-    ("left = self._condition(node.left, env, value)", "left = self._condition(node.left, env, value, whole)",
-     ["and", "and with a constant", "or", "not of and", "a comparison below and"]),
-    ("else self._condition(node.right, env, value)", "else self._condition(node.right, env, value, whole)", ["and, on the right", "or with a constant"]),
-    ("alone = whole and _call_and_constant(node.left, node.right) and ", "alone = whole and ",
-     ["compared with a variable", "compared with a call", "compared with a sum of constants"]),
-    (" and self._is_int(node.left, env) and self._is_int(node.right, env)", "", ["a double compared with a constant", "an int call compared with 0.0"]),
-    ("self._condition(node.cond, env, _fixed(node.iftrue) and _fixed(node.iffalse))",
-     "self._condition(node.cond, env, _fixed(node.iftrue) and _fixed(node.iffalse), whole)", ["the condition of a choice in an if"]),
-    ("arm = node.iftrue if self._condition(node.cond, env, plain)", "arm = node.iftrue if self._condition(node.cond, env, plain, True)", ["the condition of a choice"]),
-    ("return self._condition(arm, env, value)", "return self._condition(arm, env, value, whole)", ["an arm of a choice in an if"]),
-    ("T.num(int(self._condition(node, env, True)))", "T.num(int(self._condition(node, env, True, True)))",
-     ["a truth value as a number", "a comparison as a number", "not, compared"]),
-], ids=["a callee inside an expression", "every call", "every assignment", "every compound assignment", "&& and ||, left", "&& and ||, right",
-        "every comparison of ints", "constants of every type", "the condition of ?: in an if", "the condition of ?:", "the arms of ?:",
-        "every truth value"])
+    ("alone = whole and (_literal_number(node.left) or _literal_number(node.right))", "alone = whole",
+     ["a condition", "a comparison of a double with a variable, below and", "compared with a variable", "compared with a member", "compared with a call",
+      "compared with a sum of constants", "a truth value compared with a variable"]),
+    ("T.num(int(self._condition(node, env, True, whole)))", "T.num(int(self._condition(node, env, True, True)))",
+     ["and below an operand", "a truth value as an argument", "a truth value in a member"]),
+    ("value = self._expr(arm, env, whole)", "value = self._expr(arm, env, True)", ["a choice below an operand", "a choice in a compound assignment"]),
+], ids=["a callee inside an expression", "every call", "every assignment", "every compound assignment", "every comparison", "every truth value", "every arm of ?:"])
 def test_a_reader_that_is_too_loose_is_seen(tmp_path, now, wrong, forms):
     """Planted: each of these readers accepts a form that must stay refused."""
     reader = changed_reader(now, wrong)
     for form in forms:
         reader.CFile(source(tmp_path, text("double", one=REFUSED[form][0]))).extract_paths("one")
+
+
+# planted misreadings: the reader accepts the same forms, and the formulas are not what the C does
+
+SHORT = "return left if left == (node.op == \"||\") else self._condition(node.right, env, value, whole)"
+BODY = "            result = self._call(fn, given, node)\n        elif"
+UNDONE = """            kept = [(a.store, dict(a.store)) for a in given if isinstance(a, Ref)]
+            result = self._call(fn, given, node)
+            if result and result[1] == self.table.num(0):
+                for store, old in kept:
+                    store.clear()
+                    store.update(old)
+        elif"""
+MISREAD = {  # name: (text now, planted text, forms that show it)
+    "the right side is always evaluated": (
+        SHORT, "right = self._condition(node.right, env, value, whole)\n            return (left or right) if node.op == \"||\" else (left and right)",
+        ["and, on the right", "and, on the right, with an early return", "or, on the right", "two calls below or", "&& that is returned", "and that never calls"]),
+    "the right side is evaluated first": (
+        "left = self._condition(node.left, env, value, whole)\n            " + SHORT,
+        "right = self._condition(node.right, env, value, whole)\n            return right if right == (node.op == \"||\") else self._condition(node.left, env, value, whole)",
+        ["and, on the right", "or, on the right"]),
+    "&& and || decide the wrong way": (SHORT, SHORT.replace('"||"', '"&&"'), ["and, on the right", "or, on the right", "and", "or"]),
+    "what is written is lost when the call returns 0": (
+        BODY, UNDONE, ["and, on the right", "and, on the right, with an early return", "or, on the right", "an arm of a choice in an if", "&& that is returned"]),
+    "the other arm of ?: in a condition": ("return self._condition(arm, env, value, whole)",
+                                           "return self._condition(node.iffalse if arm is node.iftrue else node.iftrue, env, value, whole)",
+                                           ["an arm of a choice in an if", "both arms of a choice in an if"]),
+    "the other arm of ?:": ("value = self._expr(arm, env, whole)", "value = self._expr(node.iffalse if arm is node.iftrue else node.iftrue, env, whole)",
+                            ["a choice", "a choice that is returned"]),
+}
+
+
+@pytest.mark.parametrize("fault", list(MISREAD))
+def test_a_planted_misreading_is_caught_by_the_compiled_code(tmp_path, fault):
+    now, wrong, forms = MISREAD[fault]
+    bodies = {f"one{k}": FORMS[form][0] for k, form in enumerate(forms)}
+    path = source(tmp_path, text("double", **bodies))
+    for reader, seen in ((CFile, []), (changed_reader(now, wrong).CFile, list(bodies))):
+        f = reader(path)
+        bad, used = disagreements(tmp_path, CFile(path), {fn: (f.table, f.extract_paths(fn)) for fn in bodies}, 150)
+        assert [fn for fn in bodies if any(line.startswith(fn + " ") for line in bad)] == seen and min(used.values()) > 40

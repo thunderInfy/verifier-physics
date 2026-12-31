@@ -447,10 +447,12 @@ def flat(store: dict) -> list:
 
 
 class Ref:
-    """A pointer to a whole struct, an array or a local number. sizes: the declared sizes along the calls."""
+    """A pointer to a whole struct, an array or a local number. sizes: the declared sizes along the calls.
 
-    def __init__(self, store: Store, const: bool, sizes=()):
-        self.store, self.const, self.sizes = store, const, sizes
+    at: None, or the index of the one element of the array in `store` that it points to. Then p[0] is store[at]."""
+
+    def __init__(self, store: Store, const: bool, sizes=(), at: int | None = None):
+        self.store, self.const, self.sizes, self.at = store, const, sizes, at
 
     @property
     def to(self):
