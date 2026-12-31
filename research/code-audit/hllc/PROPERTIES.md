@@ -571,6 +571,33 @@ places where a computed number meets the constant only for inputs far from it.
   nothing about the prover on them. `empty_control_scan.py` makes the same comparison for every state that the scan keeps
   for a path that it alone hits (at most two from each part of the scan). One state that is not explained by rounding
   would mean that the prover is wrong.
+- *The same through underflow or overflow.* (Added 31 December 2026, before the code for it.) The bullet above names
+  rounding only. Underflow and overflow are another cause, and a worse one, because the error there is not small relative to
+  the value: a product of positive numbers can come out as exactly 0, and one of finite numbers as inf. So a condition such
+  as `product > 0` can fail far from any tie, for a whole range of states and not only next to an edge. An example is a
+  density computed as rho*(w/a)^k inside a rarefaction, near its edge to the vacuum: w/a can be as small as the spacing of
+  the numbers at the edge, its power is much smaller, and a small rho then gives 0. Our reading in floats follows the C in
+  this, so such a state is compared bit for bit in both builds like any other.
+  - *What counts.* A path that a state takes counts as run, also if it is empty over the reals. It is not in the row "never
+    run, empty over the reals". If only the search below finds the state, the prover is asked about the path as well, and
+    the report names the paths that are empty over the reals and that only the arithmetic of floats reaches.
+  - *Skipped states.* If rule 5 skips every state that takes such a path, because a number there is inf or NaN, the path
+    stays "empty over the reals", or open, and the report says that floats reach it. We know that a skipped state takes a
+    path if all conditions up to and including those of the path had finite values. This is the path in our reading; the C
+    was not compared there.
+  - *Wording.* A verdict over all states is one over the reals. It does not cover such states, and (ii-a) says so where it
+    names them.
+  - *The search.* It runs after all others, for a path that no state hit and that needs a product, a quotient or a power to
+    be 0 (`== 0`, `<= 0`, or `> 0` that fails), for any piece and for the entry function. Constant factors do not count, and
+    what is left must have two factors, or one with a power. It takes ordinary states and makes the density, the pressure or
+    both of one side or of both sides smaller by powers of two through the range of the C type. Then it moves the position
+    x/t, or the velocity of both states if the function has no position, over a grid, and bisects between two neighbours
+    that take different paths, down to neighbouring floats. It does not know what the formulas mean. It stops after a fixed
+    number of runs and says so. It does not look for overflow. No hit proves nothing.
+  - *The proof.* If a path needs a product P to be <= 0 or = 0, some factor of P is <= 0, because a product of positive
+    numbers is positive. A factor of a denominator counts as a factor, a power f^r as f, and sqrt(f) as f. So if the prover
+    shows for every factor f that no state satisfies the other conditions and f <= 0, then no state takes the path. This is
+    only another way to ask the prover, which gives up on P itself if the powers are high.
 - *How the proofs are tested.* `test_empty_floor.py` is a cut version: 16 of the 56 paths of its estimator with a floor, without
   the branch `ps <= high`. In four of its changed cases only the 8 paths with the changed condition are asked. `empty_control.py`
   asks the prover about paths that states do hit.
