@@ -8,32 +8,64 @@ linear contradiction between monomials (`surfaces.infeasible`). Three kinds of f
 - of two roots of the same order the one of the larger number is larger, and a root is above 1 if its number is;
 - a fact times a positive letter.
 
+If a condition compares with a positive constant, such as a floor f on the guessed pressure p0, a case left open is split once
+more, by the lower pressure: below the smallest constant, at each of them, between two of them, above the largest. These are
+all the possibilities, so a path is empty if each is. The constants are read from the conditions. What it gives, for p0 = f
+where P < f: if the entry function lets only pressures of at least f through, the lower one is f, or f plus a positive letter.
+So P < f <= pmin, and with a linearised P = (pL + pR)/2 - (uR - uL) (positive) the gases move apart. For pmin > f, p0 is also
+below both pressures. For pmin = f it is not: that case has states, and the paths that it takes stay open.
+
+A case that is still open goes to `certificates`: the velocities are eliminated, and a sum of products of the facts is looked for
+that has no positive term.
+
 Everything here is about real numbers: a rounded computation may still take such a path. "Not shown" says nothing.
 """
 from fractions import Fraction as Q
 from itertools import combinations
 
+import certificates
 import proofs
 import reals as R
 import surfaces
 
 LONG = 2                                           # terms of a number whose power gets a letter
 LOW, MORE, GAP = R.G["rL"], R.G["kk"], R.G["ss"]   # the lower pressure, the pressure difference, the velocity difference
+OVER = R.G["rR"]                                   # what the lower pressure has more than a constant
+NINE = [(dp, du) for dp in (1, 0, -1) for du in (1, 0, -1)]
 
 
 def settings(S):
     """The nine cases, as settings of `proofs`."""
-    if "nine" not in S:
-        g, out = R.num(S["g"]), []
-        for dp in (1, 0, -1):
-            for du in (1, 0, -1):
-                pL, pR = LOW + (MORE if dp < 0 else 0), LOW + (MORE if dp > 0 else 0)
-                aL, aR, uL = R.G["aL"], R.G["aR"], R.G["uL"]
-                WL, WR = (g * pL / aL**2, uL, R.G["vL"], pL), (g * pR / aR**2, uL + du * GAP, R.G["vR"], pR)
-                out.append(proofs.finish(S, {"kind": "case", "g": g, "WL": WL, "WR": WR, "aL": aL, "aR": aR,
-                                             "SL": uL - R.G["dL"], "SR": WR[1] + R.G["dR"], "Ss": R.G["Ss"]}))
-        S["nine"] = out
-    return S["nine"]
+    return [setting(S, dp, du) for dp, du in NINE]
+
+
+def setting(S, dp, du, low=LOW, facts=()):
+    """One case: the signs of pR - pL and of uR - uL, the lower pressure, and what is known of it."""
+    made, key = S.setdefault("nine", {}), (dp, du, low, tuple(facts))
+    if key not in made:
+        g, aL, aR, uL = R.num(S["g"]), R.G["aL"], R.G["aR"], R.G["uL"]
+        pL, pR = low + (MORE if dp < 0 else 0), low + (MORE if dp > 0 else 0)
+        WL, WR = (g * pL / aL**2, uL, R.G["vL"], pL), (g * pR / aR**2, uL + du * GAP, R.G["vR"], pR)
+        s = proofs.finish(S, {"kind": "case", "g": g, "WL": WL, "WR": WR, "aL": aL, "aR": aR,
+                              "SL": uL - R.G["dL"], "SR": WR[1] + R.G["dR"], "Ss": R.G["Ss"]})
+        for states in ("novac", "vac"):
+            s[states] = [*facts, *s[states]]
+        made[key] = s
+    return made[key]
+
+
+def constants(table, conds):
+    """The positive numbers that a condition compares with, in order."""
+    nodes = [table.nodes[i] for _, left, right in conds for i in (left, right)]
+    return sorted({Q(n[1]) for n in nodes if n[0] == "num" and Q(n[1]) > 0})
+
+
+def around(numbers):
+    """[(lower pressure, facts)]: below, at, between and above these numbers. One of them holds for every positive pressure."""
+    out = [(LOW, [(R.num(numbers[0]) - LOW, ">")])]
+    for c, following in zip(numbers, [*numbers[1:], None]):
+        out += [(R.num(c), []), (R.num(c) + OVER, [] if following is None else [(R.num(following - c) - OVER, ">")])]
+    return out
 
 
 class Path:
@@ -139,11 +171,23 @@ def contradiction(facts, products=False):
     return surfaces.infeasible(R.RING, rows + more)
 
 
-def no_state(S, e, k, states="novac"):
+def no_state(S, e, k, states="novac", used=None):
     """True if the conditions of path k of the reading e of the estimator contradict each other in the real numbers. states:
-    "novac" for the states without vacuum, "vac" for those that form it."""
-    conds = [tuple(c[:3]) for c in e["pre"] + e["paths"][k]["conds"]]
-    return not any(alive(S["table"], s, conds, states=states) for s in settings(S))
+    "novac" for the states without vacuum, "vac" for those that form it. used: a set that gets the constants at which the
+    lower pressure was split. The conditions under which the entry function calls the estimator, e["pre"], are among those
+    that contradict each other: the proof is about the states that get so far."""
+    conds, t = [tuple(c[:3]) for c in e["pre"] + e["paths"][k]["conds"]], S["table"]
+    numbers = constants(t, conds)
+    for case, s in zip(NINE, settings(S)):
+        left = alive(t, s, conds, states=states)
+        if not left:
+            continue
+        if numbers and not any(alive(t, setting(S, *case, *part), conds, states=states) for part in around(numbers)):
+            if used is not None:
+                used.update(numbers)
+        elif not all(certificates.contradiction(x.facts, x.ctx["relation"], ("uL", "ss")) for x in left):
+            return False
+    return True
 
 
 def alive(table, s, conds, limit=64, states="novac"):

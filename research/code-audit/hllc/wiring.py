@@ -505,7 +505,7 @@ def as_joined(J, given, S=None, ordered=False):
     said = scanned.get("said", "")
     if scanned.get("empty"):
         who = "no state without vacuum; none with vacuum reaches the estimator" if J.get("no vacuum") else "no state with or without vacuum"
-        said += f"; estimator paths {scanned['empty']} are shown empty over the reals, which does not cover rounding ({who})"
+        said += f"; estimator paths {scanned['empty']} are shown empty over the reals, which does not cover rounding ({who})" + _assumed(J, S, scanned["empty"])
     if unreached:
         said += f"; entry paths {unreached} are shown empty over the reals, which does not cover rounding"
     said += others
@@ -516,6 +516,15 @@ def as_joined(J, given, S=None, ordered=False):
     if open_paths:
         return {**out, "not hit": open_paths, "verdict": "UNKNOWN", "kind": ieee.NOT_HIT, "reason": "not hit and not shown empty: " + "; ".join(open_paths) + said}
     return {**out, "verdict": "TESTED", "reason": "bit for bit in both builds, every path hit or shown empty" + said}
+
+
+def _assumed(J, S, empty):
+    """What the proofs for these paths of the estimator take for granted, and which of them split the lower pressure."""
+    asked = list(dict.fromkeys(c[3] for e in S["est"] for c in e["pre"]))
+    split = [k for k in empty if J.get("split", {}).get(k)]
+    at = sorted({c for k in split for c in J["split"][k]})
+    return (f", among those for which the entry function calls it [{' and '.join(asked)}]" if asked else ", among all with rho > 0 and p > 0") + (
+        f"; for paths {split} the lower pressure is taken below, at and above {', '.join(f'{float(c):g}' for c in at)}" if split else "")
 
 
 CUT = "entry with its pieces left out"              # which numbers the paths of the entry function have here: see judge.listed
@@ -587,10 +596,16 @@ def _empty(J, S, piece, fixed, k, path, ordered):
             return NOT_FOUND + x
         known = J.get("shared", {}).setdefault("proofs", {})
         if k not in known:
-            known[k] = timed(J, f"path {k}: (ii-a) empty", lambda: all(_no_state(S, e, k, s, "novac") for e in S["est"]), PROOF)
+            used = set()                            # the constants at which the lower pressure was split
+            known[k] = timed(J, f"path {k}: (ii-a) empty", lambda: all(_no_state(S, e, k, s, "novac", used) for e in S["est"]), PROOF)
+            if known[k][0]:
+                known[k] = True, sorted(used)
         empty, why = known[k]
+        used = set(why) if empty else set()
+        J.setdefault("split", {})[k] = sorted(used)
         if empty and not no_vacuum(J, S, s):
-            empty, why = timed(J, f"path {k}: (ii-a) empty with vacuum", lambda: all(_no_state(S, e, k, s, "vac") for e in S["est"]), PROOF)
+            empty, why = timed(J, f"path {k}: (ii-a) empty with vacuum", lambda: all(_no_state(S, e, k, s, "vac", used) for e in S["est"]), PROOF)
+            J["split"][k] = sorted(used)
             why = f"no state without vacuum reaches it, but states with vacuum reach the estimator{f' ({why})' if why else ''}"
         return True if empty else NOT_FOUND + (f": {why}" if why else "")
     except (R.Unproved, R.Undefined, KeyError) as e:
@@ -690,10 +705,10 @@ def _unknown(S, given, s):
     return f": it is not known what the estimator gets as {', '.join(both)}" if both else ""
 
 
-def _no_state(S, e, k, s, states):
+def _no_state(S, e, k, s, states, used=None):
     """No state of this kind ("novac", "vac") takes path k of the estimator, in the real numbers."""
     return e["paths"] is not None and (not _view(S, e["pre"] + e["paths"][k]["conds"], s, s[states], None)
-                                       or empties.no_state(S, e, k, states))
+                                       or empties.no_state(S, e, k, states, used))
 
 
 def no_vacuum(J, S, s=None):
