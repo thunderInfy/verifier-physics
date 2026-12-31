@@ -6,7 +6,7 @@ Anything else (the root of an irrational sum, another irrational power) raises I
 """
 from fractions import Fraction as Q
 from functools import lru_cache
-from math import isqrt
+from math import gcd, isqrt
 
 from cvalues import Irrational, exact_view
 
@@ -51,18 +51,22 @@ def times(x, y):
     out = {}
     for d, c in x.items():
         for e, b in y.items():
-            s, f = split(d * e)
+            s = gcd(d, e)                                         # no factor twice in d or in e, so none in the rest
+            f = d // s * (e // s)
             out[f] = out.get(f, 0) + c * b * s
     return add({}, out)
 
 
 def over(x, y):
-    """x / y: both times the conjugates of y, one prime after another, until y is rational."""
+    """x / y: both times a conjugate of y until y is rational. Each step takes a p > 1 that divides some d of y and has no
+    common factor with the others, and turns the sign of the roots with p: y = a + b sqrt(p) becomes a^2 - p b^2. p need not
+    be prime, so nothing is factored."""
     if not y:
         raise ZeroDivisionError
     while set(y) != {1}:
-        n = next(d for d in y if d != 1)
-        p = next((k for k in range(2, isqrt(n) + 1) if n % k == 0), n)   # its smallest factor is prime
+        p = next(d for d in y if d != 1)
+        for d in y:
+            p = p if gcd(p, d) == 1 else gcd(p, d)
         other = {d: -c if d % p == 0 else c for d, c in y.items()}
         x, y = times(x, other), times(y, other)
     return {d: c / y[1] for d, c in x.items()}

@@ -35,6 +35,18 @@ def test_a_number_too_large_to_factor_is_not_decided(monkeypatch):
         s.split(10007 * 10009 * 10037 * 3 + 0)
 
 
+def test_a_division_factors_nothing(monkeypatch):
+    """Products of two large primes, alone and with a common factor: trial division would take 10^12 steps."""
+    def no(n):
+        raise AssertionError("factored")
+    monkeypatch.setattr(s, "split", no)
+    p, q, r = 10**12 + 39, 10**12 + 61, 10**12 + 63
+    assert all(sympy.isprime(k) for k in (p, q, r))
+    for y in ({1: Q(1), p * q: Q(2)}, {p * q: Q(1), q * r: Q(-3)}, {1: Q(5), p * q: Q(1), q * r: Q(1), p * r: Q(1, 7)},
+              {p * q * r: Q(1), p: Q(1), 2: Q(1)}):
+        assert s.times(s.over({1: Q(3), 2: Q(1)}, y), y) == {1: Q(3), 2: Q(1)}
+
+
 def test_against_sympy():
     rnd = random.Random(1)
     some = lambda: s.root(s.number(Q(rnd.randint(1, 60), rnd.randint(1, 60))))  # noqa: E731

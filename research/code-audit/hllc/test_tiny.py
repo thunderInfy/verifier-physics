@@ -125,6 +125,28 @@ def test_which_conditions_count():
     assert not tiny.split(t, [(">=", turned, n[0], "text")]), "a product with a negative constant is left to the prover"
 
 
+def test_a_minus_inside_a_power():
+    """(-x)^3 turns the sign of the product and (-x)^2 does not. Even powers, others and roots of a negative product are refused."""
+    t = Table()
+    x, y = (t.add("var", n, "double") for n in "xy")
+    zero, minus = t.num(Q(0)), t.add("neg", x)
+    times = t.add("*", t.num(Q(-2)), x)
+    for base in (minus, times):
+        for e, turns in ((3, True), (1, True), (-3, True), (2, None), (4, None), (-2, None), (0, None), (Q(1, 2), None), (Q(7, 2), None)):
+            p = t.add("*", t.add("pow", base, t.num(Q(e))), y)
+            some, positive = tiny.factors(t, p)
+            assert (set(some) >= {x, y}) == bool(turns) and not positive, e
+            assert (tiny.product(t, (">=", p, zero, "text")) is not None) == bool(turns), e
+            assert tiny.product(t, ("<=", p, zero, "text")) is None, e
+        assert tiny.factors(t, t.add("*", t.add("sqrt", base), y)) == ([], False)
+    twice = t.add("*", t.add("pow", minus, t.num(Q(3))), t.add("neg", y))       # two signs: (-x)^3 (-y) = x^3 y
+    assert tiny.factors(t, twice)[1] and tiny.product(t, ("<=", twice, zero, "text")) == twice
+    deep = t.add("*", t.add("pow", t.add("pow", minus, t.num(Q(2))), t.num(Q(3))), y)
+    assert tiny.factors(t, deep) == ([], False)
+    plain = t.add("*", t.add("pow", x, t.num(Q(2))), y)
+    assert tiny.factors(t, plain)[1] and len(tiny.factors(t, plain)[0]) == 3    # without a minus nothing changes
+
+
 def test_split_loses_no_state():
     """Wherever all conditions hold, one of the cases of every split holds: random products, checked in fractions."""
     t, rng = Table(), random.Random(5)
@@ -137,7 +159,9 @@ def test_split_loses_no_state():
             return a[0]
         if op == "var":
             return env[a[0]]
-        x, y = (value(k, env) for k in a)
+        x, y = value(a[0], env), value(a[-1], env)
+        if op == "neg":
+            return -x
         return x * y if op == "*" else x / y if op == "/" else x ** int(y) if op == "pow" else x - y
     for _ in range(400):
         parts = [rng.choice([*var.values(), t.add("-", var["x"], var["y"]), t.add("pow", var["z"], t.num(Q(3)))]) for _ in range(3)]
@@ -152,6 +176,21 @@ def test_split_loses_no_state():
         cases = tiny.split(t, conds)
         assert cases and all(any(all(value(a, env) <= value(c, env) for _, a, c, _ in x) for x in some) for some in cases)
         tested += 1
+    assert tested > 60
+    tested, minus = 0, [t.add(op, *a) for v in var.values() for op, *a in (("neg", v), ("*", t.num(Q(-2)), v))]
+    powers = [t.add("pow", m, t.num(Q(e))) for m in minus for e in (2, 3)]
+    for _ in range(4000):                           # the same with minus signs, also inside powers; a refused product has no case
+        p = t.add(rng.choice("*/"), t.add("*", rng.choice(powers), rng.choice([*var.values(), *minus])), rng.choice([*powers, *minus]))
+        op = rng.choice(("<=", ">="))
+        env = {n: Q(rng.randint(-3, 3)) for n in "xyz"}
+        try:
+            if value(p, env) * (1 if op == "<=" else -1) > 0:
+                continue
+        except ZeroDivisionError:
+            continue
+        cases = tiny.split(t, [(op, p, zero, "text")])
+        assert all(any(all(value(a, env) <= value(c, env) for _, a, c, _ in x) for x in some) for some in cases)
+        tested += bool(cases)
     assert tested > 60
 
 

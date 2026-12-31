@@ -14,17 +14,21 @@ PLACES = [Q(s * n, 2) for n in (0, 1, 2, 4, 8, 16) for s in ((1, -1) if n else (
 
 
 def factors(t, i):
-    """(the factors of a product that are not constants, each as often as it occurs, True if the constants are positive)."""
+    """(the factors of a product that are not constants, each as often as it occurs, True if the constants are positive).
+    A minus inside a power passes through an odd whole power only. Under any other power or a root, ([], False): refused."""
     out, todo, sign = [], [i], True
     while todo:
         n = t.nodes[i := todo.pop()]
         if n[0] in ("*", "/"):
             todo += n[1:]
-        elif n[0] == "sqrt":
-            todo.append(n[1])
-        elif n[0] == "pow":
-            out += [i]                              # a power counts twice: it can be 0 where its base is not
-            todo.append(n[1])
+        elif n[0] in ("sqrt", "pow"):
+            some, positive = factors(t, n[1])
+            if not positive:
+                e = t.nodes[n[2]] if n[0] == "pow" else None
+                if not some or e is None or e[0] != "num" or Q(e[1]).denominator != 1 or e[1] % 2 == 0:
+                    return [], False
+                sign = not sign
+            out += [i, *some] if n[0] == "pow" else some        # a power counts twice: it can be 0 where its base is not
         elif n[0] == "neg":
             sign = not sign
             todo.append(n[1])
