@@ -614,7 +614,8 @@ places where a computed number meets the constant only for inputs far from it.
 - *What this limits.* What we say about the compiled code. H1-H15 are statements over the reals about the formulas as we
   read them, so rounding, underflow and overflow do not change their verdicts, and their verdicts say nothing about states that
   floats take to a path that is empty over the reals. That the compiled code computes these formulas is tested only on
-  the paths that were run; for a path only shown empty it is not tested.
+  the paths that were run; for a path only shown empty it is not tested. So the reason of every VERIFIED begins with "over the
+  reals".
 - *Limits of the rules added on 31 December 2026.*
   - The proof for two rarefactions, side by side, is for g = 5/3 only. For another g the code makes the proof for that g or gives none.
   - That a floor on p* only raises p*, and so only moves the speeds outward, is argued and not proved.
