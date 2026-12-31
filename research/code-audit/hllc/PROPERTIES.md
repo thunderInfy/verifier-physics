@@ -1026,7 +1026,8 @@ digits. The code that bounds roots (`textbook.iroot`) computed 2^(k-1) for its f
 answers 1 at once when 1 <= n < 2^k, which is the whole part of the k-th root of n there, by its definition. The search for a
 rational root (`reals.rational_root`) computed r^k for the guesses r near the root in floating point, to compare it with n.
 For r >= 2, r^k = n needs k < bits(n), so that no other power is computed. Neither change makes a proof weaker: both
-functions give the same values as before.
+functions give the same values as before. Two codes on which the judge had been killed at 25 and at 32 GB now
+need 191 and 175 MB, and no limit of memory is reached on them.
 
 Tests: `test_memory.py`.
 
