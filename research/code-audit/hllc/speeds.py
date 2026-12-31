@@ -857,8 +857,10 @@ def speed_plants(J, S, rs, found):
     """(iii) for the estimator: {plant: {"changes the flux", "seen by", "planted in"}}. The state is one of the samples.
 
     A plant is made in the formulas we read, if its quantities are found there, else in the formula the speeds follow. If the
-    code has a swap itself, all plants are made in that formula without the swap: a second swap could undo the first."""
-    t, paths, base, out = S["table"], paths_of(S), found.get("base"), {}
+    code has a swap itself, all plants are made in that formula without the swap: a second swap could undo the first.
+    If (ii-c)(1) is a FAULT, it cannot see a plant that moves S* alone: a missed plant is then made once more with the
+    textbook S* put in for the code's, before the plant."""
+    t, paths, base, out, every = S["table"], paths_of(S), found.get("base"), {}, rs
     S["q of"] = base if base is not None and base.name.startswith("pressure") else None
     good = found.get("pair") is not None and not any(not agrees(S, r, found["pair"]) and not tie(r) for r in rs)
     where = _located(S, rs, paths) if good else {}
@@ -887,7 +889,7 @@ def speed_plants(J, S, rs, found):
             "outputs S* and SR": ("the pieces", moved(lambda a, m, c: (a, c, m))),
             "outputs S* and SL": ("the pieces", moved(lambda a, m, c: (m, a, c)))}
     if good or base is None:
-        made["left and right state at the entry of the estimator"] = "the pieces", in_code(paths, exchanged)
+        made[ENTRY] = "the pieces", in_code(paths, exchanged)
     else:
         made = {n: ("the formula", f) for n, (_, f) in made.items()}
     if base is not None:
@@ -912,9 +914,57 @@ def speed_plants(J, S, rs, found):
                     return {x: r[x] for x in SPEEDS}
                 return {"SL": a, "SR": c, "S*": star(r["L"], r["R"], a, c)}
             made[name] = "the formula", formula
+    fault = None
     for name, (place, plant) in made.items():
         out[name] = {"planted in": place, **_seen(S, rs, plant, found)}
+        if missed(out[name]):
+            fault = _sstar_at_fault(J, S, every) if fault is None else fault
+            sides = ("R", "L") if name == ENTRY else ("L", "R")
+            if fault and _seen_with_right_star(rs, plant if place == "the formula" or name.startswith("outputs") else _starred(plant, sides)):
+                out[name] |= {"planted in": f"{place}, {REPAIRED}", "seen by": ["(ii-c)(1)"], "S* put in": True}
     return out
+
+
+ENTRY = "left and right state at the entry of the estimator"
+REPAIRED = "with the textbook S* put in for the code's"
+
+
+def missed(x):
+    return x["changes the flux"] and not x["seen by"] and not x.get("undoes")
+
+
+def _sstar_at_fault(J, S, rs):
+    """Is (ii-c)(1) a FAULT? Asked again here, because its row may come from the direction judged first."""
+    try:
+        return judge_sstar(J, S, rs)["verdict"] == "FAULT"
+    except Exception:  # noqa: BLE001  its own row says so; the plant stays missed
+        return False
+
+
+def _starred(plant, sides):
+    """The plant in the estimator with the textbook S*: that of the planted speeds and of the states it is given."""
+    def new(r):
+        x = plant(r)
+        return x and {**x, "S*": star(r[sides[0]], r[sides[1]], x["SL"], x["SR"])}
+    return new
+
+
+def _seen_with_right_star(rs, plant):
+    """Does (ii-c)(1) hold at a sample with the textbook S* in place of the code's, and fail once the plant is made there?"""
+    for r in rs:
+        try:
+            r = {**r, "S*": star(r["L"], r["R"], r["SL"], r["SR"])}
+            x = plant(r)
+        except ZeroDivisionError:
+            continue
+        if x and textbook_star(r) and not textbook_star({**r, **{k: x[k] for k in SPEEDS}}):
+            return True
+    return False
+
+
+def textbook_star(r):
+    """(ii-c)(1) at one sample."""
+    return _same(r, lambda r: star(r["L"], r["R"], r["SL"], r["SR"]))
 
 
 def _as_formula(S, r, pair):
@@ -928,9 +978,6 @@ def _as_formula(S, r, pair):
 
 def _seen(S, rs, plant, found):
     """Does the plant change the exact flux at a sample, and which checks see it at the samples."""
-    def textbook_star(r):
-        return _same(r, lambda r: star(r["L"], r["R"], r["SL"], r["SR"]))
-
     def outside(r):
         r = _ends(S, r)
         return r["SL"] < r["WL"][1] and r["SR"] > r["WR"][1]
@@ -965,17 +1012,20 @@ def _seen(S, rs, plant, found):
 
 def judge_plants(plants, found):
     """(iii): a plant that changes the flux and that no check sees blocks the audit, except where (ii-d) covers no swaps."""
-    missed = [n for n, x in plants.items() if x["changes the flux"] and not x["seen by"] and not x.get("undoes")]
+    unseen = [n for n, x in plants.items() if missed(x)]
     undone = [n for n, x in plants.items() if x.get("undoes")]
+    put_in = [n for n, x in plants.items() if x.get("S* put in")]
     active = sum(x["changes the flux"] for x in plants.values())
-    if missed and found.get("swaps covered", True):
-        return {"verdict": "BLOCKED", "kind": ieee.PLANT_MISSED, "reason": f"these plants change the flux and no check sees them: {missed}"}
+    only = f"; {put_in} only {REPAIRED}: (ii-c)(1) is a FAULT here and cannot see this in the code as it is" if put_in else ""
+    if unseen and found.get("swaps covered", True):
+        return {"verdict": "BLOCKED", "kind": ieee.PLANT_MISSED,
+                "reason": f"these plants change the flux and no check sees them: {unseen}" + (f". Seen{only[1:]}" if only else "")}
     said = f"{active} of {len(plants)} plants change the flux"
     if not found.get("swaps covered", True):
         return {"verdict": "TESTED", "reason": f"{said}. Gap: speed swaps are NOT covered on paths whose speeds are not identified"
-                + (f"; not seen: {missed}" if missed else "")}
+                + (f"; not seen: {unseen}" if unseen else "") + (f"; seen{only[1:]}" if only else "")}
     return {"verdict": "TESTED", "reason": f"{said}, and each of these is seen"
-            + (f", except {undone}: the code has this swap itself, and the plant takes it away" if undone else "")}
+            + (f", except {undone}: the code has this swap itself, and the plant takes it away" if undone else "") + only}
 
 
 # one direction like the other --------------------------------------------------------------------------------------------
