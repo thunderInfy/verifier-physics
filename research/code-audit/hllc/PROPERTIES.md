@@ -482,7 +482,10 @@ places where a computed number meets the constant only for inputs far from it.
 - *What it cannot show.* If a pressure is exactly f, the floor can act and p0 is not below that pressure: such paths can be
   reached, and they stay open until a state is run. All of this is about real numbers. Rounding may still lead a state to a
   path shown empty, for instance where two pressures are nearly equal, and the verdict says that this is not covered. It
-  may say that rounding is covered only with a proof about the float operations of the C themselves.
+  may say that rounding is covered only with a proof about the float operations of the C themselves. The proofs also speak
+  only of states where every formula is defined. If a root has a negative base or a divisor is 0, the C gets NaN or inf, a
+  comparison with NaN is false and the else branch is taken. That is not rounding and is not covered either, and the verdict
+  says so. Rule 5 skips such inputs when hits are counted.
 
 **(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
 mismatch is a wiring fault in the code: FAULT, with the state. The states of (ii-a) and (ii-b) must have different normal

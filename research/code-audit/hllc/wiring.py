@@ -501,13 +501,13 @@ def as_joined(J, given, S=None, ordered=False):
             J["open"] = {k: [c[3] for c in S["pieces"][piece][k]["conds"]] if S and piece in S["pieces"] else [] for k, x in why.items() if x is not True}
             scanned["empty"] = [k for k, x in why.items() if x is True]
         elif piece != "entry" and True in why.values():
-            others += f"; {piece} paths {[k for k, x in why.items() if x is True]} are shown empty over the reals, which does not cover rounding"
+            others += f"; {piece} paths {[k for k, x in why.items() if x is True]} are shown empty over the reals, which does not cover rounding, nor states where a formula is undefined"
     said = scanned.get("said", "")
     if scanned.get("empty"):
         who = "no state without vacuum; none with vacuum reaches the estimator" if J.get("no vacuum") else "no state with or without vacuum"
-        said += f"; estimator paths {scanned['empty']} are shown empty over the reals, which does not cover rounding ({who})" + _assumed(J, S, scanned["empty"])
+        said += f"; estimator paths {scanned['empty']} are shown empty over the reals, which does not cover rounding, nor states where a formula is undefined ({who})" + _assumed(J, S, scanned["empty"])
     if unreached:
-        said += f"; entry paths {unreached} are shown empty over the reals, which does not cover rounding"
+        said += f"; entry paths {unreached} are shown empty over the reals, which does not cover rounding, nor states where a formula is undefined"
     said += others
     out = {"tested": tested, "skipped": skipped, "paths": counts, "paths of the entry": CUT, "open": J.get("open", {}), "scan": scanned}
     if bad:
