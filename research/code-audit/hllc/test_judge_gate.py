@@ -203,6 +203,11 @@ def test_a_path_that_only_vacuum_reaches(tmp_path, monkeypatch, face):
     assert w.no_vacuum(J, S, s) == (face == ROUTE)
     if face == ROUTE:
         assert said is True
+        # the entry function has made the same comparison before the call: a contradiction by order alone, NaN included
+        out = w.as_joined(J, jj.states_for(J, 60), S, True)
+        assert out["verdict"] == "TESTED" and f"estimator paths [{k}] are shown empty for every float" in out["reason"]
+        monkeypatch.setattr(w, "_by_order", lambda *a: None)        # and by the proof over the reals, when that one is not asked
+        J = w.reading_of(m, 0, str(tmp_path))
         out = w.as_joined(J, jj.states_for(J, 60), S, True)
         assert out["verdict"] == "TESTED" and "no state without vacuum" in out["reason"]
     else:
