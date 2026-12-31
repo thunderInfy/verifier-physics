@@ -993,7 +993,8 @@ From there on it is treated as a stop by the time limit:
 stopped step is cleared and the caches are dropped, each one whole. A cache here only keeps results that would be
 computed again: what is infeasible, how an integer splits, the states after a condition. An entry is put in when its result
 is complete. Nothing that is data and only looks like a cache is dropped (`J["cache"]` in `wiring.py` holds the inputs that
-the pieces got). If the memory is above half the soft limit when a step begins, the caches are dropped as well. So a stop
+the pieces got). If the memory is above half the soft limit when a step begins, and a quarter above what the
+last drop left, the caches are dropped as well. So a stop
 can cost a later proof time, but cannot change what it shows.
 
 *Why not a child process for each proof.* A child gives its memory back for certain. But the proofs share their caches, the
@@ -1011,6 +1012,23 @@ Records without the key are older: they were written only at the end.
 
 *In the record of a run*: the two limits, and for each property the peak of the resident memory while it was proved and searched.
 One line for each goes to stderr when it is done.
+
+*Measured, after the code was written.* How far above the soft limit the process got before it was stopped, with soft limits of
+0.5 and 1 GB: 34 MB while a polynomial grew, 40 to 55 MB while a list of lists grew, and 390 and 650 MB while one list was
+doubled again and again, since one doubling is one call. Afterwards the process had at most 11 MB more than before. One power of an
+integer went from 90 MB to a hard limit of 4 GB without a stop by the timer, in 70 s. The allocation then failed with a
+`MemoryError`, the memory fell back to 84 MB and the judge went on. A long call that stays below the hard limit is stopped by
+nothing before it ends, neither by this limit nor by those of time.
+
+*What had grown.* Not a cache and not a polynomial, but one integer. A constant such as 1.6666666666666667 is read as that
+decimal number, so (g-1)/(2g) is a fraction whose denominator has 17 digits, and a power with it is a root with an index k of 17
+digits. The code that bounds roots (`textbook.iroot`) computed 2^(k-1) for its first step: an integer of about 10^16 bits. Now it
+answers 1 at once when 1 <= n < 2^k, which is the whole part of the k-th root of n there, by its definition. The search for a
+rational root (`reals.rational_root`) computed r^k for the guesses r near the root in floating point, to compare it with n.
+For r >= 2, r^k = n needs k < bits(n), so that no other power is computed. Neither change makes a proof weaker: both
+functions give the same values as before.
+
+Tests: `test_memory.py`.
 
 ### Running the tests
 

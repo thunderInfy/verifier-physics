@@ -181,8 +181,8 @@ def plain(r):
     return {n: {k: v for k, v in x.items() if k not in ("seconds", "peak_memory_mb")} for n, x in r["verdicts"].items()}
 
 
-def test_what_comes_after_a_stopped_proof_is_the_same(tmp_path, monkeypatch):
-    """The stop comes wherever the look falls inside the proof of H3. The same direction is judged without it."""
+def with_a_stop_in_h3(tmp_path, monkeypatch):
+    """(the verdicts of a direction, the same with a stop in the proof of H3 where the look falls, the texts of the stops)."""
     m, proof, stopped, texts = mapping.load(MAP), proofs.h3, clock.stopped, []
     (tmp_path / "a").mkdir()
     (tmp_path / "b").mkdir()
@@ -190,9 +190,9 @@ def test_what_comes_after_a_stopped_proof_is_the_same(tmp_path, monkeypatch):
         soft = clock.MEMORY.soft
         good = judge.judge_direction(m, 0, tmp_path / "a")
 
-        def h3(S):
-            clock.MEMORY.soft = 1
-            return proof(S)
+        def h3(S, *extra):
+            clock.MEMORY.soft = soft if extra else 1             # the proof of H1 is this one with a fact more
+            return proof(S, *extra)
 
         def and_back(e):
             clock.MEMORY.soft = soft
@@ -201,8 +201,12 @@ def test_what_comes_after_a_stopped_proof_is_the_same(tmp_path, monkeypatch):
         monkeypatch.setattr(proofs, "h3", h3)
         monkeypatch.setattr(clock, "stopped", and_back)
         cut = judge.judge_direction(m, 0, tmp_path / "b")
-    assert [t for t in texts if t] == ["memory limit of 9.31e-10 GB reached"]
-    good, cut = plain(good), plain(cut)
+    return plain(good), plain(cut), [t for t in texts if t]
+
+
+def test_what_comes_after_a_stopped_proof_is_the_same(tmp_path, monkeypatch):
+    good, cut, texts = with_a_stop_in_h3(tmp_path, monkeypatch)
+    assert texts == ["memory limit of 9.31e-10 GB reached"]
     rest_on_it = {n for n in good if good[n] != cut[n]}
     assert "H3" in rest_on_it and rest_on_it <= {"H3", "H4", "H5", "H7", "H9 density", "H9 energy", "H10"}
     assert good["H3"]["verdict"] == good["H4"]["verdict"] == "VERIFIED" and all(cut[n]["verdict"] == "UNKNOWN" for n in rest_on_it)
@@ -254,7 +258,9 @@ def test_a_judge_that_is_killed_leaves_its_record_so_far(tmp_path):
     assert r["complete"] is False and "directions" not in r and "verdict" not in set(keys(r))
     assert {"H8", "H3", "H1"} <= set(r["in progress"]["verdicts"]) and "(ii-a)" in r["in progress"]["joining"]
     assert "direction 0: V5" in r["open"] and "direction 1" in r["open"] and "direction 0: H3" not in r["open"]
-    assert r["memory_limits"] == {"soft": "4 GB", "hard": "6 GB"} and r["in progress"]["verdicts"]["H3"]["peak_memory_mb"] > 10
+    hard = min(clock.HARD * clock.GB, clock.allowed() or 2**60)                # these tests may run under a smaller limit
+    assert r["memory_limits"] == {"soft": clock.size(clock.SHARE * hard), "hard": clock.size(hard)}
+    assert r["in progress"]["verdicts"]["H3"]["peak_memory_mb"] > 10
     assert "direction 0, H3: " in log.read_text()
     for reader in (records.read, lambda p: fields_check.main([p]), lambda p: judge.summary(json.loads(open(p).read()))):
         with pytest.raises(records.Incomplete, match="not complete"):
@@ -308,3 +314,45 @@ def test_no_power_is_computed_for_a_root_with_a_long_index(k):
     assert reals.rational_root(Q(5, 3), k) is None and reals.rational_root(Q(1), k) == 1
     assert abs(textbook.root(Q(5), k // 5, k) - Q(5 ** (k // 5 / k))) < 1e-12
     assert time.process_time() - t < 1
+
+
+# planted mistakes: the tests above catch them ----------------------------------------------------------------------------
+def test_a_limit_that_is_ignored_is_caught(small, monkeypatch):
+    monkeypatch.setattr(clock.MEMORY, "soft", 1000 * clock.GB)
+    for run in (in_judge, in_a_path, in_a_step, in_a_check):
+        with pytest.raises(AssertionError):
+            test_growing_is_stopped_and_the_next_one_is_unharmed(run, small)
+
+
+def test_a_stopped_proof_that_counts_as_proved_is_caught(tmp_path, monkeypatch):
+    class Proved(judge.Unproved):
+        def __getitem__(self, k):
+            return True, ""
+
+        def get(self, k, default=None):
+            return True, ""
+    monkeypatch.setattr(judge, "Unproved", Proved)
+    monkeypatch.setattr(proofs, "per_path", lambda paths, f: {p["k"]: f(p) for p in paths})       # so that the whole proof is stopped
+    with pytest.raises(AssertionError):
+        test_what_comes_after_a_stopped_proof_is_the_same(tmp_path, monkeypatch)
+
+
+def test_caches_that_are_kept_are_caught(small, monkeypatch):
+    monkeypatch.setattr(clock, "drop", lambda: None)
+    with pytest.raises(AssertionError):
+        test_the_caches_are_dropped_whole(small)
+
+
+def test_readers_that_take_every_record_are_caught(tmp_path, monkeypatch):
+    monkeypatch.setattr(records, "check", lambda record, name="": record)
+    with pytest.raises(pytest.fail.Exception):
+        test_who_reads_a_record(tmp_path)
+
+
+def test_a_record_that_is_written_in_place_is_caught(tmp_path, monkeypatch):
+    def write(path, record):
+        with open(path, "w") as f:
+            json.dump(record, f, default=str)
+    monkeypatch.setattr(records, "write", write)
+    with pytest.raises(json.JSONDecodeError):
+        test_a_write_that_fails_leaves_the_old_file(tmp_path)
