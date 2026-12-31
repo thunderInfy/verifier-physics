@@ -330,6 +330,13 @@ PLACES = [  # (parameters, statements, variable, the statement after which it is
     ("S *s, int i", "s->v[0] = 1; S *q = s; g(q->v); i = 2;", "s->v[0]", 2),
     ("float u", "S w = {u}; u = 2; w = (S){.x = u}; u = 3;", "w.x", 2), ("float u", "S w = {u}; S *q = &w; q->x = u; u = 3;", "w.x", 2),
     ("float *sr, float u", "*sr = u; float *p = sr; p[0] = 2; u = 1;", "*sr", 2),
+    # a pointer to one element, a chosen pointer, and a call that writes inside a condition or a choice
+    *[("float *w, float *v, float u", f"w[1] = u; {x} u = 2;", "w[1]", 1) for x in (
+        "g(&w[1]);", "g(&w[0]);", "g(u > 0 ? w : v);", "if (u > 0 && t(&w[1])) u = 3;", "u = t(&w[1]) ? 1 : 4;")],
+    ("float u", "float w[2]; w[1] = u; g(&w[1]); u = 2;", "w[1]", 2),
+    ("float u", "float left = u; if (u > 0 && t(&left)) u = 3; u = 2;", "left", 1),
+    ("float u", "float left = u; if (!(u > 0 || t(&left))) { u = 3; } u = 2;", "left", 1),
+    ("float u", "float left = u; u = u > 0 ? t(&left) : 1; u = 2;", "left", 1),
 ]
 
 
@@ -338,6 +345,13 @@ def test_the_store_comes_after_a_change_in_every_form(params, body, name, at):
     function = CParser().parse(f"{SEEN}void f({params}) {{ {body} }}").ext[-1]
     block, k = stored.place(function, name)
     assert block is function.body and k == at
+
+
+@pytest.mark.parametrize("body,name", [("float left = u, r = u; g(u > 0 ? &left : &r);", "left"), ("w[1] = u; g(u > 0 ? w : &w[1]);", "w[1]")])
+def test_the_address_as_an_arm_of_a_chosen_argument_is_refused(body, name):
+    function = CParser().parse(f"{SEEN}void f(float *w, float u) {{ {body} }}").ext[-1]
+    with pytest.raises(Refused, match="the address of .* is kept"):
+        stored.place(function, name)
 
 
 DEEP = "typedef struct { float x, v[2]; } in; typedef struct { float x, y, v[2]; in in; } S; void g(float *); void h(float); void copy(S);\n"
