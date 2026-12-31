@@ -1203,3 +1203,31 @@ takes about a minute or less, longer if the machine is busy. Run them side by si
 | `"every_order"` | 12 |
 | `"(test_vacuum or test_witness or test_identity) and not accepted"` | 97 |
 | `"not (planted_swap or accepted or correct_clip or every_order or test_vacuum or test_witness or test_identity)"` | 67 |
+
+### Exact zeros: the class and the order of a witness
+
+Added 31 December 2026, before its code. It adds fields and an order to the witnesses of H12, H13 and H15. No verdict changes:
+H13 and H15 still say FAULT, and H12 says FACT, never FAULT.
+
+**Class.** A witness is *undefined* if the formula has no value at one of its states and the compiled code shows it there (rule 6).
+Every undefined witness of H12, H13 and H15 has the field `class`, and the field `textbook` says the same in words. This holds for
+the states found by solving and for those that the ordinary states meet by chance.
+
+| `class` | when | what the row says |
+|---|---|---|
+| `textbook gap` | an accepted estimate matched, and its textbook formula has no value at this state either | the estimate itself has this gap, it is not a mistake in the coding |
+| `ordinary` | the textbook formula has a value there, or no accepted estimate matched | the code does not follow the textbook there, or there is no textbook formula to compare with |
+| `not compared` | an accepted estimate matched, but our textbook formula of it does not cover this state (it is written for equal transverse velocities) | "not compared with the textbook": an ordinary failure, but the row does not call it a mistake in the coding |
+
+- `textbook gap` needs a textbook formula that is exactly without a value, at this state. A near zero is not enough.
+- The class compares states, not divisors. A mistake that adds a zero of its own at a state where the textbook has none is
+  `ordinary`. If it adds one only at states where the textbook has one too, the class does not show it.
+- H12 and H15 have two states. The class is taken at the state without a value. If both count, the later one in the order
+  below is not used: the witness has the class that comes first.
+- A witness whose formula has a value at both states has no `class`. We call it *finite*.
+
+**Order.** Inside a path the witnesses are kept and shown in this order: finite, `ordinary`, `not compared`, `textbook gap`. Within one
+of these the order found stays. The order is applied before the cut at 20, so a finite witness found late takes the place of an
+undefined one, and "witnesses seen" still counts all. Between paths with the same verdict, a path is named by its first witness in
+the same order. H13 has no finite witness; the order of the classes still applies. "H13 at the speeds" shows one state: those where
+the class is `ordinary` are asked first, then `not compared`, then `textbook gap`.
