@@ -1276,6 +1276,10 @@ for witnesses, the comparison of the joined reading with the compiled function, 
 stays), the search for exact zeros, and every other step that yields states, hits or witnesses. The record names the search when the limit is
 reached. A limit of memory stops a search as before.
 
+Measured after the code, on four development files with four judges side by side, part of the time with test jobs beside them: the slowest
+search took 305 CPU seconds, the slowest scan 342 with all its 400,000 runs. No search and no scan met its limit. The number 3,600 was
+chosen before this measurement and is kept.
+
 *What a stopped search leaves.* All that it had found is kept and used. A confirmed witness is never thrown away. This holds for the
 search for exact zeros too, whose states are judged like those of a finished search.
 
