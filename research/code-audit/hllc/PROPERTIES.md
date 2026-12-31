@@ -498,6 +498,23 @@ places where a computed number meets the constant only for inputs far from it.
   stopped with an exception, whose text is given. "scans" has an entry for each scan: whether it stopped at its time limit, whether the code
   has more constants than we start at, and what was left out. The causes are set where the proof or the scan stops. No
   verdict depends on them. A check (ii-a) that could not run has none of these fields, only its reason.
+- *Conditions that contradict each other by order alone.* **Added 31 December 2026, before its code.** Before any other proof,
+  all conditions of a path are compared with each other, also those on SL, S*, SR and the position, which the other proofs
+  leave out when nothing is proved about the speeds. Each number that the C compares is a letter: only the same value has the
+  same letter, so a variable assigned again, a second variable with the same text, and the float and the double of one
+  expression are different letters. What a letter is worth is not used, and nothing is assumed about the order of the speeds
+  or of two constants. The only facts are those of <, <= and == themselves: a comparison and its opposite, and chains such as
+  a <= b, b <= c, c < a. For a piece, the conditions of the entry path up to the call may be added, with what the call passes
+  put in for the inputs of the piece. There are two results, and the report keeps them apart.
+  - *Empty for every float, NaN included.* Every link of the chain is a comparison that came out true (or a != that came out
+    false), or the same two values are compared twice with outcomes that exclude each other also when one is NaN. This is
+    about the comparisons as the C makes them, so rounding, infinities and undefined values are covered. It takes for granted
+    that a value computed once, or twice by the same formula, is the same float each time, as our reading does everywhere.
+  - *Empty when the compared values are numbers.* `x > s` and `x <= s` both came out false. No number does that, a NaN does.
+    The path counts as empty in (ii-a), and the verdict names the values that must be numbers ("empty where S* is a number")
+    and says that a NaN there takes the path. A state that makes the value NaN belongs to H13 (rule 6), not to (ii-a). The
+    inputs of the entry function are numbers in every state we speak of, so they are not named.
+  A path that the rule does not show empty goes to the other proofs as before.
 - *A path shown empty can still be taken by the compiled code, through rounding.* We saw it in four rehearsal files: 79
   paths, each in one direction, that the proofs alone call empty and a state hits. In direction 0 and direction 1 they are
   6 and 6 in a10, 4 and 4 in b01, 16 and 15 in c07, 15 and 13 in d04. The counts come from the control, which searches
