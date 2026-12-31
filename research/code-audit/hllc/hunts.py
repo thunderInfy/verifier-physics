@@ -16,7 +16,9 @@ import sympy as sp
 
 import proofs
 import stored
+import surds
 import witness as w
+import zeros
 from branches import NotFinite, classify, follow, make_inputs, numbers
 from cvalues import Irrational, Refused, bounds, narrow
 from evaluate import Compiled
@@ -107,27 +109,41 @@ def vacuum_roles(S, L, build):
 
 # ---------------------------------------------------------------- one state
 
-def side(op, a, b):
-    """Does a op b hold for the two enclosures?"""
-    exact = a[0] == a[1] and b[0] == b[1]
-    if not exact and a[0] <= b[1] and b[0] <= a[1]:
-        raise Skip("the side of a condition is not decided")
-    return OPS[op](a[0], b[0])
+def side(S, c, env, val):
+    """Does the condition c = (op, a, b, ...) hold? By the enclosures; where they overlap, by the sums of square roots."""
+    try:
+        a, b = bounds(S["table"], c[1:3], env, val)
+        if a[0] == a[1] and b[0] == b[1] or a[0] > b[1] or b[0] > a[1]:
+            return OPS[c[0]](a[0], b[0])
+    except Irrational:                                           # the enclosure of a divisor contains 0
+        pass
+    try:
+        return surds.holds(S["table"], [c], env, {})             # a speed after the estimator is no input: never decided here
+    except (Irrational, ValueError, OverflowError):
+        raise Skip("the side of a condition is not decided") from None
 
 
 def chosen(S, paths, env, val, at=None):
     """The path whose conditions hold; at: only so many of its first conditions."""
     for p in paths:
-        if all(side(c[0], *bounds(S["table"], c[1:3], env, val)) for c in p["conds"][:at(p) if at else None]):
+        if all(side(S, c, env, val) for c in p["conds"][:at(p) if at else None]):
             return p
     raise Skip("no path")
+
+
+def gone(S, n, env):
+    """Is this divisor exactly 0, by the sums of square roots? False also where they do not decide."""
+    try:
+        return surds.values(S["table"], [n], env, {}) == [{}]
+    except (Irrational, ValueError, OverflowError):
+        return False
 
 
 def broken(S, needs, env, val):
     """The first operation without a value, or None."""
     for kind, n in needs:
         lo, hi = bounds(S["table"], [n], env, val)[0]
-        if kind == "nonzero" and lo == hi == 0:
+        if kind == "nonzero" and lo <= 0 <= hi and (lo == hi or gone(S, n, env)):
             return "a divisor is 0"
         if kind == "nonneg" and hi < 0 or kind == "positive" and hi <= 0:
             return f"a value under a root or power is not {kind}"
@@ -210,7 +226,7 @@ def _at(S, L, WL, WR):
 def _follow(S, L, env, r):
     val, seen = {}, {}
     for p in S["paths"]:
-        if not all(side(c[0], *bounds(S["table"], c[1:3], env, val)) for c in p["conds"][:p["at"]]):
+        if not all(side(S, c, env, val) for c in p["conds"][:p["at"]]):
             continue
         mine = val
         if p["route"] == "hllc":
@@ -230,7 +246,7 @@ def _follow(S, L, env, r):
                     mine[x] = (exact[role],) * 2
                 seen[p["est"]] = mine
             mine = seen[p["est"]]
-        if not all(side(c[0], *bounds(S["table"], c[1:3], env, mine)) for c in p["conds"][p["at"]:]):
+        if not all(side(S, c, env, mine) for c in p["conds"][p["at"]:]):
             continue
         r["path"], r["route"] = p["k"], p["route"]
         if why := broken(S, p["needs"], env, mine):
@@ -749,6 +765,17 @@ def shifted(s):
             lambda F: [F[0], F[1], F[2] + s * F[0], F[3] + s * F[2] + s * s * F[0] / 2])
 
 
+def at_zeros(S, L, low):
+    """The exact zeros of a divisor (zeros.py) at which rule 6 says that the compiled function gives no value."""
+    for WL, WR in zeros.states(S):
+        try:
+            r = at(S, L, WL, WR)
+        except Skip:
+            continue
+        if acts(S, WL, WR) == low and r["f"] is None and nothing(r):
+            yield {**r, "textbook": zeros.of_the_textbook(S.get("matched"), WL, WR, S["g"])}
+
+
 def changed(S, L, changes, low=False):
     for kind in ("any", "equal"):
         for n, r in enumerate(pool(S, L, kind, low)):
@@ -759,6 +786,16 @@ def changed(S, L, changes, low=False):
                 continue
             if acts(S, q["WL"], q["WR"]) == low and apart(r, q, flux):
                 yield r["path"], told(r, changed=told(q))
+    for r in at_zeros(S, L, low):
+        for state, flux in changes:
+            try:
+                q = at(S, L, state(r["WL"]), state(r["WR"]))
+            except Skip:
+                continue
+            if acts(S, q["WL"], q["WR"]) == low and apart(r, q, flux):
+                yield r["path"], told(r, changed=told(q), estimator_path=r["est"], note="the flux has no value at the first state, and "
+                                      "that is the failure: not that the change is not followed", textbook=r["textbook"])
+                break
 
 
 def h12(S, L, low=False):
@@ -785,6 +822,8 @@ def h13(S, L, low=False):
             wants = [x for _, x in book(r, S["g"])]
             if r["f"] is None and (all(nothing(r, x) for x in wants) if wants else nothing(r)):
                 yield r["path"], told(r, wants[0] if wants else None, undefined=r["undefined"], estimator_path=r["est"])
+    for r in at_zeros(S, L, low):
+        yield r["path"], told(r, undefined=r["undefined"], estimator_path=r["est"], textbook=r["textbook"])
 
 
 def h14(S, L, low=False):

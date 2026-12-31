@@ -194,6 +194,7 @@ def judge_direction(m, d, build, memory=None):
     of_joining = {"seconds": round(J["seconds"].pop("joining"), 1), "peak_memory_mb": J["peak"].pop("joining")}
     J["tell"] = lambda name, r, out: tell(d, name, r, {"joining": judge_join.plain(joining), "verdicts": out})
     J["tell"]("joining", of_joining, {})
+    S["matched"] = of_speeds[0]["(ii-d)"] if of_speeds else None    # the estimate that the notes on exact zeros compare with
     J["outside"] = "VERIFIED" in (joining["(ii-c)(2)"]["verdict"], joining["(ii-c)(2)"].get("without_the_block"))
     try:
         with clock.guard():

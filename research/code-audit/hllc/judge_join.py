@@ -80,7 +80,7 @@ def judge_speeds(J, S, given, seconds=SECONDS, known=None, first=None):
         t["(ii-c)(2)"] = attempt(lambda: sp.judge_outside(J, S, rs, seconds))
         t["(ii-d)"] = attempt(lambda: sp.judge_estimate(J, S, rs, seconds))
     found = t["(ii-d)"]
-    t["H13 at the speeds"] = attempt(lambda: sp.judge_division(J, S, rs, zero, found))
+    t["H13 at the speeds"] = attempt(lambda: sp.judge_division(J, S, rs, [*zero, *sp.exact_zeros(J, S)], found))
 
     def plants():
         made = sp.speed_plants(J, S, rs, found)

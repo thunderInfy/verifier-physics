@@ -15,6 +15,7 @@ import symbolic
 import textbook
 import wiring as w
 import witness
+import zeros
 from pieces import text
 from reading import inputs
 from textbook import ACCEPTED, VARIANTS, Adaptive, Estimate, Rarefactions, Shocks, T, crossed, estimate, in_pressure, in_speeds
@@ -753,6 +754,12 @@ def other_speeds(S, rs, n):
 
 
 # H13 -------------------------------------------------------------------------------------------------------------------
+def exact_zeros(J, S):
+    """The states of zeros.py as `readings` lists a state without a value."""
+    return [({**inputs(J["m"]["entry"], WL, WR, S["axis"], S["g"], Q(0))}, WL, WR, ZeroDivisionError("an exact zero found by solving"))
+            for WL, WR in zeros.states(S)]
+
+
 def judge_division(J, S, rs, zero, found):
     """H13 for the speeds in use: states tried at which a formula of the path in use divides by an exact zero."""
     states = [(r, None) for r in rs] + [(None, z) for z in zero]
@@ -773,7 +780,7 @@ def judge_division(J, S, rs, zero, found):
         root = isinstance(e, NegativeRoot)
         hits, roots = hits + (not root), roots + root
         right = size = None
-        if pair:
+        if pair and (root or zeros.gap(found, WL, WR, S["g"]) is False):
             try:
                 q = r or {"WL": WL, "WR": WR, "L": side(WL, S["g"]), "R": side(WR, S["g"])}
                 right = textbook_flux(S, pair)(q)
@@ -783,6 +790,8 @@ def judge_division(J, S, rs, zero, found):
         shown = w.shown_division(J, {n: float(x) for n, x in env.items()}, right, size)
         what = "takes the root of a negative number" if root else "divides by an exact zero"
         shown["reason"] = f"H13: the path in use {what}, and {shown['reason']}"
+        if not root:
+            shown["reason"] += f". At this state: {zeros.of_the_textbook(found, WL, WR, S['g'])}"
         if shown["verdict"] == "FAULT":
             return shown
         if first is None or first[0] > root:             # a zero denominator is shown before a root
