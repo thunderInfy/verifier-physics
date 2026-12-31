@@ -22,7 +22,7 @@ from reading import inputs
 from textbook import ACCEPTED, VARIANTS, Adaptive, Estimate, Rarefactions, Shocks, T, crossed, estimate, in_pressure, in_speeds
 
 EACH = 12                     # sample states per path of the estimator
-ZEROS = 300                   # seconds for the search for exact zeros
+ZEROS = clock.SEARCH          # seconds for the search for exact zeros
 CLOSE = Q(1, 10**30)          # two values with 60 digits are the same number
 SPEEDS = ("SL", "S*", "SR")
 OTHER_SSTAR = "(uL+uR)/2 - (pR-pL)/(2 r c), r and c the means of rho and a (not the textbook S*)"
@@ -145,11 +145,12 @@ def floor_states(S):
     return out
 
 
-def floor_remarks(S, C):
+def floor_remarks(S, C, out=None):
     """For each floor of the mapping on rho or p that the compiled entry function C is not seen to use as one: the first of
     floor_states where the state and the state raised to that floor give different bits. Not a verdict. Nothing is said
-    about a floor on u, nor about a threshold whose result is the same at both states (`<=` and then a fixed result)."""
-    F, out = S["map"]["entry"], []
+    about a floor on u, nor about a threshold whose result is the same at both states (`<=` and then a fixed result).
+    out: a list for the remarks, which the caller still has after a stop."""
+    F, out = S["map"]["entry"], [] if out is None else out
     fn = F["function"]
     conserved = any(r.endswith(".E") for r in F["inputs"].values())
 

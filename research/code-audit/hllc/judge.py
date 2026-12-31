@@ -42,7 +42,7 @@ import zeros
 from cvalues import Refused
 
 HERE = Path(__file__).resolve().parent
-LIMITS = {"path": 60, "property": 300}  # CPU seconds (clock.py): one path in one proof; one proof or one search for witnesses
+LIMITS = {"path": 60, "property": 300, "search": clock.SEARCH}   # CPU seconds (clock.py): one path in one proof; one proof; one search
 FAULTS = ("H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H10", "H11", "H13", "H15", "V1", "V2", "V3")
 FACTS = ("H9", "H12", "H14", "V4", "V5")
 RANK = {"FAULT": 0, "FACT": 0, "UNKNOWN": 1, "VERIFIED": 2, "empty": 3, "not applicable": 3}
@@ -62,11 +62,11 @@ SMOOTH, STATES = ("any", "equal", "contact"), ("any", "equal", "contact", "vacuu
 
 # ---------------------------------------------------------------- limits of time and memory
 
-def limited(seconds, f):
+def limited(seconds, f, what="property"):
     """(result, None), or (None, message) if f raised or ran out of time or memory. Never raises, except for a user's interrupt."""
     end = clock.End(seconds)
     P.CLOCK.update(path=LIMITS["path"], end=end)
-    P.alarm(P.grace(end.seconds), [f"{x} s per property" for x in end.seconds])
+    P.alarm(P.grace(end.seconds), [f"{x} s per {what}" for x in end.seconds])
     try:
         with clock.guard(P.Late):
             return f(), None
@@ -79,6 +79,13 @@ def limited(seconds, f):
     finally:
         clock.silence()
         P.CLOCK.update(path=None, end=None)
+
+
+def searched(f, what="search"):
+    """`limited` for a search: anything that yields states, hits or witnesses, or that a search needs. Its limit is a safety stop far above
+    what a search takes, so that no result depends on the load (PROPERTIES.md, "Searches and the load of the machine"). f puts what it
+    finds into something the caller has, and the caller uses that after a stop."""
+    return limited(LIMITS["search"], f, what)
 
 
 def stop_text(e):
@@ -112,12 +119,12 @@ def collect(hunt, *args, **kw):
         early["why"] = yield from hunt(*args, **kw)
 
     def run():
-        end = clock.End(LIMITS["property"])
+        end = clock.End(LIMITS["search"])
         for k, x in steps():
             found.setdefault(k if k is not None else f"estimator {x.get('estimator_path')}", witness.Found()).add(x)
             if over := end.over(" per search"):
                 raise P.Late(over)
-    message = limited(LIMITS["property"], run)[1]
+    message = searched(run)[1]
     why = early.get("why")
     for k, x in found.items():
         x.cut = message or (why.get(k) if isinstance(why, dict) else why)
@@ -178,7 +185,7 @@ def textbook_sstar(S):
 
 def judge_direction(m, d, build, memory=None):
     """{"verdicts": {...}, "joining": part B, "blocked": [...], "paths": ..., ...}. memory: kept between the directions."""
-    S, message = limited(LIMITS["property"], lambda: reading.read(m, d))
+    S, message = searched(lambda: reading.read(m, d), "reading")
     if S is None or S["paths"] is None:
         why = message or f"not audited: {m['entry']['function']}: {S['refused']['entry']}"
         return {"direction": d, "refused": S["refused"] if S else {}, "notes": S["notes"] if S else [],
@@ -205,7 +212,7 @@ def judge_direction(m, d, build, memory=None):
             S["sstar"] = textbook_sstar(S)           # it has its own time limits, so it is not inside `limited`
     except Exception as e:
         S["sstar"] = False, stop_text(e)
-    J["L"], message = limited(LIMITS["property"], lambda: H.lab(S, build))
+    J["L"], message = searched(lambda: H.lab(S, build), "laboratory")
     if message:
         J["notes"].append(f"no witness can be searched, the entry function was not compiled: {message}")
     elif J["L"]["note"]:
@@ -214,15 +221,16 @@ def judge_direction(m, d, build, memory=None):
     if message:
         J["roles"] = [f"the arguments of the pieces could not be checked: {message}"]
     if J["L"]:
-        differ, message = limited(LIMITS["property"], lambda: H.vacuum_roles(S, J["L"], build))
+        seen = Counter()
+        differ, message = searched(lambda: H.vacuum_roles(S, J["L"], build, seen))
         S["unchecked"] += [f"vacuum_test: that its arguments have the roles in the mapping was not checked: {message}"] * bool(message)
-        J["roles"] = [*J["roles"], *(differ or [])]
+        J["roles"] = [*J["roles"], *(differ or H.wrong_roles(seen))]
     remarks = []
     if J["L"]:
-        remarks, message = limited(LIMITS["property"], lambda: speeds.floor_remarks(S, J["L"]["entry"]))
-        remarks = remarks or [f"whether the floors of the mapping act as floors was not checked: {message}"] * bool(message)
+        _, message = searched(lambda: speeds.floor_remarks(S, J["L"]["entry"], remarks))
+        remarks += [f"whether the floors of the mapping act as floors was not checked{' further' if remarks else ''}: {message}"] * bool(message)
         if "zeros" not in S:                         # part B did not get to it
-            limited(speeds.ZEROS, lambda: zeros.states(S))
+            limited(speeds.ZEROS, lambda: zeros.states(S), "search")
     joined = join_check(J)
     J["ordered"] = all_proved(prove(J, "H14", P.order))
     J["empty"], message = limited(LIMITS["property"], lambda: P.empty(S, J["ordered"]))
@@ -299,9 +307,9 @@ def join_check(J):
     """Rule 2 (ii), at position 0."""
     if not J["L"]:
         return {"compared": 0, "differ": 0, "first": None, "hit": {}}
-    found = []                                       # what differs before a stop still blocks
-    r, message = limited(LIMITS["property"], lambda: H.joined(J["S"], J["L"], found))
-    hit, bad, n = r or ({}, found, len(found))
+    found, hits = [], {}                             # what differs before a stop still blocks, and what was hit counts
+    r, message = searched(lambda: H.joined(J["S"], J["L"], found, hits))
+    hit, bad, n = r or (hits, found, max(len(found), sum(x for k, x in hits.items() if isinstance(k, int))))
     return {"compared": n, "differ": len(bad), "first": bad[0] if bad else None, "hit": hit,
             **({"message": message} if message else {})}
 
@@ -451,19 +459,23 @@ def mirrors(J):
     """The remark of H7: do the code's own estimates mirror?"""
     L, S = J["L"], J["S"]
 
+    seen = Counter()
+
     def count():
-        n = bad = 0
         for r in list(H.pool(S, L, "any")):
             try:
                 q = H.at(S, L, H.mirror(r["WR"]), H.mirror(r["WL"]))
             except H.Skip:
                 continue
             if r["SL"] is not None and q["SL"] is not None:
-                n += 1
-                bad += (r["SL"], r["SR"]) != (-q["SR"], -q["SL"])
-        return f"the code's own SL and SR mirror at {n - bad} of {n} states (exact formulas)"
-    r, message = limited(LIMITS["property"], count) if L else (None, "nothing compiled")
-    return r or f"whether the code's own SL and SR mirror was not tested: {message}"
+                good = (r["SL"], r["SR"]) == (-q["SR"], -q["SL"])
+                seen["states"] += 1
+                seen["good"] += good
+    message = searched(count)[1] if L else "nothing compiled"
+    if message and not seen["states"]:
+        return f"whether the code's own SL and SR mirror was not tested: {message}"
+    return f"the code's own SL and SR mirror at {seen['good']} of {seen['states']} states (exact formulas)" + (
+        f"; the count was stopped: {message}" if message else "")
 
 
 def h_speeds(J):
@@ -524,20 +536,24 @@ def v_all(J):
             done(J, n)
     write(J, "V5", paths, prove(J, "V5", P.v5), H.v5, kinds=("any", "vacuum"))
     with measured(J, "V4"):
-        r, message = limited(LIMITS["property"], lambda: H.v4(S, L)) if L else (None, "nothing compiled")
+        r = {}
+        message = searched(lambda: H.v4(S, L, r))[1] if L else "nothing compiled"
     J["out"]["V4"] = {**unknown("V4", message or "no pair of states across the border was found")}
     if r:
         J["out"]["V4"] |= {"verdict": "FACT", "witness": r,
-                           "reason": f"the flux jumps by {r['jump_over_size']:.3g} of the size of the fluxes (largest one found)"}
+                           "reason": f"the flux jumps by {r['jump_over_size']:.3g} of the size of the fluxes (largest one found)"
+                                     + (f"; the search was stopped: {message}" if message else "")}
     done(J, "V4")
     with measured(J, "V1 rho = 0"):
-        r, message = limited(LIMITS["property"], lambda: H.v1_empty(S, L)) if L else (None, "nothing compiled")
+        seen = []
+        message = searched(lambda: H.v1_empty(S, L, seen))[1] if L else "nothing compiled"
     J["out"]["V1 rho = 0"] = {**unknown("V1", message or "no such state could be used"), "kind": "FACT"}
-    if r and r[0]:
-        n, bad, first = r
+    if seen and seen[-1][0]:
+        n, bad, first = seen[-1]
         J["out"]["V1 rho = 0"] |= {"verdict": "FACT" if bad else "UNKNOWN", "witness": first, "reason": (
             f"with rho = 0 on one or both sides the flux is not the exact one at {bad} of {n} states" if bad
-            else f"tested at {n} states with rho = 0 on one or both sides, no witness")}
+            else f"tested at {n} states with rho = 0 on one or both sides, no witness")
+            + (f"; the search was stopped: {message}" if message else "")}
     done(J, "V1 rho = 0")
 
 

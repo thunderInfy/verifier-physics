@@ -18,6 +18,7 @@ import weakref
 from contextlib import contextmanager
 
 FACTOR = 10
+SEARCH = 3600                                    # the safety limit of a search, in CPU seconds. Proofs have limits of their own
 MEANING = f"CPU seconds of this process; behind each limit there is one of {FACTOR} times as many seconds of clock time (\"clock limit\")"
 TIMERS = (signal.SIGPROF, signal.ITIMER_PROF), (signal.SIGALRM, signal.ITIMER_REAL)         # CPU, clock
 

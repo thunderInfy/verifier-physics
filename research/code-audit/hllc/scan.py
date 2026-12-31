@@ -10,7 +10,10 @@ line is also run with left and right exchanged. A code may also test a velocity 
 velocities shifted. Between the lines we try single states where both du and pR - pL are of the size of a rounding.
 
 If a path is still missing then, more lines and ties start at the constants of the code: see `constants` and `at_constants`, and
-the rule in PROPERTIES.md, "Joining the pieces", (ii-a). They have draws and a time limit of their own.
+the rule in PROPERTIES.md, "Joining the pieces", (ii-a). They have draws and a number of runs of their own.
+
+Each of the two scans ends after RUNS runs, not after some time, so what it hits does not depend on the machine (PROPERTIES.md,
+"Searches and the load of the machine"). SECONDS is only a safety stop, and the record says so when it is reached.
 
 A scan proves nothing about a path it does not hit. What it finds goes through the bit for bit comparison like any state.
 """
@@ -32,11 +35,16 @@ EACH = 2                                           # states kept for a path
 CLOSE = 2                                          # numbers between nearly equal pressures
 TIES = 800                                         # in a round
 QUIET = 15                                         # rounds without a new path before the scan stops
-SECONDS = 120                                      # for one direction
+RUNS = 400_000                                     # states given to the estimator in one scan, the same for every file
+SECONDS = 1200                                     # the safety stop of one scan, in CPU seconds
 SIDE = Q(3, 8), Q(-5, 8)                           # transverse velocities, as in `aimed`
 MOST = 8                                           # constants of the code we start at
 AT = [(what, how) for what in ("p", "rho", "both") for how in ("at", "near", "both cells")]  # what is put at a constant, and how
 FEW = 200                                          # ties there, for each of AT in both cells
+
+
+class Enough(Exception):
+    """The scan has had all its runs."""
 
 
 def order(x, kind):
@@ -91,10 +99,10 @@ def _constants(J, r, kind):
 
 
 class Scan:
-    """The estimator of one direction on numbers. found: {path: [states (WL, WR)]}. late: the last scan stopped at its time
-    limit. begun, beyond: how many constants `at_constants` got to, and {constant: how often it was cut short there}."""
+    """The estimator of one direction on numbers. found: {path: [states (WL, WR)]}. late: the last scan met its
+    safety stop. begun, beyond: how many constants `at_constants` got to, and {constant: how often it was cut short there}."""
     late, begun, beyond = False, 0, {}
-    stop = sought = arrives = None                 # the last two: see `at_constants`
+    stop = sought = arrives = last = None          # last: `runs` where the scan ends; the two before it: see `at_constants`
 
     def __init__(self, J, r):
         self.F, self.t, self.axis, self.g = J["m"]["pieces"]["estimator"], J["table"], J["axis"], J["m"]["g"]
@@ -116,6 +124,8 @@ class Scan:
         """The path taken, kept in `found`. None where C meets inf or NaN."""
         if self.stop and (over := self.stop.over()):
             raise TimeoutError(over)
+        if self.runs == self.last:
+            raise Enough
         self.runs += 1
         at, memo = self.tree, {}
         try:
@@ -210,18 +220,30 @@ class Scan:
         for x, y in ((L, W), (W, L)):
             self.path(x, y, u, fit(u + du))
 
-    def run(self, wanted, tried=(), proved=(), seconds=SECONDS, seed=5):
+    def begin(self, seconds, runs):
+        """The limits of a scan that begins now."""
+        self.asked = RUNS if runs is None else runs
+        self.stop, self.last, self.before, self.late = clock.End(seconds), self.runs + self.asked, self.runs, False
+
+    def cut(self, e):
+        """Why the scan ended, as a text, when `path` ended it."""
+        if isinstance(e, Enough):
+            return f"stopped at the {self.asked} runs that each scan has"
+        self.late = True
+        return f"{e}. This is the safety stop of a scan: what it hit stands, but another run of the judge may hit other paths"
+
+    def run(self, wanted, tried=(), seconds=SECONDS, runs=None, seed=5):
         """Rounds of a line, its mirror image and TIES ties, until every wanted path is hit, QUIET rounds in a row hit no
-        new one, or the time is over. tried: states found in another direction. proved: wanted paths shown empty there; we do
-        not go on for these alone."""
-        self.stop, rng, quiet = clock.End(seconds), random.Random(seed), 0
-        self.late = False
-        self.lines, wanted, need = 0, set(wanted), set(wanted) - set(proved)
-        self.ended = "every path was hit" + (" or shown empty before" if proved else "")
+        new one, or the runs are used up. tried: states found in another direction; they count as runs. What was shown empty
+        there is not asked: that is a proof with a time limit."""
+        self.begin(seconds, runs)
+        rng, quiet = random.Random(seed), 0
+        self.lines, wanted = 0, set(wanted)
+        self.ended = "every path was hit"
         try:
             for WL, WR in tried:
                 self.path((float(WL[0]), float(WL[3])), (float(WR[0]), float(WR[3])), float(WL[1]), float(WR[1]))
-            while not need <= set(self.found):
+            while not wanted <= set(self.found):
                 if quiet == QUIET:
                     self.ended = f"{QUIET} rounds hit no new path"
                     break
@@ -233,8 +255,8 @@ class Scan:
                     self.line(*two)
                     self.lines += 1
                 quiet = 0 if len(wanted & set(self.found)) > before else quiet + 1
-        except TimeoutError as e:
-            self.ended, self.late = str(e), True
+        except (TimeoutError, Enough) as e:
+            self.ended = self.cut(e)
         return {k: x for k, x in self.found.items() if k in wanted}
 
     def beside(self, rng, c, what, how):
@@ -266,18 +288,19 @@ class Scan:
             W[k] = rng.choice(self.switches(tuple(L), tuple(W), k) or [W[k]])
         return tuple(L), tuple(W)
 
-    def at_constants(self, some, sought, arrives=None, seconds=SECONDS, seed=6):
+    def at_constants(self, some, sought, arrives=None, seconds=SECONDS, runs=None, seed=6):
         """The scan at the constants `some`, for the paths `sought`: turns over all constants. For each of them and each of
         AT a line and its mirror image, and FEW ties if both cells are near it. Until every path is hit, QUIET turns in a row
-        hit no new one, or the time is over. The shifts of both velocities are in units of the speed of sound, which may be
+        hit no new one, or the runs are used up. The shifts of both velocities are in units of the speed of sound, which may be
         far from 1 here: next to a much larger velocity a small du is lost in the rounding. arrives: the paths of the estimator
         that the entry function really gets to with a state; one that it turns away before is not kept. Returns what is hit and
         what was done."""
-        self.stop, self.found, self.sought, self.arrives = clock.End(seconds), {}, set(sought), arrives
-        rng, runs, lines, quiet, begun = random.Random(seed), self.runs, 0, 0, 0
-        self.late, self.begun, self.beyond = False, 0, {}
+        self.begin(seconds, runs)
+        self.found, self.sought, self.arrives = {}, set(sought), arrives
+        rng, lines, quiet, begun = random.Random(seed), 0, 0, 0
+        self.begun, self.beyond = 0, {}
         beyond = self.beyond
-        ended = "every path was hit"
+        self.ended = "every path was hit"
         try:
             while quiet < QUIET and not self.sought <= set(self.found):
                 before = len(self.found)
@@ -299,10 +322,10 @@ class Scan:
                         break
                 quiet = 0 if len(self.found) > before else quiet + 1
             if not self.sought <= set(self.found):
-                ended = f"{QUIET} turns hit no new path"
-        except TimeoutError as e:
-            ended, self.late = str(e), True
-        said = f"{len(self.found)} of {len(self.sought)} paths still sought hit on {lines} lines, {self.runs - runs} runs: {ended}"
+                self.ended = f"{QUIET} turns hit no new path"
+        except (TimeoutError, Enough) as e:
+            self.ended = self.cut(e)
+        said = f"{len(self.found)} of {len(self.sought)} paths still sought hit on {lines} lines, {self.runs - self.before} runs: {self.ended}"
         if begun < len(some):
             said += f"; not begun: {', '.join(f'{x:.9g}' for x in some[begun:])}"
         if beyond:
@@ -310,33 +333,34 @@ class Scan:
         return self.found, said
 
 
-def states(J, r, wanted, tried=(), proved=(), seconds=SECONDS, arrives=None, notes=None):
+def states(J, r, wanted, tried=(), seconds=SECONDS, arrives=None, notes=None, runs=None):
     """({path: [(WL, WR)]} for the wanted paths of the estimator that were hit, what was done). arrives: see `at_constants`,
     which goes on for the paths that no state of the first scan gets to through the entry function.
 
     notes: a list that gets one entry for each scan, the one from random states and the one at the constants of the code. "ran":
-    False if it could not begin, and "error" says why. "stopped at time limit"; "stopped at constant limit": the code has
-    more than MOST constants. The rest is what it did and what was left out."""
+    False if it could not begin, and "error" says why. "stopped at time limit": it met its safety stop, and "hits repeat"
+    is then False; "stopped at constant limit": the code has more than MOST constants. The rest is what it did and what was left out."""
     def note(name, sought, found, s=None, over=False, **more):
         if notes is not None:
+            did = {"runs asked for": s.asked, "runs done": s.runs - s.before, "ended": s.ended, "hits repeat": not s.late} if s else {}
             notes.append({"scan": name, "ran": s is not None, "stopped at time limit": s is not None and s.late, "stopped at constant limit": over,
-                          "time limit in seconds": seconds, "paths sought": sorted(sought), "paths not hit": sorted(set(sought) - set(found)), **more})
+                          "time limit in seconds": seconds, "paths sought": sorted(sought), "paths not hit": sorted(set(sought) - set(found)), **did, **more})
     try:
         s = Scan(J, r)
     except (ValueError, KeyError) as e:
         note("random states", wanted, (), error=f"{type(e).__name__}: {e}")
         return {}, f"no scan: {type(e).__name__}: {e}"
-    found = s.run(wanted, tried, proved, seconds)
+    found = s.run(wanted, tried, seconds, runs)
     note("random states", wanted, found, s)
     said = f"{len(found)} of {len(wanted)} paths hit on {s.lines} lines, {s.runs} runs: {s.ended}"
-    sought = {k for k in set(wanted) - set(proved) if not any(arrives is None or k in arrives(x) for x in found.get(k, ()))}
+    sought = {k for k in set(wanted) if not any(arrives is None or k in arrives(x) for x in found.get(k, ()))}
     if not sought:
         return found, said
     some, left = constants(J, r, s.kind)
     every, unusable = _constants(J, r, s.kind)
     about = {"over": len(every) > MOST, "constants used": some, "constants left out": every[MOST:], "constants that cannot be used": unusable}
     if some:
-        more, what = s.at_constants(some, sought, arrives, seconds)
+        more, what = s.at_constants(some, sought, arrives, seconds, runs)
         note("constants of the code", sought, more, s, **about, **{"constants not begun": some[s.begun:], "constants cut short": sorted(s.beyond)})
         found = {k: found.get(k, []) + more.get(k, []) for k in sorted({*found, *more})}
         said += f"; then at the constants {', '.join(f'{x:.9g}' for x in some)} of the code: {what}"

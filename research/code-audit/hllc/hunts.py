@@ -5,6 +5,7 @@ Each hunt yields (path, detail) for the witnesses that count. Finding none prove
 A result of `at` is a dict: WL, WR, C (the four floats), f (four enclosures, None if the formula is undefined there), path,
 est (path of the estimator), route, SL, S*, SR (exact), CS (the same from the compiled estimator), S (sizes, rule 6).
 """
+from collections import Counter
 from dataclasses import replace
 from fractions import Fraction as Q
 from itertools import combinations
@@ -82,9 +83,10 @@ def _stored_speeds(S, L, folder, why):
         L["note"] = f"the estimator was not compiled alone, so H8, H9 and H14 have no witness: {why}; nor through a copy with added lines: {e}"
 
 
-def vacuum_roles(S, L, build):
+def vacuum_roles(S, L, build, seen=None):
     """Messages if the vacuum test, called with the roles in the mapping, does not say which route the entry function takes.
-    No verdict uses these roles, so nothing else would show a mistake in them. Raises if it cannot be called alone."""
+    No verdict uses these roles, so nothing else would show a mistake in them. Raises if it cannot be called alone. seen: a
+    Counter of the states and of those that disagree, which the caller still has after a stop, see `wrong_roles`."""
     P, axis = S["map"]["pieces"], S["axis"]
     if "vacuum_test" not in P:
         return []
@@ -96,15 +98,20 @@ def vacuum_roles(S, L, build):
     fixed = {x: 0 for x in integers(G, axis)} | integers(F, axis)       # G is only built, never called
     test = Compiled(S["cfile"], [G["function"]], [F["function"]], f"{build}/test", (), None,
                     fixed, G["outputs"])
-    n = bad = 0
-    for r in [r for kind in ("any", "equal", "vacuum") for r in pool(S, L, kind)]:
+    seen = Counter() if seen is None else seen
+    for r in (r for kind in ("any", "equal", "vacuum") for r in pool(S, L, kind)):
         full = 2 * (sound(r["WL"], S["g"]) + sound(r["WR"], S["g"])) / (S["g"] - 1)
         if r["route"] and abs(r["WR"][1] - r["WL"][1] - full) > full / 2**10:       # at the border rounding decides
             env = {k: float(x) for k, x in inputs(F, r["WL"], r["WR"], axis, S["g"], Q(0)).items()}
-            n += 1
-            bad += (test.check(F["function"], env) == F["one_is_vacuum"]) != (r["route"] == "vacuum")
-    return [f"vacuum_test: with the roles in the mapping it does not give the route of the entry function at {bad} of {n} "
-            "states"] if bad else []
+            wrong = (test.check(F["function"], env) == F["one_is_vacuum"]) != (r["route"] == "vacuum")
+            seen["states"] += 1
+            seen["wrong"] += wrong
+    return wrong_roles(seen)
+
+
+def wrong_roles(seen):
+    return [f"vacuum_test: with the roles in the mapping it does not give the route of the entry function at {seen['wrong']} of "
+            f"{seen['states']} states"] if seen["wrong"] else []
 
 
 # ---------------------------------------------------------------- one state
@@ -310,7 +317,8 @@ def acts(S, *states):
 
 
 def pool(S, L, kind, low=False):
-    """The results at the states of one kind. low: only states where a declared floor acts, otherwise none of these."""
+    """The results at the states of one kind. low: only states where a declared floor acts, otherwise none of these.
+    Every hunt goes on in the same list, so a state that a limit interrupts is drawn again by the next one."""
     have = L["pools"].setdefault((kind, low), {"rnd": Random(f"{kind} {low}"), "out": [], "tried": 0})
     size = SIZE[kind] // (2 if low else 1)
     k = 0
@@ -321,20 +329,26 @@ def pool(S, L, kind, low=False):
         elif len(have["out"]) >= size or have["tried"] >= 30 * size:
             return
         else:
-            have["tried"] += 1
-            WL, WR = pair(kind, S["g"], have["rnd"])
-            if low:
-                WL, WR = lower(S, WL, have["rnd"]), lower(S, WR, have["rnd"]) if kind != "equal" else None
-                WR = WR or WL
-            if acts(S, WL, WR) != low:
-                continue
+            before = have["rnd"].getstate(), have["tried"], len(have["out"])
             try:
+                have["tried"] += 1
+                WL, WR = pair(kind, S["g"], have["rnd"])
+                if low:
+                    WL, WR = lower(S, WL, have["rnd"]), lower(S, WR, have["rnd"]) if kind != "equal" else None
+                    WR = WR or WL
+                if acts(S, WL, WR) != low:
+                    continue
                 aL, aR = sound(WL, S["g"]), sound(WR, S["g"])
                 if V.forms(WL, WR, S["g"], aL, aR) != (kind == "vacuum"):
                     continue
                 have["out"].append(at(S, L, WL, WR))
             except (Skip, NoRoot):
                 continue
+            except BaseException:
+                if len(have["out"]) == before[2]:
+                    have["rnd"].setstate(before[0])
+                    have["tried"] = before[1]
+                raise
 
 
 def lower(S, W, rnd):
@@ -356,17 +370,17 @@ def tested(S, L, kinds):
     return out
 
 
-def joined(S, L, bad=None):
+def joined(S, L, bad=None, hit=None):
     """Rule 2 (ii): the rounded view of the estimator and of the rest, joined, against the compiled entry function, bit
-    for bit. ({path of the entry or "n.k": times hit}, [states that differ], how many were compared). bad: a list for those
-    states, which the caller still has after a stop."""
+    for bit. ({path of the entry or "n.k": times hit}, [states that differ], how many were compared). bad, hit: a list for
+    those states and a dictionary for the counts, which the caller still has after a stop."""
     t, raw, names = S["table"], S["raw"], S["names"]
-    hit, bad, n = {}, [] if bad is None else bad, 0
+    hit, bad, n = {} if hit is None else hit, [] if bad is None else bad, 0
     if "estimator" not in raw:
         return hit, bad, n
     est, F = raw["estimator"], S["map"]["pieces"]["estimator"]
     paths = raw["entry"]["paths"]
-    for r in [r for kind in ("any", "equal", "contact", "vacuum") for r in pool(S, L, kind)]:
+    for r in (r for kind in ("any", "equal", "contact", "vacuum") for r in pool(S, L, kind)):
         try:
             env = {k: float(x) for k, x in inputs(S["map"]["entry"], r["WL"], r["WR"], S["axis"], S["g"], Q(0)).items()}
             memo, seen = {}, {}
@@ -1055,9 +1069,11 @@ def v1(S, L, low=False):
             yield r["path"], told(r, want, route=r["route"], undefined=why)
 
 
-def v1_empty(S, L):
-    """Inputs with rho = 0 on one side: ({what: count}, first witness)."""
-    rnd, n, bad, first = Random("empty"), 0, 0, None
+def v1_empty(S, L, seen=None):
+    """Inputs with rho = 0 on one side: (states, those with a wrong flux, first witness). seen: a list whose last item is this
+    triple, which the caller still has after a stop."""
+    rnd, seen = Random("empty"), [] if seen is None else seen
+    n, bad, first = 0, 0, None
     for _ in range(120):
         W = gas(S["g"], rnd, 1)
         E = (Q(0),) * 4
@@ -1070,6 +1086,7 @@ def v1_empty(S, L):
             n += 1
             if off(r, [want]) or nothing(r, want):
                 bad, first = bad + 1, first or told(r, want)
+            seen[:] = [(n, bad, first)]
     return n, bad, first
 
 
@@ -1111,9 +1128,10 @@ def negative_power(S, r):
     return False
 
 
-def v4(S, L):
-    """How far the flux moves across the border of vacuum: the largest jump over the sizes of rule 6, from the C."""
-    best, unit = None, Q(1, 2**12)
+def v4(S, L, best=None):
+    """How far the flux moves across the border of vacuum: the largest jump over the sizes of rule 6, from the C.
+    best: a dictionary for it, which the caller still has after a stop."""
+    best, unit = {} if best is None else best, Q(1, 2**12)
     for r, _ in vacuum_states(S, L, False):
         (rR, uR, vR, pR), g = r["WR"], S["g"]
         room = uR - r["WL"][1] - 2 * (sound(r["WL"], g) + sound(r["WR"], g)) / (g - 1)
@@ -1126,8 +1144,8 @@ def v4(S, L):
         if a["route"] == b["route"] or not all(map(isfinite, a["C"] + b["C"])):
             continue
         size = max(float(abs(Q(x) - Q(y)) / s) for x, y, s in zip(a["C"], b["C"], r["S"]) if s)
-        if best is None or size > best["jump_over_size"]:
-            best = {"jump_over_size": size, "before": told(a), "after": told(b)}
+        if not best or size > best["jump_over_size"]:
+            best.update({"jump_over_size": size, "before": told(a), "after": told(b)})
     return best
 
 

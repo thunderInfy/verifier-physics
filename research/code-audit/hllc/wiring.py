@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [p for p in (HERE, os.path.dirname(HERE)) if p not in sys.path]
 
 import branches as b  # noqa: E402
+import clock  # noqa: E402
 import double  # noqa: E402
 import empties  # noqa: E402
 import gate  # noqa: E402
@@ -41,7 +42,8 @@ NAN = float("nan")
 SPEEDS = ("SL", "S*", "SR")
 OTHER = 0.75                                    # the value of an input with the role "other"
 NOT_FOUND = "a proof that no state reaches it was not found"
-ORDER, SEARCH = 60, 300                         # seconds: the conditions of one path by order alone; one search
+ORDER, SEARCH = 60, 300                         # seconds, for proofs: the conditions of one path by order alone; that a path is empty at once
+SMALL = clock.SEARCH                            # seconds for the search at small sizes
 PROOF = 30                                      # seconds for the proof that one path of the estimator is empty
 LIMIT, NO_PROOF, ERROR, MEMORY = "time limit", "no proof found", "error", "memory limit"   # why a path is open: the only causes there are
 NEVER_RUN = "never run, empty over the reals"
@@ -629,7 +631,8 @@ def conditions(J, path, piece):
 
 def _scanned(J, hit, note, scans=None):
     """States of the scan for the paths of the estimator that are not in `hit` when the other states are done. note: gets
-    what was done; scans: one entry for each scan, see `scan.states`. J["shared"], if there: states and proofs of the direction judged first."""
+    what was done; scans: one entry for each scan, see `scan.states`. J["shared"], if there: states of the
+    direction judged first, which are tried here before the scan's own, and whether a scan met its safety stop there."""
     r = _at(J, "estimator", J["axis"])
     seen = hit.get(("estimator", tuple(r["fixed"].items())), set())
     missing = [k for k in range(len(r["paths"])) if k not in seen]
@@ -646,8 +649,16 @@ def _scanned(J, hit, note, scans=None):
             except b.NotFinite:
                 continue
         return got
-    found, said = scan.states(J, r, missing, shared.get("states", ()),
-                              [k for k, x in shared.get("proofs", {}).items() if x[0]], arrives=arrives, notes=scans)
+    scans = [] if scans is None else scans
+    given, begin = shared.get("scan stopped", False), len(scans)
+    found, said = scan.states(J, r, missing, shared.get("states", ()), arrives=arrives, notes=scans)
+    if given:
+        said += "; it was given the states of a scan that met its safety stop, so its hits may not repeat either"
+    for x in scans[begin:]:
+        x["given states of a stopped scan"] = given
+        if "hits repeat" in x:
+            x["hits repeat"] = x["hits repeat"] and not given
+    shared["scan stopped"] = given or any(x["stopped at time limit"] for x in scans[begin:])
     shared.setdefault("states", []).extend(x for some in found.values() for x in some)
     note |= {"missing": missing, "hit": sorted(found), "said": f"; scan for {len(missing)} paths of the estimator that the other states miss: {said}"}
     yield from inputs_for(J, [x for some in found.values() for x in some])
@@ -655,7 +666,8 @@ def _scanned(J, hit, note, scans=None):
 
 def _small(J, hit, note):
     """States at small sizes for the paths of any piece that are not in `hit` when the other states are done, and that need a
-    product to be 0: `tiny.py`. note: gets what was done."""
+    product to be 0: `tiny.py`. note: gets what was done. A path whose conditions contradict each other by order is left out. That is a
+    proof with a limit, but the states tried and their order do not depend on it, only when the search may end."""
     t, m, F = J["table"], J["m"], J["m"]["entry"]
     used = {("entry", ()): (J["entry"]["paths"], hit.get("entry", set()))}
     for p in J["entry"]["paths"]:
@@ -693,7 +705,7 @@ def _small(J, hit, note):
         for k in wanted & set(seen):
             (found if finite else left_out).setdefault(k, env)
         return frozenset(seen), finite
-    done, why = limited(J, "(ii-a) search at small sizes", lambda: tiny.states(wanted, kind, m["g"], build, run), SEARCH)
+    done, why = limited(J, "(ii-a) search at small sizes", lambda: tiny.states(wanted, kind, m["g"], build, run), SMALL)
     note |= {"wanted": len(wanted), "found": sorted(found), "runs": done[2] if done else len(runs), "stopped": why}
     for env in [*found.values(), *(x for k, x in left_out.items() if k not in found)]:
         yield env, *states_of(F, env, J["axis"], m["g"])

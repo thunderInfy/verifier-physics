@@ -58,7 +58,7 @@ BOTH = pytest.mark.parametrize("endless, cause", [(grow, w.MEMORY), (go_on, w.LI
 @pytest.fixture
 def small(monkeypatch):
     """300 MB more than now, and 2 seconds."""
-    for name in ("ORDER", "SEARCH", "PROOF"):
+    for name in ("ORDER", "SEARCH", "PROOF", "SMALL"):
         monkeypatch.setattr(w, name, 2)
     monkeypatch.setattr(sp, "ZEROS", 2)
     with clock.watched(soft=clock.resident() + 300 * MB):
@@ -99,7 +99,7 @@ def test_side_by_side(tmp_path, small, monkeypatch, endless, cause):
 @BOTH
 def test_small_sizes_keep_what_was_found(tmp_path, small, monkeypatch, endless, cause):
     """The search is stopped after its first hit. The path is run and counted, and the row tells both."""
-    monkeypatch.setattr(w, "SEARCH", 40)
+    monkeypatch.setattr(w, "SMALL", 40)
     _, J, S = solver(tmp_path / "s", face=[PLANT])
     search = tiny.states
 

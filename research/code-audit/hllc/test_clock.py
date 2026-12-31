@@ -102,7 +102,7 @@ def steps(wait):
 
 
 def test_a_search(monkeypatch):
-    monkeypatch.setitem(judge.LIMITS, "property", 1)
+    monkeypatch.setitem(judge.LIMITS, "search", 1)
     monkeypatch.setattr(proofs, "GRACE", 50)                                 # so the search itself looks at the time
     found, message = judge.collect(steps(compute))
     assert message == "time limit of 1 s per search reached" and found[0].cut == message
