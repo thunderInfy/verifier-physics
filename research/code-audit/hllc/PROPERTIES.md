@@ -1237,9 +1237,8 @@ compiled code can still compute a tiny number that is not 0, because its own ste
 
 - Such a state shows nothing, so H13 stays UNKNOWN if there are only such states. The row of "H13 at the speeds" then says what
   happened: at how many states the divisor is 0 over the reals but not in floats, and for one of them the divisor and the quotient by
-  it (S*, if the divisor is mL - mR) of our
-  rounded reading. These two numbers are called the numbers of the compiled code only if both builds give the outputs of that reading
-  there. A small divisor is no witness, however large S* is.
+  it (S*, if the divisor is mL - mR) of our rounded reading. These two numbers are called the numbers of the compiled code only if both
+  builds give the outputs of that reading there. A small divisor is no witness, however large S* is.
 - From each such state we look for a relative of it where the rounded divisor is 0 too. With whole numbers r and s, both sides are
   scaled: rho by r^2, p by r^2 s^2, all velocities by s. Every formula in the right units keeps its zero, since each divisor is only
   multiplied by powers of r and s. We do not rely on that: `exact` decides the zero again at the new state.
