@@ -1133,8 +1133,9 @@ of a full run is far above what this code needs, about 230 MB in the whole judge
 *The searches added on 31 December 2026* (order of the conditions, speeds side by side, small sizes, exact zeros of the speeds) are
 steps with both limits like the others: 60 CPU seconds for the conditions of one path, 300 for a search. A stopped comparison of
 the order leaves the path to the other proofs. A stopped search at small sizes keeps the states it had found, and they go through
-the same comparison with the C as all others. A stopped search for exact zeros of the speeds keeps none, since it gives its states
-only at the end; the other states are judged all the same. The stop is written into the record with its cause.
+the same comparison with the C as all others. A stopped search for exact zeros keeps its states too. They are judged with the
+others, and all who use them (H12, H13 and H15 in both parts) take this list: the search is made once per direction and is not begun
+again after a stop. The stop is written into the record with its cause.
 
 *Why not a child process for each proof.* A child gives its memory back for certain. But the proofs share their caches, the
 tables of nodes, the readings and the states of the searches, and a child's additions are lost or have to be sent back.

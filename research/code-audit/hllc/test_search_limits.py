@@ -123,7 +123,7 @@ def test_exact_zeros(small, monkeypatch, endless, cause):
     seen = []
     monkeypatch.setattr(sp, "exact_zeros", endless)
     monkeypatch.setattr(sp, "judge_division", lambda J, S, rs, zero, found: seen.append(zero) or {"verdict": "TESTED", "reason": "r"})
-    row = sp.division({}, None, [], ["a state"], {})
+    row = sp.division({}, {}, [], ["a state"], {})
     assert seen == [["a state"]] and row["exact zeros"]["stopped"]["cause"] == cause and row["exact zeros"]["found"] == 0
     assert "search for exact zeros was stopped" in row["reason"]
 

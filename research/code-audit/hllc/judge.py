@@ -38,6 +38,7 @@ import runs
 import speeds
 import wiring
 import witness
+import zeros
 from cvalues import Refused
 
 HERE = Path(__file__).resolve().parent
@@ -196,6 +197,7 @@ def judge_direction(m, d, build, memory=None):
     of_joining = {"seconds": round(J["seconds"].pop("joining"), 1), "peak_memory_mb": J["peak"].pop("joining")}
     J["tell"] = lambda name, r, out: tell(d, name, r, {"joining": judge_join.plain(joining), "verdicts": out})
     J["tell"]("joining", of_joining, {})
+    S |= memory["known"].get("zeros", {}).get(d, {})
     S["matched"] = of_speeds[0]["(ii-d)"] if of_speeds else None    # the estimate that the notes on exact zeros compare with
     J["outside"] = "VERIFIED" in (joining["(ii-c)(2)"]["verdict"], joining["(ii-c)(2)"].get("without_the_block"))
     try:
@@ -219,6 +221,8 @@ def judge_direction(m, d, build, memory=None):
     if J["L"]:
         remarks, message = limited(LIMITS["property"], lambda: speeds.floor_remarks(S, J["L"]["entry"]))
         remarks = remarks or [f"whether the floors of the mapping act as floors was not checked: {message}"] * bool(message)
+        if "zeros" not in S:                         # part B did not get to it
+            limited(speeds.ZEROS, lambda: zeros.states(S))
     joined = join_check(J)
     J["ordered"] = all_proved(prove(J, "H14", P.order))
     J["empty"], message = limited(LIMITS["property"], lambda: P.empty(S, J["ordered"]))
@@ -364,12 +368,13 @@ def entry(J, name, paths, proof, hunt=None, args=(), kw=None, unmet=None, kinds=
             for r in L["pools"].get((kk, False), {"out": []})["out"]:
                 tested[r["est"]] = tested.get(r["est"], 0) + 1
     rows = decide(kind, paths, proof, found, unmet, tested, J["empty"] if not any(isinstance(k, str) for k in paths) else {})
-    verdict, reason = worst(rows)
+    verdict, reason = worst(witness.finite_first(rows))
     out = {"title": TITLES[name.split()[0]], "kind": kind, "verdict": verdict, "reason": reason, "paths": rows}
     if hunt and L and S["floors"] and low:
         below, message = collect(hunt, S, L, *args, **kw, low=True)
         region = "states with " + " or ".join(f"{n} < {float(x):g}" for n, x in S["floors"].items())
         if below:
+            below = {k: below[k] for k in sorted(below, key=lambda k: witness.place(below[k].kept[0]))}    # as in `finite_first`
             k, x = next(iter(below.items()))
             out["with_floors"] = {"verdict": "REFUTED", "region": region, "path": k, **x.row(), "reason": OVERLOOKED}
             if len(below) > 1:
@@ -379,6 +384,10 @@ def entry(J, name, paths, proof, hunt=None, args=(), kw=None, unmet=None, kinds=
     if name in ("H13", "V3") and verdict == "UNKNOWN" and L:
         notes += [f"undefined in our reading, but it does not count: {x['reason']} (inputs {x['inputs']}, audited {x['audited']}, "
                   f"IEEE {x['IEEE']}, flags {x['flags']})" for x in L["gate"].undecided[:1]]
+        if name == "H13" and (more := judge_join.not_in_floats({"m": J["m"], "gate": L["gate"]}, S)):
+            out["reason"] += more
+    if name.split()[0] in ("H12", "H13", "H15") and zeros.stopped(S):
+        notes.append(zeros.stopped(S))
     if notes:
         out["notes"] = notes
     return out

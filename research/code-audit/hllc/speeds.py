@@ -759,10 +759,14 @@ def other_speeds(S, rs, n):
 
 
 # H13 -------------------------------------------------------------------------------------------------------------------
-def exact_zeros(J, S):
-    """The states of zeros.py as `readings` lists a state without a value."""
+def _without_value(J, S, states):
     return [({**inputs(J["m"]["entry"], WL, WR, S["axis"], S["g"], Q(0))}, WL, WR, ZeroDivisionError("an exact zero found by solving"))
-            for WL, WR in zeros.states(S)]
+            for WL, WR in states]
+
+
+def exact_zeros(J, S):
+    """The states of zeros.py as `readings` lists a state without a value. After a stop: those found before it."""
+    return _without_value(J, S, zeros.states(S))
 
 
 def judge_division(J, S, rs, zero, found):
@@ -806,14 +810,19 @@ def judge_division(J, S, rs, zero, found):
     return {"verdict": "TESTED", "reason": f"no division by an exact zero at the {len(rs)} states tried"}
 
 
-def division(J, S, rs, zero, found, judged=judge_division):
-    """`judged` with the states of `exact_zeros`, a search with its own limits. If it is stopped, the other states are
-    judged all the same and the row says so: `zeros.states` gives its states only at the end."""
+def division(J, S, rs, zero, found, judged=None):
+    """`judged` with the states of `exact_zeros`, a search with its own limits. If it is stopped, the states found before that
+    are judged with the others, and the row says so."""
     more, why = w.limited(J, "H13 at the speeds: search for exact zeros", lambda: exact_zeros(J, S), ZEROS)
-    row = judged(J, S, rs, [*zero, *(more or [])], found)
-    row["exact zeros"] = {"found": len(more or []), "stopped": w.halted(why)}
     if why:
-        row["reason"] += f". The search for exact zeros was stopped ({why}), so none of its states are used here"
+        for name, x in zip(zeros.KEPT, ([], 0, 0, None)):
+            S.setdefault(name, x)
+        S["zeros stopped"] = str(why)
+        more = _without_value(J, S, zeros.states(S))
+    row = (judged or judge_division)(J, S, rs, [*zero, *more], found)
+    row["exact zeros"] = {"found": len(more), "stopped": w.halted(why)}
+    if why:
+        row["reason"] += f". {zeros.stopped(S)}"
     return row
 
 

@@ -264,7 +264,7 @@ def test_the_check_in_double_stops(tmp_path, monkeypatch, misread, calls):
 @pytest.mark.parametrize("first", ["a mismatch", "nothing"])
 def test_the_float_check_stops(monkeypatch, check, first):
     """The same for the comparisons of the joined pieces in float: a state that was misread blocks, whatever stops later."""
-    def joined(J, env, *_):
+    def joined(J, env, *_, **__):
         if env["is"] == "stop":
             raise ValueError("planted stop")
         return {"out": [1.0], "route": "hllc", "est": None, "path": 0, "hits": []}

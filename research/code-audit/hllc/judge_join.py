@@ -124,7 +124,8 @@ def not_in_floats(J, S):
     by = "" if quotient is None else f", and {float(quotient):.7g} for the quotient by it (S*, if the divisor is mL - mR)"
     return (f". At {len(some)} of the {len(states)} states found by solving, the divisor is 0 over the reals but not in floats: at the first one, "
             f"{who} {float(divisor):.7g} for it{by}. So floats do not reach the zero there, and such a state shows nothing. "
-            f"{S['tries']} scaled states were tried from the states like this, {S['hits']} with a divisor of 0 in our rounded reading")
+            f"{S['tries']} scaled states were tried from the states like this, {S['hits']} with a divisor of 0 in our rounded reading"
+            + (f". {why}" if (why := zeros.stopped(S)) else ""))
 
 
 def judge_wiring(J, S, given, ordered):
@@ -217,6 +218,8 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
     except Exception as e:  # noqa: BLE001
         remarks = [f"whether the floors of the mapping act as floors was not checked: {clock.said(e)}"]
     of_speeds = judge_speeds(J, S, given, seconds, known, first)
+    if known is not None and "zeros" in S:
+        known.setdefault("zeros", {})[d] = {n: S[n] for n in zeros.KEPT if n in S}      # for the hunts of the same direction
     if not (first and of_speeds[1] == first[1]):     # a proof holds for another direction only if the formulas are the same
         J["shared"].pop("proofs", None)
     out = {**of_speeds[0], **judge_wiring(J, S, given, of_speeds[0]["(ii-c)(2)"]["verdict"] == "VERIFIED")}

@@ -8,6 +8,7 @@ import math
 from fractions import Fraction as Q
 from itertools import product
 
+import clock
 import ieee
 import surds
 import textbook
@@ -162,9 +163,18 @@ def exact(S, WL, WR):
 
 
 def states(S):
-    """[(WL, WR)], each once: exact zeros of a divisor on the path in use. Kept in S, since three searches use them."""
+    """[(WL, WR)], each once: exact zeros of a divisor on the path in use. One search for all who ask with this S, see `_search`."""
     if "zeros" not in S:
-        found = {}
+        _search(S)
+    return sorted(S["zeros"], key=lambda x: x[0][2] != x[1][2])          # first those that `gap` can say something about
+
+
+def _search(S):
+    """Fills S["zeros"] state by state, so that a stop loses none. S["zeros stopped"]: why the search ended early, or None. It is
+    not begun again after a stop: `states` then gives what there is."""
+    found = S["zeros"] = []
+    S |= {"tries": 0, "hits": 0, "zeros stopped": "it did not end"}
+    try:
         for family in families() if S["paths"] else ():
             for p in _guesses(S, family):
                 near = Q(p).limit_denominator(SMALL)
@@ -173,12 +183,27 @@ def states(S):
                 m = odd(near.denominator)
                 for m in dict.fromkeys((m, m * m)):              # the square keeps a rational root of the density rational
                     WL, WR = ((W[0] * m, *W[1:3], W[3] * m) for W in family(near))
-                    if (WL, WR) in found or exact(S, WL, WR):
-                        found[WL, WR] = True
+                    if (WL, WR) in found:
                         break
-        found.update(dict.fromkeys(relatives(S, list(found))))
-        S["zeros"] = sorted(found, key=lambda x: x[0][2] != x[1][2])    # first those that `gap` can say something about
-    return S["zeros"]
+                    if exact(S, WL, WR):
+                        found.append((WL, WR))
+                        break
+        for x in relatives(S, list(found)):
+            if x not in found:
+                found.append(x)
+        S["zeros stopped"] = None
+    except Exception as e:
+        S["zeros stopped"] = clock.stopped(e) or str(e) or type(e).__name__
+        raise
+
+
+KEPT = "zeros", "tries", "hits", "zeros stopped"                         # what another reading of the same direction can take over
+
+
+def stopped(S):
+    """A sentence if the search was stopped, else an empty text."""
+    why = S.get("zeros stopped")
+    return f"The search for exact zeros was stopped ({why}): of its states, only the {len(S['zeros'])} found before that are used" if why else ""
 
 
 # the same zeros in floats ----------------------------------------------------------------------------------------------

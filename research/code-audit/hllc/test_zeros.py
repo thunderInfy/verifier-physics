@@ -6,6 +6,7 @@
 """
 import math
 import os
+import re
 import sys
 from fractions import Fraction as Q
 
@@ -23,6 +24,7 @@ import mapping  # noqa: E402
 import own_estimates as own  # noqa: E402
 import reading  # noqa: E402
 import speeds as sp  # noqa: E402
+import wiring as w  # noqa: E402
 import witness  # noqa: E402
 import zeros  # noqa: E402
 sys.path[:] = before
@@ -163,6 +165,45 @@ def test_the_three_searches(tmp_path, monkeypatch):
             assert all("the flux has no value at the first state" in x["note"] for x in got)
 
 
+def stopped_early(monkeypatch, L):
+    """The search goes on without end after its first state that rule 6 shows. The list has one entry for each time it was begun."""
+    exact, begun, search = zeros.exact, [], zeros._search
+    enough = []
+
+    def until(S, WL, WR):
+        while enough:
+            pass
+        ok = exact(S, WL, WR)
+        if ok and undefined(L, S, (WL, WR))[1] == [True, True]:
+            enough.append((WL, WR))
+        return ok
+    monkeypatch.setattr(zeros, "exact", until)
+    monkeypatch.setattr(zeros, "_search", lambda S: begun.append(1) or search(S))
+    monkeypatch.setattr(sp, "ZEROS", 3)
+    return begun
+
+
+def test_a_stopped_search_is_used_and_never_begun_again(tmp_path, monkeypatch):
+    """What was found before the stop makes H13 a FAULT, at the speeds and in the search on the pool's side."""
+    _, _, L = lab(tmp_path / "a", ROE)
+    begun, known = stopped_early(monkeypatch, L), {}
+    m = mapping.load(own.solver(str(tmp_path / "b"), own.c_file(ROE)))
+    (tmp_path / "j").mkdir()
+    v = jj.direction(m, 0, str(tmp_path / "j"), 30, 30, known)[0]["H13 at the speeds"]
+    assert begun == [1] and v["exact zeros"]["found"] >= 1 and v["exact zeros"]["stopped"]["cause"] == w.LIMIT
+    assert v["verdict"] == "FAULT" and "The search for exact zeros was stopped (" in v["reason"]
+    S = reading.read(m, m["directions"][0])
+    S |= known["zeros"][0]
+    S["matched"] = matched(ROE)
+    assert list(hunts.at_zeros(S, L, False)) and begun == [1]
+    assert "found before that are used" in zeros.stopped(S)
+    J = {"m": m, "gate": L["gate"]}
+    assert jj.not_in_floats(J, S) == "" and begun == [1]
+    monkeypatch.setattr(zeros, "missed", lambda *_: (Q(1, 8), None))
+    text = jj.not_in_floats(J, S)
+    assert "0 scaled states were tried" in text and "The search for exact zeros was stopped (" in text and begun == [1]
+
+
 # the class of a witness and the order (PROPERTIES.md, "Exact zeros: the class and the order of a witness") ----------------
 OTHER = [("(rs * ql->u[other] - ql->rho * ql->u[other])", "(rs * qr->u[other] - ql->rho * ql->u[other])"),
          ("(rs * qr->u[other] - qr->rho * qr->u[other])", "(rs * ql->u[other] - qr->rho * qr->u[other])")]
@@ -206,6 +247,17 @@ def test_the_exact_zeros_do_not_hide_a_mistake(tmp_path):
     for out in (wrong, right):                                     # H12 states what the code does. It is no FAULT
         assert judge.worst(out["H12"])[0] == "FACT" and "FAULT" not in {r["verdict"] for r in out["H12"].values()}
         assert judge.worst(out["H13"])[0] == judge.worst(out["H15"])[0] == "FAULT"
+
+
+@pytest.mark.parametrize("wrong", [True, False])
+def test_the_whole_judge_names_a_finite_witness_first(tmp_path, wrong):
+    """The same two files from end to end: the path that the record names first has a finite witness if any path has one."""
+    rows = judge.judge(own.solver(str(tmp_path), own.c_file(ROE), face=OTHER if wrong else []))["directions"][0]["verdicts"]["H15"]
+    assert rows["verdict"] == "FAULT"
+    shown = [k for k, r in rows["paths"].items() if "witness" in r and "class" not in r["witness"]]
+    assert bool(shown) == wrong
+    first = re.match(r"path (\d+)", rows["reason"])[1]
+    assert not wrong or (first in map(str, shown) and finite(rows["paths"][shown[list(map(str, shown)).index(first)]]["witness"]))
 
 
 def test_an_undefined_state_of_the_ordinary_pool_has_a_class(tmp_path, monkeypatch):
@@ -309,6 +361,18 @@ def test_a_zero_that_floats_miss_leads_to_one_they_reach(tmp_path, monkeypatch):
     assert S["hits"] == len(more) > 0 and S["hits"] <= S["tries"] <= len(zeros.SCALES) * len(lost)
     for W in more:
         assert zeros.exact(S, *W) and undefined(L, S, W)[1] == [True, True]
+
+
+def test_the_row_of_h13_says_it_too(tmp_path):
+    """H13's own row, when it stays UNKNOWN, has the explanation that "H13 at the speeds" has. Without such states: nothing."""
+    m, S, L = twice(tmp_path)
+    lost = [W for W in zeros.states(S) if zeros.missed(S, *W)]
+    J = {"m": m, "S": S, "L": L, "empty": {}}
+    for states, there in ((lost, True), ([], False)):
+        S |= {"zeros": states, "tries": 0, "hits": 0}
+        row = judge.entry(J, "H13", [0], {}, lambda S, L, low=False: iter(()), low=False)
+        assert row["verdict"] == "UNKNOWN" and ("the divisor is 0 over the reals but not in floats" in row["reason"]) == there
+        assert "0 scaled states were tried" in row["reason"] or not there
 
 
 def test_no_exact_zero_gives_no_try_and_no_hit(tmp_path):
