@@ -9,6 +9,9 @@ condition without velocities changes. Those are found by bisection on the code's
 line is also run with left and right exchanged. A code may also test a velocity itself, so every change is run again with both
 velocities shifted. Between the lines we try single states where both du and pR - pL are of the size of a rounding.
 
+If a path is still missing then, more lines and ties start at the constants of the code: see `constants` and `at_constants`, and
+the rule in PROPERTIES.md, "Joining the pieces", (ii-a). They have draws and a time limit of their own.
+
 A scan proves nothing about a path it does not hit. What it finds goes through the bit for bit comparison like any state.
 """
 import math
@@ -18,7 +21,8 @@ from fractions import Fraction as Q
 
 import branches as b
 import clock
-from reading import inputs
+from cvalues import Irrational, exact, exact_path, nearest
+from reading import inputs, plain
 
 BESIDE = 25                                        # numbers on either side of a change
 WIDE = 8                                           # ratios of density and pressure go from 2^-WIDE to 2^WIDE
@@ -30,6 +34,9 @@ TIES = 800                                         # in a round
 QUIET = 15                                         # rounds without a new path before the scan stops
 SECONDS = 120                                      # for one direction
 SIDE = Q(3, 8), Q(-5, 8)                           # transverse velocities, as in `aimed`
+MOST = 8                                           # constants of the code we start at
+AT = [(what, how) for what in ("p", "rho", "both") for how in ("at", "near", "both cells")]  # what is put at a constant, and how
+FEW = 200                                          # ties there, for each of AT in both cells
 
 
 def order(x, kind):
@@ -56,8 +63,31 @@ def tree(paths):
     return go(list(range(len(paths))), 0)
 
 
+def constants(J, r, kind):
+    """([number of the C type], [text of one left out]): the positive constants that a condition of the estimator (r), of the
+    entry function or of another piece compares with something that has a variable, an input or not. Those of the estimator
+    first, then in the order of the code."""
+    t, found, left = J["table"], [], []
+    others = [x for f, rs in J["pieces"].items() if J["by"][f] != "estimator" for x in rs]
+    for paths in (r["paths"], J["entry"]["paths"], *(x["paths"] for x in others)):
+        for c in dict.fromkeys(tuple(c[1:]) for p in paths for c in plain(exact_path(t, p))["conds"]):
+            for x, y in (c[:2], c[1::-1]):
+                if t.variables([y]) or not t.variables([x]):
+                    continue
+                try:
+                    value = exact(t, [y], {})[0]
+                    if value > 0:
+                        near = nearest(value, kind)
+                        found.append(near) if near > 0 else left.append(f"one too small for a {kind} in {c[2]}")
+                except (Irrational, ZeroDivisionError, OverflowError) as e:
+                    left.append(f"one without a value we can use in {c[2]}: {type(e).__name__}")
+    found = list(dict.fromkeys(found))
+    return found[:MOST], [f"{x:.9g}" for x in found[MOST:]] + list(dict.fromkeys(left))
+
+
 class Scan:
     """The estimator of one direction on numbers. found: {path: [states (WL, WR)]}."""
+    stop = sought = arrives = None                 # the last two: see `at_constants`
 
     def __init__(self, J, r):
         self.F, self.t, self.axis, self.g = J["m"]["pieces"]["estimator"], J["table"], J["axis"], J["m"]["g"]
@@ -69,7 +99,6 @@ class Scan:
         moving = {n for n, x in self.F["inputs"].items() if x.split(".")[-1] not in ("rho", "p")}
         still = {c for p in self.paths for c, _ in p.conditions if not moving & set(self.t.variables([c.left, c.right]))}
         self.still = sorted(still, key=lambda c: (c.line, c.column, c.left, c.right))
-        self.stop = None
 
     def env(self, L, W, uL, uR):
         """L, W: (rho, p). The numbers are already of the C type where the input is the state itself."""
@@ -91,9 +120,13 @@ class Scan:
                 b.numbers(self.t, [x for _, x in p.needs] + p.out, env, memo)
         except (b.NotFinite, OverflowError):
             return None
-        kept = self.found.setdefault(at, [])
+        if self.sought is not None and at not in self.sought:
+            return at
+        kept = self.found.get(at, [])
         if len(kept) < EACH:
-            kept.append(((Q(L[0]), Q(uL), SIDE[0], Q(L[1])), (Q(W[0]), Q(uR), SIDE[1], Q(W[1]))))
+            state = (Q(L[0]), Q(uL), SIDE[0], Q(L[1])), (Q(W[0]), Q(uR), SIDE[1], Q(W[1]))
+            if self.sought is None or self.arrives is None or at in self.arrives(state):
+                self.found[at] = [*kept, state]
         return at
 
     def sides(self, L, W):
@@ -128,9 +161,13 @@ class Scan:
         near = {n for i, j in self.changes(at, grid) for n in (i - 1, i, j, j + 1)}
         return [number(n, self.kind) for n in sorted(near)]
 
-    def line(self, L, W):
-        """The scan in du at fixed densities and pressures."""
-        a = sum(math.sqrt(float(self.g) * p / rho) for rho, p in (L, W))
+    def sound(self, L, W):
+        """The sum of the two speeds of sound."""
+        return sum(math.sqrt(float(self.g) * p / rho) for rho, p in (L, W))
+
+    def line(self, L, W, unit=1.0):
+        """The scan in du at fixed densities and pressures. unit: of the shifts of both velocities."""
+        a = self.sound(L, W)
         fit, eps = (b.narrow, 2.0**-25) if self.kind == "float" else (float, 2.0**-54)
         far, vacuum = -6 * a, 2 * a / float(self.g - 1)
         steps = [far + (vacuum - far) * i / STEPS for i in range(STEPS)] + [s * a * 2.0**-e for s in (1, -1) for e in (6, 12, 20)]
@@ -140,7 +177,7 @@ class Scan:
             for n in range(-BESIDE, BESIDE + 1):     # du of any size, and in steps of the rounding of a velocity near a
                 self.path(L, W, 0.0, number(i + n, self.kind))
                 self.path(L, W, 0.0, fit(du + n * a * eps))
-            for c in SHIFTS:
+            for c in (fit(unit * x) for x in SHIFTS):
                 for up in (0, 1, -1):               # the rounded sum, and its neighbours
                     self.path(L, W, c, number(order(fit(c + du), self.kind) + up, self.kind))
 
@@ -154,14 +191,17 @@ class Scan:
         near = self.switches(L, W, 1) if kind == "switch" else []
         return L, (W[0], rng.choice(near) if near else fit(L[1] * some(WIDE)))
 
-    def tie(self, rng):
+    def tie(self, rng, two=None):
         """One state with nearly equal pressures and du of the size of a rounding: there every order of the pressures in the
-        code can come out either way."""
-        L, W = self.ends(rng, "equal")
-        a = sum(math.sqrt(float(self.g) * p / rho) for rho, p in (L, W))
+        code can come out either way. two: the densities and pressures, if not drawn here; then half the time both velocities
+        are shifted by about the speed of sound, up or down."""
+        L, W = two or self.ends(rng, "equal")
+        a = self.sound(L, W)
         du = rng.choice((1, -1)) * a * 2.0**(rng.uniform(-3, 1.5) - (24 if self.kind == "float" else 53))
-        for two in ((L, W), (W, L)):
-            self.path(*two, 0.0, b.narrow(du) if self.kind == "float" else du)
+        fit = b.narrow if self.kind == "float" else float
+        u = fit(rng.choice((0, 0, 1, -1)) * a) if two else 0.0
+        for x, y in ((L, W), (W, L)):
+            self.path(x, y, u, fit(u + du))
 
     def run(self, wanted, tried=(), proved=(), seconds=SECONDS, seed=5):
         """Rounds of a line, its mirror image and TIES ties, until every wanted path is hit, QUIET rounds in a row hit no
@@ -189,12 +229,95 @@ class Scan:
             self.ended = str(e)
         return {k: x for k, x in self.found.items() if k in wanted}
 
+    def beside(self, rng, c, what, how):
+        """Densities and pressures of the two sides, with what is named (rho, p or both) next to the constant c: c itself, up to
+        CLOSE numbers from it, or within a ratio of 2 or much less. how: "both cells"; "tie", in both cells and there up to
+        CLOSE numbers from each other, with nearly equal pressures in any case; "near", in one cell, and the other is at an
+        ordinary ratio to it or next to a change of a condition without velocities; "at", exactly c in one cell and the other at
+        an ordinary ratio. The last has a turn of its own because the entry function may turn away all that is below c, and a
+        path may need the smaller pressure not to be above it."""
+        fit, digits = (b.narrow, 24) if self.kind == "float" else (float, 53)
 
-def states(J, r, wanted, tried=(), proved=(), seconds=SECONDS):
-    """({path: [(WL, WR)]} for the wanted paths of the estimator that were hit, what was done)."""
+        def near():
+            if how == "at":
+                return c
+            size = rng.choice(("next", "ratio", "small"))
+            if size == "next":
+                return number(order(c, self.kind) + rng.randint(-CLOSE, CLOSE), self.kind)
+            return fit(c * 2.0**(rng.uniform(-1, 1) if size == "ratio" else rng.choice((1, -1)) * 2.0**-rng.uniform(0, digits)))
+        L, W = (list(x) for x in self.ends(rng, "equal" if how == "tie" else "wide"))
+        put = {"rho": (0,), "p": (1,), "both": (0, 1)}[what]
+        for k in put:
+            L[k] = near()
+            if how == "tie":
+                W[k] = number(order(L[k], self.kind) + rng.randint(-CLOSE, CLOSE), self.kind)
+            else:
+                W[k] = near() if how == "both cells" else fit(L[k] * 2.0**rng.uniform(-WIDE, WIDE))
+        if how == "near" and rng.random() < 0.5:
+            k = put[-1]
+            W[k] = rng.choice(self.switches(tuple(L), tuple(W), k) or [W[k]])
+        return tuple(L), tuple(W)
+
+    def at_constants(self, some, sought, arrives=None, seconds=SECONDS, seed=6):
+        """The scan at the constants `some`, for the paths `sought`: turns over all constants. For each of them and each of
+        AT a line and its mirror image, and FEW ties if both cells are near it. Until every path is hit, QUIET turns in a row
+        hit no new one, or the time is over. The shifts of both velocities are in units of the speed of sound, which may be
+        far from 1 here: next to a much larger velocity a small du is lost in the rounding. arrives: the paths of the estimator
+        that the entry function really gets to with a state; one that it turns away before is not kept. Returns what is hit and
+        what was done."""
+        self.stop, self.found, self.sought, self.arrives = clock.End(seconds), {}, set(sought), arrives
+        rng, runs, lines, quiet, begun = random.Random(seed), self.runs, 0, 0, 0
+        beyond = {}
+        ended = "every path was hit"
+        try:
+            while quiet < QUIET and not self.sought <= set(self.found):
+                before = len(self.found)
+                for n, c in enumerate(some):
+                    begun = max(begun, n + 1)
+                    for what, how in AT:
+                        try:
+                            for _ in range(FEW if how == "both cells" else 0):
+                                self.tie(rng, self.beside(rng, c, what, "tie"))
+                            L, W = self.beside(rng, c, what, how)
+                            for two in ((L, W), (W, L)):
+                                self.line(*two, unit=self.sound(L, W))
+                                lines += 1
+                        except (OverflowError, ValueError, ZeroDivisionError):
+                            beyond[c] = beyond.get(c, 0) + 1    # a number too large or too small for the C type
+                        if self.sought <= set(self.found):
+                            break
+                    if self.sought <= set(self.found):
+                        break
+                quiet = 0 if len(self.found) > before else quiet + 1
+            if not self.sought <= set(self.found):
+                ended = f"{QUIET} turns hit no new path"
+        except TimeoutError as e:
+            ended = str(e)
+        said = f"{len(self.found)} of {len(self.sought)} paths still sought hit on {lines} lines, {self.runs - runs} runs: {ended}"
+        if begun < len(some):
+            said += f"; not begun: {', '.join(f'{x:.9g}' for x in some[begun:])}"
+        if beyond:
+            said += "; cut short because a number left the range of the C type: " + ", ".join(f"{n} times at {x:.9g}" for x, n in beyond.items())
+        return self.found, said
+
+
+def states(J, r, wanted, tried=(), proved=(), seconds=SECONDS, arrives=None):
+    """({path: [(WL, WR)]} for the wanted paths of the estimator that were hit, what was done). arrives: see `at_constants`,
+    which goes on for the paths that no state of the first scan gets to through the entry function."""
     try:
         s = Scan(J, r)
     except (ValueError, KeyError) as e:
         return {}, f"no scan: {type(e).__name__}: {e}"
     found = s.run(wanted, tried, proved, seconds)
-    return found, f"{len(found)} of {len(wanted)} paths hit on {s.lines} lines, {s.runs} runs: {s.ended}"
+    said = f"{len(found)} of {len(wanted)} paths hit on {s.lines} lines, {s.runs} runs: {s.ended}"
+    sought = {k for k in set(wanted) - set(proved) if not any(arrives is None or k in arrives(x) for x in found.get(k, ()))}
+    if not sought:
+        return found, said
+    some, left = constants(J, r, s.kind)
+    if some:
+        more, what = s.at_constants(some, sought, arrives, seconds)
+        found = {k: found.get(k, []) + more.get(k, []) for k in sorted({*found, *more})}
+        said += f"; then at the constants {', '.join(f'{x:.9g}' for x in some)} of the code: {what}"
+    if left:
+        said += f"; constants left out: {', '.join(left)}"
+    return found, said

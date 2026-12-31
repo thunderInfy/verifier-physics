@@ -536,8 +536,18 @@ def _scanned(J, hit, note):
     if not seen or not missing:                     # none seen: the file calls it for another direction, or not at all
         return
     shared = J.get("shared", {})
+
+    def arrives(state):
+        """The paths of this reading of the estimator that count as hit by the state."""
+        got = set()
+        for env, _, _ in inputs_for(J, [state]):
+            try:
+                got |= {k for piece, fixed, k in joined(J, env)["hits"] if (piece, fixed) == ("estimator", tuple(r["fixed"].items()))}
+            except b.NotFinite:
+                continue
+        return got
     found, said = scan.states(J, r, missing, shared.get("states", ()),
-                              [k for k, x in shared.get("proofs", {}).items() if x[0]])
+                              [k for k, x in shared.get("proofs", {}).items() if x[0]], arrives=arrives)
     shared.setdefault("states", []).extend(x for some in found.values() for x in some)
     note |= {"missing": missing, "hit": sorted(found), "said": f"; scan for {len(missing)} paths of the estimator that the other states miss: {said}"}
     yield from inputs_for(J, [x for some in found.values() for x in some])
