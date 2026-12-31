@@ -11,6 +11,7 @@ import clock
 import ieee
 import proofs
 import reals as R
+import surds
 import symbolic
 import textbook
 import wiring as w
@@ -21,9 +22,13 @@ from reading import inputs
 from textbook import ACCEPTED, VARIANTS, Adaptive, Estimate, Rarefactions, Shocks, T, crossed, estimate, in_pressure, in_speeds
 
 EACH = 12                     # sample states per path of the estimator
+ZEROS = 300                   # seconds for the search for exact zeros
 CLOSE = Q(1, 10**30)          # two values with 60 digits are the same number
 SPEEDS = ("SL", "S*", "SR")
 OTHER_SSTAR = "(uL+uR)/2 - (pR-pL)/(2 r c), r and c the means of rho and a (not the textbook S*)"
+
+
+clock.DROP.append(surds.split.cache_clear)
 
 
 class Late(BaseException):
@@ -542,7 +547,7 @@ def judge_sstar(J, S, rs, seconds=60):
     if good:
         if bent:
             return {"verdict": "REFUTED", "reason": f"only where a floor acts ({floors_text(S)}): S* is then that of the floored "
-                    f"state. Where no floor acts: VERIFIED, {how}; {witness.OVERLOOKED}", "state": _state(bent[0]), **floor}
+                    f"state. Where no floor acts: VERIFIED over the reals, {how}; {witness.OVERLOOKED}", "state": _state(bent[0]), **floor}
         return {"verdict": "VERIFIED", "reason": how + (f". States where a floor acts are left out ({floors_text(S)})" if S["floors"] else "")}
     if good is False:
         return {"verdict": "FACT", "reason": how}
@@ -644,7 +649,7 @@ def judge_outside(J, S, rs, seconds=60):
             good, why = timed(J, f"path {key[1]}: (ii-c)(2), equal states", lambda: _outside(S, key, "equal"), seconds)
             if not good:
                 rest[key[1]] = why or "not proved"
-        equal = f"at equal states it is not decided on paths {rest}" if rest else "at equal states it holds (proved)"
+        equal = f"at equal states it is not decided on paths {rest}" if rest else "at equal states it holds (proved over the reals)"
         return {"verdict": "UNKNOWN" if rest else "FACT", "state": _state(bad[0]),
                 "reason": f"SL < uL or SR > uR fails at unequal states; {equal}. H13 then needs its own proof or an exact state"}
     return {"verdict": "UNKNOWN", "reason": f"it holds at all {len(rs)} states tried (TESTED); not proved on paths "
@@ -686,7 +691,7 @@ def judge_estimate(J, S, rs, seconds=60):
                     f"conditions included: a match with the published formula and nothing more.{floor}"}
         what = "clipped at zero" if cut else "a known form of the linearised pressure"
         return {**out, "verdict": "FACT", "swaps covered": True, "reason": f"variant: {what}. \"{name}\" on all {len(good)} paths "
-                f"(proved), no swap.{floor}"}
+                f"(proved over the reals), no swap.{floor}"}
     for name, e, kind in parameters(S):
         if matched(S, rs, e.outer)[1]:
             continue
@@ -697,9 +702,9 @@ def judge_estimate(J, S, rs, seconds=60):
             return {**out, "verdict": "UNKNOWN", "swaps covered": False, "reason": f"the speeds are those of \"{name}\" {floor} at {n} "
                     f"(TESTED), not proved on paths {bad}; {notcovered} there"}
         if kind == "variant":
-            return {**out, "verdict": "FACT", "swaps covered": True, "reason": f"variant: \"{name}\" on all paths (proved), no swap"}
+            return {**out, "verdict": "FACT", "swaps covered": True, "reason": f"variant: \"{name}\" on all paths (proved over the reals), no swap"}
         return {**out, "verdict": "REFUTED", "where no floor acts": "VERIFIED", "swaps covered": True, "reason": f"only where the floor "
-                f"acts ({floor}, and the pressure it bounds is below that). Where no floor acts: VERIFIED, \"{name}\" on all paths; {witness.OVERLOOKED}"}
+                f"acts ({floor}, and the pressure it bounds is below that). Where no floor acts: VERIFIED over the reals, \"{name}\" on all paths; {witness.OVERLOOKED}"}
     return _one_swap(J, S, rs, seconds) or other_speeds(S, rs, n)
 
 
@@ -727,7 +732,7 @@ def _one_swap(J, S, rs, seconds):
     done = sum(x in ("equal", "empty") for x in proved.values())
     also = [f"{x[0]} in \"{x[2].name}\"" for x in fits[1:] if len(x[5]) == len(bad)]
     said = (f"one swap: {name}, in \"{base.name}{', clipped at zero' if cut else ''}\", on paths {sorted(k[1] for k in bad)} "
-            f"(the formula with the swap fits at every state tried; proved on {done} of {len(proved)} paths)"
+            f"(the formula with the swap fits at every state tried; proved over the reals on {done} of {len(proved)} paths)"
             + (f". The same numbers: {'; '.join(also[:3])}" if also else ""))
     out = {"name": name, "pair": right, "base": base, "clipped": cut, "swaps covered": True}
     found = find_witness(J, S, [r for r in rs if r["id"] in bad], textbook_flux(S, right))
@@ -799,6 +804,17 @@ def judge_division(J, S, rs, zero, found):
     if first:
         return {**first[1], "reason": f"{hits} states with a division by an exact zero, {roots} with the root of a negative number. {first[1]['reason']}"}
     return {"verdict": "TESTED", "reason": f"no division by an exact zero at the {len(rs)} states tried"}
+
+
+def division(J, S, rs, zero, found):
+    """`judge_division` with the states of `exact_zeros`, a search with its own limits. If it is stopped, the other states are
+    judged all the same and the row says so: `zeros.states` gives its states only at the end."""
+    more, why = w.limited(J, "H13 at the speeds: search for exact zeros", lambda: exact_zeros(J, S), ZEROS)
+    row = judge_division(J, S, rs, [*zero, *(more or [])], found)
+    row["exact zeros"] = {"found": len(more or []), "stopped": w.halted(why)}
+    if why:
+        row["reason"] += f". The search for exact zeros was stopped ({why}), so none of its states are used here"
+    return row
 
 
 # (iii) -----------------------------------------------------------------------------------------------------------------

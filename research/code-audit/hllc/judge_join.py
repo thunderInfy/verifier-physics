@@ -5,7 +5,7 @@
 `judge(m)` takes a loaded mapping and returns every verdict. (i), (ii-a), (ii-b) and their plants are in `wiring.py`, (ii-c),
 (ii-d), H13 at the speeds and the speed plants in `speeds.py`. For part A: `sstar_status(S)` and `division_by_zero(...)`.
 
-Verdicts: VERIFIED (proved for all states of every path), TESTED (at the sample states), FAULT (with a state), REFUTED (only
+Verdicts: VERIFIED (proved over the reals, for all states of every path), TESTED (at the sample states), FAULT (with a state), REFUTED (only
 where a floor acts, with the verdict elsewhere), FACT, UNKNOWN (with the reason), BLOCKED (the audit cannot go on).
 """
 import argparse
@@ -24,6 +24,7 @@ import ieee  # noqa: E402
 import mapping  # noqa: E402
 import reading  # noqa: E402
 import records  # noqa: E402
+import runs  # noqa: E402
 import speeds as sp  # noqa: E402
 import textbook  # noqa: E402
 import wiring as w  # noqa: E402
@@ -35,6 +36,7 @@ SECONDS = 60                  # for one step (reading, (ii-c), (ii-d)) on one pa
 STATES = 100                  # random states, besides those of the property list and those aimed at the estimator's paths
 DOUBLE_SAMPLES = 300          # inputs drawn for the double reading, besides those of the float test
 PIECE_INPUTS = 1000           # of the inputs that a piece got in the float test, for its own check in double
+REALS = "over the reals: "
 STILL_OPEN = "still open: a term that double loses too, like the 1e-20f of 1.0f + 1e-20f, is not found by the check in double"
 CHECKS = ("(i)", "(ii-a)", "(ii-b)", "(ii-c)(1)", "(ii-c)(2)", "(ii-d)", "H13 at the speeds", "(iii) wiring", "(iii) speeds")
 SPEED_CHECKS = ("(ii-c)(1)", "(ii-c)(2)", "(ii-d)", "H13 at the speeds", "(iii) speeds")
@@ -80,7 +82,7 @@ def judge_speeds(J, S, given, seconds=SECONDS, known=None, first=None):
         t["(ii-c)(2)"] = attempt(lambda: sp.judge_outside(J, S, rs, seconds))
         t["(ii-d)"] = attempt(lambda: sp.judge_estimate(J, S, rs, seconds))
     found = t["(ii-d)"]
-    t["H13 at the speeds"] = attempt(lambda: sp.judge_division(J, S, rs, [*zero, *sp.exact_zeros(J, S)], found))
+    t["H13 at the speeds"] = attempt(lambda: sp.division(J, S, rs, zero, found))
 
     def plants():
         made = sp.speed_plants(J, S, rs, found)
@@ -145,6 +147,12 @@ def not_proved(verdicts, why):
             if v["verdict"] == "VERIFIED" else v for c, v in verdicts.items()}
 
 
+def of_reals(row):
+    """The row of a proof says what it is about: a float state may take a path that no real one takes."""
+    said = row["verdict"] != "VERIFIED" or row["reason"].startswith(REALS)
+    return row if said else {**row, "reason": REALS + row["reason"]}
+
+
 def not_excluded(row):
     """Every REFUTED and every FAULT says what the comparison with the C can miss."""
     says = row["verdict"] not in ("REFUTED", "FAULT") or witness.OVERLOOKED in row["reason"]
@@ -180,6 +188,7 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
         gates, undoubled = in_double(J, given)
     except Exception as e:  # noqa: BLE001
         gates, undoubled = [g for g in (J["gate"], J.get("est gate")) if g], f"the check in double stopped: {clock.said(e)}"[:300]
+    out = {c: of_reals(v) for c, v in out.items()}
     if undoubled:
         out = not_proved(out, undoubled)
     if stopped := [x for g in gates for x in g.blocked]:        # a state of a witness, compared like the others: rule 6
@@ -278,11 +287,13 @@ def main():
     a.add_argument("--seconds", type=float, default=SECONDS)
     a.add_argument("--json")
     a = a.parse_args()
+    runs.need_python_integers()
     with clock.watched():
+        facts = runs.facts()
         out = judge(mapping.load(a.map), a.seconds)
     print(show(out))
     if a.json:
-        records.write(a.json, {**plain(out), "complete": True})
+        records.write(a.json, {**plain(out), "run": facts, "complete": True})
 
 
 if __name__ == "__main__":

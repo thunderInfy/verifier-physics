@@ -41,6 +41,7 @@ NAN = float("nan")
 SPEEDS = ("SL", "S*", "SR")
 OTHER = 0.75                                    # the value of an input with the role "other"
 NOT_FOUND = "a proof that no state reaches it was not found"
+ORDER, SEARCH = 60, 300                         # seconds: the conditions of one path by order alone; one search
 PROOF = 30                                      # seconds for the proof that one path of the estimator is empty
 LIMIT, NO_PROOF, ERROR, MEMORY = "time limit", "no proof found", "error", "memory limit"   # why a path is open: the only causes there are
 NEVER_RUN = "never run, empty over the reals"
@@ -491,6 +492,30 @@ class Reason(str):
         return self
 
 
+def limited(J, what, f, seconds):
+    """(result, None), or (None, reason) if the limit of time or memory stopped it. Any other exception goes on as it is."""
+    from speeds import timed                        # speeds imports this module
+
+    def kept():
+        try:
+            return f(), None
+        except Exception as e:  # noqa: BLE001  raised again below
+            if isinstance(e, MemoryError) or getattr(e, "full", False):
+                raise                                # a limit of memory: `timed` says so
+            return None, e
+    done, why = timed(J, what, kept, seconds)
+    if done is None:
+        return None, why
+    if done[1] is not None:
+        raise done[1]
+    return done[0], None
+
+
+def halted(why):
+    """What a record says about a search that a limit stopped, or None."""
+    return why and {"cause": why.cause, "text": str(why)}
+
+
 def as_joined(J, given, S=None, ordered=False):
     """(ii-a): the pieces as the file joins them against both builds, bit for bit, every path hit or shown empty.
 
@@ -542,26 +567,29 @@ def as_joined(J, given, S=None, ordered=False):
         by_proof, by_order = _said_by_order(J, piece, fixed, [k for k, x in why.items() if x is True])
         others += by_order
         if piece == "entry":
-            unreached = [k for k in by_proof if paths[k].calls]
+            unreached = by_proof
         if piece == "estimator":
             J["open"] = {k: [c[3] for c in S["pieces"][piece][k]["conds"]] if S and piece in S["pieces"] else [] for k, x in why.items() if x is not True}
             scanned["empty"] = by_proof
         elif piece != "entry" and by_proof:
-            others += f"; {piece} paths {by_proof} are shown empty over the reals, which does not cover rounding, nor states where a formula is undefined"
+            others += f"; {piece} paths {by_proof} {OVER_THE_REALS}"
     said = scanned.get("said", "")
     if scanned.get("empty"):
-        who = "no state without vacuum; none with vacuum reaches the estimator" if J.get("no vacuum") else "no state with or without vacuum"
-        said += f"; estimator paths {scanned['empty']} are shown empty over the reals, which does not cover rounding, nor states where a formula is undefined ({who})" + _assumed(J, S, scanned["empty"])
+        who = "no state without vacuum, in real numbers; none with vacuum reaches the estimator" if J.get("no vacuum") else "no state with or without vacuum, in real numbers"
+        said += f"; estimator paths {scanned['empty']} {OVER_THE_REALS} ({who})" + _assumed(J, S, scanned["empty"])
     if unreached:
-        said += f"; entry paths {unreached} are shown empty over the reals, which does not cover rounding, nor states where a formula is undefined"
+        said += f"; entry paths {unreached} {OVER_THE_REALS}"
         if some := [k for k in unreached if k in J.get("by sides", {})]:
             said += f" (paths {some}: the speeds cannot cross, shown side by side for g = {J['by sides'][some[0]]} only)"
     said += others
     if small:
         said += f"; search at small sizes for {small['wanted']} paths that need a product to be 0: {small['runs']} runs, {len(small['found'])} found"
-        said += ", stopped at its limit" if small["runs"] >= tiny.RUNS else ""
+        said += f", stopped: {small['stopped']}" if small["stopped"] else ", stopped at its limit" if small["runs"] >= tiny.RUNS else ""
     out = {"tested": tested, "skipped": skipped, "paths": counts, "paths of the entry": CUT, "open": J.get("open", {}), "scan": scanned,
-           "open paths": causes, "scans": scans, "counts": numbers}
+           "open paths": causes, "scans": scans, "counts": numbers,
+           "small sizes": small and {
+               "wanted": small["wanted"], "runs": small["runs"], "stopped": halted(small["stopped"]),
+               "found": [{"piece": p, "fixed": dict(f), "path": k} for p, f, k in small["found"]]}}
     if bad:
         return {**out, "verdict": "BLOCKED", "kind": ieee.MISREAD, "reason": f"the pieces as we read them differ from the {bad['build']} build",
                 "witness": bad, **({"not hit": open_paths} if open_paths else {})}
@@ -588,6 +616,8 @@ def ran(row):
     return lines
 
 
+OVER_THE_REALS = ("are shown empty over the reals, which does not cover rounding, underflow, overflow, nor states where a formula "
+                  "is undefined")
 CUT = "entry with its pieces left out"              # which numbers the paths of the entry function have here: see judge.listed
 
 
@@ -634,7 +664,7 @@ def _small(J, hit, note):
             key = J["by"][c.function], tuple(r["fixed"].items())
             used[key] = r["paths"], hit.get(key, set())
     wanted = {(*key, k) for key, (paths, seen) in used.items() for k, p in enumerate(paths) if k not in seen
-              and any(tiny.product(t, c) is not None for c in plain(exact_path(t, p))["conds"]) and _by_order(J, *key, p) is None}
+              and any(tiny.product(t, c) is not None for c in plain(exact_path(t, p))["conds"]) and _in_order(J, *key, p)[0] is None}
     if not wanted:
         return
     where = [n for n, r in F["inputs"].items() if r == "position"]
@@ -651,16 +681,21 @@ def _small(J, hit, note):
         except (OverflowError, ZeroDivisionError):
             return None
 
+    found, left_out, runs = {}, {}, []               # kept here, so that a stopped search keeps what it found
+
     def run(env):
-        seen = []
+        seen, finite = [], True
         try:
             joined(J, env, seen=seen)
-            return frozenset(seen), True
         except b.NotFinite:
-            return frozenset(seen), False
-    found, left_out, runs = tiny.states(wanted, kind, m["g"], build, run)
-    note |= {"wanted": len(wanted), "found": sorted(found), "runs": runs}
-    for env in [*found.values(), *left_out.values()]:
+            finite = False
+        runs.append(1)
+        for k in wanted & set(seen):
+            (found if finite else left_out).setdefault(k, env)
+        return frozenset(seen), finite
+    done, why = limited(J, "(ii-a) search at small sizes", lambda: tiny.states(wanted, kind, m["g"], build, run), SEARCH)
+    note |= {"wanted": len(wanted), "found": sorted(found), "runs": done[2] if done else len(runs), "stopped": why}
+    for env in [*found.values(), *(x for k, x in left_out.items() if k not in found)]:
         yield env, *states_of(F, env, J["axis"], m["g"])
 
 
@@ -670,7 +705,7 @@ def _only_in_floats(J, S, piece, fixed, paths, ordered, small, why, reached):
     said, uncovered = "", "; a verdict over all states does not cover such states"
     run = [k for p, f, k in small.get("found", []) if (p, f) == (piece, fixed) and _empty(J, S, p, f, k, paths[k], ordered) is True]
     if run:
-        said += f"; {piece} paths {run} are run, but empty over the reals: only the arithmetic of floats (underflow, rounding) reaches them{uncovered}"
+        said += f"; {piece} paths {run} are run, but empty over the reals: only the arithmetic of floats (rounding, underflow or overflow) reaches them{uncovered}"
     if skipped := sorted(k for k in why if k in reached):
         said += f"; floats reach {piece} paths {skipped}, at states that rule 5 leaves out, where a number is inf or NaN{uncovered}"
     return said
@@ -688,10 +723,24 @@ def _anywhere(S):
 
 def _empty(J, S, piece, fixed, k, path, ordered):
     """True, or why the path is not shown empty: a `Reason`, or a text for "no proof found". J["by order"] gets the paths whose
-    conditions contradict each other whatever the formulas are, see `_by_order`."""
-    if (x := _by_order(J, piece, fixed, path)) is not None:
+    conditions contradict each other whatever the formulas are, see `_by_order`. If that is stopped, the other proofs are tried."""
+    x, stopped = _in_order(J, piece, fixed, path)
+    if x is not None:
         J.setdefault("by order", {})[piece, fixed, k] = x
         return True
+    why = _empty_by_proof(J, S, piece, fixed, k, path, ordered)
+    if why is True or stopped is None:
+        return why
+    return Reason(f"{why}; the comparison of the conditions by order: {stopped}", why if getattr(why, "cause", None) in (LIMIT, MEMORY) else stopped)
+
+
+def _in_order(J, piece, fixed, path):
+    """(`_by_order`, None), or (None, reason) if a limit stopped it."""
+    return limited(J, "(ii-a) order of the conditions of one path", lambda: _by_order(J, piece, fixed, path), ORDER)
+
+
+def _empty_by_proof(J, S, piece, fixed, k, path, ordered):
+    """`_empty` without the comparison by order alone."""
     if S is None:
         return "no proof was tried"
     m, axis, floors, S = J["m"], J["axis"], S["floors"], _anywhere(S)
@@ -700,8 +749,11 @@ def _empty(J, S, piece, fixed, k, path, ordered):
         if piece == "entry":
             p = plain(exact_path(J["table"], path))
             n = path.calls[0].at if path.calls else len(p["conds"])
-            if not _view(S, p["conds"][:n], s, [], None):
+            empty, why = limited(J, f"entry path {k}: (ii-a) empty at once", lambda: not _view(S, p["conds"][:n], s, [], None), SEARCH)
+            if empty:
                 return True
+            if why:
+                return Reason(f"{NOT_FOUND}: {why}", why)
             return _empty_after_estimator(J, S, k, p["conds"], path, s, floors)
         if dict(fixed) != integers(m["pieces"][piece], axis):
             return "read for another direction"
@@ -905,10 +957,12 @@ def _empty_after_estimator(J, S, k, conds, path, s, floors):
     for states, what in (("novac", ""), *(() if no_vacuum(J, S, s) else (("vac", " with vacuum"),))):
         empty, why = timed(J, f"entry path {k}: (ii-a) empty{what}", lambda: all(_no_state(S, e, 0, s, states) for e in paths()), PROOF)
         if not empty and states == "novac":         # "Speeds that cannot cross, shown side by side"
-            empty, _ = timed(J, f"entry path {k}: (ii-a) empty, side by side",
+            empty, late = timed(J, f"entry path {k}: (ii-a) empty, side by side",
                              lambda: all(sides.no_state(S, e["paths"][0]["conds"]) or _no_state(S, e, 0, s, states) for e in paths()), PROOF)
             if empty:
                 J.setdefault("by sides", {})[k] = S["g"]
+            elif late:
+                why = Reason(f"{f'{why}; ' if why else ''}side by side: {late}", why if getattr(why, "cause", None) in (LIMIT, MEMORY) else late)
         if not empty:
             return Reason(left + (f": {why}" if why else ""), why)
     return True
@@ -1273,7 +1327,7 @@ def judge_arguments(found, intended, uncut=(), test=False, entry=""):
         which = " and ".join(dict.fromkeys(f"{'min(SL, 0)' if x['role'] == 'SL' else 'max(SR, 0)'} as the {x['role']} of the "
                                            f"{x['piece']}" for x in clips))
         said = (f'variant: clipped at zero. "{entry}", the entry function, passes {which} on all {len({x["path"] for x in clips})} paths '
-                f"(proved); the other {len(found) - len(clips)} arguments are what their roles say")
+                f"(proved over the reals); the other {len(found) - len(clips)} arguments are what their roles say")
     if test:                                    # its code is read as part of the entry function, not as a call
         if intended["verdict"] == "FAULT":
             return {"verdict": "UNKNOWN", "reason": f"{said}, but those of the vacuum test are not read, and (ii-b) finds that it "

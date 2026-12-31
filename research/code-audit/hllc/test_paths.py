@@ -60,7 +60,7 @@ def test_an_empty_path_is_proved_empty(tmp_path, monkeypatch):
     monkeypatch.setattr(scan, "QUIET", 2)
     out, _, S, _ = joined(tmp_path, "  if (0.5f * (pl + pr) > pl && 0.5f * (pl + pr) > pr) right = right + al;")
     assert out["verdict"] == "TESTED" and out["scan"]["empty"] and not out["open"]
-    assert "over the reals, which does not cover rounding, nor states where a formula is undefined" in out["reason"]
+    assert "over the reals, which does not cover rounding, underflow, overflow, nor states where a formula is undefined" in out["reason"]
     e = S["est"][0]
     shown = {k for k in range(len(e["paths"])) if empties.no_state(S, e, k)}
     assert shown and shown <= set(out["scan"]["empty"]) and len(shown) < len(e["paths"])

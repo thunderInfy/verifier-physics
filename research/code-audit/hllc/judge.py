@@ -9,7 +9,8 @@ witnesses are searched on the compiled C, through the entry function (hunts.py).
 VERIFIED: a proof for all states of the path, and of everything the property rests on. FAULT, or FACT for a property that
 an HLLC flux may fail: a witness that counts by rule 6. UNKNOWN: anything else, with the reason and the number of states
 tested. Nothing else decides a verdict. The verdict of a property is the worst one of its paths. A proof is about the
-formulas in real numbers, not about rounding.
+formulas in real numbers, not about rounding, underflow or overflow: it says nothing about a state that these take to a path
+that is empty over the reals.
 
 BLOCKED: our reading is not the C at some state, a path is neither hit nor shown empty, or a planted mistake is missed. The
 reasons are printed first, and no property is VERIFIED; `without_the_block` keeps what its proof gave.
@@ -33,6 +34,7 @@ import judge_join
 import proofs as P
 import reading
 import records
+import runs
 import speeds
 import wiring
 import witness
@@ -230,6 +232,9 @@ def judge_direction(m, d, build, memory=None):
             if name in NEEDS[n.split()[0]]:
                 for x in (r, *r.get("paths", {}).values()):
                     x |= {"verdict": "UNKNOWN", "reason": f"not audited: {name}: {piece}"}
+    for r in J["out"].values():
+        for x in (r, *r.get("paths", {}).values()):
+            x |= judge_join.of_reals(x)
     gates = [g for g in (J["L"]["gate"], J["L"].get("est gate")) if g] if J["L"] else []
     why = reasons(joining, joined, gates)
     blocked = [x for _, x in why]
@@ -532,6 +537,7 @@ def v_all(J):
 def judge(path, progress=None):
     """The record that is written. Raises mapping.BadMapping for a wrong mapping. progress: gets the record so far after each step;
     it is not complete, has no key "directions", and its verdicts are provisional."""
+    runs.need_python_integers()
     with clock.watched():
         return {**judged(path, progress or (lambda record: None)), "complete": True}
 
@@ -539,7 +545,7 @@ def judge(path, progress=None):
 def judged(path, progress):
     began = time.monotonic(), time.process_time()
     record = {"judge_commit": commit(), "mapping": Path(path).name, "limits_in_seconds": LIMITS, "limits_count": clock.MEANING, "memory_limits": clock.limits(),
-              "compiler": wiring.gcc_version()}
+              "compiler": wiring.gcc_version(), "run": runs.facts(), "order of the proofs": []}
     try:
         m = mapping.load(path)
     except Refused as e:
@@ -559,6 +565,7 @@ def judged(path, progress):
 
     def tell(d, name, r, now):
         print(f"direction {d}, {name}: {r['seconds']} s, peak {r['peak_memory_mb']} MB", file=sys.stderr, flush=True)
+        record["order of the proofs"].append(f"direction {d}: {name}")
         so_far(d, now)
 
     memory, peaks = {"known": {}, "first": None, "tell": tell}, []
@@ -578,7 +585,7 @@ def judged(path, progress):
         peaks.append(clock.MEMORY.most)
         ended.append({**r, **took(*t), "peak_memory_mb": peaks[-1]})
         so_far()
-    return {**record, **took(*began), "peak_memory_mb": max(peaks)}
+    return {**record, "paths in all": runs.paths(ended), **took(*began), "peak_memory_mb": max(peaks)}
 
 
 def took(t, cpu):
@@ -614,6 +621,7 @@ def summary(record):
                                                                                         f"build in the mapping: {record['build']}"]
     lines += [f"time limits: {record['limits_in_seconds']}, in {record['limits_count']}"] if "limits_count" in record else []
     lines += [f"memory limits: {record['memory_limits']}, peak {record.get('peak_memory_mb')} MB"] if "memory_limits" in record else []
+    lines += runs.shown(record)
     lines += [f"note: {n}" for n in record.get("notes", [])]
     for r in record["directions"]:
         lines.append(f"direction {r['direction']}" + (f", {r['seconds']} s, {r.get('cpu_seconds')} CPU s" if "seconds" in r else ""))
@@ -659,5 +667,7 @@ if __name__ == "__main__":
     clock.cap()
     try:
         main(sys.argv[1:])
+    except runs.WrongIntegers as e:
+        sys.exit(str(e))
     except mapping.BadMapping as e:
         sys.exit(f"the mapping is wrong: {e}")
