@@ -806,11 +806,11 @@ def judge_division(J, S, rs, zero, found):
     return {"verdict": "TESTED", "reason": f"no division by an exact zero at the {len(rs)} states tried"}
 
 
-def division(J, S, rs, zero, found):
-    """`judge_division` with the states of `exact_zeros`, a search with its own limits. If it is stopped, the other states are
+def division(J, S, rs, zero, found, judged=judge_division):
+    """`judged` with the states of `exact_zeros`, a search with its own limits. If it is stopped, the other states are
     judged all the same and the row says so: `zeros.states` gives its states only at the end."""
     more, why = w.limited(J, "H13 at the speeds: search for exact zeros", lambda: exact_zeros(J, S), ZEROS)
-    row = judge_division(J, S, rs, [*zero, *(more or [])], found)
+    row = judged(J, S, rs, [*zero, *(more or [])], found)
     row["exact zeros"] = {"found": len(more or []), "stopped": w.halted(why)}
     if why:
         row["reason"] += f". The search for exact zeros was stopped ({why}), so none of its states are used here"

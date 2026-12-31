@@ -17,11 +17,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 before = list(sys.path)
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import hunts  # noqa: E402
+import judge  # noqa: E402
 import judge_join as jj  # noqa: E402
 import mapping  # noqa: E402
 import own_estimates as own  # noqa: E402
 import reading  # noqa: E402
 import speeds as sp  # noqa: E402
+import witness  # noqa: E402
 import zeros  # noqa: E402
 sys.path[:] = before
 
@@ -35,6 +37,11 @@ def lab(folder, name, *changes):
     m = mapping.load(own.solver(str(folder), own.c_file(name, *changes)))
     S = reading.read(m, m["directions"][0])
     return m, S, hunts.lab(S, str(folder / "b"))
+
+
+def matched(name, clipped=False):
+    base = next(e for e in sp.ACCEPTED if e.name == name)
+    return {"pair": base.outer, "base": base, "clipped": clipped}
 
 
 def root(x):
@@ -96,14 +103,15 @@ def test_the_zeros_are_zeros_and_the_compiled_c_shows_them(tmp_path, changes):
     assert found and not false_ones(S, mean)
     assert {which_zero(*W, mean) for W in found} >= {"mL - mR"}
     assert any(WL[0] != WR[0] for WL, WR in found) and any(WL[2] != WR[2] for WL, WR in found)
-    S["matched"] = None if mean else {"pair": (base := next(e for e in sp.ACCEPTED if e.name == ROE)).outer, "base": base,
-                                        "clipped": False}
+    S["matched"] = None if mean else matched(ROE)
     shown = list(hunts.at_zeros(S, L, False))
     assert shown
     for r in shown:
         assert all(any(not math.isfinite(float(x)) for x in r["seen"].outputs[build]) for build in ("audited", "IEEE"))
         assert ("no accepted estimate matched" if mean else "has no value at this state either" if r["WL"][2] == r["WR"][2]
-                else "is written for equal transverse velocities") in r["textbook"]
+                else "is written for equal transverse velocities") in hunts.classed(S, r)["textbook"]
+        assert hunts.classed(S, r)["class"] == (witness.ORDINARY if mean else witness.GAP if r["WL"][2] == r["WR"][2]
+                                                else witness.NOT_COMPARED)
     assert shown[0]["WL"][2] == shown[0]["WR"][2]
 
 
@@ -150,9 +158,84 @@ def test_the_three_searches(tmp_path, monkeypatch):
     S["matched"] = None
     for search in (hunts.h12, hunts.h13, hunts.h15):
         got = [x for _, x in search(S, L)]
-        assert got and all("no accepted estimate matched" in x["textbook"] for x in got)
+        assert got and all("no accepted estimate matched" in x["textbook"] and x["class"] == witness.ORDINARY for x in got)
         if search is not hunts.h13:
             assert all("the flux has no value at the first state" in x["note"] for x in got)
+
+
+# the class of a witness and the order (PROPERTIES.md, "Exact zeros: the class and the order of a witness") ----------------
+OTHER = [("(rs * ql->u[other] - ql->rho * ql->u[other])", "(rs * qr->u[other] - ql->rho * ql->u[other])"),
+         ("(rs * qr->u[other] - qr->rho * qr->u[other])", "(rs * ql->u[other] - qr->rho * qr->u[other])")]
+
+
+def finite(x):
+    return all(isinstance(y["formula"], list) and all(math.isfinite(float(c)) for c in y["C"]) for y in (x, x["changed"]))
+
+
+def full(folder, *face):
+    """{property: {path: row}} from the ordinary states and the exact zeros together, for the Roe average."""
+    m = mapping.load(own.solver(str(folder), own.c_file(ROE), face=list(face)))
+    S = reading.read(m, m["directions"][0])
+    S["matched"], L, out = matched(ROE), hunts.lab(S, str(folder / "b")), {}
+    for name, hunt in (("H12", hunts.h12), ("H13", hunts.h13), ("H15", hunts.h15)):
+        found, message = judge.collect(hunt, S, L)
+        assert message is None
+        kind = "FAULT" if name in judge.FAULTS else "FACT"
+        out[name] = judge.decide(kind, [p["k"] for p in S["paths"]], {}, found, None, {}, {})
+    return out
+
+
+def test_the_exact_zeros_do_not_hide_a_mistake(tmp_path):
+    """The star state takes the transverse momentum of the other side. Its witness of H15 is finite and comes first, though the
+    correct file has undefined ones too; with the right lines back only those are left."""
+    wrong, right = full(tmp_path / "wrong", *OTHER), full(tmp_path / "right")
+    shown = {k: r for k, r in wrong["H15"].items() if "witness" in r and "class" not in r["witness"]}
+    assert len(shown) >= 2 and all(finite(r["witness"]) for r in shown.values())
+    first = next(k for k, r in witness.finite_first(wrong["H15"]).items() if r["verdict"] == "FAULT")
+    assert first in shown and judge.worst(witness.finite_first(wrong["H15"]))[1].startswith(f"path {first}")
+    classes = {n: {x.get("class") for r in right[n].values() for x in r.get("witnesses", [])} for n in right}
+    assert classes == dict.fromkeys(right, {witness.GAP, witness.NOT_COMPARED})
+    for rows in (*wrong.values(), *right.values()):
+        for r in rows.values():
+            places = [witness.place(x) for x in r.get("witnesses", [])]
+            assert places == sorted(places)
+            for x in r.get("witnesses", []):                      # words and field agree; a mistake is named only by "ordinary"
+                assert ("class" in x) == ("textbook" in x)
+                if x.get("class") == witness.NOT_COMPARED:
+                    assert x["textbook"].startswith("not compared with the textbook") and "mistake" not in x["textbook"]
+    for out in (wrong, right):                                     # H12 states what the code does. It is no FAULT
+        assert judge.worst(out["H12"])[0] == "FACT" and "FAULT" not in {r["verdict"] for r in out["H12"].values()}
+        assert judge.worst(out["H13"])[0] == judge.worst(out["H15"])[0] == "FAULT"
+
+
+def test_an_undefined_state_of_the_ordinary_pool_has_a_class(tmp_path, monkeypatch):
+    """The pool is one exact zero, and no zeros are solved for. The state without a value may be the changed one."""
+    m, S, L = lab(tmp_path, ROE)
+    S["matched"] = matched(ROE)
+    WL, WR = (Q(5), Q(-3), Q(0), Q(18)), (Q(5), Q(3), Q(0), Q(18))
+    across = next((r["WL"], r["WR"]) for r in hunts.at_zeros(S, L, False) if r["WL"][2] != r["WR"][2])
+    S["zeros"] = []
+    for W, name in ((WL, WR), witness.GAP), (across, witness.NOT_COMPARED):
+        r = hunts.at(S, L, *W)
+        assert r["f"] is None and hunts.nothing(r)
+        monkeypatch.setattr(hunts, "pool", lambda *_, r=r: iter([r]))
+        for search in (hunts.h12, hunts.h13, hunts.h15):
+            got = [x for _, x in search(S, L)]
+            assert got and {x["class"] for x in got} == {name} and all(x["textbook"] for x in got)
+    good = hunts.at(S, L, (Q(5), Q(-1), Q(0), Q(18)), (Q(5), Q(1), Q(0), Q(18)))
+    bad = hunts.at(S, L, WL, WR)
+    assert hunts.classed(S, good) == {}
+    assert hunts.classed(S, good, bad) == hunts.classed(S, bad, good) == hunts.classed(S, bad)
+
+
+def test_the_class_that_comes_first_decides_between_two_states(monkeypatch):
+    monkeypatch.setattr(hunts, "nothing", lambda r: r["counts"])
+    monkeypatch.setattr(zeros, "class_of", lambda found, WL, WR, g: WL)
+    monkeypatch.setattr(zeros, "of_the_textbook", lambda found, WL, WR, g: f"text of {WL}")
+    a, b = ({"f": None, "WL": c, "WR": None, "counts": True} for c in (witness.GAP, witness.ORDINARY))
+    S = {"g": G}
+    assert hunts.classed(S, a, b) == hunts.classed(S, b, a) == {"class": witness.ORDINARY, "textbook": "text of ordinary"}
+    assert hunts.classed(S, a, {**b, "counts": False})["class"] == witness.GAP
 
 
 def test_no_witness_for_a_correct_file(tmp_path, monkeypatch):
@@ -161,15 +244,37 @@ def test_no_witness_for_a_correct_file(tmp_path, monkeypatch):
     assert [list(f(S, L)) for f in (hunts.h12, hunts.h13, hunts.h15)] == [[], [], []]
 
 
-@pytest.mark.parametrize("name, changes, verdict, said", [
-    (ROE, (), "FAULT", "the estimate itself has this gap, it is not a mistake in the coding"),
-    (ROE, (MEAN,), "FAULT", "no accepted estimate matched"),
-    ("one-sided", (), "TESTED", "no division by an exact zero")])
-def test_h13_at_the_speeds(tmp_path, name, changes, verdict, said):
+@pytest.mark.parametrize("name, changes, verdict, said, kind", [
+    (ROE, (), "FAULT", "not compared with the textbook", witness.NOT_COMPARED),
+    (ROE, (MEAN,), "FAULT", "no accepted estimate matched", witness.ORDINARY),
+    ("Einfeldt", (), "FAULT", "", None),
+    ("one-sided", (), "TESTED", "no division by an exact zero", None)])
+def test_h13_at_the_speeds(tmp_path, name, changes, verdict, said, kind):
     m = mapping.load(own.solver(str(tmp_path), own.c_file(name, *changes)))
     for x in jj.judge(m, 30, 30)["directions"].values():
         v = x["verdicts"]["H13 at the speeds"]
         assert v["verdict"] == verdict and said in v["reason"], v["reason"]
+        assert ("class" in v) == (verdict == "FAULT") == ("textbook" in v)
+        assert kind is None or v["class"] == kind
+        assert "mistake" not in v["reason"] or v["class"] == witness.GAP
+
+
+def test_the_speeds_ask_the_classes_in_order(monkeypatch):
+    asked = []
+
+    def division(J, S, rs, zero, found):
+        asked.extend(WL for _, WL, _, _ in zero)
+        return {"verdict": "FAULT", "reason": "", "witness": {"inputs": {"x": float(zero[0][0]["x"])}}}
+    monkeypatch.setattr(sp, "judge_division", division)
+    monkeypatch.setattr(sp, "flux_at", lambda S, r: 1 / r["d"])
+    monkeypatch.setattr(zeros, "class_of", lambda found, WL, WR, g: WL)
+    monkeypatch.setattr(zeros, "of_the_textbook", lambda found, WL, WR, g: f"text of {WL}")
+    none = ZeroDivisionError()
+    zero = [({"x": Q(k)}, c, None, none) for k, c in enumerate((witness.GAP, witness.NOT_COMPARED))]
+    rs = [{"d": 1}, {"d": 0, "env": {"x": Q(7)}, "WL": witness.ORDINARY, "WR": None}]
+    row = jj.at_the_speeds({}, {"g": G}, rs, zero, {})
+    assert asked == [witness.ORDINARY, witness.NOT_COMPARED, witness.GAP]
+    assert row["class"] == witness.ORDINARY and row["textbook"] == "text of ordinary" and row["witness"]["inputs"] == {"x": 7.0}
 
 
 # H15 with the planted mean --------------------------------------------------------------------------------------------

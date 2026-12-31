@@ -29,6 +29,7 @@ import speeds as sp  # noqa: E402
 import textbook  # noqa: E402
 import wiring as w  # noqa: E402
 import witness  # noqa: E402
+import zeros  # noqa: E402
 from speeds import sstar_status  # noqa: E402, F401  part A calls these two
 from wiring import division_by_zero, shown_division  # noqa: E402, F401
 
@@ -82,13 +83,34 @@ def judge_speeds(J, S, given, seconds=SECONDS, known=None, first=None):
         t["(ii-c)(2)"] = attempt(lambda: sp.judge_outside(J, S, rs, seconds))
         t["(ii-d)"] = attempt(lambda: sp.judge_estimate(J, S, rs, seconds))
     found = t["(ii-d)"]
-    t["H13 at the speeds"] = attempt(lambda: sp.division(J, S, rs, zero, found))
+    t["H13 at the speeds"] = attempt(lambda: sp.division(J, S, rs, zero, found, at_the_speeds))
 
     def plants():
         made = sp.speed_plants(J, S, rs, found)
         return {**sp.judge_plants(made, found), "plants": made}
     t["(iii) speeds"] = attempt(plants)
     return t, sign
+
+
+def at_the_speeds(J, S, rs, zero, found):
+    """H13 at the speeds, with the states without a value in the order of their class, and the class of the one that is shown."""
+    good = []
+    for r in rs:                                     # the flux may divide by zero where the speeds have a value
+        try:
+            sp.flux_at(S, r)
+        except ZeroDivisionError as e:
+            zero = [*zero, (r["env"], r["WL"], r["WR"], e)]
+            continue
+        except ValueError:
+            pass
+        good.append(r)
+    named = [(zeros.class_of(found, WL, WR, S["g"]), (env, WL, WR, e)) for env, WL, WR, e in zero]
+    named.sort(key=lambda x: witness.ORDER.index(x[0]))
+    row = sp.judge_division(J, S, good, [z for _, z in named], found)
+    if shown := row.get("witness"):
+        name, (_, WL, WR, _) = next(x for x in named if {n: float(v) for n, v in x[1][0].items()} == shown["inputs"])
+        row = {**row, "class": name, "textbook": zeros.of_the_textbook(found, WL, WR, S["g"])}
+    return row
 
 
 def judge_wiring(J, S, given, ordered):

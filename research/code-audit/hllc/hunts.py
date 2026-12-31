@@ -465,6 +465,17 @@ def nothing(r, want=None):
     return r["f"] is None and r["gate"].undefined(r["seen"], want, r["S"])[0] == "FAULT"
 
 
+def classed(S, *states):
+    """The class and the text of a witness that counts, taken at its state without a value. {} if it has none. If the formula has
+    no value at two states, one of them may not count: then rule 6 is asked for each."""
+    at = [r for r in states if r["f"] is None]
+    if not at:
+        return {}
+    at = [(zeros.class_of(S.get("matched"), r["WL"], r["WR"], S["g"]), r) for r in at if len(at) == 1 or nothing(r)]
+    name, r = min(at, key=lambda x: w.ORDER.index(x[0]))
+    return {"class": name, "textbook": zeros.of_the_textbook(S.get("matched"), r["WL"], r["WR"], S["g"])}
+
+
 def apart(r1, r2, change):
     """The flux at r2 is not the changed flux of r1, and the C shows it in both."""
     if r1["f"] is None or r2["f"] is None:
@@ -773,7 +784,7 @@ def at_zeros(S, L, low):
         except Skip:
             continue
         if acts(S, WL, WR) == low and r["f"] is None and nothing(r):
-            yield {**r, "textbook": zeros.of_the_textbook(S.get("matched"), WL, WR, S["g"])}
+            yield r
 
 
 def changed(S, L, changes, low=False):
@@ -785,7 +796,7 @@ def changed(S, L, changes, low=False):
             except Skip:
                 continue
             if acts(S, q["WL"], q["WR"]) == low and apart(r, q, flux):
-                yield r["path"], told(r, changed=told(q))
+                yield r["path"], told(r, changed=told(q), **classed(S, r, q))
     for r in at_zeros(S, L, low):
         for state, flux in changes:
             try:
@@ -794,7 +805,7 @@ def changed(S, L, changes, low=False):
                 continue
             if acts(S, q["WL"], q["WR"]) == low and apart(r, q, flux):
                 yield r["path"], told(r, changed=told(q), estimator_path=r["est"], note="the flux has no value at the first state, and "
-                                      "that is the failure: not that the change is not followed", textbook=r["textbook"])
+                                      "that is the failure: not that the change is not followed", **classed(S, r, q))
                 break
 
 
@@ -821,9 +832,10 @@ def h13(S, L, low=False):
         for r in map(with_book, pool(S, L, kind, low)):
             wants = [x for _, x in book(r, S["g"])]
             if r["f"] is None and (all(nothing(r, x) for x in wants) if wants else nothing(r)):
-                yield r["path"], told(r, wants[0] if wants else None, undefined=r["undefined"], estimator_path=r["est"])
+                yield r["path"], told(r, wants[0] if wants else None, undefined=r["undefined"], estimator_path=r["est"],
+                                      **classed(S, r))
     for r in at_zeros(S, L, low):
-        yield r["path"], told(r, undefined=r["undefined"], estimator_path=r["est"], textbook=r["textbook"])
+        yield r["path"], told(r, undefined=r["undefined"], estimator_path=r["est"], **classed(S, r))
 
 
 def h14(S, L, low=False):

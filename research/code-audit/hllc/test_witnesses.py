@@ -41,6 +41,24 @@ def test_the_first_twenty_and_the_number_of_all():
     assert judge.kept({3: row, 4: {"verdict": "UNKNOWN"}}) == ["witnesses: 20 kept of 57 seen, path 3"]
 
 
+def test_a_finite_witness_found_last_is_kept_and_first():
+    x = witness.Found()
+    many = [{"n": k, "class": c} for k, c in enumerate([witness.GAP, witness.NOT_COMPARED, witness.ORDINARY] * 10)]
+    for y in [*many, {"n": 30}, {"n": 31}]:
+        x.add(y)
+    row = x.row()
+    assert row["witness"] == {"n": 30} and row["witnesses seen"] == 32 and len(row["witnesses"]) == witness.KEEP
+    assert [y["n"] for y in row["witnesses"]] == [30, 31, *range(2, 30, 3), *range(1, 24, 3)]
+
+
+def test_between_paths_a_finite_witness_is_named_first():
+    rows = {1: {"verdict": "FAULT", "reason": "x", "witness": {"class": witness.GAP}}, 2: {"verdict": "UNKNOWN", "reason": "y"},
+            3: {"verdict": "FAULT", "reason": "x", "witness": {"class": witness.ORDINARY}}, 4: {"verdict": "FAULT", "reason": "x", "witness": {"n": 1}}}
+    assert list(witness.finite_first(rows)) == [2, 4, 3, 1]
+    assert judge.worst(rows) == ("FAULT", "path 1, 3, 4: x")
+    assert judge.worst(witness.finite_first(rows)) == ("FAULT", "path 4, 3, 1: x")
+
+
 def hunt(*found, why=None, then=None):
     def f(S, L):
         yield from found

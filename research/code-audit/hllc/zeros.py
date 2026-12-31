@@ -10,6 +10,7 @@ from itertools import product
 
 import surds
 import textbook
+import witness
 from cvalues import Irrational, exact_view, narrow
 from reading import inputs
 from textbook import T
@@ -202,12 +203,18 @@ def gap(found, WL, WR, g):
     return None if WL[2] != WR[2] else False
 
 
+def class_of(found, WL, WR, g):
+    """The class of a witness without a value at this state (PROPERTIES.md, "Exact zeros: the class and the order of a witness")."""
+    gone = gap(found, WL, WR, g)
+    return witness.GAP if gone else witness.NOT_COMPARED if gone is None and _pair(found) else witness.ORDINARY
+
+
 def of_the_textbook(found, WL, WR, g):
     """What the textbook formula of the matched estimate gives there, in words."""
     gone = gap(found, WL, WR, g)
     if gone is None and _pair(found):
-        return (f"our textbook formula of \"{found['base'].name}\" is written for equal transverse velocities, so it does not say "
-                "whether the estimate itself has a value at this state")
+        return (f"not compared with the textbook: our textbook formula of \"{found['base'].name}\" is written for equal transverse "
+                "velocities, so it does not say whether the estimate itself has a value at this state")
     if gone is None:
         return "no accepted estimate matched the code's speeds, so there is no textbook formula to compare with at this state"
     name = f"the textbook formula of \"{found['base'].name}\""

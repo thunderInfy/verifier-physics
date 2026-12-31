@@ -12,6 +12,7 @@ S is the size of the terms the row is made of. It counts only if the compiled co
 An exact value may be irrational. Then pass a pair (low, high) of fractions that enclose it: D is rounded down and R up.
 A row that does not count is UNKNOWN for the C, never VERIFIED.
 """
+from bisect import insort
 from fractions import Fraction as Q
 from math import isfinite, isqrt
 from typing import NamedTuple
@@ -22,15 +23,29 @@ OVERLOOKED = "an overlooked term lost to rounding in double is not excluded"    
 KEEP = 20                       # witnesses kept for one path and one property
 
 
+GAP, ORDINARY, NOT_COMPARED = "textbook gap", "ordinary", "not compared"      # the class of an undefined witness
+ORDER = [None, ORDINARY, NOT_COMPARED, GAP]                                    # None: the formula has a value at every state of it
+
+
+def place(x):
+    """Where a witness stands in its list. Smaller is shown first."""
+    return ORDER.index(x.get("class") if isinstance(x, dict) else None)
+
+
+def finite_first(rows):
+    """The rows {path: row} in the order in which the paths are named: by the first witness of each, else as they were."""
+    return {k: rows[k] for k in sorted(rows, key=lambda k: place(rows[k].get("witness")))}
+
+
 class Found:
-    """The witnesses of one search on one path: the first KEEP of them, and how many there were in all."""
+    """The witnesses of one search on one path: the first KEEP of them in the order of `place`, and how many there were in all."""
     def __init__(self):
         self.kept, self.seen, self.cut = [], 0, None        # cut: why the search stopped before its end
 
     def add(self, x):
         self.seen += 1
-        if len(self.kept) < KEEP:
-            self.kept.append(x)
+        insort(self.kept, x, key=place)                     # after its equals: the order found stays
+        del self.kept[KEEP:]
 
     def row(self):
         """What the report gets. `witness` is the one that decides, and the first of `witnesses`."""
