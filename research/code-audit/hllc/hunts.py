@@ -15,13 +15,14 @@ from types import SimpleNamespace
 
 import sympy as sp
 
+import misrouted
 import proofs
 import stored
 import surds
 import witness as w
 import zeros
 from branches import NotFinite, classify, follow, make_inputs, numbers
-from cvalues import Irrational, Refused, bounds, narrow
+from cvalues import Irrational, Refused, bounds, exact_view, narrow
 from evaluate import Compiled
 from gate import Gate, whole
 from mapping import integers
@@ -525,10 +526,17 @@ def h2(S, L, low=False):
 def h3(S, L, low=False, inside=True):
     for kind in ("any", "contact"):
         for r in pool(S, L, kind, low):
-            r = borrowed(S, L, r) if r["route"] == "vacuum" else r
-            wants = book(r, S["g"])
-            if in_G(r) == inside and off(r, [x for _, x in wants]):
-                yield r["path"], told(r, wants[0][1], textbook_region=wants[0][0])
+            yield from h3_at(S, L, r, inside)
+    if inside and not low:
+        for r in wrong_route(S, L, False):
+            yield from h3_at(S, L, r, inside)
+
+
+def h3_at(S, L, r, inside):
+    r = borrowed(S, L, r) if r["route"] == "vacuum" else r
+    wants = book(r, S["g"])
+    if in_G(r) == inside and off(r, [x for _, x in wants]) and not rounded_border(S, L, r):
+        yield r["path"], told(r, wants[0][1], textbook_region=wants[0][0])
 
 
 def borrowed(S, L, r):
@@ -1044,6 +1052,67 @@ def flat_sum(M, X):
 
 # ---------------------------------------------------------------- vacuum
 
+def wrong_route(S, L, vacuum):
+    """The results at the states that `misrouted.select` chose in double. The exact condition and `at` decide here what they are."""
+    for WL, WR in misrouted.select(S, L, vacuum, lambda *states: not acts(S, *states)):
+        WL, WR = (tuple(map(Q, W)) for W in (WL, WR))
+        try:
+            if V.forms(WL, WR, S["g"], sound(WL, S["g"]), sound(WR, S["g"])) == vacuum:
+                yield at(S, L, WL, WR)
+        except (Skip, NoRoot):
+            continue
+
+
+BORDER = Q(1, 2**20)           # so close, relative to their terms, but not equal: a constant rounded on its own may have decided
+
+
+def rounded_border(S, L, r):
+    """Did only the rounding of a stored constant send this state to the wrong route? The state is at the exact border of vacuum, and
+    the code would take the other route if sides closer than BORDER, but not equal, counted the other way. Such a state is no witness
+    but a remark: L["border"] has the first one and how many there were."""
+    (_, uL, *_), (_, uR, *_), g = r["WL"], r["WR"], S["g"]
+    full = 2 * (sound(r["WL"], g) + sound(r["WR"], g)) / (g - 1)
+    right = "vacuum" if uR - uL >= full else "hllc"
+    if r["route"] in (right, None) or abs(uR - uL - full) > 4 * BORDER * (abs(uL) + abs(uR) + full):
+        return False
+    env, val = inputs(S["map"]["entry"], r["WL"], r["WR"], S["axis"], g, Q(0)), {}
+    for p in S["paths"]:
+        if p["route"] == right:
+            try:
+                if all(side(S, c, env, val) or near_tie(S, c, env, val) for c in p["conds"][:p["at"] if right == "hllc" else None]):
+                    have = L.setdefault("border", {"states": 0, "first": told(r)})
+                    have["states"] += 1
+                    return True
+            except (Skip, Irrational, ZeroDivisionError):
+                continue
+    return False
+
+
+def near_tie(S, c, env, val):
+    """The sides of the condition differ, by less than BORDER of their largest term."""
+    if side(S, ("==", *c[1:]), env, val):
+        return False
+    a, b = bounds(S["table"], c[1:3], env, val)
+    return max(abs(a[1] - b[0]), abs(b[1] - a[0])) <= BORDER * max(term(S["table"], x, env, val) for x in c[1:3])
+
+
+def term(t, root, env, val):
+    """The size of the largest term of a sum, through products and quotients; a part without an input has the size of its value."""
+    bounds(t, [root], env, val)
+    (root,), size = exact_view(t, [root]), {}
+    for i in t.reach([root]):
+        op, *a = t.nodes[i]
+        value = max(map(abs, val[i]))
+        if op in ("num", "var", "sqrt", "pow") or not t.variables([i]):
+            size[i] = value
+        elif op == "*":
+            size[i] = size[a[0]] * size[a[1]]
+        elif op == "/":
+            size[i] = size[a[0]] / min(map(abs, val[a[1]]))
+        else:
+            size[i] = max(size[x] for x in a)
+    return size[root]
+
 def exact_vacuum(S, r):
     """(exact flux, sizes by rule 6)"""
     g, WL, WR = S["g"], r["WL"], r["WR"]
@@ -1053,7 +1122,11 @@ def exact_vacuum(S, r):
 
 
 def vacuum_states(S, L, low):
-    for r in pool(S, L, "vacuum", low):
+    yield from with_flux(S, pool(S, L, "vacuum", low))
+
+
+def with_flux(S, states):
+    for r in states:
         try:
             want, size = exact_vacuum(S, r)
         except NoRoot:
@@ -1063,10 +1136,21 @@ def vacuum_states(S, L, low):
 
 def v1(S, L, low=False):
     for r, want in vacuum_states(S, L, low):
-        if off(r, [want]):
-            yield r["path"], told(r, want, route=r["route"])
-        elif why := no_value(S, r, want):
-            yield r["path"], told(r, want, route=r["route"], undefined=why)
+        yield from v1_at(S, L, r, want)
+    if not low:
+        for r, want in with_flux(S, wrong_route(S, L, True)):
+            yield from v1_at(S, L, r, want)
+
+
+def v1_at(S, L, r, want):
+    if off(r, [want]):
+        more = {}
+    elif why := no_value(S, r, want):
+        more = {"undefined": why}
+    else:
+        return
+    if not rounded_border(S, L, r):
+        yield r["path"], told(r, want, route=r["route"], **({"in_G": in_G(r)} if r["route"] == "hllc" else {}), **more)
 
 
 def v1_empty(S, L, seen=None):

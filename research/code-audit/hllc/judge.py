@@ -247,6 +247,10 @@ def judge_direction(m, d, build, memory=None):
         J["notes"].append(f"no path is shown to be empty: {message}")
     for step in (h_flux, h_speeds, h_changes, h_derivatives, v_all):
         step(J)
+    if J["L"] and "border" in J["L"]:
+        n, first = J["L"]["border"]["states"], J["L"]["border"]["first"]
+        remarks.append(f"rounded constant at the border: at {n} states at the exact border of vacuum the code takes the other route, and the "
+                       f"sides of its test are closer than 2^-20 but not equal; not counted for H3 and V1; first state: {first['inputs']}")
     for name, piece in S["refused"].items():
         for n, r in J["out"].items():
             if name in NEEDS[n.split()[0]]:
@@ -272,7 +276,7 @@ def judge_direction(m, d, build, memory=None):
     kinds = {*judge_join.kinds(joining, facts.get("not checked in double")), *(k for k, _ in why)}
     return {"direction": d, "blocked": blocked, "blocked_kinds": [k for k, _ in why], "kinds": sorted(kinds), "joining": judge_join.plain(joining), "joining_run": of_joining, "joining_facts": judge_join.plain(facts),
             "gates": [g.report() for g in gates], "sstar": {"textbook": S["sstar"][0], "how": S["sstar"][1]}, "refused": S["refused"],
-            "notes": J["notes"], "remarks": remarks, "role_check": J["roles"], "roles_not_checked": S["unchecked"], "join_check": joined,
+            "notes": J["notes"], "remarks": remarks, "role_check": J["roles"], "wrong_route": J["L"].get("misrouted", {}) if J["L"] else {}, "roles_not_checked": S["unchecked"], "join_check": joined,
             "verdicts": {n: J["out"][n] for n in sorted(J["out"], key=place)}, "paths": listed(J, joined["hit"]),
             "path labels": {"paths": WHOLE, "hit": HIT, "joining": judge_join.w.CUT}}
 
