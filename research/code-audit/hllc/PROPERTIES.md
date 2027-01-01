@@ -1441,3 +1441,10 @@ does not overlap an input or an output. For a piece the calls show it. For the e
 
 **Refused, with a message of its own:** a scratch parameter that is const; that the function never writes; that is a number passed by value; one
 member or one element as scratch where the rest has another role; the role on a vacuum test, which is never read on its own.
+
+**Refused, and this is a limit of the judge, not a mistake in the file:**
+- The entry function uses what the *estimator* leaves in a scratch parameter. The proofs and the searches know the estimator by its
+  speeds only, the same limit as for a number that it returns. What the other pieces leave may be used.
+- A function with a scratch parameter that cannot be compiled and called alone, because S2 is then not done.
+- An array of unknown length, or a pointer to one number, that the entry function hands on to a piece whose call is cut: the joined reading
+  has to know which numbers the piece may write.
