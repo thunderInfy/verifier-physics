@@ -1452,4 +1452,7 @@ member or one element as scratch where the rest has another role; the role on a 
 
 **Not settled:** the entry function passes what one piece left in its scratch parameter on to another piece, as an input with a role. (i) does not
 know the value as one of the two states, so (i) and (ii-b) are UNKNOWN, right or wrong. (ii-a) and the properties follow the value as
-everywhere, so a wrong one is found by the flux.
+everywhere, so a wrong one is found by the flux. The same holds for a state that goes to the flux function.
+
+**Not checked:** which of two results of a *piece* is its flux. If the mapping calls the flux of a piece `scratch` and the other result `flux`,
+nothing is refused. The flux of the entry function is read from the code and not from these two roles, so its verdicts are the same.
