@@ -916,8 +916,8 @@ def one_swap(S, rs):
     return sorted(elsewhere(S, rs, out), key=lambda x: len(x[5]))
 
 
-def wider(S, r, pair):
-    """Are the outputs at least as far out as those of the formula without the swap?"""
+def inside(S, r, pair):
+    """Are the speeds of the code at least as far out as pair(L, R, g)?"""
     try:
         with symbolic.across(r["WR"][2] - r["WL"][2]):
             SL, SR = pair(r["L"], r["R"], S["g"])
@@ -926,35 +926,41 @@ def wider(S, r, pair):
     return r["SL"] <= SL + CLOSE * (1 + abs(SL)) and r["SR"] >= SR - CLOSE * (1 + abs(SR))
 
 
-def elsewhere(S, rs, found):
-    """Those of `found` that also fit at the states given to `readings` that are not samples. A path keeps few samples, and the
-    list is long: a formula must not be named because it happens to fit at the few that are kept.
+def outer_bounds(S, states, x):
+    """Is the code the outer one of the formula without the swap and the formula with it, at every state? Then the branch picks
+    a minimum and a maximum over more bounds, `if (uR - aR < SL) SL = uR - aR;`, and nothing is exchanged."""
+    _, swapped, _, _, plain, bad, _ = x
+    return x[0].rpartition(" in ")[2] in OF_THE_OUTPUTS and all(
+        inside(S, r, plain) if r["id"] in bad else inside(S, r, swapped) for r in states)
 
-    And without the swaps of one side of SL and SR on paths where the speeds are nowhere closer together than without the swap:
-    `if (uR - aR < SL) SL = uR - aR;` has the right state in SL on one path, and is a minimum over more bounds."""
+
+def elsewhere(S, rs, found):
+    """Those of `found` that also fit at the states given to `readings` that are not samples, and are no `outer_bounds`. A path
+    keeps few samples, and the list is long: a formula must not be named because it happens to fit at the few that are kept."""
     if not found:
         return found
-    ids, more = set().union(*(x[5] for x in found)), []
+    more = []
     for env, WL, WR in others(S, rs):
         try:
             r = read_at(S, env, WL, WR)
         except ZeroDivisionError:
             continue
-        if r and r["id"] in ids:
+        if r:
             more.append(r)
-    out = []
-    for x in found:
-        here = [r for r in more if r["id"] in x[5]]
-        one_side = " in place of " in x[0] and x[0].rpartition(" in ")[2] in OF_THE_OUTPUTS
-        if fits(S, here, x[1]) and not (one_side and all(wider(S, r, x[4]) for r in [*here, *(r for r in rs if r["id"] in x[5])])):
-            out.append(x)
-    return out
+    return [x for x in found if fits(S, [r for r in more if r["id"] in x[5]], x[1]) and not outer_bounds(S, [*rs, *more], x)]
 
 
 def _one_swap(J, S, rs, seconds):
     found = one_swap(S, rs)
     if not found:
         return None
+    where = {k for x in found for k in x[5]}
+    same = [x for x in found if fits(S, [r for r in rs if r["id"] in where], x[1])]          # equal wherever one of them is a swap
+    if found[0] in same:                          # then the estimate named is an accepted one, if there is one, not a variant of it
+        found = [min(same, key=lambda x: (x[2] in VARIANTS, same.index(x)))]
+        same.remove(found[0])
+    else:
+        same = [x for x in found[1:] if len(x[5]) == len(found[0][5])]
     name, f, base, cut, right, bad, place = found[0]
 
     def equal(k, swapped):
@@ -963,7 +969,7 @@ def _one_swap(J, S, rs, seconds):
     shown = {k: equal(k, True) for k in bad} | {
         k: "equal" if "equal" in (equal(k, True), equal(k, False)) else "open" for k in missing}
     done = sum(x in ("equal", "empty") for x in shown.values())
-    also = [f"{x[0]} in \"{x[2].name}\"" for x in found[1:] if len(x[5]) == len(bad)]
+    also = [f"{x[0]} in \"{x[2].name}{', clipped at zero' if x[3] else ''}\"" for x in same]
     said = (f"one swap: {name}, in \"{base.name}{', clipped at zero' if cut else ''}\", on paths {sorted(k[1] for k in bad)} "
             f"(the formula with the swap fits at every state tried; proved over the reals on {done} of {len(shown)} paths)"
             + (f". The same numbers: {'; '.join(also)}" if also else ""))

@@ -716,8 +716,12 @@ and a slip while the line for the right side is copied from the left one is the 
   and rhoL for rhoR in the Roe weights gives the plain mean either way.
 - Speeds whose SL and SR are each that bound of an accepted estimate: min(uL - aL, uR - aR) with the left state used twice is
   uL - aL.
-- On some paths only: another side's value in SL or SR that makes the two speeds nowhere closer together than without it.
-  `if (uR - aR < SL) SL = uR - aR;` has the right state in SL on one path, but it is a minimum over more bounds.
+- More bounds: if at every state tried, on all paths, the code has the outer ones of the speeds without the swap and the speeds
+  with it, its branch picks a minimum and a maximum, and nothing is exchanged. `if (uR - aR < SL) SL = uR - aR;` has the right
+  state in SL on one path. This holds for exchanges on both sides of SL and SR too: `(uR < uL ? uR : uL) - aL` with
+  `(uL > uR ? uL : uR) + aR` has uL and uR exchanged on one path, and was called a FAULT before. A swap on some paths only, say
+  those with two shocks, stays a FAULT: on the other paths there are states where the swapped speeds lie farther out and the
+  code does not take them, and if there are none among the states tried, we say "other speeds" and NOT covered.
 
 *A longer list must not hit a correct file.* An accepted estimate that fits wins over every swap. A formula of the list that
 equals an accepted one is HARMLESS. Those that are equal to each other are all named. A formula has to fit at every state
