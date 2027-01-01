@@ -21,8 +21,10 @@ before = list(sys.path)
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import branches as b  # noqa: E402
 import cvalues  # noqa: E402
+import gcds  # noqa: E402
 import judge_join as jj  # noqa: E402
 import mapping  # noqa: E402
+import reals  # noqa: E402, F401  (puts the faster gcd in place)
 import own_estimates as own  # noqa: E402
 import scan  # noqa: E402
 import surfaces  # noqa: E402
@@ -286,3 +288,70 @@ def test_linear_rows_that_grow():
         assert out is plain_linear(ring, rows)
         found[out] += 1
     assert min(found.values()) > 5, found
+
+
+# the gcds of the field -------------------------------------------------------------------------------------------------
+def integers(n):
+    from sympy import ZZ, ring
+    return ring([f"x{i}" for i in range(n)], ZZ)
+
+
+def polynomial(rng, R, letters, terms, most=3):
+    out = R.zero
+    while not out:
+        for _ in range(terms):
+            m = [0] * R.ngens
+            for i in rng.sample(letters, rng.randint(0, len(letters))):
+                m[i] = rng.randint(1, most)
+            out += R.from_dict({tuple(m): rng.choice([-12, -5, -3, -1, 1, 2, 4, 9])})
+    return out
+
+
+def same_gcd(f, g):
+    """Our factor and quotients are sympy's. In the quotients, which alone the field keeps, the order of the terms is too."""
+    from sympy.polys.heuristicgcd import heugcd
+    a, c = heugcd(f, g), gcds.cofactors(f, g)
+    assert a == c and [list(x.items()) for x in a[1:]] == [list(x.items()) for x in c[1:]], (f, g)
+    return c[0]
+
+
+def test_gcds():
+    """Common factors with all letters, with some of them, and none; letters that only one side has; common numbers."""
+    rng, (R, *_) = random.Random(10), integers(7)
+    found = {"a number": 0, "a polynomial": 0}
+    for k in range(600):
+        shared = rng.sample(range(7), rng.randint(1, 4))
+        h = polynomial(rng, R, shared, rng.randint(1, 3), 2) if k % 3 else R.one
+        f, g = (h * polynomial(rng, R, rng.sample(range(7), 3), rng.randint(1, 5), 2) * rng.choice([1, 6, -4]) for _ in range(2))
+        found["a number" if same_gcd(f, g).is_ground else "a polynomial"] += 1
+    assert min(found.values()) > 100, found
+
+
+def test_gcds_where_a_number_for_a_letter_hides_the_factor():
+    """The common factor (y - n) x + 1 loses x at y = n, and we take n for y: then nothing may be said about x."""
+    R, x, y, z = integers(3)
+    n = gcds.powers(1, 1)[0][1]
+    h = (y - n) * x + 1
+    f, g = h * (x + z + 2), h * (x * z + 3)
+    assert 0 not in gcds.not_in(f, g, gcds.degrees(f), gcds.degrees(g)) and same_gcd(f, g) == h
+
+
+def test_the_field_uses_our_gcds(monkeypatch):
+    """Sums, products and quotients of formulas with roots are the elements that sympy's own gcd gives."""
+    from sympy.polys.heuristicgcd import heugcd
+    from sympy.polys.rings import PolyElement
+    assert PolyElement._gcd_ZZ is gcds.cofactors
+    G, rng = reals.G, random.Random(11)
+
+    def formulas():
+        rng.seed(11)
+        xs = [G["rL"], G["aL"], G["uL"] - G["uR"], G["t0"] + 1, G["rR"] * G["aR"], G["kk"] + 1, 1 / (G["rL"] * G["t0"] + G["rR"])]
+        for _ in range(60):
+            x, y = rng.choice(xs[-9:]), rng.choice(xs)
+            xs.append(x / y if rng.random() < 0.4 and y else x * y if len(x.numer) * len(y.numer) < 12 and rng.random() < 0.4 else x - y)
+            if len(xs[-1].numer) + len(xs[-1].denom) > 60:
+                xs[-1] = G["t0"] - G["aR"]
+        return [(list(x.numer.items()), list(x.denom.items())) for x in xs]
+    ours = formulas()
+    monkeypatch.setattr(PolyElement, "_gcd_ZZ", lambda f, g: heugcd(f, g))
+    assert formulas() == ours

@@ -21,6 +21,7 @@ from sympy import QQ  # noqa: E402
 from sympy.polys.fields import field  # noqa: E402
 
 import clock  # noqa: E402
+import gcds  # noqa: E402, F401  (the gcds of the field)
 import surfaces  # noqa: E402
 from algebra import Ring  # noqa: E402
 
