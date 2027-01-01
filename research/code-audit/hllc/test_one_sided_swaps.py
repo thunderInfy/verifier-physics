@@ -137,7 +137,7 @@ CONTROLS = {
 ROWS = {(e, sp.named(i, side, place)): changes[k]
         for e, table in CONTROLS.items() for (i, place), changes in table.items() for k, side in enumerate(sp.ONE_SIDE)
         if changes[k] is not None}
-ADAPTIVE_IN_C = {"the rarefaction branch", "the shock branch"}
+ONE_PRESSURE = {sp.named("state", side, "the pressure") for side in sp.ONE_SIDE}
 NO_C = {  # one-sided swaps of the list without a C control, and why
     # the adaptive C computes its linearised pressure once, for the choice and for p0
     A: {"the linearised pressure": "needs a second linearised pressure", "the linearised pressure, in the shock branch": "the same",
@@ -160,7 +160,12 @@ def test_one_side(tmp_path, row):
     out = estimate_of(tmp_path, row[0], ROWS[row])
     assert out["verdict"] == "FAULT" and out["witness"], out["reason"]
     assert f'{row[1]} in "{row[0]}"' in out["reason"] or f'{row[1]}, in "{row[0]}"' in out["reason"]
-    assert out["base"].name == row[0]                                # also where a variant has the same numbers
+    if row[1] in ONE_PRESSURE:                                       # then pL or pR is the pressure of every kind: all are named
+        assert out["base"].name.startswith("pressure")
+        for e in (P, F, S2, A):
+            assert f'{row[1]} in "{e}"' in out["reason"] or f'{row[1]}, in "{e}"' in out["reason"]
+    else:
+        assert out["base"].name == row[0]                            # also where a variant has the same numbers
 
 
 # no false FAULT -------------------------------------------------------------------------------------------------------------
