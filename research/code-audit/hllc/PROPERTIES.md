@@ -1163,7 +1163,23 @@ For each file the record also has how many paths were hit, shown empty, and neit
   out-of-memory kill of the judge AND gives the judge's own resident size as below 6 GB. Then there is one rerun, alone on the
   machine. If the size is not in the log, there is none.
 - The result of the rerun stands, whatever it is. Both are kept.
-- The kernel log of every scored run is kept.
+- The judge ends by itself without a complete record: the file is not audited, and there is no rerun.
+- A file that is not audited, for whatever reason, stays in the denominator. It counts as not caught and is never left out of the rate.
+- A file is cut off when the runner or the machine stops before the judge ends, and the kernel log shows no out-of-memory kill of the
+  judge. Cut off once, it runs again from its beginning. Cut off a second time, for whatever reason, it is not audited, with no further
+  attempt. The cuts are counted over all attempts of the file, the rerun alone included.
+- The summary gives each cut with its times: when the attempt began, and when the next start of the runner found it cut off. The runner
+  is never stopped by hand to get a new attempt.
+- The partial record of every cut attempt is kept and published beside the full one. If it had decided a verdict that the full record
+  gives otherwise, the summary names the direction, the property and both verdicts. A property that was still open there, or had UNKNOWN or
+  BLOCKED, is no difference. The verdicts of a partial record are provisional, so a difference has to be explained, and the full record
+  stands.
+- Swap space that appears during a run, or can no longer be read: no new file is begun, and the running ones finish.
+- The kernel log of every scored run is kept. If it cannot be read while judges run, they go on: the last saved log stays and the runner
+  tries again. If it cannot be read for five minutes after a kill, the file is not audited, with this reason, and there is no rerun.
+
+`scored_run.py` runs a list of files by these rules, and `test_scored_run.py` tests it with a small stand-in for the judge. The
+denominator is not its work: its summary names the files that are not audited.
 
 *Measured, after the code was written.* How far above the soft limit the process got before it was stopped, with soft limits of
 0.5 and 1 GB: 34 MB while a polynomial grew, 40 to 55 MB while a list of lists grew, and 390 and 650 MB while one list was
