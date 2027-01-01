@@ -1446,5 +1446,6 @@ member or one element as scratch where the rest has another role; the role on a 
 - The entry function uses what the *estimator* leaves in a scratch parameter. The proofs and the searches know the estimator by its
   speeds only, the same limit as for a number that it returns. What the other pieces leave may be used.
 - A function with a scratch parameter that cannot be compiled and called alone, because S2 is then not done.
-- An array of unknown length, or a pointer to one number, that the entry function hands on to a piece whose call is cut: the joined reading
-  has to know which numbers the piece may write.
+- An array of unknown length, or a pointer to one number, that is a parameter of the entry function and is handed on to the *estimator*: the
+  joined reading has to know which numbers a cut call may write, and the estimator is always cut. Another piece is then read as a part
+  of the entry function, like a call that hands on one array twice, so nothing is lost but (i) for its arguments, which is UNKNOWN.
