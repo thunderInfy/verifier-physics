@@ -663,6 +663,8 @@ hits of the first two scans do not change. A hit counts as before, and no hit pr
     The other signs of uR - uL and pR - pL are left to the proofs that were there before.
   - It says nothing if the widening on the side of the lower pressure is another formula than a root of 1 + c (X - p) / p.
   - Where the file's g is another number than the g of the states, such as 1.666666666667 and 5/3, a proof may not be found.
+  - A floor that lifts p* above its formula: no proof is found for the path where the floor acts, though we think by hand that no state
+    reaches it. Such a path stays open. (Found with the code's tests, 1 January 2027.)
   - The third scan takes velocities that point towards each other. Two gases that collide while both move the same way are left to the first two.
 
 **(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
