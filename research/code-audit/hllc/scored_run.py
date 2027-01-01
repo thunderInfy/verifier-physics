@@ -20,7 +20,11 @@ What an attempt can come to:
   killed     a signal ended it. Not audited, no rerun, with one exception: the kernel log shows an out-of-memory kill of this process
              and its resident size, below 6 GB. Then there is one rerun, alone, after all other files. Its result stands.
   cut off    the runner itself ended (say, the machine stopped) before the judge did, and the kernel log shows no out-of-memory kill of
-             the judge. This says nothing about the judge or the file: the file runs again from its beginning, and the summary names it.
+             the judge. This says nothing about the judge or the file: the file runs again from its beginning. After a second cut, counted
+             over all its attempts, it is not audited. The summary names every cut, and each verdict that the partial record had
+             decided and the full one gives otherwise.
+While judges run, a kernel log that cannot be read does not end the runner: the last saved one stays, and the next summary tries again.
+After a kill the runner tries for some minutes; if the log stays unreadable, that is the reason, and there is no rerun.
 Exit code: 0 if every file has ended, audited or not; 2 if the runner refuses to go on; 3 if it stopped early because swap appeared.
 """
 import argparse
@@ -48,6 +52,8 @@ FINISHED, FAILED, KILLED, CUT, RUNS = "finished", "failed", "killed", "cut off",
 ALONE = "alone, after an out-of-memory kill"
 NO_MEMORY, SAFETY = "UNKNOWN by a memory limit, no rerun", "scan met its safety stop, no rerun"
 CUT_OFF = "cut off by the end of the runner"
+OTHERWISE = "decided otherwise in a partial record"
+CUTS = 2                                        # so many cuts of one file end its attempts
 
 
 class Refused(Exception):
@@ -59,7 +65,10 @@ def stamp(t):
 
 
 def words(*command, cwd=None):
-    r = subprocess.run(command, capture_output=True, text=True, cwd=cwd)
+    try:
+        r = subprocess.run(command, capture_output=True, text=True, errors="replace", cwd=cwd, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise Refused(f"{' '.join(command)}: {e}")
     if r.returncode:
         raise Refused(f"{' '.join(command)}: exit {r.returncode}: {r.stderr.strip()[-300:]}")
     return r.stdout.strip()
@@ -147,11 +156,27 @@ def named(record):
     return {NO_MEMORY: memory, SAFETY: scans}
 
 
+def verdicts(record):
+    """{(direction, name): verdict}, also of a record that is not complete, whose verdicts are provisional."""
+    parts = [*record.get("directions", []), *record.get("finished directions", []), record.get("in progress")]
+    return {(d["direction"], k): v.get("verdict", v.get("provisional verdict"))
+            for d in parts if d for group in ("joining", "verdicts") for k, v in (d.get(group) or {}).items() if isinstance(v, dict)}
+
+
+def otherwise(part, full):
+    """What the partial record had decided and the full one gives otherwise. What was still open or UNKNOWN is no difference."""
+    full = verdicts(full)
+    return [f"direction {d} {k}: {v} in the partial record, {full.get((d, k))} in the full one"
+            for (d, k), v in verdicts(part).items() if v not in (None, "UNKNOWN", "BLOCKED") and v != full.get((d, k))]
+
+
 class Run:
-    def __init__(self, where, jobs, judge, tree, side_by_side=MOST, command=COMMAND, kernel=kernel_log, swaps=swap, lock=LOCK, patience=10):
+    def __init__(self, where, jobs, judge, tree, side_by_side=MOST, command=COMMAND, kernel=kernel_log, swaps=swap, lock=LOCK, patience=10,
+                 retry=300):
         self.where, self.jobs, self.judge, self.tree = os.path.abspath(where), jobs, os.path.abspath(judge), tree
         self.side_by_side, self.command, self.kernel, self.swaps = side_by_side, command, kernel, swaps
         self.lock, self.patience = lock, patience               # seconds to wait for a line of the kernel log
+        self.retry, self.unsaved = retry, None                  # seconds to try again if the kernel log cannot be read; the last failure
         self.running = {}                                       # pid: its attempt and its process
 
     # what may stop a start
@@ -183,6 +208,10 @@ class Run:
             for a in self.attempts(name):
                 if (a["judge tree"], a["sha256"]) != (self.tree, self.sums[name]):
                     raise Refused(f"attempt {a['attempt']} of {name} had another judge or other inputs: take a new directory")
+        for file in sorted(os.listdir(there) if os.path.isdir(there := os.path.join(self.where, "attempts")) else []):
+            m = re.fullmatch(r"([\w-]+)\.(\d+)\.(json|log)", file)
+            if m and m[1] in names and int(m[2]) > len(self.attempts(m[1])):
+                raise Refused(f"{file} is there without an entry of its attempt: look at it, nothing is overwritten")
 
     def facts(self):
         out = {"machine": f"{platform.node()}, {os.cpu_count()} CPUs, {os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') // 1024 ** 2} MB",
@@ -212,15 +241,12 @@ class Run:
         name = job["name"]
         n = len(self.attempts(name)) + 1
         base = self.base(name, n)
-        for path in (f"{base}.json", f"{base}.log"):
-            if os.path.exists(path):
-                raise Refused(f"{path} is there without an entry of its attempt: look at it, nothing is overwritten")
         fill = {"python": sys.executable, "judge": self.judge, "map": os.path.abspath(job["map"]), "out": f"{base}.json", "base": base}
         command = [re.sub(r"\{(\w+)\}", lambda m: fill[m[1]], x) for x in self.command]
         now, beside = time.time(), 1 if alone else self.side_by_side
         a = {"name": name, "attempt": n, "state": RUNS, ALONE: alone, "command": command, "judges side by side": beside,
              "judge commit": self.commit, "judge tree": self.tree, "sha256": self.sums[name], **self.versions,
-             "begin": stamp(now), "begin_s": now, "load at begin": os.getloadavg(), "swap": self.swaps()}
+             "begin": stamp(now), "begin_s": now, "load at begin": os.getloadavg(), "swap": []}
         self.keep(a)                                            # before the judge exists: a stop of the machine leaves this entry
         with open(f"{base}.log", "x") as log:
             p = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, cwd=self.where, preexec_fn=with_runner,
@@ -251,24 +277,33 @@ class Run:
 
     def killed(self, a, by, patience=0):
         """The entry of an attempt that a signal ended. The kernel's line may come a moment later than the end."""
-        until = time.time() + patience
-        while not (found := killed_by_kernel(a["pid"], self.kernel(a["begin_s"]))) and time.time() < until:
-            time.sleep(min(1, patience))
+        now = time.time()
+        while True:
+            try:
+                found, unread = killed_by_kernel(a["pid"], self.kernel(a["begin_s"])), None
+            except Refused as e:
+                found, unread = None, str(e)
+            if found or time.time() >= now + (self.retry if unread else patience):
+                return self.judged_killed(a, by, found, unread)
+            time.sleep(min(1, self.retry if unread else patience))
+
+    def judged_killed(self, a, by, found, unread=None):
         size = found and found["resident_kb"]
         a.update({"state": KILLED, "kernel": found, "one rerun": size is not None and size < SMALL and not a[ALONE]})
-        a["reason"] = (f"killed by {by}, and the kernel log shows no out-of-memory kill of it" if not found else
+        a["reason"] = (f"killed by {by}, and the kernel log could not be read: {unread}" if unread else
+                       f"killed by {by}, and the kernel log shows no out-of-memory kill of it" if not found else
                        "out-of-memory kill, the kernel log has no resident size" if size is None else
                        f"out-of-memory kill with {size} kB resident, {'below' if size < SMALL else 'not below'} the {SMALL} kB of the judge's limit")
 
     def left_over(self):
-        """Entries without an end: the runner ended before the judge."""
+        """Entries without an end: the runner ended before the judge. Nothing runs yet, so an unreadable kernel log is refused."""
         for job in self.jobs:
             for a in self.attempts(job["name"]):
                 if a["state"] != RUNS:
                     continue
                 self.begun = min(self.begun, a["begin_s"])      # the kernel log of that time is kept too
-                if a.get("pid") and killed_by_kernel(a["pid"], self.kernel(a["begin_s"])):
-                    self.killed(a, "SIGKILL")
+                if found := a.get("pid") and killed_by_kernel(a["pid"], self.kernel(a["begin_s"])):
+                    self.judged_killed(a, "SIGKILL", found)
                 else:
                     a.update({"state": CUT, "reason": "the runner ended before the judge did; found at the next start"})
                 a["found"] = stamp(time.time())
@@ -277,7 +312,10 @@ class Run:
 
     def next_of(self, name):
         """None if the file has ended or runs, else whether its next attempt is the one alone."""
-        done = [a for a in self.attempts(name) if a["state"] != CUT]
+        tried = self.attempts(name)
+        done = [a for a in tried if a["state"] != CUT]
+        if len(tried) - len(done) >= CUTS:
+            return None
         if not done:
             return False
         return True if done[-1].get("one rerun") else None
@@ -303,7 +341,11 @@ class Run:
             waiting = [j for j in self.jobs if self.next_of(j["name"]) is alone]
             while self.running or (waiting and not stopped):
                 while waiting and not stopped and len(self.running) < (1 if alone else self.side_by_side):
-                    if there := self.swaps():
+                    try:
+                        there = self.swaps()
+                    except Refused as e:                        # no reason to end the judges that run
+                        there = str(e)
+                    if there:
                         stopped = f"swap appeared, no other file is begun: {there}"
                         self.say(stopped)
                     else:
@@ -313,17 +355,28 @@ class Run:
                     self.end(*os.wait4(-1, 0))
                     self.summary()
         self.say("the runner ends: " + (stopped or "every file has ended"))
+        until = time.time() + self.retry
         self.summary()
+        while self.unsaved and time.time() < until:
+            time.sleep(min(1, self.retry))
+            self.summary()
         return 3 if stopped else 0
 
     def summary(self):
-        replace(os.path.join(self.where, "kernel", stamp(self.started).replace(":", "") + ".log"), self.kernel(self.begun) + "\n")
+        try:
+            replace(os.path.join(self.where, "kernel", stamp(self.started).replace(":", "") + ".log"), self.kernel(self.begun) + "\n")
+            self.unsaved = None
+        except Refused as e:
+            if not self.unsaved:
+                self.say(f"the kernel log could not be read, the last saved one stays: {e}")
+            self.unsaved = f"{stamp(time.time())}: {e}"
         files = {j["name"]: self.about(j["name"]) for j in self.jobs}
-        replace(os.path.join(self.where, "summary.json"), json.dumps({"judge commit": self.commit, "judge tree": self.tree, "files": files}, indent=1) + "\n")
-        lines = [f"judge {self.commit} tree {self.tree}"]
+        replace(os.path.join(self.where, "summary.json"), json.dumps({"judge commit": self.commit, "judge tree": self.tree, "kernel log not saved": self.unsaved,
+                                                                         "files": files}, indent=1) + "\n")
+        lines = [f"judge {self.commit} tree {self.tree}"] + ([f"the kernel log could not be read, {self.unsaved}"] if self.unsaved else [])
         for name, x in files.items():
             lines.append(f"{name}: {x['state']} ({', '.join(x['attempts']) or 'no attempt'})" + (f": {x['why']}" if "why" in x else ""))
-            lines += [f"    {k}: {x[k]}" for k in (CUT_OFF, "rerun alone", NO_MEMORY, SAFETY) if x.get(k)]
+            lines += [f"    {k}: {x[k]}" for k in (CUT_OFF, OTHERWISE, "rerun alone", NO_MEMORY, SAFETY) if x.get(k)]
         replace(os.path.join(self.where, "summary.txt"), "\n".join(lines) + "\n")
 
     def about(self, name):
@@ -332,15 +385,20 @@ class Run:
             return {"state": "not begun", "attempts": []}
         last, ahead = tried[-1], self.next_of(name)
         x = {"state": last["state"], "attempts": [f"{a['attempt']}: {a['state']}" for a in tried]}
+        cut = [a for a in tried if a["state"] == CUT]
         if last["state"] == FINISHED:
             record = f"{self.base(name, last['attempt'])}.json"
-            x |= {"record": os.path.relpath(record, self.where), **named(read(record))}
+            full = read(record)
+            x |= {"record": os.path.relpath(record, self.where), **named(full)}
+            if other := [f"attempt {a['attempt']}, {y}" for a in cut for y in otherwise(read(f"{self.base(name, a['attempt'])}.json") or {}, full)]:
+                x[OTHERWISE] = other
         elif ahead is not None:
             x["state"] = "waits for its rerun alone" if ahead else "cut off, waits for its new start"
         elif last["state"] != RUNS:
-            x |= {"state": "not audited", "why": last["reason"]}
-        if cut := [a for a in tried if a["state"] == CUT]:
+            x |= {"state": "not audited", "why": f"cut off {len(cut)} times, no further attempt" if last["state"] == CUT else last["reason"]}
+        if cut:
             x[CUT_OFF] = [f"attempt {a['attempt']}, begun {a['begin']}, found {a['found']}" for a in cut]
+            x["partial records"] = [f"attempts/{name}.{a['attempt']}.json" for a in cut if os.path.exists(f"{self.base(name, a['attempt'])}.json")]
         if again := [a for a in tried if a[ALONE]]:
             x["rerun alone"] = f"attempt {again[-1]['attempt']}, after: {next(a['reason'] for a in tried if a.get('one rerun'))}"
         return x

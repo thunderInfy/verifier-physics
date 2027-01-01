@@ -34,7 +34,7 @@ def kernel(text):
         f.write("2026-01-01T00:00:00+0000 host kernel: " + text + "\n")
 with open(os.path.join(where, "..", "times"), "a") as f:
     print(os.path.basename(where), n, "begin", os.environ["JUDGE_JOBS"], os.getpid(), time.time(), file=f)
-write({"complete": False, "open": ["H1"]})
+write({"complete": False, "open": ["H1"], **do.get("partial", {})})
 print("a line of the judge", flush=True)
 if do["do"] == "wait":
     time.sleep(600)
@@ -83,7 +83,8 @@ class Place:
         return subprocess.run(["git", *args], cwd=self.judge, check=True, capture_output=True, text=True).stdout.strip()
 
     def runner(self, **more):
-        given = {"tree": self.tree, "kernel": lambda since: self.log.read_text(), "swaps": list, "lock": str(self.tmp / "lock"), "patience": 0} | more
+        given = {"tree": self.tree, "kernel": lambda since: self.log.read_text(), "swaps": list, "lock": str(self.tmp / "lock"), "patience": 0,
+                 "retry": 0.2} | more
         return s.Run(str(self.run), self.jobs, str(self.judge), **given)
 
     def go(self, **more):
@@ -228,10 +229,58 @@ def test_the_swap_file_is_read(tmp_path):
 
 def test_swap_that_appears_stops_new_files_only(tmp_path):
     p = Place(tmp_path, a01=OK, a02=OK)
-    answers = [[], [], []]                                      # the start, a01 before its begin and in its entry
+    answers = [[], []]                                          # the start, and a01 before its begin
     assert p.go(side_by_side=1, swaps=lambda: answers.pop() if answers else ["/swapfile"]) == 3
     assert p.files()["a01"]["state"] == "finished" and p.files()["a02"]["state"] == "not begun"
     assert p.go() == 0 and p.files()["a02"]["state"] == "finished"
+
+
+def test_swap_that_cannot_be_read_ends_no_judge(tmp_path):
+    p = Place(tmp_path, a01={"do": "end", "seconds": 0.5}, a02=OK)
+    answers = [[], []]
+    assert p.go(swaps=lambda: answers.pop() if answers else s.swap(str(tmp_path / "nothing"))) == 3
+    assert p.files()["a01"]["state"] == "finished" and p.files()["a02"]["state"] == "not begun"
+
+
+class Kernel:
+    """The kernel log, which cannot be read at the calls that `fails` names."""
+
+    def __init__(self, p, fails):
+        self.p, self.fails, self.calls = p, fails, 0
+
+    def __call__(self, since):
+        self.calls += 1
+        if self.fails(self.calls):
+            raise s.Refused("journalctl: exit 1")
+        return self.p.log.read_text()
+
+
+@pytest.mark.parametrize("call", [2, 3, 4, 5])
+def test_a_kernel_log_that_cannot_be_read_once(tmp_path, call):
+    """Call 1 is the check at the start. The others are the summaries and the look after the kill, which still finds its line."""
+    p = Place(tmp_path, a01=[{"do": "die", "kb": 2000}, OK], a02={"do": "end", "seconds": 0.5})
+    kernel = Kernel(p, lambda n: n == call)
+    assert p.go(kernel=kernel) == 0 and kernel.calls > call
+    assert p.files()["a01"]["attempts"] == ["1: killed", "2: finished"] and p.files()["a02"]["attempts"] == ["1: finished"]
+    assert "Killed process" in next((p.run / "kernel").glob("*.log")).read_text()
+    assert json.loads((p.run / "summary.json").read_text())["kernel log not saved"] is None
+
+
+def test_a_kernel_log_that_cannot_be_read_after_the_start(tmp_path):
+    p = Place(tmp_path, a01=[{"do": "die", "kb": 2000}, OK], a02={"do": "end", "seconds": 0.5})
+    assert p.go(kernel=Kernel(p, lambda n: n > 2)) == 0         # the check and the first summary can read it
+    x = p.files()["a01"]
+    assert x["state"] == "not audited" and "the kernel log could not be read" in x["why"] and x["attempts"] == ["1: killed"]
+    assert p.files()["a02"]["state"] == "finished"
+    assert "started" in next((p.run / "kernel").glob("*.log")).read_text()                      # the last one saved stays
+    for name in ("progress", "summary.txt"):
+        assert "the kernel log could not be read" in (p.run / name).read_text()
+    assert p.go() == 0 and p.attempts("a01") == ["a01.1.run.json"]                              # also later no rerun
+
+
+def test_words_of_a_command_that_is_not_there():
+    with pytest.raises(s.Refused):
+        s.words("/nothing/journalctl")
 
 
 def test_other_inputs_are_refused_at_a_new_start(tmp_path):
@@ -270,16 +319,16 @@ def gone(pid):
         return True
 
 
-def cut_in_the_middle(p, name):
-    """The runner as a process of its own, killed while the judge of `name` runs and a01 has ended. The pid of that judge."""
+def cut_in_the_middle(p, name, n=1):
+    """The runner as a process of its own, killed while the judge of `name` runs (attempt n) and a01 has ended. The pid of that judge."""
     given = json.dumps([str(p.run), p.jobs, str(p.judge), p.tree, str(p.log), str(p.tmp / "lock")])
     code = ("import json, sys; sys.path.insert(0, sys.argv[1]); import scored_run as s; run, jobs, judge, tree, log, lock = json.loads(sys.argv[2]); "
             "s.Run(run, jobs, judge, tree, kernel=lambda since: open(log).read(), swaps=list, lock=lock, patience=0).go()")
     r = subprocess.Popen([sys.executable, "-c", code, HERE, given], stdout=subprocess.DEVNULL)
 
     def ready():
-        entries = [s.read(str(p.run / "attempts" / f"{n}.1.run.json")) or {} for n in ("a01", name)]
-        begun = (s.read(str(p.run / "attempts" / f"{name}.1.json")) or {}).get("complete") is False
+        entries = [s.read(str(p.run / "attempts" / f"{x}.run.json")) or {} for x in ("a01.1", f"{name}.{n}")]
+        begun = (s.read(str(p.run / "attempts" / f"{name}.{n}.json")) or {}).get("complete") is False
         return entries[0].get("state") == "finished" and "pid" in entries[1] and begun and entries[1]["pid"]
     try:
         until = time.time() + 60
@@ -306,6 +355,57 @@ def test_a_restart_in_the_middle(tmp_path):
     x = p.files()["a02"]
     assert x["state"] == "finished" and x["attempts"] == ["1: cut off", "2: finished"] and len(x[s.CUT_OFF]) == 1
     assert not p.entry("a02", 2)[s.ALONE] and s.CUT_OFF in (p.run / "summary.txt").read_text()
+    assert x["partial records"] == ["attempts/a02.1.json"] and s.OTHERWISE not in x             # H1 was still open there
+
+
+def test_a_second_cut_ends_the_attempts(tmp_path):
+    p = Place(tmp_path, a01=OK, a02=[{"do": "wait"}, {"do": "wait"}, OK])
+    cut_in_the_middle(p, "a02")
+    cut_in_the_middle(p, "a02", 2)
+    assert p.go() == 0 and p.go() == 0
+    x = p.files()["a02"]
+    assert x["state"] == "not audited" and "cut off 2 times" in x["why"] and x["attempts"] == ["1: cut off", "2: cut off"]
+    assert [y.split(",")[0] for y in x[s.CUT_OFF]] == ["attempt 1", "attempt 2"] and all("begun 2" in y and "found 2" in y for y in x[s.CUT_OFF])
+    assert x["partial records"] == ["attempts/a02.1.json", "attempts/a02.2.json"]
+
+
+@pytest.mark.parametrize("steps, states, state", [
+    ([{"do": "wait"}, {"do": "die", "kb": 2000}, {"do": "wait"}, OK], ["cut off", "killed", "cut off"], "not audited"),
+    ([{"do": "die", "kb": 2000}, {"do": "wait"}, OK], ["killed", "cut off", "finished"], "finished")])
+def test_a_cut_of_the_rerun_alone(tmp_path, steps, states, state):
+    """It counts like every other: the second one of a file ends its attempts, the first one does not."""
+    p = Place(tmp_path, a01=OK, a02=steps)
+    for n, what in enumerate(steps, 1):
+        if what["do"] == "wait":
+            cut_in_the_middle(p, "a02", n)
+    assert p.go() == 0 and p.go() == 0
+    x = p.files()["a02"]
+    assert x["state"] == state and x["attempts"] == [f"{n}: {y}" for n, y in enumerate(states, 1)]
+    assert p.entry("a02", len(states))[s.ALONE] and len(x[s.CUT_OFF]) == states.count("cut off")
+
+
+def test_a_partial_record_that_differs(tmp_path):
+    def rows(key, **v):
+        return {k: {key: x} for k, x in v.items()}
+    partial = {"finished directions": [{"direction": 0, "verdicts": rows("provisional verdict", H1="VERIFIED", H2="UNKNOWN", H3="TESTED")}],
+               "in progress": {"direction": 1, "joining": {"(ii-a)": {"provisional verdict": "TESTED"}}, "verdicts": rows("provisional verdict", H1="FAULT")},
+               "open": ["direction 1: H2"]}
+    full = [{"direction": 0, "verdicts": rows("verdict", H1="FAULT", H2="VERIFIED", H3="TESTED")},
+            {"direction": 1, "joining": {"(ii-a)": {"verdict": "UNKNOWN"}}, "verdicts": rows("verdict", H1="FAULT", H2="FAULT")}]
+    p = Place(tmp_path, a01=OK, a02=[{"do": "wait", "partial": partial}, {"do": "end", "directions": full}])
+    cut_in_the_middle(p, "a02")
+    assert p.go() == 0
+    assert p.files()["a02"][s.OTHERWISE] == ["attempt 1, direction 0 H1: VERIFIED in the partial record, FAULT in the full one",
+                                             "attempt 1, direction 1 (ii-a): TESTED in the partial record, UNKNOWN in the full one"]
+    assert s.OTHERWISE in (p.run / "summary.txt").read_text()
+
+
+def test_a_restart_is_refused_while_the_kernel_log_cannot_be_read(tmp_path):
+    p = Place(tmp_path, a01=OK, a02=[{"do": "wait"}, OK])
+    cut_in_the_middle(p, "a02")
+    with pytest.raises(s.Refused, match="journalctl"):
+        p.go(kernel=Kernel(p, lambda n: n > 1))
+    assert p.entry("a02")["state"] == "runs" and p.attempts("a02") == ["a02.1.run.json"]
 
 
 @pytest.mark.parametrize("kb, state", [(s.SMALL, "not audited"), (2000, "finished")])
