@@ -249,6 +249,69 @@ def test_the_judge_writes_the_remark_and_the_counts(tmp_path):
     json.dumps(r["wrong_route"])
 
 
+# V3 and H13 on the vacuum route ------------------------------------------------------------------------------------------
+def test_a_negative_base_without_vacuum_is_a_fault_of_h13(tmp_path):
+    """A power of a negative number that only a state without vacuum reaches, on the vacuum route. The exact exponent is whole, so the
+    formula has a value there, but the stored one is not and the compiled C gives no number."""
+    S, L = solver(tmp_path, cases.NEGATIVE_BASE)
+    h13 = [x for x in found(hunts.h13, S, L) if "negative number" in x["undefined"]]
+    assert h13 and found(hunts.v3, S, L) == []
+    for x in h13:
+        C = L["entry"].call(S["map"]["entry"]["function"], x["inputs"])
+        assert [repr(c) for c in C[:len(x["C"])]] == x["C"] and not all(map(math.isfinite, C))
+        WL, WR = exact_states(x)
+        assert not forms(WL, WR, S["g"]) and WL[1] < -3 * T.sound(WL, S["g"])
+
+
+def test_the_same_file_with_the_right_vacuum_test_has_no_fault(tmp_path):
+    S, L = solver(tmp_path, cases.NEGATIVE_BASE_RIGHT)
+    assert all(found(hunt, S, L) == [] for hunt in (hunts.h13, hunts.v3, hunts.h3, hunts.v1, hunts.v5))
+
+
+@pytest.mark.parametrize("name, verdict", [("NEGATIVE_BASE", "FAULT"), ("NEGATIVE_BASE_RIGHT", None)])
+def test_the_judge_gives_the_fault_to_h13_and_not_to_v3(tmp_path, name, verdict):
+    m = mapping.load(cases.write(str(tmp_path / "s"), *getattr(cases, name)))
+    r = judge.judge_direction(m, (m["directions"] or [None])[0], str(tmp_path))
+    got = {k: v["verdict"] for k, v in r["verdicts"].items()}
+    print(got)
+    assert got["V3"] != "FAULT" and (got["H13"] == "FAULT" if verdict else "FAULT" not in got.values())
+
+
+def test_every_state_belongs_to_exactly_one_of_v3_and_h13(tmp_path, monkeypatch):
+    """The states that each of the two searches looks at, against the exact condition of rule 10, asked here by squaring."""
+    S, L = solver(tmp_path, cases.LOW["struct, 10% too low"])
+    seen = []
+    monkeypatch.setattr(hunts, "stored_power", lambda S, r: seen.append((r["WL"], r["WR"])))
+    assert found(hunts.v3, S, L) == []
+    of_v3, seen = seen, []
+    monkeypatch.setattr(hunts, "stored_power", lambda S, r: seen.append((r["WL"], r["WR"])))
+    assert found(hunts.h13, S, L) == []
+    border = [2 * (T.sound(WL, S["g"]) + T.sound(WR, S["g"])) / (S["g"] - 1) == WR[1] - WL[1] for WL, WR in of_v3]
+    assert len(of_v3) > 300 and len(seen) > 900 and sum(border) > 50
+    assert all(forms(*x, S["g"]) for x in of_v3) and not any(forms(*x, S["g"]) for x in seen)
+
+
+def test_the_border_belongs_to_v3_and_a_state_below_it_to_h13():
+    rnd = Random("one of the two")
+    for g in (Q(5, 3), Q(7, 5)):
+        for _ in range(300):
+            WL, WR = hunts.gas(g, rnd, 1), hunts.gas(g, rnd, 1)
+            aL, aR = T.sound(WL, g), T.sound(WR, g)
+            for off in (-1, -Q(1, 2**60), 0, Q(1, 2**60), 1):
+                E = WR[0], WL[1] + 2 * (aL + aR) / (g - 1) + off, *WR[2:]
+                assert V.forms(WL, E, g, aL, aR) == forms(WL, E, g) == (off >= 0)
+
+
+def test_v5_reports_the_flux_of_the_c_and_the_expected_one(tmp_path):
+    """Also outside G, where a wrong flux behind a wrong vacuum test is no FAULT: the record is then all there is."""
+    S, L = solver(tmp_path, cases.EXCHANGED["struct"])
+    v5 = [x for x in found(hunts.v5, S, L) if x["route"] == "vacuum"]
+    assert v5 and all(len(x["C"]) == len(x["expected"]) == 4 and x["exact"] == "vacuum does not form" for x in v5)
+    S, L = solver(tmp_path / "high", cases.HIGH["struct, twice too high"])
+    v5 = [x for x in found(hunts.v5, S, L) if x["route"] == "hllc"]
+    assert v5 and all(len(x["C"]) == len(x["expected"]) == 4 and x["exact"] == "vacuum forms" for x in v5)
+
+
 # the roles of the vacuum test in the mapping ------------------------------------------------------------------------------
 def exchanged(path, *pairs):
     """The mapping with the roles of these arguments of the vacuum test exchanged."""

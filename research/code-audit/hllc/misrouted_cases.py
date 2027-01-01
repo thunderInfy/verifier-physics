@@ -79,6 +79,14 @@ AGAIN = """    float al = sqrtf(GAMMA * ql->p / ql->rho);
 """
 HARMLESS = "struct", [*test("struct", "du >= 0.9f * K * (al + ar)")[1], (CALL, AGAIN)]
 
+# The left fan is also taken where the two edges have crossed, which no state with vacuum does: dead code behind a right test. Behind a
+# test without its factor 2, a state without vacuum and with uL < -3 aL gets there, and a / al is negative.
+FAN = "} else if (ul + 2.0f * al / (GAMMA - 1.0f) > at) {"
+CROSSED = [(FAN, FAN[:-3] + """
+             || ul + 2.0f * al / (GAMMA - 1.0f) > ur - 2.0f * ar / (GAMMA - 1.0f) + 0.25f * (al + ar)) {""")]
+NEGATIVE_BASE = "struct", [*test("struct", "du >= 0.5f * K * (al + ar)")[1], *CROSSED]
+NEGATIVE_BASE_RIGHT = "struct", CROSSED
+
 # With SL = uL - aL and SR = uR + aR, S* <= SL exactly if rR aR (uR - uL + aL - aR/g) + (1 + g) pL <= 0. The test sends just these
 # states to the vacuum branch too, so every state on the wrong route is outside G.
 OUTSIDE = [(TEST["struct"], TEST["struct"] + "\n      || qr->rho * ar * (qr->u[dim] - ql->u[dim] + al - ar / GAMMA) + (1.0f + GAMMA) * ql->p <= 0.0f")]

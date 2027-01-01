@@ -867,9 +867,9 @@ def h13(S, L, low=False):
     for kind in ("equal", "any", "contact"):
         for r in map(with_book, pool(S, L, kind, low)):
             wants = [x for _, x in book(r, S["g"])]
-            if r["f"] is None and (all(nothing(r, x) for x in wants) if wants else nothing(r)):
-                yield r["path"], told(r, wants[0] if wants else None, undefined=r["undefined"], estimator_path=r["est"],
-                                      **classed(S, r))
+            shown = r["f"] is None and (all(nothing(r, x) for x in wants) if wants else nothing(r))
+            if why := r["undefined"] if shown else stored_power(S, r):
+                yield r["path"], told(r, wants[0] if wants else None, undefined=why, estimator_path=r["est"], **classed(S, r))
     for r in at_zeros(S, L, low):
         yield r["path"], told(r, undefined=r["undefined"], estimator_path=r["est"], **classed(S, r))
 
@@ -1206,8 +1206,12 @@ def v3(S, L, low=False):
 
 def no_value(S, r, want):
     """What is undefined at a state with vacuum, if the C shows it."""
-    if nothing(r, want):
-        return r["undefined"]
+    return r["undefined"] if nothing(r, want) else stored_power(S, r)
+
+
+def stored_power(S, r):
+    """On the vacuum route, with vacuum (V3) or without (H13): the formula has a value, but the C has none, since it takes a power
+    of a negative number with the rounded exponent it stores."""
     if r["f"] and r["route"] == "vacuum" and not all(map(isfinite, r["C"])) and negative_power(S, r) and (
             r["gate"].undefined(r["seen"])[0] == "FAULT"):
         return "a power of a negative number whose stored exponent is not whole"
@@ -1248,10 +1252,24 @@ def v4(S, L, best=None):
 
 
 def v5(S, L, low=False):
+    """States on the other route than the exact condition. Each has the flux of the C and, where there is one, the expected flux."""
     for kind, route in (("any", "hllc"), ("vacuum", "vacuum")):
         for r in pool(S, L, kind, low):
             if r["route"] != route and r["route"] is not None:
+                r, want = expected(S, L, r, kind == "vacuum")
                 room = r["WR"][1] - r["WL"][1]
                 full = 2 * (sound(r["WL"], S["g"]) + sound(r["WR"], S["g"])) / (S["g"] - 1)
-                yield r["path"], told(r, route=r["route"], exact=f"vacuum {'forms' if kind == 'vacuum' else 'does not form'}",
+                yield r["path"], told(r, want, route=r["route"], exact=f"vacuum {'forms' if kind == 'vacuum' else 'does not form'}",
                                       uR_minus_uL_over_border=float(room / full) if full else None)
+
+
+def expected(S, L, r, forms):
+    """(r with the sizes of rule 6, the flux the textbook has at a state that V5 reports, or None)."""
+    if forms:
+        try:
+            want, size = exact_vacuum(S, r)
+            return {**r, "S": size}, want
+        except NoRoot:
+            return r, None
+    r = borrowed(S, L, r)
+    return r, next((x for _, x in book(r, S["g"])), None)
