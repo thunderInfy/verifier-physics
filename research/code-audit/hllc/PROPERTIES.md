@@ -1288,6 +1288,13 @@ compiled code can still compute a tiny number that is not 0, because its own ste
   and it gets its class like the others. No hit proves nothing.
 - A formula without an exact zero has no state to start from, so there is no try and no hit.
 
+### What the second direction may take over
+
+**Added 1 January 2027, after development files showed the mistake.** If the formulas of the estimator are the same in two
+directions, a proof about them is made once and holds for both. Nothing measured is taken over: the sample states, the inputs
+and the flux of every witness are made in the direction whose row shows them, with its own compiled entry function, by rule 6.
+If that gives no witness, the verdict is the one of a direction judged first: UNKNOWN, not FAULT.
+
 ## Searches and the load of the machine
 
 Fixed on 31 December 2026, before the code. No hit, witness or verdict may depend on how busy the machine is. CPU seconds are not
