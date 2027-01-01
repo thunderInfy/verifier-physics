@@ -7,6 +7,7 @@ So one run of the textbook's own Python function gives its value on every part o
 from contextlib import contextmanager
 from fractions import Fraction as Q
 
+import clock
 import reals as R
 import textbook
 
@@ -18,6 +19,26 @@ class TooMany(R.Unproved):
 
 
 NOW = []                      # the run in progress: {"ctx", "facts", "given", "made", "open"}
+
+
+# Every part of a path runs the same function from its start, so most roots and comparisons come again. What they give
+# depends on nothing but what is in the key, so the remembered answer is the one that would be computed. An error is not
+# remembered: it comes again where it came before. Equal polynomials may differ in the order of their terms; nothing that
+# is computed from them asks for that order (`terms` sorts).
+MEMO, NEW = clock.Cache(), object()
+
+
+def once(what, f, *k):
+    got = MEMO.get((what, *k), NEW)
+    if got is NEW:
+        got = MEMO[(what, *k)] = f()
+    return got
+
+
+def state(ctx):
+    """All of the context that a root or the answer to a comparison can depend on."""
+    return (tuple(ctx["relation"].items()), tuple(ctx["letters"].items()), tuple(ctx["used"].items()),
+            tuple((n, tuple(x)) for n, x in ctx["scale"].items()))
 
 
 def key(x):
@@ -64,6 +85,10 @@ def empty(ctx, facts, extra=()):
 
 def holds(ctx, facts, x, rel):
     """True, False, or None if the facts do not decide it. rel: > or >=, for x rel 0."""
+    return once("holds", lambda: _holds(ctx, facts, x, rel), x, rel, tuple(facts), state(ctx))
+
+
+def _holds(ctx, facts, x, rel):
     left = known(ctx, facts, x)
     yes = {1} if rel == ">" else {0, 1}
     if left <= yes:
@@ -134,6 +159,10 @@ def root(x, m=1, k=2):
 def same_root(ctx, x, k):
     """The k-th root of x in the roots that are already there, or None: a letter t with t^k = x, or t (or t/s) times a
     root that needs no new letter. All are >= 0, so equal k-th powers mean equal roots."""
+    return once("root", lambda: _same_root(ctx, x, k), x, k, state(ctx))
+
+
+def _same_root(ctx, x, k):
     old = [(R.G[n], B) for n, (B, q) in ctx["relation"].items() if q == k]
     for t, B in old:
         if R.reduced(ctx, x - B) == 0:

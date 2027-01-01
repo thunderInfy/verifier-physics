@@ -28,6 +28,8 @@ import reals  # noqa: E402, F401  (puts the faster gcd in place)
 import own_estimates as own  # noqa: E402
 import scan  # noqa: E402
 import surfaces  # noqa: E402
+import symbolic  # noqa: E402
+import textbook  # noqa: E402
 import wiring as w  # noqa: E402
 from cvalues import Table  # noqa: E402
 from test_scan_constants import FLOOR, guard, in_double  # noqa: E402
@@ -355,3 +357,66 @@ def test_the_field_uses_our_gcds(monkeypatch):
     ours = formulas()
     monkeypatch.setattr(PolyElement, "_gcd_ZZ", lambda f, g: heugcd(f, g))
     assert formulas() == ours
+
+
+def textbook_states():
+    """Two states with a known heat ratio, as letters, and two sets of facts: no vacuum, and also gas that moves apart."""
+    G, g, X = reals.G, reals.num(Q(7, 5)), symbolic.X
+    L, R = [(G["r" + s], G["u" + s], G["r" + s] * G["a" + s]**2 / g, G["a" + s]) for s in "LR"]
+    novac = [(2 * (G["aL"] + G["aR"]) / (g - 1) - (G["uR"] - G["uL"]), ">")]
+    return tuple(map(X, L)), tuple(map(X, R)), Q(7, 5), [novac, [*novac, (G["uR"] - G["uL"], ">")]]
+
+
+def shown(x):
+    """A formula with the order of its terms; everything else as it is."""
+    x = x.v if isinstance(x, symbolic.X) else x
+    return (list(x.numer.terms()), list(x.denom.terms())) if hasattr(x, "numer") else x
+
+
+@pytest.mark.parametrize("which", range(len(textbook.ACCEPTED)))
+def test_remembered_roots_and_comparisons(which, monkeypatch):
+    """All parts of a path, with their values, facts, letters and answers, as they are when nothing is remembered."""
+    L, R, g, given = textbook_states()
+    pair, asked = textbook.ACCEPTED[which].outer, [0, 0]
+
+    def parts():
+        out = []
+        with symbolic.across(symbolic.X(reals.G["vR"] - reals.G["vL"])):
+            for facts in given[pair.__self__.name == "pressure, adaptive":]:      # the one with many parts: once
+                try:
+                    got = symbolic.leaves(reals.context(), facts, lambda: pair(L, R, g))
+                except reals.Unproved as e:
+                    out.append(str(e))
+                    continue
+                out.append([([shown(x) for x in r], now["answers"], now["made"], [(k, shown(x)) for k, x in now["open"]],
+                             [(shown(x), rel) for x, rel in now["facts"]], list(now["ctx"]["relation"]),
+                             [(shown(B), q) for B, q in now["ctx"]["relation"].values()], now["ctx"]["used"],
+                             {n: [shown(x) for x in xs] for n, xs in now["ctx"]["scale"].items()}) for r, now in got])
+        return out
+
+    def count(what, f, *k):
+        asked[0] += 1
+        asked[1] += (what, *k) in symbolic.MEMO
+        return once(what, f, *k)
+    once = symbolic.once
+    monkeypatch.setattr(symbolic, "once", count)
+    symbolic.MEMO.clear()
+    ours, again = parts(), parts()
+    assert ours == again
+    monkeypatch.setattr(symbolic, "once", lambda what, f, *k: f())
+    reals.MEMO.clear()
+    assert parts() == ours
+    assert not asked[0] or asked[1] * 2 >= asked[0]
+
+
+def test_what_is_remembered_belongs_to_its_facts():
+    """The same comparison with other facts, and the same root with other letters at hand, are asked again."""
+    G = reals.G
+    x, c = G["uR"] - G["uL"], reals.context()
+    assert [symbolic.holds(c, f, x, ">") for f in ([], [(x, ">")], [(-x, ">=")], [(x, ">=")])] == [None, True, False, None]
+    assert symbolic.holds(c, [(x, ">=")], x, ">=") is True
+    B = G["rL"] + G["rR"]
+    assert symbolic.same_root(c, B, 2) is None
+    t = reals.power(c, B, Q(1, 2))
+    assert symbolic.same_root(c, B, 2) == t and symbolic.same_root(c, B, 3) is None
+    assert symbolic.same_root(reals.context(), B, 2) is None
