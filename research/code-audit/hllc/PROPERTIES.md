@@ -1557,14 +1557,21 @@ Exchanging aL and aR in a test that is symmetric in them changes nothing, and is
 because the pointer carries no length and the joined reading has to know which numbers a cut call may read and write.
 
 **The rule.** If a length is declared on the way (an array of the function, a parameter `float f[4]`), nothing changes. If none is, the
-callee decides. Its body is read alone, with the int arguments of this call, on all its paths, and the elements are those that
-some path reads or writes through the parameter, itself or in a function that it passes the pointer on to. Only these are recorded before
-the call, and only these can be new after it. An element that no path reaches keeps its value and does not become an input. This
+callee decides. Its body is read alone, with the int arguments of this call, on all its paths, and the length is the smallest one that
+holds every element that some path reads or writes through the parameter, itself or in a function that it passes the pointer on to. From
+there everything is as if this length had been declared: all elements up to it are recorded before the call, and can be new after it. This
 holds for a parameter that the callee only reads as well as for one that it writes.
 
+**Corrected** on 1 January 2027, after the first code and a first run, and before the code was changed. The first version took only the elements that
+are reached, which can leave gaps, where a declared length has none. One control of the joining step takes the estimator at the *other*
+direction and puts it in the place of this one. With the components in the order density, velocity, velocity, pressure it then needs
+the velocity that lies in the gap, which was not recorded, and the control stopped with an error. That step stayed UNKNOWN; no verdict was wrong.
+What remains: if the other direction reaches *past* the smallest length for this one (density, pressure, velocity, velocity), the same
+control still stops and the step is UNKNOWN. A declared length does not have this limit.
+
 **Why this is enough.** An index is an int that is known while reading. It does not come from memory, so which elements a path reaches does
-not depend on the values behind the pointers, nor on whether two of them overlap. All paths count, also those that no state takes. That can
-make the set too large, never too small.
+not depend on the values behind the pointers, nor on whether two of them overlap. All paths count, also those that no state takes, and so do
+the elements in between. That can make the length too large, never too small.
 
 **Refused as before,** with the same message, if the callee cannot be read alone: it has no body here; an index is negative, or not a known int;
 an int parameter has no fixed value; there is a loop (the reader has none, not even with constant bounds); pointer arithmetic (`s + 1`, `*(s + k)`);
@@ -1576,7 +1583,7 @@ some path leaves an output unset. It says nothing about which elements are reach
 written it, and its value from before is recorded beside it. Where the cut is joined, a path that does not write it gives the value from before. If
 that was never set and is used, the file is refused.
 
-**What is claimed, and of whom.** The set is a fact about the callee. That the caller of the entry function provides so much memory is
+**What is claimed, and of whom.** The length is a fact about the callee. That the caller of the entry function provides so much memory is
 an **assumption**, which no file of the audit can show. The reading lists it under "elements": for each array parameter, the
 smallest length with which all that is reached lies inside. This is assumed for every array parameter, also a declared `float f[4]`, because in C the
 4 promises nothing.
