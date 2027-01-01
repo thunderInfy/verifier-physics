@@ -123,7 +123,7 @@ def test_refused_by_the_mapping(tmp_path, name):
 
 
 def test_every_variant_has_a_test():
-    table = {("JOINED", n) for n in sc.JOINED} | {("MAPPED", "flux of a piece")}
+    table = {("JOINED", n) for n in sc.JOINED} | {("MAPPED", "flux of a piece"), ("MAPPED", "flux of a piece, which is wrong")}
     for g in ("ENTRY", "PIECE", "JOINED", "OVERLAP", "MAPPED", "STRUCT"):
         for n in getattr(sc, g):
             assert (g, n) in SAID or (g == "MAPPED" and n in BAD) or (g, n) in table and (g, n) in TABLES, (g, n)
@@ -194,6 +194,13 @@ TABLES = {
     ("JOINED", "some paths, caller's wrong"): ("H2", "H3", "H4", "H5", "H6", "H7", "H10", "H15"),
     ("JOINED", "some paths, caller's right"): (),
     ("JOINED", "wrong component"): ("H3", "H4", "H5", "H15"),
+    ("JOINED", "wrong component, not used"): (),
+    ("JOINED", "a piece leaves u, the next takes it for a state"): ("V1",),
+    ("JOINED", "the sampler gets what split left"): ("H1", "H2", "H3", "H4", "H5", "H6", "H7", "H10", "H15"),
+    ("JOINED", "the sampler gets the density that split left"): (),
+    # the two results of split are exchanged in the mapping: the flux of the entry function is judged from the code all the same
+    ("MAPPED", "flux of a piece"): (),
+    ("MAPPED", "flux of a piece, which is wrong"): ("H1", "H2", "H3", "V1"),
     ("JOINED", "one piece writes over what the next reads"): ("V1", "V2"),
 }
 

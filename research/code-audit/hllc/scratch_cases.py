@@ -100,6 +100,8 @@ MAPPED = {
     "flux and work exchanged": ([], [f_scratch, (WORK, '"work": "flux"')]),
     "position": ([], [('"at": "position", "work"', '"at": "scratch", "work"')]),
     "flux of a piece": ([], [('"u": "scratch", "f": "flux"', '"u": "flux", "f": "scratch"')]),
+    "flux of a piece, which is wrong": ([("  f[0] = u[in];\n", "  f[0] = 1.01f * u[in];\n")],
+                                        [('"u": "scratch", "f": "flux"', '"u": "flux", "f": "scratch"')]),
     "never touched": ([(VACUUM, "    float w[4];\n    vacuum(ql, qr, dim, at, w);\n"), (SPLIT, "    split(w, dim, u, f);\n")], []),
     "no role": ([], [(WORK + ",\n                  ", "")]),
     "output called an input": ([], [(U, '"u": "other"')]),
