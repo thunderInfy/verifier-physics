@@ -113,13 +113,14 @@ def test_without_a_floor_nothing_changes(tmp_path, monkeypatch):
     assert said.startswith(f"{len(old)} of {len(r['paths'])} paths hit on {s.lines} lines, {s.runs} runs: {s.ended}")
 
 
-def test_no_constant_no_second_scan(tmp_path, monkeypatch):
-    """0 and negative numbers are no constants to start at. The path pL < 0 stays open and nothing is added."""
+def test_no_constant_no_scan_at_constants(tmp_path, monkeypatch):
+    """0 and negative numbers are no constants to start at. The path pL < 0 stays open, and the next scan is the one with colliding gases."""
     monkeypatch.setattr(scan, "QUIET", 1)
     J, _, r = solver(tmp_path, "  if (pl < 0.0f || ur < -3.0f * al) right = right + al;")
     assert scan.constants(J, r, "float") == ([], [])
     found, said = scan.states(J, r, range(len(r["paths"])), seconds=60)
     assert len(found) < len(r["paths"]) and said.endswith("rounds hit no new path")
+    assert "at the constants" not in said and "; then with colliding gases: 0 of " in said
 
 
 def test_more_constants_than_we_start_at(tmp_path, monkeypatch):

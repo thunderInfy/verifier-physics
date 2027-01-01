@@ -67,7 +67,7 @@ def test_a_scan_ends_at_exactly_its_number_of_runs(tmp_path, monkeypatch):
     monkeypatch.setattr(scan, "RUNS", 700)
     a, b = of_scan(J, r), of_scan(J, r)
     assert a == b and a[0]                                                   # the hits, their states in order, the texts
-    assert [x["scan"] for x in a[2]] == ["random states", "constants of the code"]
+    assert [x["scan"] for x in a[2]] == ["random states", "constants of the code", "colliding gases"]
     for x in a[2]:
         assert x["runs asked for"] == x["runs done"] == 700 and x["ended"] == "stopped at the 700 runs that each scan has"
         assert x["hits repeat"] is True and x["stopped at time limit"] is False

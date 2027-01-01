@@ -18,6 +18,8 @@ below both pressures. For pmin = f it is not: that case has states, and the path
 A case that is still open goes to `certificates`: the velocities are eliminated, and a sum of products of the facts is looked for
 that has no positive term.
 
+If the gases collide and the pressures differ, `between` is asked before these two: a short proof for a p* between the two pressures.
+
 Everything here is about real numbers: a rounded computation may still take such a path. "Not shown" says nothing.
 """
 from fractions import Fraction as Q
@@ -178,9 +180,10 @@ def no_state(S, e, k, states="novac", used=None):
     that contradict each other: the proof is about the states that get so far."""
     conds, t = [tuple(c[:3]) for c in e["pre"] + e["paths"][k]["conds"]], S["table"]
     numbers = constants(t, conds)
+    import between                                     # which needs this module
     for case, s in zip(NINE, settings(S)):
         left = alive(t, s, conds, states=states)
-        if not left:
+        if not left or case[0] and case[1] < 0 and between.empty(S, conds, case[0], states):
             continue
         if numbers and not any(alive(t, setting(S, *case, *part), conds, states=states) for part in around(numbers)):
             if used is not None:

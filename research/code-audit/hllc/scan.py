@@ -12,7 +12,10 @@ velocities shifted. Between the lines we try single states where both du and pR 
 If a path is still missing then, more lines and ties start at the constants of the code: see `constants` and `at_constants`, and
 the rule in PROPERTIES.md, "Joining the pieces", (ii-a). They have draws and a number of runs of their own.
 
-Each of the two scans ends after RUNS runs, not after some time, so what it hits does not depend on the machine (PROPERTIES.md,
+If a path is missing even then, `closing` takes gases that collide, with the velocity difference over many scales and shared
+between the two sides: a condition on both speeds at once, such as SL > 0 and SR < 0, needs a shift that fits the state.
+
+Each of the three scans ends after RUNS runs, not after some time, so what it hits does not depend on the machine (PROPERTIES.md,
 "Searches and the load of the machine"). SECONDS is only a safety stop, and the record says so when it is reached.
 
 A scan proves nothing about a path it does not hit. What it finds goes through the bit for bit comparison like any state.
@@ -41,6 +44,8 @@ SIDE = Q(3, 8), Q(-5, 8)                           # transverse velocities, as i
 MOST = 8                                           # constants of the code we start at
 AT = [(what, how) for what in ("p", "rho", "both") for how in ("at", "near", "both cells")]  # what is put at a constant, and how
 FEW = 200                                          # ties there, for each of AT in both cells
+SCALES = [i / 2 for i in range(-8, 25)]            # uL - uR of colliding gases is 2^this times the sum of the speeds of sound
+PAIRS = 4                                          # densities and pressures in a round of `closing`
 
 
 class Enough(Exception):
@@ -332,12 +337,44 @@ class Scan:
             said += "; cut short because a number left the range of the C type: " + ", ".join(f"{n} times at {x:.9g}" for x, n in beyond.items())
         return self.found, said
 
+    def collide(self, L, W, share):
+        """The gases collide: uL - uR = N over many scales, uL = share N. Where the path changes we bisect."""
+        fit, a = b.narrow if self.kind == "float" else float, self.sound(L, W)
+        self.changes(lambda N: self.path(L, W, fit(share * N), fit((share - 1) * N)), {order(fit(a * 2.0**e), self.kind) for e in SCALES})
+
+    def closing(self, sought, arrives=None, seconds=SECONDS, runs=None, seed=7):
+        """The scan with colliding gases, for the paths `sought`: rounds of PAIRS densities and pressures, each also mirrored, and
+        for each three ways to share uL - uR: by the speeds of sound, in halves, and at random. Until every path is hit, QUIET
+        rounds in a row hit no new one, or the runs are used up. arrives and what is returned: as in `at_constants`."""
+        self.begin(seconds, runs)
+        self.found, self.sought, self.arrives = {}, set(sought), arrives
+        rng, pairs, quiet = random.Random(seed), 0, 0
+        self.ended = "every path was hit"
+        try:
+            while not self.sought <= set(self.found):
+                if quiet == QUIET:
+                    self.ended = f"{QUIET} rounds hit no new path"
+                    break
+                before = len(self.found)
+                for _ in range(PAIRS):
+                    L, W = self.ends(rng, ("switch", "wide", "equal")[pairs % 3])
+                    pairs += 1
+                    for x, y in ((L, W), (W, L)):
+                        for share in (self.sound(x, x) / (2 * self.sound(x, y)), 0.5, rng.random()):
+                            self.collide(x, y, share)
+                quiet = 0 if len(self.found) > before else quiet + 1
+        except (TimeoutError, Enough) as e:
+            self.ended = self.cut(e)
+        return self.found, (f"{len(self.found)} of {len(self.sought)} paths still sought hit with {pairs} pairs of gases, "
+                            f"{self.runs - self.before} runs: {self.ended}")
+
 
 def states(J, r, wanted, tried=(), seconds=SECONDS, arrives=None, notes=None, runs=None):
     """({path: [(WL, WR)]} for the wanted paths of the estimator that were hit, what was done). arrives: see `at_constants`,
-    which goes on for the paths that no state of the first scan gets to through the entry function.
+    which goes on for the paths that no state of the first scan gets to through the entry function. `closing` goes on for those
+    that are left after that.
 
-    notes: a list that gets one entry for each scan, the one from random states and the one at the constants of the code. "ran":
+    notes: a list that gets one entry for each scan, in this order: from random states, at the constants of the code, with colliding gases. "ran":
     False if it could not begin, and "error" says why. "stopped at time limit": it met its safety stop, and "hits repeat"
     is then False; "stopped at constant limit": the code has more than MOST constants. The rest is what it did and what was left out."""
     def note(name, sought, found, s=None, over=False, **more):
@@ -364,8 +401,14 @@ def states(J, r, wanted, tried=(), seconds=SECONDS, arrives=None, notes=None, ru
         note("constants of the code", sought, more, s, **about, **{"constants not begun": some[s.begun:], "constants cut short": sorted(s.beyond)})
         found = {k: found.get(k, []) + more.get(k, []) for k in sorted({*found, *more})}
         said += f"; then at the constants {', '.join(f'{x:.9g}' for x in some)} of the code: {what}"
+        sought -= set(more)
     elif left:
         note("constants of the code", sought, (), error="no constant that can be used", **about)
+    if sought:
+        more, what = s.closing(sought, arrives, seconds, runs)
+        note("colliding gases", sought, more, s)
+        found = {k: found.get(k, []) + more.get(k, []) for k in sorted({*found, *more})}
+        said += f"; then with colliding gases: {what}"
     if left:
         said += f"; constants left out: {', '.join(left)}"
     return found, said

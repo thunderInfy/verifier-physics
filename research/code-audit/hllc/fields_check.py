@@ -16,8 +16,10 @@ NEVER_RUN = "never run, empty over the reals"
 OVER = re.compile(r"\b(time|clock) limit of ")
 FULL = re.compile(r"\bmemory limit of ")
 RAISED = re.compile(r"(^undecided: |[:(] ?[A-Z]\w*: )")        # "ValueError: ..." after our own words
+NAMES = "random states", "constants of the code", "colliding gases"
 COUNTS = re.compile(r"(\d+) hit, (\d+) empty, (\d+) in all")
 AT = "; then at the constants "
+COLLIDE = "; then with colliding gases: "
 LEFT = "; constants left out: "
 
 
@@ -57,17 +59,22 @@ def scans(said, entries):
     """[text]: where the entries of "scans" and the prose about the scans differ."""
     out = []
     head, _, left = said.partition(LEFT)
+    head, _, third = head.partition(COLLIDE)
     first, _, second = head.partition(AT)
-    told = bool(first) + bool(second or left)
+    texts = [x for x, there in ((first, first), (second, second or left), (third, third)) if there]
+    told = len(texts)
     if told != len(entries):
         return [f"{told} scans in the text, {len(entries)} in the field"]
-    for text, x in zip((first, second), entries):
+    for text, x in zip(texts, entries):
         if bool(OVER.search(text)) != x["stopped at time limit"]:
             out.append(f"{x['scan']}: stopped at time limit is {x['stopped at time limit']}, the text says {text!r}")
     if entries and entries[0]["stopped at constant limit"]:
         out.append("the scan from random states has no limit on constants")
-    if len(entries) == 2:
-        x = entries[1]
+    if [x["scan"] for x in entries] != [name for name, there in zip(NAMES, (first, second or left, third)) if there]:
+        return [*out, f"the scans in the field are {[x['scan'] for x in entries]}, which is not what the text has"]
+    for x in entries:
+        if x["scan"] != NAMES[1]:
+            continue
         for name, there, more in (("constants left out", left, x["constants that cannot be used"]),
                                   ("constants not begun", second.partition("not begun: ")[2], [])):
             numbers = x.get(name, [])

@@ -120,7 +120,7 @@ def test_a_scan_over_its_limit(tmp_path, monkeypatch):
     monkeypatch.setattr(scan, "states", functools.partial(scan.states, seconds=0.02))
     row = joined(tmp_path, NO_PROOF.replace("if (", "if (pl > 0.5f && "))
     assert [(x["scan"], x["ran"], x["stopped at time limit"], x["stopped at constant limit"]) for x in row["scans"]] == [
-        ("random states", True, True, False), ("constants of the code", True, True, False)]
+        ("random states", True, True, False), ("constants of the code", True, True, False), ("colliding gases", True, True, False)]
     assert row["scans"][1]["constants used"] == [0.5] and row["scans"][1]["paths not hit"]
 
 
