@@ -1629,3 +1629,59 @@ smallest length with which all that is reached lies inside. This is assumed for 
 
 **Overlap** needs nothing new. Two parameters are taken to be separate as a whole, whatever their length, and each pair where a write makes
 this matter is listed. The same pointer given twice to a cut call that writes through it is refused.
+
+## Decimals that are gamma as a machine number
+
+1 January 2027, written before the code of this rule.
+
+**The gap.** C files often write gamma as a decimal, such as `1.666666666667f`. We read it as that decimal. The mapping says 5/3. Over the reals
+the code then has another gamma than the textbook, no identity holds, and a right file ends UNKNOWN on nearly everything. The compiled C
+cannot tell the two numbers apart: both are stored as the same float.
+
+**The rule.** Let c be the number that C stores for a literal: the nearest float with an f, the nearest double without. The list for the g of the
+mapping is, in this order:
+
+g, g-1, g+1, (g-1)/2, (g+1)/2, 1/g, 1/(g-1), 1/(g+1), 2/(g-1), 2/(g+1), (g-1)/(g+1), (g-1)/(2g), (g+1)/(2g), 2g/(g-1), 2g/(g+1), g/(g-1).
+
+If a number e of the list is also stored as c, rounded to the type of the literal itself, the exact view reads the literal as e.
+
+- *The literal is exact in its type* (`1.5f`, `0.25`): it stays what it is.
+- *The decimal is a number of the list* (`1.4f` for g = 7/5): it stays what it is.
+- *Several numbers of the list are stored as c:* the first one in the order above is taken, so g comes first. If they are different numbers, the
+  record names the others. This needs a special g: for no g = p/q with 1 < g <= 3 and q < 120 does it happen, in float or in double.
+- *The type is that of the literal*, not that of the operation it stands in. `GM - 1.0` with GM = `1.6666666666666667f` has the float for GM and is done
+  in double; GM is compared as a float. `1.666666666667` without f is not the double nearest to 5/3, and stays a decimal, also if it is then
+  stored in a float.
+- *The list is closed.* Another expression needs a reason written here first. The literal alone is compared. A number computed from literals is not.
+
+**Examples.** For g = 5/3: `1.66666666666666667f`, `1.6666666666666667f`, `1.666666666667f` and `1.6666666f` are 5/3, `0.66666667f` is g-1.
+`1.6666667f`, `1.666667f`, `1.66667f`, `1.6667f`, `1.67f` and `0.6667f` are other floats and stay decimals. For g = 7/5: `1.40000001f` is the same float
+as `1.4f`, so it is 7/5; `1.40000001` is another double and stays. A file that says 5/3 under a mapping with g = 7/5 gets nothing from this rule.
+
+**Why it is sound.** The program contains only c. The decimal and e are two real numbers that stand for c, each at most half a unit in the last
+place from it (at the ends of a binade, half the larger unit). So reading e is no worse than reading the decimal, which was our choice and not the program's.
+What c itself does instead of e belongs to the rounding, which no verdict over the reals covers. A literal that is stored as e by accident and
+does not mean gamma does no harm, for the same reason. This is an argument, not a formal proof.
+
+**What keeps the constant of the C.**
+- The second reading, with rounding, and so the bit-for-bit test: it uses c, as before. e is rounded to c, so nothing could change there.
+- The copy in double. It turns `1.666666666667f` into the constant `1.666666666667`, which is not the double nearest to 5/3. Our reading in double
+  takes the decimal of the text too, never e. Both sides are the same program, compared bit for bit, and agree. The copy is compared only with this
+  reading, never with the exact view or the textbook, so its distance from 5/3 (about 3e-13) decides nothing and no tolerance is changed.
+- What C does with a constant (0 or inf once compiled) is asked of the decimal and c.
+
+**What changes in the rules above.** In "Constants stored in a float" and in rule 5, "the decimal number in the text" is e for a literal read this way. The
+numbers that only rounding can reach are then those between e and c. In "States on the wrong route", a border constant that is stored as a number of the
+list is no longer "rounded on its own": the border is exact, and `>` for `>=` can be seen there.
+
+**What the record says.** Each direction lists under `constants` every literal read this way: its text, its type, the lines where it is used, e and its
+name in the list. For a macro this is the line of the use. Each verdict of such a direction that is not UNKNOWN has one note, for example
+"1.666666666667f read as 5/3 (g), the same float". The note says what the reading of the direction contains. It does not say that this verdict needs it.
+
+The list also has the decimals that look like a number of the list and are not stored as it: at least three significant digits, and less than one unit
+of the last printed digit away, such as `1.6666667f` for 5/3. Their entry says that the constant of the file is not that number as a machine number. That
+is a remark and the likely cause of an UNKNOWN. It is no FAULT by itself and changes no verdict.
+
+**If the mapping gives g as a long decimal** (1.6666666666666667), g is that decimal, and the list is computed from it. A literal with the same text is g already, so
+this rule gives it nothing. `0.6f` is then read as 1/g = 0.59999999999999998..., which is the number of the textbook. Write g as 5/3 in the
+mapping when the file means 5/3.
