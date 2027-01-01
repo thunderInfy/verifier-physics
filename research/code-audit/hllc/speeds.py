@@ -212,7 +212,23 @@ def readings(J, S, given):
         if r and count.get((r["id"], r["acts"], WL == WR), 0) < EACH:
             count[r["id"], r["acts"], WL == WR] = count.get((r["id"], r["acts"], WL == WR), 0) + 1
             out.append(r)
+    S["given"] = given
     return out, zero
+
+
+def further(S, rs, ids, pair):
+    """The states given to `readings` that are not samples, on these paths, where the speeds are pair(L, R, g). For witnesses only."""
+    seen = {(r["WL"], r["WR"]) for r in rs}
+    for env, WL, WR in S.get("given", ()):
+        if (WL, WR) in seen or not (WL[3] > 0 and WR[3] > 0):
+            continue
+        seen.add((WL, WR))
+        try:
+            r = read_at(S, {n: Q(0) if S["map"]["entry"]["inputs"].get(n) == "position" else x for n, x in env.items()}, WL, WR)
+        except ZeroDivisionError:
+            continue
+        if r and r["id"] in ids and agrees(S, r, pair):
+            yield r
 
 
 def flux_at(S, r, speeds=None):
@@ -431,8 +447,21 @@ def sides(s):
     return tuple(tuple(map(X, (W[0], W[1], W[3], a))) for W, a in ((s["WL"], s["aL"]), (s["WR"], s["aR"])))
 
 
-def prove_pair(J, S, key, pair, seconds):
-    """"equal", "empty" or a reason: SL and SR of this path are pair(L, R, g) at every state."""
+def proved(S, what, f):
+    """f(), kept in S["proved"], if there, for the other direction: what is shown over the reals of the formulas of the estimator
+    holds for every direction with the same formulas (`signature`). Only for that: never for a state, a witness, or a row."""
+    kept = S.get("proved", {})
+    if what not in kept:
+        kept[what] = f()
+    return kept[what]
+
+
+def prove_pair(J, S, key, name, pair, seconds):
+    """"equal", "empty" or a reason: SL and SR of this path are pair(L, R, g) at every state. name: of this formula alone."""
+    return proved(S, ("(ii-d)", key, name), lambda: _prove_pair(J, S, key, pair, seconds))
+
+
+def _prove_pair(J, S, key, pair, seconds):
     views, why = view_of(J, S, key, seconds)
     if why:
         return why
@@ -450,9 +479,9 @@ def prove_pair(J, S, key, pair, seconds):
     return why or ("equal" if good else "not shown equal")
 
 
-def prove_all(J, S, pair, seconds):
+def prove_all(J, S, name, pair, seconds):
     """(paths proved, {path: reason} of the others)."""
-    got = {key: prove_pair(J, S, key, pair, seconds) for key in paths_of(S)}
+    got = {key: prove_pair(J, S, key, name, pair, seconds) for key in paths_of(S)}
     return [k for k, x in got.items() if x in ("equal", "empty")], {k[1]: x for k, x in got.items() if x not in ("equal", "empty")}
 
 
@@ -506,16 +535,20 @@ def _sstar_path(S, e, q):
 def sstar_paths(S, seconds=60, J=None):
     """{path: "textbook" | "before the clip" | "other" | "no identity" | "empty" | reason}, by proof. Kept in S."""
     if "sstar paths" not in S:
-        out, same = {}, {}
-        for key, (e, q) in paths_of(S).items():
-            sig = q["role"]["S*"], q["role"]["SL"], q["role"]["SR"], tuple(before_clip(S["table"], q, "SL")), tuple(before_clip(S["table"], q, "SR"))
-            if same.get(sig) == "textbook":                        # the same three formulas: the identity needs no facts
-                out[key] = "textbook"
-                continue
-            got, why = timed({} if J is None else J, f"path {key[1]}: (ii-c)(1)", lambda: _sstar_path(S, e, q), seconds)
-            out[key] = same[sig] = got or why
-        S["sstar paths"] = out
+        S["sstar paths"] = proved(S, "(ii-c)(1)", lambda: _sstar_paths(S, seconds, J))
     return S["sstar paths"]
+
+
+def _sstar_paths(S, seconds, J):
+    out, same = {}, {}
+    for key, (e, q) in paths_of(S).items():
+        sig = q["role"]["S*"], q["role"]["SL"], q["role"]["SR"], tuple(before_clip(S["table"], q, "SL")), tuple(before_clip(S["table"], q, "SR"))
+        if same.get(sig) == "textbook":                            # the same three formulas: the identity needs no facts
+            out[key] = "textbook"
+            continue
+        got, why = timed({} if J is None else J, f"path {key[1]}: (ii-c)(1)", lambda: _sstar_path(S, e, q), seconds)
+        out[key] = same[sig] = got or why
+    return out
 
 
 def sstar_status(S, seconds=60):
@@ -625,16 +658,22 @@ def _not_outside(J, S, r):
     return {**_state(r), "C": whole.C, "speeds in C": est} if witness.inequality(C, terms).counts else None
 
 
+def _shown_outside(J, S, key, kind, seconds):
+    """None if SL < uL and SR > uR is proved on this path, or why it is not."""
+    views, why = view_of(J, S, key, seconds) if kind == "any" else (None, None)
+    if why:
+        return why
+    what = f"path {key[1]}: (ii-c)(2)" + (", equal states" if kind == "equal" else "")
+    good, why = timed(J, what, lambda: _outside(S, key, kind, views), seconds)
+    return why or (None if good else "not proved")
+
+
 def judge_outside(J, S, rs, seconds=60):
     """(2) of (ii-c): SL < uL and SR > uR. A clip in the entry function moves SL down and SR up: the proof is for the speeds
     before it, a state has to fail with the clipped ones."""
     open_ = {}
     for key in paths_of(S):
-        views, why = view_of(J, S, key, seconds)
-        if not why:
-            good, why = timed(J, f"path {key[1]}: (ii-c)(2)", lambda: _outside(S, key, "any", views), seconds)
-            why = why or (None if good else "not proved")
-        if why:
+        if why := proved(S, ("(ii-c)(2)", key, "any"), lambda: _shown_outside(J, S, key, "any", seconds)):
             open_[key] = why
     if not open_:
         note = f", where no floor acts ({floors_text(S)})" if S["floors"] else ""
@@ -647,9 +686,8 @@ def judge_outside(J, S, rs, seconds=60):
     if bad:
         rest = {}
         for key in open_:
-            good, why = timed(J, f"path {key[1]}: (ii-c)(2), equal states", lambda: _outside(S, key, "equal"), seconds)
-            if not good:
-                rest[key[1]] = why or "not proved"
+            if why := proved(S, ("(ii-c)(2)", key, "equal"), lambda: _shown_outside(J, S, key, "equal", seconds)):
+                rest[key[1]] = why
         equal = f"at equal states it is not decided on paths {rest}" if rest else "at equal states it holds (proved over the reals)"
         return {"verdict": "UNKNOWN" if rest else "FACT", "state": _state(bad[0]),
                 "reason": f"SL < uL or SR > uR fails at unequal states; {equal}. H13 then needs its own proof or an exact state"}
@@ -679,7 +717,7 @@ def judge_estimate(J, S, rs, seconds=60):
         return {"verdict": "UNKNOWN", "reason": "no state reaches the estimator", "pair": None}
     n, notcovered = f"{len(rs)} states on {len(some)} of {len(paths)} paths", "speed swaps NOT covered"
     for name, pair, base, kind, cut in name_estimate(S, rs):
-        good, bad = prove_all(J, S, pair, seconds)
+        good, bad = prove_all(J, S, name, pair, seconds)
         out = {"name": name, "pair": pair, "base": base, "clipped": cut}
         if bad:
             return {**out, "verdict": "UNKNOWN", "swaps covered": False, "reason": f"the speeds are those of \"{name}\" at {n} "
@@ -696,7 +734,7 @@ def judge_estimate(J, S, rs, seconds=60):
     for name, e, kind in parameters(S):
         if matched(S, rs, e.outer)[1]:
             continue
-        good, bad = prove_all(J, S, e.outer, seconds)
+        good, bad = prove_all(J, S, name, e.outer, seconds)
         name, _, floor = name.partition("|")
         out = {"name": name, "pair": e.outer, "base": e, "clipped": False}
         if bad:
@@ -710,15 +748,15 @@ def judge_estimate(J, S, rs, seconds=60):
 
 
 def one_swap(S, rs):
-    """[(name, pair, base, clipped, pair without the swap, paths with the swap)] that fit at every sample."""
+    """[(name, pair, base, clipped, pair without the swap, paths with the swap, its place in the list)] that fit at every sample."""
     out = []
-    for _, pair, base, _, cut in candidates():
+    for known, pair, base, _, cut in candidates():
         good, bad = matched(S, rs, pair)
         rest = [r for r in rs if r["id"] in bad]
         choices = [(name, clip(f) if cut else f) for name, f in swaps(base)]
         if cut:
             choices += [("the two bounds of the clip", wrong_clip(base.outer)), *after_clip(base.outer)]
-        out += [(name, f, base, cut, pair, bad) for name, f in choices if not matched(S, rest, f)[1]]
+        out += [(name, f, base, cut, pair, bad, (known, i)) for i, (name, f) in enumerate(choices) if not matched(S, rest, f)[1]]
     return sorted(out, key=lambda x: len(x[5]))
 
 
@@ -726,17 +764,22 @@ def _one_swap(J, S, rs, seconds):
     fits = one_swap(S, rs)
     if not fits:
         return None
-    name, f, base, cut, right, bad = fits[0]
+    name, f, base, cut, right, bad, place = fits[0]
+
+    def equal(k, swapped):
+        return prove_pair(J, S, k, place if swapped else place[0], f if swapped else right, seconds)
     missing = [k for k in paths_of(S) if k not in {r["id"] for r in rs}]
-    proved = {k: prove_pair(J, S, k, f if k in bad else right, seconds) for k in bad} | {
-        k: "equal" if "equal" in (prove_pair(J, S, k, f, seconds), prove_pair(J, S, k, right, seconds)) else "open" for k in missing}
-    done = sum(x in ("equal", "empty") for x in proved.values())
+    shown = {k: equal(k, True) for k in bad} | {
+        k: "equal" if "equal" in (equal(k, True), equal(k, False)) else "open" for k in missing}
+    done = sum(x in ("equal", "empty") for x in shown.values())
     also = [f"{x[0]} in \"{x[2].name}\"" for x in fits[1:] if len(x[5]) == len(bad)]
     said = (f"one swap: {name}, in \"{base.name}{', clipped at zero' if cut else ''}\", on paths {sorted(k[1] for k in bad)} "
-            f"(the formula with the swap fits at every state tried; proved over the reals on {done} of {len(proved)} paths)"
+            f"(the formula with the swap fits at every state tried; proved over the reals on {done} of {len(shown)} paths)"
             + (f". The same numbers: {'; '.join(also[:3])}" if also else ""))
     out = {"name": name, "pair": right, "base": base, "clipped": cut, "swaps covered": True}
     found = find_witness(J, S, [r for r in rs if r["id"] in bad], textbook_flux(S, right))
+    if not found:                                    # a path keeps few samples, and the flux need not change at any of them
+        found = find_witness(J, S, further(S, rs, bad, f), textbook_flux(S, right))
     if found:
         return {**out, "verdict": "FAULT", "reason": said, **found}
     return {**out, "verdict": "UNKNOWN", "reason": said + "; no state shows it in the compiled flux by rule 6"}
@@ -971,7 +1014,7 @@ def missed(x):
 
 
 def _sstar_at_fault(J, S, rs):
-    """Is (ii-c)(1) a FAULT? Asked again here, because its row may come from the direction judged first."""
+    """Is (ii-c)(1) a FAULT? Asked here, so that (iii) does not depend on the order of the rows."""
     try:
         return judge_sstar(J, S, rs)["verdict"] == "FAULT"
     except Exception:  # noqa: BLE001  its own row says so; the plant stays missed
@@ -1068,7 +1111,7 @@ def judge_plants(plants, found):
 # one direction like the other --------------------------------------------------------------------------------------------
 def signature(S, known):
     """A number for each formula of the estimator, with the inputs named by role along the normal. known: shared between
-    directions, so that the same list means the same formulas."""
+    directions, so that the same list means the same formulas, on paths of the same names."""
     t, axis, memo = S["table"], S["axis"], {}
 
     def role(n):
@@ -1080,4 +1123,4 @@ def signature(S, known):
         op, *a = t.nodes[i]
         key = (op, role(a[0])) if op == "var" else (op, *a) if op in ("num", "decimal") else (op, *(memo[j] for j in a))
         memo[i] = known.setdefault(key, len(known))
-    return [memo[x] for x in roots], [c[0] for e, q in paths_of(S).values() for c in (*e["pre"], *q["conds"])]
+    return [memo[x] for x in roots], [(k, *(c[0] for c in (*e["pre"], *q["conds"]))) for k, (e, q) in paths_of(S).items()]

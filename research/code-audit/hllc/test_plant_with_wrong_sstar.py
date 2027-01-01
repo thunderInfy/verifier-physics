@@ -73,12 +73,14 @@ def test_symmetric_speeds_with_a_wrong_sstar(judged):
 
 
 def test_the_direction_judged_second(judged):
-    """(ii-c)(1) is then taken from the first direction, and (iii) still has to know that it is a FAULT."""
-    J, S, _, out = judged("symmetric, wrong")
+    """The proofs are then those of the first direction, and (iii) still has to know that (ii-c)(1) is a FAULT."""
+    J, S, _, _ = judged("symmetric, wrong")
     given, known = jj.states_for(J, 60), {}
-    sign = sp.signature(S, known)
-    fresh = {k: x for k, x in S.items() if k != "sstar paths"}
-    second = jj.judge_speeds(J, fresh, given, known=known, first=(out, sign))[0]
+
+    def fresh():
+        return {k: x for k, x in S.items() if k not in ("sstar paths", "speed views", "proved")}
+    jj.judge_speeds(J, fresh(), given, known=known)
+    second = jj.judge_speeds(J, fresh(), given, known=known)[0]
     assert "same as" in second[ONE] and second[PLANTS]["verdict"] == "TESTED"
     assert PUT_IN in second[PLANTS]["plants"][ENTRY]["planted in"]
 

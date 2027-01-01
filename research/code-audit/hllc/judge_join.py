@@ -67,21 +67,30 @@ def wiring_plants(plants):
             + (f", except {undone}: the code has this swap itself, and the plant takes it away" if undone else "")}
 
 
-def judge_speeds(J, S, given, seconds=SECONDS, known=None, first=None):
-    """((ii-c), (ii-d), H13 and the plants of the estimator, signature). first: what this returned for another direction."""
+SAME = ("the formulas are those of a direction judged before, and so are the proofs about them. The states and the witnesses are "
+        "of this direction")
+
+
+def judge_speeds(J, S, given, seconds=SECONDS, known=None):
+    """((ii-c), (ii-d), H13 and the plants of the estimator, signature). known: kept between the directions. What was proved for
+    another direction with the same formulas is not proved again; states and witnesses are always those of this direction."""
     t = {}
     if not (S["paths"] and S["est"] and all(e["paths"] for e in S["est"])):
         why = {"verdict": "UNKNOWN", "reason": f"the estimator or the entry function was not read: {S['refused']}"}
         return {c: why for c in SPEED_CHECKS}, None
-    sign = sp.signature(S, {} if known is None else known)
+    known = {} if known is None else known
+    sign = sp.signature(S, known)
+    done = known.setdefault("speed proofs", [])
+    before = next((x for s, x in done if s == sign), None)
+    S["proved"] = {} if before is None else before
+    if before is None:
+        done.append((sign, S["proved"]))
     rs, zero = sp.readings(J, S, given)
-    if first and first[1] == sign:
-        said = "the formulas are those of the direction judged first"
-        t = {c: {**first[0][c], "same as": said} for c in SPEED_CHECKS[:3]}
-    else:
-        t["(ii-c)(1)"] = attempt(lambda: sp.judge_sstar(J, S, rs, seconds))
-        t["(ii-c)(2)"] = attempt(lambda: sp.judge_outside(J, S, rs, seconds))
-        t["(ii-d)"] = attempt(lambda: sp.judge_estimate(J, S, rs, seconds))
+    t["(ii-c)(1)"] = attempt(lambda: sp.judge_sstar(J, S, rs, seconds))
+    t["(ii-c)(2)"] = attempt(lambda: sp.judge_outside(J, S, rs, seconds))
+    t["(ii-d)"] = attempt(lambda: sp.judge_estimate(J, S, rs, seconds))
+    if before is not None:
+        t = {c: {**x, "same as": SAME} for c, x in t.items()}
     found = t["(ii-d)"]
     t["H13 at the speeds"] = attempt(lambda: sp.division(J, S, rs, zero, found, at_the_speeds))
 
@@ -217,7 +226,7 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
             remarks = sp.floor_remarks(S, J["code"]["audited"])
     except Exception as e:  # noqa: BLE001
         remarks = [f"whether the floors of the mapping act as floors was not checked: {clock.said(e)}"]
-    of_speeds = judge_speeds(J, S, given, seconds, known, first)
+    of_speeds = judge_speeds(J, S, given, seconds, known)
     if known is not None and "zeros" in S:
         known.setdefault("zeros", {})[d] = {n: S[n] for n in zeros.KEPT if n in S}      # for the hunts of the same direction
     if not (first and of_speeds[1] == first[1]):     # a proof holds for another direction only if the formulas are the same
