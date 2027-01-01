@@ -59,6 +59,11 @@ def through(name, more=""):
     return [(SAMPLE, "    float u[4], g[4];\n    split(ql, dim, u, g);\n" + more + SAMPLE.replace("ql", name))]
 
 
+def changed(density):
+    """split gets a copy of the state that the vacuum solution wrote, with this density."""
+    return [(SPLIT, f"    float a[4] = {{{density}, work[1], work[2], work[3]}};\n" + SPLIT.replace("work", "a"))]
+
+
 SOME_PATHS = (FIRST, "  if (un > 0.0f) u[0] = q[0];\n")
 MASS = ("  f[0] = u[in];\n", "  f[0] = q[0] * q[in];\n")
 WRONG = [(LAST, "  u[3] = 1.01f * energy(q);\n"), (ENERGY, "  f[3] = (energy(q) + q[3]) * un;\n")]     # u is wrong, f is right
@@ -75,6 +80,10 @@ JOINED = {
     # what one piece leaves is an argument of another one: the wrong quantity, and the right one
     "the sampler gets what split left": (through("u"), []),
     "the sampler gets the density that split left": (through("a", "    float a[4] = {u[0], ql[1], ql[2], ql[3]};\n"), []),
+    # the state between the vacuum solution and its flux, changed on the way: wrong, and right by a detour
+    "the flux function gets 1.01 times the density": (changed("1.01f * work[0]"), []),
+    "the flux function gets the density by a detour": (changed("fmaxf(work[0], 0.0f)"), []),
+    "the flux function gets a copy of the state": (changed("work[0]"), []),
     "a piece leaves nothing, the entry reads it": ([(FIRST, ""), ("(rs - u[0])", "(rs - q[0])"),
                                                     (SPLIT, SPLIT + "    f[0] += 0.0f * u[0];\n")], []),
 }

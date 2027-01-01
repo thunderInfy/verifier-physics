@@ -189,6 +189,18 @@ def test_what_one_piece_leaves_is_an_argument_of_another(tmp_path, name, said):
     assert b["(i)"]["verdict"] == b["(ii-b)"]["verdict"] == "UNKNOWN" and said in b["(i)"]["reason"]
 
 
+@pytest.mark.parametrize("name, said", [
+    ("the flux function gets 1.01 times the density", "state_to_flux q[0]"),
+    ("the flux function gets the density by a detour", "state_to_flux q[0]"),
+    ("the flux function gets a copy of the state", None)])
+def test_a_changed_state_between_the_vacuum_solution_and_its_flux_is_named(tmp_path, name, said):
+    """Right or wrong, (i) does not settle it. A copy is the same numbers, so there nothing changes."""
+    b = tw.part_b(tmp_path, solver(tmp_path / "s", "JOINED", name), 0)["verdicts"]
+    print(name, {k: (v["verdict"], v.get("reason")) for k, v in b.items()})
+    assert b["(i)"]["verdict"] == ("UNKNOWN" if said else "VERIFIED")
+    assert said is None or said in b["(i)"]["reason"] and "is made from what the vacuum solution wrote" in b["(i)"]["reason"]
+
+
 # The whole judge. (group, name): the properties that must be FAULT, or () for a right solver
 TABLES = {
     ("JOINED", "some paths, caller's wrong"): ("H2", "H3", "H4", "H5", "H6", "H7", "H10", "H15"),
@@ -198,6 +210,9 @@ TABLES = {
     ("JOINED", "a piece leaves u, the next takes it for a state"): ("V1",),
     ("JOINED", "the sampler gets what split left"): ("H1", "H2", "H3", "H4", "H5", "H6", "H7", "H10", "H15"),
     ("JOINED", "the sampler gets the density that split left"): (),
+    ("JOINED", "the flux function gets 1.01 times the density"): ("V1",),
+    ("JOINED", "the flux function gets the density by a detour"): (),
+    ("JOINED", "the flux function gets a copy of the state"): (),
     # the two results of split are exchanged in the mapping: the flux of the entry function is judged from the code all the same
     ("MAPPED", "flux of a piece"): (),
     ("MAPPED", "flux of a piece, which is wrong"): ("H1", "H2", "H3", "V1"),

@@ -1049,7 +1049,7 @@ def arguments(J, S, entry=None):
 
     def passed_on(role, x, state):
         """(ok, wire, why) of a part of the state that goes from the vacuum solution to its flux. state: {component: symbol} the
-        solution wrote. None: another expression, which only the comparison of the flux in (ii-b) covers."""
+        solution wrote. None: another expression, see below."""
         x, part = exact_view(t, [x])[0], normal_form(role)
         from_ = {exact_view(t, [y])[0]: q for q, y in state.items()}
         if x not in from_:
@@ -1085,6 +1085,9 @@ def arguments(J, S, entry=None):
                 elif role.startswith("state.") and (used := left & set(t.reach([x]))):
                     out.append({"path": k, "call": n, "piece": piece, "name": name, "role": role, "node": x, "ok": None, "wire": None,
                                 "why": ", ".join(sorted(pc.text(t, y) for y in used)) + " has no role"})
+                elif role.startswith("state.") and set(state.values()) & set(t.reach([x])):
+                    out.append({"path": k, "call": n, "piece": piece, "name": name, "role": role, "node": x, "ok": None, "wire": None,
+                                "why": f"{pc.text(t, exact_view(t, [x])[0])} is made from what the vacuum solution wrote, but is not one of its numbers"})
                 want = wanted(role)
                 if want is None:
                     continue                    # "other", and the state between the vacuum solution and its flux (above)
