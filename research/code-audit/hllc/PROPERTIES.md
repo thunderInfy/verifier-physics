@@ -1158,8 +1158,13 @@ types are Python's own: with gmpy2 an allocation that fails aborts the process a
 For each file the record also has how many paths were hit, shown empty, and neither, summed over directions and pieces.
 
 *Rule for scored runs.*
-- A file is *audited* if it has a complete record AND is not BLOCKED, whatever it is blocked by. One blocked direction is enough: the
-  file is then not audited, and what each direction showed is listed apart.
+- A file is *audited* if it has a complete record AND no direction is BLOCKED, whatever it is blocked by, AND none was refused or stopped as
+  a whole (next point). One blocked direction is enough: the file is then not audited, and what each direction showed is listed apart.
+- The same holds for a direction the judge refused to read, or stopped as a whole, at a limit or by an error while reading: all its verdicts
+  are UNKNOWN, and its record has no list of what blocks it. One such direction is enough: the file is not audited. It is listed apart with
+  the reason, next to what the other direction showed, if there is one. There is no rerun.
+- A single proof or search stopped at its limit is another case: it can leave its own check UNKNOWN, and those that rest on it. The file can
+  still be audited, unless the stop blocks the direction ("What a stop does").
 - UNKNOWN by the limit of memory: no rerun.
 - The whole judge was killed on a file: no complete record, so not audited, and there is no rerun. The one exception: the kernel log
   shows an out-of-memory kill of the judge AND gives the judge's own resident size as below 6 GB. Then there is one rerun, alone on
@@ -1246,6 +1251,16 @@ the states found by solving and for those that the ordinary states meet by chanc
 - H12 and H15 have two states. The class is taken at the state without a value. If both count, the later one in the order
   below is not used: the witness has the class that comes first.
 - A witness whose formula has a value at both states has no `class`. We call it *finite*.
+
+**Known limits of the class.** Added 1 January 2027, after the rehearsal files were seen, before the audited code was. It changes no rule and
+no verdict.
+
+- The class asks whether the estimate, S* and the star formula of the side in use have a value, not whether the flux has one. If the whole
+  fan lies on one side of the face, the textbook flux is FL or FR and has a value, also where S* has none. A code that returns no number
+  there fails by its own coding, and the witness is still a `textbook gap`. One rehearsal file shows it, at 4 of its 40 witnesses.
+- At SK = uK on the side in use, with S* defined, the listed energy formula divides by mK = 0, and the witness is a `textbook gap`. The gap
+  belongs to this way of writing the formula: with rho*K = mK/(SK - S*) put in, the pressure term is (S* - uK) pK/(SK - S*), and the star
+  flux has a value. One rehearsal file shows it, at 10 of its witnesses.
 
 **Order.** Inside a path the witnesses are kept and shown in this order: finite, `ordinary`, `not compared`, `textbook gap`. Within one
 of these the order found stays. The order is applied before the cut at 20, so a finite witness found late takes the place of an
