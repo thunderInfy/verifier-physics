@@ -510,6 +510,16 @@ goes through the same bit for bit comparison. A path whose states were all turne
 empty. It misses constants that only appear inside a longer expression (`p0 < 0.01*pL`), those passed in as arguments, and
 places where a computed number meets the constant only for inputs far from it.
 
+**Added 1 January 2027, before its code: a third scan, for gases that collide.** The two scans above move one velocity from a fixed
+one, near 0 or at a few shifts of it. Conditions on both speeds at once, such as SL > 0 and SR < 0, then need a shift that
+fits the states, and we saw a path that is open to a wide set of states and was missed for that reason.
+*Which states.* Densities and pressures are drawn as in the first scan, each pair also with the sides exchanged. Then
+N = uL - uR > 0 runs over powers of two times aL + aR, from well below it to far above, and N is shared between the two sides:
+uL = s N and uR = -(1 - s) N, for s = aL / (aL + aR), for s = 1/2 and for one random s. Between two neighbours that take
+different paths we bisect. No formula, branch or constant of a file is used.
+*Order and cost.* It runs last, only if a path is still sought, with its own seed and its own number of runs. So the states and the
+hits of the first two scans do not change. A hit counts as before, and no hit proves nothing.
+
 **Added 31 December 2026, after the rehearsal files were seen, before the audited code was:** a path of the estimator is
 "shown empty" only by a proof that its conditions contradict each other. That no state was found is never a reason.
 
@@ -576,6 +586,26 @@ places where a computed number meets the constant only for inputs far from it.
   1/5 + 4/5 (1 + z)^5 - 9 z^2 = 1 + 4 z - z^2 + 8 z^3 + 4 z^4 + 4/5 z^5 > 0, true as 4 z + 8 z^3 > z^2.
   The rule covers states without vacuum. For states with vacuum the path needs another proof, as before. The report says for
   which g the proof was made, since it is a proof for that g only. "Not shown" says nothing, as everywhere in (ii-a).
+- *Speeds that cannot cross when p\* lies between the two pressures.* **Added 1 January 2027, before its code.** The estimator itself may
+  ask for speeds that cross, for instance where it sets SL > 0 to 0 and SR < 0 to 0. The rule above needs a p* that is a
+  power. This one is for a p* with a root of its own, such as the estimate with two shocks, and only for gases that collide
+  (N = uL - uR > 0) with unequal pressures p < P. Everything is read from the conditions and formulas of the code.
+  1. The conditions must put one number X of the estimator above one pressure and below the other, ends allowed. Then X = p + y and
+     P = p + y + z with y, z > 0, or one of them is 0. Each of the three cases needs its proof. That X also has the value of
+     its formula is a fact like the others.
+  2. uL and N are eliminated from the facts. Both speeds on the wrong side of 0 give N >= A + a q, with A and a the sound speeds
+     and q the widening on the side of p; the formula of X then no longer has N in it.
+  3. q^2 = 1 + c y / p, with the number c > 0 read from the code. So y = p (q^2 - 1) / c, and q = 1 + x with x > 0. If there is no
+     such root, or more than one, the rule says nothing.
+  4. Each other root w has w^2 = E / D. From a fact T w >= M with T, M > 0 and D w^2 <= E follows T^2 E - M^2 D >= 0. A term with
+     a minus sign that holds another root may be left out of a fact that says ">= 0": that only makes the left side larger.
+  5. If all terms of T^2 E - M^2 D are negative, no state is left.
+
+  The last step is a check of signs of exact coefficients, for the g of the file and no other. For the estimate with two shocks it
+  succeeded in our trials for g = 5/3 and 7/5. For g near 1 a coefficient changes sign, and the rule says nothing.
+  What it does not say: that speeds never cross. For p* above both pressures they do cross, for the linearised estimate and for
+  the one with two shocks; example: rho = a = 1 on both sides, uL = 2, uR = -2. Such paths need a state. For the linearised p* between the
+  pressures they cross as well if g is small enough (seen at g = 1.1). "Not shown" says nothing.
 - *A path shown empty can still be taken by the compiled code, through rounding.* We saw it in four rehearsal files: 79
   paths, each in one direction, that the proofs alone call empty and a state hits. In direction 0 and direction 1 they are
   6 and 6 in a10, 4 and 4 in b01, 16 and 15 in c07, 15 and 13 in d04. The counts come from the control, which searches
@@ -628,6 +658,12 @@ places where a computed number meets the constant only for inputs far from it.
   - There is no search for overflow, only for underflow.
   - The split of a product into its factors is not used for the paths of the entry function.
   - "Floats reach it", for a path that only skipped states take, is said of our reading. It was not compared with the compiled C.
+- *Limits of the rules added on 1 January 2027.*
+  - The rule for p* between the pressures is a proof about real numbers, like the others, and covers colliding gases with unequal pressures.
+    The other signs of uR - uL and pR - pL are left to the proofs that were there before.
+  - It says nothing if the widening on the side of the lower pressure is another formula than a root of 1 + c (X - p) / p.
+  - Where the file's g is another number than the g of the states, such as 1.666666666667 and 5/3, a proof may not be found.
+  - The third scan takes velocities that point towards each other. Two gases that collide while both move the same way are left to the first two.
 
 **(ii-b) Joined as intended.** The same pieces, with SL to SL, left to left and so on, against the same compiled function. A
 mismatch is a wiring fault in the code: FAULT, with the state. The states of (ii-a) and (ii-b) must have different normal
@@ -1411,6 +1447,7 @@ ends stay: 15 rounds or turns without a new path, and every path hit. The number
 constants of the judge. The record gives the number asked for, the number done, and what ended the scan.
 The reason for the number: the largest count that any recorded development run reached is 317,963, so no file is scanned less than
 before. It is not chosen from the paths it hits. If a file is too slow with it, we report the time and do not lower the number.
+(Added 1 January 2027, before its code: the third scan, `Scan.closing`, follows the same rules with the same number of runs and seed 7.)
 
 *Safety stop.* 1,200 CPU seconds for each scan. When it is reached the result stands, and the record says so and that the list of hits
 may not repeat.
