@@ -1061,7 +1061,7 @@ def arguments(J, S, entry=None):
         return part[0] + along(part, axis) if part[0] in "um" else part
 
     for k, p in enumerate((entry or J["entry"])["paths"]):
-        state = {}
+        state, left = {}, set()                     # left: what the calls so far left in their scratch parameters
         speed, conds = {}, plain(exact_path(t, p))["conds"]
         env, offer, sym = dict(base), [t.var(n, "float" if n in J["code"]["reading"].floats[E["function"]] else "double")
                                        for n in E["inputs"]], ()
@@ -1082,6 +1082,9 @@ def arguments(J, S, entry=None):
                 if role.startswith("state.") and (found := passed_on(role, x, state)):
                     out.append({"path": k, "call": n, "piece": piece, "name": name, "role": role, "node": x,
                                 **dict(zip(("ok", "wire", "why"), found))})
+                elif role.startswith("state.") and (used := left & set(t.reach([x]))):
+                    out.append({"path": k, "call": n, "piece": piece, "name": name, "role": role, "node": x, "ok": None, "wire": None,
+                                "why": ", ".join(sorted(pc.text(t, y) for y in used)) + " has no role"})
                 want = wanted(role)
                 if want is None:
                     continue                    # "other", and the state between the vacuum solution and its flux (above)
@@ -1100,7 +1103,9 @@ def arguments(J, S, entry=None):
                 out.append(item)
             for name, (symbol, _) in after.items():
                 role = F["out"].get(name)
-                if role and role.startswith("state."):
+                if role is None:
+                    left.add(symbol)
+                elif role.startswith("state."):
                     state[normal_form(role)] = symbol
                 if piece == "estimator" and role in speeds:
                     env[t.nodes[symbol][1]] = speeds[role]

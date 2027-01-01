@@ -178,8 +178,21 @@ def test_a_difference_refuses_the_file(tmp_path, monkeypatch):
     assert all(x["reason"].startswith("not audited: face depends on what is in its scratch parameter") for x in r["verdicts"].values())
 
 
+@pytest.mark.parametrize("name, said", [
+    ("the sampler gets what split left", "sampler ql[0]: split#1.u[0] has no role"),
+    ("the sampler gets the density that split left", "sampler ql[0]: split#1.u[0] has no role"),
+    ("a piece leaves u, the next takes it for a state", "state_to_flux q[0]: split#1.u[0] has no role")])
+def test_what_one_piece_leaves_is_an_argument_of_another(tmp_path, name, said):
+    """Right or wrong, its role is not settled, and (i) and (ii-b) say so. The flux is followed: see the tables."""
+    b = tw.part_b(tmp_path, solver(tmp_path / "s", "JOINED", name), 0)["verdicts"]
+    assert b["(ii-a)"]["verdict"] == "TESTED"
+    assert b["(i)"]["verdict"] == b["(ii-b)"]["verdict"] == "UNKNOWN" and said in b["(i)"]["reason"]
+
+
 # The whole judge. (group, name): the properties that must be FAULT, or () for a right solver
 TABLES = {
+    ("JOINED", "some paths, caller's wrong"): ("H2", "H3", "H4", "H5", "H6", "H7", "H10", "H15"),
+    ("JOINED", "some paths, caller's right"): (),
     ("JOINED", "wrong component"): ("H3", "H4", "H5", "H15"),
     ("JOINED", "one piece writes over what the next reads"): ("V1", "V2"),
 }

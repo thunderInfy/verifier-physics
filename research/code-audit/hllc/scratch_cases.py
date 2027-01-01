@@ -53,6 +53,12 @@ PIECE = {
     "times zero": ([(FIRST, "  un += 0.0f * u[0];\n" + FIRST)], []),
 }
 
+
+def through(name, more=""):
+    """split is called for the left state first, and the sampler gets `name` as its left state."""
+    return [(SAMPLE, "    float u[4], g[4];\n    split(ql, dim, u, g);\n" + more + SAMPLE.replace("ql", name))]
+
+
 SOME_PATHS = (FIRST, "  if (un > 0.0f) u[0] = q[0];\n")
 MASS = ("  f[0] = u[in];\n", "  f[0] = q[0] * q[in];\n")
 WRONG = [(LAST, "  u[3] = 1.01f * energy(q);\n"), (ENERGY, "  f[3] = (energy(q) + q[3]) * un;\n")]     # u is wrong, f is right
@@ -66,6 +72,9 @@ JOINED = {
     # every call is right alone; the first leaves its u over the state that the second reads
     "one piece writes over what the next reads": ([(SPLIT, "    split(ql, dim, work, f);\n" + SPLIT)], []),
     "a piece leaves u, the next takes it for a state": ([(SPLIT, SPLIT + "    split(u, dim, work, f);\n")], []),
+    # what one piece leaves is an argument of another one: the wrong quantity, and the right one
+    "the sampler gets what split left": (through("u"), []),
+    "the sampler gets the density that split left": (through("a", "    float a[4] = {u[0], ql[1], ql[2], ql[3]};\n"), []),
     "a piece leaves nothing, the entry reads it": ([(FIRST, ""), ("(rs - u[0])", "(rs - q[0])"),
                                                     (SPLIT, SPLIT + "    f[0] += 0.0f * u[0];\n")], []),
 }
