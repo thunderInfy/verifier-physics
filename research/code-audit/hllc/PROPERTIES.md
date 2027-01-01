@@ -736,6 +736,8 @@ says on how many it was found. A FAULT does not wait for it: the witness shows t
 - one occurrence of a letter that stands several times for one side at a place we do not split (rho a in the characteristic form);
 - whole enthalpies or the weights exchanged in the mean enthalpy of the Roe average: that needs uL and uR across the face, and
   the list has their difference only;
+- a swap on one side in an estimate made from the numbers of the code (another limit of the adaptive one, a floor of p0 or p*):
+  as before, only exchanges of the outputs, of the states at the entry, and of one letter in the whole estimate are planted there;
 - swaps in an estimate that is not on the list, and the changes named under "Not a swap of one side".
 
 And no list can see the same state given to the estimator twice: every estimate then gives the one-sided speeds of that state.

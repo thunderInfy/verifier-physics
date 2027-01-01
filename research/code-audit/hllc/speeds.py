@@ -492,7 +492,8 @@ PLAIN = {  # name: (the formula by places, {place: {letter: sides}}, the same fo
 
 def _plain_swaps(e):
     """[(name, pair)] for an estimate that is not built on a pressure."""
-    f, (by_place, places, whole) = e.outer, PLAIN[e.name]
+    # an estimate made from the numbers of the code (`parameters`) has no name: only the exchanges in the whole of it
+    f, (by_place, places, whole) = e.outer, PLAIN[e.name] if e.name else (None, {}, {})
     out = [(named(i, BOTH, "the estimate"), lambda L, R_, g, i=i: f(*crossed(L, R_, i), g)) for i in range(4)]
     out += [(named(i, side, "the estimate"), lambda L, R_, g, i=i, side=side: f(*sided(L, R_, i, side), g))
             for i, which in whole.items() for side in which]
