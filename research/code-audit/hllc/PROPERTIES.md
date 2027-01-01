@@ -1487,9 +1487,9 @@ member or one element as scratch where the rest has another role; the role on a 
 - The entry function uses what the *estimator* leaves in a scratch parameter. The proofs and the searches know the estimator by its
   speeds only, the same limit as for a number that it returns. What the other pieces leave may be used.
 - A function with a scratch parameter that cannot be compiled and called alone, because S2 is then not done.
-- An array of unknown length, or a pointer to one number, that is a parameter of the entry function and is handed on to the *estimator*: the
-  joined reading has to know which numbers a cut call may write, and the estimator is always cut. Another piece is then read as a part
-  of the entry function, like a call that hands on one array twice, so nothing is lost but (i) for its arguments, which is UNKNOWN.
+- A pointer parameter of unknown length that is handed on to a cut call, always so for the *estimator*, when the callee does not show how many
+  elements it reaches (next section). If the callee is another piece, it is then read as a part of the entry function, like a call
+  that hands on one array twice, so nothing is lost but (i) for its arguments, which is UNKNOWN.
 
 **Not settled:** the entry function passes what one piece left in its scratch parameter on to another piece, as an input with a role. (i) does not
 know the value as one of the two states, so (i) and (ii-b) are UNKNOWN, right or wrong. (ii-a) and the properties follow the value as
@@ -1550,3 +1550,36 @@ the right border were left out, because rounding decides there. A wrong test has
 that the roles are wrong, which turns every VERIFIED into UNKNOWN. Now a disagreement does not count if the compiled test gives the other answer once one of
 its inputs is moved by at most 4 units in its last place. Roles that are exchanged disagree at many states away from any border, so they are still named.
 Exchanging aL and aR in a test that is symmetric in them changes nothing, and is not named.
+
+## How many elements a pointer parameter has at a cut call
+
+1 January 2027, written before the code. Until now a parameter `float *work` of the entry function that went on to the estimator was refused,
+because the pointer carries no length and the joined reading has to know which numbers a cut call may read and write.
+
+**The rule.** If a length is declared on the way (an array of the function, a parameter `float f[4]`), nothing changes. If none is, the
+callee decides. Its body is read alone, with the int arguments of this call, on all its paths, and the elements are those that
+some path reads or writes through the parameter, itself or in a function that it passes the pointer on to. Only these are recorded before
+the call, and only these can be new after it. An element that no path reaches keeps its value and does not become an input. This
+holds for a parameter that the callee only reads as well as for one that it writes.
+
+**Why this is enough.** An index is an int that is known while reading. It does not come from memory, so which elements a path reaches does
+not depend on the values behind the pointers, nor on whether two of them overlap. All paths count, also those that no state takes. That can
+make the set too large, never too small.
+
+**Refused as before,** with the same message, if the callee cannot be read alone: it has no body here; an index is negative, or not a known int;
+an int parameter has no fixed value; there is a loop (the reader has none, not even with constant bounds); pointer arithmetic (`s + 1`, `*(s + k)`);
+the pointer is cast, compared or stored where the reader does not follow it; recursion; an index outside a length that the callee
+declares; a number of a scratch parameter is used before it is set. One refusal of a function read alone does not count here: that
+some path leaves an output unset. It says nothing about which elements are reached.
+
+**An element written on some paths only** is treated as with a known length. It is new after the call, because the callee may have
+written it, and its value from before is recorded beside it. Where the cut is joined, a path that does not write it gives the value from before. If
+that was never set and is used, the file is refused.
+
+**What is claimed, and of whom.** The set is a fact about the callee. That the caller of the entry function provides so much memory is
+an **assumption**, which no file of the audit can show. The reading lists it under "elements": for each array parameter, the
+smallest length with which all that is reached lies inside. This is assumed for every array parameter, also a declared `float f[4]`, because in C the
+4 promises nothing.
+
+**Overlap** needs nothing new. Two parameters are taken to be separate as a whole, whatever their length, and each pair where a write makes
+this matter is listed. The same pointer given twice to a cut call that writes through it is refused.

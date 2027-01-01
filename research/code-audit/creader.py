@@ -93,6 +93,11 @@ Opaque calls. `extract_paths` does not read the body of a function named in `opa
 parameters: what `stores` finds, if the callee can be read alone with just these outputs, and else (or without a body)
 everything behind a non-const pointer. If the returned number is used, it is a symbol too, such as `phys#1.return`
 (Call.result). pieces.py joins such a cut again, but only if no returned number is used.
+An array argument has as many elements as are declared on the way. If nothing is declared, it has those that the callee, read alone
+with these int values, reads or writes on some path. If the callee has no body or cannot be read alone, the call is refused.
+
+Lengths. "elements" in the result gives for each array parameter the smallest length that holds all that is reached, opaque calls
+included. That the caller provides so many is assumed: a pointer does not show it, and the 4 in `double f[4]` promises nothing.
 
 pycparser is a development-only package: `uv run --with pycparser python ...`.
 """
