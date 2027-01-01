@@ -9,7 +9,7 @@ from collections import Counter
 from dataclasses import replace
 from fractions import Fraction as Q
 from itertools import combinations
-from math import isfinite
+from math import isfinite, ulp
 from random import Random
 from types import SimpleNamespace
 
@@ -32,6 +32,7 @@ from textbook import Dual, Irrational as NoRoot, T, V, diagonalizable, from_cons
 # smooth: a star flux returned for S_R <= 0 shows a wrong derivative (H10) at only 3 states of 100
 SIZE = {"any": 700, "equal": 160, "contact": 160, "vacuum": 400, "smooth": 160}
 WIDE = Q(1, 2**90)
+ULPS = 4                       # the vacuum test alone: how far an input moves to see whether rounding decides
 COPY_INPUTS = 200              # drawn inputs on which a copy with added lines must give the bits of the original
 OPS = {"<": lambda a, b: a < b, "<=": lambda a, b: a <= b, ">": lambda a, b: a > b, ">=": lambda a, b: a >= b,
        "==": lambda a, b: a == b, "!=": lambda a, b: a != b}
@@ -104,10 +105,23 @@ def vacuum_roles(S, L, build, seen=None):
         full = 2 * (sound(r["WL"], S["g"]) + sound(r["WR"], S["g"])) / (S["g"] - 1)
         if r["route"] and abs(r["WR"][1] - r["WL"][1] - full) > full / 2**10:       # at the border rounding decides
             env = {k: float(x) for k, x in inputs(F, r["WL"], r["WR"], axis, S["g"], Q(0)).items()}
-            wrong = (test.check(F["function"], env) == F["one_is_vacuum"]) != (r["route"] == "vacuum")
+            says = test.check(F["function"], env)
+            wrong = (says == F["one_is_vacuum"]) != (r["route"] == "vacuum")
+            rounded = wrong and tips(test, F["function"], env, says)        # the code may have its border elsewhere than the right one
             seen["states"] += 1
-            seen["wrong"] += wrong
+            seen["rounded"] += rounded
+            seen["wrong"] += wrong and not rounded
     return wrong_roles(seen)
+
+
+def tips(test, fn, env, says):
+    """Does the compiled test give the other answer if one of its inputs changes by up to ULPS units in the last place of its type?
+    Then the state is at the border of this test, where rounding decides."""
+    for n, x in env.items():
+        unit = max(ulp(x) * 2.0**29, 2.0**-149) if n in test.floats[fn] else ulp(x)
+        if any(test.check(fn, env | {n: x + k * unit}) != says for k in range(-ULPS, ULPS + 1)):
+            return True
+    return False
 
 
 def wrong_roles(seen):

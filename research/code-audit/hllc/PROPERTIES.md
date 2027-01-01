@@ -1454,5 +1454,55 @@ member or one element as scratch where the rest has another role; the role on a 
 know the value as one of the two states, so (i) and (ii-b) are UNKNOWN, right or wrong. (ii-a) and the properties follow the value as
 everywhere, so a wrong one is found by the flux. The same holds for a state that goes to the flux function.
 
+Also not settled, and named since 1 January 2027: a number made from the state that the vacuum solution wrote, such as `1.01*w[0]`, that goes to the
+flux function in the place of a part of that state. Before, (i) left it out without a word, and only V1 showed it. A detour that changes nothing,
+such as the maximum with 0, is named as well. A copy is the same number, so there nothing changes. The record then says UNKNOWN for (i) and
+for what needs it, and a wrong one is still found by the flux.
+
 **Not checked:** which of two results of a *piece* is its flux. If the mapping calls the flux of a piece `scratch` and the other result `flux`,
 nothing is refused. The flux of the entry function is read from the code and not from these two roles, so its verdicts are the same.
+
+## States on the wrong route
+
+1 January 2027, added after batch G was scored.
+
+**The gap.** By rule 10 a state without vacuum is judged by H3 also if the code sends it to its vacuum solution, and a state with vacuum is judged by V1
+also if the code sends it to the ordinary solver. The states for both came from the small fixed pools. A vacuum test whose border is wrong by a
+moderate amount sends only a small part of all states to the wrong route, and of those without vacuum few are in G. Such a file got UNKNOWN for H3.
+
+**The search** (`misrouted.py`, used by H3 and V1 after their pools). For each direction of the face, and for each of the two questions:
+- Up to **100,000** pairs of states are drawn with a fixed seed. Their sound speeds are rational. The ratio of the densities goes up to 2^12, that
+  of the sound speeds up to 2^10. Without vacuum: uR - uL spread from 0 to the border, close to the border, and strong collisions. With vacuum: the
+  border itself, close to it, and far beyond it.
+- Double arithmetic selects. The code's own conditions before the call of the estimator, as read, say which route it takes. The exact condition
+  `uR - uL >= 2(aL+aR)/(g-1)` says which one it should take. For H3 the state must also be in G, with the speeds that the estimator gives there.
+- It ends after **200** selected states off the border (at most 40 more at the border, closer than 2^-20), or after the first **20,000** draws if none of
+  them is on the wrong route. These are counts, not times, so the result does not depend on the load.
+- The selected states go to the exact check that the states of the pools go to: exact route, exact values, tolerance, and the flux of the
+  compiled C. Nothing found by the selection alone is a witness. The right flux on the wrong route is no FAULT.
+
+A code without a vacuum route pays nothing. One whose vacuum test is right pays about half a second for each question. A wrong test costs some seconds. The record
+has the counts under `wrong_route`. Each V1 witness on the ordinary route says whether it is in G; V1 does not ask for it.
+
+**Finding nothing proves nothing.** The verdicts stay UNKNOWN or TESTED as before, and VERIFIED comes only from a proof.
+
+**At the border itself** the two fluxes differ by a jump (V4), so the side that the rounding takes matters. Two cases are no FAULT:
+- *The arithmetic rounds the other way.* The route is taken from the exact conditions, and a witness needs the code's formula on that route to
+  be wrong. So a right test that rounds the other way never gives a witness, in any form in which it is written.
+- *A constant is rounded on its own*, such as `3.0000002f` for 2/(g-1). Read exactly, the code's border is then off by about 1e-7, and a state at the
+  exact border is on the wrong side. Rule 5 calls the rounding of a stored constant a remark. So such a state is a remark, "rounded constant at the border", and
+  no witness for H3 or V1, if it is at the exact border, and the code would take the other route if sides of a condition closer than **2^-20** of their
+  largest term, *but not equal*, counted the other way. Exactly equal sides stay a witness: that is `>` for `>=`.
+
+What this gives up: a wrong border that is off by less than about 2^-20 is not called a FAULT. If a constant is rounded on its own *and* `>` stands for `>=`,
+the two cannot be told apart at the border, and it is a remark.
+
+**Limits.** If the code calls its estimator before its vacuum test, the reading has no separate vacuum route, and the search is skipped. An early return for a
+supersonic state before the estimator counts as the vacuum route here. Such states are right, but they use up part of the 200. Only sound speeds
+that are rational can be judged exactly, so only those are drawn. V5 stays a FACT.
+
+**The roles of the vacuum test.** No verdict uses them, so they are checked by calling the compiled test alone and comparing it with the route. States close to
+the right border were left out, because rounding decides there. A wrong test has its border somewhere else, and one state exactly on it gave the message
+that the roles are wrong, which turns every VERIFIED into UNKNOWN. Now a disagreement does not count if the compiled test gives the other answer once one of
+its inputs is moved by at most 4 units in its last place. Roles that are exchanged disagree at many states away from any border, so they are still named.
+Exchanging aL and aR in a test that is symmetric in them changes nothing, and is not named.
