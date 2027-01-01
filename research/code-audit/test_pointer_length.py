@@ -36,50 +36,53 @@ def argument(r, name, path=0, call=0):
     return a
 
 
-# name: (C text, fixed, elements of s, elements of w recorded at the call)
+# name: (C text, fixed, elements of s, length of w at the (first) call)
 READ = {
-    "written and read": (on(F, USE, THREE), {}, 3, [0, 1, 2]),
-    "one number": (on(F, "est(x, s); f[0] = *s * y;", "static void est(double x, double *w) { *w = x + 1.0; }"), {}, 1, [0]),
+    "written and read": (on(F, USE, THREE), {}, 3, 3),
+    "one number": (on(F, "est(x, s); f[0] = *s * y;", "static void est(double x, double *w) { *w = x + 1.0; }"), {}, 1, 1),
     "read only, const": (on("double x, const double *s, double *f", "double a; est(s, &a); f[0] = a * x;",
-                            "static void est(const double *w, double *a) { *a = w[0] - w[3]; }"), {}, 4, [0, 3]),
+                            "static void est(const double *w, double *a) { *a = w[0] - w[3]; }"), {}, 4, 4),
     "read only, without const": (on(F, "double a; est(s, &a); f[0] = a * x; s[0] = y;",
-                                    "static void est(double *w, double *a) { *a = w[0] - w[3]; }"), {}, 4, [0, 3]),
+                                    "static void est(double *w, double *a) { *a = w[0] - w[3]; }"), {}, 4, 4),
     "index from a fixed int": (on("double x, double *s, int d, double *f", "est(x, s, d); f[0] = s[1 + d];",
-                                  "static void est(double x, double *w, int k) { w[1 + k] = x; }"), {"d": 1}, 3, [2]),
+                                  "static void est(double x, double *w, int k) { w[1 + k] = x; }"), {"d": 1}, 3, 3),
     "index from a comparison": (on(F, "est(x, s); f[0] = s[0] + s[1];", "static void est(double x, double *w)"
-                                   " { int k = x > 1.0; w[k] = x; w[1 - k] = 3.0; }"), {}, 2, [0, 1]),
+                                   " { int k = x > 1.0; w[k] = x; w[1 - k] = 3.0; }"), {}, 2, 2),
     "in a function that the callee calls": (on(F, USE, "static void deep(double x, double *v) { v[0] = x; v[1] = x * x; v[2] = 1.0; }\n"
-                                               "static void est(double x, double *w) { deep(x, w); w[1] = w[1] - x; }"), {}, 3, [0, 1, 2]),
+                                               "static void est(double x, double *w) { deep(x, w); w[1] = w[1] - x; }"), {}, 3, 3),
     "one element handed on by the callee": (on(F, "est(x, s); f[0] = s[2];", "static void deep(double x, double *v) { *v = x; }\n"
-                                               "static void est(double x, double *w) { deep(x, &w[2]); }"), {}, 3, [2]),
+                                               "static void est(double x, double *w) { deep(x, &w[2]); }"), {}, 3, 3),
     "through a function between": (on(F, "mid(x, s); f[0] = s[1] - y;", THREE + "\nstatic void mid(double x, double *m) { est(x, m); }"),
-                                   {}, 3, [0, 1, 2]),
-    "a declared length in the callee only": (on(F, USE, THREE.replace("*w)", "w[3])")), {}, 3, [0, 1, 2]),
+                                   {}, 3, 3),
+    "a declared length in the callee only": (on(F, USE, THREE.replace("*w)", "w[3])")), {}, 3, 3),
     "the callee reads first": (on(F, "s[0] = y; est(x, s); f[0] = s[0];", "static void est(double x, double *w) { w[0] = w[0] + w[1] * x; }"),
-                               {}, 2, [0, 1]),
+                               {}, 2, 2),
     "an element between that nobody reaches": (on(F, "s[1] = y; est(x, s); f[0] = s[1] + s[0];",
-                                                  "static void est(double x, double *w) { w[0] = x; w[2] = 1.0; }"), {}, 3, [0, 2]),
-    "the caller reads past what the callee reaches": (on(F, "est(x, s); f[0] = s[3] + s[0];", THREE), {}, 4, [0, 1, 2]),
+                                                  "static void est(double x, double *w) { w[0] = x; w[2] = 1.0; }"), {}, 3, 3),
+    "the caller reads past what the callee reaches": (on(F, "est(x, s); f[0] = s[3] + s[0];", THREE), {}, 4, 3),
     "one branch writes": (on(F, "est(x, s); f[0] = s[1] + s[0];",
-                             "static void est(double x, double *w) { w[0] = x; if (x > 1.0) w[1] = x * x; }"), {}, 2, [0, 1]),
+                             "static void est(double x, double *w) { w[0] = x; if (x > 1.0) w[1] = x * x; }"), {}, 2, 2),
     "never reached": (on(F, "est(x, s); f[0] = x; s[0] = y;", "static double no(const double *v) { return 1.0; }\n"
-                         "static void est(double x, double *w) { double a = no(w); }"), {}, 1, []),
+                         "static void est(double x, double *w) { double a = no(w); }"), {}, 1, 0),
     "twice, with other ints": (on("double x, double *s, double *f", "est(x, s, 0); est(s[0], s, 1); f[0] = s[2] + s[0];",
-                                  "static void est(double x, double *w, int k) { w[2 * k] = x + 1.0; }"), {}, 3, [0]),
+                                  "static void est(double x, double *w, int k) { w[2 * k] = x + 1.0; }"), {}, 3, 1),
 }
 NO_JOIN = {  # refused by the piece read alone or by the join, as with a known length
     "one branch writes": "est never sets w[1]",
     "never reached": "est never writes to w, which is not const",
 }
+# elements that the callee may write and never does: the join lists them as outputs with their own old value, as with a known length
+MORE = {"the callee reads first": {"s[1]"}, "index from a fixed int": {"s[0]", "s[1]"}, "one element handed on by the callee": {"s[0]", "s[1]"},
+        "twice, with other ints": {"s[1]"}}
 
 
 @pytest.mark.parametrize("name", READ)
 def test_what_is_read_is_what_the_compiled_code_does(tmp_path, name):
-    text, fixed, elements, reached = READ[name]
+    text, fixed, elements, length = READ[name]
     f, r = cut(tmp_path, text, fixed)
     a = argument(r, "w")
     assert r["elements"]["s"] == elements
-    assert list(a.before) == [f"w[{i}]" for i in reached] and (not a.after or list(a.after) == list(a.before))
+    assert list(a.before) == [f"w[{i}]" for i in range(length)] and (not a.after or list(a.after) == list(a.before))
     if name in NO_JOIN:
         with pytest.raises(Refused) as e:
             joined(f, r)
@@ -90,10 +93,45 @@ def test_what_is_read_is_what_the_compiled_code_does(tmp_path, name):
     assert bad == [] and used["f"] > 100
     plain = f.extract_paths("f", fixed)
     assert plain["elements"]["s"] == elements
-    if name == "the callee reads first":  # the join has one output more: the next test
-        assert set(whole["out_names"]) - set(plain["out_names"]) == {"s[1]"}
+    if name in MORE:
+        assert set(whole["out_names"]) - set(plain["out_names"]) == MORE[name]
     else:
         assert pieces.differences(whole, plain) == []
+
+
+# not compared below: two calls that reach different lengths; and an entry function that sets s[0] only, which is refused for an array
+# of 4 that is not const ("never sets s[1]"), an older rule about the outputs of a function that has nothing to do with the call
+LENGTH_MATTERS = {"twice, with other ints", "read only, without const"}
+
+
+@pytest.mark.parametrize("name", [n for n, x in READ.items() if x[3] and n not in LENGTH_MATTERS])
+def test_the_call_is_recorded_as_with_that_length_declared(tmp_path, name):
+    """The rule finds a length and does nothing else: with that length declared, the record of the call is the same. Without an
+    element that lies between, a reader of the record that takes the callee at another int would miss it."""
+    text, fixed, _, length = READ[name]
+    got = []
+    for t in (text, text.replace("double *s", f"double s[{length}]", 1)):
+        if name == "the caller reads past what the callee reaches":
+            t = t.replace("s[3] + ", "")
+        f, r = cut(tmp_path, t, fixed)
+        say = lambda x: None if x is None else pieces.text(f.table, x)  # noqa: B023, E731
+        got.append([(a.name, {k: say(x) for k, x in a.before.items()}, {k: say(x) for k, x in a.after.items()})
+                    for p in r["paths"] for c in p.calls for a in c.arguments] + [r["inputs"], r["out_names"], r["elements"]])
+    assert got[0] == got[1]
+
+
+# the element of one direction, with the density first and the pressure last, or the pressure before the velocities
+@pytest.mark.parametrize("length, callee, missing", [
+    ("*q", "q[0] + q[1 + d] * q[3]", set()), ("q[4]", "q[0] + q[1 + d] * q[3]", set()),
+    ("*q", "q[0] + q[2 + d] * q[1]", {"q[3]"}), ("q[4]", "q[0] + q[2 + d] * q[1]", set()),
+], ids=["pressure last", "pressure last, with a length", "velocities last", "velocities last, with a length"])
+def test_the_callee_taken_at_the_other_int(tmp_path, length, callee, missing):
+    """A control of the joining step puts the callee at d = 1 in the place of the one at d = 0, and needs its inputs in the record
+    of the call. What lies between is there. What lies past the length is not, and this is a limit that a declared length does not have."""
+    f, r = cut(tmp_path, on(f"const double {length}, int d, double *f", "double a; est(q, d, &a); f[0] = a;",
+                            "static void est(const double *q, int d, double *a) { *a = " + callee + "; }"), {"d": 0})
+    other = f.extract_paths("est", {"d": 1})
+    assert set(other["names"]) - set(argument(r, "q").before) == missing
 
 
 @pytest.mark.parametrize("length", ["*s", "s[2]"])
@@ -211,12 +249,13 @@ def test_an_element_written_on_one_branch_keeps_the_value_from_before(tmp_path, 
 
 # planted faults in the rule: (text of the reader, planted text, C text, what shows it)
 @pytest.mark.parametrize("old, new, name", [
-    ("zip(reached, new, strict=True)", "enumerate(new)", "an element between that nobody reaches"),
+    ("max(reached, default=-1) + 1", "max(reached, default=-1)", "written and read"),
+    ("max(reached, default=-1) + 1", "len(reached)", "an element between that nobody reaches"),
     ("args[k].store.read | args[k].store.written for", "args[k].store.read for", "written and read"),
     ("args[k].store.read | args[k].store.written for", "args[k].store.written for", "read only, const"),
     ("other.extract_paths(name, fixed, without_return=True)", "other.extract_paths(name, dict.fromkeys(fixed, 0), without_return=True)",
      "index from a fixed int"),
-], ids=["elements counted from 0", "what is written is forgotten", "what is read is forgotten", "other ints"])
+], ids=["one too few", "elements counted, not the last index", "what is written is forgotten", "what is read is forgotten", "other ints"])
 def test_a_planted_fault_is_caught(tmp_path, old, new, name):
     """By the join with the pieces read alone, or by the compiled code: never silently."""
     text, fixed, *_ = READ[name]

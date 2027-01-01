@@ -93,8 +93,8 @@ Opaque calls. `extract_paths` does not read the body of a function named in `opa
 parameters: what `stores` finds, if the callee can be read alone with just these outputs, and else (or without a body)
 everything behind a non-const pointer. If the returned number is used, it is a symbol too, such as `phys#1.return`
 (Call.result). pieces.py joins such a cut again, but only if no returned number is used.
-An array argument has as many elements as are declared on the way. If nothing is declared, it has those that the callee, read alone
-with these int values, reads or writes on some path. If the callee has no body or cannot be read alone, the call is refused.
+An array argument has as many elements as are declared on the way. If nothing is declared, it has the smallest length that holds all
+that the callee, read alone with these int values, reads or writes on some path. If the callee has no body or cannot be read alone, the call is refused.
 
 Lengths. "elements" in the result gives for each array parameter the smallest length that holds all that is reached, opaque calls
 included. That the caller provides so many is assumed: a pointer does not show it, and the 4 in `double f[4]` promises nothing.
@@ -577,10 +577,10 @@ class CFile:
                 self.alone[key] = None
         return loose if self.alone[key] is None else self.alone[key]
 
-    def _reached_by(self, name: str, fixed: dict) -> dict | None:
-        """{array parameter: the indices that some path of the function reads or writes with these int values}, in it or in a
-        function called there; None without a body or if the function cannot be read alone. Every index is an int known while
-        reading, so this does not depend on what the memory holds or on what overlaps."""
+    def _length_in(self, name: str, fixed: dict, parameter: str) -> int | None:
+        """The smallest length of this array parameter that holds all that some path of the function reads or writes through it with
+        these int values, in it or in a function called there; None without a body or if the function cannot be read alone. Every
+        index is an int known while reading, so this does not depend on what the memory holds or on what overlaps."""
         key = name, tuple(sorted(fixed.items()))
         if key not in self.elements:
             other = copy.copy(self)
@@ -591,7 +591,8 @@ class CFile:
                 except Refused:  # an output that some path leaves unset does not matter here: then all paths have been run
                     pass
             self.elements[key] = other.reached
-        return self.elements[key]
+        reached = (self.elements[key] or {}).get(parameter)
+        return None if reached is None else max(reached, default=-1) + 1
 
     # execution -------------------------------------------------------------------------------------------------
     def _set_up(self, name: str, fixed, outputs, opaque):
@@ -891,16 +892,16 @@ class CFile:
                 arg.before = {f"{arg.name}.{m}": v for m, v in zip(keys, flat(a.store))}
             else:
                 sizes = a.sizes if p.name in written or p.size is None else (*a.sizes, p.size)
-                reached = range(max(sizes)) if sizes else (self._reached_by(fn, ints) or {}).get(p.name)
-                if reached is None or sizes and (p.size or 0) > min(sizes):
+                length = max(sizes) if sizes else self._length_in(fn, ints, p.name)
+                if length is None or sizes and (p.size or 0) > min(sizes):
                     raise Refused(f"{_where(st)}: how many elements {arg.text} has for the opaque {fn} is not known")
-                for i in reached:
+                for i in range(length):
                     if i not in a.store:  # the callee may read it, so it counts as an input
                         a.store[i] = None if a.store.unset else T.var(f"{a.store.root}[{i}]", p.kind)
                         if not a.store.unset:
                             a.store.read.add(i)
-                keys = [f"{arg.name}[{i}]" for i in reached]
-                arg.before = {m: a.store[i] for i, m in zip(reached, keys)}
+                keys = [f"{arg.name}[{i}]" for i in range(length)]
+                arg.before = {m: a.store[i] for i, m in enumerate(keys)}
             if p.name not in written:
                 if None in arg.before.values():
                     raise Refused(f"{_where(st)}: {arg.text} is passed to the opaque {fn} before it is set")
@@ -911,7 +912,7 @@ class CFile:
             if p.name in self.scratch.get(fn, ()):  # under names that no output has
                 arg.after = {scratch_name(m): x for m, x in zip(arg.before, new, strict=True)}
             writes.append((a.store, fresh(p.struct, a.store.root, T, f"{label}.{arg.name}") if p.struct
-                           else dict(zip(reached, new, strict=True))))
+                           else dict(enumerate(new))))
         for p, a in [*zip(ps, given)] * 2:  # reads and writes in any order: a written argument is apart from all others
             if isinstance(a, Ref):
                 self._touch(a.store, st, False)
