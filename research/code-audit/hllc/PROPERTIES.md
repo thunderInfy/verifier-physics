@@ -89,7 +89,7 @@ SL, SR and S* are the code's own unless stated. Outside G, a failure of H3, H5 o
 - **H12 Scaling. FACT.** (rho,p) -> k(rho,p) multiplies the flux by k. (u,v,p) -> (su, sv, s^2 p) multiplies the rows by
   s, s^2, s^2, s^3. All k, s > 0. This finds floors and hidden constants. Decided: all states or witness. Prediction:
   holds, unless there is a floor.
-- **H13 No undefined operation. FAULT if reached on the path in use.** Denominators: rho, g-1, mL-mR, SK-S*, SK-uK in
+- **H13 No undefined operation. FAULT if reached on the path in use.** (States that form vacuum: V3.) Denominators: rho, g-1, mL-mR, SK-S*, SK-uK in
   the energy formula, and SR-SL in case the code averages with it. Equal outer speeds, SL = SR, are included. If SL < uL
   and SR > uR none is 0 on the path in use, even outside G, because SL < 0 <= S* or S* < 0 < SR there, and SL < 0 < SR
   on both star paths. Roots: a, averaged sound speeds, pressure estimates. A division by zero whose result is not used
@@ -466,7 +466,8 @@ after points 1 and 2 of "Our reading at the witness" in rule 6 have passed at th
 
 **(+) 10. Which list applies.** The exact vacuum condition decides, not the route the code takes. A state that does not
 form vacuum but is sent to the vacuum route is judged by H3 (and V5 shows it); one that forms vacuum but is sent to the
-HLLC route is judged by V1.
+HLLC route is judged by V1. (1 January 2027, after batch G was scored: "Which vacuum property judges which state", below the
+vacuum properties, says this for V1, V2, V3, V5, H7 and H13.)
 
 ### Joining the pieces
 
@@ -1103,8 +1104,8 @@ region with its own verdicts" by stated properties.*
 - **V1 Vacuum flux.** The flux is the exact vacuum flux at x/t = 0. **FAULT** for vacuum that forms between two admissible
   states. If it fails, we may call it a FACT, "other vacuum treatment", only if a paper older than this list gives that
   treatment and V2 and V3 hold. **FACT** for inputs with rho = 0. Decided: all states, per path. Prediction: holds.
-- **V2 Mirror. FAULT for admissible states.** H7 on the vacuum route. Decided: all states. Prediction: holds.
-- **V3 No undefined operation on the path in use. FAULT for admissible states.** Denominators, roots, and powers of
+- **V2 Mirror. FAULT for admissible states.** H7 on the vacuum route, for states that form vacuum. Decided: all states. Prediction: holds.
+- **V3 No undefined operation on the path in use. FAULT for admissible states that form vacuum** (the others: H13). Denominators, roots, and powers of
   negative numbers (rule 6). Decided: all states or witness. Prediction: holds. (Added 29 December 2026: a witness is
   first checked by "Our reading at the witness" in rule 6, the exception flags included.)
 - **V4 Agreement with the star flux at the border. FACT.** At `uR - uL = 2(aL+aR)/(g-1)` the vacuum flux equals the HLLC
@@ -1112,6 +1113,33 @@ region with its own verdicts" by stated properties.*
   exact flux (0,0,0,0) and the HLLC flux (0,-12/5,0,0). We report the size of the jump. Prediction: fails.
 - **V5 Vacuum test. FACT.** The code's test equals the condition above. If not: the region where it differs and the flux
   returned there. A floor on the sound speed or density can cause this. Prediction: holds.
+
+**Which vacuum property judges which state.** *1 January 2027, after batch G was scored.* The exact condition of rule 10,
+`uR - uL >= 2(aL+aR)/(g-1)`, border included, sorts the states, whatever route the code takes.
+
+- *V1 and V2 are about states that form vacuum.* A state without vacuum that reaches the vacuum route is judged by H3. H7 rests
+  on H3 there: it is not searched on that route. V5 reports the state. G needs an SL and an SR, and the vacuum route has none, so G is
+  taken with the speeds that the estimator gives at that state.
+- *V3 is about states that form vacuum, H13 about every other admissible state on the vacuum route.* So every admissible state there
+  falls under exactly one of the two. H13 on that route is a FAULT inside and outside G, powers of negative numbers included. This
+  narrows the text of V3 to what the judge already did. It is not a looser rule: an undefined operation that V3 no longer names
+  is a FAULT of H13.
+- *Strong collisions.* With one-sided speeds a collision with uL - uR > aL + aR is always outside G (SR < SL). If the vacuum route
+  returns a wrong flux there, V5 reports it with the flux and it is no FAULT, even where the router alone is to blame. This is a
+  real mistake in the code. We report it, but we do not call it a FAULT, because outside G we promise nothing about the flux. A weaker
+  collision that another routing mistake sends to the vacuum route can lie inside G, and then it is a FAULT of H3.
+
+*Example, TESTED* (single precision, tolerance 1e-3, random states; not a proof). With g = 5/3 a file tests `jump^2 >= 9 sum^2` where
+`jump >= 3 sum` is meant (jump = uR - uL, sum = aL + aR), so strong collisions take the vacuum route too. We compared it
+with the same file with the test corrected, at 26,797 strong collisions, all outside G:
+
+| speeds | states | the file | the corrected file |
+|---|---|---|---|
+| SL > 0 > SR | 20,202 | same flux as the corrected file; the mirror fails at every state | the mirror fails at every state |
+| both negative | 3,275 | wrong flux at 2,235, the mirror fails at 2,235 | the mirror fails at 0 |
+| both positive | 3,320 | the mirror fails at 2,276 | the mirror fails at 0 |
+
+In the first row both files ask for the left side first, and that breaks the mirror, not the vacuum test.
 
 ### Planted vacuum mistakes
 
