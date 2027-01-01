@@ -725,8 +725,9 @@ and a slip while the line for the right side is copied from the left one is the 
 
 *A longer list must not hit a correct file.* An accepted estimate that fits wins over every swap. A formula of the list that
 equals an accepted one is HARMLESS. Those that are equal to each other are all named. A formula has to fit at every state
-tried on its paths, the ones given to the judge included, not only at the samples. Then a FAULT still needs the proof and the
-witness in the compiled flux, as above.
+tried on its paths, the ones given to the judge included, not only at the samples. Then a FAULT still needs the witness in the
+compiled flux, as above. The proof that the formula with the swap is the one in the code is tried on every path, and the reason
+says on how many it was found. A FAULT does not wait for it: the witness shows the wrong flux without it.
 
 *Outside the list*, so "other speeds" with swaps NOT covered:
 
