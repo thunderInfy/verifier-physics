@@ -227,6 +227,8 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
     except Exception as e:  # noqa: BLE001
         remarks = [f"whether the floors of the mapping act as floors was not checked: {clock.said(e)}"]
     of_speeds = judge_speeds(J, S, given, seconds, known)
+    if known is not None:
+        known.setdefault("thresholds", {})[d] = J.get("thresholds", [])            # for the notes of the same direction
     if known is not None and "zeros" in S:
         known.setdefault("zeros", {})[d] = {n: S[n] for n in zeros.KEPT if n in S}      # for the hunts of the same direction
     if not (first and of_speeds[1] == first[1]):     # a proof holds for another direction only if the formulas are the same

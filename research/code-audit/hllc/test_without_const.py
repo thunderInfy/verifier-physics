@@ -206,6 +206,23 @@ def test_threshold_left_out_of_the_floors(tmp_path):
     assert got["V5"] == "FACT" and {got[n] for n in ("H2", "H3", "H6")} == {"FAULT"}
     assert all(got[n] == "UNKNOWN" for n in ("H1", "H4", "H5", "H7", "H10", "H11", "H13", "H15"))
     assert r["remarks"] == [] and "REMARK" not in judge.summary(record_of(r))
+    named = [n for n, v in r["verdicts"].items() if any(x.startswith(judge.THIN_GAS) for x in v.get("notes", []))]
+    assert named and {got[n] for n in named} == {"FAULT"}, {n: v.get("notes") for n, v in r["verdicts"].items()}
+    assert "every kept witness has a rho below 0.01, " in judge.summary(record_of(r))
+
+
+def test_the_constant_is_named_only_if_every_kept_witness_is_below_it():
+    def row(*rho, verdict="FAULT"):
+        return {"verdict": verdict, "witnesses": [{"WL": [x, "0", "0", "1"], "WR": ["1", "0", "0", "1/3"]} for x in rho]}
+    rho, p = (0, judge.Q(1, 100)), (3, judge.Q(1, 2))
+    below = judge.small_gas(row("1/200", "1e-05 (irrational)"), [rho])
+    assert len(below) == 1 and "a rho below 0.01" in below[0] and "sample" in below[0]
+    assert judge.small_gas(row("1/200", "1/100"), [rho]) == [] == judge.small_gas(row(), [rho])
+    assert "a p below 0.5" in judge.small_gas(row("1"), [rho, p])[0]
+    assert judge.small_gas(row("1/200", verdict="UNKNOWN"), [rho]) == []
+    paths = {"a": row("1/200"), "b": row("1", verdict="UNKNOWN")}
+    assert judge.small_gas({"verdict": "FAULT", "paths": paths}, [rho]) and not judge.small_gas(
+        {"verdict": "FAULT", "paths": {**paths, "c": row("1")}}, [rho])
 
 
 def test_threshold_listed_as_a_floor(tmp_path):

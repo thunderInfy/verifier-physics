@@ -425,7 +425,8 @@ def nearly_empty(J):
     velocities and with a vacuum between the cells; then all of them below at once, also with a small difference of the
     velocities and faster than the sound of the low cell; then the rho of one cell and the p of the other. 18 for each
     constant and 16 more. Exact in a float, and not on the grid of `some_states`."""
-    found, g, out = thresholds(J), float(J["m"]["g"]), []
+    found = J["thresholds"] = thresholds(J)
+    g, out = float(J["m"]["g"]), []
 
     def add(low, apart, both=()):
         for left, right in both or ((low, {}), ({}, low), (low, low)):

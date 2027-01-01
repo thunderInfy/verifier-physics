@@ -449,6 +449,11 @@ planted mistake that H3 sees is counted, except the 1e-12 one.
 
 **7. Floors.** *Adds to H12 and H1.* Floors keep the verdict the list gives. Where a floor is the only cause we give
 both: REFUTED as listed, with the region it affects, and the verdict where no floor acts.
+*1 January 2027, after batch G was scored:* a threshold that calls a side empty when rho or p is small is not a floor. The code
+compares and returns; it puts nothing in place of the small value. A threshold that calls thin gas empty is judged like any other wrong flux. If every
+kept witness has a rho or p below the constant, the report names the constant and says so. That it is the cause is TESTED
+only if the same states pass with the comparison set to 0. The kept witnesses are a sample, so the report infers no cause from
+them, and the judge does not make the run with 0 itself.
 
 **8. Powers.** *New.* With g = 5/3 the exponents are rational, so powers are algebraic. A power may also be treated as a
 free positive symbol: VERIFIED that way is a proof; a failure found that way is not a witness. A path that stays undecided
@@ -680,10 +685,12 @@ the code are compared with "Accepted speeds" below.
 zero exchanged (max for SL, min for SR). It may be on some paths only.
 Two swaps at once, or any other change, are "other speeds".
 
-*One side only.* **Added 1 January 2027, after a development file showed the gap** (the test of qR compared p* with pL; no
+*One side only.* **Added 1 January 2027, after batch G was scored and a development file showed the gap** (the test of qR compared p* with pL; no
 formula of the list had that, and the verdict was "other speeds"). Where a quantity stands at a place once for the left wave
 and once for the right wave, one swap is either the exchange of the two, or one side using the other side's value. It is
-named so: "pL in place of pR in the test of q" is a mistake in the right wave. "Both sides" stays ONE swap. The places:
+named so: "pL in place of pR in the test of q" is a mistake in the right wave. "Both sides" stays ONE swap. In full: one swap is
+one quantity exchanged at one place, on both sides or on one side only, on all paths or on some. An accepted formula that fits wins
+over a swap. The places:
 
 | estimate | place | both sides or one side | one side only |
 |---|---|---|---|
@@ -728,7 +735,10 @@ and a slip while the line for the right side is copied from the left one is the 
 equals an accepted one is HARMLESS. Those that are equal to each other are all named. A formula has to fit at every state
 tried on its paths, the ones given to the judge included, not only at the samples. Then a FAULT still needs the witness in the
 compiled flux, as above. The proof that the formula with the swap is the one in the code is tried on every path, and the reason
-says on how many it was found. A FAULT does not wait for it: the witness shows the wrong flux without it.
+says on how many it was found. A FAULT does not wait for it. *1 January 2027, after batch G was scored:* this is no new rule, the judge did
+so before the one-sided swaps were added. The witness shows a flux of the compiled C that differs from the flux with the accepted
+speeds. It does not show that the speeds of the code ARE the formula with the swap: where that proof is open, it is only TESTED,
+at the states tried.
 
 *Outside the list*, so "other speeds" with swaps NOT covered:
 
@@ -1385,7 +1395,8 @@ compiled code can still compute a tiny number that is not 0, because its own ste
 **Added 1 January 2027, after development files showed the mistake.** If the formulas of the estimator are the same in two
 directions, a proof about them is made once and holds for both. Nothing measured is taken over: the sample states, the inputs
 and the flux of every witness are made in the direction whose row shows them, with its own compiled entry function, by rule 6.
-If that gives no witness, the verdict is the one of a direction judged first: UNKNOWN, not FAULT.
+If this direction gives no witness of its own, its row is UNKNOWN, not FAULT, even where the direction judged first has a FAULT.
+(This sentence reworded 1 January 2027, after batch G was scored.)
 
 ## Searches and the load of the machine
 
@@ -1448,6 +1459,8 @@ is one of several. So no formula, condition, divisor or call of an accepted func
 is read on all its paths, or not at all. A call of a function that is read follows what that function does. If the call is cut (a piece called
 by the entry function), the piece must not use a number that the calls and statements before it may have left unset. This is shown first
 without looking at which paths go together, and if that fails by joining all paths; if that fails too, the file is refused.
+(1 January 2027, after batch G was scored: a check that ignores which paths go together also counts pairs that never occur. So it can
+refuse a right file, never accept a wrong one.)
 
 *S2, the compiled function.* The entry function and each piece with a scratch parameter are compiled as audited and with IEEE
 arithmetic, and called with the parameter filled with NaN and with two different finite patterns. The outputs must be the same bits, and each
@@ -1509,7 +1522,7 @@ moderate amount sends only a small part of all states to the wrong route, and of
 - The selected states go to the exact check that the states of the pools go to: exact route, exact values, tolerance, and the flux of the
   compiled C. Nothing found by the selection alone is a witness. The right flux on the wrong route is no FAULT.
 
-A code without a vacuum route pays nothing. One whose vacuum test is right pays about half a second for each question. A wrong test costs some seconds. The record
+A code without a vacuum route pays nothing. One whose vacuum test is right pays about one second for each question. A wrong test costs some seconds. The record
 has the counts under `wrong_route`. Each V1 witness on the ordinary route says whether it is in G; V1 does not ask for it.
 
 **Finding nothing proves nothing.** The verdicts stay UNKNOWN or TESTED as before, and VERIFIED comes only from a proof.
@@ -1519,8 +1532,11 @@ has the counts under `wrong_route`. Each V1 witness on the ordinary route says w
   be wrong. So a right test that rounds the other way never gives a witness, in any form in which it is written.
 - *A constant is rounded on its own*, such as `3.0000002f` for 2/(g-1). Read exactly, the code's border is then off by about 1e-7, and a state at the
   exact border is on the wrong side. Rule 5 calls the rounding of a stored constant a remark. So such a state is a remark, "rounded constant at the border", and
-  no witness for H3 or V1, if it is at the exact border, and the code would take the other route if sides of a condition closer than **2^-20** of their
-  largest term, *but not equal*, counted the other way. Exactly equal sides stay a witness: that is `>` for `>=`.
+  no witness for H3 or V1, if it is at the border or within about 2^-20 of it, and the code would take the other route if sides of a condition
+  not farther apart than **2^-20** of their largest term, *but not equal*, counted the other way. Exactly equal sides stay a witness: that is `>` for `>=`.
+  *1 January 2027, after batch G was scored:* the scale for the state, exactly as in the code: with full = 2(aL+aR)/(g-1),
+  |uR - uL - full| <= 4 * 2^-20 * (|uL| + |uR| + full). The remark prints the first such state with both fluxes, the one of the C and
+  the expected one. V5 stays a FACT.
 
 What this gives up: a wrong border that is off by less than about 2^-20 is not called a FAULT. If a constant is rounded on its own *and* `>` stands for `>=`,
 the two cannot be told apart at the border, and it is a remark.

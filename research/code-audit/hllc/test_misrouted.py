@@ -244,7 +244,10 @@ def test_the_judge_writes_the_remark_and_the_counts(tmp_path):
     path = cases.write(str(tmp_path / "s"), *cases.ROUNDED["plain, du >= k (aL + aR), 5.0000005f"])
     m = mapping.load(path)
     r = judge.judge_direction(m, (m["directions"] or [None])[0], str(tmp_path))
-    assert any("rounded constant at the border" in x for x in r["remarks"])
+    said, = [x for x in r["remarks"] if "rounded constant at the border" in x]
+    assert "within about 2^-20" in said
+    C, want = [[number(x) for x in part.split(", ")] for part in said.split("flux of the C: ")[1].split(", expected: ")]
+    assert len(C) == len(want) >= 3 and all(map(math.isfinite, want)) and C != want
     assert r["wrong_route"]["without vacuum"]["draws"] and "FAULT" not in {v["verdict"] for k, v in r["verdicts"].items() if k in ("H3", "V1")}
     json.dumps(r["wrong_route"])
 

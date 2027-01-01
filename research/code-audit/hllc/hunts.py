@@ -549,7 +549,7 @@ def h3(S, L, low=False, inside=True):
 def h3_at(S, L, r, inside):
     r = borrowed(S, L, r) if r["route"] == "vacuum" else r
     wants = book(r, S["g"])
-    if in_G(r) == inside and off(r, [x for _, x in wants]) and not rounded_border(S, L, r):
+    if in_G(r) == inside and off(r, [x for _, x in wants]) and not rounded_border(S, L, r, wants[0][1]):
         yield r["path"], told(r, wants[0][1], textbook_region=wants[0][0])
 
 
@@ -1080,10 +1080,11 @@ def wrong_route(S, L, vacuum):
 BORDER = Q(1, 2**20)           # so close, relative to their terms, but not equal: a constant rounded on its own may have decided
 
 
-def rounded_border(S, L, r):
-    """Did only the rounding of a stored constant send this state to the wrong route? The state is at the exact border of vacuum, and
-    the code would take the other route if sides closer than BORDER, but not equal, counted the other way. Such a state is no witness
-    but a remark: L["border"] has the first one and how many there were."""
+def rounded_border(S, L, r, want):
+    """Did only the rounding of a stored constant send this state to the wrong route? The state is at the border of vacuum or close
+    to it (within 4 BORDER of the sum of the terms), and the code would take the other route if sides closer than BORDER, but not equal,
+    counted the other way. Such a state is no witness but a remark: L["border"] has the first one, with the flux `want` expected
+    there, and how many there were."""
     (_, uL, *_), (_, uR, *_), g = r["WL"], r["WR"], S["g"]
     full = 2 * (sound(r["WL"], g) + sound(r["WR"], g)) / (g - 1)
     right = "vacuum" if uR - uL >= full else "hllc"
@@ -1094,7 +1095,7 @@ def rounded_border(S, L, r):
         if p["route"] == right:
             try:
                 if all(side(S, c, env, val) or near_tie(S, c, env, val) for c in p["conds"][:p["at"] if right == "hllc" else None]):
-                    have = L.setdefault("border", {"states": 0, "first": told(r)})
+                    have = L.setdefault("border", {"states": 0, "first": told(r, want)})
                     have["states"] += 1
                     return True
             except (Skip, Irrational, ZeroDivisionError):
@@ -1163,7 +1164,7 @@ def v1_at(S, L, r, want):
         more = {"undefined": why}
     else:
         return
-    if not rounded_border(S, L, r):
+    if not rounded_border(S, L, r, want):
         yield r["path"], told(r, want, route=r["route"], **({"in_G": in_G(r)} if r["route"] == "hllc" else {}), **more)
 
 

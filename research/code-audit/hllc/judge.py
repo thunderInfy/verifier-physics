@@ -23,6 +23,7 @@ import tempfile
 import time
 from collections import Counter
 from contextlib import contextmanager
+from fractions import Fraction as Q
 from pathlib import Path
 
 import clock
@@ -249,8 +250,9 @@ def judge_direction(m, d, build, memory=None):
         step(J)
     if J["L"] and "border" in J["L"]:
         n, first = J["L"]["border"]["states"], J["L"]["border"]["first"]
-        remarks.append(f"rounded constant at the border: at {n} states at the exact border of vacuum the code takes the other route, and the "
-                       f"sides of its test are closer than 2^-20 but not equal; not counted for H3 and V1; first state: {first['inputs']}")
+        remarks.append(f"rounded constant at the border: at {n} states at the border of vacuum, or within about 2^-20 of it, the code takes the other "
+                       f"route, and the sides of its test are closer than 2^-20 but not equal; not counted for H3 and V1; first state: {first['inputs']}, "
+                       f"flux of the C: {', '.join(first['C'])}, expected: {', '.join(first['expected'])}")
     for name, piece in S["refused"].items():
         for n, r in J["out"].items():
             if name in NEEDS[n.split()[0]]:
@@ -273,12 +275,31 @@ def judge_direction(m, d, build, memory=None):
     skipped = max([J["L"].get("skipped", 0), *(g.met for g in gates)] if J["L"] else [0])
     for r in J["out"].values():
         r["skipped_inputs"] = skipped
+        if said := small_gas(r, memory["known"].get("thresholds", {}).get(d, [])):
+            r["notes"] = [*r.get("notes", []), *said]
     kinds = {*judge_join.kinds(joining, facts.get("not checked in double")), *(k for k, _ in why)}
     return {"direction": d, "blocked": blocked, "blocked_kinds": [k for k, _ in why], "kinds": sorted(kinds), "joining": judge_join.plain(joining), "joining_run": of_joining, "joining_facts": judge_join.plain(facts),
             "gates": [g.report() for g in gates], "sstar": {"textbook": S["sstar"][0], "how": S["sstar"][1]}, "refused": S["refused"],
             "notes": J["notes"], "remarks": remarks, "role_check": J["roles"], "wrong_route": J["L"].get("misrouted", {}) if J["L"] else {}, "roles_not_checked": S["unchecked"], "join_check": joined,
             "verdicts": {n: J["out"][n] for n in sorted(J["out"], key=place)}, "paths": listed(J, joined["hit"]),
             "path labels": {"paths": WHOLE, "hit": HIT, "joining": judge_join.w.CUT}}
+
+
+THIN_GAS = "every kept witness has a "
+
+
+def small_gas(row, constants):
+    """What a FAULT says about the constants that the code compares rho or p with: PROPERTIES.md, rule 7. constants: of `wiring.thresholds`.
+    The kept witnesses are a sample, so this names no cause."""
+    if row["verdict"] != "FAULT":
+        return []
+    rows = [x for x in row.get("paths", {}).values() if x["verdict"] == "FAULT"] or [row]
+    states = [x for r in rows for x in r.get("witnesses", [])]
+    if not states or not all("WL" in x and "WR" in x for x in states):
+        return []
+    return [f"{THIN_GAS}{'p' if k else 'rho'} below {float(c):.9g}, a constant that the code compares it with. The kept witnesses are a sample: that "
+            "the constant is the cause is TESTED only if the same states pass with the comparison set to 0"
+            for k, c in constants if all(min(Q(x[side][k].split(" ")[0]) for side in ("WL", "WR")) < c for x in states)]
 
 
 def reasons(joining, joined, gates):
@@ -682,7 +703,7 @@ def summary(record):
         for n, x in r["verdicts"].items():
             was = f" (without the block: {x['without_the_block']})" if "without_the_block" in x else ""
             lines.append(f"  {n:18} {x['kind']:5} {x['verdict']:9} [{x.get('skipped_inputs', 0)} skipped]{was} {cut(x['reason'], 150)}")
-            lines += [f"  {'':18} {'':5} {y[:600]}" for y in x.get("notes", []) if y.startswith("undefined in our reading")]
+            lines += [f"  {'':18} {'':5} {y[:600]}" for y in x.get("notes", []) if y.startswith(("undefined in our reading", THIN_GAS))]
             lines += [f"  {'':18} {'':5} {y}" for y in kept(x.get("paths", {}))]
             if "with_floors" in x:
                 lines.append(f"  {'':18} {'':5} {x['with_floors']['verdict']} where a floor acts ({x['with_floors']['region']})"
