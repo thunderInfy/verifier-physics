@@ -355,6 +355,7 @@ class Path:
     calls: list = field(default_factory=list)  # Call, in order
     known: list = field(default_factory=list)  # (file, line, column, text, outcome) of conditions decided by a known integer
     loose: set = field(default_factory=set)  # (file, line, column, text) of those of both kinds that may be compiled without a branch
+    left: dict = field(default_factory=dict)  # {scratch_name: node} of what this path wrote through scratch parameters
 
     def name(self) -> str:
         return describe(self.conditions)
@@ -366,7 +367,13 @@ def exact_path(table: Table, p: Path) -> Path:
         return exact_view(table, [node])[0]
 
     return replace(p, conditions=[(replace(c, left=view(c.left), right=view(c.right)), t) for c, t in p.conditions],
-                   needs=[(kind, view(n)) for kind, n in p.needs], out=[view(n) for n in p.out])
+                   needs=[(kind, view(n)) for kind, n in p.needs], out=[view(n) for n in p.out],
+                   left={k: view(n) for k, n in p.left.items()})
+
+
+def scratch_name(x: str) -> str:
+    """The name of a number x ("u.rho", "work[0]") behind a scratch parameter. No input and no output has such a name."""
+    return f"scratch {x}"
 
 
 def place(line: int, file: str = "") -> str:
@@ -402,13 +409,15 @@ class Store(dict):
     """Values by member name (struct) or by index (array, or 0 for a single number).
 
     root: the parameter it belongs to, None for a local. kind: "double", "float" or "int" for a local number, else None.
-    element: the type of the numbers in it, unless it is a struct."""
+    element: the type of the numbers in it, unless it is a struct. unset: an array that is scratch: an element that is not
+    in it has no value, where that of another parameter has the one from before the call."""
 
     def __init__(self, struct: Struct | None, root: str | None, kind: str | None = None, const: bool = False,
-                 element: str = "double"):
+                 element: str = "double", unset: bool = False):
         self.struct, self.root, self.kind, self.const, self.element = struct, root, kind, const, kind or element
         self.read, self.written = set(), set()  # for arrays
         self.dead = False  # a variable of a block that has ended
+        self.unset = unset
 
     def type_of(self, key):
         """What is stored under key: "double", "float", "int", a Struct, or (type, size) of an array."""

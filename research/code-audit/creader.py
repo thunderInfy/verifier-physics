@@ -111,7 +111,7 @@ from pycparser import c_ast, c_generator, c_parser
 
 from cvalues import (KINKS, MAX_POWER, Argument, Call, Comparison, Irrational, Param, Path, Pointer, Ref, Refused, Store, Struct,
                      Table, cell, describe, exact, exact_view, flat, fresh, leaves, nearest, own_lines, place,
-                     typed_leaves)
+                     scratch_name, typed_leaves)
 from cvalues import where as _where
 
 __all__ = ["CFile", "Comparison", "KINKS", "Param", "Path", "Refused", "Struct", "Table", "describe", "formula", "leaves"]
@@ -296,6 +296,12 @@ class _Uses(c_ast.NodeVisitor):
             self.unclear.add(n.name)
 
 
+def _left(p: Param, a: Ref) -> dict:
+    """{scratch_name: node} of the numbers behind a scratch parameter that were written. They all started without a value."""
+    values = zip(leaves(p.struct), flat(a.store)) if p.struct else sorted(a.store.items())
+    return {scratch_name(f"{p.name}.{k}" if p.struct else p.element(k)): v for k, v in values if v is not None}
+
+
 class CFile:
     path_now: Path | None = None  # the path being read; None while reading straight-line code
     plan: list = []  # outcomes of its first comparisons; every later one is taken as true
@@ -343,6 +349,7 @@ class CFile:
         self.defined: list[dict] = []  # per source file: {function: position of its definition}
         self.inexact: list[str] = []  # decimal literals that their type rounds
         self.uses: dict[str, _Uses] = {}  # per function, made when asked for
+        self.scratch: dict[str, frozenset] = {}  # function: parameters whose value from before the call may not be used
         self.alone: dict[tuple, frozenset | None] = {}  # (function, fixed): what it writes, None if it cannot be read alone
         self.differs: dict[str, str] = {}  # functions and globals whose text depends on what the stub headers hide
         with tempfile.TemporaryDirectory() as d:
@@ -557,8 +564,8 @@ class CFile:
             other = copy.copy(self)
             other.table, other.inexact = Table(), []
             try:
-                self.alone[key] = frozenset(other.extract_paths(name, fixed, sorted(self._may_store(name)),
-                                                                without_return=True)["outputs"])
+                alone = other.extract_paths(name, fixed, sorted(self._may_store(name)), without_return=True)
+                self.alone[key] = frozenset([*alone["outputs"], *alone["scratch"]])
             except Refused:
                 self.alone[key] = None
         return loose if self.alone[key] is None else self.alone[key]
@@ -579,8 +586,13 @@ class CFile:
         writable = {p.name for p in ps if not p.const}
         if outputs is not None and not set(outputs) <= writable:
             raise Refused(f"{name} cannot write to {', '.join(sorted(set(outputs) - writable))}, expected as output")
+        self.unset = frozenset(self.scratch.get(name, ()))
+        if wrong := self.unset - {p.name for p in ps if (p.struct or p.array) and not p.const}:
+            raise Refused(f"{name} cannot write to {', '.join(sorted(wrong))}, which is given as scratch")
+        if outputs is not None:
+            outputs = [x for x in outputs if x not in self.unset]
         self.expected = outputs
-        self.unexpected = frozenset() if outputs is None else frozenset(writable - set(outputs))
+        self.unexpected = frozenset() if outputs is None else frozenset(writable - set(outputs) - self.unset)
         for fn in self.opaque:
             if fn == name or fn in MATH or fn not in self.functions and fn not in self.prototypes:
                 raise Refused(f"{fn} cannot be opaque: it is not another function declared in the files")
@@ -591,7 +603,8 @@ class CFile:
         fixed: {int parameter: value}; outputs: the pointer parameters expected to be written, None for no check.
         "inputs": (parameter, members or indices read, nothing for a double); "names": the same as symbol names;
         "out_names", "out"; "outputs": the parameters written; "assumes": pairs of parameters that must not overlap;
-        "defines": the -D options; "cflags"; "fixed"."""
+        "defines": the -D options; "cflags"; "fixed"; "scratch": its parameters in `self.scratch`, which are in no other
+        list: Path.left has what a path wrote through them."""
         self.path_now, self.without_return = None, False
         self._set_up(name, fixed, outputs, ())
         result, outs = self._finish(name, [self._run(name)], [""])
@@ -630,6 +643,8 @@ class CFile:
         result, outs = self._finish(name, runs, [f" [path: {p.name()}]" for p in paths])
         for p, out in zip(paths, outs):
             p.out, p.out_names = out, tuple(result["out_names"])
+        for now, args in zip(paths, runs):
+            now.left = {k: v for p, a in zip(self.params(name), args) if p.name in self.unset for k, v in _left(p, a).items()}
         returns = self._returns(name)
         return {**result, "paths": paths, **({} if returns == "void" else {"returns": returns})}
 
@@ -642,13 +657,13 @@ class CFile:
             if p.struct:
                 args.append(Ref(fresh(p.struct, p.name, self.table, p.name if const else None), const))
             elif p.array:
-                args.append(Ref(Store(None, p.name, element=p.kind), const))
+                args.append(Ref(Store(None, p.name, element=p.kind, unset=p.name in self.unset), const))
             else:
                 args.append(cell(self.table.num(self.fixed[p.name]) if p.integer else self.table.var(p.name, p.kind), p.kind))
         if self._call(name, args, None) is not None and not self.without_return:
             raise Refused(f"{name} returns a value; only output through a pointer is read here")
         for p, a in zip(self.params(name), args):
-            for leaf, v in zip(leaves(p.struct), flat(a.store)) if p.struct else ():
+            for leaf, v in zip(leaves(p.struct), flat(a.store)) if p.struct and p.name not in self.unset else ():
                 if v is None:
                     raise Refused(f"{name} never sets {p.name}->{leaf}")
         return args
@@ -656,11 +671,13 @@ class CFile:
     def _finish(self, name: str, runs: list, labels: list) -> tuple[dict, list]:
         """Inputs and outputs over all paths, and the output nodes of each path in the order of out_names."""
         ps = self.params(name)
-        outputs = [p.name for p in ps if p.struct and not p.const and p.name not in self.unexpected]
+        outputs = [p.name for p in ps if p.struct and not p.const and p.name not in self.unexpected | self.unset]
         if len(outputs) > 1:
             raise Refused(f"{name} has more than one non-const pointer to a struct; at most one is expected")
         inputs, names, out_names, outs = [], [], [], [[] for _ in runs]
         for k, p in enumerate(ps):
+            if p.name in self.unset:
+                continue
             if p.struct:
                 members = leaves(p.struct)
                 if p.name not in outputs:
@@ -699,7 +716,8 @@ class CFile:
         order = [p.name for p in ps]
         assumes = [{"apart": sorted(pair, key=order.index), "why": why} for pair, why in self.assumes.items()]
         return {"parameters": order, "inputs": inputs, "names": names, "out_names": out_names, "assumes": assumes,
-                "defines": list(self.defines), "cflags": self.cflags, "fixed": dict(self.fixed), "outputs": outputs}, outs
+                "defines": list(self.defines), "cflags": self.cflags, "fixed": dict(self.fixed), "outputs": outputs,
+                "scratch": [x for x in order if x in self.unset]}, outs
 
     def _touch(self, store, node, write: bool):
         """Note an access to what a parameter of the function under study points to, for the overlap rule."""
@@ -752,6 +770,8 @@ class CFile:
         them, and a body that is read finds the element in the array itself, in C's order."""
         if fn in self.opaque:
             return f", and the body of {fn} is not read here"
+        if own := [x for x in names if x in self.scratch.get(fn, ())]:
+            return f", and {own[0]} is scratch"
         if store.struct or store.kind:
             return ", and it is not an array of numbers"
         if len(names) != 2:
@@ -847,8 +867,9 @@ class CFile:
                     raise Refused(f"{_where(st)}: how many elements {arg.text} has for the opaque {fn} is not known")
                 for i in range(max(sizes)):
                     if i not in a.store:  # the callee may read it, so it counts as an input
-                        a.store[i] = T.var(f"{a.store.root}[{i}]", p.kind)
-                        a.store.read.add(i)
+                        a.store[i] = None if a.store.unset else T.var(f"{a.store.root}[{i}]", p.kind)
+                        if not a.store.unset:
+                            a.store.read.add(i)
                 keys = [f"{arg.name}[{i}]" for i in range(max(sizes))]
                 arg.before = {m: a.store[i] for i, m in enumerate(keys)}
             if p.name not in written:
@@ -857,8 +878,11 @@ class CFile:
                 continue
             arg.after = {m: T.var(f"{label}.{arg.name}.{m}" if p.struct else f"{label}.{m}", kind)
                          for m, kind in (typed_leaves(p.struct) if p.struct else [(m, p.kind) for m in keys])}
+            new = list(arg.after.values())
+            if p.name in self.scratch.get(fn, ()):  # under names that no output has
+                arg.after = {scratch_name(m): x for m, x in zip(arg.before, new, strict=True)}
             writes.append((a.store, fresh(p.struct, a.store.root, T, f"{label}.{arg.name}") if p.struct
-                           else dict(enumerate(arg.after.values()))))
+                           else dict(enumerate(new))))
         for p, a in [*zip(ps, given)] * 2:  # reads and writes in any order: a written argument is apart from all others
             if isinstance(a, Ref):
                 self._touch(a.store, st, False)
@@ -1395,6 +1419,10 @@ class CFile:
         if ref.sizes and i >= min(ref.sizes):
             raise Refused(f"{_where(node)}: index {i} is outside {name}, declared with {min(ref.sizes)} elements")
 
+    def _is_scratch(self, store: Store, text: str) -> str:
+        return f": {text} is in {store.root}, which is scratch, so its value from before the call may not be used" \
+            if store.root in self.unset else ""
+
     def _may_write(self, ref: Ref, node):
         if ref.store.root in self.unexpected:
             raise Refused(f"{_where(node)}: write through {ref.store.root}, which is not expected as output")
@@ -1467,6 +1495,8 @@ class CFile:
             if write:
                 self._may_write(base, node)
             if not write and i not in base.store:  # not written yet, so this is the value from before the call
+                if base.store.unset:
+                    raise Refused(f"{_where(node)}: value read before it is set{self._is_scratch(base.store, _text(node))}")
                 base.store[i] = self.table.var(f"{base.store.root}[{i}]", base.store.element)
                 base.store.read.add(i)
             return base.store, i
@@ -1549,7 +1579,7 @@ class CFile:
                 or isinstance(node, c_ast.UnaryOp) and node.op == "*" and isinstance(node.expr, c_ast.ID):
             store, key = self._place(node, env)
             if store[key] is None:
-                raise Refused(f"{_where(node)}: value read before it is set")
+                raise Refused(f"{_where(node)}: value read before it is set" + self._is_scratch(store, _text(node)))
             if isinstance(store[key], dict):
                 raise Refused(f"{_where(node)}: a whole struct or array used as a number")
             self._touch(store, node, False)

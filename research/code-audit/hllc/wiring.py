@@ -105,6 +105,9 @@ def reading_of(m, d, folder):
                 _at(J, piece, axis)
     except Refused as e:                            # a wrong index often leaves an element of the flux unset
         raise Refused("; ".join([*_wrong_integers(J), str(e)])) from e
+    whole = gate.whole(f.table, entry, J["pieces"])
+    if f.scratch and (why := pc.not_set(f.table, entry, J["pieces"])) and whole[0] is None:
+        raise Refused(f"{why}; and not shown by joining all paths: {whole[1]}")
     where = os.path.join(folder, f"d{d}")
     first = compiled(m, E["function"], entry["fixed"], os.path.join(where, "reading"), entry["paths"][0].out_names,
                      entry["outputs"])
@@ -112,11 +115,11 @@ def reading_of(m, d, folder):
     J["commands"] = {}
     for name, flags in (("audited", audited_flags(m)), ("IEEE", ieee.ieee_flags(audited_flags(m)))):
         J["code"][name], J["commands"][name] = rebuilt(first, os.path.join(where, name), flags)
-    J["gate"] = gate.Gate(m, E, entry, os.path.join(where, "gate"), f.table, *gate.whole(f.table, entry, J["pieces"]),
+    J["gate"] = gate.Gate(m, E, entry, os.path.join(where, "gate"), f.table, *whole,
                           names=J["names"], first=first)
     flags = {*m["cfile"].cflags, *(m["build"] or ())}
     used = {f.table.nodes[i][0] for p in entry["paths"] for i in f.table.reach(p.out)}
-    used |= {f.table.nodes[i][0] for rs in J["pieces"].values() for r in rs for p in r["paths"] for i in f.table.reach(p.out)}
+    used |= {f.table.nodes[i][0] for rs in J["pieces"].values() for r in rs for p in r["paths"] for i in f.table.reach([*p.out, *p.left.values()])}
     J["either zero"] = "-fno-signed-zeros" in flags or bool(used & {"fmin", "fmax", "fminf", "fmaxf"})
     J["test"] = None
     if T := P.get("vacuum_test"):
@@ -232,14 +235,14 @@ def same(J, x, y):
 
 
 def _piece(J, function, result, values):
-    """({output: value}, number of the path taken) of a piece at these inputs."""
+    """({output: value}, number of the path taken) of a piece at these inputs. With what it wrote in its scratch parameters."""
     key = function, tuple(result["fixed"].items()), tuple(sorted(values.items()))
     if key not in J["cache"]:
         hit, memo = b.classify(J["table"], result["paths"], values)
         if len(hit) != 1:
             raise Refused(f"{function}: {len(hit)} paths are taken at one input")
         p = result["paths"][hit[0]]
-        J["cache"][key] = dict(zip(p.out_names, b.numbers(J["table"], p.out, values, memo))), hit[0]
+        J["cache"][key] = dict(zip([*p.out_names, *p.left], b.numbers(J["table"], [*p.out, *p.left.values()], values, memo))), hit[0]
     return J["cache"][key]
 
 
@@ -291,7 +294,7 @@ def joined(J, env, wires=None, route=None, entry=None, seen=None):
                 seen.append(hits[-1])
             if piece == "estimator":
                 given_est = values
-                est = {J["m"]["pieces"]["estimator"]["out"][x]: v for x, v in out.items()}
+                est = {role: out[x] for x, role in J["m"]["pieces"]["estimator"]["out"].items() if x in out}
             for name, (symbol, before) in after.items():
                 if name in out:
                     env2[t.nodes[symbol][1]] = out[name]

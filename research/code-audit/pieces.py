@@ -13,7 +13,7 @@ from collections import Counter
 
 import branches
 from creader import MAX_PATHS
-from cvalues import LEAVES, SINGLE, Comparison, Path, Refused, Table, place
+from cvalues import LEAVES, SINGLE, Comparison, Path, Refused, Table, place, scratch_name
 
 INFIX = {"+": "({} + {})", "-": "({} - {})", "*": "({} * {})", "/": "({} / {})", "neg": "(-{})"}
 INFIX |= {"+f": "({} +f {})", "-f": "({} -f {})", "*f": "({} *f {})", "/f": "({} /f {})", "negf": "(-{})"}  # in float
@@ -60,6 +60,9 @@ def _bind(table: Table, call, result: dict, so_far: dict) -> tuple[dict, dict]:
         if not a.after:
             continue
         for (k, symbol), v in zip(a.after.items(), a.before.values(), strict=True):
+            if name in result["scratch"]:
+                after[scratch_name(name + k[len(scratch_name(a.name)):])] = symbol, now(v)
+                continue
             struct = next(iter(a.before)).startswith(a.name + ".")
             k = k if struct else name + k[len(a.name):]
             after[k if name in result["outputs"] else f"unwritten {name}.{k}"] = symbol, now(v)
@@ -81,6 +84,36 @@ def read_pieces(cfile, caller: dict, outputs: dict) -> dict:
         if fixed not in [r["fixed"] for r in done]:
             done.append(cfile.extract_paths(c.function, fixed, outputs.get(c.function), without_return=True))
     return out
+
+
+def not_set(table: Table, caller: dict, pieces: dict) -> str:
+    """Where a path of the caller, or a piece that it calls, uses a number that may not be set; "" if nowhere.
+
+    A piece that writes a number on some of its paths only leaves the old one on the others. Which paths go together is
+    not looked at, so this can name a place that no state reaches, and never misses one."""
+    def uses(path, more=()):
+        return table.variables([*path.out, *more, *(x for c, _ in path.conditions for x in (c.left, c.right)),
+                                *(x for _, x in path.needs)])
+
+    for path in caller["paths"]:
+        maybe = set()  # symbols of the cut that may not be set
+        for call in path.calls:
+            at = f"{call.function} at {place(call.line, call.file)}"
+            for r in pieces[call.function]:
+                numbers = {name: a.value for name, a in zip(r["parameters"], call.arguments)}
+                if any(table.nodes[numbers[k]] != ("num", v) for k, v in r["fixed"].items()):
+                    continue
+                given, after = _bind(table, call, r, {})
+                for v in sorted(set().union(*(uses(p, p.left.values()) for p in r["paths"]))):
+                    if given.get(v) is None or table.variables([given[v]]) & maybe:
+                        return f"{at} uses {v}, which may not be set there"
+                for k, (symbol, before) in after.items():
+                    if not all(k in p.out_names or k in p.left for p in r["paths"]) \
+                            and (before is None or table.variables([before]) & maybe):
+                        maybe |= table.variables([symbol])
+        if bad := uses(path) & maybe:
+            return f"{', '.join(sorted(bad))} is used and may not be set [path: {path.name()}]"
+    return ""
 
 
 def compose(table: Table, caller: dict, pieces: dict, limit: int = MAX_PATHS) -> dict:
@@ -109,15 +142,15 @@ def compose(table: Table, caller: dict, pieces: dict, limit: int = MAX_PATHS) ->
                     if p.calls:
                         raise Refused(f"{at}: its piece has opaque calls itself; compose that first")
                     inside = {}
-                    for i in table.reach([*p.out, *(x for c, _ in p.conditions for x in (c.left, c.right)),
-                                          *(x for _, x in p.needs)]):
+                    for i in table.reach([*p.out, *p.left.values(),
+                                          *(x for c, _ in p.conditions for x in (c.left, c.right)), *(x for _, x in p.needs)]):
                         op, v, *_ = table.nodes[i]
                         if op != "var":
                             continue
                         if given.get(v) is None:
                             raise Refused(f"{at}: the piece reads {v}, which is not given")
                         inside[i] = given[v]
-                    out = dict(zip(p.out_names, table.substitute(p.out, inside), strict=True))
+                    out = dict(zip([*p.out_names, *p.left], table.substitute([*p.out, *p.left.values()], inside), strict=True))
                     if not out.keys() <= after.keys():
                         raise Refused(f"{at}: the piece writes {sorted(out.keys() - after.keys())}, which the cut does not have")
                     new.append(([*conditions, *_put(table, own, cut), *_put(table, p.conditions, inside)],
@@ -131,8 +164,10 @@ def compose(table: Table, caller: dict, pieces: dict, limit: int = MAX_PATHS) ->
             cut = {k: v for k, v in cut.items() if v is not None}  # not set by the callee
             own = len(path.needs)
             needs[:own] = [(k, table.substitute([x], cut)[0]) for k, x in needs[:own]]
+            left = dict(zip(path.left, table.substitute(list(path.left.values()), cut)))
+            left = {k: x for k, x in left.items() if not any("#" in v for v in table.variables([x]))}  # the others are not set
             done.append(Path(conditions + _put(table, path.conditions[start:], cut), needs, lines,
-                             table.substitute(path.out, cut), path.out_names, [], known, path.loose | loose))
+                             table.substitute(path.out, cut), path.out_names, [], known, path.loose | loose, left))
     done.sort(key=lambda p: [not taken for _, taken in p.conditions])  # the order in which the reader meets them
     for p in done:
         left = {v for v in table.variables([*p.out, *(x for c, _ in p.conditions for x in (c.left, c.right))]) if "#" in v}

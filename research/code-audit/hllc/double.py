@@ -226,7 +226,7 @@ def _double_paths(table, paths):
 
     return [replace(p, conditions=[(replace(c, left=view(c.left), right=view(c.right)), taken) for c, taken in p.conditions],
                     needs=[(kind, view(n)) for kind, n in p.needs], out=[view(n) for n in p.out],
-                    calls=[call(c) for c in p.calls]) for p in paths]
+                    calls=[call(c) for c in p.calls], left={k: view(n) for k, n in p.left.items()}) for p in paths]
 
 
 # the comparison ------------------------------------------------------------------------------------------------------

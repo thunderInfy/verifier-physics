@@ -147,7 +147,7 @@ def rational(text, where):
 
 def bind(cfile, what, spec, state, flux, directions):
     """One function: {"function", "inputs": {symbol of the reader: role}, "outputs": [parameters],
-    "out": {output name of the reader: role}, "direction", "transverse": parameter or None, "directions": the values that the
+    "out": {output name of the reader: role}, "scratch": [parameters], "direction", "transverse": parameter or None, "directions": the values that the
     direction argument has for axis 0 and 1, None if there is no such argument}. directions: the pair of the entry function."""
     keys(spec, {"function", "arguments", "absent", "state", "flux"} | ({"returns"} if what == "vacuum_test" else set())
          | ({"directions"} if what != "entry" else set()), {"function", "arguments"}, what)
@@ -167,7 +167,7 @@ def bind(cfile, what, spec, state, flux, directions):
         bad(f"{what}.arguments: expected names and roles")
     params = {p.name: p for p in cfile.params(fn)}
     wanted_in, wanted_out = ROLES[what]
-    out = {"function": fn, "inputs": {}, "outputs": [], "out": {}, "direction": None, "transverse": None}
+    out = {"function": fn, "inputs": {}, "outputs": [], "out": {}, "scratch": [], "direction": None, "transverse": None}
     used, roles, groups, kinds = set(), [], {}, {}
     stored, unclear = cfile.stores(fn)
 
@@ -187,12 +187,29 @@ def bind(cfile, what, spec, state, flux, directions):
             bad(f"{what}: {symbol} is used in a way that leaves open whether the function writes it, it cannot be {role!r}")
         out["out" if is_output else "inputs"][name] = role
 
+    def parameter(key):
+        return key if key in params else key.split(".")[0].split("[")[0]
+
     for key, role in arguments.items():
-        base = key if key in params else key.split(".")[0].split("[")[0]
+        base = parameter(key)
         if base not in params:
             bad(f"{what}: {fn} has no argument {key!r}")
         p = params[base]
         used.add(base)
+        if role == "scratch":
+            if what == "vacuum_test":
+                bad(f"{what}: {key} cannot be 'scratch': the vacuum test writes nothing")
+            if key != base or [parameter(k) for k in arguments].count(base) > 1:
+                bad(f"{what}: 'scratch' is a role for the whole argument {base}, not for a part of it")
+            if not (p.struct or p.array):
+                bad(f"{what}: {key} is passed by value, so the function can leave nothing in it; it cannot be 'scratch'")
+            if p.const:
+                bad(f"{what}: {key} is const, so the function only reads it; it is an input and cannot be 'scratch'")
+            if base not in stored and base not in unclear:
+                bad(f"{what}: {fn} never writes to {key}; it is an input (\"other\", if it has no role of its own) and cannot be "
+                    "'scratch'")
+            out["scratch"].append(base)
+            continue
         is_output = role.split(".")[0] in wanted_out
         if base in kinds and kinds[base] != is_output:
             bad(f"{what}: {base} has both roles that are read and roles that are written")
@@ -346,6 +363,7 @@ def load(path: str) -> dict:
         if spec == "none":
             bad(f"pieces: {name} cannot be \"none\"")
         out["pieces"][name] = bind(cfile, name, spec, state, flux, d)
+    cfile.scratch = {x["function"]: frozenset(x["scratch"]) for x in (out["entry"], *out["pieces"].values()) if x["scratch"]}
     names = [x["function"] for x in (out["entry"], *out["pieces"].values())]
     if len(set(names)) != len(names):
         bad(f"one function has two jobs: {names}")

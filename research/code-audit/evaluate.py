@@ -49,7 +49,8 @@ class Compiled:
     outputs: the names the formulas claim to be the outputs. `call` returns those, followed by everything else behind a
     non-const pointer that the function changed; with None it returns all outputs. Whatever is not an input in env is NaN,
     so a read or a write that the reader missed is a disagreement. fixed: values of the int parameters. writes: the
-    parameters that are outputs ("outputs" of the reader), None for every struct behind a non-const pointer."""
+    parameters that are outputs ("outputs" of the reader), None for every struct behind a non-const pointer. What a function
+    leaves in a scratch parameter (`scratch` of the reader) is not an output: `call` does not give it, `filled` does."""
 
     def __init__(self, cfile: CFile, functions: list[str], checks: list[str], build_dir: str, extra=(), outputs=None,
                  fixed=None, writes=None):
@@ -60,13 +61,15 @@ class Compiled:
         lines += ["#define main original_main", f'#include "{cfile.sources[home]}"', "#undef main"]
         self.may_be_unset = set()
         self.floats = {}  # function: names of the inputs that are floats
+        self.scratch = {}  # function: names of the numbers behind its scratch parameters
         self.slots = {}  # function: (names of the inputs, names of the outputs), in the order of the wrapper
         for fn in functions + checks:
             decl, call, after, names, out_names = [], [], [], [], []
             self.floats[fn] = set()
             for k, p in enumerate(cfile.params(fn)):
                 a = f"audit_{k}"
-                output = p.struct and not p.const and (writes is None or p.name in writes)
+                scratch = p.name in cfile.scratch.get(fn, ())
+                output = p.struct and not p.const and not scratch and (writes is None or p.name in writes)
                 if p.integer:
                     call.append(f"(int){(fixed or {})[p.name]}LL")
                     continue
@@ -88,8 +91,10 @@ class Compiled:
                     decl.append(f"  {{ {kind} v = audit_in[{j}]; __builtin_memcpy((void *)&{x}, &v, sizeof v); }}")
                 names += here
                 self.floats[fn].update(v for v, kind in zip(here, kinds) if kind == "float")
-                if output or p.array:
+                if output or p.array or scratch:
                     self.may_be_unset.update(here)
+                if scratch:
+                    self.scratch.setdefault(fn, []).extend(here)
                 if not p.const:
                     after += [f"  audit_out[{j}] = {x};" for j, x in enumerate(places, len(out_names))]
                     out_names += there
@@ -128,9 +133,18 @@ class Compiled:
         if self.outputs is None:
             return list(out)
         before, after = dict(zip(names, given)), dict(zip(out_names, out))
-        changed = [x for v, x in after.items() if v not in self.outputs
+        changed = [x for v, x in after.items() if v not in self.outputs and v not in self.scratch.get(fn, ())
                    and struct.pack("d", x) != struct.pack("d", before.get(v, NAN))]
         return [after.get(v, NAN) for v in self.outputs] + changed
+
+    def filled(self, fn: str, env: dict, filling: float) -> tuple[dict, dict]:
+        """A call with every number of the scratch parameters set to `filling`: ({name: number} of everything else behind the
+        non-const pointers, the same of the scratch)."""
+        out_names, mine = self.slots[fn][1], self.scratch.get(fn, ())
+        out = (ctypes.c_double * len(out_names))()
+        getattr(self.lib, "audit_" + fn)(self._in(fn, {**env, **dict.fromkeys(mine, filling)}), out)
+        after = dict(zip(out_names, out))
+        return {v: x for v, x in after.items() if v not in mine}, {v: after[v] for v in mine}
 
     def check(self, fn: str, env: dict) -> bool:
         return bool(getattr(self.lib, "audit_" + fn)(self._in(fn, env)))

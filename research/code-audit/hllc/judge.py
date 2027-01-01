@@ -35,6 +35,7 @@ import proofs as P
 import reading
 import records
 import runs
+import scratch
 import speeds
 import wiring
 import witness
@@ -190,6 +191,12 @@ def judge_direction(m, d, build, memory=None):
         why = message or f"not audited: {m['entry']['function']}: {S['refused']['entry']}"
         return {"direction": d, "refused": S["refused"] if S else {}, "notes": S["notes"] if S else [],
                 "verdicts": {n: unknown(n, why) for n in TITLES}}
+    if scratch.parameters(m):
+        filled, message = searched(lambda: scratch.check(m, S, build), "the calls with filled scratch parameters")
+        if message:
+            S["refused"]["scratch"] = message
+            return {"direction": d, "refused": S["refused"], "notes": S["notes"], "verdicts": {n: unknown(n, f"not audited: {message}") for n in TITLES}}
+        S["notes"] += scratch.notes(m, filled)
     J = {"S": S, "m": m, "out": {}, "proofs": {}, "notes": list(S["notes"]), "seconds": Counter(), "peak": Counter()}
     memory = {"known": {}, "first": None} if memory is None else memory
     tell = memory.get("tell") or (lambda *_: None)

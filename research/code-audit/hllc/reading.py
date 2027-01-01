@@ -5,6 +5,7 @@ A path here is a dict: conds [(op, left, right, text)] with op as it holds on th
 the order of `names`), route "hllc" (the estimator was called) or "vacuum", at (how many conditions come before that call),
 symbols {role: node} of the estimator's outputs, bases (what pow is applied to), est (which reading of the estimator belongs to it).
 """
+import pieces as pc
 import reals as R
 from cvalues import Refused, exact_path, exact_view, place
 from mapping import axis_of, integers
@@ -87,6 +88,7 @@ def read(m, d):
         for c in (c for p in r["paths"] for c in p.calls if c.result is not None):
             raise Refused(f"{place(c.line, c.file)}: the number that the estimator {est} returns is used; only the speeds "
                           "that it writes through its pointers are read here")
+        _scratch_of_estimator(S, r, est)
         S["raw"]["entry"] = r
     except Refused as e:
         S["refused"]["entry"] = str(e)
@@ -114,6 +116,23 @@ def read(m, d):
         S["paths"].append(q)
     S["arguments"] = _arguments(S, take, est)
     return S
+
+
+def _scratch_of_estimator(S, r, est):
+    """Refuses an entry function that uses what the estimator leaves in a scratch parameter: the proofs and the searches know
+    the estimator by its speeds only. And a cut call of the estimator that may use a number which is not set."""
+    f, t = S["cfile"], S["table"]
+    if not f.scratch:
+        return
+    mine = {t.nodes[x][1]: n for p in r["paths"] for c in p.calls if c.function == est for a in c.arguments
+            if set(a.after) - set(a.before) for n, x in a.after.items()}
+    for p in r["paths"]:
+        used = t.variables([*p.out, *(x for c, _ in p.conditions for x in (c.left, c.right)), *(x for _, x in p.needs)])
+        if x := sorted(used & mine.keys()):
+            raise Refused(f"the entry function uses what the estimator {est} leaves in {mine[x[0]]}; only the speeds that it returns are "
+                          "read here")
+    if "estimator" in S["raw"] and (why := pc.not_set(t, r, {est: [S["raw"]["estimator"]]})):
+        raise Refused(why)
 
 
 def _given(a):
