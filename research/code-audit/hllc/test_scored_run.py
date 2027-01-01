@@ -126,7 +126,8 @@ def test_a_normal_end(tmp_path):
     assert a["peak_resident_kb"] > 1000 and a["begin"] <= a["end"] and len(a["load at begin"]) == len(a["load at end"]) == 3
     assert all(a[k] for k in ("machine", "system", "python", "compiler", "sympy", "pycparser")) and a["swap"] == []
     assert {x[3] for x in p.times()} == {"4"}                   # the record will say how many ran side by side
-    assert p.files()["a01"] == {"state": "finished", "attempts": ["1: finished"], "record": "attempts/a01.1.json", s.NO_MEMORY: [], s.SAFETY: []}
+    assert p.files()["a01"] == {"state": "finished", "attempts": ["1: finished"], "record": "attempts/a01.1.json", s.BLOCKED: {},
+                                s.NO_MEMORY: [], s.SAFETY: []}
     assert (p.run / "attempts" / "a01.1.log").read_text() == "a line of the judge\n"
     assert "started" in next((p.run / "kernel").glob("*.log")).read_text()
 
@@ -139,13 +140,13 @@ def test_a_second_start_begins_nothing_that_has_ended(tmp_path):
     assert {f: f.read_bytes() for f in (p.run / "attempts").iterdir()} == old and len(old) == 9
 
 
-def test_an_exit_with_1_is_not_audited_and_not_run_again(tmp_path):
+def test_an_exit_with_1_gives_no_complete_record_and_is_not_run_again(tmp_path):
     p = Place(tmp_path, a01={"do": "exit"}, a02={"do": "half"})
     assert p.go() == 0
     x = p.files()["a01"]
-    assert x["state"] == "not audited" and "exit code 1" in x["why"] and "the mapping is wrong: no such field" in x["why"]
+    assert x["state"] == "no complete record" and "exit code 1" in x["why"] and "the mapping is wrong: no such field" in x["why"]
     x = p.files()["a02"]                                        # exit code 0, but the record says that it is not complete
-    assert x["state"] == "not audited" and "exit code 0 and no complete record" in x["why"]
+    assert x["state"] == "no complete record" and "exit code 0 and no complete record" in x["why"]
     assert p.attempts("a01") == ["a01.1.run.json"] and p.attempts("a02") == ["a02.1.run.json"]
 
 
@@ -155,7 +156,7 @@ def test_a_kill_without_a_rerun(tmp_path, kb, why):
     p = Place(tmp_path, a01=[{"do": "die"} | ({} if kb is None else {"kb": kb}), OK])
     assert p.go() == 0
     x = p.files()["a01"]
-    assert x["state"] == "not audited" and why in x["why"] and p.attempts("a01") == ["a01.1.run.json"]
+    assert x["state"] == "no complete record" and why in x["why"] and p.attempts("a01") == ["a01.1.run.json"]
     assert p.entry("a01")["signal"] == "SIGKILL" and p.record("a01")["complete"] is False
     assert (p.entry("a01")["kernel"] is None) == (kb is None)
 
@@ -180,7 +181,7 @@ def test_the_rerun_stands_also_if_it_is_killed(tmp_path):
     p = Place(tmp_path, a01={"do": "die", "kb": 2000})
     assert p.go() == 0 and p.go() == 0
     assert p.attempts("a01") == ["a01.1.run.json", "a01.2.run.json"]
-    assert p.files()["a01"]["state"] == "not audited" and "rerun alone" in p.files()["a01"]
+    assert p.files()["a01"]["state"] == "no complete record" and "rerun alone" in p.files()["a01"]
 
 
 def test_never_more_than_four(tmp_path):
@@ -270,7 +271,7 @@ def test_a_kernel_log_that_cannot_be_read_after_the_start(tmp_path):
     p = Place(tmp_path, a01=[{"do": "die", "kb": 2000}, OK], a02={"do": "end", "seconds": 0.5})
     assert p.go(kernel=Kernel(p, lambda n: n > 2)) == 0         # the check and the first summary can read it
     x = p.files()["a01"]
-    assert x["state"] == "not audited" and "the kernel log could not be read" in x["why"] and x["attempts"] == ["1: killed"]
+    assert x["state"] == "no complete record" and "the kernel log could not be read" in x["why"] and x["attempts"] == ["1: killed"]
     assert p.files()["a02"]["state"] == "finished"
     assert "started" in next((p.run / "kernel").glob("*.log")).read_text()                      # the last one saved stays
     for name in ("progress", "summary.txt"):
@@ -308,6 +309,25 @@ def test_the_summary_names_limits_that_were_met(tmp_path):
     x = p.files()["a01"]
     assert x[s.NO_MEMORY] == ["direction 0 (ii-a)", "direction 0 H1"] and x[s.SAFETY] == ["direction 0 random states"]
     assert p.attempts("a01") == ["a01.1.run.json"] and s.SAFETY in (p.run / "summary.txt").read_text()
+
+
+def test_the_summary_says_what_blocks_each_direction(tmp_path):
+    def file(*why):
+        return {"do": "end", "directions": [{"direction": d, "verdicts": {}, **({} if x is None else {"blocked": x})} for d, x in enumerate(why)]}
+    path, long = "(ii-a): not hit: path 7", "(ii-d): " + "x" * 500
+    p = Place(tmp_path, one=file([], [path]), both=file([path, long], [long]), none=file([], []), refused=file(None), failed={"do": "exit"})
+    assert p.go() == 0
+    x = p.files()
+    assert {k: v.get(s.BLOCKED) for k, v in x.items()} == {
+        "one": {"0": [], "1": [path]}, "both": {"0": [path, long], "1": [long]}, "none": {"0": [], "1": []}, "refused": {"0": None}, "failed": None}
+    assert {v["state"] for k, v in x.items() if k != "failed"} == {"finished"}            # BLOCKED changes neither the state nor the attempts
+    assert all(len(v["attempts"]) == 1 for v in x.values())
+    lines = (p.run / "summary.txt").read_text().splitlines()
+    after = {k: lines[i + 1] for k in x for i, y in enumerate(lines) if y.startswith(f"{k}: finished")}
+    cut = long[:200] + " ..."
+    assert after == {"one": f"    BLOCKED: direction 1 by {path}", "both": f"    BLOCKED: direction 0 by {path}; {cut} | direction 1 by {cut}",
+                     "none": "    BLOCKED: in no direction", "refused": "    BLOCKED: direction 0 not known, the record has no list of what blocks it"}
+    assert sum("BLOCKED" in y for y in lines) == 4              # a file without a complete record has no such line
 
 
 def gone(pid):
@@ -364,13 +384,13 @@ def test_a_second_cut_ends_the_attempts(tmp_path):
     cut_in_the_middle(p, "a02", 2)
     assert p.go() == 0 and p.go() == 0
     x = p.files()["a02"]
-    assert x["state"] == "not audited" and "cut off 2 times" in x["why"] and x["attempts"] == ["1: cut off", "2: cut off"]
+    assert x["state"] == "no complete record" and "cut off 2 times" in x["why"] and x["attempts"] == ["1: cut off", "2: cut off"]
     assert [y.split(",")[0] for y in x[s.CUT_OFF]] == ["attempt 1", "attempt 2"] and all("begun 2" in y and "found 2" in y for y in x[s.CUT_OFF])
     assert x["partial records"] == ["attempts/a02.1.json", "attempts/a02.2.json"]
 
 
 @pytest.mark.parametrize("steps, states, state", [
-    ([{"do": "wait"}, {"do": "die", "kb": 2000}, {"do": "wait"}, OK], ["cut off", "killed", "cut off"], "not audited"),
+    ([{"do": "wait"}, {"do": "die", "kb": 2000}, {"do": "wait"}, OK], ["cut off", "killed", "cut off"], "no complete record"),
     ([{"do": "die", "kb": 2000}, {"do": "wait"}, OK], ["killed", "cut off", "finished"], "finished")])
 def test_a_cut_of_the_rerun_alone(tmp_path, steps, states, state):
     """It counts like every other: the second one of a file ends its attempts, the first one does not."""
@@ -408,7 +428,7 @@ def test_a_restart_is_refused_while_the_kernel_log_cannot_be_read(tmp_path):
     assert p.entry("a02")["state"] == "runs" and p.attempts("a02") == ["a02.1.run.json"]
 
 
-@pytest.mark.parametrize("kb, state", [(s.SMALL, "not audited"), (2000, "finished")])
+@pytest.mark.parametrize("kb, state", [(s.SMALL, "no complete record"), (2000, "finished")])
 def test_a_restart_after_the_kernel_killed_the_judge(tmp_path, kb, state):
     """Runner and judge both ended, but the kernel log tells that memory ended the judge: the rule for kills, not the one for restarts."""
     p = Place(tmp_path, a01=OK, a02=[{"do": "wait"}, OK])

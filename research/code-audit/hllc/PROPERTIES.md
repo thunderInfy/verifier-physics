@@ -1158,16 +1158,18 @@ types are Python's own: with gmpy2 an allocation that fails aborts the process a
 For each file the record also has how many paths were hit, shown empty, and neither, summed over directions and pieces.
 
 *Rule for scored runs.*
+- A file is *audited* if it has a complete record AND is not BLOCKED, whatever it is blocked by. One blocked direction is enough: the
+  file is then not audited, and what each direction showed is listed apart.
 - UNKNOWN by the limit of memory: no rerun.
-- The whole judge was killed on a file: the file is not audited, and there is no rerun. The one exception: the kernel log shows an
-  out-of-memory kill of the judge AND gives the judge's own resident size as below 6 GB. Then there is one rerun, alone on the
-  machine. If the size is not in the log, there is none.
+- The whole judge was killed on a file: no complete record, so not audited, and there is no rerun. The one exception: the kernel log
+  shows an out-of-memory kill of the judge AND gives the judge's own resident size as below 6 GB. Then there is one rerun, alone on
+  the machine. If the size is not in the log, there is none.
 - The result of the rerun stands, whatever it is. Both are kept.
-- The judge ends by itself without a complete record: the file is not audited, and there is no rerun.
+- The judge ends by itself without a complete record: so the file is not audited, and there is no rerun.
 - A file that is not audited, for whatever reason, stays in the denominator. It counts as not caught and is never left out of the rate.
 - A file is cut off when the runner or the machine stops before the judge ends, and the kernel log shows no out-of-memory kill of the
-  judge. Cut off once, it runs again from its beginning. Cut off a second time, for whatever reason, it is not audited, with no further
-  attempt. The cuts are counted over all attempts of the file, the rerun alone included.
+  judge. Cut off once, it runs again from its beginning. Cut off a second time, for whatever reason, it has no complete record,
+  so it is not audited, with no further attempt. The cuts are counted over all attempts of the file, the rerun alone included.
 - The summary gives each cut with its times: when the attempt began, and when the next start of the runner found it cut off. The runner
   is never stopped by hand to get a new attempt.
 - The partial record of every cut attempt is kept and published beside the full one. If it had decided a verdict that the full record
@@ -1176,10 +1178,12 @@ For each file the record also has how many paths were hit, shown empty, and neit
   stands.
 - Swap space that appears during a run, or can no longer be read: no new file is begun, and the running ones finish.
 - The kernel log of every scored run is kept. If it cannot be read while judges run, they go on: the last saved log stays and the runner
-  tries again. If it cannot be read for five minutes after a kill, the file is not audited, with this reason, and there is no rerun.
+  tries again. If it cannot be read for five minutes after a kill, the file has no complete record, so it is not audited,
+  with this reason, and there is no rerun.
 
-`scored_run.py` runs a list of files by these rules, and `test_scored_run.py` tests it with a small stand-in for the judge. The
-denominator is not its work: its summary names the files that are not audited.
+`scored_run.py` runs a list of files by these rules, and `test_scored_run.py` tests it with a small stand-in for the judge. Its
+summary names the files without a complete record, and for each other file the directions that are BLOCKED and by what. It does not
+decide which files are *audited*, and the denominator is not its work.
 
 *Measured, after the code was written.* How far above the soft limit the process got before it was stopped, with soft limits of
 0.5 and 1 GB: 34 MB while a polynomial grew, 40 to 55 MB while a list of lists grew, and 390 and 650 MB while one list was

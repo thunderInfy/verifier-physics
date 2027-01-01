@@ -16,16 +16,18 @@ No file of an attempt is ever written by another one. A new start of the runner 
 
 What an attempt can come to:
   finished   exit code 0 and a complete record.
-  failed     the judge ended by itself without that. Not audited, no rerun.
-  killed     a signal ended it. Not audited, no rerun, with one exception: the kernel log shows an out-of-memory kill of this process
-             and its resident size, below 6 GB. Then there is one rerun, alone, after all other files. Its result stands.
+  failed     the judge ended by itself without that: no complete record, and no rerun.
+  killed     a signal ended it: no complete record, and no rerun, with one exception: the kernel log shows an out-of-memory kill of
+             this process and its resident size, below 6 GB. Then there is one rerun, alone, after all other files. Its result stands.
   cut off    the runner itself ended (say, the machine stopped) before the judge did, and the kernel log shows no out-of-memory kill of
              the judge. This says nothing about the judge or the file: the file runs again from its beginning. After a second cut, counted
-             over all its attempts, it is not audited. The summary names every cut, and each verdict that the partial record had
-             decided and the full one gives otherwise.
+             over all its attempts, it has no complete record. The summary names every cut, and each verdict that the partial record
+             had decided and the full one gives otherwise.
 While judges run, a kernel log that cannot be read does not end the runner: the last saved one stays, and the next summary tries again.
 After a kill the runner tries for some minutes; if the log stays unreadable, that is the reason, and there is no rerun.
-Exit code: 0 if every file has ended, audited or not; 2 if the runner refuses to go on; 3 if it stopped early because swap appeared.
+The summary says which files have a complete record, and in which directions such a file is BLOCKED and by what. It does not decide
+which files are audited: that takes a complete record that is not BLOCKED (PROPERTIES.md).
+Exit code: 0 if every file has ended, with or without a complete record; 2 if the runner refuses to go on; 3 if it stopped early because swap appeared.
 """
 import argparse
 import ctypes
@@ -52,6 +54,7 @@ FINISHED, FAILED, KILLED, CUT, RUNS = "finished", "failed", "killed", "cut off",
 ALONE = "alone, after an out-of-memory kill"
 NO_MEMORY, SAFETY = "UNKNOWN by a memory limit, no rerun", "scan met its safety stop, no rerun"
 CUT_OFF = "cut off by the end of the runner"
+BLOCKED = "BLOCKED"
 OTHERWISE = "decided otherwise in a partial record"
 CUTS = 2                                        # so many cuts of one file end its attempts
 
@@ -154,6 +157,18 @@ def named(record):
             if s.get("stopped at time limit"):
                 scans.append(f"direction {d['direction']} {s['scan']}")
     return {NO_MEMORY: memory, SAFETY: scans}
+
+
+def blocked(record):
+    """{direction: what blocks it}, as the record says it. None: the direction has no such list, since the judge refused to read it."""
+    return {str(d["direction"]): d.get("blocked") for d in record.get("directions", [])}
+
+
+def blocked_line(found, most=200):
+    """One line for summary.txt; summary.json has the full texts."""
+    by = [f"direction {d} by " + "; ".join(x if len(x) <= most else x[:most] + " ..." for x in why) for d, why in found.items() if why]
+    by += [f"direction {d} not known, the record has no list of what blocks it" for d, why in found.items() if why is None]
+    return " | ".join(by) or "in no direction"
 
 
 def verdicts(record):
@@ -376,6 +391,7 @@ class Run:
         lines = [f"judge {self.commit} tree {self.tree}"] + ([f"the kernel log could not be read, {self.unsaved}"] if self.unsaved else [])
         for name, x in files.items():
             lines.append(f"{name}: {x['state']} ({', '.join(x['attempts']) or 'no attempt'})" + (f": {x['why']}" if "why" in x else ""))
+            lines += [f"    {BLOCKED}: {blocked_line(x[BLOCKED])}"] if BLOCKED in x else []
             lines += [f"    {k}: {x[k]}" for k in (CUT_OFF, OTHERWISE, "rerun alone", NO_MEMORY, SAFETY) if x.get(k)]
         replace(os.path.join(self.where, "summary.txt"), "\n".join(lines) + "\n")
 
@@ -389,13 +405,13 @@ class Run:
         if last["state"] == FINISHED:
             record = f"{self.base(name, last['attempt'])}.json"
             full = read(record)
-            x |= {"record": os.path.relpath(record, self.where), **named(full)}
+            x |= {"record": os.path.relpath(record, self.where), BLOCKED: blocked(full), **named(full)}
             if other := [f"attempt {a['attempt']}, {y}" for a in cut for y in otherwise(read(f"{self.base(name, a['attempt'])}.json") or {}, full)]:
                 x[OTHERWISE] = other
         elif ahead is not None:
             x["state"] = "waits for its rerun alone" if ahead else "cut off, waits for its new start"
         elif last["state"] != RUNS:
-            x |= {"state": "not audited", "why": f"cut off {len(cut)} times, no further attempt" if last["state"] == CUT else last["reason"]}
+            x |= {"state": "no complete record", "why": f"cut off {len(cut)} times, no further attempt" if last["state"] == CUT else last["reason"]}
         if cut:
             x[CUT_OFF] = [f"attempt {a['attempt']}, begun {a['begin']}, found {a['found']}" for a in cut]
             x["partial records"] = [f"attempts/{name}.{a['attempt']}.json" for a in cut if os.path.exists(f"{self.base(name, a['attempt'])}.json")]
