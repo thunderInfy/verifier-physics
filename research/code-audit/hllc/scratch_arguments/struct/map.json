@@ -1,0 +1,37 @@
+{
+  "file": "face.c",
+  "sources": ["estimate.c"],
+  "include": ["."],
+  "entry": {
+    "function": "face",
+    "arguments": {"ql": "left", "qr": "right", "dim": "direction", "at": "position", "w": "scratch",
+                  "ratio": "scratch", "out": "flux"}
+  },
+  "state": {"rho": "rho", "u[0]": "u0", "u[1]": "u1", "p": "p"},
+  "flux": {"f[0]": "rho", "f[1]": "m0", "f[2]": "m1", "f[3]": "E"},
+  "directions": [0, 1],
+  "pieces": {
+    "estimator": {
+      "function": "estimate",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction", "sl": "SL", "sm": "S*", "sr": "SR",
+                    "span": "scratch"}
+    },
+    "sampler": {
+      "function": "sample",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction", "at": "position", "sl": "SL", "sm": "S*",
+                    "sr": "SR", "ratio": "scratch", "out": "flux"}
+    },
+    "vacuum_test": {
+      "function": "empties",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction"},
+      "returns": "1=vacuum"
+    },
+    "vacuum_solution": {
+      "function": "vacuum",
+      "arguments": {"ql": "left", "qr": "right", "dim": "direction", "at": "position", "w": "scratch",
+                    "out": "flux"}
+    }
+  },
+  "g": "5/3",
+  "floors": "none"
+}
