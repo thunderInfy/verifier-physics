@@ -1498,7 +1498,7 @@ What this gives up: a wrong border that is off by less than about 2^-20 is not c
 the two cannot be told apart at the border, and it is a remark.
 
 **Limits.** If the code calls its estimator before its vacuum test, the reading has no separate vacuum route, and the search is skipped. An early return for a
-supersonic state before the estimator counts as the vacuum route here. Such states are right, but they use up part of the 200. Only sound speeds
+supersonic state before the estimator counts as the vacuum route here. In a right file their flux is right, but they use up part of the 200. Only sound speeds
 that are rational can be judged exactly, so only those are drawn. V5 stays a FACT.
 
 **The roles of the vacuum test.** No verdict uses them, so they are checked by calling the compiled test alone and comparing it with the route. States close to
