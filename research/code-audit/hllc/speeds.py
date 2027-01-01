@@ -19,7 +19,7 @@ import witness
 import zeros
 from pieces import text
 from reading import inputs
-from textbook import ACCEPTED, VARIANTS, Adaptive, Estimate, Rarefactions, Shocks, T, crossed, estimate, in_pressure, in_speeds
+from textbook import ACCEPTED, VARIANTS, Adaptive, Estimate, Rarefactions, Shocks, T, crossed, estimate
 
 EACH = 12                     # sample states per path of the estimator
 ZEROS = clock.SEARCH          # seconds for the search for exact zeros
@@ -216,15 +216,20 @@ def readings(J, S, given):
     return out, zero
 
 
-def further(S, rs, ids, pair):
-    """The states given to `readings` that are not samples, on these paths, where the speeds are pair(L, R, g). For witnesses only."""
+def others(S, rs):
+    """The states given to `readings` that are not samples: (inputs at position 0, WL, WR)."""
     seen = {(r["WL"], r["WR"]) for r in rs}
     for env, WL, WR in S.get("given", ()):
-        if (WL, WR) in seen or not (WL[3] > 0 and WR[3] > 0):
-            continue
-        seen.add((WL, WR))
+        if (WL, WR) not in seen and WL[3] > 0 and WR[3] > 0:
+            seen.add((WL, WR))
+            yield {n: Q(0) if S["map"]["entry"]["inputs"].get(n) == "position" else x for n, x in env.items()}, WL, WR
+
+
+def further(S, rs, ids, pair):
+    """The states given to `readings` that are not samples, on these paths, where the speeds are pair(L, R, g). For witnesses only."""
+    for env, WL, WR in others(S, rs):
         try:
-            r = read_at(S, {n: Q(0) if S["map"]["entry"]["inputs"].get(n) == "position" else x for n, x in env.items()}, WL, WR)
+            r = read_at(S, env, WL, WR)
         except ZeroDivisionError:
             continue
         if r and r["id"] in ids and agrees(S, r, pair):
@@ -323,25 +328,181 @@ def after_clip(f):
             ("outputs S* and SL", lambda L, R_, g: (star(L, R_, *cut(L, R_, g)), cut(L, R_, g)[1]))]
 
 
-def _ratio(self, L, R_, g):
-    """q with the test right and the other side's pressure in the ratio."""
-    p = self.pressure(L, R_, g)
-    return tuple(Q(1) if p <= own else self.root(1 + (g + 1) / (2 * g) * (p / other - 1))
-                 for own, other in ((L[2], R_[2]), (R_[2], L[2])))
+# One swap in the speeds: PROPERTIES.md, (ii-d). A place is a part of a formula in which a quantity stands once for the left
+# side and once for the right. There the two are exchanged, or one side uses the other side's value.
+LETTERS = {0: ("rhoL", "rhoR"), 1: ("uL", "uR"), 2: ("pL", "pR"), 3: ("aL", "aR"), "q": ("qL", "qR"),
+           "w": ("the left weight", "the right weight"), "state": ("the left state", "the right state")}
+BOTH, LEFT, RIGHT = "both", "left", "right"
+ONE_SIDE, ALL_SIDES = (LEFT, RIGHT), (BOTH, LEFT, RIGHT)
 
 
-LETTER = {0: "rhoL and rhoR", 1: "uL and uR", 2: "pL and pR", 3: "aL and aR"}
+def named(i, side, place):
+    left, right = LETTERS[i]
+    if side == BOTH:
+        return f"{'left and right state' if i == 'state' else f'{left} and {right}'} in {place}"
+    return f"{right} in place of {left} in {place}" if side == LEFT else f"{left} in place of {right} in {place}"
+
+
+def sided(L, R_, i, side):
+    """The two sides as a place with this swap sees them. i: an entry, the last one for "q" and "w", or the whole side.
+    side: "both" exchanges, "left": the left side has the right side's value, "right": the other way round."""
+    X, Y = (R_, L) if i == "state" else crossed(L, R_, len(L) - 1 if i in ("q", "w") else i)
+    return X if side != RIGHT else L, Y if side != LEFT else R_
+
+
+class _Places:
+    """A pressure estimate in which each place asks `see` for the two sides. Goes before the class of the estimate."""
+    swap = {}                                     # {place: (letter, side)}
+    kind = Estimate
+
+    def see(self, place, L, R_):
+        return sided(L, R_, *self.swap[place]) if place in self.swap else (L, R_)
+
+    def outer(self, L, R_, g):
+        qL, qR = self.factors(L, R_, g)
+        L, R_ = self.see("SL, SR", (*L, qL), (*R_, qR))
+        return L[1] - L[3] * L[4], R_[1] + R_[3] * R_[4]
+
+    def factors(self, L, R_, g):
+        p = self.pressure(L, R_, g)
+        return tuple(Q(1) if p <= t[2] else self.root(1 + (g + 1) / (2 * g) * (p / r[2] - 1))
+                     for t, r in zip(self.see("the test of q only", L, R_), self.see("the ratio of q only", L, R_), strict=True))
+
+    def linear(self, L, R_):
+        return self.kind.linear(self, *self.see("the linearised pressure", L, R_))
+
+    def branch(self, L, R_):
+        if "the choice of the branch" not in self.swap:
+            return self.kind.branch(self, L, R_)
+        p = self.linear(L, R_)
+        return estimate("", self.kind, linear=lambda *_: p).branch(*self.see("the choice of the branch", L, R_))
+
+    def pressure(self, L, R_, g):
+        L, R_ = self.see("the pressure", L, R_)
+        if self.swap.keys() & RAREFACTION_PLACES.keys():
+            z = (g - 1) / (2 * g)
+            m, k = z.numerator, z.denominator
+            A, B = self.see("the numerator of the pressure", L, R_)
+            C, D = self.see("the denominator of the pressure", L, R_)
+            top = A[3] + B[3] - (g - 1) / 2 * (B[1] - A[1])
+            return self.root(top / (C[3] / self.root(C[2], m, k) + D[3] / self.root(D[2], m, k)), k, m) if top > 0 else Q(0)
+        if self.swap.keys() & SHOCK_PLACES.keys():
+            p = max(self.linear(L, R_), self.floor)
+            a, b = (self.weight(K, p, g) for K in self.see("the weights", L, R_))
+            A, B = self.see("the weighted sum", (*L, a), (*R_, b))
+            C, D = self.see("the sum of the weights", (*L, a), (*R_, b))
+            return max((A[4] * A[2] + B[4] * B[2] - (R_[1] - L[1])) / (C[4] + D[4]), Q(0))
+        return self.kind.pressure(self, L, R_, g)
+
+
+def with_swap(kind, place, i, side, **methods):
+    """The estimate of this class with one swap."""
+    return type("Estimate", (_Places, kind), {"name": "", "kind": kind, "swap": {place: (i, side)}, **methods})()
+
+
+# {place: {letter: sides}}. What is left out equals an entry that is there, or is no swap of one side: PROPERTIES.md, (ii-d).
+SPEED_PLACES = {"SL, SR": {"state": ALL_SIDES, 1: ALL_SIDES, 3: ALL_SIDES, "q": ONE_SIDE},
+                "the test of q only": {2: ALL_SIDES}, "the ratio of q only": {2: ALL_SIDES}}
+MEANS = {0: ONE_SIDE, 2: ONE_SIDE, 3: ONE_SIDE, "state": ONE_SIDE}
+PRESSURE = {"the pressure": {0: ALL_SIDES, 1: (BOTH,), 2: ALL_SIDES, 3: ALL_SIDES, "state": ONE_SIDE}}
+RAREFACTION_PLACES = {"the numerator of the pressure": {3: ONE_SIDE},
+                      "the denominator of the pressure": {3: ONE_SIDE, "state": ONE_SIDE}}
+SHOCK_PLACES = {"the weights": {0: ALL_SIDES, 2: ALL_SIDES, "state": ONE_SIDE},
+                "the weighted sum": {2: ALL_SIDES, "w": ONE_SIDE}, "the sum of the weights": {"w": ONE_SIDE}}
+
+
+OF_THE_OUTPUTS = "SL, SR", "SL", "SR", "the estimate", "the one-sided terms"
 
 
 def _pressures(kind):
     """[(name, estimate)]: one swap inside the pressure of an estimate of this class."""
-    out = [(f"{LETTER[i]} in the pressure", estimate("", kind, pressure=in_pressure(i, kind))) for i in range(4)]
-    if issubclass(kind, Shocks):
-        out += [(f"{LETTER[i]} in the weights", estimate("", kind, pressure=textbook._shocks(i))) for i in (0, 2)]
-    if issubclass(kind, (Shocks, Adaptive)):
-        out.append(("uL and uR in the linearised pressure", estimate(
-            "", kind, linear=lambda self, L, R_: kind.linear(self, *crossed(L, R_, 1)))))
-    return out
+    places = {**PRESSURE}
+    if kind.pressure is Rarefactions.pressure:                # no rho in it, and p stands in the denominator only
+        places |= RAREFACTION_PLACES | {"the pressure": {1: (BOTH,), 2: ALL_SIDES, 3: ALL_SIDES, "state": ONE_SIDE}}
+    elif kind.pressure is Shocks.pressure:
+        places |= SHOCK_PLACES | {"the linearised pressure": {1: (BOTH,), **MEANS}}
+    elif issubclass(kind, Adaptive):
+        places |= {"the linearised pressure": {1: (BOTH,), **MEANS}, "the choice of the branch": {2: ONE_SIDE}}
+    return [(named(i, side, place), with_swap(kind, place, i, side))
+            for place, letters in places.items() for i, which in letters.items() for side in which]
+
+
+def _adaptive():
+    """[(name, estimate)]: the swaps of the two branches of the adaptive estimate."""
+    a, b = Adaptive.parts
+    out = [("the rarefaction branch and the shock branch", estimate("", Adaptive, parts=(b, a)))]
+    for i, which in {1: (BOTH,), **MEANS}.items():            # most codes compute the linearised pressure once and use it as p0
+        out += [(named(i, side, "the linearised pressure and in p0 of the shock branch"), with_swap(
+            Adaptive, "the linearised pressure", i, side, parts=(a, with_swap(Shocks, "the linearised pressure", i, side))))
+                for side in which]
+    out += [(f"{name}, in the rarefaction branch", estimate("", Adaptive, parts=(x, b))) for name, x in _pressures(Rarefactions)]
+    return out + [(f"{name}, in the shock branch", estimate("", Adaptive, parts=(a, x))) for name, x in _pressures(Shocks)]
+
+
+def _roe_with(see, L, R_, g, einfeldt=False):
+    """The Roe average (u, a), or Einfeldt's (u, d), in which the places ask `see` for the two sides."""
+    x = textbook.root(L[0] / R_[0])
+    wL, wR = x / (1 + x), 1 / (1 + x)
+    A, B = see("the mean velocity", (*L, wL), (*R_, wR))
+    u = A[4] * A[1] + B[4] * B[1]
+    if einfeldt:
+        A, B = see("the mean of a^2", (*L, wL), (*R_, wR))
+        y = A[4] * (A[3] * A[3]) + B[4] * (B[3] * B[3]) + wL * wR * ((R_[1] - L[1]) * (R_[1] - L[1])) / 2
+    else:
+        A, B = see("the mean enthalpy", L, R_)
+        H = sum(w * (K[3] * K[3] / (g - 1) + K[1] * K[1] / 2) for w, K in ((wL, A), (wR, B)))
+        y = (g - 1) * (H - u * u / 2 + wL * wR * (symbolic.ACROSS[-1] * symbolic.ACROSS[-1]) / 2)
+    if isinstance(y, Q) and y < 0:
+        raise NegativeRoot("the formula with the swap takes the root of a negative number")
+    return u, textbook.root(y)
+
+
+def _min_max(see, L, R_, g):
+    (A, B), (C, D) = see("SL", L, R_), see("SR", L, R_)
+    return min(A[1] - A[3], B[1] - B[3]), max(C[1] + C[3], D[1] + D[3])
+
+
+def _average(einfeldt):
+    def outer(see, L, R_, g):
+        u, a = _roe_with(see, L, R_, g, einfeldt)
+        return u - a, u + a
+    return outer
+
+
+def _one_sided_and_roe(see, L, R_, g):
+    u, a = _roe_with(see, L, R_, g)
+    A, B = see("the one-sided terms", L, R_)
+    return min(A[1] - A[3], u - a), max(B[1] + B[3], u + a)
+
+
+VELOCITY = {"the mean velocity": {1: ALL_SIDES, "w": ONE_SIDE}}
+ROE = {**VELOCITY, "the mean enthalpy": {1: ALL_SIDES, 3: ONE_SIDE}}
+PLAIN = {  # name: (the formula by places, {place: {letter: sides}}, the same for the whole estimate)
+    "one-sided": (None, {}, {1: ONE_SIDE, 3: ONE_SIDE, "state": ONE_SIDE}),
+    "min/max": (_min_max, {"SL": {1: ALL_SIDES, 3: ALL_SIDES, "state": (LEFT,)},      # the other state left alone: a bound
+                           "SR": {1: ALL_SIDES, 3: ALL_SIDES, "state": (RIGHT,)}},    # of another accepted estimate
+                {1: ONE_SIDE, 3: ONE_SIDE}),
+    "Roe average": (_average(False), ROE, {1: ONE_SIDE}),
+    "Einfeldt": (_average(True), {**VELOCITY, "the mean of a^2": {3: ONE_SIDE, "w": ONE_SIDE}}, {}),
+    "one-sided and Roe": (_one_sided_and_roe, {**ROE, "the one-sided terms": {1: ALL_SIDES, 3: ALL_SIDES, "state": ALL_SIDES}},
+                          {1: ONE_SIDE, 3: ONE_SIDE}),
+    "one wave": (None, {}, {1: ONE_SIDE, 3: ONE_SIDE, "state": ONE_SIDE}),
+}
+
+
+def _plain_swaps(e):
+    """[(name, pair)] for an estimate that is not built on a pressure."""
+    f, (by_place, places, whole) = e.outer, PLAIN[e.name]
+    out = [(named(i, BOTH, "the estimate"), lambda L, R_, g, i=i: f(*crossed(L, R_, i), g)) for i in range(4)]
+    out += [(named(i, side, "the estimate"), lambda L, R_, g, i=i, side=side: f(*sided(L, R_, i, side), g))
+            for i, which in whole.items() for side in which]
+
+    def at(place, i, side):
+        def see(here, L, R_):
+            return sided(L, R_, i, side) if here == place else (L, R_)
+        return lambda L, R_, g: by_place(see, L, R_, g)
+    return out + [(named(i, side, place), at(place, i, side))
+                  for place, letters in places.items() for i, which in letters.items() for side in which]
 
 
 def swaps(e):
@@ -352,22 +513,12 @@ def swaps(e):
            ("outputs S* and SL", lambda L, R_, g: (star(L, R_, *f(L, R_, g)), f(L, R_, g)[1])),
            ("left and right state at the entry of the estimator", lambda L, R_, g: f(R_, L, g))]
     if not e.name.startswith("pressure"):
-        return out + [(f"{LETTER[i]} in the estimate", lambda L, R_, g, i=i: f(*crossed(L, R_, i), g)) for i in range(4)]
+        return out + _plain_swaps(e)
     kind = type(e)
-    more = [("left and right state in SL, SR", dict(outer=textbook._states_in_speeds)),
-            ("uL and uR in SL, SR", dict(outer=in_speeds(1))), ("aL and aR in SL, SR", dict(outer=in_speeds(3))),
-            ("qL and qR", dict(factors=lambda self, L, R_, g: Estimate.factors(self, L, R_, g)[::-1])),
-            ("pL and pR in the test of q only", dict(factors=textbook._q_test)),
-            ("pL and pR in the ratio of q only", dict(factors=_ratio))]
-    out += [(name, estimate("", kind, **how).outer) for name, how in more]
-    out += [(name, x.outer) for name, x in _pressures(kind)]
-    if kind is Adaptive:
-        a, b = Adaptive.parts
-        out.append(("the rarefaction branch and the shock branch", estimate("", kind, parts=(b, a)).outer))
-        out += [(f"{name}, in the rarefaction branch", estimate("", kind, parts=(x, b)).outer)
-                for name, x in _pressures(Rarefactions)]
-        out += [(f"{name}, in the shock branch", estimate("", kind, parts=(a, x)).outer) for name, x in _pressures(Shocks)]
-    return out
+    out.append(("qL and qR", estimate("", kind, factors=lambda self, L, R_, g: Estimate.factors(self, L, R_, g)[::-1]).outer))
+    out += [(named(i, side, place), with_swap(kind, place, i, side).outer)
+            for place, letters in SPEED_PLACES.items() for i, which in letters.items() for side in which]
+    return out + [(name, x.outer) for name, x in _pressures(kind) + (_adaptive() if kind is Adaptive else [])]
 
 
 def constants(S):
@@ -409,6 +560,11 @@ def agrees(S, r, pair):
             return close((r["SL"], r["SR"]), pair(r["L"], r["R"], S["g"]))
     except ZeroDivisionError:
         return False
+
+
+def fits(S, rs, pair):
+    """Are the outputs these at every sample? Stops at the first where they are not."""
+    return all(agrees(S, r, pair) or tie(r) for r in rs)
 
 
 def matched(S, rs, pair):
@@ -707,7 +863,7 @@ def textbook_flux(S, pair):
 
 def name_estimate(S, rs):
     """The candidates that agree at every sample."""
-    return [c for c in candidates() if not matched(S, rs, c[1])[1]]
+    return [c for c in candidates() if fits(S, rs, c[1])]
 
 
 def judge_estimate(J, S, rs, seconds=60):
@@ -752,19 +908,54 @@ def one_swap(S, rs):
     out = []
     for known, pair, base, _, cut in candidates():
         good, bad = matched(S, rs, pair)
-        rest = [r for r in rs if r["id"] in bad]
+        rest = sorted((r for r in rs if r["id"] in bad), key=lambda r: r["WL"] == r["WR"])    # equal states fit most
         choices = [(name, clip(f) if cut else f) for name, f in swaps(base)]
         if cut:
             choices += [("the two bounds of the clip", wrong_clip(base.outer)), *after_clip(base.outer)]
-        out += [(name, f, base, cut, pair, bad, (known, i)) for i, (name, f) in enumerate(choices) if not matched(S, rest, f)[1]]
-    return sorted(out, key=lambda x: len(x[5]))
+        out += [(name, f, base, cut, pair, bad, (known, i)) for i, (name, f) in enumerate(choices) if fits(S, rest, f)]
+    return sorted(elsewhere(S, rs, out), key=lambda x: len(x[5]))
+
+
+def wider(S, r, pair):
+    """Are the outputs at least as far out as those of the formula without the swap?"""
+    try:
+        with symbolic.across(r["WR"][2] - r["WL"][2]):
+            SL, SR = pair(r["L"], r["R"], S["g"])
+    except ZeroDivisionError:
+        return False
+    return r["SL"] <= SL + CLOSE * (1 + abs(SL)) and r["SR"] >= SR - CLOSE * (1 + abs(SR))
+
+
+def elsewhere(S, rs, found):
+    """Those of `found` that also fit at the states given to `readings` that are not samples. A path keeps few samples, and the
+    list is long: a formula must not be named because it happens to fit at the few that are kept.
+
+    And without the swaps of one side of SL and SR on paths where the speeds are nowhere closer together than without the swap:
+    `if (uR - aR < SL) SL = uR - aR;` has the right state in SL on one path, and is a minimum over more bounds."""
+    if not found:
+        return found
+    ids, more = set().union(*(x[5] for x in found)), []
+    for env, WL, WR in others(S, rs):
+        try:
+            r = read_at(S, env, WL, WR)
+        except ZeroDivisionError:
+            continue
+        if r and r["id"] in ids:
+            more.append(r)
+    out = []
+    for x in found:
+        here = [r for r in more if r["id"] in x[5]]
+        one_side = " in place of " in x[0] and x[0].rpartition(" in ")[2] in OF_THE_OUTPUTS
+        if fits(S, here, x[1]) and not (one_side and all(wider(S, r, x[4]) for r in [*here, *(r for r in rs if r["id"] in x[5])])):
+            out.append(x)
+    return out
 
 
 def _one_swap(J, S, rs, seconds):
-    fits = one_swap(S, rs)
-    if not fits:
+    found = one_swap(S, rs)
+    if not found:
         return None
-    name, f, base, cut, right, bad, place = fits[0]
+    name, f, base, cut, right, bad, place = found[0]
 
     def equal(k, swapped):
         return prove_pair(J, S, k, place if swapped else place[0], f if swapped else right, seconds)
@@ -772,10 +963,10 @@ def _one_swap(J, S, rs, seconds):
     shown = {k: equal(k, True) for k in bad} | {
         k: "equal" if "equal" in (equal(k, True), equal(k, False)) else "open" for k in missing}
     done = sum(x in ("equal", "empty") for x in shown.values())
-    also = [f"{x[0]} in \"{x[2].name}\"" for x in fits[1:] if len(x[5]) == len(bad)]
+    also = [f"{x[0]} in \"{x[2].name}\"" for x in found[1:] if len(x[5]) == len(bad)]
     said = (f"one swap: {name}, in \"{base.name}{', clipped at zero' if cut else ''}\", on paths {sorted(k[1] for k in bad)} "
             f"(the formula with the swap fits at every state tried; proved over the reals on {done} of {len(shown)} paths)"
-            + (f". The same numbers: {'; '.join(also[:3])}" if also else ""))
+            + (f". The same numbers: {'; '.join(also)}" if also else ""))
     out = {"name": name, "pair": right, "base": base, "clipped": cut, "swaps covered": True}
     found = find_witness(J, S, [r for r in rs if r["id"] in bad], textbook_flux(S, right))
     if not found:                                    # a path keeps few samples, and the flux need not change at any of them
@@ -988,8 +1179,11 @@ def speed_plants(J, S, rs, found):
             g = wrong_clip(base.outer) if f is None else clip(f) if found["clipped"] else f
 
             def formula(r, g=g):
-                with symbolic.across(r["WR"][2] - r["WL"][2]):
-                    a, c = g(r["L"], r["R"], S["g"])
+                try:
+                    with symbolic.across(r["WR"][2] - r["WL"][2]):
+                        a, c = g(r["L"], r["R"], S["g"])
+                except NegativeRoot:                    # the formula with the swap has no value here: nothing is planted
+                    return None
                 if close((a, c), (r["SL"], r["SR"])):   # no change of the speeds: the code's S* stays, whatever it is
                     return {x: r[x] for x in SPEEDS}
                 return {"SL": a, "SR": c, "S*": star(r["L"], r["R"], a, c)}
