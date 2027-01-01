@@ -17,6 +17,9 @@ Why no result can change: the gcd is unique up to its sign, which is taken as sy
 positive), and so are the quotients, which are all that the field keeps (`cancel`). They are made by the same division, so
 that even their terms come in the same order, unless sympy's first number was unlucky and it read a quotient off instead.
 One thing can differ: where sympy's method gave up (HeuristicGCDFailed), there may be an answer now.
+
+Importing this file replaces sympy's gcd over the integers for every user in the same process, not only for `reals.py`. They get
+the same answers, and an answer where sympy gave up.
 """
 import random
 
@@ -136,4 +139,5 @@ def cofactors(f, g):
     return h.mul_ground(number), a, b
 
 
+# For every user of sympy in this process. Where sympy gave up (HeuristicGCDFailed) there can now be an answer.
 PolyElement._gcd_ZZ = cofactors
