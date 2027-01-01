@@ -386,7 +386,7 @@ def test_the_all_n_answer_obeys_the_rule():
 
 
 def test_the_parametric_claim_obeys_the_rule(tmp_path):
-    record_ = json.loads(next((ROOT / "parametric").glob("*.json")).read_text())
+    record_ = json.loads((ROOT / "parametric/burgers-rusanov-monotone-sharp.json").read_text())
     spec = json.loads((ROOT / record_["spec"]).read_text())
     (tmp_path / "spec.json").write_text(json.dumps(put(spec, "pde.source", "-u")))
     row = parametric.check({**record_, "spec": str(tmp_path / "spec.json")})[1]["checks"][0]      # an absolute path
