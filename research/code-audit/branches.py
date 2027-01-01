@@ -24,12 +24,13 @@ import tempfile
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
+from itertools import islice
 
 import surfaces
 from algebra import Ring, Unsupported
 from creader import CFile, Path, describe
-from cvalues import beside, bounds, exact_path, has_float, narrow, place
-from evaluate import Compiled, Irrational, _run, exact
+from cvalues import beside, bounds, exact_path, has_float, narrow, place, rounded
+from evaluate import Compiled, Irrational, exact
 from plants import plant
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -50,20 +51,48 @@ def bits(x: float) -> bytes:
 
 
 # running paths on numbers ------------------------------------------------------------------------------------------
+class Known(dict):
+    """{node: value} for one input, which also remembers what `numbers` and `side` need not do again. Only they may write in it.
+
+    finite: how many entries, from the first, were found finite. An entry is never changed and a new one comes last, so
+    these stay finite. The count moves only when every entry is finite. So an inf, a NaN, or what was entered before an
+    error is looked at again at every later call: once C has met a bad value, each later question about this input raises
+    NotFinite, as when all entries are checked each time.
+    sides: {(left, right): side} of the comparisons made. The values are entries, so asking again gives the same side. It may
+    be given without looking only while all entries are known to be finite."""
+    __slots__ = ("finite", "sides")
+
+    def __init__(self):
+        super().__init__()
+        self.finite, self.sides = 0, {}
+
+
 def numbers(table, roots, env, memo) -> list[float]:
-    """Double arithmetic; memo keeps the nodes known for this input. NotFinite where C would meet inf or NaN."""
+    """Double arithmetic; memo keeps the nodes known for this input: a `Known`, or a dict, of which every entry is checked
+    each time. NotFinite where C would meet inf or NaN."""
     try:
-        out = _run(table, roots, env, True, val=memo)
+        out = rounded(table, roots, env, memo)
     except (ZeroDivisionError, ValueError, OverflowError):
         raise NotFinite from None
-    if not all(map(math.isfinite, memo.values())):
-        raise NotFinite
+    remembers = type(memo) is Known
+    new = len(memo) - memo.finite if remembers else len(memo)
+    if new:
+        if not all(map(math.isfinite, islice(reversed(memo.values()), new))):
+            raise NotFinite
+        if remembers:
+            memo.finite = len(memo)
     return out
 
 
 def side(table, c, env, memo) -> int:
-    a, b = numbers(table, [c.left, c.right], env, memo)
-    return 0 if a < b else 1 if a == b else 2
+    if type(memo) is not Known:
+        a, b = numbers(table, [c.left, c.right], env, memo)
+        return 0 if a < b else 1 if a == b else 2
+    key = c.left, c.right
+    if key not in memo.sides or memo.finite != len(memo):
+        a, b = numbers(table, key, env, memo)
+        memo.sides[key] = 0 if a < b else 1 if a == b else 2
+    return memo.sides[key]
 
 
 def follow(table, path: Path, env, memo):
@@ -78,7 +107,7 @@ def follow(table, path: Path, env, memo):
 
 def classify(table, paths, env):
     """(numbers of the paths whose conditions all hold, the known node values). NotFinite if C meets inf or NaN."""
-    memo: dict = {}
+    memo = Known()                                  # paths share most of their conditions: each comparison is made once
     hit = [k for k, p in enumerate(paths) if follow(table, p, env, memo)[1]]
     for k in hit:
         numbers(table, [n for _, n in paths[k].needs] + paths[k].out, env, memo)

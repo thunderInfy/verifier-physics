@@ -34,6 +34,8 @@ class Table:
         self.nodes: list[tuple] = []
         self.index: dict[tuple, int] = {}
         self.plain: dict[int, int] = {}  # node: the same in the exact view
+        self.steps: dict[int, tuple] = {}  # node: what `rounded` does for it, see `step`
+        self.plans: dict[tuple, list] = {}  # roots: the steps of every node they depend on
 
     def add(self, *node) -> int:
         if node not in self.index:
@@ -186,6 +188,72 @@ def _run(table: Table, roots, env: dict, rounded: bool, sides=None, val=None) ->
             else:
                 raise ValueError(op)
             val[i] = narrow(y) if single and rounded else y
+    return [val[r] for r in roots]
+
+
+def step(table: Table, i) -> tuple:
+    """(node, op, first and last argument, is it done in float). The value of a constant stands in place of its first argument.
+    One that its type cannot hold keeps its op: it has to fail when its turn comes, not here."""
+    op, *a = table.nodes[i]
+    single, op = op in SINGLE, SINGLE.get(op, op)
+    if op in ("num", "decimal"):
+        try:
+            return i, "constant", float(a[0]) if op == "num" else nearest(*a), None, False
+        except OverflowError:
+            pass
+    return i, op, a[0], a[-1], single
+
+
+def plan(table: Table, roots) -> list[tuple]:
+    """The step of every node the roots depend on, arguments first. Nodes are only ever added to a table and never changed, so
+    this holds for good."""
+    key = tuple(roots)
+    if key not in table.plans:
+        nodes = table.reach(key)
+        for i in nodes:
+            if i not in table.steps:
+                table.steps[i] = step(table, i)
+        table.plans[key] = [table.steps[i] for i in nodes]
+    return table.plans[key]
+
+
+def rounded(table: Table, roots, env: dict, val: dict) -> list:
+    """`_run` for the rounded view, for code that asks for the same roots at many inputs: the same operations in the same
+    order, so the same bits, the same new entries of val in the same order, and the same errors at the same place."""
+    for i, op, a, b, single in plan(table, roots):
+        if i in val:
+            continue
+        if op == "*":
+            y = val[a] * val[b]
+        elif op == "+":
+            y = val[a] + val[b]
+        elif op == "-":
+            y = val[a] - val[b]
+        elif op == "constant":
+            y = a
+        elif op == "var":
+            y = env[a]
+        elif op == "/":
+            y = val[a] / val[b]
+        elif op == "float":
+            y = narrow(val[a])
+        elif op == "sqrt":
+            y = math.sqrt(val[a])
+        elif op == "pow":
+            y = (LIBM.powf if single else LIBM.pow)(val[a], val[b])
+        elif op == "neg":
+            y = -val[a]
+        elif op == "fabs":
+            y = abs(val[a])
+        elif op == "fmin":
+            y = min(val[a], val[b])
+        elif op == "fmax":
+            y = max(val[a], val[b])
+        elif op in ("num", "decimal"):
+            y = float(a) if op == "num" else nearest(a, b)
+        else:
+            raise ValueError(op)
+        val[i] = narrow(y) if single else y
     return [val[r] for r in roots]
 
 

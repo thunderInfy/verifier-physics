@@ -269,7 +269,7 @@ def joined(J, env, wires=None, route=None, entry=None, seen=None):
         kind = route_of(J, p)
         if route and kind != route:
             continue
-        env2, memo, start, hits, est, got = dict(env), {}, 0, [], None, {}
+        env2, memo, start, hits, est, got = dict(env), b.Known(), 0, [], None, {}
         stop = False
         for n, c in enumerate(p.calls):
             if not (route and n == 0) and not _all(t, p.conditions[start:c.at], env2, memo):
@@ -314,7 +314,7 @@ def joined(J, env, wires=None, route=None, entry=None, seen=None):
 def _followed(t, path, values):
     """All conditions of the path hold, and no number on the way to them is inf or NaN."""
     try:
-        return b.follow(t, path, values, {})[1]
+        return b.follow(t, path, values, b.Known())[1]
     except b.NotFinite:
         return False
 

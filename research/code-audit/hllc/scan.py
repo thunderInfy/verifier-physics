@@ -127,7 +127,7 @@ class Scan:
         if self.runs == self.last:
             raise Enough
         self.runs += 1
-        at, memo = self.tree, {}
+        at, memo = self.tree, b.Known()
         try:
             env = self.env(L, W, uL, uR)
             while isinstance(at, dict):
@@ -148,7 +148,7 @@ class Scan:
 
     def sides(self, L, W):
         """The sides of the conditions without velocities."""
-        env, memo, out = self.env(L, W, 0.0, 0.0), {}, []
+        env, memo, out = self.env(L, W, 0.0, 0.0), b.Known(), []
         for c in self.still:
             try:
                 out.append(b.side(self.t, c, env, memo))

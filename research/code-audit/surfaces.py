@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from fractions import Fraction
 from itertools import product
+from math import gcd, lcm
 
 from algebra import Ring, Unsupported
 
@@ -121,31 +122,50 @@ def _atoms(ring, polys):
 
 
 def _linear(ring, rows) -> bool:
-    """True if the rows (polynomial, strict) contradict each other as linear statements about monomials."""
-    monos = {m for p, _ in rows for m in p if m}
-    rows = rows + [({m: Fraction(1)}, ring._msign(m, 1) == 2) for m in monos if ring._msign(m, 1)]
+    """True if the rows (polynomial, strict) contradict each other as linear statements about monomials.
+
+    A row may be multiplied by any positive number. We keep each one as {number of the monomial: integer} with no common
+    factor: two rows are multiples of each other exactly if these are equal, and integers are much faster than fractions.
+    The monomials are numbered in their order, so the choice of the next one to eliminate does not depend on this. The constant
+    term has the number -1."""
+    monos = sorted({m for p, _ in rows for m in p if m})
+    at = {(): -1, **{m: k for k, m in enumerate(monos)}}
+    todo = []
+    for p, strict in rows:
+        d = lcm(*(c.denominator for c in p.values()))
+        todo.append(({at[m]: c.numerator * (d // c.denominator) for m, c in p.items()}, strict))
+    todo += [({at[m]: 1}, ring._msign(m, 1) == 2) for m in monos if ring._msign(m, 1)]
     while True:
         best: dict = {}
-        for p, strict in rows:
-            lead = [abs(c) for m, c in sorted(p.items()) if m]
-            if not lead:
-                if p.get((), 0) < 0 or (strict and not p):
+        for p, strict in todo:
+            if not p or (len(p) == 1 and -1 in p):
+                if p.get(-1, 0) < 0 or (strict and not p):
                     return True
                 continue
-            key = frozenset((m, c / lead[0]) for m, c in p.items())
+            d = gcd(*p.values())
+            key = frozenset(p.items() if d == 1 else [(m, c // d) for m, c in p.items()])
             best[key] = best.get(key, False) or strict
         if not best or len(best) > 400:
             return False
-        rows = [(dict(k), s) for k, s in best.items()]
+        todo = [(dict(k), s) for k, s in best.items()]
         count: dict = {}
-        for p, _ in rows:
+        for p, _ in todo:
             for m, c in p.items():
-                if m:
+                if m >= 0:
                     count.setdefault(m, [0, 0])[c > 0] += 1
-        m = min(sorted(count), key=lambda m: count[m][0] * count[m][1])
-        up, down = [r for r in rows if r[0].get(m, 0) > 0], [r for r in rows if r[0].get(m, 0) < 0]
-        rows = [r for r in rows if m not in r[0]] + [
-            (ring.add(ring.scale(p, -q[m]), ring.scale(q, p[m])), s or u) for p, s in up for q, u in down]
+        m = min(count, key=lambda m: (count[m][0] * count[m][1], m))
+        up, down = [r for r in todo if r[0].get(m, 0) > 0], [r for r in todo if r[0].get(m, 0) < 0]
+        todo = [r for r in todo if m not in r[0]]
+        for p, s in up:
+            for q, u in down:
+                j, k = -q[m], p[m]
+                new = {n: c * j for n, c in p.items()}
+                for n, c in q.items():
+                    if total := new.get(n, 0) + c * k:
+                        new[n] = total
+                    else:
+                        new.pop(n, None)
+                todo.append((new, s or u))
 
 
 def _square_zero(ring, p):
