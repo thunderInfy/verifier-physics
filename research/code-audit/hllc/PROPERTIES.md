@@ -679,6 +679,62 @@ the code are compared with "Accepted speeds" below.
 zero exchanged (max for SL, min for SR). It may be on some paths only.
 Two swaps at once, or any other change, are "other speeds".
 
+*One side only.* **Added 1 January 2027, after a development file showed the gap** (the test of qR compared p* with pL; no
+formula of the list had that, and the verdict was "other speeds"). Where a quantity stands at a place once for the left wave
+and once for the right wave, one swap is either the exchange of the two, or one side using the other side's value. It is
+named so: "pL in place of pR in the test of q" is a mistake in the right wave. "Both sides" stays ONE swap. The places:
+
+| estimate | place | both sides or one side | one side only |
+|---|---|---|---|
+| every one with a pressure | SL, SR | u, a, the whole state (q exchanged: "qL and qR") | q |
+| | the test of q; the ratio in q | p | |
+| linearised | the pressure | rho, p, a | whole state |
+| two rarefactions | the pressure | p, a | whole state |
+| | its numerator; its denominator | | a; a, whole state |
+| two shocks | the pressure | rho, p, a | whole state |
+| | the weights | rho, p | whole state |
+| | the weighted sum; the sum of the weights | p; | weight; weight |
+| | the linearised pressure in p0 | | rho, p, a, whole state |
+| adaptive | both branches as above, each alone or both; the linearised pressure alone, or also as p0 | as above | as above |
+| | the choice of the branch | | p |
+| one-sided; one wave | the estimate | u, a | whole state |
+| min/max | the estimate | u, a | |
+| | SL; SR | u, a | the other wave's state as the own one |
+| Roe average | the estimate; the mean velocity | u | ; weight |
+| | the mean enthalpy | u | a |
+| Einfeldt | the mean velocity; the mean of a^2 | u; | weight; a, weight |
+| one-sided and Roe | the estimate; the one-sided terms | u, a; u, a, whole state | |
+| | the mean velocity; the mean enthalpy | u; u | weight; a |
+
+u both ways is in every pressure as before (uR - uL has its sign turned). The pressure is one quantity for both waves, so an
+exchange there stays one swap as it was. One-sided ones are in the list too: each of these letters stands there once per side,
+and a slip while the line for the right side is copied from the left one is the same slip as in q.
+
+*Not a swap of one side*, so "other speeds" or an accepted estimate:
+
+- A change that treats left and right alike, since it does not say which side is wrong: uL for uR in uR - uL gives 0 either way,
+  and rhoL for rhoR in the Roe weights gives the plain mean either way.
+- Speeds whose SL and SR are each that bound of an accepted estimate: min(uL - aL, uR - aR) with the left state used twice is
+  uL - aL.
+- On some paths only: another side's value in SL or SR that makes the two speeds nowhere closer together than without it.
+  `if (uR - aR < SL) SL = uR - aR;` has the right state in SL on one path, but it is a minimum over more bounds.
+
+*A longer list must not hit a correct file.* An accepted estimate that fits wins over every swap. A formula of the list that
+equals an accepted one is HARMLESS. Those that are equal to each other are all named. A formula has to fit at every state
+tried on its paths, the ones given to the judge included, not only at the samples. Then a FAULT still needs the proof and the
+witness in the compiled flux, as above.
+
+*Outside the list*, so "other speeds" with swaps NOT covered:
+
+- two different swaps at once, two different one-sided ones included (u and a of SL, without q);
+- rho or p of the other side inside the formula of a sound speed;
+- one occurrence of a letter that stands several times for one side at a place we do not split (rho a in the characteristic form);
+- whole enthalpies or the weights exchanged in the mean enthalpy of the Roe average: that needs uL and uR across the face, and
+  the list has their difference only;
+- swaps in an estimate that is not on the list, and the changes named under "Not a swap of one side".
+
+And no list can see the same state given to the estimator twice: every estimate then gives the one-sided speeds of that state.
+
 *Variants.* If the only difference is a known symmetric mean in the linearised pressure, the verdict is FACT "variant",
 named, and swaps are still looked for, in the formula with that mean.
 
@@ -724,7 +780,7 @@ in this list, because it cannot see a fault in the code.
 | wiring: any swap between the pieces, direction, sampling position | (i), (ii-b) |
 | two outputs of the estimator | (ii-c) and (ii-d); before S* is computed: (2) and (ii-d) only |
 | left and right state at the estimator's entry | (ii-c) (1), (ii-d) |
-| one quantity inside the estimator | (ii-d); some also (2), as a FACT |
+| one quantity inside the estimator, on both sides or on one side | (ii-d); some also (2), as a FACT |
 | the two bounds of a clip at zero | (ii-d), H8, H10; often also (2), as a FACT |
 | inside the sampler | H3, H5, H10 |
 | inside the vacuum test or solution | V1, V2, V5; see "Planted vacuum mistakes" |
@@ -747,7 +803,8 @@ the estimator changes the flux and is not seen:
 **Still not covered.**
 
 - Speed swaps on paths with "other speeds" or UNKNOWN.
-- Two swaps at once: they end as "other speeds". So does a swap in an estimate we did not list.
+- Two swaps at once: they end as "other speeds". So does a swap in an estimate we did not list, and what (ii-d) lists under
+  "Outside the list".
 - A mistake that turns one accepted estimate into another one everywhere.
 - Swaps inside the sampler are seen by H3, H5 and H10 (second table of "Planted swaps"). H3
   and H5 are faults only in G. Outside G a mismatch with the textbook formula is a FACT. The linearised pressure estimate
