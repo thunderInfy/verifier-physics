@@ -136,6 +136,51 @@ def test_other_formulas_are_proved_anew(tmp_path):
     assert not any("same as" in v for v in rows[1].values())
 
 
+@pytest.mark.parametrize("name", ["right", "wrong S*"])
+def test_a_first_direction_that_is_refused_leaves_nothing_to_take_over(tmp_path, monkeypatch, name):
+    """A refused scratch parameter ends a direction before anything is proved. The next one is judged as if it were the only one."""
+    monkeypatch.setattr(judge.scratch, "parameters", lambda m: ["one"])
+    monkeypatch.setattr(judge.scratch, "notes", lambda *_: [])
+    estimate, changes = (own.P, []) if name == "right" else FILES[name][:2]
+    m = mapping.load(str(own.solver(tmp_path / "s", own.c_file(estimate, *changes))))
+
+    def checked(m, S, build):
+        if S["axis"] == 0:
+            raise judge.Refused("a scratch value is used")
+        return {}
+    monkeypatch.setattr(judge.scratch, "check", checked)
+    memory, rows = {"known": {}, "first": None}, []
+    for n, (d, kept_here) in enumerate(((0, memory), (1, memory), (1, None))):
+        (tmp_path / str(n)).mkdir()
+        rows.append(judge.judge_direction(m, d, str(tmp_path / str(n)), kept_here))
+        if n == 0:
+            assert memory == {"known": {}, "first": None} and "a scratch value is used" in rows[0]["refused"]["scratch"]
+            assert {v["verdict"] for v in rows[0]["verdicts"].values()} == {"UNKNOWN"}
+    after, alone = ({(part, c): (v["verdict"], v["reason"]) for part in ("joining", "verdicts") for c, v in r[part].items()} for r in rows[1:])
+    assert after == alone and "VERIFIED" in {v for v, _ in after.values()}
+    assert (after["joining", ONE][0] == "FAULT") == (name == "wrong S*")
+
+
+def test_proofs_of_the_second_direction_are_not_taken_over_by_a_third(tmp_path, monkeypatch):
+    """Formulas A, B, A: what was proved for B is at hand when the third direction begins, and it is not for A."""
+    m, known, first, met = mapping.load(str(own.solver(tmp_path / "s", own.c_file(own.P)))), {}, None, []
+    signs = iter(["A", "B", "A", "A", None, None])
+    stop = {"verdict": "UNKNOWN", "reason": "", "skipped inputs": 0}
+
+    def wiring(J, *_):
+        met.append(J["shared"].get("proofs"))
+        J["shared"]["proofs"] = len(met)
+        return {c: dict(stop) for c in jj.CHECKS if c not in jj.SPEED_CHECKS}
+    monkeypatch.setattr(jj, "judge_speeds", lambda *_: ({c: dict(stop) for c in jj.SPEED_CHECKS}, next(signs)))
+    monkeypatch.setattr(jj, "judge_wiring", wiring)
+    for n in range(6):
+        (tmp_path / str(n)).mkdir()
+        of_speeds = jj.direction(m, 0, str(tmp_path / str(n)), 30, 30, known, first)[2]
+        first = first or of_speeds
+    assert met == [None, None, None, 3, None, None]
+
+
+
 @pytest.mark.parametrize("name", ["wrong S*", "0/0 at the speeds"])
 def test_every_witness_of_every_row(tmp_path, name):
     """The whole judge, as in a record: also the wiring and the properties, in both directions. The left star energy is wrong too."""

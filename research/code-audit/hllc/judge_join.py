@@ -231,8 +231,10 @@ def direction(m, d, folder, seconds=SECONDS, states=STATES, known=None, first=No
         known.setdefault("thresholds", {})[d] = J.get("thresholds", [])            # for the notes of the same direction
     if known is not None and "zeros" in S:
         known.setdefault("zeros", {})[d] = {n: S[n] for n in zeros.KEPT if n in S}      # for the hunts of the same direction
-    if not (first and of_speeds[1] == first[1]):     # a proof holds for another direction only if the formulas are the same
+    sign = of_speeds[1]                              # a proof holds for another direction only if the formulas are the same
+    if not (first and sign is not None and sign == first[1] == J["shared"].get("proofs of")):
         J["shared"].pop("proofs", None)
+    J["shared"]["proofs of"] = sign                  # with three directions the proofs at hand may be of the second one
     out = {**of_speeds[0], **judge_wiring(J, S, given, of_speeds[0]["(ii-c)(2)"]["verdict"] == "VERIFIED")}
     try:
         gates, undoubled = in_double(J, given)
