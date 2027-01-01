@@ -23,6 +23,7 @@ before = list(sys.path)
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import clock  # noqa: E402
 import fields_check  # noqa: E402
+import hunts  # noqa: E402
 import judge  # noqa: E402
 import judge_join  # noqa: E402
 import mapping  # noqa: E402
@@ -94,10 +95,12 @@ def test_growing_is_stopped_and_the_next_one_is_unharmed(run, small):
 
 def test_below_the_limit_nothing_happens(small):
     assert in_judge(lambda: grow(50)) == ("done", None)
+    assert in_judge(lambda: len([bytearray(b"x") * (50 * MB), signal.raise_signal(clock.TICK[0])])) == (2, None)       # a look for certain
 
 
 def test_no_stop_outside_a_step(small):
     assert grow(300) == "done"
+    look_above_the_limit()                                                   # the growth may end before a look sees it
 
 
 def test_the_inner_step_is_stopped_and_the_outer_one_goes_on(small):
@@ -201,31 +204,52 @@ def plain(r):
     return {n: {k: v for k, v in x.items() if k not in ("seconds", "peak_memory_mb")} for n, x in r["verdicts"].items()}
 
 
-def with_a_stop_in_h3(tmp_path, monkeypatch):
-    """(the verdicts of a direction, the same with a stop in the proof of H3 where the look falls, the texts of the stops)."""
-    m, proof, stopped, texts = mapping.load(MAP), proofs.h3, clock.stopped, []
+def look_above_the_limit():
+    """The tick of the timer, now, with a limit below what we have: `_look` raises in the step that called this. No other look sees
+    this limit, so how long a step takes does not matter. A tick of the timer itself in here stops at the same place."""
+    soft = clock.MEMORY.soft
+    try:
+        clock.MEMORY.soft = 1
+        signal.raise_signal(clock.TICK[0])
+    finally:
+        clock.MEMORY.soft = soft
+
+
+def with_a_stop(tmp_path, monkeypatch, module, name, after=False):
+    """(the verdicts of a direction, the same with a stop where `name` of the module is first called, the texts of the stops).
+    The first call in the proof of H3 counts or, with `after`, the first one when that proof has finished."""
+    m, proof, step, stopped, texts, armed = mapping.load(MAP), proofs.h3, getattr(module, name), clock.stopped, [], []
     (tmp_path / "a").mkdir()
     (tmp_path / "b").mkdir()
-    with clock.watched():
-        soft = clock.MEMORY.soft
-        good = judge.judge_direction(m, 0, tmp_path / "a")
 
-        def h3(S, *extra):
-            clock.MEMORY.soft = soft if extra else 1             # the proof of H1 is this one with a fact more
+    def h3(S, *extra):
+        if extra:                                                # the proof of H1 is this one with a fact more
             return proof(S, *extra)
+        armed.extend([1] * (not after))
+        r = proof(S)
+        armed[:] = [1] * after
+        return r
 
-        def and_back(e):
-            clock.MEMORY.soft = soft
-            texts.append(stopped(e))
-            return texts[-1]
+    def first(*args):
+        if armed:
+            armed.clear()
+            look_above_the_limit()
+        return step(*args)
+
+    def noted(e):
+        texts.append(stopped(e))
+        return texts[-1]
+    with clock.watched():
+        good = judge.judge_direction(m, 0, tmp_path / "a")
         monkeypatch.setattr(proofs, "h3", h3)
-        monkeypatch.setattr(clock, "stopped", and_back)
+        monkeypatch.setattr(module, name, first)
+        monkeypatch.setattr(clock, "stopped", noted)
         cut = judge.judge_direction(m, 0, tmp_path / "b")
     return plain(good), plain(cut), [t for t in texts if t]
 
 
 def test_what_comes_after_a_stopped_proof_is_the_same(tmp_path, monkeypatch):
-    good, cut, texts = with_a_stop_in_h3(tmp_path, monkeypatch)
+    good, cut, texts = with_a_stop(tmp_path, monkeypatch, proofs, "outside")         # its first path has its values by then
     assert texts == ["memory limit of 9.31e-10 GB reached"]
     rest_on_it = {n for n in good if good[n] != cut[n]}
     assert "H3" in rest_on_it and rest_on_it <= {"H3", "H4", "H5", "H7", "H9 density", "H9 energy", "H10"}
@@ -234,6 +258,13 @@ def test_what_comes_after_a_stopped_proof_is_the_same(tmp_path, monkeypatch):
     assert good["H3"]["paths"].keys() == cut["H3"]["paths"].keys()                    # none is left out
     assert all(x["tested"] == good["H3"]["paths"][k]["tested"] for k, x in cut["H3"]["paths"].items() if "tested" in x)     # the search ran
     assert any(x.get("tested") for x in cut["H3"]["paths"].values())
+
+
+def test_a_stop_in_the_search_after_a_proof_leaves_the_proof(tmp_path, monkeypatch):
+    good, cut, texts = with_a_stop(tmp_path, monkeypatch, hunts, "h3_at", after=True)
+    assert texts == ["memory limit of 9.31e-10 GB reached"]
+    assert good["H3"]["verdict"] == "VERIFIED" and "notes" not in good["H3"]
+    assert cut == {**good, "H3": {**good["H3"], "notes": [f"search for witnesses: {texts[0]}"]}}
 
 
 def test_a_stop_outside_every_step_ends_the_direction(monkeypatch):
