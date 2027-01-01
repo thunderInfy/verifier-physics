@@ -110,6 +110,7 @@ import re
 import subprocess
 import tempfile
 from collections import ChainMap
+from decimal import Decimal
 from fractions import Fraction
 
 from pycparser import c_ast, c_generator, c_parser
@@ -307,8 +308,19 @@ def _left(p: Param, a: Ref) -> dict:
     return {scratch_name(f"{p.name}.{k}" if p.struct else p.element(k)): v for k, v in values if v is not None}
 
 
+LOOKS_LIKE = 3  # so many digits are needed to say that a literal looks like a number
+
+
+def _stored(e: Fraction, kind: str) -> Fraction | None:
+    try:
+        return Fraction(nearest(e, kind))
+    except OverflowError:
+        return None
+
+
 class CFile:
     path_now: Path | None = None  # the path being read; None while reading straight-line code
+    known: tuple = ()  # ((name, number), ...): what a decimal literal may stand for, set by who knows gamma
     plan: list = []  # outcomes of its first comparisons; every later one is taken as true
     defines: tuple = ()
     globals: dict = {}
@@ -353,6 +365,7 @@ class CFile:
         self.seen: list[dict] = []  # per source file: {function or global: position of its first full declaration}
         self.defined: list[dict] = []  # per source file: {function: position of its definition}
         self.inexact: list[str] = []  # decimal literals that their type rounds
+        self.literals: dict[tuple, dict] = {}  # (text, type): a literal that is, or looks like, a number of `known`
         self.uses: dict[str, _Uses] = {}  # per function, made when asked for
         self.scratch: dict[str, frozenset] = {}  # function: parameters whose value from before the call may not be used
         self.alone: dict[tuple, frozenset | None] = {}  # (function, fixed): what it writes, None if it cannot be read alone
@@ -569,7 +582,7 @@ class CFile:
         key = name, tuple(sorted(fixed.items()))
         if key not in self.alone:
             other = copy.copy(self)
-            other.table, other.inexact = Table(), []
+            other.table, other.inexact, other.literals = Table(), [], {}
             try:
                 alone = other.extract_paths(name, fixed, sorted(self._may_store(name)), without_return=True)
                 self.alone[key] = frozenset([*alone["outputs"], *alone["scratch"]])
@@ -1559,10 +1572,35 @@ class CFile:
             stored = Fraction(nearest(value, node.type))
         except OverflowError:
             raise Refused(f"{_where(node)}: constant {node.value} is too large for a {node.type}") from None
+        if self.known:
+            self._compare(node, text, value, stored)
         if stored == value:
             return self.table.num(value)
         self.inexact.append(f"{_where(node)}: {node.value}")
         return self.table.add("decimal", value, node.type)
+
+    def _compare(self, node, text: str, value: Fraction, stored: Fraction):
+        """Is the literal a number of `known` as a machine number? Then the exact view takes that number. The node keeps the
+        decimal, so the rounded view keeps the constant of the C. hllc/PROPERTIES.md, "Decimals that are gamma as a machine number"."""
+        if any(e == value for _, e in self.known):
+            return
+        same = [(name, e) for name, e in self.known if _stored(e, node.type) == stored] if stored != value else []
+        if same:
+            (name, e), *rest = same
+            self.table.meant[value, node.type] = e
+            row = {"read as": str(e), "which is": name}
+            if others := [f"{n} = {x}" for n, x in rest if x != e]:
+                row["also stored as it"] = others
+        else:
+            _, digits, exponent = Decimal(text).as_tuple()
+            near = [(abs(value - e), k) for k, (_, e) in enumerate(self.known) if abs(value - e) < Fraction(10) ** exponent]
+            if len(digits) < LOOKS_LIKE or not near:
+                return
+            name, e = self.known[min(near)[1]]
+            row = {"read as": "the decimal", "is not": f"{name} = {e}"}
+        row = self.literals.setdefault((node.value, node.type), {"literal": node.value, "type": node.type, **row, "used at": []})
+        if _where(node) not in row["used at"]:
+            row["used at"].append(_where(node))
 
     def _math(self, node, fn: str, args: list) -> tuple:
         """A call of a function of math.h: the arguments are converted, then the call is one operation."""

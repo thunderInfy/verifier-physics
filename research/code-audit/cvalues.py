@@ -26,7 +26,8 @@ class Table:
 
     One table holds both views of a reading. The op says in which type C computes: "+" in double, "+f" in float.
     ("float", x) is the conversion of x to float; the way back is exact and has no node. Leaves: ("num", value), exact in
-    its type; ("decimal", value, type), a literal its type cannot hold; ("var", name), and ("var", name, "float").
+    its type; ("decimal", value, type), a literal its type cannot hold (the exact view takes the number in `meant` for it, if
+    there is one); ("var", name), and ("var", name, "float").
     ("pow", x, e) keeps the constant expression e as a node. `doubles` is the rounded view, `exact` and `exact_view` are
     the exact one."""
 
@@ -36,6 +37,7 @@ class Table:
         self.plain: dict[int, int] = {}  # node: the same in the exact view
         self.steps: dict[int, tuple] = {}  # node: what `rounded` does for it, see `step`
         self.plans: dict[tuple, list] = {}  # roots: the steps of every node they depend on
+        self.meant: dict[tuple, Fraction] = {}  # (value, type) of a "decimal": the number that the exact view takes for it
 
     def add(self, *node) -> int:
         if node not in self.index:
@@ -159,7 +161,7 @@ def _run(table: Table, roots, env: dict, rounded: bool, sides=None, val=None) ->
         if op == "num":
             val[i] = float(a[0]) if rounded else a[0]
         elif op == "decimal":
-            val[i] = nearest(*a) if rounded else a[0]
+            val[i] = nearest(*a) if rounded else table.meant.get(tuple(a), a[0])
         elif op == "var":
             val[i] = env[a[0]]
         else:
@@ -331,7 +333,7 @@ def exact_view(table: Table, roots) -> list[int]:
         if op == "num":
             new[i] = i
         elif op == "decimal":
-            new[i] = table.num(a[0])
+            new[i] = table.num(table.meant.get(tuple(a), a[0]))
         elif op == "var":
             new[i] = table.var(a[0])
         elif op == "float":

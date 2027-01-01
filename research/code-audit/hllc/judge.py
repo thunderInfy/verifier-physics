@@ -17,6 +17,7 @@ reasons are printed first, and no property is VERIFIED; `without_the_block` keep
 
 The output file is written after each step. Until the end it is marked as not complete (records.py).
 """
+import copy
 import subprocess
 import sys
 import tempfile
@@ -27,6 +28,7 @@ from fractions import Fraction as Q
 from pathlib import Path
 
 import clock
+import constants
 import gate
 import ieee
 import mapping
@@ -190,14 +192,15 @@ def judge_direction(m, d, build, memory=None):
     S, message = searched(lambda: reading.read(m, d), "reading")
     if S is None or S["paths"] is None:
         why = message or f"not audited: {m['entry']['function']}: {S['refused']['entry']}"
-        return {"direction": d, "refused": S["refused"] if S else {}, "notes": S["notes"] if S else [],
+        return {"direction": d, "refused": S["refused"] if S else {}, "notes": S["notes"] if S else [], "constants": [*S["literals"].values()] if S else [],
                 "verdicts": {n: unknown(n, why) for n in TITLES}}
+    literals = copy.deepcopy([*S["literals"].values()])   # of what was read here: part B reads more with the same reader
     if scratch.parameters(m):
         filled, message = searched(lambda: scratch.check(m, S, build), "the calls with filled scratch parameters")
         if message:
             message = message.removeprefix(f"stopped by {Refused.__name__}: ")
             S["refused"]["scratch"] = message
-            return {"direction": d, "refused": S["refused"], "notes": S["notes"], "verdicts": {n: unknown(n, f"not audited: {message}") for n in TITLES}}
+            return {"direction": d, "refused": S["refused"], "notes": S["notes"], "constants": literals, "verdicts": {n: unknown(n, f"not audited: {message}") for n in TITLES}}
         S["notes"] += scratch.notes(m, filled)
     J = {"S": S, "m": m, "out": {}, "proofs": {}, "notes": list(S["notes"]), "seconds": Counter(), "peak": Counter()}
     memory = {"known": {}, "first": None} if memory is None else memory
@@ -277,10 +280,12 @@ def judge_direction(m, d, build, memory=None):
         r["skipped_inputs"] = skipped
         if said := small_gas(r, memory["known"].get("thresholds", {}).get(d, [])):
             r["notes"] = [*r.get("notes", []), *said]
+        if (said := constants.note(literals)) and r["verdict"] != "UNKNOWN":
+            r["notes"] = [*r.get("notes", []), *said]
     kinds = {*judge_join.kinds(joining, facts.get("not checked in double")), *(k for k, _ in why)}
     return {"direction": d, "blocked": blocked, "blocked_kinds": [k for k, _ in why], "kinds": sorted(kinds), "joining": judge_join.plain(joining), "joining_run": of_joining, "joining_facts": judge_join.plain(facts),
             "gates": [g.report() for g in gates], "sstar": {"textbook": S["sstar"][0], "how": S["sstar"][1]}, "refused": S["refused"],
-            "notes": J["notes"], "remarks": remarks, "role_check": J["roles"], "wrong_route": J["L"].get("misrouted", {}) if J["L"] else {}, "roles_not_checked": S["unchecked"], "join_check": joined,
+            "notes": J["notes"], "constants": literals, "remarks": remarks, "role_check": J["roles"], "wrong_route": J["L"].get("misrouted", {}) if J["L"] else {}, "roles_not_checked": S["unchecked"], "join_check": joined,
             "verdicts": {n: J["out"][n] for n in sorted(J["out"], key=place)}, "paths": listed(J, joined["hit"]),
             "path labels": {"paths": WHOLE, "hit": HIT, "joining": judge_join.w.CUT}}
 
@@ -694,6 +699,7 @@ def summary(record):
                          f"{g['states that do not count']} do not count")
         lines += [f"  {x}" for x in judge_join.shown_double(r.get("joining_facts", {}))]
         lines += [f"  {x}" for x in r.get("role_check", []) + r.get("roles_not_checked", [])]
+        lines += [f"  {x}" for x in constants.shown(r.get("constants", []))]
         lines += [f"  REMARK: {x}" for x in r.get("remarks", [])]
         lines += [f"  {x}" for x in r.get("notes", []) if x.startswith("scratch of ")]
         for n, x in r.get("joining", {}).items():

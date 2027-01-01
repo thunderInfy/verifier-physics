@@ -325,7 +325,7 @@ def with_stores(cfile, function, names, folder):
         except Exception as e:  # noqa: BLE001
             why = f"the copy is not read: {type(e).__name__}: {e}"[:300]
             continue
-        new.scratch = cfile.scratch
+        new.scratch, new.known = cfile.scratch, cfile.known
         if len(added) == len(names) + 1 and _same_tree(cfile, new, function, names):
             return new, added
         why = "the parsed copy is not the original with the stores after the last change of each variable"

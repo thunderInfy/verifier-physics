@@ -66,8 +66,9 @@ def nodes_of(p):
 def read(m, d):
     """Never raises Refused: S["refused"] = {piece: message}, S["paths"] is None if the entry function was refused."""
     f, t, E, P = m["cfile"], m["cfile"].table, m["entry"], m["pieces"]
+    f.literals = {}                                  # of this direction
     S = {"d": d, "axis": axis_of(m, d), "g": m["g"], "floors": m["floors"], "table": t, "cfile": f, "map": m, "refused": {}, "pieces": {},
-         "paths": None, "est": [], "notes": [], "raw": {}, "unchecked": []}
+         "paths": None, "est": [], "notes": [], "raw": {}, "unchecked": [], "literals": f.literals}
 
     def take(F, opaque=(), piece=False):            # a number that a piece also returns is no part of its formulas
         return f.extract_paths(F["function"], integers(F, S["axis"]) or None, F["outputs"], opaque, piece)

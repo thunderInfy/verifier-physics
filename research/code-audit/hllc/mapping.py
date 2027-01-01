@@ -47,6 +47,7 @@ if os.path.dirname(HERE) not in sys.path:
     sys.path.insert(0, os.path.dirname(HERE))
 
 import branches  # noqa: E402
+import constants  # noqa: E402
 from cvalues import Refused, leaves  # noqa: E402
 
 TOP = {"file", "sources", "include", "defines", "cflags", "entry", "state", "flux", "directions", "pieces", "g",
@@ -375,6 +376,7 @@ def load(path: str) -> dict:
     out["g"] = rational(m["g"], "g")
     if out["g"] <= 1:
         bad("g: it is larger than 1")
+    cfile.known = constants.known(out["g"])            # no function is read before this
     floors = m["floors"]
     if floors != "none":
         keys(floors, {"rho", "u", "p"}, (), "floors")
