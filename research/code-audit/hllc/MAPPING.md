@@ -124,6 +124,13 @@ normal and transverse". Leave it out otherwise. The entry function does not have
   A mapping is refused if a role that is read is written by the code, or a role that is written never is.
 - `"other"` is for an input of a piece that is none of the roles above and that the entry function computes from its own
   arguments, such as a sound speed. Several arguments may be `"other"`. Say in `notes` what the name or comment calls it.
+- `"scratch"` is for a pointer or array that the function writes and that is none of the outputs in the table: work space that the
+  caller provides (`float work[4]`, "scratch", "may be thrown away"), or a second result beside the one in the table, such as the conserved
+  state that a flux function also gives back (`cons *u` beside `cons *f`). It holds only if the function does not need what is in there when
+  it is called. Give it to the whole parameter, never to one member or element. Several arguments may be `"scratch"`; the entry function and
+  every piece except `vacuum_test` may have them. It does not matter whether the caller uses afterwards what is left there.
+  Say in `notes` what the name or comment calls it. The claim is checked: if the function can read a value from before the call, or never
+  writes there, the mapping is refused. Do not use it for an argument that you cannot place: an input is never `"scratch"`.
 
 ## Direction, normal and transverse
 
