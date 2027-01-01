@@ -235,20 +235,23 @@ def test_judge_another_machine_number(tmp_path, gamma, g):
     assert row["is not"] == "g = 5/3" and not [n for x in r["verdicts"].values() for n in x.get("notes", []) if "read as" in n]
 
 
-LEFT = ("estimate.c", "sqrtf(GAMMA * ql->p / ql->rho)", "sqrtf({} * ql->p / ql->rho)")
-RIGHT = ("face.c", "return q->p / (GAMMA - 1.0f)", "return q->p / {}")
-WRONG = {"one sound speed": (*LEFT[:2], LEFT[2].format("1.4f")), "the energy": (*RIGHT[:2], RIGHT[2].format("0.4f")),
-         "the energy, a near miss of g - 1": (*RIGHT[:2], RIGHT[2].format("0.67f"))}
+LEFT, RIGHT = (("estimate.c", f"sqrtf(GAMMA * {q}->p / {q}->rho)", f"sqrtf(1.4f * {q}->p / {q}->rho)") for q in ("ql", "qr"))
+ENERGY = ("face.c", "return q->p / (GAMMA - 1.0f)", "return q->p / {}")
+WRONG = {"one sound speed": ([LEFT], {"H8 (i)": "FACT"}), "both sound speeds": ([LEFT, RIGHT], {"H8": "FAULT"}),
+         "the energy": ([(*ENERGY[:2], ENERGY[2].format("0.4f"))], {"H1": "FAULT", "H2": "FAULT"}),
+         "the energy, a near miss of g - 1": ([(*ENERGY[:2], ENERGY[2].format("0.67f"))], {"H1": "FAULT", "H2": "FAULT"})}
 
 
 @pytest.mark.parametrize("name", list(WRONG))
 def test_judge_a_wrong_gamma_in_one_place(tmp_path, name):
-    """With gamma as a decimal, the same verdicts as with (5.0f / 3.0f), and a FAULT at least where the plant shows."""
-    old = tj.short(judged(tmp_path / "fraction", GAS, edits=[WRONG[name]]))
-    r = judged(tmp_path / "decimal", "1.66666666666666667f", edits=[WRONG[name]])
+    """With gamma as a decimal, the same verdicts as with (5.0f / 3.0f), and the plant is seen. One wrong sound speed is no FAULT, with
+    the fraction neither: the estimate takes the smaller of two speeds, so it is right at equal states, and a narrow one at unequal
+    states is a FACT (PROPERTIES.md, H8). The correct solver has VERIFIED there: test_judge_a_correct_solver."""
+    edits, seen = WRONG[name]
+    old = tj.short(judged(tmp_path / "fraction", GAS, edits=edits))
+    r = judged(tmp_path / "decimal", "1.66666666666666667f", edits=edits)
     print(name, old)
-    assert tj.short(r) == old and "VERIFIED" not in {old[n] for n in (("H8 (i)",) if "sound" in name else ("H1", "H2"))}
-    assert "FAULT" in old.values()
+    assert tj.short(r) == old and {n: old[n] for n in seen} == seen
     assert [x["read as"] for x in r["constants"] if x["literal"][0] == "1" and "which is" in x] == ["5/3"]
 
 
