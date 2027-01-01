@@ -85,7 +85,6 @@ SAID = {        # (group, name): (the function refused, what is said)
     ("STRUCT", "member, by copy of the struct"): ("vacuum_solution", "*w is copied before all of it is set"),
     ("STRUCT", "what the estimator left"): ("entry", "uses what the estimator estimate leaves in scratch span[0]"),
     ("STRUCT", "the estimator reads it"): ("estimator", SET.format("span[0]", "span")),
-    ("STRUCT", "a pointer parameter for the estimator"): ("entry", "how many elements ratio has for the opaque estimate is not known"),
     ("STRUCT", "a number twice"): ("entry", "a struct or array that is written to is passed twice"),
 }
 

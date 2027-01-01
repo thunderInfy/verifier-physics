@@ -356,6 +356,8 @@ class CFile:
         self.uses: dict[str, _Uses] = {}  # per function, made when asked for
         self.scratch: dict[str, frozenset] = {}  # function: parameters whose value from before the call may not be used
         self.alone: dict[tuple, frozenset | None] = {}  # (function, fixed): what it writes, None if it cannot be read alone
+        self.elements: dict[tuple, dict | None] = {}    # (function, fixed): {array parameter: the indices it reaches}, or None
+        self.reached: dict | None = None                # the same of the last reading, also if an output is missing
         self.differs: dict[str, str] = {}  # functions and globals whose text depends on what the stub headers hide
         with tempfile.TemporaryDirectory() as d:
             for name, text in HEADERS.items():
@@ -575,9 +577,25 @@ class CFile:
                 self.alone[key] = None
         return loose if self.alone[key] is None else self.alone[key]
 
+    def _reached_by(self, name: str, fixed: dict) -> dict | None:
+        """{array parameter: the indices that some path of the function reads or writes with these int values}, in it or in a
+        function called there; None without a body or if the function cannot be read alone. Every index is an int known while
+        reading, so this does not depend on what the memory holds or on what overlaps."""
+        key = name, tuple(sorted(fixed.items()))
+        if key not in self.elements:
+            other = copy.copy(self)
+            other.table, other.inexact, other.reached = Table(), [], None
+            if name in self.functions:
+                try:
+                    other.extract_paths(name, fixed, without_return=True)
+                except Refused:  # an output that some path leaves unset does not matter here: then all paths have been run
+                    pass
+            self.elements[key] = other.reached
+        return self.elements[key]
+
     # execution -------------------------------------------------------------------------------------------------
     def _set_up(self, name: str, fixed, outputs, opaque):
-        self.assumes, self.fixed, self.opaque = {}, dict(fixed or {}), tuple(opaque)
+        self.assumes, self.fixed, self.opaque, self.reached = {}, dict(fixed or {}), tuple(opaque), None
         ps = self.params(name)
         for p in ps:
             if p.integer and p.name not in self.fixed:
@@ -609,7 +627,8 @@ class CFile:
         "inputs": (parameter, members or indices read, nothing for a double); "names": the same as symbol names;
         "out_names", "out"; "outputs": the parameters written; "assumes": pairs of parameters that must not overlap;
         "defines": the -D options; "cflags"; "fixed"; "scratch": its parameters in `self.scratch`, which are in no other
-        list: Path.left has what a path wrote through them."""
+        list: Path.left has what a path wrote through them; "elements": {array parameter: the smallest length that holds all that
+        is reached}, which the caller is assumed to provide."""
         self.path_now, self.without_return = None, False
         self._set_up(name, fixed, outputs, ())
         result, outs = self._finish(name, [self._run(name)], [""])
@@ -676,6 +695,8 @@ class CFile:
     def _finish(self, name: str, runs: list, labels: list) -> tuple[dict, list]:
         """Inputs and outputs over all paths, and the output nodes of each path in the order of out_names."""
         ps = self.params(name)
+        self.reached = {p.name: sorted(set().union(*(args[k].store.read | args[k].store.written for args in runs)))
+                        for k, p in enumerate(ps) if p.array}
         outputs = [p.name for p in ps if p.struct and not p.const and p.name not in self.unexpected | self.unset]
         if len(outputs) > 1:
             raise Refused(f"{name} has more than one non-const pointer to a struct; at most one is expected")
@@ -722,7 +743,8 @@ class CFile:
         assumes = [{"apart": sorted(pair, key=order.index), "why": why} for pair, why in self.assumes.items()]
         return {"parameters": order, "inputs": inputs, "names": names, "out_names": out_names, "assumes": assumes,
                 "defines": list(self.defines), "cflags": self.cflags, "fixed": dict(self.fixed), "outputs": outputs,
-                "scratch": [x for x in order if x in self.unset]}, outs
+                "scratch": [x for x in order if x in self.unset],
+                "elements": {x: max(indices) + 1 for x, indices in self.reached.items() if indices}}, outs
 
     def _touch(self, store, node, write: bool):
         """Note an access to what a parameter of the function under study points to, for the overlap rule."""
@@ -854,7 +876,8 @@ class CFile:
         now, T = self.path_now, self.table
         call = Call(fn, 1 + sum(c.function == fn for c in now.calls), [], len(now.conditions), st.coord.line, st.coord.file)
         label, ps, writes = f"{fn}#{call.number}", self.params(fn), []
-        written = self._written_by(fn, {p.name: self._number(a[0], st) for p, a in zip(ps, given) if p.integer})
+        ints = {p.name: self._number(a[0], st) for p, a in zip(ps, given) if p.integer}
+        written = self._written_by(fn, ints)
         for k, (p, a, node) in enumerate(zip(ps, given, args), 1):
             arg = Argument(k, p.name or f"argument{k}", _text(node))
             call.arguments.append(arg)
@@ -868,15 +891,16 @@ class CFile:
                 arg.before = {f"{arg.name}.{m}": v for m, v in zip(keys, flat(a.store))}
             else:
                 sizes = a.sizes if p.name in written or p.size is None else (*a.sizes, p.size)
-                if not sizes or (p.size or 0) > min(sizes):
+                reached = range(max(sizes)) if sizes else (self._reached_by(fn, ints) or {}).get(p.name)
+                if reached is None or sizes and (p.size or 0) > min(sizes):
                     raise Refused(f"{_where(st)}: how many elements {arg.text} has for the opaque {fn} is not known")
-                for i in range(max(sizes)):
+                for i in reached:
                     if i not in a.store:  # the callee may read it, so it counts as an input
                         a.store[i] = None if a.store.unset else T.var(f"{a.store.root}[{i}]", p.kind)
                         if not a.store.unset:
                             a.store.read.add(i)
-                keys = [f"{arg.name}[{i}]" for i in range(max(sizes))]
-                arg.before = {m: a.store[i] for i, m in enumerate(keys)}
+                keys = [f"{arg.name}[{i}]" for i in reached]
+                arg.before = {m: a.store[i] for i, m in zip(reached, keys)}
             if p.name not in written:
                 if None in arg.before.values():
                     raise Refused(f"{_where(st)}: {arg.text} is passed to the opaque {fn} before it is set")
@@ -887,7 +911,7 @@ class CFile:
             if p.name in self.scratch.get(fn, ()):  # under names that no output has
                 arg.after = {scratch_name(m): x for m, x in zip(arg.before, new, strict=True)}
             writes.append((a.store, fresh(p.struct, a.store.root, T, f"{label}.{arg.name}") if p.struct
-                           else dict(enumerate(new))))
+                           else dict(zip(reached, new, strict=True))))
         for p, a in [*zip(ps, given)] * 2:  # reads and writes in any order: a written argument is apart from all others
             if isinstance(a, Ref):
                 self._touch(a.store, st, False)

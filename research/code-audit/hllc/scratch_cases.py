@@ -123,6 +123,7 @@ STRUCT_RIGHT = {
     "nothing changed": ([], []),
     "the entry uses what a piece left": ([(CALL, CALL + "    out->f[0] += *ratio - *ratio;\n")], []),
     "a local variable": ([(CALL, CALL.replace("ratio", "&mine")), ("  float span;\n", "  float span;\n  float mine;\n  *ratio = 1.0f;\n")], []),
+    "a pointer parameter for the estimator": ([("&sl, &sm, &sr, &span);", "&sl, &sm, &sr, ratio);")], []),
 }
 STRUCT = {
     "number, in a piece": ([("  *ratio = 1.0f;\n", "  *ratio += 1.0f;\n")], []),
@@ -131,6 +132,5 @@ STRUCT = {
     "member, by copy of the struct": ([("  w->p = p;\n", "  gas_state k = *w;\n  w->p = p;\n  out->f[0] = k.p;\n")], []),
     "what the estimator left": ([(CALL, CALL + "    out->f[0] += 0.0f * span;\n")], []),
     "the estimator reads it": ([("  *span = right - left;", "  right += 0.0f * *span;\n  *span = right - left;")], []),
-    "a pointer parameter for the estimator": ([("&sl, &sm, &sr, &span);", "&sl, &sm, &sr, ratio);")], []),
     "a number twice": ([("&sl, &sm, &sr, &span);", "&sl, &sm, &sr, &sm);")], []),
 }

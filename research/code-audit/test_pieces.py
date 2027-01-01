@@ -123,8 +123,8 @@ IN_OUT = on("double x, double *f", "double a = x; double b = x; if (x > 0.0) a =
 LEFT_ALONE = IN_OUT.replace("static void add", "static int no(double x) { return 0; }\nstatic void add").replace("*q) {", "*q) { if (no(x)) *q = 0.0;")
 READER_FAULTS = [
     ("the value from before the call is kept", "store.update(new)", "pass", None, "value read before it is set"),
-    ("a pointer argument is recorded as after the call", "arg.before = {m: a.store[i] for i, m in enumerate(keys)}",
-     'arg.before = {m: T.var(f"{label}.{m}", a.store.type_of(i)) for i, m in enumerate(keys)}', IN_OUT, "is used but not set"),
+    ("a pointer argument is recorded as after the call", "arg.before = {m: a.store[i] for i, m in zip(reached, keys)}",
+     'arg.before = {m: T.var(f"{label}.{m}", a.store.type_of(i)) for i, m in zip(reached, keys)}', IN_OUT, "is used but not set"),
     ("conditions are placed before the call", "[], len(now.conditions), st.coord.line", "[], 0, st.coord.line", IN_OUT, "order"),
     ("the second call gets the symbols of the first", "1 + sum(c.function == fn for c in now.calls)", "1", TWO_CALLS, "values"),
 ]
