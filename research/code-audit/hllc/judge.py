@@ -194,6 +194,7 @@ def judge_direction(m, d, build, memory=None):
     if scratch.parameters(m):
         filled, message = searched(lambda: scratch.check(m, S, build), "the calls with filled scratch parameters")
         if message:
+            message = message.removeprefix(f"stopped by {Refused.__name__}: ")
             S["refused"]["scratch"] = message
             return {"direction": d, "refused": S["refused"], "notes": S["notes"], "verdicts": {n: unknown(n, f"not audited: {message}") for n in TITLES}}
         S["notes"] += scratch.notes(m, filled)
@@ -669,6 +670,7 @@ def summary(record):
         lines += [f"  {x}" for x in judge_join.shown_double(r.get("joining_facts", {}))]
         lines += [f"  {x}" for x in r.get("role_check", []) + r.get("roles_not_checked", [])]
         lines += [f"  REMARK: {x}" for x in r.get("remarks", [])]
+        lines += [f"  {x}" for x in r.get("notes", []) if x.startswith("scratch of ")]
         for n, x in r.get("joining", {}).items():
             lines.append(f"  {n:18} {x['verdict']:9} [{x['skipped inputs']} skipped] {cut(x['reason'], 300)}")
             lines += [f"  {'':18} paths of {y}" for y in judge_join.w.ran(x)]
