@@ -1401,3 +1401,43 @@ search for exact zeros too, whose states are judged like those of a finished sea
   empty, and what it finds for the others is the same.
 - The class of a witness at an exact zero may rest on (ii-d), a proof. If that proof is stopped, the class, and with it the order in
   which witnesses are named, can differ. The list of witnesses and the verdict do not.
+
+## Scratch arguments and further outputs
+
+Fixed on 1 January 2027, before the code. Ordinary C hands a function memory that is neither an input nor one of the outputs of the table
+of roles: work space of the caller, or a second result such as the conserved state beside the flux. Such a parameter, a struct, an array
+or a pointer to one number, of the entry function or of a piece, has the role `scratch`.
+
+**One role for both.** Work space and a further output make the same claim: the function writes there, and the value from before the
+call is never used. Whether somebody uses what is left is not a claim of the mapping. Inside the files the judge sees the calls and
+follows the value; outside them nobody can see it. Two roles would ask the writer of the mapping for something that changes nothing.
+
+**The claim is checked, never assumed.**
+
+*S1, the reading.* The function is read with the parameter unset, like a local variable without a value. Reading a number of it that this path has
+not written yet is refused, on every path, also if the number would cancel (`0*w[0]`, `w[0] - w[0]`), is used in a condition only, or
+is one of several. So no formula, condition, divisor or call of an accepted function contains a value from before the call: the function
+is read on all its paths, or not at all. A call of a function that is read follows what that function does. If the call is cut (a piece called
+by the entry function), the piece must not use a number that the calls and statements before it may have left unset. This is shown first
+without looking at which paths go together, and if that fails by joining all paths; if that fails too, the file is refused.
+
+*S2, the compiled function.* The entry function and each piece with a scratch parameter are compiled as audited and with IEEE
+arithmetic, and called with the parameter filled with NaN and with two different finite patterns. The outputs must be the same bits, and each
+number of the scratch must be the same bits or still the filling. The states come from both routes, where there are two. This check alone proves
+nothing: it is a few states, and a compiler may remove a use. It is there against a mistake in the reader. A difference refuses the file.
+
+**What is written there.** The value that the C writes is carried to where the caller uses it: in the formulas of the reading, and in
+the joined reading of (ii-a) and (ii-b) as numbers. It is never a fresh input and never our textbook value. On a path that does not write a
+number, the caller keeps its own old one, and if that was never set and is used, S1 refuses the file.
+It follows that a mistake in it is found when it changes the flux. We have no formula of the textbook for it, so a mistake that the flux does
+not show is **not judged**. The record names each scratch parameter and says so.
+
+**The scratch of the entry function** is not an output. What is left in it is not judged, and the record names it. It is not counted as "more
+written than the outputs" when the compiled function is called.
+
+**Overlap.** Inside the files the calls are seen. One struct or array that goes to two parameters of a function, one of them written, is refused as
+before, and for a scratch parameter there is no exception at all. For the entry function, and for a piece seen alone, we **assume** that the scratch
+does not overlap an input or an output. For a piece the calls show it. For the entry function nothing does: the record lists it as an assumption.
+
+**Refused, with a message of its own:** a scratch parameter that is const; that the function never writes; that is a number passed by value; one
+member or one element as scratch where the rest has another role; the role on a vacuum test, which is never read on its own.
