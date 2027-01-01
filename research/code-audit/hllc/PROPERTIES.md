@@ -1449,3 +1449,7 @@ member or one element as scratch where the rest has another role; the role on a 
 - An array of unknown length, or a pointer to one number, that is a parameter of the entry function and is handed on to the *estimator*: the
   joined reading has to know which numbers a cut call may write, and the estimator is always cut. Another piece is then read as a part
   of the entry function, like a call that hands on one array twice, so nothing is lost but (i) for its arguments, which is UNKNOWN.
+
+**Not settled:** the entry function passes what one piece left in its scratch parameter on to another piece, as an input with a role. (i) does not
+know the value as one of the two states, so (i) and (ii-b) are UNKNOWN, right or wrong. (ii-a) and the properties follow the value as
+everywhere, so a wrong one is found by the flux.
