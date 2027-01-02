@@ -1605,8 +1605,20 @@ holds for a parameter that the callee only reads as well as for one that it writ
 are reached, which can leave gaps, where a declared length has none. One control of the joining step takes the estimator at the *other*
 direction and puts it in the place of this one. With the components in the order density, velocity, velocity, pressure it then needs
 the velocity that lies in the gap, which was not recorded, and the control stopped with an error. That step stayed UNKNOWN; no verdict was wrong.
-What remains: if the other direction reaches *past* the smallest length for this one (density, pressure, velocity, velocity), the same
-control still stops and the step is UNKNOWN. A declared length does not have this limit.
+What remained: if the other direction reaches *past* the smallest length for this one (density, pressure, velocity, velocity), the same
+control still stopped and the step was UNKNOWN. A declared length does not have this limit.
+
+**Both directions.** 2 January 2027, written before the code. The mapping gives the int values that each function has at either direction. If a
+pointer parameter has no length, the callee is now read alone with the values of this call and with those of both directions, and the length is the
+largest of the smallest lengths. So it is the same at both directions. Nothing else changes:
+- A longer length does what the same length declared in the file would do: more elements are recorded before the call, and for a parameter that the
+  callee may write, more can be new after it. The values, the conditions and what the callee itself computes stay the same. So a longer length
+  can only add inputs and unknown numbers, and it can add a refusal: a scratch array that is read before all of it is set.
+- The assumption on the caller's memory grows, for the reading of this direction, to what the other direction needs. The file is audited for
+  both, and there the caller needs that memory anyway.
+- If the callee cannot be read alone with the values of the other direction, those values count for nothing, and the length is the one of this call.
+  The reading of the other direction then gives its own refusal. If it cannot be read with the values of this call, it is refused, as before.
+- Without a mapping (the general audit) there is only this call, as before.
 
 **Why this is enough.** An index is an int that is known while reading. It does not come from memory, so which elements a path reaches does
 not depend on the values behind the pointers, nor on whether two of them overlap. All paths count, also those that no state takes, and so do
