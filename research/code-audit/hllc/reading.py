@@ -91,6 +91,7 @@ def read(m, d):
                           "that it writes through its pointers are read here")
         _scratch_of_estimator(S, r, est)
         S["raw"]["entry"] = r
+        S["notes"] += lengths(f, E["function"], r)
     except Refused as e:
         S["refused"]["entry"] = str(e)
         return S
@@ -117,6 +118,15 @@ def read(m, d):
         S["paths"].append(q)
     S["arguments"] = _arguments(S, take, est)
     return S
+
+
+ASSUMED = "assumed of the caller: "
+
+
+def lengths(f, name, r):
+    """What the record says of each array parameter of the entry function that declares no length."""
+    return [f"{ASSUMED}{p.name} of {name} has no length, and points to at least {r['elements'][p.name]} elements"
+            for p in f.params(name) if p.array and p.size is None and p.name in r["elements"]]
 
 
 def _scratch_of_estimator(S, r, est):

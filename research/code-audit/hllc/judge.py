@@ -194,13 +194,12 @@ def judge_direction(m, d, build, memory=None):
         why = message or f"not audited: {m['entry']['function']}: {S['refused']['entry']}"
         return {"direction": d, "refused": S["refused"] if S else {}, "notes": S["notes"] if S else [], "constants": [*S["literals"].values()] if S else [],
                 "verdicts": {n: unknown(n, why) for n in TITLES}}
-    literals = copy.deepcopy([*S["literals"].values()])   # of what was read here: part B reads more with the same reader
     if scratch.parameters(m):
         filled, message = searched(lambda: scratch.check(m, S, build), "the calls with filled scratch parameters")
         if message:
             message = message.removeprefix(f"stopped by {Refused.__name__}: ")
             S["refused"]["scratch"] = message
-            return {"direction": d, "refused": S["refused"], "notes": S["notes"], "constants": literals, "verdicts": {n: unknown(n, f"not audited: {message}") for n in TITLES}}
+            return {"direction": d, "refused": S["refused"], "notes": S["notes"], "constants": [*S["literals"].values()], "verdicts": {n: unknown(n, f"not audited: {message}") for n in TITLES}}
         S["notes"] += scratch.notes(m, filled)
     J = {"S": S, "m": m, "out": {}, "proofs": {}, "notes": list(S["notes"]), "seconds": Counter(), "peak": Counter()}
     memory = {"known": {}, "first": None} if memory is None else memory
@@ -212,6 +211,9 @@ def judge_direction(m, d, build, memory=None):
     except Exception as e:
         stop = {"verdict": "UNKNOWN", "reason": stop_text(e)[:300], "skipped inputs": 0}
         joining, facts, of_speeds = {c: stop for c in judge_join.CHECKS}, {}, None
+    # Part B reads the pieces with the integers of the calls, which a wrong call gives other values than the mapping: their literals
+    # are in S["literals"] too. What it reads after that, its controls included, has a list of its own (reading.read).
+    literals = copy.deepcopy([*S["literals"].values()])
     memory["first"] = memory["first"] or of_speeds
     of_joining = {"seconds": round(J["seconds"].pop("joining"), 1), "peak_memory_mb": J["peak"].pop("joining")}
     J["tell"] = lambda name, r, out: tell(d, name, r, {"joining": judge_join.plain(joining), "verdicts": out})
@@ -701,7 +703,7 @@ def summary(record):
         lines += [f"  {x}" for x in r.get("role_check", []) + r.get("roles_not_checked", [])]
         lines += [f"  {x}" for x in constants.shown(r.get("constants", []))]
         lines += [f"  REMARK: {x}" for x in r.get("remarks", [])]
-        lines += [f"  {x}" for x in r.get("notes", []) if x.startswith("scratch of ")]
+        lines += [f"  {x}" for x in r.get("notes", []) if x.startswith(("scratch of ", reading.ASSUMED))]
         for n, x in r.get("joining", {}).items():
             lines.append(f"  {n:18} {x['verdict']:9} [{x['skipped inputs']} skipped] {cut(x['reason'], 300)}")
             lines += [f"  {'':18} paths of {y}" for y in judge_join.w.ran(x)]

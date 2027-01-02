@@ -70,6 +70,7 @@ SAME = [  # literal, g, name, number
 ]
 OTHER = [  # literal, g, the row names it
     ("1.6666667f", "5/3", True), ("1.666667f", "5/3", True), ("1.66667f", "5/3", True), ("1.6667f", "5/3", True), ("1.67f", "5/3", True),
+    ("1.666f", "5/3", True),
     ("1.666666666667", "5/3", True), ("1.666666666666667", "5/3", True), ("1.6666666f", "1.6666667", False),
     ("0.6667f", "5/3", True), ("0.66666667", "5/3", True), ("0.6666666666666667", "5/3", True), ("1.40000001", "7/5", False), ("1.6666666666666667f", "7/5", False),
     ("0.14285714f", "7/5", True), ("1.1666667f", "7/5", True),
@@ -150,6 +151,21 @@ def test_the_type_is_that_of_the_literal(tmp_path):
     assert b.numbers() == {Q(5, 3)} and b.rows[0]["type"] == "double"
     d = Read(tmp_path, "x * 1.666666666667")       # as a float it is 5/3, but it is a double
     assert d.numbers() == {Q("1.666666666667")} and "is not" in d.rows[0]
+
+
+def test_a_double_literal_that_is_stored_in_a_float(tmp_path):
+    """G holds the float nearest to 5/3, but the literal is a double, and not the one nearest to 5/3: it stays the decimal."""
+    r = Read(tmp_path, "x * G", before="static const float G = 1.666666666667;")
+    assert r.numbers() == {Q("1.666666666667")} and nearest(Q("1.666666666667"), "float") == nearest(Q(5, 3), "float")
+    (row,) = r.rows
+    assert row["type"] == "double" and row["is not"] == "g = 5/3" and "which is" not in row
+
+
+@pytest.mark.parametrize("literal, g", [("1.6666666666666667f", "5/3"), ("1.6666667f", "1.6666667"), ("1.666666666667", "1.666666666667")])
+def test_what_the_mapping_should_give(tmp_path, literal, g):
+    """The examples of MAPPING.md, "`g`": with this g the literal is read as g, and nothing is said against it."""
+    x, rows = one(tmp_path, literal, g)
+    assert x == Q(g) and not [r for r in rows if "is not" in r]
 
 
 def test_the_same_text_with_and_without_f(tmp_path):
@@ -252,7 +268,25 @@ def test_judge_another_machine_number(tmp_path, gamma, g):
     assert row["is not"] == "g = 5/3" and not [n for x in r["verdicts"].values() for n in x.get("notes", []) if "read as" in n]
 
 
+ELSEWHERE = ("estimate.c", "  float al = sqrtf(GAMMA * ql->p / ql->rho);",
+             "  float gamma = GAMMA;\n  float al;\n  if (dim == 1) gamma = 1.6666666666666667f;\n  al = sqrtf(gamma * ql->p / ql->rho);")
+CALL = ("face.c", "estimate(ql, qr, dim, &sl", "estimate(ql, qr, 1 - dim, &sl")
+
+
+@pytest.mark.parametrize("edits, literals", [([ELSEWHERE], []), ([ELSEWHERE, CALL], ["1.6666666666666667f"])], ids=["right call", "wrong call"])
+def test_judge_a_literal_that_only_the_call_reaches(tmp_path, edits, literals):
+    """The estimator has a decimal for direction 1 only. Read for direction 0, as the mapping says, it does not have it. A call with
+    the other direction does, and then the record of direction 0 lists it. The control that reads the estimator for direction 1 does not
+    bring it into the record of the right file."""
+    r = judged(tmp_path, GAS, edits=edits)
+    print(tj.short(r))
+    assert [x["literal"] for x in r["constants"]] == literals
+    assert {n for n, x in r["joining"].items() if x["verdict"] == "FAULT"} == ({"(i)", "(ii-b)"} if literals else set())
+    assert "FAULT" not in tj.short(r).values()   # the speeds are checked with the integers of the mapping: the joining part sees the call
+
+
 LEFT, RIGHT = (("estimate.c", f"sqrtf(GAMMA * {q}->p / {q}->rho)", f"sqrtf(1.4f * {q}->p / {q}->rho)") for q in ("ql", "qr"))
+NEAR = ("estimate.c", "sqrtf(GAMMA * ql->p / ql->rho)", "sqrtf(1.67f * ql->p / ql->rho)")
 ENERGY = ("face.c", "return q->p / (GAMMA - 1.0f)", "return q->p / {}")
 WRONG = {"one sound speed": ([LEFT], {"H8 (i)": "FACT"}), "both sound speeds": ([LEFT, RIGHT], {"H8": "FAULT"}),
          "the energy": ([(*ENERGY[:2], ENERGY[2].format("0.4f"))], {"H1": "FAULT", "H2": "FAULT"}),

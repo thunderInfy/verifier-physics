@@ -662,7 +662,9 @@ hits of the first two scans do not change. A hit counts as before, and no hit pr
   - The rule for p* between the pressures is a proof about real numbers, like the others, and covers colliding gases with unequal pressures.
     The other signs of uR - uL and pR - pL are left to the proofs that were there before.
   - It says nothing if the widening on the side of the lower pressure is another formula than a root of 1 + c (X - p) / p.
-  - Where the file's g is another number than the g of the states, such as 1.666666666667 and 5/3, a proof may not be found.
+  - Where the g that we read in the file is another number than the g of the states, a proof may not be found. For a decimal this is so only if
+    it is another machine number than g, such as `1.6666667f`, or `1.666666666667` without f, for 5/3. `1.666666666667f` is stored as 5/3 is, and
+    is read as 5/3 ("Decimals that are gamma as a machine number").
   - A floor that lifts p* above its formula: no proof is found for the path where the floor acts, though we think by hand that no state
     reaches it. Such a path stays open. (Found with the code's tests, 1 January 2027.)
   - The third scan takes velocities that point towards each other. Two gases that collide while both move the same way are left to the first two.
@@ -1637,7 +1639,8 @@ that was never set and is used, the file is refused.
 **What is claimed, and of whom.** The length is a fact about the callee. That the caller of the entry function provides so much memory is
 an **assumption**, which no file of the audit can show. The reading lists it under "elements": for each array parameter, the
 smallest length with which all that is reached lies inside. This is assumed for every array parameter, also a declared `float f[4]`, because in C the
-4 promises nothing.
+4 promises nothing. The record of the judge says it in its notes for each pointer parameter of the entry function that declares no length:
+its name, the number of elements, and that they are assumed of the caller. No verdict depends on that note.
 
 **Overlap** needs nothing new. Two parameters are taken to be separate as a whole, whatever their length, and each pair where a write makes
 this matter is listed. The same pointer given twice to a cut call that writes through it is refused.
@@ -1667,7 +1670,8 @@ If a number e of the list is also stored as c, rounded to the type of the litera
 - *The list is closed.* Another expression needs a reason written here first. The literal alone is compared. A number computed from literals is not.
 
 **Examples.** For g = 5/3: `1.66666666666666667f`, `1.6666666666666667f`, `1.666666666667f` and `1.6666666f` are 5/3, `0.66666667f` is g-1.
-`1.6666667f`, `1.666667f`, `1.66667f`, `1.6667f`, `1.67f` and `0.6667f` are other floats and stay decimals. For g = 7/5: `1.40000001f` is the same float
+`1.6666667f`, `1.666667f`, `1.66667f`, `1.6667f`, `1.666f`, `1.67f` and `0.6667f` are other floats and stay decimals. So does the literal in
+`static const float G = 1.666666666667;`: it is a double, and not the one nearest to 5/3, though G then holds the same float as 5/3. For g = 7/5: `1.40000001f` is the same float
 as `1.4f`, so it is 7/5; `1.40000001` is another double and stays. A file that says 5/3 under a mapping with g = 7/5 gets nothing from this rule.
 
 **Why it is sound.** The program contains only c. The decimal and e are two real numbers that stand for c, each at most half a unit in the last
@@ -1687,7 +1691,9 @@ numbers that only rounding can reach are then those between e and c. In "States 
 list is no longer "rounded on its own": the border is exact, and `>` for `>=` can be seen there.
 
 **What the record says.** Each direction lists under `constants` every literal read this way: its text, its type, the lines where it is used, e and its
-name in the list. For a macro this is the line of the use. Each verdict of such a direction that is not UNKNOWN has one note, for example
+name in the list. For a macro this is the line of the use. The reading of the direction is the one with the integers of the mapping, and the one of the
+joining part with the integers that the calls really pass. A wrong call can pass others, and the callee then computes with other literals. What only
+a control reads, such as a piece for the other direction, is not listed. Each verdict of such a direction that is not UNKNOWN has one note, for example
 "1.666666666667f read as 5/3 (g), the same float". The note says what the reading of the direction contains. It does not say that this verdict needs it.
 
 The list also has the decimals that look like a number of the list and are not stored as it: at least three significant digits, and less than one unit
