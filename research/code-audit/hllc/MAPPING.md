@@ -66,6 +66,10 @@ role (below). If one function uses another layout, give that function its own `s
 
 **`g`** and the floors are written as text, so that they stay exact: `"7/5"`, `"5/3"`, `"0.001"`. Take the number from the
 definition in the code: for `1.4f` write `"7/5"`, for `5.0f / 3.0f` write `"5/3"`. `g` is larger than 1.
+If the code has a decimal that stands for a simple fraction (5/3, 7/5, 4/3), ask whether both are the same machine number in the type of the
+literal: float with an f, double without. If they are, write the fraction: `"5/3"` for `1.6666666666666667f`. If they are not, write the decimal as
+it stands in the code: `"1.6666667"` for `1.6666667f`, and `"1.666666666667"` for `1.666666666667` without f. See "Decimals that are gamma as
+a machine number" in PROPERTIES.md.
 
 **`floors`** has any of the keys `rho`, `u`, `p`, each with a positive number: `{"rho": "0.001", "p": "0.0001"}`. Leave out
 what has no floor. Only list a floor of an input state. If the code has another small constant, say so in `notes`.
