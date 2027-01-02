@@ -370,6 +370,7 @@ class CFile:
         self.scratch: dict[str, frozenset] = {}  # function: parameters whose value from before the call may not be used
         self.alone: dict[tuple, frozenset | None] = {}  # (function, fixed): what it writes, None if it cannot be read alone
         self.elements: dict[tuple, dict | None] = {}    # (function, fixed): {array parameter: the indices it reaches}, or None
+        self.directions: dict[str, tuple] = {}  # function: the int values of each direction of a mapping, for lengths not declared
         self.reached: dict | None = None                # the same of the last reading, also if an output is missing
         self.differs: dict[str, str] = {}  # functions and globals whose text depends on what the stub headers hide
         with tempfile.TemporaryDirectory() as d:
@@ -591,6 +592,12 @@ class CFile:
         return loose if self.alone[key] is None else self.alone[key]
 
     def _length_in(self, name: str, fixed: dict, parameter: str) -> int | None:
+        """The length of this array parameter if none is declared: what the function needs with these int values, or with others that it
+        is also taken with (`directions`) if that is more. None if it is not known for these."""
+        here = self._needed(name, fixed, parameter)
+        return None if here is None else max([here, *(self._needed(name, x, parameter) or 0 for x in self.directions.get(name, ()))])
+
+    def _needed(self, name: str, fixed: dict, parameter: str) -> int | None:
         """The smallest length of this array parameter that holds all that some path of the function reads or writes through it with
         these int values, in it or in a function called there; None without a body or if the function cannot be read alone. Every
         index is an int known while reading, so this does not depend on what the memory holds or on what overlaps."""

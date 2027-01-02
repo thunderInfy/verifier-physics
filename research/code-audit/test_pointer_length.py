@@ -120,18 +120,73 @@ def test_the_call_is_recorded_as_with_that_length_declared(tmp_path, name):
     assert got[0] == got[1]
 
 
+BOTH = {"est": ({"d": 0}, {"d": 1})}        # what mapping.load sets
+
+
+def at(tmp_path, d, length, callee, directions):
+    """f at this d, which hands q and d on to est."""
+    f = CFile(source(tmp_path, on(f"const double {length}, int d, double *f", "double a; est(q, d, &a); f[0] = a;",
+                                  "static void est(const double *q, int d, double *a) { " + callee + " }")))
+    f.directions = directions
+    return f, f.extract_paths("f", {"d": d}, None, ("est",))
+
+
 # the element of one direction, with the density first and the pressure last, or the pressure before the velocities
-@pytest.mark.parametrize("length, callee, missing", [
-    ("*q", "q[0] + q[1 + d] * q[3]", set()), ("q[4]", "q[0] + q[1 + d] * q[3]", set()),
-    ("*q", "q[0] + q[2 + d] * q[1]", {"q[3]"}), ("q[4]", "q[0] + q[2 + d] * q[1]", set()),
-], ids=["pressure last", "pressure last, with a length", "velocities last", "velocities last, with a length"])
-def test_the_callee_taken_at_the_other_int(tmp_path, length, callee, missing):
+@pytest.mark.parametrize("length, callee, directions, missing", [
+    ("*q", "q[0] + q[1 + d] * q[3]", {}, set()), ("q[4]", "q[0] + q[1 + d] * q[3]", {}, set()),
+    ("*q", "q[0] + q[2 + d] * q[1]", {}, {"q[3]"}), ("q[4]", "q[0] + q[2 + d] * q[1]", {}, set()),
+    ("*q", "q[0] + q[2 + d] * q[1]", BOTH, set()), ("*q", "q[0] + q[2 + d] * q[1]", {"deep": BOTH["est"]}, {"q[3]"}),
+], ids=["pressure last", "pressure last, with a length", "velocities last", "velocities last, with a length", "velocities last, both directions",
+        "velocities last, both directions of another function"])
+def test_the_callee_taken_at_the_other_int(tmp_path, length, callee, directions, missing):
     """A control of the joining step puts the callee at d = 1 in the place of the one at d = 0, and needs its inputs in the record
-    of the call. What lies between is there. What lies past the length is not, and this is a limit that a declared length does not have."""
-    f, r = cut(tmp_path, on(f"const double {length}, int d, double *f", "double a; est(q, d, &a); f[0] = a;",
-                            "static void est(const double *q, int d, double *a) { *a = " + callee + "; }"), {"d": 0})
+    of the call. What lies between is there. What lies past the length is there if the length is declared or if both directions are
+    known from a mapping."""
+    f, r = at(tmp_path, 0, length, f"*a = {callee};", directions)
     other = f.extract_paths("est", {"d": 1})
     assert set(other["names"]) - set(argument(r, "q").before) == missing
+
+
+@pytest.mark.parametrize("d", [0, 1])
+def test_both_directions_give_one_length_and_it_is_as_declared(tmp_path, d):
+    """The record of the call is that of the same file with the longer length declared, and so is the assumption on the caller's memory."""
+    got = []
+    for length, directions in (("*q", BOTH), ("q[4]", {})):
+        f, r = at(tmp_path, d, length, "*a = q[0] + q[2 + d] * q[1];", directions)
+        whole = joined(f, r)
+        bad, used = disagreements(tmp_path, f, {"f": (f.table, whole)})
+        assert bad == [] and used["f"] > 100
+        got.append([{k: pieces.text(f.table, x) for k, x in argument(r, "q").before.items()}, r["inputs"], r["elements"],
+                    [pieces.text(f.table, x) for p in whole["paths"] for x in p.out]])
+    assert got[0] == got[1] and len(got[0][0]) == got[0][2]["q"] == 4
+
+
+def test_a_written_parameter_gets_no_element_that_the_caller_may_use_unset(tmp_path):
+    """The longer length is that of a declared one on the output side too: what the piece does not set at this direction is not set."""
+    text = on("double x, double *s, int d, double *f", "est(x, s, d); f[0] = s[{}];", "static void est(double x, double *w, int d) {{ w[0] = x; w[1 + d] = x * x; }}")
+    for index, said in ((1, None), (2, "est#1.w[2] is used but not set")):
+        for length in ("*s", "s[3]"):
+            f = CFile(source(tmp_path, text.replace("{}", str(index)).replace("{{", "{").replace("}}", "}").replace("*s,", f"{length},", 1)))
+            f.scratch, f.directions = {"f": frozenset("s")}, BOTH
+            r = f.extract_paths("f", {"d": 0}, None, ("est",))
+            assert list(argument(r, "w").after) == ["w[0]", "w[1]", "w[2]"]
+            if said is None:
+                bad, used = disagreements(tmp_path, f, {"f": (f.table, joined(f, r))})
+                assert bad == [] and used["f"] > 100
+            else:
+                with pytest.raises(Refused) as e:
+                    joined(f, r)
+                assert said in str(e.value)
+
+
+def test_a_direction_that_cannot_be_read_alone(tmp_path):
+    """The other one counts for nothing, this one is refused."""
+    callee = "if (d == 1) *a = q[(int)q[0]]; else *a = q[1];"
+    f, r = at(tmp_path, 0, "*q", callee, BOTH)
+    assert r["elements"]["q"] == 2
+    with pytest.raises(Refused) as e:
+        at(tmp_path, 1, "*q", callee, BOTH)
+    assert UNKNOWN.format("q") in str(e.value)
 
 
 @pytest.mark.parametrize("length", ["*s", "s[2]"])

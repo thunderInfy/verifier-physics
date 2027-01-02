@@ -365,6 +365,7 @@ def load(path: str) -> dict:
             bad(f"pieces: {name} cannot be \"none\"")
         out["pieces"][name] = bind(cfile, name, spec, state, flux, d)
     cfile.scratch = {x["function"]: frozenset(x["scratch"]) for x in (out["entry"], *out["pieces"].values()) if x["scratch"]}
+    cfile.directions = {x["function"]: tuple(integers(x, axis) for axis in (0, 1)) for x in out["pieces"].values() if x["direction"]}
     names = [x["function"] for x in (out["entry"], *out["pieces"].values())]
     if len(set(names)) != len(names):
         bad(f"one function has two jobs: {names}")
