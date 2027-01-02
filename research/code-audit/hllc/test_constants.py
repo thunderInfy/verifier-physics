@@ -257,15 +257,29 @@ def test_judge_a_correct_solver(tmp_path, gamma):
     assert row["which is"] == "g" and {n: r["verdicts"][n].get("notes", []).count(text) for n in said} == {n: int(v != "UNKNOWN") for n, v in said.items()}
 
 
-@pytest.mark.parametrize("gamma, g", [("1.6666667f", "5/3"), ("1.666666666667", "5/3")])
-def test_judge_another_machine_number(tmp_path, gamma, g):
-    """Nothing is read as gamma, so no identity holds. That alone is no FAULT. The record says what the constant is not."""
+# The properties whose statement has no g, so that one of them can hold for this C whatever g the mapping gives:
+WITHOUT_G = {
+    "H5": "the flux formulas of the C meet where a speed is 0", "H7": "the C against itself, mirrored",
+    "H12": "the C against itself in other units", "H13": "no undefined operation in the C", "H14": "the order of the speeds of the C",
+    "H15": "the C against itself with another transverse velocity", "V2": "as H7", "V3": "as H13",
+    "H9 density": "the sign of a density", "H9 pressure": "the sign of a pressure"}
+
+
+@pytest.mark.parametrize("gamma, g, wider, said_of_it", [
+    ("1.6666667f", "5/3", True, [("1.6666667f", "g = 5/3")]), ("1.666666666667", "5/3", True, [("1.666666666667", "g = 5/3")]),
+    (GAS, "1.6666667", False, [])], ids=["float", "double", "the mapping has the decimal"])
+def test_judge_another_machine_number(tmp_path, gamma, g, wider, said_of_it):
+    """A correct solver whose g is not quite the g of the mapping. That alone is no FAULT, and no property that compares the C with a
+    textbook value with g in it is VERIFIED. H8 is an inequality: u - a and u + a with the g of the mapping lie inside the
+    speeds of the C if the C has the larger g (`wider`), so it is true there and may be proved. With the smaller g it is false.
+    The record names a decimal of the C that is near g. The fraction in the C is no such literal, so there the record says nothing."""
     r = judged(tmp_path, gamma, g)
     said = tj.short(r)
     print(said)
-    assert said["H2"] == said["V1"] == "UNKNOWN" and "FAULT" not in said.values()
-    (row,) = r["constants"]
-    assert row["is not"] == "g = 5/3" and not [n for x in r["verdicts"].values() for n in x.get("notes", []) if "read as" in n]
+    assert "FAULT" not in said.values() and said["H2"] == said["V1"] == "UNKNOWN"
+    assert {n for n, v in said.items() if v == "VERIFIED"} <= {*WITHOUT_G, *(["H8"] if wider else [])}
+    assert [(x["literal"], x["is not"]) for x in r["constants"]] == said_of_it
+    assert not [n for x in r["verdicts"].values() for n in x.get("notes", []) if "read as" in n]
 
 
 ELSEWHERE = ("estimate.c", "  float al = sqrtf(GAMMA * ql->p / ql->rho);",
@@ -304,6 +318,21 @@ def test_judge_a_wrong_gamma_in_one_place(tmp_path, name):
     print(name, old)
     assert tj.short(r) == old and {n: old[n] for n in seen} == seen
     assert [x["read as"] for x in r["constants"] if x["literal"][0] == "1" and "which is" in x] == ["5/3"]
+
+
+def test_judge_a_near_miss_in_one_sound_speed(tmp_path):
+    """1.67f in one sound speed, and gamma as a decimal everywhere else. The flux is right for whatever speeds it gets, so H1 to H7 hold.
+    What needs the speeds of the textbook is not VERIFIED, as it is for the correct solver, and nothing VERIFIED has a witness. The
+    record says that 1.67f is not g. H8 holds: 1.67f is larger than g."""
+    r = judged(tmp_path, "1.66666666666666667f", edits=[NEAR])
+    said = tj.short(r)
+    print(said)
+    lost = ("H3 outside G", "H8 (i)", "H9 density", "H9 energy", "H14")
+    assert {n: v for n, v in said.items() if v != "VERIFIED"} == {**tj.SEARCHED, **dict.fromkeys(lost, "UNKNOWN")}
+    assert not [n for n, x in r["verdicts"].items() if x["verdict"] == "VERIFIED"
+                and (x.get("witness") or any(y.get("witness") for y in x.get("paths", {}).values()))]
+    assert [(x["literal"], x.get("which is"), x.get("is not")) for x in r["constants"]] == [
+        ("1.67f", None, "g = 5/3"), ("1.66666666666666667f", "g", None)]
 
 
 def test_judge_the_gamma_of_another_gas(tmp_path):
