@@ -597,7 +597,7 @@ class CFile:
         key = name, tuple(sorted(fixed.items()))
         if key not in self.elements:
             other = copy.copy(self)
-            other.table, other.inexact, other.reached = Table(), [], None
+            other.table, other.inexact, other.literals, other.reached = Table(), [], {}, None
             if name in self.functions:
                 try:
                     other.extract_paths(name, fixed, without_return=True)

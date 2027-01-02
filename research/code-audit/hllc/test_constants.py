@@ -208,6 +208,23 @@ def test_a_copy_of_the_reader_knows_the_numbers(tmp_path):
     assert m["cfile"].known == constants.known("5/3")
 
 
+@pytest.mark.parametrize("length", ["*s", "s[2]"])
+def test_a_reading_that_is_thrown_away_leaves_no_literal(tmp_path, length):
+    """To find how many elements s has, est is read alone, and that reading is not kept. Its literals come into the record with the
+    reading of est itself, not before."""
+    path = tmp_path / "c.c"
+    path.write_text("static void est(float x, float *w) { w[0] = 1.6666667f * x; w[1] = 0.66666667f; }\n"
+                    f"void f(float x, float {length}, float *out) {{ est(x, s); out[0] = 1.66666666666666667f * s[1]; }}\n")
+    f = CFile(str(path))
+    f.known = constants.known("5/3")
+    r = f.extract_paths("f", {}, None, ("est",))
+    [call] = r["paths"][0].calls
+    assert [len(a.before) for a in call.arguments if a.name == "w"] == [2]
+    assert [x["literal"] for x in f.literals.values()] == ["1.66666666666666667f"]
+    f.extract_paths("est", {})
+    assert [x["literal"] for x in f.literals.values()] == ["1.66666666666666667f", "1.6666667f", "0.66666667f"]
+
+
 # the whole judge -------------------------------------------------------------------------------------------------------
 def judged(tmp, gamma, g="5/3", edits=()):
     return tj.judged(tmp, "struct", [("gas.h", GAS, gamma), *([("map.json", '"g": "5/3"', f'"g": "{g}"')] if g != "5/3" else ()), *edits])
