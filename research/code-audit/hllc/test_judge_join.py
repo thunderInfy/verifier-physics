@@ -6,6 +6,7 @@ import json
 import math
 import os
 import re
+import shutil
 import sys
 from fractions import Fraction as Q
 from pathlib import Path
@@ -273,12 +274,56 @@ def test_right_wiring_with_the_audited_flags(tmp_path):
     jj.show(out)
 
 
-def test_pieces_that_cannot_be_read_apart(tmp_path):
+def copied(folder, source, file, *changes):
+    """The mapping of a copy of one of our solvers, with the changes made in one file of it."""
+    shutil.copytree(os.path.join(HERE, source), folder)
+    (folder / file).write_text(own.changed((folder / file).read_text(), *changes))
+    return mapping.load(str(folder / "map.json"))
+
+
+PLAIN = {"(i)": "VERIFIED", "(ii-a)": "TESTED", "(ii-b)": "TESTED", ONE: "VERIFIED", TWO: "VERIFIED", EST: "VERIFIED", H13: "TESTED",
+         "(iii) wiring": "TESTED", PLANTS: "TESTED"}
+
+
+def test_plain_pointers_without_a_length_are_read_and_joined(tmp_path):
+    """examples/plain hands its outputs on as `float *`, and the body of the piece says how many elements that is."""
     m = mapping.load(os.path.join(HERE, "examples", "plain", "map.json"))
-    d = (m["directions"] or [None])[0]
-    out = verdicts(jj.direction(m, d, str(tmp_path), states=30)[0])
-    assert out["(i)"] == out["(ii-b)"] == "UNKNOWN" and out[EST] == out[ONE] == out[TWO] == "VERIFIED"
-    assert not {"FAULT", "BLOCKED"} & set(out.values())
+    assert not m["directions"]
+    out = jj.direction(m, None, str(tmp_path), states=30)[0]
+    assert verdicts(out) == PLAIN
+    assert "all 29 arguments are what their roles say" in out["(i)"]["reason"]
+    all_plants_seen(out["(iii) wiring"])
+    all_plants_seen(out[PLANTS])
+
+
+def test_plain_with_two_arguments_of_the_sampler_swapped(tmp_path):
+    """The transverse velocities change places in the call of `choose`. Only the two checks of the arguments may object."""
+    m = copied(tmp_path / "s", "examples/plain", "flux.c",
+               ("    choose(rl, ul, vl, pl, rr, ur, vr, pr,", "    choose(rl, ul, vr, pl, rr, ur, vl, pr,"))
+    out = jj.direction(m, None, str(tmp_path), states=30)[0]
+    assert verdicts(out) == {**PLAIN, "(i)": "FAULT", "(ii-b)": "FAULT"}
+    for c in ("(i)", "(ii-b)"):
+        assert "vl has the role left.u1, but it gets vr" in out[c]["reason"] and out[c]["witness"]
+
+
+def test_piece_that_cannot_be_read_apart(tmp_path):
+    """The sampler declares `ql[5]` and is given the `ql[4]` of the entry function. That is C, and no element past the fourth is used,
+    but the two lengths disagree, so the call is not cut there. The pieces, each read alone, keep their verdicts."""
+    m = copied(tmp_path / "s", "scratch_arguments", "solver.c",
+               ("static void sample(const float ql[4],", "static void sample(const float ql[5],"))
+    out = jj.direction(m, 0, str(tmp_path), states=30)[0]
+    assert verdicts(out) == {**PLAIN, "(i)": "UNKNOWN", "(ii-b)": "UNKNOWN"}
+    for c in ("(i)", "(ii-b)"):
+        assert "how many elements ql has for the opaque sample is not known" in out[c]["reason"]
+    assert "sampler: its arguments could not be read apart" in out["(i)"]["reason"]
+    assert "agrees, but an argument is not settled: sampler all arguments (not read)" in out["(ii-b)"]["reason"]
+    (tmp_path / "alone").mkdir()
+    r = judge.judge_direction(m, 0, str(tmp_path / "alone"))
+    assert r["refused"] == {} and r["blocked"] == [] and r["join_check"]["differ"] == 0
+    [said] = r["roles_not_checked"]
+    assert said.startswith("sampler: that its arguments have the roles in the mapping was not checked") and "elements ql has" in said
+    assert {n: v for n, v in verdicts(r["verdicts"]).items() if v != "VERIFIED"} == {
+        "H5 estimate jumps": "UNKNOWN", "H8 (ii)": "FACT", "H9 pressure": "FACT", "V1 rho = 0": "FACT", "V4": "FACT"}
 
 
 # H13 ------------------------------------------------------------------------------------------------------------------

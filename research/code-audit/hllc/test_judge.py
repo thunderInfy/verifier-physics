@@ -199,7 +199,7 @@ def test_correct(tmp_path, name, d):
     assert {n.split()[0] for n in r["verdicts"]} == set(judge.TITLES)
     assert r["direction"] == (None if name == "plain" else d) and r["role_check"] == [] and r["refused"] == {}
     assert r["join_check"]["differ"] == 0 and r["join_check"]["compared"] > 1000
-    assert bool(r["roles_not_checked"]) == (name == "plain")
+    assert r["roles_not_checked"] == []
     entry = set(r["paths"]["entry"])
     assert entry and all(x["conditions"] for x in r["paths"]["entry"].values())
     for n in ("H1", "H2", "H3", "H6", "H12", "H13", "H15", "V1", "V3", "V5"):    # nothing is dropped
